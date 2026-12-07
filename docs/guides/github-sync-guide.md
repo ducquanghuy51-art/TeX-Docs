@@ -36,7 +36,13 @@ Cài đặt tự động **Git**, **Node.js (LTS)**, **Rust**, **Python** chỉ 
 winget install Git.Git OpenJS.NodeJS.LTS Rustlang.Rustup Python.Python.3.12 -e --accept-package-agreements --accept-source-agreements
 ```
 
-*(Tùy chọn: nếu máy chưa có TeX Live để biên dịch PDF, chạy thêm `winget install TeXLive.TeXLive -e --accept-package-agreements --accept-source-agreements`)*
+*(Tùy chọn TeX Live: nếu chưa có TeX Live, có thể cài qua `winget install TeXLive.TeXLive -e --accept-package-agreements --accept-source-agreements`, **hoặc** dùng bản đóng gói `texlive-2025-portable.tar` mang theo từ máy cũ: giải nén vào `C:\` rồi chạy `.\scripts\setup-texlive.ps1`)*
+
+```powershell
+# Neu dung ban TeX Live dong goi (copy texlive-2025-portable.tar sang may moi):
+tar -xf D:\texlive-2025-portable.tar -C C:\
+.\scripts\setup-texlive.ps1
+```
 
 Sau khi clone repo về, bạn cũng có thể chạy script kiểm tra & cài phần còn thiếu:
 
