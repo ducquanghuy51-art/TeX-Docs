@@ -1,0 +1,9 @@
+{
+  "name": "Hướng dẫn - Gói fastspacing",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Thước đo khoảng cách, bo góc, độ dày viền, đệm hộp, nhịp dọc · macro gap, boxsep, divider",
+  "pages": [4, 12],
+  "package": "fastspacing.sty",
+  "packages": ["fastspacing.sty", "fastcolors.sty"]
+}

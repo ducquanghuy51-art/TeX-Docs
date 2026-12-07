@@ -1,0 +1,33 @@
+{
+  "folders": [
+    {
+      "name": "TeX Docs (Root)",
+      "path": ".."
+    },
+    {
+      "name": "TeX Editor (FastTeX)",
+      "path": "../TeX Editor"
+    },
+    {
+      "name": "TeX-Compute Packages",
+      "path": "../TeX Packages/TeX-Compute Packages"
+    },
+    {
+      "name": "TeX-Style Packages",
+      "path": "../TeX Packages/TeX-Style Packages"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.fasttex": true,
+      "**/target": true,
+      "**/node_modules": true
+    },
+    "search.exclude": {
+      "**/target": true,
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/_backups": true
+    }
+  }
+}

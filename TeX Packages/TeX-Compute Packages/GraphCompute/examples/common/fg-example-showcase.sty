@@ -1,0 +1,380 @@
+% fg-example-showcase.sty — Shared presentation & style showcase helpers for fastgraph examples
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fg-example-showcase}[2026/11/22 v2.0.0 Showcase styling for fastgraph examples]
+
+\RequirePackage{iftex}
+\RequirePackage[a4paper, margin=1.6cm]{geometry}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{xcolor}
+\RequirePackage[draw]{fastgraph}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{listings, skins, breakable, raster}
+\usetikzlibrary{decorations.pathmorphing, backgrounds, calc, patterns, shadows.blur}
+
+% -------------------------------------------------------------------------
+% 1. Palettes for 5 Extended Artistic Styles
+% -------------------------------------------------------------------------
+% Handwriting / Stationery Ink Palette
+\definecolor{fgPaperCream}{RGB}{254,252,243}
+\definecolor{fgPaperRule}{RGB}{203,213,225}
+\definecolor{fgInkBlue}{RGB}{29,78,216}
+\definecolor{fgInkRed}{RGB}{220,38,38}
+\definecolor{fgHighlighter}{RGB}{254,240,138}
+\definecolor{fgMarginRed}{RGB}{244,114,182}
+
+% Chalkboard Edu Palette
+\definecolor{fgChalkBg}{RGB}{27,67,50}
+\definecolor{fgChalkFrame}{RGB}{120,76,40}
+\definecolor{fgChalkWhite}{RGB}{245,247,245}
+\definecolor{fgChalkYellow}{RGB}{253,224,71}
+\definecolor{fgChalkPink}{RGB}{249,168,212}
+
+% Academic Monograph Palette
+\definecolor{fgAcadInk}{RGB}{31,41,55}
+\definecolor{fgAcadAccent}{RGB}{136,19,55}
+\definecolor{fgAcadBg}{RGB}{249,250,251}
+
+% Vintage Parchment Palette
+\definecolor{fgParchmentBg}{RGB}{253,246,227}
+\definecolor{fgParchmentInk}{RGB}{67,20,7}
+\definecolor{fgParchmentTeal}{RGB}{15,118,110}
+\definecolor{fgParchmentGold}{RGB}{180,83,9}
+
+% Infographic Vivid Palette
+\definecolor{fgInfoSky}{RGB}{14,165,233}
+\definecolor{fgInfoViolet}{RGB}{139,92,246}
+\definecolor{fgInfoCoral}{RGB}{249,115,22}
+\definecolor{fgInfoBg}{RGB}{248,250,252}
+
+% Syntax Highlight Colors
+\definecolor{fgSynCmd}{RGB}{29,78,216}
+\definecolor{fgSynKey}{RGB}{126,34,206}
+\definecolor{fgSynTikz}{RGB}{15,118,110}
+\definecolor{fgSynComment}{RGB}{100,116,139}
+\definecolor{fgSynBg}{RGB}{248,250,252}
+
+% -------------------------------------------------------------------------
+% 2. TikZ Hand-Drawn Decorations & Zero-Crash Handwriting Font Helper
+% -------------------------------------------------------------------------
+\tikzset{
+  fg hand line/.style={
+    decorate,
+    decoration={random steps, segment length=3.2pt, amplitude=0.55pt},
+    line cap=round, line join=round
+  },
+  fg hand circle/.style={
+    decorate,
+    decoration={random steps, segment length=2.5pt, amplitude=0.45pt}
+  }
+}
+
+\newcommand{\fgHandFont}{\itshape}
+\ifPDFTeX\else
+  \IfFontExistsTF{Patrick Hand}{
+    \newfontfamily\fg@hand@family{Patrick Hand}
+    \renewcommand{\fgHandFont}{\fg@hand@family}
+  }{
+    \IfFontExistsTF{Mali}{
+      \newfontfamily\fg@hand@family{Mali}
+      \renewcommand{\fgHandFont}{\fg@hand@family}
+    }{
+      \IfFontExistsTF{Playpen Sans}{
+        \newfontfamily\fg@hand@family{Playpen Sans}
+        \renewcommand{\fgHandFont}{\fg@hand@family}
+      }{}
+    }
+  }
+\fi
+
+% -------------------------------------------------------------------------
+% 3. Register 5 Custom fastgraph Themes via Official API
+% -------------------------------------------------------------------------
+\GraphDefineTheme{handwriting-sketch}[sgk-vietnam]{
+  vertex-style    = {fg hand circle, draw=fgInkBlue, fill=fgPaperCream,
+                     line width=1.05pt, minimum size=7.2mm, text=fgInkBlue,
+                     font=\itshape\bfseries},
+  edge-style      = {fg hand line, draw=fgInkBlue!85, line width=1.0pt},
+  highlight-style = {fg hand line, draw=fgInkRed, line width=1.9pt},
+  bridge-style    = {fg hand line, draw=orange!85!black, line width=1.3pt, dashed},
+  weight-style    = {fill=fgPaperCream, text=fgInkRed!85!black,
+                     inner sep=1.2pt, font=\footnotesize\itshape\bfseries}
+}
+
+\GraphDefineTheme{chalkboard-edu}[blueprint-dark]{
+  bg              = fgChalkBg,
+  vertex-style    = {fg hand circle, draw=fgChalkWhite, fill=fgChalkBg,
+                     text=fgChalkWhite, line width=1.1pt, minimum size=7.2mm,
+                     font=\small\bfseries},
+  edge-style      = {fg hand line, draw=fgChalkWhite!80, line width=1.0pt},
+  highlight-style = {fg hand line, draw=fgChalkYellow, line width=2.0pt},
+  bridge-style    = {fg hand line, draw=fgChalkPink, line width=1.3pt, dashed},
+  weight-style    = {fill=fgChalkBg, text=fgChalkPink, inner sep=1.4pt, font=\footnotesize\bfseries},
+  canvas-style    = {background rectangle/.style={fill=fgChalkBg, rounded corners=4pt,
+                     draw=fgChalkFrame, line width=2.5pt}, show background rectangle}
+}
+
+\GraphDefineTheme{academic-mono}[sgk-vietnam]{
+  vertex-style    = {circle, draw=fgAcadInk, fill=white, line width=0.7pt,
+                     minimum size=6.0mm, inner sep=1pt, font=\footnotesize\bfseries},
+  edge-style      = {draw=fgAcadInk!80, line width=0.7pt},
+  highlight-style = {draw=fgAcadAccent, line width=1.7pt},
+  bridge-style    = {draw=fgAcadAccent, line width=1.1pt, densely dashed},
+  weight-style    = {fill=white, text=fgAcadInk, inner sep=1pt, font=\scriptsize}
+}
+
+\GraphDefineTheme{parchment-olympiad}[sgk-vietnam]{
+  vertex-style    = {circle, draw=fgParchmentInk, fill=fgParchmentBg,
+                     text=fgParchmentInk, line width=0.95pt, minimum size=6.8mm,
+                     font=\small\bfseries},
+  edge-style      = {draw=fgParchmentInk!75, line width=0.85pt},
+  highlight-style = {draw=fgParchmentTeal, line width=1.8pt},
+  bridge-style    = {draw=fgParchmentGold, line width=1.3pt, densely dashed},
+  weight-style    = {fill=fgParchmentBg, text=fgParchmentGold!80!black,
+                     inner sep=1.2pt, font=\footnotesize\bfseries},
+  canvas-style    = {background rectangle/.style={fill=fgParchmentBg, draw=fgParchmentGold!70,
+                     double, rounded corners=3pt}, show background rectangle}
+}
+
+\GraphDefineTheme{infographic-vivid}[modern-color]{
+  vertex-style    = {circle, draw=fgInfoSky!85!black, fill=white,
+                     line width=1.15pt, minimum size=7.0mm, font=\small\bfseries},
+  edge-style      = {draw=fgInfoViolet!70, line width=1.0pt},
+  highlight-style = {draw=fgInfoCoral, line width=2.0pt},
+  bridge-style    = {draw=fgInfoSky, line width=1.3pt, densely dashed},
+  weight-style    = {fill=fgInfoBg, text=fgInfoCoral!85!black, rounded corners=2pt,
+                     inner sep=1.4pt, font=\footnotesize\bfseries},
+  canvas-style    = {background rectangle/.style={fill=fgInfoBg, draw=fgInfoSky!35,
+                     rounded corners=6pt, blur shadow={shadow blur steps=4}}, show background rectangle}
+}
+
+% -------------------------------------------------------------------------
+% 4. Header, 3-Pane Showcase Card & Side-by-Side Listings
+% -------------------------------------------------------------------------
+\newcommand{\fgDocHeader}[3]{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=fgModernBg,
+    colframe=fgModernIndigo,
+    boxrule=0.9pt,
+    arc=4pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    borderline west={3.5pt}{0pt}{fgModernIndigo}
+  ]
+    {\Large\bfseries\color{fgModernIndigo}#1}\hfill
+    \tcbox[on line, arc=3pt, colback=fgModernIndigo!10, colframe=fgModernIndigo!40,
+           boxrule=0.5pt, left=5pt, right=5pt, top=2pt, bottom=2pt]{%
+      \scriptsize\bfseries\color{fgModernIndigo}#3%
+    }\\[3pt]
+    {\small\color{fgModernSlate}#2}
+  \end{tcolorbox}
+  \vspace{2mm}
+}
+
+\newtcolorbox{fgCard}[3][]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=fgModernSlate!45,
+  colbacktitle=fgModernBg,
+  coltitle=fgAcadInk,
+  fonttitle=\bfseries\small,
+  title={#2 \hfill {\normalfont\scriptsize\color{fgModernSlate}Phong cách: \textbf{#3}}},
+  boxrule=0.7pt,
+  arc=3pt,
+  left=6pt, right=6pt, top=6pt, bottom=6pt,
+  before skip=6pt, after skip=8pt,
+  #1
+}
+
+\newtcolorbox{fgNotebookPaper}[1][]{
+  enhanced,
+  colback=fgPaperCream,
+  colframe=fgPaperRule,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=16pt, right=8pt, top=8pt, bottom=8pt,
+  underlay={
+    \begin{tcbclipinterior}
+      \draw[fgPaperRule!55, step=5mm, line width=0.3pt]
+        (interior.south west) grid (interior.north east);
+      \draw[fgMarginRed!75, line width=0.8pt]
+        ([xshift=11mm]interior.south west) -- ([xshift=11mm]interior.north west);
+    \end{tcbclipinterior}
+  },
+  #1
+}
+
+\newenvironment{fgCodePair}{%
+  \par\vspace{3pt}
+  \begin{tcbraster}[
+    raster columns=2,
+    raster equal height=rows,
+    raster column skip=3mm,
+    raster row skip=2mm
+  ]%
+}{%
+  \end{tcbraster}%
+}
+
+\lstdefinestyle{fgFastGraphStyle}{
+  language=[LaTeX]TeX,
+  basicstyle=\footnotesize\ttfamily,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  extendedchars=true,
+  literate=
+    {á}{{á}}1 {à}{{à}}1 {ả}{{ả}}1 {ã}{{ã}}1 {ạ}{{ạ}}1
+    {ă}{{ă}}1 {ắ}{{ắ}}1 {ằ}{{ằ}}1 {ẳ}{{ẳ}}1 {ẵ}{{ẵ}}1 {ặ}{{ặ}}1
+    {â}{{â}}1 {ấ}{{ấ}}1 {ầ}{{ầ}}1 {ẩ}{{ẩ}}1 {ẫ}{{ẫ}}1 {ậ}{{ậ}}1
+    {đ}{{đ}}1 {Đ}{{Đ}}1
+    {é}{{é}}1 {è}{{è}}1 {ẻ}{{ẻ}}1 {ẽ}{{ẽ}}1 {ẹ}{{ẹ}}1
+    {ê}{{ê}}1 {ế}{{ế}}1 {ề}{{ề}}1 {ể}{{ể}}1 {ễ}{{ễ}}1 {ệ}{{ệ}}1
+    {í}{{í}}1 {ì}{{ì}}1 {ỉ}{{ỉ}}1 {ĩ}{{ĩ}}1 {ị}{{ị}}1
+    {ó}{{ó}}1 {ò}{{ò}}1 {ỏ}{{ỏ}}1 {õ}{{õ}}1 {ọ}{{ọ}}1
+    {ô}{{ô}}1 {ố}{{ố}}1 {ồ}{{ồ}}1 {ổ}{{ổ}}1 {ỗ}{{ỗ}}1 {ộ}{{ộ}}1
+    {ơ}{{ơ}}1 {ớ}{{ớ}}1 {ờ}{{ờ}}1 {ở}{{ở}}1 {ỡ}{{ỡ}}1 {ợ}{{ợ}}1
+    {ú}{{ú}}1 {ù}{{ù}}1 {ủ}{{ủ}}1 {ũ}{{ũ}}1 {ụ}{{ụ}}1
+    {ư}{{ư}}1 {ứ}{{ứ}}1 {ừ}{{ừ}}1 {ử}{{ử}}1 {ữ}{{ữ}}1 {ự}{{ự}}1
+    {ý}{{ý}}1 {ỳ}{{ỳ}}1 {ỷ}{{ỷ}}1 {ỹ}{{ỹ}}1 {ỵ}{{ỵ}}1
+    {Á}{{Á}}1 {À}{{À}}1 {Ả}{{Ả}}1 {Ã}{{Ã}}1 {Ạ}{{Ạ}}1
+    {Ă}{{Ă}}1 {Ắ}{{Ắ}}1 {Ằ}{{Ằ}}1 {Ẳ}{{Ẳ}}1 {Ẵ}{{Ẵ}}1 {Ặ}{{Ặ}}1
+    {Â}{{Â}}1 {Ấ}{{Ấ}}1 {Ầ}{{Ầ}}1 {Ẩ}{{Ẩ}}1 {Ẫ}{{Ẫ}}1 {Ậ}{{Ậ}}1
+    {É}{{É}}1 {È}{{È}}1 {Ẻ}{{Ẻ}}1 {Ẽ}{{Ẽ}}1 {Ẹ}{{Ẹ}}1
+    {Ê}{{Ê}}1 {Ế}{{Ế}}1 {Ề}{{Ề}}1 {Ể}{{Ể}}1 {Ễ}{{Ễ}}1 {Ệ}{{Ệ}}1
+    {Í}{{Í}}1 {Ì}{{Ì}}1 {Ỉ}{{Ỉ}}1 {Ĩ}{{Ĩ}}1 {Ị}{{Ị}}1
+    {Ó}{{Ó}}1 {Ò}{{Ò}}1 {Ỏ}{{Ỏ}}1 {Õ}{{Õ}}1 {Ọ}{{Ọ}}1
+    {Ô}{{Ô}}1 {Ố}{{Ố}}1 {Ồ}{{Ồ}}1 {Ổ}{{Ổ}}1 {Ỗ}{{Ỗ}}1 {Ộ}{{Ộ}}1
+    {Ơ}{{Ơ}}1 {Ớ}{{Ớ}}1 {Ờ}{{Ờ}}1 {Ở}{{Ở}}1 {Ỡ}{{Ỡ}}1 {Ợ}{{Ợ}}1
+    {Ú}{{Ú}}1 {Ù}{{Ù}}1 {Ủ}{{Ủ}}1 {Ũ}{{Ũ}}1 {Ụ}{{Ụ}}1
+    {Ư}{{Ư}}1 {Ứ}{{Ứ}}1 {Ừ}{{Ừ}}1 {Ử}{{Ử}}1 {Ữ}{{Ữ}}1 {Ự}{{Ự}}1
+    {Ý}{{Ý}}1 {Ỳ}{{Ỳ}}1 {Ỷ}{{Ỷ}}1 {Ỹ}{{Ỹ}}1 {Ỵ}{{Ỵ}}1,
+  commentstyle=\color{fgSynComment}\itshape,
+  texcsstyle=*\color{fgSynCmd}\bfseries,
+  moretexcs={
+    GraphNew,GraphTransform,GraphFromPrufer,GraphAnalyze,GraphAlgebra,
+    GraphVal,GraphPrint,GraphGet,GraphTraverse,GraphDijkstra,GraphFloydWarshall,
+    GraphEuler,GraphHamilton,GraphMST,GraphMatching,GraphFlow,GraphColoring,
+    GraphExtremal,GraphTournament,GraphFromPoints,GraphConvexHull,
+    GraphLatticePolygon,GraphFarey,GraphGridTile,
+    GraphPrintDegreeTable,GraphPrintMatrix,GraphPrintTraceTable,
+    GraphExplainEuler,GraphPrintProofBox,GraphBuildTrueFalse,
+    GraphPrintTrueFalseItems,GraphFormatShortAnswer,
+    GraphTheme,GraphDefineTheme,GraphThemeStyle,GraphTikzDraw,GraphTikzEdges,
+    GraphTikzHighlightPath,GraphTikzVertices,GraphTikzDrawStep,
+    GraphTikzDrawTree,GraphTikzDrawHull,GraphTikzDrawGrid,GraphTikzExportCoords
+  },
+  morekeywords={
+    preset,layout,vertices,edges,directed,multigraph,labels,radius,spacing,seed,
+    theme,width,scale,highlight,coloring,show-weights,show-degrees,show-bridges,
+    edge-bend,number-euler-edges,step,overlay-from,source,target,start,end,
+    into,trace,algorithm,mode,root,orientation,level-sep,sibling-sep,
+    show-calipers,show-diameter,show-jung,show-lune,show-reuleaux,
+    cell-size,show-tiling,show-pick-points,prefix,context,
+    vertex-style,edge-style,highlight-style,weight-style,bridge-style,canvas-style,
+    chinese-postman,verify-hall,ramsey-target,holes,tile,invariant,
+    stern-brocot-depth,order,frobenius,calipers,jung,lune,reuleaux,points
+  },
+  keywordstyle=\color{fgSynKey}\bfseries
+}
+
+\lstdefinestyle{fgTikzStyle}{
+  language=[LaTeX]TeX,
+  basicstyle=\footnotesize\ttfamily,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  extendedchars=true,
+  literate=
+    {á}{{á}}1 {à}{{à}}1 {ả}{{ả}}1 {ã}{{ã}}1 {ạ}{{ạ}}1
+    {ă}{{ă}}1 {ắ}{{ắ}}1 {ằ}{{ằ}}1 {ẳ}{{ẳ}}1 {ẵ}{{ẵ}}1 {ặ}{{ặ}}1
+    {â}{{â}}1 {ấ}{{ấ}}1 {ầ}{{ầ}}1 {ẩ}{{ẩ}}1 {ẫ}{{ẫ}}1 {ậ}{{ậ}}1
+    {đ}{{đ}}1 {Đ}{{Đ}}1
+    {é}{{é}}1 {è}{{è}}1 {ẻ}{{ẻ}}1 {ẽ}{{ẽ}}1 {ẹ}{{ẹ}}1
+    {ê}{{ê}}1 {ế}{{ế}}1 {ề}{{ề}}1 {ể}{{ể}}1 {ễ}{{ễ}}1 {ệ}{{ệ}}1
+    {í}{{í}}1 {ì}{{ì}}1 {ỉ}{{ỉ}}1 {ĩ}{{ĩ}}1 {ị}{{ị}}1
+    {ó}{{ó}}1 {ò}{{ò}}1 {ỏ}{{ỏ}}1 {õ}{{õ}}1 {ọ}{{ọ}}1
+    {ô}{{ô}}1 {ố}{{ố}}1 {ồ}{{ồ}}1 {ổ}{{ổ}}1 {ỗ}{{ỗ}}1 {ộ}{{ộ}}1
+    {ơ}{{ơ}}1 {ớ}{{ớ}}1 {ờ}{{ờ}}1 {ở}{{ở}}1 {ỡ}{{ỡ}}1 {ợ}{{ợ}}1
+    {ú}{{ú}}1 {ù}{{ù}}1 {ủ}{{ủ}}1 {ũ}{{ũ}}1 {ụ}{{ụ}}1
+    {ư}{{ư}}1 {ứ}{{ứ}}1 {ừ}{{ừ}}1 {ử}{{ử}}1 {ữ}{{ữ}}1 {ự}{{ự}}1
+    {ý}{{ý}}1 {ỳ}{{ỳ}}1 {ỷ}{{ỷ}}1 {ỹ}{{ỹ}}1 {ỵ}{{ỵ}}1
+    {Á}{{Á}}1 {À}{{À}}1 {Ả}{{Ả}}1 {Ã}{{Ã}}1 {Ạ}{{Ạ}}1
+    {Ă}{{Ă}}1 {Ắ}{{Ắ}}1 {Ằ}{{Ằ}}1 {Ẳ}{{Ẳ}}1 {Ẵ}{{Ẵ}}1 {Ặ}{{Ặ}}1
+    {Â}{{Â}}1 {Ấ}{{Ấ}}1 {Ầ}{{Ầ}}1 {Ẩ}{{Ẩ}}1 {Ẫ}{{Ẫ}}1 {Ậ}{{Ậ}}1
+    {É}{{É}}1 {È}{{È}}1 {Ẻ}{{Ẻ}}1 {Ẽ}{{Ẽ}}1 {Ẹ}{{Ẹ}}1
+    {Ê}{{Ê}}1 {Ế}{{Ế}}1 {Ề}{{Ề}}1 {Ể}{{Ể}}1 {Ễ}{{Ễ}}1 {Ệ}{{Ệ}}1
+    {Í}{{Í}}1 {Ì}{{Ì}}1 {Ỉ}{{Ỉ}}1 {Ĩ}{{Ĩ}}1 {Ị}{{Ị}}1
+    {Ó}{{Ó}}1 {Ò}{{Ò}}1 {Ỏ}{{Ỏ}}1 {Õ}{{Õ}}1 {Ọ}{{Ọ}}1
+    {Ô}{{Ô}}1 {Ố}{{Ố}}1 {Ồ}{{Ồ}}1 {Ổ}{{Ổ}}1 {Ỗ}{{Ỗ}}1 {Ộ}{{Ộ}}1
+    {Ơ}{{Ơ}}1 {Ớ}{{Ớ}}1 {Ờ}{{Ờ}}1 {Ở}{{Ở}}1 {Ỡ}{{Ỡ}}1 {Ợ}{{Ợ}}1
+    {Ú}{{Ú}}1 {Ù}{{Ù}}1 {Ủ}{{Ủ}}1 {Ũ}{{Ũ}}1 {Ụ}{{Ụ}}1
+    {Ư}{{Ư}}1 {Ứ}{{Ứ}}1 {Ừ}{{Ừ}}1 {Ử}{{Ử}}1 {Ữ}{{Ữ}}1 {Ự}{{Ự}}1
+    {Ý}{{Ý}}1 {Ỳ}{{Ỳ}}1 {Ỷ}{{Ỷ}}1 {Ỹ}{{Ỹ}}1 {Ỵ}{{Ỵ}}1,
+  commentstyle=\color{fgSynComment}\itshape,
+  texcsstyle=*\color{fgSynTikz}\bfseries,
+  moretexcs={
+    draw,fill,filldraw,node,coordinate,path,clip,scope,tikzset,
+    usetikzlibrary,definecolor,GraphDefineTheme,GraphTheme,GraphThemeStyle,
+    GraphTikzExportCoords,GraphTikzEdges,GraphTikzHighlightPath,
+    GraphTikzVertices,GraphTikzDraw
+  },
+  morekeywords={
+    decorate,decoration,random,steps,segment,length,amplitude,
+    line,cap,join,round,circle,draw,fill,minimum,size,inner,sep,
+    dashed,densely,bend,left,right,loop,above,below,pos,Stealth,
+    background,rectangle,show,rounded,corners,blur,shadow,text,font
+  },
+  keywordstyle=\color{fgSynTikz}\bfseries
+}
+
+\RequirePackage{fvextra}
+
+\newenvironment{fgCodeFastGraph}[1][Mã nguồn fastGraph]{%
+  \def\fg@code@title{#1}%
+  \tcbverbatimwrite{\jobname.listing}%
+}{%
+  \endtcbverbatimwrite
+  \begin{tcolorbox}[
+    enhanced,
+    colback=fgSynBg,
+    colframe=fgSynCmd!45,
+    colbacktitle=fgSynCmd!10,
+    coltitle=fgSynCmd!90!black,
+    fonttitle=\scriptsize\bfseries,
+    title=\fg@code@title,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=4pt, right=4pt, top=3pt, bottom=3pt
+  ]%
+    \VerbatimInput[fontsize=\scriptsize, breaklines=true, breaksymbolleft=]{\jobname.listing}%
+  \end{tcolorbox}%
+}
+
+\newenvironment{fgCodeTikz}[1][Mã TikZ Tùy biến / Giải phẫu]{%
+  \def\fg@code@title{#1}%
+  \tcbverbatimwrite{\jobname.listing}%
+}{%
+  \endtcbverbatimwrite
+  \begin{tcolorbox}[
+    enhanced,
+    colback=fgSynBg,
+    colframe=fgSynTikz!45,
+    colbacktitle=fgSynTikz!10,
+    coltitle=fgSynTikz!90!black,
+    fonttitle=\scriptsize\bfseries,
+    title=\fg@code@title,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=4pt, right=4pt, top=3pt, bottom=3pt
+  ]%
+    \VerbatimInput[fontsize=\scriptsize, breaklines=true, breaksymbolleft=]{\jobname.listing}%
+  \end{tcolorbox}%
+}
+
+\endinput

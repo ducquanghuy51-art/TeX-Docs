@@ -1,0 +1,29 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme-education-worksheet}[2026/10/29 v1.0 FastTeX STEM Practice Worksheet Style]
+
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+
+\providecolor{themePrimary}{HTML}{4F46E5}   % Indigo
+\providecolor{themeEmerald}{HTML}{059669}   % Green
+\providecolor{themeDark}{HTML}{18181B}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\textsf{\small\bfseries\color{themePrimary}PHIẾU THỰC HÀNH STEM}}
+\fancyhead[R]{\textsf{\small Trang \thepage}}
+
+\titleformat{\section}
+  {\normalfont\large\sffamily\bfseries\color{themePrimary}}
+  {\thesection.}{0.5em}{}
+
+\newcounter{baiTapCount}
+\newcommand{\baitap}[1][]{%
+  \stepcounter{baiTapCount}%
+  \noindent\textbf{\textsf{\color{themeEmerald}Bài \thebaiTapCount:}} \ifstrempty{#1}{}{(#1) }%
+}
+
+
+\endinput

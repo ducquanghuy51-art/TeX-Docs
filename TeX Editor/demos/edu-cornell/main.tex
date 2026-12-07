@@ -1,0 +1,34 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=2.0cm,bottom=2.0cm,left=2.0cm,right=2.0cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{fastcolors}
+\usepackage{fasttypography}
+\usepackage[type=education,style=cornell]{fasttheme}
+
+% Một dòng ghi chép Cornell: cột trái là câu hỏi gợi nhớ, cột phải là nội dung bài giảng.
+\newtcolorbox{cornell}[1]{%
+  sidebyside, lefthand width=4.2cm, sidebyside gap=5mm,
+  colback=white, colframe=themePrimary!35, colbacklower=white,
+  boxrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=4pt, bottom=4pt,
+  segmentation style={solid, draw=themePrimary!50, line width=0.8pt},
+  fontupper=\small\sffamily\color{themeAccent}\bfseries,
+  before upper={#1}
+}
+
+\title{\Huge\bfseries\sffamily Sổ Tay Cornell \\[0.4ex] \Large Tích Phân và Ứng Dụng}
+\author{\textbf{Học phần: Giải tích II} \\ Sinh viên: Trần Minh Anh -- Lớp K68}
+\date{Tuần 6 -- Học kỳ II, 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Cách dùng:} che cột phải, đọc câu hỏi ở cột trái và tự trả lời; sau đó mở ra để đối chiếu. Cuối mỗi bài có thẻ tóm tắt để ôn nhanh.}}
+
+\input{bai/nguyen-ham}
+\input{bai/tich-phan}
+\input{bai/ung-dung}
+
+\end{document}

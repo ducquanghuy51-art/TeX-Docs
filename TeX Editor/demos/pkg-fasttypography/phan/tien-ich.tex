@@ -1,0 +1,35 @@
+\section{Tiện ích số và mã}
+
+\lenh{fastnumTabular}{\{<số>\}}
+In số bằng phông chữ đều nét (máy chữ), mọi chữ số rộng như nhau nên các cột số thẳng hàng. Hữu ích trong bảng giá, bảng điểm, mã số.
+\begin{vidu}
+\begin{tabular}{lr}
+Thường & 1\,111 \\
+Thường & 9\,898 \\
+Đều nét & \fastnumTabular{1 111} \\
+Đều nét & \fastnumTabular{9 898} \\
+\end{tabular}
+\end{vidu}
+
+\lenh{fastcodeinline}{\{<mã>\}}
+Đoạn mã ngắn trong câu, chữ máy chữ cỡ nhỏ, không có nền. Nhẹ hơn \verb|\fastcode| của gói \texttt{fastcolors} (có nền màu).
+\begin{vidu}
+Gọi hàm \fastcodeinline{compile()}
+rồi đọc tệp \fastcodeinline{main.log}.
+\end{vidu}
+
+\section{Ví dụ tổng hợp: một trang tạp chí}
+
+\begin{vidu}
+\fasteyebrow[fastEmerald]{Khoa học}
+{\fastleadingTight\fastfontHTwo{Vì sao bầu trời có màu xanh?}}
+\fastlead{Ánh sáng xanh bị không khí tán xạ
+mạnh gấp nhiều lần ánh sáng đỏ.}
+\fastdropcap{K}{hi ánh} sáng mặt trời đi qua
+khí quyển, các phân tử khí làm lệch
+hướng những bước sóng ngắn nhiều hơn.
+\fastpullquote{Bầu trời xanh vì ánh sáng
+xanh đi lạc nhiều nhất.}{}
+\fastfontCaption{Ảnh minh hoạ: khí quyển
+lúc giữa trưa.}
+\end{vidu}

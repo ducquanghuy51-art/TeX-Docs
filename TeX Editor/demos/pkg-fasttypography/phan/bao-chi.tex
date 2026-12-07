@@ -1,0 +1,39 @@
+\section{Thành phần biên tập}
+
+\lenh{fasteyebrow}{[<màu>]\{<văn bản>\}}
+Dòng chữ nhỏ in hoa đặt phía trên tiêu đề chính (kicker), cho biết chuyên mục hoặc loại tài liệu. Văn bản được tự chuyển sang chữ hoa, kể cả chữ có dấu. Không có màu thì dùng màu chữ hiện tại.
+\begin{vidu}
+\fasteyebrow{Chuyên mục khoa học}
+\fastfontHThree{Ánh sáng là sóng hay hạt?}
+
+\fasteyebrow[fastRose]{Tin nóng}
+\fastfontHFour{Ra mắt phiên bản mới}
+\end{vidu}
+
+\lenh{fastlead}{\{<đoạn văn>\}}
+Đoạn dẫn nhập ở đầu bài, cỡ 12,5 pt, có khoảng trống trước và sau. Khác \verb|\fastfontLead| ở cỡ chữ nhỏ hơn một chút và khoảng cách phía sau rộng hơn.
+\begin{vidu}
+\fastlead{Mỗi năm hàng triệu giờ bị mất
+vì chờ biên dịch tài liệu.}
+Phần thân bài bắt đầu ở đây.
+\end{vidu}
+
+\lenh{fastdropcap}{[<màu>]\{<chữ cái>\}\{<phần còn lại của từ>\}}
+Chữ cái đầu đoạn phóng lớn chiếm hai dòng, kiểu sách và tạp chí. Tham số thứ hai là phần tiếp theo của từ đầu tiên, in chữ hoa nhỏ.
+\begin{vidu}
+\fastdropcap[fastIndigo]{N}{gày xưa}, có
+một cậu bé thích đếm sao. Mỗi đêm cậu
+đếm thêm một ngôi và ghi vào sổ, cho
+đến khi cuốn sổ dày hơn cả cuốn từ điển.
+\end{vidu}
+
+\lenh{fastpullquote}{\{<trích dẫn>\}\{<tác giả>\}}
+Trích dẫn nổi bật giữa trang: chữ nghiêng, kẻ ngang trên dưới, tác giả căn phải. Để trống tham số thứ hai nếu không ghi tác giả.
+\begin{vidu}
+\fastpullquote{Đơn giản là đỉnh cao
+của sự tinh tế.}{Leonardo da Vinci}
+\end{vidu}
+
+\begin{vidu}
+\fastpullquote{Trích dẫn không ghi tác giả.}{}
+\end{vidu}

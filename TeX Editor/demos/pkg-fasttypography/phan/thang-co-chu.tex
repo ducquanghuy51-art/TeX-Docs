@@ -1,0 +1,92 @@
+\section{Thang cỡ chữ}
+
+Thang theo tỷ lệ \emph{Major Third} (khoảng 1,25 lần giữa hai bậc liền kề), mỗi bậc kèm khoảng cách dòng cố định để văn bản luôn thẳng hàng.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Bậc} & \textbf{Cỡ / dòng} & \textbf{Lệnh} \\
+\midrule
+Chú thích & 8 / 11 pt & \verb|\fastfontCaption|, \verb|\fastsizeCaption| \\
+Chú thích cuối trang & 9 / 12 pt & \verb|\fastfontFootnote|, \verb|\fastsizeFootnote| \\
+Thân bài & 10,5 / 15 pt & \verb|\fastfontBody|, \verb|\fastsizeBody| \\
+Đoạn dẫn & 13 / 18 pt & \verb|\fastfontLead|, \verb|\fastsizeLead| \\
+Tiêu đề 4 & 14 / 19 pt & \verb|\fastfontHFour| \\
+Tiêu đề 3 & 16 / 22 pt & \verb|\fastfontHThree| \\
+Tiêu đề 2 & 20 / 26 pt & \verb|\fastfontHTwo| \\
+Tiêu đề 1 & 25 / 32 pt & \verb|\fastfontHOne| \\
+Trưng bày & 32 / 40 pt & \verb|\fastfontDisplay| \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Cỡ chữ văn bản}
+
+\lenh{fastfontCaption}{\{<văn bản>\} \quad \textbackslash fastsizeCaption}
+Chú thích hình, nguồn số liệu, ghi chú phụ.
+\begin{vidu}
+\fastfontCaption{Hình 1. Nguồn: Tổng cục
+Thống kê, 2026.}
+\end{vidu}
+
+\lenh{fastfontFootnote}{\{<văn bản>\} \quad \textbackslash fastsizeFootnote}
+Trích dẫn, chú thích cuối trang, ghi chú bên lề.
+\begin{vidu}
+\fastfontFootnote{[1] D. E. Knuth,
+The TeXbook, 1986.}
+\end{vidu}
+
+\lenh{fastfontBody}{\{<văn bản>\} \quad \textbackslash fastsizeBody}
+Cỡ thân bài dễ đọc trên màn hình và giấy in.
+\begin{vidu}
+\fastfontBody{Đoạn thân bài với dòng
+thoáng 15 pt, đọc lâu không mỏi mắt.}
+\end{vidu}
+
+\lenh{fastfontLead}{\{<văn bản>\} \quad \textbackslash fastsizeLead}
+Đoạn mở đầu, tóm tắt. Lệnh \verb|\fastfontLead| tự thêm khoảng trống trước và sau đoạn.
+\begin{vidu}
+\fastfontLead{Tóm tắt ngắn gọn ý chính
+của chương.}
+Đoạn tiếp theo trở lại cỡ thường.
+\end{vidu}
+
+\subsection{Tiêu đề}
+
+Các lệnh tiêu đề in chữ đậm, tự xuống dòng và thêm khoảng cách trên dưới. Chúng không đánh số và không vào mục lục; dùng cho bìa, trang giới thiệu, thẻ nội dung.
+
+\lenh{fastfontHFour}{\{<tiêu đề>\} \quad bí danh \textbackslash fastfontHIV}
+\begin{vidu}
+\fastfontHFour{Tiêu đề bậc 4}
+Nội dung bên dưới.
+\end{vidu}
+
+\lenh{fastfontHThree}{\{<tiêu đề>\} \quad bí danh \textbackslash fastfontHIII}
+\begin{vidu}
+\fastfontHThree{Tiêu đề bậc 3}
+Nội dung bên dưới.
+\end{vidu}
+
+\lenh{fastfontHTwo}{\{<tiêu đề>\} \quad bí danh \textbackslash fastfontHII}
+\begin{vidu}
+\fastfontHTwo{Tiêu đề bậc 2}
+Nội dung bên dưới.
+\end{vidu}
+
+\lenh{fastfontHOne}{\{<tiêu đề>\} \quad bí danh \textbackslash fastfontHI, \textbackslash fastfontH}
+\begin{vidu}
+\fastfontHOne{Tiêu đề 1}
+Nội dung bên dưới.
+\end{vidu}
+
+\lenh{fastfontDisplay}{\{<tiêu đề>\}}
+Cỡ lớn nhất, cho trang bìa và áp phích.
+\begin{vidu}
+\fastfontDisplay{Bìa}
+\end{vidu}
+
+\textbf{Bí danh.} \verb|\fastfontHIV|, \verb|\fastfontHIII|, \verb|\fastfontHII|, \verb|\fastfontHI| và \verb|\fastfontH| hoàn toàn giống các lệnh tương ứng; chọn kiểu viết bạn thấy dễ nhớ.
+
+\begin{vidu}
+\fastfontHII{Viết bằng bí danh}
+\end{vidu}

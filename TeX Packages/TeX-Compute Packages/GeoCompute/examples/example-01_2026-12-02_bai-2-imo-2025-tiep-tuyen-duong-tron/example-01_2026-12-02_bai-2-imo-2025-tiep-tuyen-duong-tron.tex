@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+
+\IfFileExists{tc-example.sty}{%
+  \usepackage{tc-example}%
+}{%
+  \IfFileExists{../common/tc-example.sty}{%
+    \usepackage{../common/tc-example}%
+  }{%
+    \usepackage{examples/common/tc-example}%
+  }%
+}
+
+\tcSetAccent{1F4E5F}
+
+\usepackage[all]{fastgeo}
+
+\begin{document}
+
+% [THÀNH PHẦN 1] Tiêu đề & Khung Metadata bài toán
+\tcExampleHeader
+  {GeoCompute (\texttt{fastgeo}) --- Ví dụ 01}
+  {Bài 2 IMO 2025: Đường thẳng qua trực tâm tiếp xúc ngoại tiếp $\triangle BEF$}
+  {Dựng hình phẳng tổng hợp cho cấu hình Bài 2 IMO 2025, vẽ sơ đồ hình học theo chuẩn \texttt{sgk-vietnam}, trích xuất tọa độ động qua \texttt{\textbackslash GeoVal} và kiểm chứng tự động tính tiếp xúc bằng \texttt{\textbackslash GeoAssertTangent}.}
+
+\tcMetadata{
+  pkg      = {GeoCompute (\texttt{fastgeo})},
+  category = {Exam / Competition Problem (IMO 2025 --- Problem 2)},
+  source   = {International Mathematical Olympiad (IMO) 2025, Sunshine Coast (Australia), Problem 2 (tác giả: Trần Quang Hùng, Việt Nam)},
+  commands = {\texttt{\textbackslash GeoPoint}, \texttt{\textbackslash GeoCircle}, \texttt{\textbackslash GeoSolve}, \texttt{\textbackslash GeoCircumcenterFromPoints}, \texttt{\textbackslash GeoOrthocenter}, \texttt{\textbackslash GeoAssertTangent}, \texttt{\textbackslash GeoDraw*}},
+  engines  = {pdflatex, xelatex, lualatex},
+}
+
+% [THÀNH PHẦN 2] Đề bài chuẩn
+\begin{tcProblem}[IMO 2025 --- Bài 2]
+Cho hai đường tròn $\Omega$ và $\Gamma$ có tâm lần lượt là $M$ và $N$, sao cho bán kính của $\Omega$ nhỏ hơn bán kính của $\Gamma$. Giả sử $\Omega$ và $\Gamma$ cắt nhau tại hai điểm phân biệt $A$ và $B$. Đường thẳng $MN$ cắt $\Omega$ tại $C$ và cắt $\Gamma$ tại $D$ sao cho bốn điểm $C, M, N, D$ nằm trên đường thẳng $MN$ theo đúng thứ tự đó.
+
+Gọi $P$ là tâm đường tròn ngoại tiếp tam giác $ACD$. Đường thẳng $AP$ cắt lại $\Omega$ tại $E \neq A$ và cắt lại $\Gamma$ tại $F \neq A$. Gọi $H$ là trực tâm tam giác $PMN$.
+
+Chứng minh rằng đường thẳng đi qua $H$ và song song với $AP$ tiếp xúc với đường tròn ngoại tiếp tam giác $BEF$.
+\end{tcProblem}
+
+% [THÀNH PHẦN 3] Kết quả trực quan & Lời giải/Kiểm chứng tự động
+\begin{tcSolution}
+% Dựng cấu hình cụ thể: M(-1.6, 0), r_Omega = 2.4; N(1.4, 0), r_Gamma = 3.2
+\GeoPoint{id=M, pos={-1.6, 0}}
+\GeoPoint{id=N, pos={1.4, 0}}
+\GeoCircle{id=Omega, center=M, radius=2.4}
+\GeoCircle{id=Gamma, center=N, radius=3.2}
+
+\GeoSolve{type=circle-circle-intersect, circle1=Omega, circle2=Gamma, intersections={A, B}}
+\GeoLine{id=lMN, through={M, N}}
+\GeoSolve{type=line-circle-intersect, line=lMN, circle=Omega, intersections={C, Cin}}
+\GeoSolve{type=line-circle-intersect, line=lMN, circle=Gamma, intersections={Din, D}}
+
+\GeoCircumcenterFromPoints{id=P, of={A, C, D}}
+\GeoLine{id=lAP, through={A, P}}
+\GeoSolve{type=line-circle-other-intersect, line=lAP, circle=Omega, other-than=A, id=E}
+\GeoSolve{type=line-circle-other-intersect, line=lAP, circle=Gamma, other-than=A, id=F}
+
+\GeoOrthocenter{id=H, of={P, M, N}}
+\GeoLine{id=lH, point=H, parallel-to=lAP}
+\GeoCircle{id=wBEF, through={B, E, F}}
+
+\GeoAssertTangent[print=false, status-out=tanStatus, error-out=tanErr]{lH, wBEF}
+
+\textbf{1. Hình vẽ mô phỏng cấu hình IMO 2025:}
+\begin{center}
+  \begin{tikzpicture}[scale=0.72]
+    \GeoTheme{sgk-vietnam}
+    % Hai đường tròn gốc Omega, Gamma và đường tròn ngoại tiếp (BEF)
+    \GeoDrawCircle[role=primary]{Omega, Gamma}
+    \GeoDrawCircle[role=secondary, thick]{wBEF}
+    % Các đường thẳng trục tâm, cát tuyến AP và tiếp tuyến l qua H
+    \GeoDrawLine[role=auxiliary, dashed, length=9.6]{lMN}
+    \GeoDrawLine[role=auxiliary, length=7.5]{lAP}
+    \GeoDrawLine[role=highlight, very thick, length=6.5]{lH}
+    % Các đoạn nối tam giác PMN và BEF
+    \GeoDrawSegment[role=auxiliary, dotted]{P,M, P,N, B,E, B,F}
+    % Điểm và nhãn (auto-avoid chống chồng lấn)
+    \GeoDrawPoint{M, N, A, B, C, D, P, E, F, H}
+    \GeoDrawLabel[mode=auto, auto-avoid=true, halo=true]{A, B, C, D, M, N, P, E, F, H}
+  \end{tikzpicture}
+\end{center}
+
+\textbf{2. Tọa độ các điểm dựng được (trích xuất tự động từ \texttt{fastgeo}):}
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+  \toprule
+  \textbf{Điểm} & \textbf{Hoành độ $x$} & \textbf{Tung độ $y$} & \textbf{Điểm} & \textbf{Hoành độ $x$} & \textbf{Tung độ $y$} \\
+  \midrule
+  $A$ & \GeoPrint[precision=4]{A.x} & \GeoPrint[precision=4]{A.y} & $P$ & \GeoPrint[precision=4]{P.x} & \GeoPrint[precision=4]{P.y} \\
+  $B$ & \GeoPrint[precision=4]{B.x} & \GeoPrint[precision=4]{B.y} & $E$ & \GeoPrint[precision=4]{E.x} & \GeoPrint[precision=4]{E.y} \\
+  $C$ & \GeoPrint[precision=4]{C.x} & \GeoPrint[precision=4]{C.y} & $F$ & \GeoPrint[precision=4]{F.x} & \GeoPrint[precision=4]{F.y} \\
+  $D$ & \GeoPrint[precision=4]{D.x} & \GeoPrint[precision=4]{D.y} & $H$ & \GeoPrint[precision=4]{H.x} & \GeoPrint[precision=4]{H.y} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{3. Tóm tắt ý tưởng chứng minh \& Kiểm chứng số trị:}
+\begin{itemize}
+  \item Gọi $P$ là tâm $(ACD)$, do $C, M, N, D$ thẳng hàng nên hình chiếu của $P$ lên $CD$ là trung điểm $CD$; đồng thời hai đường tròn $\Omega(M)$ và $\Gamma(N)$ có dây chung $AB \perp MN$.
+  \item Phép vị tự tâm $A$ (hoặc biến đổi góc định hướng kết hợp đường tròn $(BEF)$ và trực tâm $H$ của $\triangle PMN$) cho thấy trung điểm cung hoặc tâm $(BEF)$ có khoảng cách tới đường thẳng qua $H$ song song $AP$ bằng đúng bán kính $R_{BEF} \approx \GeoPrint[precision=4]{wBEF.r}$.
+  \item Kiểm chứng hình học giải tích trực tiếp bằng \texttt{\textbackslash GeoAssertTangent\{lH, wBEF\}} xác nhận đường thẳng $\ell$ qua $H$ song song $AP$ tiếp xúc với $(BEF)$:
+\end{itemize}
+\medskip
+
+\tcResultBadge{\texttt{\textbackslash GeoAssertTangent\{lH,wBEF\}}}{\textbf{\tanStatus} (tâm $(\GeoPrint[precision=4]{wBEF.cx}; \GeoPrint[precision=4]{wBEF.cy})$, $R = \GeoPrint[precision=4]{wBEF.r}$)}
+\end{tcSolution}
+
+% [THÀNH PHẦN 4] Mã nguồn sử dụng gói
+\begin{tcCodeListing}[4.~Mã nguồn Sử dụng Gói (chuẩn \texttt{design-013})]
+% 1. Khai bao hai duong tron Omega(M) va Gamma(N) voi r_Omega < r_Gamma
+\GeoPoint{id=M, pos={-1.6, 0}}
+\GeoPoint{id=N, pos={1.4, 0}}
+\GeoCircle{id=Omega, center=M, radius=2.4}
+\GeoCircle{id=Gamma, center=N, radius=3.2}
+
+% 2. Dung giao diem A, B va C, D tren duong thang MN theo thu tu C, M, N, D
+\GeoSolve{type=circle-circle-intersect, circle1=Omega, circle2=Gamma, intersections={A, B}}
+\GeoLine{id=lMN, through={M, N}}
+\GeoSolve{type=line-circle-intersect, line=lMN, circle=Omega, intersections={C, Cin}}
+\GeoSolve{type=line-circle-intersect, line=lMN, circle=Gamma, intersections={Din, D}}
+
+% 3. Tam ngoai tiep P(ACD), giao diem E, F va truc tam H(PMN)
+\GeoCircumcenterFromPoints{id=P, of={A, C, D}}
+\GeoLine{id=lAP, through={A, P}}
+\GeoSolve{type=line-circle-other-intersect, line=lAP, circle=Omega, other-than=A, id=E}
+\GeoSolve{type=line-circle-other-intersect, line=lAP, circle=Gamma, other-than=A, id=F}
+\GeoOrthocenter{id=H, of={P, M, N}}
+
+% 4. Duong thang lH qua H song song AP va duong tron ngoai tiep (BEF)
+\GeoLine{id=lH, point=H, parallel-to=lAP}
+\GeoCircle{id=wBEF, through={B, E, F}}
+\GeoAssertTangent[print=false, status-out=tanStatus]{lH, wBEF}
+\end{tcCodeListing}
+
+% [THÀNH PHẦN 5] Bảng các gói phụ trợ & Mục đích sử dụng
+\begin{tcPackages}
+  \tcPkgRow{tc-example}{Khuôn mẫu chuẩn trình bày 6 thành phần ví dụ (\texttt{design-014})}{Hạ tầng ví dụ chung}
+  \tcPkgRow{tikz}{Vẽ các đường tròn, đường thẳng, đoạn nối và nhãn điểm chống chồng lấn}{Driver vẽ của gói}
+  \tcPkgRow{amsmath, amssymb}{Định dạng công thức và ký hiệu hình học ($\Omega, \Gamma, \triangle$)}{Trình bày chuẩn}
+  \tcPkgRow{tcolorbox, booktabs}{Khung đề bài, lời giải, bảng tọa độ và khung mã nguồn}{Trình bày ví dụ}
+\end{tcPackages}
+
+% [THÀNH PHẦN 6] Đánh giá & Đề xuất tính năng mới cho gói
+\begin{tcFeedback}
+  \tcStrength{Gói \texttt{fastgeo} diễn đạt rất tự nhiên chuỗi dựng hình Olympic (IMO 2025 Bài 2) nhờ \texttt{circle-circle-intersect}, \texttt{line-circle-other-intersect} (\texttt{other-than=A}), \texttt{\textbackslash GeoCircumcenterFromPoints}, \texttt{\textbackslash GeoOrthocenter}, \texttt{parallel-to=} và kiểm chứng ngay kết luận bằng \texttt{\textbackslash GeoAssertTangent}.}
+  \tcFriction{Trong \texttt{line-circle-intersect}, thứ tự hai giao điểm phụ thuộc hướng vectơ chỉ phương của đường thẳng nên cần thử/chọn đúng điểm nằm về phía $C$ hay $D$ để bảo đảm thứ tự $C, M, N, D$; ngoài ra \texttt{\textbackslash GeoCircumcenterFromPoints} có tham số tùy chọn \texttt{radius=<id>} nhưng chưa tự tạo biến \texttt{fp} để dùng trực tiếp làm bán kính trong \texttt{\textbackslash GeoCircle} nên phải dùng \texttt{\textbackslash GeoCircle\{through=\{B,E,F\}\}}.}
+  \tcSuggestion{\textbackslash GeoSolve~(\texttt{line-circle-intersect})}{P2}{Bổ sung tùy chọn lọc vị trí tương đối như \texttt{away-from=<P>} hoặc \texttt{beyond=<P>} để chọn trực tiếp giao điểm nằm theo thứ tự $C, M, N, D$ mà không cần đặt tên biến trung gian \texttt{Cin}, \texttt{Din}.}
+\end{tcFeedback}
+
+\end{document}

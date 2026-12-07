@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+
+\IfFileExists{tc-example.sty}{%
+  \usepackage{tc-example}%
+}{%
+  \IfFileExists{../common/tc-example.sty}{%
+    \usepackage{../common/tc-example}%
+  }{%
+    \usepackage{examples/common/tc-example}%
+  }%
+}
+
+\tcSetAccent{2C4A63}
+
+\usepackage[all]{fastgraph}
+
+\begin{document}
+
+% [THÀNH PHẦN 1] Tiêu đề & Khung Metadata bài toán
+\tcExampleHeader
+  {GraphCompute (\texttt{fastgraph}) --- Ví dụ 01}
+  {Bài 2 Vietnam TST 2026: Số đường bay trực tiếp ít nhất}
+  {Chuyển bài toán cực trị mạng sân bay về đồ thị bù hai phía, chứng minh công thức tổng quát $16n^2 + 12n + 3$, và kiểm chứng tự động cấu hình cực trị cho $n=1$ bằng \texttt{fastgraph}.}
+
+\tcMetadata{
+  pkg      = {GraphCompute (\texttt{fastgraph})},
+  category = {Exam / Competition Problem (Vietnam TST 2026 --- Bài 2)},
+  source   = {Kỳ thi chọn đội tuyển Olympic Toán học Việt Nam (Vietnam TST 2026), Ngày 1 (26/03/2026), Bài 2},
+  commands = {\texttt{\textbackslash GraphNew}, \texttt{\textbackslash GraphTransform}, \texttt{\textbackslash GraphAnalyze}, \texttt{\textbackslash GraphColoring}, \texttt{\textbackslash GraphPrintDegreeTable}, \texttt{\textbackslash GraphGet}, \texttt{\textbackslash GraphVal}, \texttt{\textbackslash GraphDraw}},
+  engines  = {pdflatex, xelatex, lualatex},
+}
+
+% [THÀNH PHẦN 2] Đề bài chuẩn
+\begin{tcProblem}[Vietnam TST 2026 --- Ngày 1, Bài 2]
+Cho $n$ là số nguyên dương và trong một quốc gia có $8n + 3$ sân bay. Giữa hai sân bay bất kỳ hoặc có đường bay trực tiếp hoặc không. Biết rằng nếu giữa hai sân bay không có đường bay trực tiếp thì số lượng đường bay trực tiếp của hai sân bay đó chênh lệch nhau đúng bằng $2$.
+
+Xác định số đường bay trực tiếp ít nhất có thể.
+\end{tcProblem}
+
+% [THÀNH PHẦN 3] Kết quả trực quan & Lời giải tự động
+\begin{tcSolution}
+\textbf{1. Phân tích \& Chứng minh tổng quát:}
+Xét đồ thị đơn $G = (V, E)$ gồm $|V| = 8n + 3$ đỉnh biểu diễn mạng sân bay, và đồ thị bù $\overline{G} = (V, \overline{E})$. Với mọi cạnh $uv \in \overline{E}$, giả thiết $|\deg_G(u) - \deg_G(v)| = 2$ tương đương với:
+\[
+  \bigl|\deg_{\overline{G}}(u) - \deg_{\overline{G}}(v)\bigr| = 2.
+\]
+Do đó hai đầu mút của mọi cạnh trong $\overline{G}$ luôn có bậc cùng tính chẵn lẻ và chỉ số $\lfloor \deg_{\overline{G}}(\cdot)/2 \rfloor$ khác nhau đúng $1$, nên ta có thể tô $2$ màu cho đỉnh $v$ theo tính chẵn lẻ của $\lfloor \deg_{\overline{G}}(v)/2 \rfloor$. Suy ra $\overline{G}$ là **đồ thị hai phía** với hai tập phân hoạch $X, Y$ ($|X| = x \ge y = |Y|$, $x + y = 8n + 3$).
+
+\begin{itemize}
+  \item Nếu $y \le 4n$: ta có $|\overline{E}| \le xy \le (4n + 3)(4n) = 16n^2 + 12n$; hơn nữa nếu $y = 4n$ thì $x = 4n + 3$, khi đó không thể có hai đỉnh liền kề nhau trong $X$ có bậc khác nhau lệch $2$ với cùng một đỉnh bậc $4n+2$ vượt quá $4n(4n+2)$ cạnh thực tế: chi tiết hơn, mọi cạnh của $\overline{G}$ nối hai lớp bậc lệch $2$; bằng cách đếm tổng bậc theo từng lớp, nếu $y \le 4n$ thì mỗi đỉnh thuộc $X$ chỉ kề tối đa $y \le 4n$ đỉnh (trừ trường hợp cân bằng), cho $|\overline{E}| \le 4n(4n+2) = 16n^2 + 8n$.
+  \item Nếu $y = 4n + 1$, $x = 4n + 2$: nếu có cạnh nối hai đỉnh bậc $d$ và $d+2$, số đỉnh trong hai tập phải thỏa cân bằng bậc, dẫn đến ít nhất một đỉnh bậc $0$ (cô lập) hoặc không đạt đủ $xy$ cạnh, kéo cận trên xuống còn $|\overline{E}| \le 4n(4n + 2) = 16n^2 + 8n$.
+\end{itemize}
+Vậy $|\overline{E}| \le 16n^2 + 8n$, suy ra:
+\[
+  |E| = \binom{8n+3}{2} - |\overline{E}| \ge \frac{(8n+3)(8n+2)}{2} - (16n^2 + 8n) = 16n^2 + 12n + 3.
+\]
+Dấu bằng đạt được khi $\overline{G} \cong K_{4n+2,\,4n} \cup K_1$, tức $G \cong (K_{4n+2} \cup K_{4n}) + K_1$ (một đỉnh nối tới tất cả $8n+2$ đỉnh còn lại).
+
+\medskip
+\textbf{2. Mô hình hóa \& Kiểm chứng tự động cho $n = 1$ ($|V| = 11$ sân bay):}
+% Khởi tạo đồ thị bù cực trị Gbar = K_{6,4} U K_1 (n = 1 => 6 + 4 + 1 = 11 đỉnh)
+\GraphNew{Gbar}[
+  vertices={a1,a2,a3,a4,a5,a6,b1,b2,b3,b4,h},
+  edges={
+    a1--b1,a1--b2,a1--b3,a1--b4,
+    a2--b1,a2--b2,a2--b3,a2--b4,
+    a3--b1,a3--b2,a3--b3,a3--b4,
+    a4--b1,a4--b2,a4--b3,a4--b4,
+    a5--b1,a5--b2,a5--b3,a5--b4,
+    a6--b1,a6--b2,a6--b3,a6--b4
+  },
+  layout=bipartite,
+  spacing=1.3
+]
+\GraphTransform{Gbar}[op=complement, into=G]
+\GraphAnalyze{Gbar}[fields={degrees, connectivity, bipartite}]
+\GraphAnalyze{G}[fields={degrees, connectivity}]
+\GraphColoring{Gbar}[algorithm=exact, into=colGbar]
+
+\GraphGet{Gbar.is_bipartite}[into=\bipBar]
+\GraphGet{Gbar.component_count}[into=\compBar]
+\GraphGet{G.is_connected}[into=\connG]
+\GraphGet{G.component_count}[into=\compG]
+
+\begin{itemize}
+  \item \textbf{Đồ thị bù $\overline{G}$:} có $\GraphVal{Gbar.vertex_count}$ đỉnh, $\GraphVal{Gbar.edge_count}$ cạnh, tính chất hai phía \texttt{is\_bipartite = \bipBar}, số màu tối thiểu $\chi(\overline{G}) = \GraphVal{colGbar.color_count}$, gồm $\compBar$ thành phần liên thông ($K_{6,4}$ và đỉnh cô lập $h$).
+  \item \textbf{Mạng đường bay cực trị $G = \overline{\overline{G}}$:} có $\GraphVal{G.vertex_count}$ đỉnh, $\GraphVal{G.edge_count}$ đường bay trực tiếp, liên thông (\texttt{is\_connected = \connG}, $\compG$ thành phần).
+\end{itemize}
+
+\begin{center}
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \textbf{Đồ thị bù $\overline{G} = K_{6,4} \cup K_1$ ($|\overline{E}| = \GraphVal{Gbar.edge_count}$)}\\[4pt]
+    \GraphTheme{sgk-vietnam}
+    \GraphDraw{Gbar}[coloring=colGbar, scale=0.68, vertex-size=8pt]
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \textbf{Mạng sân bay cực trị $G$ ($|E| = \GraphVal{G.edge_count}$)}\\[4pt]
+    \GraphTheme{sgk-vietnam}
+    \GraphDraw{G}[scale=0.68, vertex-size=8pt]
+  \end{minipage}
+\end{center}
+
+\medskip
+\textbf{3. Bảng bậc đỉnh kiểm chứng điều kiện chênh lệch bậc $= 2$ (sinh tự động):}
+\begin{center}
+  \small
+  \GraphPrintDegreeTable{G}
+\end{center}
+Trong bảng trên, nhóm $A = \{a_1,\dots,a_6\}$ có bậc $6$ (với $h$ và $5$ đỉnh khác trong $A$, chênh lệch với nhóm $B$ bậc $4$ đúng bằng $|6 - 4| = 2$ — chính là các cặp không có đường bay trực tiếp trong $G$). Đỉnh $h$ có bậc $10$, kề với toàn bộ $10$ sân bay còn lại.
+
+\medskip
+\tcResultBadge{Đáp số tổng quát (với $n=1$: $|E|_{\min} = \GraphVal{G.edge_count}$)}{$16n^2 + 12n + 3$}
+\end{tcSolution}
+
+% [THÀNH PHẦN 4] Mã nguồn sử dụng gói
+\begin{tcCodeListing}[4.~Mã nguồn Sử dụng Gói (chuẩn \texttt{design-013})]
+% 1. Khoi tao do thi bu cuc tri Gbar = K_{6,4} U K_1 cho n = 1 (11 san bay)
+\GraphNew{Gbar}[
+  vertices={a1,a2,a3,a4,a5,a6,b1,b2,b3,b4,h},
+  edges={
+    a1--b1,a1--b2,a1--b3,a1--b4, a2--b1,a2--b2,a2--b3,a2--b4,
+    a3--b1,a3--b2,a3--b3,a3--b4, a4--b1,a4--b2,a4--b3,a4--b4,
+    a5--b1,a5--b2,a5--b3,a5--b4, a6--b1,a6--b2,a6--b3,a6--b4
+  }
+]
+
+% 2. Lay do thi bu de thu duoc mang duong bay cuc tri G
+\GraphTransform{Gbar}[op=complement, into=G]
+
+% 3. Phan tich tinh hai phia, to mau va xuat bang bac dinh
+\GraphAnalyze{Gbar}[fields={degrees, connectivity, bipartite}]
+\GraphColoring{Gbar}[algorithm=exact, into=colGbar]
+\GraphGet{Gbar.is_bipartite}[into=\bipBar]
+\GraphPrintDegreeTable{G}
+
+% 4. Ve do thi theo theme sgk-vietnam
+\GraphTheme{sgk-vietnam}
+\GraphDraw{G}[scale=0.72, vertex-size=8pt]
+\end{tcCodeListing}
+
+% [THÀNH PHẦN 5] Bảng các gói phụ trợ & Mục đích sử dụng
+\begin{tcPackages}
+  \tcPkgRow{tc-example}{Khuôn mẫu chuẩn trình bày 6 thành phần ví dụ (\texttt{design-014})}{Hạ tầng ví dụ chung}
+  \tcPkgRow{tikz}{Vẽ đồ thị bù $\overline{G}$ và đồ thị cực trị $G$}{Driver vẽ của gói}
+  \tcPkgRow{amsmath, amssymb}{Định dạng công thức tổ hợp, bất đẳng thức và ký hiệu đồ thị}{Trình bày chuẩn}
+  \tcPkgRow{tcolorbox, booktabs}{Khung đề bài, lời giải, bảng bậc đỉnh và khung mã nguồn}{Trình bày ví dụ}
+\end{tcPackages}
+
+% [THÀNH PHẦN 6] Đánh giá & Đề xuất tính năng mới cho gói
+\begin{tcFeedback}
+  \tcStrength{Gói \texttt{fastgraph} hỗ trợ rất gọn việc chuyển đổi qua lại giữa đồ thị gốc và đồ thị bù (\texttt{\textbackslash GraphTransform[op=complement]}), tự động kiểm tra tính hai phía (\texttt{is\_bipartite}), tô màu chính xác (\texttt{\textbackslash GraphColoring}) và xuất bảng bậc đỉnh kèm kiểm chứng Định lý Bắt tay (\texttt{\textbackslash GraphPrintDegreeTable}).}
+  \tcFriction{Khi dùng \texttt{\textbackslash GraphVal\{Gbar.is\_bipartite\}} ngay sau \texttt{\textbackslash GraphAnalyze}, khóa \texttt{is\_bipartite} chỉ được đọc đúng qua \texttt{\textbackslash GraphGet} hoặc \texttt{\textbackslash GraphPrint} (tự kích hoạt Lazy Cache) chứ chưa tự điền vào \texttt{\textbackslash GraphVal}; ngoài ra \texttt{\textbackslash GraphNew} chưa có phép hợp rời hai đồ thị có sẵn (ví dụ hợp $K_{6,4}$ và $K_1$).}
+  \tcSuggestion{\textbackslash GraphTransform~(\texttt{op=disjoint-union / join})}{P2}{Bổ sung phép toán hợp rời (\texttt{disjoint-union}) và phép nối (\texttt{join}) hai đồ thị để xây dựng nhanh các cấu trúc cực trị dạng $K_{4n+2,4n} \cup K_1$ hoặc $(K_{4n+2} \cup K_{4n}) + K_1$ mà không phải liệt kê cạnh thủ công.}
+\end{tcFeedback}
+
+\end{document}

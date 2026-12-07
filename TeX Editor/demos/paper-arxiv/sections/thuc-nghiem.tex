@@ -1,0 +1,43 @@
+\section{Thực nghiệm}
+
+\subsection{Ước lượng tham số}
+
+Chúng tôi đo 120 tài liệu thuộc ba nhóm và ước lượng tham số của \eqref{eq:model} bằng bình phương tối thiểu.
+
+\begin{table}[!htb]
+\centering
+\caption{Tham số ước lượng cho pdf\LaTeX{} (ms).}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Nhóm} & $\alpha$ & $\beta$ & $\gamma$ & \textbf{Sai số} \\
+\midrule
+Bài báo & 180 & 41 & 19 & $6{,}1\%$ \\
+Luận văn & 175 & 38 & 22 & $7{,}9\%$ \\
+Giáo trình & 182 & 44 & 25 & $8{,}3\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tỷ lệ tăng tốc theo độ dài}
+
+\begin{center}
+\begin{tikzpicture}[x=0.032cm, y=0.55cm, font=\small]
+  \draw[->] (0,0) -- (310,0) node[right] {$n$ (trang)};
+  \draw[->] (0,0) -- (0,8.5) node[above] {$S(n)$};
+  \foreach \x in {0,100,200,300} \draw (\x,0.1) -- (\x,-0.1) node[below] {\x};
+  \foreach \y in {1,4,7} \draw (2,\y) -- (-2,\y) node[left] {\y};
+  % S(n) = (180 + 41*30 + 19n) / (25 + 19n)
+  \draw[very thick, color=themePrimary] plot[smooth] coordinates {(10,7.44) (20,4.42) (40,2.76) (80,1.90) (150,1.48) (300,1.24)};
+  \draw[dashed, color=themeAccent] (0,1) -- (300,1);
+  \node[color=themePrimary, anchor=west] at (60,4.6) {pdf\LaTeX{}, $p = 30$ gói};
+\end{tikzpicture}
+\end{center}
+
+Đường cong khớp với Mệnh đề~1: tăng tốc rất lớn với vài trang đầu, rồi giảm dần về $1$. Với tài liệu trên 200 trang, lợi ích của bộ đệm định dạng chỉ còn khoảng $30\%$.
+
+\section{Kết luận}
+
+Mô hình tuyến tính ba tham số đủ chính xác để quyết định khi nào nên chuyển từ biên dịch toàn bộ sang biên dịch cục bộ. Hướng nghiên cứu tiếp theo là kết hợp với chỉ mục SyncTeX~\cite{laurens} để chọn tự động khối cần biên dịch.
+
+\section*{Lời cảm ơn}
+Các tác giả cảm ơn những người đóng góp bộ tài liệu thử nghiệm.

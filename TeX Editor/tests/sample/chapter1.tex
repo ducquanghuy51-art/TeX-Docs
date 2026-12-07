@@ -1,0 +1,26 @@
+\chapter{Overview and Precompilation Speed}
+
+\section{Format Dumping (.fmt) Architecture}
+FastTeX wraps the local TeX Live compiler to accelerate compilation via automatic preamble format dumping and workspace shadowing.
+Heavy packages such as \texttt{tikz} and \texttt{tcolorbox} load in under 15ms directly from precompiled memory!
+
+\begin{equation}
+\label{eq:euler}
+e^{i\pi} + 1 = 0
+\end{equation}
+
+\section{Cauchy Integral Theorem}
+Let $f(z)$ be holomorphic in a simply connected domain $D$. Then:
+\begin{equation}
+f(a) = \frac{1}{2\pi i} \oint_\gamma \frac{f(z)}{z - a} \differential z
+\end{equation}
+
+\section{FastTeX Builtin Color System}
+Tài liệu này sử dụng gói màu riêng \fastbadge[fastIndigo]{fastcolors.sty} được tự động phân giải qua đường dẫn \fastcode{TEXINPUTS} toàn cục.
+
+Ví dụ các màu sắc và macro tiện lợi:
+\begin{itemize}
+  \item Màu sắc thương hiệu: \tcblue{fastBlue}, \tcindigo{fastIndigo}, \tcnord{nordFrostBlue}.
+  \item Màu học thuật \& xuất bản: \tcnavy{mathNavy}, \tccrimson{mathCrimson}.
+  \item Macro tô sáng và nhãn: \fastbadge[fastEmerald]{Thành công}, \fasthighlight[fastAmber]{Dữ liệu quan trọng cần lưu ý}, \fasttag[fastRose]{Phiên bản 1.0}.
+\end{itemize}

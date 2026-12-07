@@ -1,0 +1,67 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TeX Docs: Sync Packages to FastTeX",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/sync-packages.ps1"],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "TeX Docs: Sync Packages (Dry Run)",
+      "type": "shell",
+      "command": "node",
+      "args": ["${workspaceFolder}/scripts/sync-packages.mjs", "--dry-run"],
+      "problemMatcher": []
+    },
+    {
+      "label": "TeX Docs: Release Sync (Gate + Unpack + Sync Builtin)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "release-sync"],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "TeX Docs: Test Demos (with Synced Packages)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "test-demos"],
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "TeX Docs: Verify All (Compute + Editor)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "verify-all"],
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "TeX Editor: Sync & Start Dev (Tauri)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "editor"],
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "TeX-Compute: Run Gate Checks (All)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "check-compute"],
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "TeX Docs: Git Status (All Repos)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "status"],
+      "problemMatcher": []
+    }
+  ]
+}

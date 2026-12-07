@@ -1,0 +1,40 @@
+\documentclass[twocolumn,10pt]{article}
+\usepackage[top=1.8cm,bottom=2.0cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{fastcolors}
+\usepackage[type=paper,style=ieee]{fasttheme}
+
+\title{\Large\bfseries Tăng Tốc Biên Dịch \LaTeX{} Thời Gian Thực \\ Bằng Bộ Đệm Định Dạng và Thư Mục Bóng}
+\author{
+  \textbf{Nguyễn Văn An}$^{1}$, \quad \textbf{Trần Thị Bích}$^{2}$ \\[0.5ex]
+  \small\textit{$^{1}$Viện Khoa học Dữ liệu, $^{2}$Khoa Công nghệ Thông tin} \\
+  \small\texttt{\{an.nv, bich.tt\}@example.edu.vn}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Độ trễ biên dịch là rào cản chính đối với việc soạn thảo tương tác tài liệu khoa học. Bài báo đề xuất kết hợp bộ đệm định dạng cho phần mở đầu với một thư mục bóng tách biệt khỏi dự án. Trên tập 40 tài liệu thực tế, thời gian phản hồi trung vị giảm từ $1{,}82$\,s xuống $0{,}41$\,s ở chế độ toàn bộ và $38$\,ms ở chế độ khối, trong khi PDF đầu ra giống hệt bản biên dịch thông thường.
+\end{abstract}
+
+\noindent\textbf{\textit{Từ khoá}} --- \LaTeX, biên dịch tăng dần, bộ đệm định dạng, SyncTeX.
+
+\input{sections/gioi-thieu}
+\input{sections/phuong-phap}
+\input{sections/ket-qua}
+
+\begin{thebibliography}{9}
+\bibitem{knuth} D.~E.~Knuth, \emph{The \TeX book}. Addison-Wesley, 1986.
+\bibitem{lamport} L.~Lamport, \emph{\LaTeX: A Document Preparation System}, 2nd~ed. Addison-Wesley, 1994.
+\bibitem{laurens} J.~Laurens, ``Direct and reverse synchronization with SyncTeX,'' \emph{TUGboat}, vol.~29, no.~3, 2008.
+\bibitem{mittelbach} F.~Mittelbach \emph{et al.}, \emph{The \LaTeX{} Companion}, 3rd~ed. Addison-Wesley, 2023.
+\end{thebibliography}
+
+\end{document}

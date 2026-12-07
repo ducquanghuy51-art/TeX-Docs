@@ -1,0 +1,78 @@
+\section{Đệm trong và nhịp dọc}
+
+\subsection{Đệm trong hộp}
+
+Khoảng cách giữa viền hộp và nội dung bên trong.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Độ dài} & \textbf{Giá trị} & \textbf{Dùng cho} \\
+\midrule
+\verb|\fastpadBadgeX| & \the\fastpadBadgeX & đệm ngang của nhãn nhỏ \\
+\verb|\fastpadBadgeY| & \the\fastpadBadgeY & đệm dọc của nhãn nhỏ \\
+\verb|\fastpadBoxCompact| & \the\fastpadBoxCompact & hộp ghi chú nhỏ \\
+\verb|\fastpadBoxRegular| & \the\fastpadBoxRegular & thẻ, hộp chuẩn \\
+\verb|\fastpadBoxRelaxed| & \the\fastpadBoxRelaxed & hộp lớn, khối nổi bật \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{vidu}
+\setlength{\fboxsep}{\fastpadBoxCompact}
+\fbox{Compact}
+\setlength{\fboxsep}{\fastpadBoxRegular}
+\fbox{Regular}
+\setlength{\fboxsep}{\fastpadBoxRelaxed}
+\fbox{Relaxed}
+\end{vidu}
+
+\begin{vidu}
+\begin{tcolorbox}[colback=white,
+    left=\fastpadBadgeX, right=\fastpadBadgeX,
+    top=\fastpadBadgeY, bottom=\fastpadBadgeY,
+    hbox, arc=\fastradiusSM]
+\small nhãn có đệm Badge
+\end{tcolorbox}
+\end{vidu}
+
+\subsection{Nhịp dọc của văn bản}
+
+Khoảng cách dọc giữa các đoạn, các mục danh sách và quanh tiêu đề.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Độ dài} & \textbf{Giá trị} & \textbf{Dùng cho} \\
+\midrule
+\verb|\fastflowParagraph| & \the\fastflowParagraph & giữa hai đoạn văn \\
+\verb|\fastflowListItem| & \the\fastflowListItem & giữa các mục danh sách \\
+\verb|\fastflowPreHeading| & \the\fastflowPreHeading & phía trên tiêu đề \\
+\verb|\fastflowPostHeading| & \the\fastflowPostHeading & phía dưới tiêu đề \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{vidu}
+\setlength{\parskip}{\fastflowParagraph}
+Đoạn thứ nhất.
+
+Đoạn thứ hai cách đoạn trên
+một khoảng Paragraph.
+\begin{itemize}\setlength{\itemsep}{\fastflowListItem}
+  \item Mục một
+  \item Mục hai
+\end{itemize}
+\end{vidu}
+
+\begin{vidu}
+\vspace{\fastflowPreHeading}
+{\large\bfseries Tiêu đề tự tạo}\par
+\vspace{\fastflowPostHeading}
+Nội dung ngay sau tiêu đề.
+\end{vidu}
+
+Với gói \texttt{titlesec}, đưa hai giá trị này vào \verb|\titlespacing*| để mọi tiêu đề trong tài liệu theo cùng một nhịp:
+\begin{Verbatim}[frame=single, fontsize=\small]
+\titlespacing*{\section}{0pt}{\fastflowPreHeading}{\fastflowPostHeading}
+\end{Verbatim}

@@ -1,0 +1,38 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[utf8]{vietnam}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}[Ligatures=TeX]
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{fastcolors}
+\usepackage[type=education,style=exam]{fasttheme}
+
+\begin{document}
+
+\fastExamHeader
+  {SỞ GIÁO DỤC VÀ ĐÀO TẠO TP. HỒ CHÍ MINH}
+  {TRƯỜNG THPT NGUYỄN THỊ MINH KHAI}
+  {ĐỀ KIỂM TRA CUỐI HỌC KỲ I}
+  {NĂM HỌC 2026 -- 2027}
+  {Môn: TOÁN --- Lớp 12}
+  {Thời gian làm bài: 90 phút (không kể thời gian phát đề)}
+
+\fastStudentInfo{12A1}{120458}{08}{101}
+
+\fastExamScoreBox[10]
+
+\input{de-thi/trac-nghiem}
+\input{de-thi/tu-luan}
+
+\ketthucdethi
+
+\newpage
+\input{dap-an}
+
+\end{document}

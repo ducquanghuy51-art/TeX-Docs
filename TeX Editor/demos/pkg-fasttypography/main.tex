@@ -1,0 +1,46 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=2cm,bottom=2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{fancyvrb}
+\usepackage[most]{tcolorbox}
+\usepackage{fastcolors}
+\usepackage{fasttypography}
+
+% --- Công cụ của tài liệu hướng dẫn ------------------------------------------
+% vidu: mã nguồn bên trái, kết quả bên phải; cả hai đọc từ cùng một tệp nên luôn khớp.
+\newcounter{vidu}
+\newenvironment{vidu}
+  {\stepcounter{vidu}\VerbatimOut{\jobname-vidu-\thevidu.tex}}
+  {\endVerbatimOut\viduhienthi}
+\newcommand{\viduhienthi}{%
+  \par\smallskip\noindent
+  \begin{tcolorbox}[sidebyside, lefthand ratio=0.5, colback=black!3, colbacklower=white,
+      colframe=black!20, boxrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=3pt, bottom=3pt]
+    \VerbatimInput[fontsize=\footnotesize]{\jobname-vidu-\thevidu.tex}
+  \tcblower
+    \input{\jobname-vidu-\thevidu.tex}
+  \end{tcolorbox}\par\smallskip}
+% lenh{tên}{tham số}: tiêu đề cho một lệnh của gói.
+\newcommand{\lenh}[2]{\par\bigskip\noindent{\ttfamily\bfseries\color{fastIndigo}\textbackslash #1}{\ttfamily\color{fastSlate}#2}\par\nopagebreak\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\fasteyebrow[fastIndigo]{Hướng dẫn sử dụng gói}
+\fastfontDisplay{fasttypography}
+\fastlead{Thang cỡ chữ chuẩn hoá, nhịp dòng và các tiện ích trình bày kiểu tạp chí cho tài liệu FastTeX.}
+
+\tableofcontents
+\bigskip
+
+\input{phan/bat-dau}
+\input{phan/thang-co-chu}
+\input{phan/nhip-dong}
+\input{phan/bao-chi}
+\input{phan/tien-ich}
+
+\end{document}

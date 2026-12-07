@@ -1,0 +1,70 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Tuyển tập Đề thi Olympic -- dự án mẫu cho gói olympiadbook v2.0
+%% Biên dịch bằng XeLaTeX; FastTeX tự chạy đủ số lượt cho mục lục và số trang.
+%% Mỗi đề thi nằm trong một tệp riêng ở thư mục de-thi/.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand\OBopts{}
+\documentclass[11pt,twoside,openright]{book}
+\usepackage[theme=navy,paper=17x24,binding=6mm,\OBopts]{olympiadbook}
+% Đổi theme: theme=crimson | emerald | monochrome ; khổ giấy: paper=b5 | a4
+
+\hypersetup{pdftitle={Tuyển tập Đề thi Olympic và Học sinh giỏi},pdfauthor={Ban biên soạn}}
+
+\booktitle{Tuyển tập Đề thi\\Olympic \& Học sinh giỏi}
+\bookshorttitle{Tuyển tập Đề thi Olympic \& Học sinh giỏi}
+\booksubtitle{Đề bài, hướng dẫn và lời giải chi tiết}
+\bookauthor{Ban biên soạn}
+\bookedition{Tập 1 -- Bản minh hoạ 2026 -- v2.0}
+\bookpublisher{Nhà xuất bản minh hoạ}
+
+% Thứ tự các chuyên đề trong Bảng tra cứu cuối sách
+\settopicorder{Đại số, Số học, Hình học, Tổ hợp}
+
+\begin{document}
+
+\frontmatter
+\makecover
+\maketitlepage
+
+\chapter*{Lời nói đầu}
+Cuốn sách này là bản minh hoạ phiên bản \textbf{v2.0 (Master Edition)} của gói \texttt{olympiadbook}.
+Mỗi đề thi ở Phần~1 được soạn \emph{cùng một chỗ} với hướng dẫn và lời giải của nó; khi biên dịch,
+toàn bộ hướng dẫn và lời giải được ghi \emph{nguyên văn} xuống các tệp phụ rồi nạp lại ở Phần~2, nên
+mọi môi trường nhạy cảm (\texttt{tikzpicture}, \texttt{tabular}, \texttt{align}, \texttt{cases},
+\texttt{verbatim}\ldots) đều an toàn. Mục lục cho biết đồng thời số trang của đề và của lời giải;
+cuối sách có \emph{Bảng thống kê cấu trúc các đề thi} và \emph{Bảng tra cứu theo chuyên đề}.
+
+\tableofcontents
+
+\mainmatter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\partdescription{Mỗi đề thi gồm các bài toán xếp theo thứ tự thi. Hướng dẫn và lời giải chi tiết
+của từng bài nằm ở Phần~2; trên mỗi bài có nút dẫn tới trang lời giải.}
+\part{Đề thi}
+
+\input{de-thi/de-1}
+
+\input{de-thi/de-2}
+
+\input{de-thi/de-3}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  PHẦN 2 (chỉ in khi mode=full)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\OBifanswers{%
+\partdescription{Toàn bộ hướng dẫn và lời giải dưới đây được tự động gom từ Phần~1 theo đúng thứ tự
+từng đề và từng bài; mỗi bài có nút quay lại trang đề.}
+\part{Hướng dẫn \& Lời giải}
+
+\printallanswers
+}{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  PHẦN TRA CỨU CUỐI SÁCH
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\backmatter
+\printexamstats
+\printtopicindex
+
+\end{document}

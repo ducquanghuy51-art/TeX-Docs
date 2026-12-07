@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Luận văn Thạc sĩ",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Bìa · lời cam đoan · mục lục · 3 chương · bảng · tài liệu tham khảo",
+  "pages": [7, 16],
+  "packages": ["fasttheme.sty", "fasttheme-paper-thesis.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

@@ -1,0 +1,250 @@
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T5]{fontenc}
+  \RequirePackage{lmodern}
+\else
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\IfFontExistsTF{DejaVu Serif}{\setmainfont{DejaVu Serif}}{}}
+  \IfFontExistsTF{Arial}
+    {\setsansfont{Arial}}
+    {\IfFontExistsTF{DejaVu Sans}{\setsansfont{DejaVu Sans}}{}}
+  \IfFontExistsTF{Consolas}
+    {\setmonofont{Consolas}[Scale=0.86]}
+    {\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.86]}{}}
+\fi
+
+\RequirePackage[a4paper,margin=1.8cm]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{backgrounds}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{listings,skins,breakable}
+\RequirePackage[draw]{fastseq}
+
+\ProvidesPackage{fs-example-showcase}[2026-11-22 v3.0.0 fastSeq Showcase Presentation Helper]
+
+% Handwriting font with Zero-Tofu Vietnamese fallback
+\ifPDFTeX
+  \newcommand{\fsHandFont}{\itshape}
+\else
+  \IfFontExistsTF{Patrick Hand}
+    {\newfontfamily\fsHandFont{Patrick Hand}}
+    {\IfFontExistsTF{Mali}
+      {\newfontfamily\fsHandFont{Mali}}
+      {\IfFontExistsTF{Playpen Sans}
+        {\newfontfamily\fsHandFont{Playpen Sans}}
+        {\newcommand{\fsHandFont}{\itshape}}}}
+\fi
+
+% Handwriting & Extended Style Colors
+\definecolor{fsPaperCream}{RGB}{254, 252, 243}
+\definecolor{fsPaperGrid}{RGB}{203, 213, 225}
+\definecolor{fsMarginRed}{RGB}{244, 114, 182}
+\definecolor{fsInkBlue}{RGB}{29, 78, 216}
+\definecolor{fsInkRed}{RGB}{220, 38, 38}
+\definecolor{fsHighlightYellow}{RGB}{254, 240, 138}
+\definecolor{fsParchmentBg}{RGB}{253, 246, 227}
+\definecolor{fsParchmentBorder}{RGB}{146, 64, 14}
+\definecolor{fsChalkWood}{RGB}{120, 53, 15}
+\definecolor{fsAcadCharcoal}{RGB}{31, 41, 55}
+\definecolor{fsAcadBurgundy}{RGB}{136, 19, 55}
+
+% Extended fastSeq TikZ Styles (Plan 003 Section 4)
+\SeqDefineTheme{handwriting-sketch}[sgk-vietnam]{
+  bg          = fsPaperCream,
+  sketch      = true,
+  point-size  = 2.1pt,
+  line-width  = 1.05pt,
+  point-style = {draw=fsInkBlue, fill=fsInkBlue},
+  limit-style = {draw=fsInkRed, dashed, line width=1.15pt},
+  bar-style   = {draw=fsInkBlue, fill=fsInkBlue!18}
+}
+
+\SeqDefineTheme{chalkboard-edu}[blueprint-dark]{
+  bg         = fgChalkBg,
+  dark-theme = true,
+  sketch     = true
+}
+
+\SeqDefineTheme{parchment-classic}[sgk-vietnam]{
+  bg          = fsParchmentBg,
+  point-style = {draw=brown!70!black, fill=brown!70!black},
+  limit-style = {draw=teal!70!black, dashed}
+}
+
+\SeqDefineTheme{infographic-vivid}[modern-color]{
+  bg     = fgBgLight
+}
+
+\SeqDefineTheme{academic-mono}[sgk-vietnam]{
+  bg          = white,
+  line-width  = 0.75pt,
+  point-style = {draw=fsAcadCharcoal, fill=fsAcadCharcoal},
+  limit-style = {draw=fsAcadBurgundy, dashed}
+}
+
+% Listings UTF-8 Vietnamese protection + 3-tier syntax highlighting
+\lstdefinestyle{fsCodeStyle}{
+  language=[LaTeX]TeX,
+  basicstyle=\footnotesize\ttfamily,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  commentstyle=\color{fgMuted}\itshape,
+  keywordstyle=\color{fgPrimary}\bfseries,
+  morekeywords={
+    SeqAP,SeqGP,SeqCheck,SeqRepeatDecimal,SeqFindIndex,SeqSum,
+    SeqFormula,SeqRecurrence,SeqDiff,SeqTransform,SeqLimit,SeqInduction,
+    FinSimple,FinCompound,FinSavings,FinLoan,FinAnnuity,FinCompare,
+    SeqVal,SeqPrint,SeqGet,SeqPrintTermsTable,SeqExplainProgression,
+    SeqExplainLimit,SeqPrintInduction,FinPrintSchedule,FinExplainPlan,
+    SeqBuildTrueFalse,SeqPrintTrueFalseItems,SeqFormatShortAnswer,
+    SeqTikzSet,SeqTikzDefineStyle,SeqTikzPlot,SeqTikzCobweb,
+    SeqTikzPartialSums,SeqTikzGeometric,FinTikzCashFlow,
+    FinTikzBreakdown,FinTikzCompare,SeqTikzExportCoords
+  },
+  emph={
+    theme,preset,bg,dark-theme,sketch,width,height,point-size,line-width,
+    point-style,limit-style,bar-style,count,from,limit,show-limit-line,
+    show-epsilon-band,connect-dots,step,steps,range,show-arrows,
+    show-fixed-point,show-infinite-line,show-values,mode,show-labels,
+    max-periods,unit-scale,unit-label,show-balance-line,metric,prefix,
+    var,expr,epsilon,into,init,u1,q,principal,rate,rate-unit,months,method,labels
+  },
+  emphstyle=\color{fgIndigo}\bfseries,
+  emph={[2]draw,fill,node,coordinate,scope,Stealth,pattern,decorate},
+  emphstyle={[2]\color{fgSecondary}\bfseries},
+  literate=
+    {á}{{á}}1 {à}{{à}}1 {ả}{{ả}}1 {ã}{{ã}}1 {ạ}{{ạ}}1
+    {ă}{{ă}}1 {ắ}{{ắ}}1 {ằ}{{ằ}}1 {ẳ}{{ẳ}}1 {ẵ}{{ẵ}}1 {ặ}{{ặ}}1
+    {â}{{â}}1 {ấ}{{ấ}}1 {ầ}{{ầ}}1 {ẩ}{{ẩ}}1 {ẫ}{{ẫ}}1 {ậ}{{ậ}}1
+    {đ}{{đ}}1
+    {é}{{é}}1 {è}{{è}}1 {ẻ}{{ẻ}}1 {ẽ}{{ẽ}}1 {ẹ}{{ẹ}}1
+    {ê}{{ê}}1 {ế}{{ế}}1 {ề}{{ề}}1 {ể}{{ể}}1 {ễ}{{ễ}}1 {ệ}{{ệ}}1
+    {í}{{í}}1 {ì}{{ì}}1 {ỉ}{{ỉ}}1 {ĩ}{{ĩ}}1 {ị}{{ị}}1
+    {ó}{{ó}}1 {ò}{{ò}}1 {ỏ}{{ỏ}}1 {õ}{{õ}}1 {ọ}{{ọ}}1
+    {ô}{{ô}}1 {ố}{{ố}}1 {ồ}{{ồ}}1 {ổ}{{ổ}}1 {ỗ}{{ỗ}}1 {ộ}{{ộ}}1
+    {ơ}{{ơ}}1 {ớ}{{ớ}}1 {ờ}{{ờ}}1 {ở}{{ở}}1 {ỡ}{{ỡ}}1 {ợ}{{ợ}}1
+    {ú}{{ú}}1 {ù}{{ù}}1 {ủ}{{ủ}}1 {ũ}{{ũ}}1 {ụ}{{ụ}}1
+    {ư}{{ư}}1 {ứ}{{ứ}}1 {ừ}{{ừ}}1 {ử}{{ử}}1 {ữ}{{ữ}}1 {ự}{{ự}}1
+    {ý}{{ý}}1 {ỳ}{{ỳ}}1 {ỷ}{{ỷ}}1 {ỹ}{{ỹ}}1 {ỵ}{{ỵ}}1
+    {Á}{{Á}}1 {À}{{À}}1 {Ả}{{Ả}}1 {Ã}{{Ã}}1 {Ạ}{{Ạ}}1
+    {Ă}{{Ă}}1 {Ắ}{{Ắ}}1 {Ằ}{{Ằ}}1 {Ẳ}{{Ẳ}}1 {Ẵ}{{Ẵ}}1 {Ặ}{{Ặ}}1
+    {Â}{{Â}}1 {Ấ}{{Ấ}}1 {Ầ}{{Ầ}}1 {Ẩ}{{Ẩ}}1 {Ẫ}{{Ẫ}}1 {Ậ}{{Ậ}}1
+    {Đ}{{Đ}}1
+    {É}{{É}}1 {È}{{È}}1 {Ẻ}{{Ẻ}}1 {Ẽ}{{Ẽ}}1 {Ẹ}{{Ẹ}}1
+    {Ê}{{Ê}}1 {Ế}{{Ế}}1 {Ề}{{Ề}}1 {Ể}{{Ể}}1 {Ễ}{{Ễ}}1 {Ệ}{{Ệ}}1
+    {Í}{{Í}}1 {Ì}{{Ì}}1 {Ỉ}{{Ỉ}}1 {Ĩ}{{Ĩ}}1 {Ị}{{Ị}}1
+    {Ó}{{Ó}}1 {Ò}{{Ò}}1 {Ỏ}{{Ỏ}}1 {Õ}{{Õ}}1 {Ọ}{{Ọ}}1
+    {Ô}{{Ô}}1 {Ố}{{Ố}}1 {Ồ}{{Ồ}}1 {Ổ}{{Ổ}}1 {Ỗ}{{Ỗ}}1 {Ộ}{{Ộ}}1
+    {Ơ}{{Ơ}}1 {Ớ}{{Ớ}}1 {Ờ}{{Ờ}}1 {Ở}{{Ở}}1 {Ỡ}{{Ỡ}}1 {Ợ}{{Ợ}}1
+    {Ú}{{Ú}}1 {Ù}{{Ù}}1 {Ủ}{{Ủ}}1 {Ũ}{{Ũ}}1 {Ụ}{{Ụ}}1
+    {Ư}{{Ư}}1 {Ứ}{{Ứ}}1 {Ừ}{{Ừ}}1 {Ử}{{Ử}}1 {Ữ}{{Ữ}}1 {Ự}{{Ự}}1
+    {Ý}{{Ý}}1 {Ỳ}{{Ỳ}}1 {Ỷ}{{Ỷ}}1 {Ỹ}{{Ỹ}}1 {Ỵ}{{Ỵ}}1
+}
+
+% Standard 3-Pane Showcase Card
+\newtcolorbox{fsShowcaseCard}[2][]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=fgPrimary!75!black,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  boxrule=0.8pt,
+  arc=3pt,
+  top=6pt, bottom=6pt, left=8pt, right=8pt,
+  #1
+}
+
+% Notebook Ruled Grid Card for Handwriting (example-02)
+\newtcolorbox{fsNotebookCard}[2][]{
+  enhanced,
+  breakable,
+  colback=fsPaperCream,
+  colframe=fsInkBlue!70!black,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  boxrule=0.8pt,
+  arc=3pt,
+  top=8pt, bottom=8pt, left=14pt, right=8pt,
+  underlay={
+    \begin{tcbclipinterior}
+      \draw[step=5mm, fsPaperGrid!55, very thin] (interior.south west) grid (interior.north east);
+      \draw[fsMarginRed, line width=0.9pt] ([xshift=10mm]interior.south west) -- ([xshift=10mm]interior.north west);
+    \end{tcbclipinterior}
+  },
+  #1
+}
+
+% Chalkboard Card (example-04)
+\newtcolorbox{fsChalkboardCard}[2][]{
+  enhanced,
+  breakable,
+  colback=fgChalkBg,
+  colupper=white,
+  colframe=fsChalkWood,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  boxrule=2.2pt,
+  arc=2pt,
+  top=8pt, bottom=8pt, left=8pt, right=8pt,
+  #1
+}
+
+% Vintage Parchment Card (example-05)
+\newtcolorbox{fsParchmentCard}[2][]{
+  enhanced,
+  breakable,
+  colback=fsParchmentBg,
+  colframe=fsParchmentBorder,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  boxrule=1.2pt,
+  borderline={0.4pt}{2pt}{fsParchmentBorder!60},
+  arc=1pt,
+  top=8pt, bottom=8pt, left=8pt, right=8pt,
+  #1
+}
+
+% Two-column code boxes: fastSeq source (left) + TikZ / Z-Order (right)
+\newtcblisting{fsCodeFastSeq}{
+  listing only,
+  colback=fgBgLight,
+  colframe=fgPrimary!40,
+  boxrule=0.5pt,
+  arc=2pt,
+  top=3pt, bottom=3pt, left=4pt, right=4pt,
+  title={\scriptsize\bfseries\color{fgPrimary} 2. Mã nguồn fastSeq},
+  colbacktitle=fgPrimary!10,
+  listing options={style=fsCodeStyle}
+}
+
+\newtcblisting{fsCodeTikz}{
+  listing only,
+  colback=fgBgLight,
+  colframe=fgSecondary!45,
+  boxrule=0.5pt,
+  arc=2pt,
+  top=3pt, bottom=3pt, left=4pt, right=4pt,
+  title={\scriptsize\bfseries\color{fgSecondary} 3. Mã TikZ Tùy biến / Cấu trúc},
+  colbacktitle=fgSecondary!10,
+  listing options={style=fsCodeStyle}
+}
+
+\newcommand{\fsCardHeader}[2]{%
+  \begin{center}
+    {\Large\bfseries\color{fgPrimary} #1}\par\smallskip
+    {\small\color{fgMuted} #2}
+  \end{center}
+  \vspace{4pt}
+}

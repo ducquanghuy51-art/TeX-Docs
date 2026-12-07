@@ -1,0 +1,68 @@
+\section{Thang khoảng cách}
+
+Thang dựa trên lưới 4\,pt/8\,pt. Thanh màu bên phải dài đúng bằng giá trị của độ dài.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Độ dài} & \textbf{Giá trị} & \textbf{Thước đo} \\
+\midrule
+\thuoc{\fastspaceXXXS}
+\thuoc{\fastspaceXXS}
+\thuoc{\fastspaceXS}
+\thuoc{\fastspaceSM}
+\thuoc{\fastspaceMD}
+\thuoc{\fastspaceLG}
+\thuoc{\fastspaceXL}
+\thuoc{\fastspaceXXL}
+\thuoc{\fastspaceXXXL}
+\thuoc{\fastspaceHuge}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Gợi ý dùng:} \texttt{XXXS}--\texttt{XS} giữa chữ và biểu tượng; \texttt{SM}--\texttt{MD} giữa các thành phần trong một khối; \texttt{LG}--\texttt{XL} giữa các khối; \texttt{XXL} trở lên giữa các phần lớn hoặc trên trang bìa.
+
+\begin{vidu}
+\fcolorbox{fastIndigo}{fastIndigoSoft}{A}%
+\hspace{\fastspaceXS}%
+\fcolorbox{fastIndigo}{fastIndigoSoft}{B}%
+\hspace{\fastspaceLG}%
+\fcolorbox{fastIndigo}{fastIndigoSoft}{C}
+\end{vidu}
+
+\subsection{Giá trị dạng chữ}
+
+Tám macro dưới đây chứa cùng giá trị với thang trên nhưng ở dạng chữ (ví dụ \texttt{8pt}). Dùng khi một tuỳ chọn dạng khoá--giá trị chỉ nhận văn bản, hoặc khi cần in giá trị ra trang.
+
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+\textbf{Macro} & \textbf{Giá trị} & \textbf{Macro} & \textbf{Giá trị} \\
+\midrule
+\verb|\fastspaceValXXXS| & \fastspaceValXXXS & \verb|\fastspaceValMD| & \fastspaceValMD \\
+\verb|\fastspaceValXXS| & \fastspaceValXXS & \verb|\fastspaceValLG| & \fastspaceValLG \\
+\verb|\fastspaceValXS| & \fastspaceValXS & \verb|\fastspaceValXL| & \fastspaceValXL \\
+\verb|\fastspaceValSM| & \fastspaceValSM & \verb|\fastspaceValXXL| & \fastspaceValXXL \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{vidu}
+Khoảng SM là \fastspaceValSM,
+khoảng XL là \fastspaceValXL.
+
+\begin{tcolorbox}[left=\fastspaceValLG,
+    arc=\fastspaceValXS, colback=white]
+Lề trái LG, bo góc XS.
+\end{tcolorbox}
+\end{vidu}
+
+\begin{vidu}
+\begin{tikzpicture}
+  \draw[fastEmerald, thick,
+    rounded corners=\fastspaceValSM]
+    (0,0) rectangle (3,1);
+  \node at (1.5,0.5) {\small góc \fastspaceValSM};
+\end{tikzpicture}
+\end{vidu}

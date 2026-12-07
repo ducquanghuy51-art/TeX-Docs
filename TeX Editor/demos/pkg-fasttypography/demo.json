@@ -1,0 +1,9 @@
+{
+  "name": "Hướng dẫn - Gói fasttypography",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Thang cỡ chữ 9 bậc · nhịp dòng · eyebrow, đoạn dẫn, chữ hoa lớn, trích dẫn nổi bật · tiện ích số và mã",
+  "pages": [4, 12],
+  "package": "fasttypography.sty",
+  "packages": ["fasttypography.sty", "fastcolors.sty"]
+}

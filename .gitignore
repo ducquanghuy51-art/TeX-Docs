@@ -1,0 +1,48 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Node / Build / Temp
+node_modules/
+dist/
+build/
+target/
+.fasttex/
+.cache/
+.vite/
+__pycache__/
+*.pyc
+
+# Large reference PDFs & binary backup bundles (>50MB / >100MB GitHub limit)
+TeX Packages/TeX-Style Packages/Book/Raw/
+TeX Packages/TeX-Style Packages/Book/**/raw/
+TeX Packages/TeX-Compute Packages/_backups/
+*.bundle
+
+# LaTeX compilation artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.idx
+*.ilg
+*.ind
+*.nav
+*.snm
+*.vrb
+*.fmt
+texput.log

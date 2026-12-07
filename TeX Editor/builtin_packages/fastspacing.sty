@@ -1,0 +1,108 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fastspacing}[2026/10/27 v1.0 FastTeX Modern Metric & Spacing System]
+
+% ==============================================================================
+% 1. THANG ĐO KHOẢNG CÁCH TUYẾN TÍNH (LINEAR SPACING SCALE - 4PT/8PT GRID)
+% Các giá trị chuẩn hoá cho lề, khoảng cách giữa các phần tử
+% ==============================================================================
+\newdimen\fastspaceXXXS  \fastspaceXXXS=1pt
+\newdimen\fastspaceXXS   \fastspaceXXS=2pt
+\newdimen\fastspaceXS    \fastspaceXS=4pt
+\newdimen\fastspaceSM    \fastspaceSM=8pt
+\newdimen\fastspaceMD    \fastspaceMD=12pt
+\newdimen\fastspaceLG    \fastspaceLG=16pt
+\newdimen\fastspaceXL    \fastspaceXL=24pt
+\newdimen\fastspaceXXL   \fastspaceXXL=32pt
+\newdimen\fastspaceXXXL  \fastspaceXXXL=48pt
+\newdimen\fastspaceHuge  \fastspaceHuge=64pt
+
+% Giá trị text thuần (dùng khi cần truyền vào PGF/TikZ key-values)
+\def\fastspaceValXXXS{1pt}
+\def\fastspaceValXXS{2pt}
+\def\fastspaceValXS{4pt}
+\def\fastspaceValSM{8pt}
+\def\fastspaceValMD{12pt}
+\def\fastspaceValLG{16pt}
+\def\fastspaceValXL{24pt}
+\def\fastspaceValXXL{32pt}
+
+% ==============================================================================
+% 2. THANG BO GÓC CHUẨN (BORDER RADIUS TOKENS)
+% Thống nhất bán kính góc cong cho badges, boxes, codeblocks và cards
+% ==============================================================================
+\newdimen\fastradiusNone \fastradiusNone=0pt
+\newdimen\fastradiusXS   \fastradiusXS=1.5pt
+\newdimen\fastradiusSM   \fastradiusSM=3pt
+\newdimen\fastradiusMD   \fastradiusMD=5pt
+\newdimen\fastradiusLG   \fastradiusLG=8pt
+\newdimen\fastradiusXL   \fastradiusXL=12pt
+\newdimen\fastradiusPill \fastradiusPill=999pt
+
+% ==============================================================================
+% 3. ĐỘ DÀY ĐƯỜNG KẺ & ĐƯỜNG VIỀN (STROKE & BORDER WIDTH TOKENS)
+% ==============================================================================
+\newdimen\fastborderHairline \fastborderHairline=0.4pt
+\newdimen\fastborderThin     \fastborderThin=0.75pt
+\newdimen\fastborderRegular  \fastborderRegular=1pt
+\newdimen\fastborderMedium   \fastborderMedium=1.5pt
+\newdimen\fastborderThick    \fastborderThick=2pt
+\newdimen\fastborderStripe   \fastborderStripe=4pt % Dùng cho vạch màu bên trái callout
+
+% ==============================================================================
+% 4. ĐỆM TRONG VÀ KHOẢNG CÁCH NỘI DUNG (BOX INSET & PADDING TOKENS)
+% ==============================================================================
+% Padding cho inline badge / tag
+\newdimen\fastpadBadgeX \fastpadBadgeX=4pt
+\newdimen\fastpadBadgeY \fastpadBadgeY=2pt
+
+% Padding cho Callout Box nhỏ
+\newdimen\fastpadBoxCompact \fastpadBoxCompact=8pt
+
+% Padding cho Card / Box chuẩn
+\newdimen\fastpadBoxRegular \fastpadBoxRegular=12pt
+
+% Padding cho Hộp lớn / Hero section
+\newdimen\fastpadBoxRelaxed \fastpadBoxRelaxed=16pt
+
+% ==============================================================================
+% 5. NHỊP ĐIỆU DỌC VĂN BẢN (VERTICAL RHYTHM & FLOW SPACING)
+% ==============================================================================
+\newdimen\fastflowParagraph  \fastflowParagraph=6pt
+\newdimen\fastflowListItem   \fastflowListItem=3pt
+\newdimen\fastflowPreHeading \fastflowPreHeading=14pt
+\newdimen\fastflowPostHeading\fastflowPostHeading=6pt
+
+% ==============================================================================
+% 6. MACRO TIỆN ÍCH SOẠN THẢO NHANH (SPACING UTILITIES)
+% ==============================================================================
+% Chèn khoảng trống dọc có kiểm soát ngắt dòng an toàn
+\newcommand{\fastgapY}[1]{%
+  \par\vspace{#1}\noindent%
+}
+
+% Tiện ích khoảng cách dọc theo kích thước định danh
+\newcommand{\fastgapXS}{\fastgapY{\fastspaceXS}}
+\newcommand{\fastgapSM}{\fastgapY{\fastspaceSM}}
+\newcommand{\fastgapMD}{\fastgapY{\fastspaceMD}}
+\newcommand{\fastgapLG}{\fastgapY{\fastspaceLG}}
+\newcommand{\fastgapXL}{\fastgapY{\fastspaceXL}}
+
+% Chèn khoảng cách ngang
+\newcommand{\fastgapX}[1]{\hspace*{#1}}
+\newcommand{\fastgapXXS}{\fastgapX{\fastspaceXXS}}
+\newcommand{\fastgapXSM}{\fastgapX{\fastspaceSM}}
+\newcommand{\fastgapXMD}{\fastgapX{\fastspaceMD}}
+
+% Tiện ích đặt nhanh độ đệm fboxsep chuẩn
+\newcommand{\fastsetboxsep}[1]{%
+  \setlength{\fboxsep}{#1}%
+}
+
+% Thước đo chuẩn cho ngăn cách nội dung (Divider/Separator)
+\newcommand{\fastdivider}[1][\fastborderHairline]{%
+  \par\vspace{\fastspaceSM}%
+  \noindent\rule{\linewidth}{#1}%
+  \par\vspace{\fastspaceSM}%
+}
+
+\endinput

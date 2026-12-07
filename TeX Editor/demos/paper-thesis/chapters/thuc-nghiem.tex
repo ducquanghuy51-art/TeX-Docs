@@ -1,0 +1,46 @@
+\chapter{THỰC NGHIỆM VÀ ĐÁNH GIÁ}
+
+\section{Môi trường thực nghiệm}
+
+\begin{table}[!htb]
+\centering
+\caption{Cấu hình thực nghiệm.}
+\begin{tabular}{ll}
+\toprule
+\textbf{Thành phần} & \textbf{Thông số} \\
+\midrule
+Bộ xử lý & 8 nhân, 3{,}2 GHz \\
+Bộ nhớ & 16 GB \\
+Hệ điều hành & Windows 11 \\
+Bản phân phối \TeX{} & TeX Live 2025 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Kết quả}
+
+Bảng~\ref{tab:ketqua} trình bày thời gian biên dịch trung bình trên ba nhóm tài liệu.
+
+\begin{table}[!htb]
+\centering
+\caption{Thời gian biên dịch trung bình (giây).}
+\label{tab:ketqua}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Nhóm tài liệu} & \textbf{Số trang} & \textbf{Thông thường} & \textbf{Đề xuất} \\
+\midrule
+Bài báo & 8 & 1{,}6 & 0{,}4 \\
+Luận văn & 85 & 6{,}8 & 2{,}1 \\
+Giáo trình & 240 & 18{,}5 & 6{,}3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Đánh giá}
+
+Kết quả cho thấy phương pháp đề xuất giảm thời gian biên dịch từ $66\%$ đến $75\%$ tuỳ nhóm tài liệu. Mức giảm lớn nhất xuất hiện ở bài báo ngắn, nơi phần mở đầu chiếm tỷ trọng cao nhất trong tổng thời gian.
+
+\section*{KẾT LUẬN}
+\addcontentsline{toc}{chapter}{KẾT LUẬN}
+
+Luận văn đã đề xuất và hiện thực hoá cơ chế lưu đệm phần mở đầu cho hệ thống \LaTeX{}, đồng thời đánh giá trên tài liệu tiếng Việt thực tế. Hướng phát triển tiếp theo là hỗ trợ biên dịch song song nhiều chương và tích hợp xử lý tài liệu tham khảo tự động.

@@ -1,0 +1,225 @@
+% fset-example-showcase.sty -- Shared Showcase Infrastructure for fastSet v3.0.0 Examples
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fset-example-showcase}[2026/11/22 3.0.0 fastSet v3.0.0 Example Showcase]
+
+\RequirePackage{iftex}
+\ifpdftex
+  \RequirePackage[T5]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+\else
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{Noto Sans}{\setmainfont{Noto Sans}}{\IfFontExistsTF{DejaVu Sans}{\setmainfont{DejaVu Sans}}{}}
+  \IfFontExistsTF{Noto Sans Mono}{\setmonofont{Noto Sans Mono}[Scale=0.84]}{\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.84]}{}}
+\fi
+
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[a4paper,margin=1.6cm]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,backgrounds,shadows.blur,patterns,arrows.meta,calc}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{listings,skins,breakable}
+\RequirePackage[draw]{fastset}
+
+% ============================================================================
+% 1. Handwriting & Showcase Colors
+% ============================================================================
+\definecolor{fsetPaperCream}{RGB}{254,252,243}
+\definecolor{fsetPaperGrid}{RGB}{203,213,225}
+\definecolor{fsetMarginRed}{RGB}{244,114,182}
+\definecolor{fsetInkBlue}{RGB}{29,78,216}
+\definecolor{fsetInkRed}{RGB}{220,38,38}
+\definecolor{fsetHighlighter}{RGB}{254,240,138}
+
+\definecolor{fsetCardBorder}{RGB}{203,213,225}
+\definecolor{fsetCardHead}{RGB}{15,23,42}
+\definecolor{fsetCodeFastset}{RGB}{29,78,216}
+\definecolor{fsetCodeKey}{RGB}{147,51,234}
+\definecolor{fsetCodeTikz}{RGB}{13,148,136}
+\definecolor{fsetCodeBg}{RGB}{248,250,252}
+
+% ============================================================================
+% 2. Handwriting Font Helper (Zero-Tofu Vietnamese Fallback)
+% ============================================================================
+\ifpdftex
+  \newcommand{\fsetHandFont}{\itshape}
+\else
+  \IfFontExistsTF{Patrick Hand}
+    {\newfontfamily\fsetHandFontFamily{Patrick Hand}\newcommand{\fsetHandFont}{\fsetHandFontFamily}}
+    {\IfFontExistsTF{Mali}
+      {\newfontfamily\fsetHandFontFamily{Mali}\newcommand{\fsetHandFont}{\fsetHandFontFamily}}
+      {\IfFontExistsTF{Noto Serif}
+        {\newfontfamily\fsetHandFontFamily{Noto Serif}\newcommand{\fsetHandFont}{\fsetHandFontFamily\itshape}}
+        {\newcommand{\fsetHandFont}{\itshape}}}}
+\fi
+
+% ============================================================================
+% 3. Extended Themes (handwriting-ink, chalkboard-edu, parchment-classic,
+%    infographic-vivid, academic-mono)
+% ============================================================================
+\SetDefineTheme{handwriting-ink}[sgk-vietnam]{
+  bg        = none,
+  primary   = {fsetInkBlue},
+  secondary = {fsetInkBlue!75},
+  accent    = {fsetInkRed},
+  text      = {fsetInkBlue!90!black}
+}
+
+\SetDefineTheme{chalkboard-edu}[blueprint-dark]{
+  bg         = none,
+  dark-theme = true,
+  primary    = {white!92},
+  secondary  = {cyan!60!white},
+  accent     = {yellow!75!white},
+  text       = {white!95}
+}
+
+\definecolor{fsetParchmentBg}{RGB}{253,246,227}
+
+\SetDefineTheme{parchment-classic}[sgk-vietnam]{
+  bg        = {fsetParchmentBg},
+  primary   = {brown!60!black},
+  secondary = {teal!75!black},
+  accent    = {red!65!black},
+  text      = {brown!40!black}
+}
+
+\SetDefineTheme{infographic-vivid}[modern-color]{
+  bg        = none,
+  primary   = {blue!75!black},
+  secondary = {teal!75!black},
+  accent    = {orange!85!black},
+  text      = {black!85}
+}
+
+\SetDefineTheme{academic-mono}[exam-bw]{
+  bg        = white,
+  primary   = {black!85},
+  secondary = {black!65},
+  accent    = {purple!75!black},
+  text      = {black}
+}
+
+% ============================================================================
+% 4. Listings Syntax Highlighting + Full Vietnamese UTF-8 literate=
+% ============================================================================
+\lstdefinestyle{fsetCodeStyle}{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  commentstyle=\color{gray!75!black}\itshape,
+  keywordstyle=\color{fsetCodeFastset}\bfseries,
+  keywordstyle=[2]\color{fsetCodeKey}\bfseries,
+  keywordstyle=[3]\color{fsetCodeTikz}\bfseries,
+  morecomment=[l]{\%},
+  morekeywords={
+    \SetReal,\SetEval,\SetRelation,\SetFromIneq,\SetParamInterval,\SetParamCondition,
+    \SetVal,\SetPrint,\SetGet,\SetFinite,\SetPowerSet,\SetBetween,\SetCartesian,
+    \SetVenn,\SetVennCount,\LogicExpr,\LogicEquiv,\LogicTransform,\LogicCondition,
+    \LogicQuantifier,\LogicKarnaugh,\SetTheme,\SetDefineTheme,\SetThemeStyle,
+    \SetDrawNumberLine,\SetDrawCompareLines,\SetDrawNumberHierarchy,
+    \SetDrawVenn,\SetDrawHasse,\SetDrawCartesian,\LogicDrawKarnaugh,\SetExportCoords
+  },
+  morekeywords=[2]{
+    expr,scale-mode,bracket-style,stagger-labels,show-discard,width,row-gap,step,
+    theme,bg,shade,show-counts,radius,xgap,ygap,cell,prefix,samples,parent,
+    dark-theme,primary,secondary,accent,text,domain-m,require-nonempty,counts,sets,
+    universe,mode,relation,first,second,lower,upper,vars,minterms,label,param
+  },
+  morekeywords=[3]{
+    \draw,\fill,\node,\clip,\coordinate,\begin,\end,tikzpicture,scope,
+    decorate,decoration,random,steps,even,odd,rule,
+    fsPrimary,fsSecondary,fsAccent,fsKeep,fsDiscard,fsGrid,fsText,fsBg,fsShadeA,fsShadeB,fsHighlight
+  },
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {ả}{{\h{a}}}1 {ã}{{\~a}}1 {ạ}{{\d{a}}}1
+    {ă}{{\u{a}}}1 {ắ}{{\'\u{a}}}1 {ằ}{{\`\u{a}}}1 {ẳ}{{\h{\u{a}}}}1 {ẵ}{{\~\u{a}}}1 {ặ}{{\d{\u{a}}}}1
+    {â}{{\^a}}1 {ấ}{{\'\^a}}1 {ầ}{{\`\^a}}1 {ẩ}{{\h{\^a}}}1 {ẫ}{{\~\^a}}1 {ậ}{{\d{\^a}}}1
+    {é}{{\'e}}1 {è}{{\`e}}1 {ẻ}{{\h{e}}}1 {ẽ}{{\~e}}1 {ẹ}{{\d{e}}}1
+    {ê}{{\^e}}1 {ế}{{\'\^e}}1 {ề}{{\`\^e}}1 {ể}{{\h{\^e}}}1 {ễ}{{\~\^e}}1 {ệ}{{\d{\^e}}}1
+    {í}{{\'i}}1 {ì}{{\`i}}1 {ỉ}{{\h{i}}}1 {ĩ}{{\~i}}1 {ị}{{\d{i}}}1
+    {ó}{{\'o}}1 {ò}{{\`o}}1 {ỏ}{{\h{o}}}1 {õ}{{\~o}}1 {ọ}{{\d{o}}}1
+    {ô}{{\^o}}1 {ố}{{\'\^o}}1 {ồ}{{\`\^o}}1 {ổ}{{\h{\^o}}}1 {ỗ}{{\~\^o}}1 {ộ}{{\d{\^o}}}1
+    {ơ}{{\ohorn}}1 {ớ}{{\'\ohorn}}1 {ờ}{{\`\ohorn}}1 {ở}{{\h{\ohorn}}}1 {ỡ}{{\~\ohorn}}1 {ợ}{{\d{\ohorn}}}1
+    {ú}{{\'u}}1 {ù}{{\`u}}1 {ủ}{{\h{u}}}1 {ũ}{{\~u}}1 {ụ}{{\d{u}}}1
+    {ư}{{\uhorn}}1 {ứ}{{\'\uhorn}}1 {ừ}{{\`\uhorn}}1 {ử}{{\h{\uhorn}}}1 {ữ}{{\~\uhorn}}1 {ự}{{\d{\uhorn}}}1
+    {ý}{{\'y}}1 {ỳ}{{\`y}}1 {ỷ}{{\h{y}}}1 {ỹ}{{\~y}}1 {ỵ}{{\d{y}}}1
+    {đ}{{\dj}}1 {Đ}{{\DJ}}1
+    {Á}{{\'A}}1 {À}{{\`A}}1 {Ả}{{\h{A}}}1 {Ã}{{\~A}}1 {Ạ}{{\d{A}}}1
+    {Ă}{{\u{A}}}1 {Â}{{\^A}}1 {É}{{\'E}}1 {Ê}{{\^E}}1 {Í}{{\'I}}1
+    {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Ơ}{{\Ohorn}}1 {Ú}{{\'U}}1 {Ư}{{\Uhorn}}1 {Ý}{{\'Y}}1
+}
+
+% ============================================================================
+% 5. 3-Pane Showcase Card Environments
+% ============================================================================
+\newtcolorbox{fsetcard}[3]{
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=fsetCardBorder,
+  colbacktitle=fsetCardHead,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={[Thẻ #1]~#2 \hfill {\normalfont\footnotesize Phong cách: \texttt{#3}}},
+  arc=4pt,
+  boxrule=0.8pt,
+  left=6pt, right=6pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=10pt
+}
+
+\newtcolorbox{fsetfigure}{
+  enhanced,
+  colback=white,
+  colframe=gray!30,
+  arc=3pt,
+  boxrule=0.5pt,
+  left=4pt, right=4pt, top=6pt, bottom=6pt,
+  halign=center
+}
+
+\newtcolorbox{fsetchalkbox}{
+  enhanced,
+  colback=green!22!black,
+  colframe=brown!60!black,
+  boxrule=2.5pt,
+  arc=3pt,
+  left=6pt, right=6pt, top=8pt, bottom=8pt,
+  halign=center
+}
+
+\newtcblisting{fsetcode}[1][]{
+  enhanced,
+  listing only,
+  colback=fsetCodeBg,
+  colframe=gray!35,
+  arc=3pt,
+  boxrule=0.5pt,
+  left=4pt, right=4pt, top=3pt, bottom=3pt,
+  listing options={style=fsetCodeStyle},
+  #1
+}
+
+% Handwriting Ruled Paper Environment (5mm grid + red margin + random steps)
+\newenvironment{fsetHandwritingPad}[2][11.4]{%
+  % #1 = width in cm, #2 = height in cm
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \begin{scope}[on background layer]
+      \fill[fsetPaperCream] (-0.8, -1.2) rectangle (#1, #2);
+      \draw[fsetPaperGrid!65, step=0.5cm, very thin] (-0.8, -1.2) grid (#1, #2);
+      \draw[fsetMarginRed!85, line width=0.9pt] (-0.25, -1.2) -- (-0.25, #2);
+    \end{scope}
+    \begin{scope}[
+      draw/.append style={
+        decorate,
+        decoration={random steps, segment length=3.5pt, amplitude=0.45pt},
+        line cap=round,
+        line join=round
+      }
+    ]
+}{%
+    \end{scope}
+  \end{tikzpicture}%
+}

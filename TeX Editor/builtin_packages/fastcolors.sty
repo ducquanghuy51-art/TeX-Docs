@@ -1,0 +1,188 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fastcolors}[2026/10/26 v1.2 FastTeX Modern High-Performance Color System]
+
+% Load xcolor safely if not already loaded
+\RequirePackage{xcolor}
+
+% ==============================================================================
+% 1. THƯƠNG HIỆU & CÔNG NGHỆ (BRAND, UI & CYBER TECH)
+% Phối màu lấy cảm hứng từ SaaS hiện đại & Cyberpunk UI (color-hex #14887, #1041326)
+% ==============================================================================
+\definecolor{fastBlue}{HTML}{2563EB}
+\definecolor{fastBlueHover}{HTML}{1D4ED8}
+\definecolor{fastBlueSoft}{HTML}{DBEAFE}
+
+\definecolor{fastIndigo}{HTML}{4F46E5}
+\definecolor{fastIndigoHover}{HTML}{4338CA}
+\definecolor{fastIndigoSoft}{HTML}{E0E7FF}
+
+\definecolor{fastPurple}{HTML}{7C3AED}
+\definecolor{fastPurpleSoft}{HTML}{EDE9FE}
+
+\definecolor{fastEmerald}{HTML}{059669}
+\definecolor{fastEmeraldHover}{HTML}{047857}
+\definecolor{fastEmeraldSoft}{HTML}{D1FAE5}
+
+\definecolor{fastAmber}{HTML}{D97706}
+\definecolor{fastAmberSoft}{HTML}{FEF3C7}
+
+\definecolor{fastRose}{HTML}{E11D48}
+\definecolor{fastRoseSoft}{HTML}{FFE4E6}
+
+\definecolor{fastCyan}{HTML}{0891B2}
+\definecolor{fastCyanSoft}{HTML}{CFFAFE}
+
+% Cyberpunk & Neon Tech Accents (color-hex)
+\definecolor{cyberNeonMint}{HTML}{00FF9F}
+\definecolor{cyberSky}{HTML}{00B8FF}
+\definecolor{cyberBlue}{HTML}{001EFF}
+\definecolor{cyberViolet}{HTML}{BD00FF}
+\definecolor{cyberMagenta}{HTML}{D600FF}
+\definecolor{cyberRed}{HTML}{C5003C}
+\definecolor{cyberYellow}{HTML}{F3E600}
+
+% ==============================================================================
+% 2. HỌC THUẬT & XUẤT BẢN KHOA HỌC (ACADEMIC & SCIENTIFIC PUBLICATIONS)
+% Màu sắc truyền thống Oxford/Harvard, Education Pro (#5354) & Chuẩn an toàn Okabe-Ito
+% ==============================================================================
+\definecolor{mathNavy}{HTML}{002147}
+\definecolor{mathCrimson}{HTML}{990000}
+\definecolor{mathForest}{HTML}{1B4D3E}
+\definecolor{mathGold}{HTML}{B8860B}
+\definecolor{mathRoyal}{HTML}{4169E1}
+\definecolor{mathPlum}{HTML}{702963}
+\definecolor{mathTeal}{HTML}{008080}
+
+% Education Pro Palette (color-hex #5354)
+\definecolor{eduNavy}{HTML}{1C375B}
+\definecolor{eduSlate}{HTML}{6F8197}
+\definecolor{eduCrimson}{HTML}{CD4236}
+
+% Okabe-Ito Colorblind-Safe Standard for Scientific Charts
+\definecolor{safeOrange}{HTML}{E69F00}
+\definecolor{safeSkyBlue}{HTML}{56B4E9}
+\definecolor{safeBluishGreen}{HTML}{009E73}
+\definecolor{safeBlue}{HTML}{0072B2}
+\definecolor{safeVermillion}{HTML}{D55E00}
+
+% ==============================================================================
+% 3. PHONG CÁCH BẮC ÂU & TỐI GIẢN (NORDIC & SCANDINAVIAN MINIMALIST)
+% Nord Official Polar Night/Frost cùng bảng màu Nordic Winter (#8731)
+% ==============================================================================
+\definecolor{nordPolar}{HTML}{2E3440}
+\definecolor{nordSnow}{HTML}{ECEFF4}
+\definecolor{nordFrostTeal}{HTML}{8FBCBB}
+\definecolor{nordFrostSky}{HTML}{88C0D0}
+\definecolor{nordFrostBlue}{HTML}{81A1C1}
+\definecolor{nordAuroraGreen}{HTML}{A3BE8C}
+\definecolor{nordAuroraRed}{HTML}{BF616A}
+\definecolor{nordAuroraOrange}{HTML}{D08770}
+\definecolor{nordAuroraYellow}{HTML}{EBCB8B}
+\definecolor{nordAuroraPurple}{HTML}{B48EAD}
+
+% Nordic Winter Palette (color-hex #8731)
+\definecolor{nordWinterSlate}{HTML}{777696}
+\definecolor{nordWinterLavender}{HTML}{897C92}
+\definecolor{nordWinterBlue}{HTML}{697D97}
+\definecolor{nordWinterGray}{HTML}{848389}
+\definecolor{nordWinterMauve}{HTML}{796878}
+
+% ==============================================================================
+% 4. CỔ ĐIỂN, HOÀI NIỆM & THIÊN NHIÊN (VINTAGE, RETRO & BOTANICAL NATURE)
+% Bảng màu Useful Vintage (#1085844), Warm Vintage (#112208) & Sắc mộc Botanical
+% ==============================================================================
+\definecolor{retroMaroon}{HTML}{4C222A}
+\definecolor{retroOlive}{HTML}{576440}
+\definecolor{retroOchre}{HTML}{AF712B}
+\definecolor{retroDustyBlue}{HTML}{5D6386}
+\definecolor{retroRust}{HTML}{9B3D22}
+
+\definecolor{vintageSage}{HTML}{81A186}
+\definecolor{vintageCream}{HTML}{FCFFD0}
+\definecolor{vintageMustard}{HTML}{C4AC46}
+\definecolor{vintageCharcoal}{HTML}{574749}
+\definecolor{vintageDarkNavy}{HTML}{0C0F22}
+
+\definecolor{earthMoss}{HTML}{2D4A22}
+\definecolor{earthBrown}{HTML}{A3704C}
+
+% ==============================================================================
+% 5. HOÀNG HÔN & NGHỆ THUẬT PASTEL (PASTEL, SUNSET & CREATIVE ACCENTS)
+% Bảng màu Pastel Sunset over Ocean, Ocean Horizon & Neon Sunset (color-hex)
+% ==============================================================================
+\definecolor{sunOceanSky}{HTML}{4CA3DD}
+\definecolor{sunLavender}{HTML}{DFA7F1}
+\definecolor{sunCream}{HTML}{F0EEC7}
+\definecolor{sunMint}{HTML}{A6E5E1}
+\definecolor{sunCoral}{HTML}{FF7450}
+
+\definecolor{oceanDeep}{HTML}{001219}
+\definecolor{oceanTeal}{HTML}{005F73}
+\definecolor{oceanCyan}{HTML}{0A9396}
+\definecolor{oceanSeafoam}{HTML}{94D2BD}
+\definecolor{oceanSand}{HTML}{E9D8A6}
+\definecolor{oceanAmber}{HTML}{EE9B00}
+\definecolor{oceanRust}{HTML}{BB3E03}
+\definecolor{oceanCrimson}{HTML}{9B2226}
+
+% ==============================================================================
+% 6. TRUNG TÍNH, GIẤY IN & CẤU TRÚC VĂN BẢN (NEUTRAL, SLATE & PAPER)
+% ==============================================================================
+\definecolor{fastDark}{HTML}{09090B}
+\definecolor{fastZincDark}{HTML}{18181B}
+\definecolor{fastZincMuted}{HTML}{27272A}
+\definecolor{fastZincBorder}{HTML}{3F3F46}
+\definecolor{fastZincText}{HTML}{A1A1AA}
+\definecolor{fastSlate}{HTML}{475569}
+\definecolor{fastSlateLight}{HTML}{F8FAFC}
+\definecolor{paperOffWhite}{HTML}{F5F5F5}
+\definecolor{paperParchment}{HTML}{F4EEDD}
+
+% ==============================================================================
+% 7. MACRO NGỮ NGHĨA & TIỆN ÍCH SOẠN THẢO NHANH
+% ==============================================================================
+% Phím tắt màu chữ trực tiếp
+\newcommand{\tcblue}[1]{\textcolor{fastBlue}{#1}}
+\newcommand{\tcindigo}[1]{\textcolor{fastIndigo}{#1}}
+\newcommand{\tcemerald}[1]{\textcolor{fastEmerald}{#1}}
+\newcommand{\tcrose}[1]{\textcolor{fastRose}{#1}}
+\newcommand{\tcamber}[1]{\textcolor{fastAmber}{#1}}
+\newcommand{\tccyan}[1]{\textcolor{fastCyan}{#1}}
+\newcommand{\tcnavy}[1]{\textcolor{mathNavy}{#1}}
+\newcommand{\tccrimson}[1]{\textcolor{mathCrimson}{#1}}
+\newcommand{\tcnord}[1]{\textcolor{nordFrostBlue}{#1}}
+\newcommand{\tcvintage}[1]{\textcolor{retroOchre}{#1}}
+\newcommand{\tcsunset}[1]{\textcolor{sunCoral}{#1}}
+\newcommand{\tcearth}[1]{\textcolor{earthMoss}{#1}}
+
+% Macro huy hiệu, nhãn và highlight
+\newcommand{\fastbadge}[2][fastIndigo]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \colorbox{#1!12}{\textcolor{#1}{\sffamily\scriptsize\bfseries #2}}%
+  \endgroup%
+}
+
+\newcommand{\fasthighlight}[2][fastAmber]{%
+  \begingroup\setlength{\fboxsep}{1.5pt}%
+  \colorbox{#1!22}{\textcolor{black}{#2}}%
+  \endgroup%
+}
+
+\newcommand{\fasttag}[2][fastEmerald]{%
+  \begingroup\setlength{\fboxsep}{2.5pt}%
+  \colorbox{#1!15}{\textcolor{#1}{\small\textsf{#2}}}%
+  \endgroup%
+}
+
+\newcommand{\fastcode}[1]{%
+  \begingroup\setlength{\fboxsep}{2pt}%
+  \colorbox{fastSlateLight}{\texttt{\textcolor{fastIndigo}{#1}}}%
+  \endgroup%
+}
+
+% Định nghĩa màu nhanh
+\newcommand{\definefastcolor}[3]{%
+  \definecolor{#1}{#2}{#3}%
+}
+
+\endinput

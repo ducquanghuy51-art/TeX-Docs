@@ -1,0 +1,36 @@
+\section{Giới thiệu}
+
+Soạn thảo tương tác đòi hỏi phản hồi gần như tức thì. Với \TeX{}~\cite{knuth}, mỗi lần biên dịch gồm hai giai đoạn: nạp phần mở đầu và sắp chữ phần thân. Các công cụ hiện đại tăng tốc giai đoạn đầu bằng cách lưu đệm định dạng, nhưng chưa có mô hình định lượng cho biết khi nào cách làm này đủ tốt.
+
+\fastpullquote{Tối ưu phần nhanh nhất của hệ thống không làm hệ thống nhanh hơn.}{theo tinh thần định luật Amdahl}
+
+\section{Mô hình}
+
+Gọi $p$ là số gói trong phần mở đầu và $n$ là số trang của phần thân. Chúng tôi mô hình hoá thời gian một lần biên dịch là
+\begin{equation}
+  T(p, n) = \alpha + \beta p + \gamma n ,
+  \label{eq:model}
+\end{equation}
+trong đó $\alpha$ là chi phí khởi động tiến trình, $\beta$ là chi phí trung bình mỗi gói và $\gamma$ là chi phí sắp chữ mỗi trang.
+
+\begin{menhde}
+Với bộ đệm định dạng, thời gian trở thành $T_c(n) = \alpha' + \gamma n$ với $\alpha' \ll \alpha + \beta p$. Tỷ lệ tăng tốc
+\[
+  S(n) = \frac{\alpha + \beta p + \gamma n}{\alpha' + \gamma n}
+\]
+giảm đơn điệu theo $n$ và tiến về $1$ khi $n \to \infty$.
+\end{menhde}
+
+\begin{proof}
+Đạo hàm theo $n$: $S'(n) = \dfrac{\gamma(\alpha' - \alpha - \beta p)}{(\alpha' + \gamma n)^2} < 0$ vì $\alpha' < \alpha + \beta p$. Giới hạn khi $n\to\infty$ là tỷ số hai hệ số của $n$, bằng $1$.
+\end{proof}
+
+\begin{fastbox}[fastIndigo]{Hệ quả thực tiễn}
+Với tài liệu ngắn, lưu đệm phần mở đầu cho tăng tốc lớn. Với sách hàng trăm trang, chi phí sắp chữ phần thân chiếm ưu thế; khi đó chỉ biên dịch cục bộ đoạn đang sửa mới giữ được độ trễ thấp, phù hợp với lập luận của Amdahl~\cite{amdahl}.
+\end{fastbox}
+
+\subsection{Ngưỡng chuyển chế độ}
+
+\begin{bode}
+Biên dịch cục bộ một khối $k$ trang có lợi hơn biên dịch toàn bộ có bộ đệm khi $n > k + \dfrac{\alpha_f - \alpha'}{\gamma}$, với $\alpha_f$ là chi phí dựng tài liệu tạm cho khối.
+\end{bode}

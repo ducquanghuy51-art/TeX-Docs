@@ -1,0 +1,42 @@
+% fastgeo-theme-exam.sty: an exam-paper style for the figures of fastgeo (plan PLAN-FRONTEND-01, phase 5).
+%
+% Print safe: black, white and greys only, heavy strokes, no coloured fill, large bold labels.  The strokes differ by dash pattern, not by
+% colour, so the figure survives a black and white photocopy.  See fastgeo-theme-book.sty for what a style package does and does not do.
+%
+% Use:   \usepackage{fastgeo-theme-exam}
+%        \begin{examfigure} ... \end{examfigure}       the same as \begin{geofigure}[theme=exam]
+% SPDX-License-Identifier: CC0-1.0
+% To the extent possible under law, the author(s) have dedicated all copyright and related and neighboring rights to this software to the
+% public domain worldwide. This software is distributed without any warranty. You may copy, modify, distribute and use it, even for
+% commercial purposes, without asking permission. See the file LICENSE (CC0 1.0 Universal) or https://creativecommons.org/publicdomain/zero/1.0/
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fastgeo-theme-exam}[2026/11/12 0.1.0 Exam style for fastgeo figures]
+\RequirePackage{fastgeo-draw}
+
+\GeoDefineTheme{exam}{
+  point            = {fill=black},
+  point label      = {font=\large\bfseries},
+  segment          = {black, line width=1.1pt},
+  line             = {black, line width=1.1pt},
+  polygon          = {black, line width=1.1pt},
+  circle           = {black, line width=1.1pt},
+  arc              = {black, line width=1.1pt},
+  fill             = {black!12},
+  angle mark       = {black, line width=0.9pt},
+  right angle mark = {black, line width=0.9pt},
+  equal tick       = {black, line width=1.0pt},
+  leader           = {black!60, thin},
+  locus plot       = {black, line width=1.0pt, dashed},
+  primary          = {black, line width=1.1pt, solid},
+  secondary        = {black, line width=0.9pt, dashed},
+  auxiliary        = {black!70, line width=0.8pt, dotted},
+  locus            = {black, line width=1.0pt, dashdotted},
+  aux point        = {rectangle, fill=white, draw=black, line width=0.8pt, inner sep=1.8pt},
+  locus point      = {rectangle, rotate=45, fill=black!70, draw=black, line width=0.8pt, inner sep=1.4pt}
+}
+
+\NewDocumentEnvironment{examfigure}{O{}}{\geofigure[theme=exam,#1]}{\endgeofigure}
+
+% a right-angle mark that is easy to see on paper (the size is a number, not a TikZ option)
+\NewDocumentCommand\ExamMarkRightAngle{O{}m}{\GeoMarkRightAngle[size=0.3,#1]{#2}}
+\endinput

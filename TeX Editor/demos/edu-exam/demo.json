@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Đề kiểm tra Học kỳ",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Tiêu đề hai khối · phiếu thí sinh · 12 câu trắc nghiệm · tự luận · đáp án",
+  "pages": [3, 7],
+  "packages": ["fasttheme.sty", "fasttheme-education-exam.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

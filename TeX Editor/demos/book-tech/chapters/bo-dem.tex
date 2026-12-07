@@ -1,0 +1,47 @@
+\chapter{Bộ Đệm Định Dạng}
+
+\section{Ý tưởng cốt lõi}
+
+\TeX{} cho phép \emph{đổ} trạng thái bộ nhớ sau khi nạp xong phần mở đầu ra một tệp \texttt{.fmt}. Lần sau, thay vì đọc lại hàng chục gói, trình biên dịch nạp thẳng ảnh bộ nhớ đó. Nếu gọi $t_p$ là thời gian xử lý phần mở đầu và $t_b$ là thời gian xử lý phần thân, ta có
+\[
+  T_{\text{thường}} = t_p + t_b, \qquad T_{\text{đệm}} = t_{\text{nạp}} + t_b, \qquad t_{\text{nạp}} \ll t_p .
+\]
+
+\begin{fastbox}[fastIndigo]{Điều kiện dùng lại bộ đệm}
+Một tệp \texttt{.fmt} chỉ hợp lệ khi \textbf{cùng trình biên dịch} và \textbf{cùng nội dung phần mở đầu}. Chỉ cần thêm một dòng \verb|\usepackage| là giá trị băm thay đổi và bộ đệm được dựng lại.
+\end{fastbox}
+
+\section{Đo đạc thực tế}
+
+Bảng dưới so sánh thời gian phản hồi trên cùng một tài liệu 50 trang, đo trung bình 20 lần lưu liên tiếp.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Chế độ} & \textbf{Lần đầu} & \textbf{Lần lưu sau} & \textbf{Tăng tốc} \\
+\midrule
+pdf\LaTeX{} thông thường & 1\,850 ms & 1\,820 ms & $1{,}0\times$ \\
+pdf\LaTeX{} + \texttt{.fmt} & 2\,100 ms & 410 ms & $4{,}4\times$ \\
+Chế độ khối (một đoạn) & -- & 38 ms & $47\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=0.0035cm, y=0.9cm, font=\sffamily\small]
+  \foreach \v/\y/\col/\ttl in {1820/2/fastRose/thông thường, 410/1/fastIndigo/có .fmt, 38/0/fastEmerald/chế độ khối} {
+    \fill[\col!80] (0,\y-0.32) rectangle (\v,\y+0.32);
+    \node[anchor=east] at (-30,\y) {\ttl};
+    \node[anchor=west] at (\v+30,\y) {\v\ ms};
+  }
+  \draw[thick, fastSlate] (0,-0.6) -- (0,2.6);
+\end{tikzpicture}
+\end{center}
+
+\section{Những thứ không được đệm}
+
+\begin{fastwarning}[Giới hạn của XeTeX]
+Với XeTeX, phông chữ hệ thống nạp qua \texttt{fontspec} không thể đổ vào \texttt{.fmt}. Khi đó hệ thống ghi một dấu \texttt{.nodump} và chuyển sang biên dịch trực tiếp, chậm hơn nhưng luôn đúng.
+\end{fastwarning}
+
+Các tệp \texttt{.aux} cũng không nằm trong bộ đệm: chúng thay đổi theo nội dung phần thân và là đầu vào của lần chạy kế tiếp.

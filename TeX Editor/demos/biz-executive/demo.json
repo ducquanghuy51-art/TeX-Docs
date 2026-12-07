@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Báo cáo Thường niên",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Trang bìa · tóm tắt điều hành · bảng KPI · biểu đồ cột TikZ · khuyến nghị",
+  "pages": [4, 9],
+  "packages": ["fasttheme.sty", "fasttheme-business-executive.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

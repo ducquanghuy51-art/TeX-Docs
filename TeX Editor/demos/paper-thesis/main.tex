@@ -1,0 +1,59 @@
+\documentclass[a4paper,12pt]{report}
+\usepackage[top=2.0cm,bottom=2.0cm,left=3.5cm,right=2.0cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{setspace}
+\usepackage{fastcolors}
+\usepackage[type=paper,style=thesis]{fasttheme}
+
+\onehalfspacing
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large\bfseries BỘ GIÁO DỤC VÀ ĐÀO TẠO \\ TRƯỜNG ĐẠI HỌC BÁCH KHOA}\par
+\vspace{0.5cm}
+{\color{themePrimary}\rule{0.4\linewidth}{1pt}}\par
+\vspace{3cm}
+{\large NGUYỄN VĂN CHUNG}\par
+\vspace{2cm}
+{\LARGE\bfseries\color{themePrimary} NGHIÊN CỨU HỆ THỐNG BIÊN DỊCH \\[0.4ex] TÀI LIỆU KHOA HỌC HIỆU NĂNG CAO}\par
+\vspace{1.5cm}
+{\large Chuyên ngành: Khoa học Máy tính \\ Mã số: 8480101}\par
+\vspace{1.5cm}
+{\large\bfseries LUẬN VĂN THẠC SĨ KỸ THUẬT}\par
+\vspace{2cm}
+{\large NGƯỜI HƯỚNG DẪN KHOA HỌC: \\ PGS.\,TS. TRẦN THỊ HỒNG}\par
+\vfill
+{\large Hà Nội -- 2026}
+\end{titlepage}
+
+\chapter*{LỜI CAM ĐOAN}
+\thispagestyle{plain}
+Tôi xin cam đoan đây là công trình nghiên cứu của riêng tôi dưới sự hướng dẫn của PGS.\,TS. Trần Thị Hồng. Các số liệu và kết quả trình bày trong luận văn là trung thực và chưa từng được công bố trong bất kỳ công trình nào khác.
+
+\vspace{2cm}
+\hfill\begin{tabular}{c}
+\textit{Hà Nội, ngày 01 tháng 11 năm 2026} \\
+\textbf{Học viên} \\[2cm]
+\textbf{Nguyễn Văn Chung}
+\end{tabular}
+
+\tableofcontents
+
+\include{chapters/tong-quan}
+\include{chapters/thiet-ke}
+\include{chapters/thuc-nghiem}
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\bibitem{knuth} D.~E.~Knuth (1986), \emph{The \TeX book}, Addison-Wesley.
+\bibitem{lamport} L.~Lamport (1994), \emph{\LaTeX: A Document Preparation System}, Addison-Wesley.
+\bibitem{vntex} H.~T.~Thành (2001), ``Vietnamese \TeX{} and \LaTeX{} support,'' \emph{TUGboat} 22(3).
+\end{thebibliography}
+
+\end{document}

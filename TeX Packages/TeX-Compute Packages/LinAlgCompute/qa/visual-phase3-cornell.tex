@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{lpcompute}
+\IfFileExists{cornellnote.sty}{\usepackage{cornellnote}}{}
+\begin{document}
+\LPIneqSystem{R}[ineq={x>=0,y>=0,x+y<=4}]
+\LPOptimize{Q}[region=R,obj={x+2*y},goal=max]
+\newcommand\LPFigure{%
+  \LPTikzDrawRegion{R}[window={-.6:4.7,-.6:4.7},export-coords=false]
+  \LPTikzDrawObjective{Q}[levels={max},show-gradient=false]}
+\ifdefined\CornellGeoPad
+  \CornellGeoPad[width=5.5cm,height=5cm,grid=none,auto-fit=false]{%
+    \LPTikzCornellSetup{5.5cm}{5cm}\LPFigure}
+  \par
+  \CornellGeoSplit[height=5cm,grid=none,auto-fit=false]{%
+    \LPTikzCornellSetup{\linewidth-4pt}{5cm}\LPFigure}{\(\max F=8\).}
+  \typeout{VISUAL-P3-CORNELL=real}
+\else
+  \noindent\begin{minipage}{5.5cm}
+    \begin{tikzpicture}[lpcompute layers]
+      \LPTikzCornellSetup{\linewidth}{5cm}\LPFigure
+    \end{tikzpicture}
+  \end{minipage}
+  \typeout{VISUAL-P3-CORNELL=fallback}
+\fi
+\typeout{VISUAL-P3-CORNELL-COMPILED}
+\end{document}

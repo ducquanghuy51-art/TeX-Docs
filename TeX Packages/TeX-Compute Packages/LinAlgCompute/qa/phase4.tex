@@ -1,0 +1,89 @@
+\documentclass{article}
+\usepackage{lpcompute}
+\begin{document}
+\LPTikzSet[width=6cm]
+\LPTikzDefineStyle{mono}[preset=exam-bw,grid=true]
+\LPIneqSystem{R}[ineq={x+2*y<=10,2*x+y<8,x>=0,y>=0}]
+\LPObjective{F}[expr={40*x+30*y}]
+\LPOptimize{Q}[region=R,obj=F]
+\begin{tikzpicture}
+\LPTikzDrawRegion{R}[style=mono,window={-2:6,-2:6},show-projections=false]
+\LPTikzDrawLattice{R}[count-into=\Count,optimize-obj=F]
+\typeout{T20-COUNT=\Count}
+\path (2,4) coordinate (raw-B);
+\pgfextractx{\dimen0}{\pgfpointanchor{B}{center}}
+\pgfextractx{\dimen2}{\pgfpointanchor{raw-B}{center}}
+\pgfextracty{\dimen4}{\pgfpointanchor{B}{center}}
+\pgfextracty{\dimen6}{\pgfpointanchor{raw-B}{center}}
+\ifdim\dimexpr\dimen0-\dimen2\relax<.01pt
+  \ifdim\dimexpr\dimen0-\dimen2\relax>-.01pt
+    \ifdim\dimexpr\dimen4-\dimen6\relax<.01pt
+      \ifdim\dimexpr\dimen4-\dimen6\relax>-.01pt
+        \typeout{T17-MAPPING=consistent}
+      \fi
+    \fi
+  \fi
+\fi
+\LPTikzDrawObjective{Q}[levels={all-vertices}]
+\LPTikzTestPoint{R}[points={T(1/2,1),N(4,1)}]
+\LPTikzExportCoords{R}[prefix=r-]
+\draw (r-O)--(B);
+\end{tikzpicture}
+\LPTikzDrawStep{R}[step=2,title={Bước 2}]
+\LPTikzDrawStep{R}[step=1..4,preset=modern-color]
+\LPSystem{G}[eq={2x+y=4,x-y=-1}]
+\LPTikzDrawSystem{G}[line-labels=eq]
+\LPTikzDrawParamLine[eq={(m-1)*x+y=2*m-1},values={-1,0,2}]
+\LPIneqSystem{S}[ineq={x>=0,y>=0}]
+\LPTikzDrawLattice{S}[window={-1:2,-1:2},filter=boundary,count-into=\Count]
+\typeout{T20-BOUNDARY=\Count}
+\begingroup
+  \LPTikzDrawLattice{S}[window={-1:2,-1:2},filter=interior,count-into=\Count]
+  \typeout{T20-INTERIOR=\Count}
+\endgroup
+\typeout{T20-COUNT-OUTER=\Count}
+\LPTikzDrawLattice{R}[window={0:1,0:1},count-into=\Count]
+\typeout{T20-CROPPED=\Count}
+
+% T18: each configuration layer, with call values taking precedence.
+\begingroup
+\LPTikzSet[preset=modern-color,width=5cm,exclude-mode=none]
+\LPTikzDefineStyle{showcase}[preset=exam-bw,exclude-mode=complement,line-style={green,thick}]
+\ExplSyntaxOn
+\__lpcompute_tikz_begin:nn{R}{style=showcase,preset=beamer-slide,exclude-mode=band,
+  line-1-style={red,dashed}}
+\iow_term:e{T18-PRESET=\l__lpcompute_tikz_preset_tl}
+\iow_term:e{T18-STYLE=\__lpcompute_tikz_get:n{exclude-mode},\__lpcompute_tikz_get:n{line-1-style}}
+\__lpcompute_tikz_end:
+\ExplSyntaxOff
+\LPTikzDrawRegion{R}[style=showcase,exclude-mode=none]
+\endgroup
+\ExplSyntaxOn
+\iow_term:e{T18-SCOPE=\prop_item:Nn\l__lpcompute_tikz_defaults_prop{width}}
+\ExplSyntaxOff
+
+% T19: large coordinate and exact fraction labels, including close projections.
+\LPSystem{Large}[eq={x=5000,y=8000}]
+\LPTikzDrawSystem{Large}[width=7.5cm,align=center,caption={Tọa độ lớn}]
+\LPIneqSystem{Fractions}[ineq={x>=1/3,x<=2/5,y>=0,y<2/3}]
+\LPTikzDrawRegion{Fractions}[preset=exam-bw,line-labels=none,
+  show-intercepts=true,stagger-ticks=true,vertex-labels=both,
+  region-style={fill=black!5,draw=red},window={0:2,-1:2}]
+\typeout{T19-LARGE=5000,8000}
+
+% Diagnosed context errors leave the active frame and caller macros usable.
+\ExplSyntaxOn
+\msg_redirect_module:nnn{lpcompute}{error}{warning}
+\ExplSyntaxOff
+\LPTikzExportCoords{R}
+\LPTikzDrawLattice{S}[count-into=\Count]
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \LPTikzDrawRegion{R}[width=5cm,window={-2:6,-2:6},exclude-mode=none]
+  \LPTikzDrawStep{R}[step=1,window={-2:7,-2:6}]
+  \LPTikzDrawRegion{R}[caption={Invalid in an open picture}]
+  \LPTikzExportCoords{R}
+  \draw (O)--(B);
+\end{tikzpicture}
+\typeout{T17-DIAGNOSTICS=DONE}
+
+\end{document}

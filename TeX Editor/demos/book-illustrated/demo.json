@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Giáo trình Vật lý Trực quan",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "3 chương · nhiều hình TikZ · hộp ghi nhớ · bảng số liệu",
+  "pages": [6, 14],
+  "packages": ["fasttheme.sty", "fasttheme-book-illustrated.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

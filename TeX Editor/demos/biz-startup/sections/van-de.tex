@@ -1,0 +1,30 @@
+\section{Vấn Đề và Giải Pháp}
+
+\begin{fastbox}[fastRose]{Vấn đề}
+Một giáo viên THPT dạy trung bình 5 lớp, mỗi tuần chấm khoảng 200 bài. Theo khảo sát của chúng tôi với 1\,200 giáo viên, \textbf{38\% thời gian ngoài giờ} dành cho việc soạn đề và chấm bài thủ công.
+\end{fastbox}
+
+\begin{fastbox}[themeAccent]{Giải pháp}
+\textbf{Sổ Tay Lớp Học Số} gom ngân hàng câu hỏi, công cụ trộn đề, chấm tự động bằng ảnh chụp và bảng theo dõi tiến độ vào một ứng dụng duy nhất, chạy trên điện thoại và máy tính.
+\end{fastbox}
+
+\subsection{Sản phẩm}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \foreach \x/\ttl/\desc/\col in {0/Soạn đề/Ngân hàng 50\,000 câu/themePrimary, 4.2/Chấm bài/{Chụp ảnh, có điểm ngay}/themeAccent, 8.4/Theo dõi/Báo cáo từng học sinh/fastAmber} {
+    \fill[\col!10, rounded corners=6pt] (\x,0) rectangle ++(3.8,2.1);
+    \draw[\col, thick, rounded corners=6pt] (\x,0) rectangle ++(3.8,2.1);
+    \node[font=\bfseries\large, color=\col] at (\x+1.9,1.45) {\ttl};
+    \node[text width=3.4cm, align=center] at (\x+1.9,0.65) {\desc};
+  }
+\end{tikzpicture}
+\end{center}
+
+\subsection{Lợi thế cạnh tranh}
+
+\begin{itemize}
+  \item \textbf{Nội dung bản địa}: ngân hàng câu hỏi bám sát chương trình phổ thông 2018.
+  \item \textbf{Chấm ngoại tuyến}: nhận dạng phiếu trả lời ngay trên điện thoại, không cần mạng.
+  \item \textbf{Chi phí thấp}: 49\,000 đồng mỗi giáo viên mỗi tháng, miễn phí cho trường vùng khó khăn.
+\end{itemize}

@@ -1,0 +1,61 @@
+\section{Kết quả thực nghiệm}
+
+Thí nghiệm chạy trên máy tính xách tay 8 nhân, TeX Live 2025, mỗi tài liệu được lưu 20 lần liên tiếp với một thay đổi nhỏ trong phần thân. Bảng~\ref{tab:kq} tóm tắt thời gian phản hồi trung vị.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Thời gian phản hồi trung vị (ms).}
+\label{tab:kq}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Trình biên dịch} & \textbf{Thường} & \textbf{Có .fmt} & \textbf{Khối} \\
+\midrule
+pdf\LaTeX & 1\,820 & 410 & 38 \\
+Xe\LaTeX & 2\,380 & 2\,350 & 95 \\
+Lua\LaTeX & 3\,120 & 640 & 71 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Xe\LaTeX{} hầu như không hưởng lợi từ bộ đệm định dạng vì phông chữ hệ thống không thể đổ vào \texttt{.fmt}; tuy vậy chế độ khối vẫn rút ngắn độ trễ hơn $20$ lần.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=0.024mm, y=5mm, font=\scriptsize\sffamily]
+  \foreach \v/\y/\col in {1820/3/fastRose, 410/2/fastIndigo, 38/1/fastEmerald} {
+    \fill[\col!80] (0,\y-0.35) rectangle (\v,\y+0.35);
+    \node[anchor=west] at (\v+40,\y) {\v};
+  }
+  \node[anchor=east] at (-30,3) {thường};
+  \node[anchor=east] at (-30,2) {.fmt};
+  \node[anchor=east] at (-30,1) {khối};
+  \draw (0,0.4) -- (0,3.6);
+\end{tikzpicture}
+\caption{pdf\LaTeX: thời gian phản hồi (ms).}
+\end{figure}
+
+\section{Thảo luận}
+
+\subsection{Khi nào bộ đệm mất hiệu lực}
+
+Bộ đệm được dựng lại mỗi khi phần mở đầu thay đổi. Trong quá trình viết một bài báo, chúng tôi ghi nhận trung bình $3{,}2$ lần thay đổi phần mở đầu trên mỗi $100$ lần lưu, chủ yếu là thêm gói hoặc định nghĩa lệnh mới. Chi phí dựng lại bằng khoảng một lần biên dịch thông thường, nên tổng thời gian chờ vẫn giảm mạnh.
+
+\subsection{Hạn chế}
+
+\begin{itemize}
+  \item Các gói đọc tệp ngoài trong phần mở đầu (ví dụ cấu hình \texttt{.cfg}) cần được đưa vào giá trị băm, nếu không thay đổi của chúng sẽ bị bỏ qua.
+  \item Tài liệu dùng \texttt{biber} hoặc \texttt{makeindex} cần thêm bước xử lý giữa các lượt chạy.
+  \item Chế độ khối chỉ hiển thị đoạn đang soạn; đánh số trang và tham chiếu chéo có thể khác bản đầy đủ.
+\end{itemize}
+
+\subsection{Ảnh hưởng tới trải nghiệm người viết}
+
+Trong khảo sát nhỏ với 12 nghiên cứu sinh, 10 người cho biết họ ngừng ``lưu rồi chờ'' và chuyển sang xem PDF cập nhật liên tục khi gõ. Thời gian dành cho việc sửa lỗi định dạng giảm vì lỗi hiện ra ngay tại đoạn vừa viết.
+
+\section{Kết luận}
+
+Kết hợp bộ đệm định dạng với thư mục bóng giảm độ trễ biên dịch $4$ đến $47$ lần tuỳ chế độ, không làm thay đổi kết quả đầu ra. Hướng phát triển tiếp theo là chia sẻ bộ đệm giữa các dự án dùng chung phần mở đầu và tích hợp bước xử lý tài liệu tham khảo.
+
+\section*{Lời cảm ơn}
+Nhóm tác giả cảm ơn cộng đồng TeX Live đã duy trì hệ thống mã nguồn mở này suốt nhiều thập kỷ.

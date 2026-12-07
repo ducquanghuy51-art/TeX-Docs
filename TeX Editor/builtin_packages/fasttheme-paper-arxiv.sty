@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme-paper-arxiv}[2026/10/30 v1.0 FastTeX Modern ArXiv / Nature Preprint Style]
+
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{fancyhdr}
+
+\providecolor{themePrimary}{HTML}{4F46E5}   % Indigo
+\providecolor{themeAccent}{HTML}{D97706}    % Amber
+\providecolor{themeDark}{HTML}{1E293B}      % Slate 800
+\providecolor{themeGray}{HTML}{64748B}      % Slate 500
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\textsf{\scriptsize\color{themeGray}PREPRINT --- FASTTEX SCIENTIFIC RESEARCH}}
+\fancyhead[R]{\textsf{\scriptsize\bfseries\color{themePrimary}\thepage}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\textsf{\scriptsize\color{themeGray}\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\titleformat{\section}
+  {\normalfont\large\sffamily\bfseries\color{themeDark}}
+  {\thesection}{0.8em}{\color{themePrimary}}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\sffamily\bfseries\color{themePrimary}}
+  {\thesubsection}{0.8em}{}
+
+\endinput

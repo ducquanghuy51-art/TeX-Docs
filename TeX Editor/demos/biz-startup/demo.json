@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Đề án Gọi vốn Khởi nghiệp",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Vấn đề và giải pháp · quy mô thị trường · lộ trình TikZ · kế hoạch sử dụng vốn",
+  "pages": [3, 8],
+  "packages": ["fasttheme.sty", "fasttheme-business-startup.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

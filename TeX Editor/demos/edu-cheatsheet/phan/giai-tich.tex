@@ -1,0 +1,38 @@
+\begin{fastbox}[fastIndigo]{1. Đạo hàm cơ bản và hàm hợp}
+$(x^n)' = nx^{n-1} \;\Rightarrow\; (u^n)' = nu^{n-1}u'$ \\
+$(\sin x)' = \cos x \;\Rightarrow\; (\sin u)' = u'\cos u$ \\
+$(\cos x)' = -\sin x \;\Rightarrow\; (\cos u)' = -u'\sin u$ \\
+$(\tan x)' = \dfrac{1}{\cos^2 x} = 1 + \tan^2 x$ \\
+$(e^x)' = e^x \;\Rightarrow\; (e^u)' = u'e^u$ \\
+$(a^x)' = a^x\ln a$ \\
+$(\ln x)' = \dfrac{1}{x} \;\Rightarrow\; (\ln|u|)' = \dfrac{u'}{u}$ \\
+$(\log_a x)' = \dfrac{1}{x\ln a}$
+\end{fastbox}
+
+\begin{fastbox}[fastEmerald]{2. Quy tắc đạo hàm}
+$(uv)' = u'v + uv'$ \qquad $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$ \\[0.4ex]
+Tiếp tuyến tại $M(x_0;y_0)$: $y = f'(x_0)(x - x_0) + y_0$
+\end{fastbox}
+
+\begin{fastbox}[fastAmber]{3. Khảo sát hàm số}
+\textbf{Cực trị:} $f'(x_0) = 0$ và $f'$ đổi dấu qua $x_0$. \\
+\textbf{Tiệm cận đứng:} $x = x_0$ nếu $\lim\limits_{x\to x_0^\pm} f(x) = \pm\infty$. \\
+\textbf{Tiệm cận ngang:} $y = L$ nếu $\lim\limits_{x\to\pm\infty} f(x) = L$. \\
+\textbf{GTLN, GTNN trên $[a;b]$:} so sánh $f(a)$, $f(b)$ và $f$ tại các điểm tới hạn.
+\end{fastbox}
+
+\begin{fastbox}[fastRose]{4. Bảng nguyên hàm}
+$\int x^\alpha\,\mathrm{d}x = \dfrac{x^{\alpha+1}}{\alpha+1} + C \ (\alpha \ne -1)$ \\
+$\int \dfrac{\mathrm{d}x}{x} = \ln|x| + C$ \qquad $\int e^{ax+b}\,\mathrm{d}x = \dfrac1a e^{ax+b} + C$ \\
+$\int \cos(ax+b)\,\mathrm{d}x = \dfrac1a\sin(ax+b) + C$ \\
+$\int \sin(ax+b)\,\mathrm{d}x = -\dfrac1a\cos(ax+b) + C$ \\
+$\int \dfrac{\mathrm{d}x}{\cos^2 x} = \tan x + C$
+\end{fastbox}
+
+\begin{fastbox}[fastCyan]{5. Tích phân}
+$\int_a^b f(x)\,\mathrm{d}x = F(b) - F(a)$ \\
+Từng phần: $\int_a^b u\,\mathrm{d}v = \bigl[uv\bigr]_a^b - \int_a^b v\,\mathrm{d}u$ \\
+Thứ tự đặt $u$: \textbf{lô -- đa -- lượng -- mũ} \\
+Diện tích: $S = \int_a^b |f(x) - g(x)|\,\mathrm{d}x$ \\
+Thể tích quay quanh $Ox$: $V = \pi\int_a^b f^2(x)\,\mathrm{d}x$
+\end{fastbox}

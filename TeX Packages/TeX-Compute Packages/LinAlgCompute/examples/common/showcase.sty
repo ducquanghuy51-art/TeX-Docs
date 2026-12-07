@@ -1,0 +1,40 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{examples/showcase}[2026/11/21 Chuong trinh trinh dien]
+\RequirePackage{fontspec,fvextra}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\definecolor{ShowAccent}{HTML}{245375}
+\definecolor{ShowInk}{HTML}{172A3A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand\ShowTitle[3]{%
+ {\sffamily\bfseries\small\color{ShowAccent}#1\par}%
+ \smallskip{\sffamily\bfseries\LARGE\color{ShowInk}#2\par}%
+ {\large #3\par}\smallskip{\color{ShowAccent}\hrule}\medskip}
+\newcommand\ShowFlow[1]{\par{\sffamily\small\textbf{Giải thích luồng hoạt động.}\enspace #1\par}}
+\newcounter{showchunk}
+\newenvironment{ShowCode}[2]{%
+ \stepcounter{showchunk}\edef\ShowFile{\jobname-chunk-\theshowchunk.tmp}%
+ \def\ShowCodeTitle{#1}\def\ShowCodeNote{#2}%
+ \VerbatimEnvironment\begin{VerbatimOut}{\ShowFile}%
+}{%
+ \end{VerbatimOut}%
+ \par\input{\ShowFile}\par
+ \begin{tcolorbox}[enhanced,breakable,colback=ShowAccent!4,colframe=ShowAccent,
+  fonttitle=\sffamily\bfseries\small,title={\ShowCodeTitle},
+  left=2mm,right=2mm,top=1mm,bottom=1mm]
+   \let\FancyVerbFormatLine\ShowListingLine
+   \VerbatimInput[breaklines,breakanywhere,fontsize=\footnotesize,
+     formatcom=\color{ShowInk}]{\ShowFile}
+ \end{tcolorbox}%
+ \ShowFlow{\ShowCodeNote}%
+}
+
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \ShowListingLine #1
+  {\regex_match:nnTF{\A\s*\x{25}}{#1}{\textcolor{ShowAccent}{#1}}{#1}}
+\ExplSyntaxOff

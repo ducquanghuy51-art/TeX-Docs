@@ -1,0 +1,45 @@
+\documentclass[a4paper,11pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{fancyvrb}
+\usepackage[most]{tcolorbox}
+\usepackage{fastcolors}
+% Chính tài liệu này dùng fasttheme: tiêu đề chương, đầu trang và mục lục đến từ mô-đun book-tech.
+\usepackage[type=book,style=tech]{fasttheme}
+
+% --- Công cụ của tài liệu hướng dẫn ------------------------------------------
+% vidu: mã nguồn bên trái, kết quả bên phải; cả hai đọc từ cùng một tệp nên luôn khớp.
+\newcounter{vidu}
+\newenvironment{vidu}
+  {\stepcounter{vidu}\VerbatimOut{\jobname-vidu-\thevidu.tex}}
+  {\endVerbatimOut\viduhienthi}
+\newcommand{\viduhienthi}{%
+  \par\smallskip\noindent
+  \begin{tcolorbox}[sidebyside, lefthand ratio=0.5, colback=black!3, colbacklower=white,
+      colframe=black!20, boxrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=3pt, bottom=3pt]
+    \VerbatimInput[fontsize=\footnotesize]{\jobname-vidu-\thevidu.tex}
+  \tcblower
+    \input{\jobname-vidu-\thevidu.tex}
+  \end{tcolorbox}\par\smallskip}
+% lenh{tên}{tham số}: tiêu đề cho một lệnh của gói.
+\newcommand{\lenh}[2]{\par\bigskip\noindent{\ttfamily\bfseries\color{fastIndigo}\textbackslash #1}{\ttfamily\color{fastSlate}#2}\par\nopagebreak\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+
+\title{\Huge\bfseries\sffamily fasttheme \\[0.6ex] \Large Hướng dẫn sử dụng bộ khung phong cách của FastTeX}
+\author{FastTeX}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\input{phan/bat-dau}
+\input{phan/mo-dun}
+\input{phan/hop}
+\input{phan/viet-mo-dun}
+
+\end{document}

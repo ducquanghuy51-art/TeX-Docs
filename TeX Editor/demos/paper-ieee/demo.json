@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Bài báo Hai cột",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Bài báo hai cột · tóm tắt · bảng kết quả · biểu đồ TikZ · tài liệu tham khảo",
+  "pages": [2, 5],
+  "packages": ["fasttheme.sty", "fasttheme-paper-ieee.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

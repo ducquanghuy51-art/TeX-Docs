@@ -1,0 +1,54 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=2cm,bottom=2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{fancyvrb}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fastcolors}
+\usepackage{fastspacing}
+
+% --- Công cụ của tài liệu hướng dẫn ------------------------------------------
+% vidu: mã nguồn bên trái, kết quả bên phải; cả hai đọc từ cùng một tệp nên luôn khớp.
+\newcounter{vidu}
+\newenvironment{vidu}
+  {\stepcounter{vidu}\VerbatimOut{\jobname-vidu-\thevidu.tex}}
+  {\endVerbatimOut\viduhienthi}
+\newcommand{\viduhienthi}{%
+  \par\smallskip\noindent
+  \begin{tcolorbox}[sidebyside, lefthand ratio=0.55, colback=black!3, colbacklower=white,
+      colframe=black!20, boxrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=3pt, bottom=3pt]
+    \VerbatimInput[fontsize=\footnotesize]{\jobname-vidu-\thevidu.tex}
+  \tcblower
+    \input{\jobname-vidu-\thevidu.tex}
+  \end{tcolorbox}\par\smallskip}
+% lenh{tên}{tham số}: tiêu đề cho một lệnh của gói.
+\newcommand{\lenh}[2]{\par\bigskip\noindent{\ttfamily\bfseries\color{fastIndigo}\textbackslash #1}{\ttfamily\color{fastSlate}#2}\par\nopagebreak\smallskip}
+% thuoc{độ dài}: thanh có đúng độ dài đó, kèm tên và giá trị.
+\newcommand{\thuoc}[1]{\texttt{\small\string#1} & \texttt{\small\the#1} & {\color{fastIndigo}\rule{#1}{7pt}} \\}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries\color{fastIndigo} fastspacing}\par\vspace{4pt}
+{\large Hướng dẫn sử dụng hệ thống khoảng cách của FastTeX}\par\vspace{8pt}
+\begin{tikzpicture}
+  \foreach \w [count=\x] in {1,2,4,8,12,16,24,32,48}
+    \fill[fastIndigo!\the\numexpr 20+\x*8\relax] (0,-\x*0.22) rectangle ++(\w pt,0.14);
+\end{tikzpicture}
+\end{center}
+
+\tableofcontents
+\bigskip
+
+\input{phan/bat-dau}
+\input{phan/khoang-cach}
+\input{phan/bo-goc-vien}
+\input{phan/dem-nhip}
+\input{phan/macro}
+
+\end{document}

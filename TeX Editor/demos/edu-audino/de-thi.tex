@@ -1,0 +1,62 @@
+% Phần 1: đề thi chính thức
+\audinoExamHeader
+
+\begin{problem}[2,0]{Phương trình và hệ phương trình}
+Giải các phương trình và hệ phương trình sau:
+\begin{enumerate}
+  \item $x^{2}-5x+6=0$;\pts{0,5}
+  \item $\dfrac{x+1}{x-2}-\dfrac{2}{x+2}=\dfrac{8}{x^{2}-4}$;\pts{0,75}
+  \item $\begin{cases} 2x+3y=7\\ 4x-y=-7. \end{cases}$\pts{0,75}
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[2,5]{Hàm số bậc hai}
+Cho parabol $(P)\colon y=x^{2}$ và đường thẳng $(d)\colon y=2x+m-1$ ($m$ là tham số).
+\begin{enumerate}
+  \item Vẽ parabol $(P)$ trên mặt phẳng tọa độ $Oxy$.\pts{0,75}
+  \item Tìm $m$ để $(d)$ cắt $(P)$ tại hai điểm phân biệt có hoành độ $x_1,x_2$ thỏa mãn
+        $x_1^{2}+x_2^{2}=10$.\pts{1,0}
+  \item Chứng minh rằng với mọi $m$ thỏa mãn điều kiện ở câu b), biểu thức
+        $A=\dfrac{(x_1-x_2)^2}{4}$ luôn không âm.\pts{0,75}
+\end{enumerate}
+\end{problem}
+
+\begin{problem}[3,0]{Hình học phẳng}
+\begin{minipage}[t]{.57\linewidth}\vspace{0pt}\raggedright
+Cho tam giác $ABC$ nhọn nội tiếp đường tròn $(O)$, các đường cao $BE$, $CF$ cắt nhau tại $H$.
+\begin{enumerate}
+  \item Chứng minh tứ giác $BCEF$ nội tiếp.\pts{1,0}
+  \item Gọi $K$ là giao điểm của $AH$ và $BC$. Chứng minh $AH\cdot AK = AE\cdot AC$.\pts{1,0}
+  \item Kẻ đường kính $AD$ của $(O)$, gọi $M$ là trung điểm $BC$. Chứng minh $BHCD$ là hình bình hành và ba điểm $H$, $M$, $D$ thẳng hàng.\pts{1,0}
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.39\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round,font=\small]
+  \coordinate(O)at(0,0);
+  \coordinate(A)at(115:1.7);\coordinate(B)at(210:1.7);\coordinate(C)at(330:1.7);
+  \coordinate(H)at($(A)+(B)+(C)$);\coordinate(D)at($(O)-(A)$);
+  \coordinate(E)at($(A)!(B)!(C)$);\coordinate(F)at($(A)!(C)!(B)$);
+  \coordinate(K)at($(B)!(A)!(C)$);\coordinate(M)at($(B)!.5!(C)$);
+  \draw[audinoMain!70,line width=.5pt](O)circle(1.7);
+  \draw[audinoMain,line width=.8pt](A)--(B)--(C)--cycle;
+  \draw[audinoMain,line width=.55pt](B)--(E)(C)--(F)(A)--(K);
+  \draw[audinoGold!85!black,line width=.55pt,dashed](A)--(D)(B)--(D)(C)--(D);
+  \draw[audinoGold!85!black,line width=.55pt,dotted](H)--(D);
+  \foreach \p in {A,B,C,D,E,F,H,K,M,O}{\fill[audinoMain](\p)circle(1.1pt);}
+  \node[above left,inner sep=1.5pt]at(A){$A$};\node[below left]at(B){$B$};\node[below right]at(C){$C$};
+  \node[below,inner sep=2pt]at(D){$D$};\node[right]at(E){$E$};\node[left]at(F){$F$};
+  \node[left,inner sep=2pt]at(H){$H$};\node[below,inner sep=2pt]at(K){$K$};
+  \node[below,inner sep=2pt]at(M){$M$};\node[above right,inner sep=1.5pt]at(O){$O$};
+\end{tikzpicture}
+\end{minipage}
+\end{problem}
+
+\begin{problem}[2,5]{Bất đẳng thức}
+Cho các số thực dương $a,b,c$ thỏa mãn $a+b+c=3$. Chứng minh rằng:
+\begin{enumerate}
+  \item $a^{2}+b^{2}+c^{2}\ge 3$;\pts{1,0}
+  \item $\dfrac1a+\dfrac1b+\dfrac1c\ge 3$.\pts{1,5}
+\end{enumerate}
+\end{problem}
+
+\audinoExamEnd

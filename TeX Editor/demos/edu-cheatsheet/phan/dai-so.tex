@@ -1,0 +1,39 @@
+\begin{fastbox}[fastIndigo]{6. Lượng giác}
+$\sin^2 x + \cos^2 x = 1$ \qquad $1 + \tan^2 x = \dfrac{1}{\cos^2 x}$ \\
+$\sin 2x = 2\sin x\cos x$ \\
+$\cos 2x = \cos^2 x - \sin^2 x = 2\cos^2 x - 1 = 1 - 2\sin^2 x$ \\
+Hạ bậc: $\cos^2 x = \dfrac{1 + \cos 2x}{2}$, \ $\sin^2 x = \dfrac{1 - \cos 2x}{2}$
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05, font=\scriptsize]
+  \draw[themeGray!60] (0,0) circle (1);
+  \draw[->] (-1.25,0) -- (1.3,0) node[right] {$\cos$};
+  \draw[->] (0,-1.25) -- (0,1.3) node[above] {$\sin$};
+  \foreach \ang/\lab in {30/\frac{\pi}{6}, 45/\frac{\pi}{4}, 60/\frac{\pi}{3}, 90/\frac{\pi}{2}, 120/\frac{2\pi}{3}, 150/\frac{5\pi}{6}, 180/\pi} {
+    \fill[themePrimary] (\ang:1) circle (1.1pt);
+    \node at (\ang:1.32) {$\lab$};
+  }
+  \draw[themeAccent, thick] (0,0) -- (60:1);
+  \draw[themeAccent, dashed] (60:1) -- (0.5,0);
+\end{tikzpicture}
+\end{center}
+\end{fastbox}
+
+\begin{fastbox}[fastEmerald]{7. Mũ và logarit}
+$a^m a^n = a^{m+n}$ \qquad $(a^m)^n = a^{mn}$ \\
+$\log_a(xy) = \log_a x + \log_a y$ \\
+$\log_a x^\alpha = \alpha\log_a x$ \qquad $\log_a x = \dfrac{\ln x}{\ln a}$ \\
+$a^x > a^y \iff x > y$ khi $a > 1$; đảo chiều khi $0 < a < 1$.
+\end{fastbox}
+
+\begin{fastbox}[fastAmber]{8. Số phức}
+$z = a + bi$, \ $|z| = \sqrt{a^2 + b^2}$, \ $\bar z = a - bi$ \\
+$z = r(\cos\varphi + i\sin\varphi)$ \\
+Moivre: $z^n = r^n(\cos n\varphi + i\sin n\varphi)$ \\
+$z\bar z = |z|^2$ \qquad $\dfrac{z_1}{z_2} = \dfrac{z_1\bar z_2}{|z_2|^2}$
+\end{fastbox}
+
+\begin{fastbox}[fastRose]{9. Dãy số}
+\textbf{Cấp số cộng:} $u_n = u_1 + (n-1)d$, \ $S_n = \dfrac{n(u_1 + u_n)}{2}$ \\
+\textbf{Cấp số nhân:} $u_n = u_1q^{n-1}$, \ $S_n = u_1\dfrac{1 - q^n}{1 - q}$ \ $(q \ne 1)$
+\end{fastbox}

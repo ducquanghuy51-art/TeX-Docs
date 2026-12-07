@@ -1,0 +1,77 @@
+\chapter{Bốn hộp dùng chung}
+
+Các hộp dựa trên \texttt{tcolorbox}, có thể ngắt qua trang (\texttt{breakable}) và dùng được trong mọi phong cách.
+
+\section{Hộp nội dung}
+
+\lenh{begin\{fastbox\}}{[<màu>]\{<tiêu đề>\} ... \textbackslash end\{fastbox\}}
+Hộp có tiêu đề, nền rất nhạt và viền đậm cùng màu. Màu mặc định \texttt{fastIndigo}; nhận mọi tên màu, kể cả màu của mô-đun.
+
+\begin{vidu}
+\begin{fastbox}{Định nghĩa}
+Hàm số liên tục là hàm
+không có bước nhảy.
+\end{fastbox}
+
+\begin{fastbox}[fastEmerald]{Kết quả}
+Đạt 9,5 điểm.
+\end{fastbox}
+\end{vidu}
+
+\begin{vidu}
+\begin{fastbox}[themeAccent]{Theo màu phong cách}
+Đổi phong cách thì hộp đổi màu theo.
+\end{fastbox}
+\end{vidu}
+
+\section{Mẹo và cảnh báo}
+
+\lenh{begin\{fasttip\}}{[<tiêu đề>] ... \textbackslash end\{fasttip\}}
+Hộp mẹo màu xanh ngọc. Tiêu đề mặc định là \emph{Mẹo Tối Ưu}.
+
+\begin{vidu}
+\begin{fasttip}
+Nhấn Ctrl+Enter để biên dịch.
+\end{fasttip}
+
+\begin{fasttip}[Gợi ý]
+Tiêu đề tự đặt.
+\end{fasttip}
+\end{vidu}
+
+\lenh{begin\{fastwarning\}}{[<tiêu đề>] ... \textbackslash end\{fastwarning\}}
+Hộp cảnh báo màu hổ phách. Tiêu đề mặc định là \emph{Lưu Ý Quan Trọng}.
+
+\begin{vidu}
+\begin{fastwarning}
+Không sửa tệp trong thư mục shadow.
+\end{fastwarning}
+
+\begin{fastwarning}[Hạn nộp]
+Trước 17 giờ thứ Sáu.
+\end{fastwarning}
+\end{vidu}
+
+\section{Định lý}
+
+\lenh{begin\{fasttheorem\}}{\{<tên định lý>\}\{<nhãn>\} ... \textbackslash end\{fasttheorem\}}
+Hộp định lý, tiêu đề tự thêm chữ \emph{Định lý:} trước tên. Tham số thứ hai là nhãn để ghi chú, hiện \textbf{chưa} được dùng để tham chiếu; muốn tham chiếu, đặt \verb|\label| trong hộp sau một bộ đếm của bạn.
+
+\begin{vidu}
+\begin{fasttheorem}{Pythagoras}{thm:pytago}
+Trong tam giác vuông,
+$a^2 + b^2 = c^2$.
+\end{fasttheorem}
+\end{vidu}
+
+\section{Tuỳ biến thêm}
+
+Các hộp là \texttt{tcolorbox} thông thường, nên có thể đổi kiểu cho cả tài liệu bằng \verb|\tcbset| hoặc định nghĩa lại bằng \verb|\renewtcolorbox| sau khi nạp gói.
+
+\begin{vidu}
+\begin{fastbox}[fastRose]{Hộp dài}
+Nội dung hộp có thể kéo dài qua
+nhiều trang; hộp tự ngắt ở cuối trang
+và tiếp tục ở trang sau.
+\end{fastbox}
+\end{vidu}

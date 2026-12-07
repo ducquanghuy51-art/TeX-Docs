@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Bản thảo Preprint",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Preprint đơn cột · định lý · thuật toán · bảng và biểu đồ · tài liệu tham khảo",
+  "pages": [3, 8],
+  "packages": ["fasttheme.sty", "fasttheme-paper-arxiv.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

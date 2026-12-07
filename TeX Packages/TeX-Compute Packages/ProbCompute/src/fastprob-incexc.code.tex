@@ -1,0 +1,112 @@
+\NewDocumentCommand\ProbIncExc{m O{}}
+ {\IfNoValueTF{#1}
+   {\__fp_solver:nnnnn{inc-exc}{}{#2}{sets,universe}{\__fp_ie:n}}
+   {\__fp_solver:nnnnn{inc-exc}{#1}{#2}{sets,universe}{\__fp_ie:n}}}
+
+\prop_new:N\l__fp_ie_sets_prop
+\prop_new:N\l__fp_ie_count_prop
+\prop_new:N\l__fp_ie_exact_prop
+\seq_new:N\l__fp_ie_names_seq
+\tl_new:N\l__fp_ie_union_tl
+\tl_new:N\l__fp_ie_atom_tl
+\int_new:N\l__fp_ie_mask_int
+\int_new:N\l__fp_ie_size_int
+\int_new:N\l__fp_ie_bits_int
+\cs_new_protected:Npn \__fp_ie:n #1
+ {
+  \__fp_required:nN{sets}\l__fp_formula_tl
+  \__fp_option:nnN{universe}{}\l__fp_den_tl
+  \prop_clear:N\l__fp_ie_sets_prop
+  \prop_clear:N\l__fp_ie_count_prop
+  \prop_clear:N\l__fp_ie_exact_prop
+  \seq_clear:N\l__fp_ie_names_seq
+  \exp_args:NV\clist_map_inline:nn\l__fp_formula_tl
+   {\regex_extract_once:nnNTF{\A\s*([-A-Za-z0-9_&\s]+)\s*:\s*(\d+)\s*\Z}{##1}\l_tmpa_seq
+     {\exp_args:Nee\__fp_ie_input:nn{\seq_item:Nn\l_tmpa_seq{2}}{\seq_item:Nn\l_tmpa_seq{3}}}
+     {\__fp_domain:n{##1}}}
+  \int_set:Nn\l__fp_ie_size_int{\seq_count:N\l__fp_ie_names_seq}
+  \bool_if:nTF
+   {\int_compare_p:n{\l__fp_ie_size_int>=2} && \int_compare_p:n{\l__fp_ie_size_int<=4}
+    && \__fp_stage_ok_p:}
+   {
+    \prop_map_inline:Nn\l__fp_ie_sets_prop{\__fp_ie_mask:nn{##1}{##2}}
+    \int_set:Nn\l__fp_ie_bits_int{\__fp_pow_two:n{\l__fp_ie_size_int}-1}
+    \int_step_inline:nn{\l__fp_ie_size_int}{\prop_put:Nnn\l__fp_ie_exact_prop{##1}{0}}
+    \tl_set:Nn\l__fp_ie_union_tl{0}
+    \int_step_inline:nn{\l__fp_ie_bits_int}{\__fp_ie_atom:n{##1}}
+    \__fp_stage:nV{union}\l__fp_ie_union_tl
+    \tl_set:Nn\l__fp_value_tl{0}
+    \int_step_inline:nnnn{\l__fp_ie_size_int}{-1}{1}
+     {
+      \prop_get:NnN\l__fp_ie_exact_prop{##1}\l_tmpa_tl
+      \__fp_stage:nV{exactly.##1}\l_tmpa_tl
+      \__fastprob_bi_add:VVN\l_tmpa_tl\l__fp_value_tl\l__fp_value_tl
+      \__fp_stage:nV{at_least.##1}\l__fp_value_tl
+     }
+    \tl_if_empty:NF\l__fp_den_tl
+     {
+      \exp_args:NnV\regex_match:nnTF{\A\d+\Z}\l__fp_den_tl
+       {
+        \__fp_trim:N\l__fp_den_tl
+        \__fastprob_bi_sub:VVN\l__fp_den_tl\l__fp_ie_union_tl\l_tmpa_tl
+        \int_compare:nNnT{\exp_args:NV\__fp_sign:n\l_tmpa_tl}<{0}{\__fp_domain:n{universe}}
+        \str_if_eq:VnT\l__fp_den_tl{0}{\__fp_domain:n{universe}}
+        \__fp_stage:nV{neither}\l_tmpa_tl
+        \__fp_stage:nV{exactly.0}\l_tmpa_tl
+        \__fp_stage:nV{universe}\l__fp_den_tl
+        \bool_if:nT{\__fp_stage_ok_p:}
+         {
+          \__fp_rat_reduce:VVN\l_tmpa_tl\l__fp_den_tl\l_tmpb_tl
+          \__fp_stage_rat:nV{prob_neither}\l_tmpb_tl
+          \__fp_rat_reduce:VVN\l__fp_ie_union_tl\l__fp_den_tl\l_tmpb_tl
+          \__fp_stage_rat:nV{prob_union}\l_tmpb_tl
+         }
+       }{\__fp_domain:n{universe}}
+     }
+    \__fastprob_store_commit:nn{#1}{inc-exc}
+   }{\__fp_domain:n{sets}}
+ }
+\cs_new_protected:Npn \__fp_ie_input:nn #1#2
+ {
+  \tl_set:Nx\l_tmpa_tl{\tl_to_str:n{#1}}
+  \regex_replace_all:nnN{\s+}{}\l_tmpa_tl
+  \tl_set:Nn\l_tmpb_tl{#2}
+  \__fp_trim:N\l_tmpb_tl
+  \prop_if_in:NVTF\l__fp_ie_sets_prop\l_tmpa_tl{\__fp_domain:n{#1}}
+   {\prop_put:NVV\l__fp_ie_sets_prop\l_tmpa_tl\l_tmpb_tl}
+  \exp_args:NnV\regex_match:nnF{&}\l_tmpa_tl{\seq_put_right:NV\l__fp_ie_names_seq\l_tmpa_tl}
+ }
+\cs_new_protected:Npn \__fp_ie_mask:nn #1#2
+ {
+  \int_zero:N\l__fp_ie_mask_int
+  \regex_split:nnN{&}{#1}\l_tmpa_seq
+  \seq_remove_duplicates:N\l_tmpa_seq
+  \seq_map_inline:Nn\l_tmpa_seq
+   {
+    \seq_if_in:NnF\l__fp_ie_names_seq{##1}{\__fp_domain:n{##1}}
+    \seq_map_indexed_inline:Nn\l__fp_ie_names_seq
+     {\str_if_eq:nnT{##1}{####2}{\int_add:Nn\l__fp_ie_mask_int{\__fp_pow_two:n{####1-1}}}}
+   }
+  \exp_args:NNe\prop_if_in:NnTF\l__fp_ie_count_prop{\int_use:N\l__fp_ie_mask_int}
+   {\__fp_domain:n{#1}}{\prop_put:Nen\l__fp_ie_count_prop{\int_use:N\l__fp_ie_mask_int}{#2}}
+ }
+\cs_new_protected:Npn \__fp_ie_atom:n #1
+ {
+  \tl_set:Nn\l__fp_ie_atom_tl{0}
+  \int_step_inline:nnnn{#1}{1}{\l__fp_ie_bits_int}
+   {
+    \bool_if:nT{\__fp_subset_p:nn{#1}{##1}}
+     {
+      \prop_get:NnNF\l__fp_ie_count_prop{##1}\l_tmpa_tl
+       {\__fp_domain:n{missing~intersection~##1}\tl_set:Nn\l_tmpa_tl{0}}
+      \int_if_odd:nTF{\__fp_card:n{##1}-\__fp_card:n{#1}}
+       {\__fastprob_bi_sub:VVN\l__fp_ie_atom_tl\l_tmpa_tl\l__fp_ie_atom_tl}
+       {\__fastprob_bi_add:VVN\l__fp_ie_atom_tl\l_tmpa_tl\l__fp_ie_atom_tl}
+     }
+   }
+  \int_compare:nNnT{\exp_args:NV\__fp_sign:n\l__fp_ie_atom_tl}<{0}{\__fp_domain:n{#1}}
+  \__fastprob_bi_add:VVN\l__fp_ie_union_tl\l__fp_ie_atom_tl\l__fp_ie_union_tl
+  \exp_args:NNe\prop_get:NnN\l__fp_ie_exact_prop{\__fp_card:n{#1}}\l_tmpa_tl
+  \__fastprob_bi_add:VVN\l_tmpa_tl\l__fp_ie_atom_tl\l_tmpa_tl
+  \prop_put:NeV\l__fp_ie_exact_prop{\__fp_card:n{#1}}\l_tmpa_tl
+ }

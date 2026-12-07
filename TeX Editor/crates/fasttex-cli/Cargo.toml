@@ -1,0 +1,23 @@
+[package]
+name = "fasttex-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "fasttex"
+path = "src/main.rs"
+
+[dependencies]
+fasttex-daemon = { path = "../fasttex-daemon" }
+fasttex-synctex = { path = "../fasttex-synctex" }
+fasttex-diagnostics = { path = "../fasttex-diagnostics" }
+
+tokio = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }

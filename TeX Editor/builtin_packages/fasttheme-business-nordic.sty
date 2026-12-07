@@ -1,0 +1,34 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme-business-nordic}[2026/10/30 v1.0 FastTeX Nordic Minimalist Whitepaper Style]
+
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{fancyhdr}
+
+\providecolor{themePrimary}{HTML}{2E3440}   % Nordic Slate
+\providecolor{themeAccent}{HTML}{88C0D0}    % Frost Cyan
+\providecolor{themeGray}{HTML}{71717A}      % Muted Gray
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{themeGray!30}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\textsf{\scriptsize\color{themeGray}\MakeUppercase{\leftmark}}}
+\fancyhead[R]{\textsf{\scriptsize\color{themePrimary}\thepage}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\textsf{\scriptsize\color{themeGray}\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\titleformat{\section}
+  {\normalfont\Large\sffamily\bfseries\color{themePrimary}}
+  {\thesection}{1em}{}[\vspace{0.4ex}{\color{themeAccent!60}\titlerule[0.8pt]}]
+
+\titleformat{\subsection}
+  {\normalfont\large\sffamily\color{themePrimary!80}}
+  {\thesubsection}{1em}{}
+
+\endinput

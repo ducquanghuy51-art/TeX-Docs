@@ -1,0 +1,58 @@
+\chapter{Các mô-đun phong cách}
+
+Mỗi mô-đun quy định tiêu đề chương, mục, đầu trang, chân trang và mục lục. Bảng dưới liệt kê các mô-đun đi kèm FastTeX. Cột cuối cho biết phong cách đó đã có trong màn Phong cách tài liệu (kèm dự án mẫu) hay chưa; mô-đun chưa có vẫn dùng được bằng cách tự viết dòng \verb|\usepackage|.
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+\textbf{type} & \textbf{style} & \textbf{Mô tả} & \textbf{Trong danh mục} \\
+\midrule
+\texttt{book} & \texttt{tech} & Sách công nghệ hiện đại & có \\
+\texttt{book} & \texttt{academic} & Sách hàn lâm kinh điển & có \\
+\texttt{book} & \texttt{illustrated} & Giáo trình trực quan & có \\
+\texttt{book} & \texttt{novel} & Tiểu thuyết, chuyên khảo văn học & chưa \\
+\midrule
+\texttt{paper} & \texttt{ieee} & Bài báo hai cột kiểu IEEE & có \\
+\texttt{paper} & \texttt{thesis} & Luận văn theo quy chuẩn Việt Nam & có \\
+\texttt{paper} & \texttt{arxiv} & Bản thảo preprint đơn cột & có \\
+\texttt{paper} & \texttt{springer} & Bài báo kiểu Springer LNCS & chưa \\
+\texttt{paper} & \texttt{nature} & Bài báo kiểu Nature/Science & chưa \\
+\midrule
+\texttt{business} & \texttt{executive} & Báo cáo chiến lược cấp cao & có \\
+\texttt{business} & \texttt{startup} & Đề án khởi nghiệp & có \\
+\texttt{business} & \texttt{nordic} & Sách trắng tối giản & có \\
+\texttt{business} & \texttt{techreport} & Báo cáo kỹ thuật & chưa \\
+\texttt{business} & \texttt{moderncv} & Hồ sơ xin việc & chưa \\
+\midrule
+\texttt{education} & \texttt{exam} & Đề thi chuẩn & có \\
+\texttt{education} & \texttt{cornell} & Ghi chép Cornell & có \\
+\texttt{education} & \texttt{cheatsheet} & Cẩm nang công thức & có \\
+\texttt{education} & \texttt{audino} & Đề thi kèm hướng dẫn chấm & có \\
+\texttt{education} & \texttt{worksheet} & Phiếu bài tập & chưa \\
+\texttt{education} & \texttt{handout} & Tài liệu phát tay bài giảng & chưa \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Màu của mô-đun}
+
+Mỗi mô-đun định nghĩa một bộ màu tên chung \texttt{themePrimary}, \texttt{themeAccent} và thường có thêm \texttt{themeDark}, \texttt{themeGray}. Dùng các tên này trong tài liệu thì khi đổi phong cách, màu của bạn đổi theo.
+
+\begin{vidu}
+\textcolor{themePrimary}{Màu chính}
+và \textcolor{themeAccent}{màu nhấn}
+của mô-đun đang dùng.
+
+\colorbox{themePrimary!10}{nền nhạt theo phong cách}
+\end{vidu}
+
+\section{Mô-đun có lệnh riêng}
+
+Một số mô-đun thêm lệnh dành riêng cho thể loại của nó, ví dụ:
+\begin{itemize}
+  \item \texttt{education-exam}: \verb|\fastExamHeader|, \verb|\fastStudentInfo|, \verb|\fastExamScoreBox|, \verb|\cauhoi|, \verb|\bonlua|, \verb|\ketthucdethi|;
+  \item \texttt{education-cornell}: \verb|\cornellCue|;
+  \item \texttt{education-audino}: nạp gói đề thi \texttt{test\_audino}.
+\end{itemize}
+Mở dự án mẫu của từng phong cách (màn Phong cách tài liệu, nút \textbf{Mở dự án mẫu}) để xem các lệnh này trong một tài liệu hoàn chỉnh.

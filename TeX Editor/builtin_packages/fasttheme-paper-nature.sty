@@ -1,0 +1,28 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme-paper-nature}[2026/10/29 v1.0 FastTeX Nature/Science Editorial Style]
+
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+
+\providecolor{themePrimary}{HTML}{059669}   % Nature Emerald
+\providecolor{themeAccent}{HTML}{002147}    % Deep Navy
+\providecolor{themeGray}{HTML}{4B5563}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\textsf{\bfseries\small\color{themePrimary}ARTICLE}}
+\fancyhead[R]{\textsf{\small\color{themeGray}NATURE COMMUNICATIONS | 2026}}
+\fancyfoot[C]{\textsf{\small\thepage}}
+
+\titleformat{\section}
+  {\normalfont\large\sffamily\bfseries\color{themeAccent}}
+  {\thesection}{0.8em}{}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\sffamily\bfseries\color{themePrimary}}
+  {\thesubsection}{0.6em}{}
+
+
+\endinput

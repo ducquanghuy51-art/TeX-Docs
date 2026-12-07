@@ -1,0 +1,38 @@
+\chapter{THIẾT KẾ HỆ THỐNG}
+
+\section{Kiến trúc tổng thể}
+
+Hệ thống gồm ba thành phần: trình soạn thảo, bộ điều phối biên dịch và trình xem PDF. Bộ điều phối là thành phần trung tâm, quyết định cách biên dịch mỗi khi tài liệu thay đổi.
+
+\begin{center}
+\begin{tikzpicture}[font=\small, every node/.style={draw=themePrimary, thick, rounded corners=3pt, minimum width=3cm, minimum height=0.9cm, fill=themePrimary!6}]
+  \node (a) at (0,0) {Trình soạn thảo};
+  \node (b) at (4.2,0) {Bộ điều phối};
+  \node (c) at (8.4,0) {Trình xem PDF};
+  \draw[->, thick, themeAccent] (a) -- (b);
+  \draw[->, thick, themeAccent] (b) -- (c);
+  \draw[->, thick, themeAccent, dashed] (c.south) to[bend left=20] (a.south);
+\end{tikzpicture}
+\end{center}
+
+\section{Cơ chế lưu đệm phần mở đầu}
+
+\subsection{Nguyên lý}
+
+Phần mở đầu của tài liệu được biên dịch một lần và lưu thành tệp định dạng. Các lần sau chỉ cần biên dịch phần thân. Gọi $t_p$ và $t_b$ lần lượt là thời gian xử lý phần mở đầu và phần thân, thời gian tiết kiệm sau $n$ lần lưu là
+\[
+  S(n) = (n - 1)\, t_p - n\, t_{\text{nạp}} .
+\]
+
+\subsection{Điều kiện làm mới bộ đệm}
+
+Bộ đệm được làm mới khi một trong các điều kiện sau xảy ra:
+\begin{itemize}
+  \item Nội dung phần mở đầu thay đổi;
+  \item Người dùng đổi trình biên dịch;
+  \item Người dùng yêu cầu xoá bộ nhớ đệm.
+\end{itemize}
+
+\section{Tổ chức dữ liệu dự án}
+
+Mỗi dự án được lưu trong một tệp duy nhất dùng cơ sở dữ liệu SQLite, gồm bảng \texttt{meta} lưu thông tin chung và bảng \texttt{files} lưu nội dung từng tệp. Cách tổ chức này giúp sao lưu và chia sẻ dự án dễ dàng như một tệp thông thường.

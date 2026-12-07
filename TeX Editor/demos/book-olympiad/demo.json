@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Tuyển tập Đề thi Olympic",
+  "engine": "xelatex",
+  "root": "main.tex",
+  "summary": "Sách đầy đủ ~30 trang · 3 đề thi · lời giải tự gom ở Phần 2 · thang điểm lề · bảng tra cứu",
+  "pages": [20, 45],
+  "packages": ["olympiadbook.sty"]
+}

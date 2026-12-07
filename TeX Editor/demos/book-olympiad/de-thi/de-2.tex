@@ -1,0 +1,118 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  ĐỀ 2
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{examset}[nam=2025, kythi={Đề minh hoạ}, thoigian={150 phút}, tongdiem={21 điểm},
+  nguon={Biên soạn}, mota={Hình học phẳng, nguyên lý Dirichlet và phương trình hàm.}]%
+  {Đề thi học sinh giỏi -- Hình học, Tổ hợp, Đại số}
+
+\begin{problem}[diem=7, dokho=2, chuyende={Hình học}, nguon={Hình học phẳng}]
+\begin{probfigure}[0.40]{%
+\begin{tikzpicture}[scale=0.58,line cap=round]
+  \coordinate (A) at (2,4); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+  \coordinate (D) at (2,0); \coordinate (E) at (3,3); \coordinate (H) at (2,2);
+  \coordinate (K) at (2,-2); \coordinate (O) at (3,1);
+  \draw[ob@accent,thin] (O) circle[radius=3.1623];
+  \draw[ob@main,thick] (A)--(B)--(C)--cycle;
+  \draw[ob@gray,dashed] (A)--(K) (B)--(E);
+  \foreach \P/\pos in {A/above,B/below left,C/below right,D/below right,H/right,E/above right}
+    {\fill (\P) circle (1.6pt); \node[\pos,font=\small] at (\P) {$\P$};}
+  \fill (K) circle (1.6pt); \node[below,font=\small] at (K) {$H'$};
+\end{tikzpicture}}
+Cho tam giác nhọn $ABC$ nội tiếp đường tròn $(O)$ và có trực tâm $H$. Gọi $H'$ là điểm đối xứng với $H$
+qua đường thẳng $BC$. Chứng minh rằng $H'$ nằm trên đường tròn $(O)$.
+\end{probfigure}
+
+\begin{solution}[Cách 1]
+\begin{probfigure}[0.36]{%
+\begin{tikzpicture}[scale=0.5,line cap=round]
+  \coordinate (A) at (2,4); \coordinate (B) at (0,0); \coordinate (C) at (6,0);
+  \coordinate (H) at (2,2); \coordinate (K) at (2,-2);
+  \draw[ob@main,thick] (A)--(B)--(C)--cycle;
+  \draw[ob@accent] (B)--(H)--(C) (B)--(K)--(C);
+  \draw[ob@gray,dashed] (H)--(K);
+  \fill (H) circle (1.4pt); \fill (K) circle (1.4pt);
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$};
+  \node[right] at (H) {$H$}; \node[below] at (K) {$H'$};
+\end{tikzpicture}}
+Gọi $E,F$ lần lượt là chân các đường cao kẻ từ $B,C$. Tứ giác $AFHE$ có hai góc vuông tại $E,F$ nên nội
+tiếp, suy ra $\widehat{FHE}=180^\circ-\widehat{BAC}$.\score{2.0} Do $\widehat{BHC}=\widehat{FHE}$ (đối đỉnh)
+và $H'$ đối xứng với $H$ qua $BC$ nên
+\begin{align*}
+\widehat{BH'C}&=\widehat{BHC}=180^\circ-\widehat{BAC},\\
+\widehat{BH'C}+\widehat{BAC}&=180^\circ .
+\end{align*}
+\score{3.0}
+Hai điểm $A,H'$ nằm khác phía đối với $BC$, do đó $ABH'C$ là tứ giác nội tiếp, tức là $H'\in(O)$.\score{2.0}
+\end{probfigure}
+\end{solution}
+
+\begin{solution}[Cách 2]
+Gọi $D$ là chân đường cao kẻ từ $A$ và $K$ là giao điểm thứ hai của $AD$ với $(O)$. Ta có
+$\widehat{KBC}=\widehat{KAC}=90^\circ-\widehat{C}$ và $\widehat{HBC}=90^\circ-\widehat{C}$.\score{4.0}
+Vậy $BD$ vừa là phân giác vừa là đường cao của tam giác $BHK$, nên $D$ là trung điểm của $HK$,
+tức là $K=H'$.\score{3.0}
+\end{solution}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=2, chuyende={Tổ hợp}, nguon={Nguyên lý Dirichlet}]
+Trong một hình vuông cạnh $2$ cho $5$ điểm bất kỳ. Chứng minh rằng tồn tại hai điểm trong số đó có khoảng
+cách không vượt quá $\sqrt{2}$.
+
+\begin{solution}
+Chia hình vuông thành $4$ hình vuông đơn vị.\score{2.0} Mỗi điểm thuộc ít nhất một hình vuông đơn vị; theo nguyên lý
+Dirichlet, trong $5$ điểm có hai điểm cùng thuộc một hình vuông cạnh $1$.\score{3.0} Khoảng cách giữa hai điểm của
+một hình vuông cạnh $1$ không vượt quá độ dài đường chéo $\sqrt{2}$.\score{2.0}
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[ob@main,thick] (0,0) rectangle (2,2);
+  \draw[ob@accent] (1,0)--(1,2) (0,1)--(2,1);
+  \foreach \p in {(0.3,0.4),(0.8,0.7),(1.4,0.3),(0.5,1.6),(1.6,1.5)} {\fill \p circle (1.6pt);}
+  \draw[ob@gray,dashed] (0.3,0.4)--(0.8,0.7);
+\end{tikzpicture}
+\end{center}
+\end{solution}
+
+\begin{extension}
+Tổng quát: trong hình vuông cạnh $n$ cho $n^{2}+1$ điểm thì có hai điểm cách nhau không quá $\sqrt{2}$
+(chia thành $n^{2}$ hình vuông đơn vị).
+\end{extension}
+
+\begin{similarprob}[dapso={Chia thành $9$ hình vuông đơn vị}]
+Trong một hình vuông cạnh $3$ cho $10$ điểm bất kỳ. Chứng minh rằng tồn tại hai điểm có khoảng cách không
+vượt quá $\sqrt{2}$.
+\end{similarprob}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Đại số, Phương trình hàm}, nguon={Phương trình hàm}]
+Tìm tất cả các hàm số liên tục $f\colon\R\to\R$ thoả mãn
+\[ f(x+y)=f(x)+f(y)+2xy\qquad\text{với mọi }x,y\in\R. \]
+
+\begin{hint}
+Đặt $g(x)=f(x)-x^{2}$ để đưa về phương trình Cauchy.
+\end{hint}
+
+\begin{solution}
+\begin{lemma}[Phương trình Cauchy]\label{lem:cauchy}
+Nếu $g\colon\R\to\R$ liên tục và $g(x+y)=g(x)+g(y)$ với mọi $x,y$ thì $g(x)=g(1)\,x$ với mọi $x\in\R$.
+\end{lemma}
+\begin{proof}
+Cho $x=y=0$ ta có $g(0)=0$; cho $y=-x$ ta có $g(-x)=-g(x)$. Quy nạp được $g(nx)=ng(x)$ với $n\in\N$.
+Từ $g(1)=q\,g(1/q)$ suy ra $g(p/q)=\frac pq\,g(1)$ với mọi số hữu tỉ $p/q$. Với $x$ thực bất kỳ, lấy dãy số hữu
+tỉ $r_n\to x$; do $g$ liên tục, $g(x)=\lim g(r_n)=g(1)\lim r_n=g(1)x$.\score{2.0}
+\end{proof}
+Đặt $g(x)=f(x)-x^{2}$. Khi đó
+\[
+g(x+y)=f(x+y)-(x+y)^{2}=f(x)+f(y)+2xy-x^{2}-2xy-y^{2}=g(x)+g(y),\score{2.0}
+\]
+và $g$ liên tục. Theo Bổ đề~\thelemma, $g(x)=cx$ với $c=g(1)$, hay $f(x)=x^{2}+cx$.\score{1.5}
+Thử lại: $(x+y)^{2}+c(x+y)=\bigl(x^{2}+cx\bigr)+\bigl(y^{2}+cy\bigr)+2xy$. Vậy
+$f(x)=x^{2}+cx$ với $c\in\R$ tuỳ ý.\score{1.5}
+\end{solution}
+
+\begin{commentary}
+Nếu bỏ giả thiết liên tục thì phương trình Cauchy còn có những nghiệm ``hoang dại'', vì vậy cần một giả
+thiết chính quy như liên tục, đơn điệu hoặc bị chặn trên một khoảng.
+\end{commentary}
+\end{problem}
+
+\end{examset}

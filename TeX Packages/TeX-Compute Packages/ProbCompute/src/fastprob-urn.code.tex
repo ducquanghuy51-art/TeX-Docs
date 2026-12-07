@@ -1,0 +1,145 @@
+\NewDocumentCommand\ProbUrn{m O{}}
+ {\IfNoValueTF{#1}
+   {\__fp_solver:nnnnn{urn}{}{#2}{items,draw,replace,ordered,event}{\__fp_urn:n}}
+   {\__fp_solver:nnnnn{urn}{#1}{#2}{items,draw,replace,ordered,event}{\__fp_urn:n}}}
+
+\prop_new:N\l__fp_items_prop
+\prop_new:N\l__fp_urn_suffix_prop
+\seq_new:N\l__fp_colors_seq
+\tl_new:N\l__fp_weight_tl
+\tl_new:N\l__fp_urn_result_tl
+\int_new:N\l__fp_draw_int
+\int_new:N\l__fp_total_int
+\bool_new:N\l__fp_replace_bool
+\bool_new:N\l__fp_ordered_bool
+\cs_new_protected:Npn \__fp_urn:n #1
+ {
+  \__fp_required:nN{items}\l__fp_formula_tl
+  \__fp_nat_option:nnN{draw}{200}\l__fp_draw_int
+  \__fp_bool_option:nnN{replace}{false}\l__fp_replace_bool
+  \bool_if:NTF\l__fp_replace_bool
+   {\__fp_bool_option:nnN{ordered}{true}\l__fp_ordered_bool}
+   {\__fp_bool_option:nnN{ordered}{false}\l__fp_ordered_bool}
+  \__fp_option:nnN{event}{}\l__fp_ast_tl
+  \tl_set_eq:NN\l__fp_urn_result_tl\l__fp_ast_tl
+  \tl_if_empty:NF\l__fp_ast_tl
+   {\exp_args:NV\__fastprob_parse_bool_ast:nN\l__fp_ast_tl\l__fp_ast_tl}
+  \prop_clear:N\l__fp_items_prop
+  \prop_clear:N\l__fp_assignment_prop
+  \seq_clear:N\l__fp_colors_seq
+  \int_zero:N\l__fp_total_int
+  \exp_args:NV\clist_map_inline:nn\l__fp_formula_tl{\__fp_urn_item:n{##1}}
+  \bool_if:nT{\int_compare_p:n{\seq_count:N\l__fp_colors_seq<2}
+   ||\int_compare_p:n{\seq_count:N\l__fp_colors_seq>5}
+   ||\int_compare_p:n{\l__fp_total_int<1}
+   ||\int_compare_p:n{\l__fp_draw_int<1}
+   ||(!\l__fp_replace_bool && \int_compare_p:n{\l__fp_draw_int>\l__fp_total_int})}
+   {\__fp_domain:n{items/draw}}
+  \bool_set_true:N\l__fp_ast_urn_bool
+  \tl_if_empty:NF\l__fp_ast_tl{\exp_args:NV\__fp_ast_validate:n\l__fp_ast_tl}
+  \bool_if:nT{\__fp_stage_ok_p:}
+   {
+    \bool_if:NTF\l__fp_replace_bool
+     {\exp_args:Ne\__fastprob_bi_pow:nnN{\int_use:N\l__fp_total_int}{\l__fp_draw_int}\l__fp_den_tl}
+     {
+      \bool_if:NTF\l__fp_ordered_bool
+       {\__fp_choose_product:eeeN{\int_use:N\l__fp_total_int}{\int_use:N\l__fp_draw_int}{A}\l__fp_den_tl}
+       {\__fp_choose:nnN{\l__fp_total_int}{\l__fp_draw_int}\l__fp_den_tl}
+     }
+    \tl_set:Nn\l__fp_num_tl{0}
+    \int_zero:N\l__fp_positive_int
+    \int_zero:N\l__fp_largest_int
+    \tl_if_empty:NTF\l__fp_ast_tl
+     {\tl_set_eq:NN\l__fp_num_tl\l__fp_den_tl}
+     {
+      \__fp_urn_suffix:
+      \tl_gset:Nn\g__fp_urn_acc_tl{0}
+      \__fp_urn_walk:eee{1}{\int_use:N\l__fp_draw_int}{1}
+      \tl_set_eq:NN\l__fp_num_tl\g__fp_urn_acc_tl
+     }
+    \bool_if:nT{!\tl_if_empty_p:N\l__fp_ast_tl && \l__fp_ordered_bool && !\l__fp_replace_bool}
+     {
+      \__fp_choose_product:eeeN{\int_use:N\l__fp_draw_int}{\int_use:N\l__fp_draw_int}{P}\l_tmpa_tl
+      \__fastprob_bi_mul:VVN\l__fp_num_tl\l_tmpa_tl\l__fp_num_tl
+     }
+    \__fp_stage:nV{formula_a}\l__fp_urn_result_tl
+    \__fp_stage:nV{formula_omega}\l__fp_formula_tl
+    \bool_set_true:N\l__fp_print_bool
+    \__fp_classical_stage:
+    \__fastprob_store_commit:nn{#1}{urn}
+   }
+ }
+\cs_new_protected:Npn \__fp_urn_item:n #1
+ {
+  \regex_extract_once:nnNTF{\A\s*([A-Za-z][-A-Za-z0-9_]*)\s*:\s*(\d{1,5})\s*\Z}{#1}\l_tmpa_seq
+   {\exp_args:Nee\__fp_urn_item:nn{\seq_item:Nn\l_tmpa_seq{2}}{\seq_item:Nn\l_tmpa_seq{3}}}
+   {\__fp_domain:n{#1}}
+ }
+\cs_new_protected:Npn \__fp_urn_item:nn #1#2
+ {
+  \prop_if_in:NnTF\l__fp_items_prop{#1}{\__fp_domain:n{#1}}
+   {
+    \seq_put_right:Nn\l__fp_colors_seq{#1}
+    \prop_put:Nnn\l__fp_items_prop{#1}{#2}
+    \prop_put:Nnn\l__fp_assignment_prop{#1}{0}
+    \int_add:Nn\l__fp_total_int{#2}
+   }
+ }
+\tl_new:N\g__fp_urn_acc_tl
+\cs_new_protected:Npn \__fp_urn_walk:nnn #1#2#3
+ {
+  \group_begin:
+  \int_compare:nNnTF{#1}>{\seq_count:N\l__fp_colors_seq}
+   {
+    \int_compare:nNnT{#2}={0}
+     {
+      \bool_if:nT{\tl_if_empty_p:N\l__fp_ast_tl || \exp_args:NV\__fp_ast:n\l__fp_ast_tl}
+       {\__fastprob_bi_add:neN{#3}{\g__fp_urn_acc_tl}\l_tmpa_tl
+        \tl_gset_eq:NN\g__fp_urn_acc_tl\l_tmpa_tl}
+     }
+   }
+   {\exp_args:Ne\__fp_urn_walk_color:nnnn{\seq_item:Nn\l__fp_colors_seq{#1}}{#1}{#2}{#3}}
+  \group_end:
+ }
+\cs_new_protected:Npn \__fp_urn_walk_color:nnnn #1#2#3#4
+ {
+  \prop_get:NnN\l__fp_items_prop{#1}\l__fp_den_tl
+  \int_set:Nn\l_tmpa_int{\bool_if:NTF\l__fp_replace_bool{#3}{\int_min:nn{#3}{\l__fp_den_tl}}}
+  \int_set:Nn\l_tmpb_int
+   {
+    \bool_if:NTF\l__fp_replace_bool
+     {\int_compare:nNnTF{#2}={\seq_count:N\l__fp_colors_seq}{#3}{0}}
+     {\int_max:nn{0}{#3-\prop_item:Nn\l__fp_urn_suffix_prop{#2}}}
+   }
+  \int_step_inline:nnnn{\l_tmpb_int}{1}{\l_tmpa_int}
+   {
+    \group_begin:
+    \prop_put:Nnn\l__fp_assignment_prop{#1}{##1}
+    \int_compare:nNnT{##1}>{0}{\int_incr:N\l__fp_positive_int}
+    \int_set:Nn\l__fp_largest_int{\int_max:nn{\l__fp_largest_int}{##1}}
+    \bool_if:NTF\l__fp_replace_bool
+     {
+      \__fp_choose:nnN{#3}{##1}\l__fp_weight_tl
+      \exp_args:NV\__fastprob_bi_pow:nnN\l__fp_den_tl{##1}\l_tmpa_tl
+      \__fastprob_bi_mul:VVN\l__fp_weight_tl\l_tmpa_tl\l__fp_weight_tl
+     }
+     {\__fp_choose:nnN{\l__fp_den_tl}{##1}\l__fp_weight_tl}
+    \__fastprob_bi_mul:VnN\l__fp_weight_tl{#4}\l__fp_weight_tl
+    \__fp_urn_walk:eee{\int_eval:n{#2+1}}{\int_eval:n{#3-##1}}{\l__fp_weight_tl}
+    \group_end:
+   }
+ }
+\cs_generate_variant:Nn \__fp_urn_walk:nnn {eee}
+
+% At each color, leave no more draws than later colors can supply.
+\cs_new_protected:Npn \__fp_urn_suffix:
+ {
+  \prop_clear:N\l__fp_urn_suffix_prop
+  \int_zero:N\l_tmpa_int
+  \int_step_inline:nnnn{\seq_count:N\l__fp_colors_seq}{-1}{1}
+   {
+    \prop_put:Nne\l__fp_urn_suffix_prop{##1}{\int_use:N\l_tmpa_int}
+    \int_add:Nn\l_tmpa_int
+     {\exp_args:NNe\prop_item:Nn\l__fp_items_prop{\seq_item:Nn\l__fp_colors_seq{##1}}}
+   }
+ }

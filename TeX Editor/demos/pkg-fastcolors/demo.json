@@ -1,0 +1,9 @@
+{
+  "name": "Hướng dẫn - Gói fastcolors",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Bảng toàn bộ màu theo 6 nhóm · macro tô chữ, nhãn, highlight, mã · ví dụ kết hợp TikZ và tcolorbox",
+  "pages": [5, 14],
+  "package": "fastcolors.sty",
+  "packages": ["fastcolors.sty"]
+}

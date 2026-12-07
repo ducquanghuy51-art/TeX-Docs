@@ -1,0 +1,58 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=2cm,bottom=2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{fancyvrb}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fastcolors}
+
+% --- Công cụ của tài liệu hướng dẫn ------------------------------------------
+% vidu: mã nguồn bên trái, kết quả bên phải; cả hai đọc từ cùng một tệp nên luôn khớp.
+\newcounter{vidu}
+\newenvironment{vidu}
+  {\stepcounter{vidu}\VerbatimOut{\jobname-vidu-\thevidu.tex}}
+  {\endVerbatimOut\viduhienthi}
+\newcommand{\viduhienthi}{%
+  \par\smallskip\noindent
+  \begin{tcolorbox}[sidebyside, lefthand ratio=0.56, colback=black!3, colbacklower=white,
+      colframe=black!20, boxrule=0.5pt, arc=2pt, left=4pt, right=4pt, top=3pt, bottom=3pt]
+    \VerbatimInput[fontsize=\footnotesize]{\jobname-vidu-\thevidu.tex}
+  \tcblower
+    \input{\jobname-vidu-\thevidu.tex}
+  \end{tcolorbox}\par\smallskip}
+% lenh{tên}{tham số}: tiêu đề cho một lệnh của gói.
+\newcommand{\lenh}[2]{\par\bigskip\noindent{\ttfamily\bfseries\color{fastIndigo}\textbackslash #1}{\ttfamily\color{fastSlate}#2}\par\nopagebreak\smallskip}
+% mau{tên}: ô màu, tên và mã HEX đọc thẳng từ định nghĩa trong gói.
+\newcommand{\mau}[1]{%
+  \par\noindent\fcolorbox{black!20}{#1}{\rule{0pt}{9pt}\rule{26pt}{0pt}}\enspace
+  \texttt{\small #1}\hfill
+  \extractcolorspecs{#1}\maumodel\mauspec\convertcolorspec{\maumodel}{\mauspec}{HTML}\mauhex
+  \texttt{\small\color{fastSlate}\#\mauhex}\par\vspace{2pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{center}
+{\Huge\bfseries\color{fastIndigo} fastcolors}\par\vspace{4pt}
+{\large Hướng dẫn sử dụng gói màu của FastTeX}\par\vspace{8pt}
+\begin{tikzpicture}
+  \foreach \col [count=\x] in {fastBlue, fastIndigo, fastPurple, fastEmerald, fastAmber, fastRose, fastCyan, mathNavy, nordFrostBlue, retroOchre, sunCoral, oceanTeal}
+    \fill[\col, rounded corners=2pt] (\x*0.62,0) rectangle ++(0.5,0.5);
+\end{tikzpicture}
+\end{center}
+
+\tableofcontents
+\bigskip
+
+\input{phan/bat-dau}
+\input{phan/bang-mau}
+\input{phan/macro}
+\input{phan/ket-hop}
+
+\end{document}

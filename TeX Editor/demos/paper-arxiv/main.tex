@@ -1,0 +1,35 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{fastcolors}
+\usepackage{fasttypography}
+\usepackage[type=paper,style=arxiv]{fasttheme}
+
+\newtheorem{menhde}{Mệnh đề}
+\newtheorem{bode}{Bổ đề}
+
+\title{\LARGE\bfseries Mô Hình Hoá Độ Trễ Biên Dịch Tăng Dần \\[0.4ex] \large cho Tài Liệu Toán Học Dài}
+\author{\textbf{Lê Minh Quân} \quad \textbf{Phạm Thu Hà} \\[0.5ex] \small\textit{Nhóm Nghiên cứu Hệ thống Xuất bản Số}}
+\date{Bản thảo, tháng 11/2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chúng tôi đề xuất một mô hình đơn giản dự đoán thời gian biên dịch \LaTeX{} theo kích thước phần mở đầu và phần thân. Mô hình chỉ ra rằng với tài liệu dài, việc lưu đệm phần mở đầu chỉ có lợi tới một ngưỡng, sau đó biên dịch cục bộ theo khối mới là yếu tố quyết định. Thực nghiệm trên 120 tài liệu cho sai số dự đoán trung bình $7{,}4\%$.
+\end{abstract}
+
+\input{sections/mo-hinh}
+\input{sections/thuc-nghiem}
+
+\begin{thebibliography}{9}
+\bibitem{knuth} D.~E.~Knuth. \emph{The \TeX book}. Addison-Wesley, 1986.
+\bibitem{laurens} J.~Laurens. Direct and reverse synchronization with SyncTeX. \emph{TUGboat} 29(3), 2008.
+\bibitem{amdahl} G.~M.~Amdahl. Validity of the single processor approach to achieving large scale computing capabilities. \emph{AFIPS Conference Proceedings}, 1967.
+\end{thebibliography}
+
+\end{document}

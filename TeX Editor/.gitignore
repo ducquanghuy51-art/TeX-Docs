@@ -1,0 +1,23 @@
+# Rust / Tauri
+target/
+
+# Node / Vite
+node_modules/
+ui/dist/
+dist/
+
+# LaTeX artifacts & FastTeX cache
+.fasttex/
+*.aux
+*.log
+*.synctex.gz
+*.fmt
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+texput.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db

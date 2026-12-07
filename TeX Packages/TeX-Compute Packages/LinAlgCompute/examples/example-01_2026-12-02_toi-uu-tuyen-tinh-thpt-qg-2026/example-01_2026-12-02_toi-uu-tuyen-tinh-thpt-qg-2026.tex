@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+
+\IfFileExists{tc-example.sty}{%
+  \usepackage{tc-example}%
+}{%
+  \IfFileExists{../common/tc-example.sty}{%
+    \usepackage{../common/tc-example}%
+  }{%
+    \usepackage{examples/common/tc-example}%
+  }%
+}
+
+\tcSetAccent{1D4E89}
+
+\usepackage[all]{fastlinalg}
+
+\begin{document}
+
+% [THÀNH PHẦN 1] Tiêu đề & Khung Metadata bài toán
+\tcExampleHeader
+  {LinAlgCompute (\texttt{fastlinalg}) --- Ví dụ 01}
+  {Tối ưu tuyến tính theo chuẩn Phần III Đề thi THPT QG 2026}
+  {Giải và trực quan hóa bài toán quy hoạch tuyến tính hai ẩn (hệ bất phương trình ràng buộc sản xuất) bằng \texttt{\textbackslash LPIneqSystem}, \texttt{\textbackslash LPOptimize}, \texttt{\textbackslash LPPrintVertexTable} và \texttt{\textbackslash LPTikzDrawRegion}.}
+
+\tcMetadata{
+  pkg      = {LinAlgCompute (\texttt{fastlinalg})},
+  category = {Exam / Real-World Case Study (THPT QG 2026 --- Phần III Trả lời ngắn)},
+  source   = {[Mô phỏng chuẩn cấu trúc Phần III (Trả lời ngắn) Đề thi Tốt nghiệp THPT Quốc gia môn Toán 2026 --- Chuyên đề Hệ bất phương trình bậc nhất hai ẩn \& Tối ưu tuyến tính (GDPT 2018)]},
+  commands = {\texttt{\textbackslash LPIneqSystem}, \texttt{\textbackslash LPObjective}, \texttt{\textbackslash LPOptimize}, \texttt{\textbackslash LPPrintVertexTable}, \texttt{\textbackslash LPVal}, \texttt{\textbackslash LPTikzDrawRegion}, \texttt{\textbackslash LPTikzDrawObjective}},
+  engines  = {pdflatex, xelatex, lualatex},
+}
+
+% [THÀNH PHẦN 2] Đề bài chuẩn
+\begin{tcProblem}[Bài toán tối ưu kế hoạch sản xuất (dạng Trả lời ngắn THPT QG 2026)]
+Trong một tuần, một xưởng cơ khí dự định sản xuất $x$ sản phẩm loại $A$ và $y$ sản phẩm loại $B$ ($x, y \ge 0$). Để hoàn thành mỗi sản phẩm, xưởng phải sử dụng hai dây chuyền máy CNC, lắp ráp và nguồn hợp kim dự trữ với định mức cho ở bảng sau:
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+  \toprule
+  \textbf{Nguồn lực} & \textbf{Sản phẩm $A$} & \textbf{Sản phẩm $B$} & \textbf{Giới hạn tối đa/tuần} \\
+  \midrule
+  Máy CNC (giờ) & $2$ & $1$ & $10$ \\
+  Lắp ráp (giờ) & $1$ & $2$ & $10$ \\
+  Hợp kim (đơn vị) & $1$ & $1$ & $6$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Biết lợi nhuận thu được từ mỗi sản phẩm loại $A$ là $50$ triệu đồng và mỗi sản phẩm loại $B$ là $40$ triệu đồng. Hỏi tổng lợi nhuận lớn nhất (đơn vị: triệu đồng) mà xưởng có thể thu được trong tuần là bao nhiêu?
+\end{tcProblem}
+
+% [THÀNH PHẦN 3] Kết quả trực quan & Lời giải tự động
+\begin{tcSolution}
+\LPIneqSystem{mien}[ineq={2*x+y<=10, x+2*y<=10, x+y<=6, x>=0, y>=0}]
+\LPObjective{F}[expr={50*x+40*y}]
+\LPOptimize{opt}[region=mien, obj=F, goal=both]
+
+\textbf{1. Mô hình hóa hệ bất phương trình \& Miền nghiệm:}
+Từ các giới hạn nguồn lực, $(x; y)$ thỏa mãn hệ bất phương trình bậc nhất hai ẩn:
+\[
+  \begin{cases}
+    2x + y \le 10 \\
+    x + 2y \le 10 \\
+    x + y \le 6 \\
+    x \ge 0,\; y \ge 0,
+  \end{cases}
+\]
+với hàm mục tiêu cần tối đa hóa là $F(x, y) = 50x + 40y$ (triệu đồng).
+
+Hệ có miền nghiệm là một đa giác lồi với diện tích $S = \LPPrint{mien.area}[frac] \approx \LPPrint{mien.area}[dec]$ (đơn vị diện tích) và tập đỉnh gồm:
+\begin{center}
+  \LPPrintVertexList{mien}[sep=comma]
+\end{center}
+
+\textbf{2. Biểu diễn hình học miền nghiệm \& các đường mức hàm mục tiêu:}
+\begin{center}
+  \LPTheme{sgk-vietnam}
+  \begin{tikzpicture}
+    \LinAlgDrawRegion{mien}[width=8.5cm, window={-1:7,-1:7}, show-projections=false]
+    \LinAlgDrawObjective{opt}[levels={all-vertices}]
+  \end{tikzpicture}
+\end{center}
+
+\textbf{3. Bảng giá trị hàm mục tiêu tại các đỉnh (sinh tự động):}
+\begin{center}
+  \small
+  \LPPrintVertexTable{opt}
+\end{center}
+
+\medskip
+\tcResultBadge{Đáp số trả lời ngắn (lợi nhuận tối đa)}{$\LPVal{opt.max}$ triệu đồng (giá trị nhỏ nhất: $\LPVal{opt.min}$)}
+\end{tcSolution}
+
+% [THÀNH PHẦN 4] Mã nguồn sử dụng gói
+\begin{tcCodeListing}[4.~Mã nguồn Sử dụng Gói (chuẩn \texttt{design-013})]
+% 1. Khai bao he bat phuong trinh va ham muc tieu
+\LPIneqSystem{mien}[ineq={2*x+y<=10, x+2*y<=10, x+y<=6, x>=0, y>=0}]
+\LPObjective{F}[expr={50*x+40*y}]
+
+% 2. Giai bai toan toi uu tuyen tinh va xuat bang dinh
+\LPOptimize{opt}[region=mien, obj=F, goal=both]
+\LPPrintVertexTable{opt}
+% Dap so dong: \LPVal{opt.max}
+
+% 3. Ve mien nghiem va cac duong muc theo theme sgk-vietnam
+\LPTheme{sgk-vietnam}
+\begin{tikzpicture}
+  \LinAlgDrawRegion{mien}[window={-1:7,-1:7}, show-projections=false]
+  \LinAlgDrawObjective{opt}[levels={all-vertices}]
+\end{tikzpicture}
+\end{tcCodeListing}
+
+% [THÀNH PHẦN 5] Bảng các gói phụ trợ & Mục đích sử dụng
+\begin{tcPackages}
+  \tcPkgRow{tc-example}{Khuôn mẫu chuẩn trình bày 6 thành phần ví dụ (\texttt{design-014})}{Hạ tầng ví dụ chung}
+  \tcPkgRow{tikz}{Vẽ miền nghiệm đa giác lồi và các đường mức mục tiêu}{Driver vẽ của gói}
+  \tcPkgRow{amsmath, amssymb}{Định dạng hệ bất phương trình và công thức toán học}{Trình bày chuẩn}
+  \tcPkgRow{tcolorbox, booktabs}{Khung đề bài, lời giải, bảng số liệu và khung mã nguồn}{Trình bày ví dụ}
+\end{tcPackages}
+
+% [THÀNH PHẦN 6] Đánh giá & Đề xuất tính năng mới cho gói
+\begin{tcFeedback}
+  \tcStrength{Gói \texttt{fastlinalg} giải trọn vẹn quy trình bài toán tối ưu tuyến tính THPT: tự động tìm đỉnh miền nghiệm ngũ giác, tính diện tích chính xác (\texttt{\textbackslash LPPrint\{mien.area\}[frac]}), xuất bảng đánh giá đỉnh (\texttt{\textbackslash LPPrintVertexTable}) và vẽ đồng thời miền nghiệm kèm đường mức mục tiêu (\texttt{\textbackslash LPTikzDrawObjective}).}
+  \tcFriction{Không phát sinh ma sát đáng kể trong quá trình dựng và biên dịch ví dụ.}
+  \tcSuggestion{\textbackslash LPVal\{opt.max\_point\}}{P3}{Cung cấp thêm khóa đọc trực tiếp tọa độ điểm tối ưu dạng $(x^*, y^*)$ trên đối tượng \texttt{opt} để trích dẫn ngắn gọn vào câu kết luận văn bản.}
+\end{tcFeedback}
+
+\end{document}

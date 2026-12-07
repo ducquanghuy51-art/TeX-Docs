@@ -1,0 +1,50 @@
+\section{Lộ Trình và Kế Hoạch Vốn}
+
+\subsection{Lộ trình 24 tháng}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \draw[line width=3pt, themeGray!40, rounded corners] (0,0) -- (14,0);
+  \foreach \x/\qq/\ttl/\col in {0.8/Q1-2027/Ra mắt toàn quốc/themePrimary, 4.6/Q3-2027/Ứng dụng phụ huynh/themeAccent, 8.4/Q1-2028/10\,000 trường/fastAmber, 12.2/Q3-2028/Mở rộng Đông Nam Á/fastRose} {
+    \fill[\col] (\x,0) circle (0.22);
+    \node[above=6pt, font=\bfseries, color=\col] at (\x,0) {\qq};
+    \node[below=6pt, text width=2.9cm, align=center] at (\x,0) {\ttl};
+  }
+\end{tikzpicture}
+\end{center}
+
+\subsection{Sử dụng vốn}
+
+Chúng tôi gọi \textbf{12 tỷ đồng} cho 18 tháng hoạt động.
+
+\begin{center}
+\begin{tikzpicture}
+  \def\r{1.8}
+  \fill[themePrimary] (0,0) -- (90:\r) arc (90:-126:\r) -- cycle;
+  \fill[themeAccent] (0,0) -- (-126:\r) arc (-126:-216:\r) -- cycle;
+  \fill[fastAmber] (0,0) -- (-216:\r) arc (-216:-270:\r) -- cycle;
+  \fill[white] (0,0) circle (0.9);
+  \node[font=\bfseries] at (0,0) {12 tỷ};
+  \node[anchor=west, font=\small] at (2.4,0.8) {\textcolor{themePrimary}{$\blacksquare$} 60\% Phát triển sản phẩm};
+  \node[anchor=west, font=\small] at (2.4,0) {\textcolor{themeAccent}{$\blacksquare$} 25\% Bán hàng và tiếp thị};
+  \node[anchor=west, font=\small] at (2.4,-0.8) {\textcolor{fastAmber}{$\blacksquare$} 15\% Vận hành};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Chỉ tiêu tài chính}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Chỉ tiêu} & \textbf{2027} & \textbf{2028} & \textbf{2029} \\
+\midrule
+Giáo viên trả phí & 12\,000 & 45\,000 & 110\,000 \\
+Doanh thu (tỷ đồng) & 5,8 & 21,4 & 52,1 \\
+Lợi nhuận gộp & 62\% & 71\% & 76\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{fasttip}[Liên hệ]
+Hãy đặt lịch gặp đội ngũ sáng lập để xem bản trình diễn sản phẩm trực tiếp tại lớp học.
+\end{fasttip}

@@ -1,0 +1,20 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.listing
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+texput.log
+
+# l3build output
+build/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# PDF tạm ở gốc gói (PDF trong examples/ và tests/ vẫn được giữ)
+/*.pdf

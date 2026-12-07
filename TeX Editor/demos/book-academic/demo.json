@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Giáo trình Giải tích",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "3 chương · định lý và chứng minh · bảng booktabs · chú thích cuối trang",
+  "pages": [6, 14],
+  "packages": ["fasttheme.sty", "fasttheme-book-academic.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

@@ -1,0 +1,25 @@
+\section{Bắt đầu}
+
+Gói \texttt{fasttypography} gom các quyết định trình bày chữ vào một chỗ: cỡ chữ theo thang tỷ lệ cố định, khoảng cách dòng theo ba mức, và vài thành phần biên tập thường gặp trong sách, tạp chí, báo cáo.
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+\usepackage{fastcolors}      % tuỳ chọn, để dùng tên màu như fastIndigo
+\usepackage{fasttypography}
+\end{Verbatim}
+
+\textbf{Phụ thuộc.} Gói không tự nạp gói màu. Các lệnh nhận tham số màu (\verb|\fasteyebrow|, \verb|\fastdropcap|) cần \texttt{xcolor} hoặc \texttt{fastcolors}. Chữ hoa lớn đầu đoạn dùng gói \texttt{lettrine} nếu có trong TeX Live, nếu không sẽ dùng một phiên bản đơn giản.
+
+\textbf{Hai dạng lệnh cỡ chữ.} Mỗi bậc trong thang có hai dạng:
+\begin{itemize}
+  \item \verb|\fastfont<Bậc>{văn bản}| chỉ áp dụng cho phần trong ngoặc;
+  \item \verb|\fastsize<Bậc>| đổi cỡ cho phần còn lại của nhóm hiện tại, giống \verb|\small| hay \verb|\large|.
+\end{itemize}
+
+\begin{vidu}
+Văn bản thường,
+\fastfontCaption{chú thích nhỏ},
+rồi lại thường.
+
+{\fastsizeCaption Cả đoạn này
+dùng cỡ chú thích.\par}
+\end{vidu}

@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Đề thi và Hướng dẫn chấm",
+  "engine": "xelatex",
+  "root": "main.tex",
+  "summary": "Đề kiểm tra 4 bài · hình TikZ · hướng dẫn chấm từng ý · đáp số đóng khung",
+  "pages": [3, 9],
+  "packages": ["audino.sty"]
+}

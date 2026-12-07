@@ -1,0 +1,42 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.4cm,right=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{fastcolors}
+\usepackage{fasttypography}
+\usepackage{fastspacing}
+\usepackage[type=business,style=executive]{fasttheme}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[themePrimary] (current page.north west) rectangle ([yshift=-10.5cm]current page.north east);
+  \fill[themeGold] ([yshift=-10.5cm]current page.north west) rectangle ([yshift=-10.75cm]current page.north east);
+\end{tikzpicture}
+\vspace*{1.2cm}
+{\color{white}\sffamily
+\fasteyebrow{Báo cáo thường niên 2026}
+\fastfontDisplay{Tăng Trưởng Bền Vững\\ và Chuyển Đổi Số}
+{\large Công ty Cổ phần Công nghệ Tiên Phong}\par}
+\vspace{6cm}
+\begin{tabular}{@{}ll}
+\textbf{Kỳ báo cáo:} & 01/01/2026 -- 31/12/2026 \\
+\textbf{Đối tượng:} & Hội đồng Quản trị và Cổ đông \\
+\textbf{Phân loại:} & Lưu hành nội bộ \\
+\end{tabular}
+\vfill
+{\small\color{themeGray} Số liệu trong bản mẫu là giả định, chỉ dùng để minh hoạ phong cách trình bày.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\input{sections/tom-tat}
+\input{sections/tai-chinh}
+\input{sections/chien-luoc}
+
+\end{document}

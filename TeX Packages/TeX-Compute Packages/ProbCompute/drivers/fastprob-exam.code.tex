@@ -1,0 +1,202 @@
+
+\seq_new:N\l__fp_exam_candidates_seq
+\tl_new:N\l__fp_exam_source_tl
+\tl_new:N\l__fp_exam_result_tl
+\tl_new:N\l__fp_exam_into_tl
+\tl_new:N\l__fp_exam_claim_tl
+\tl_new:N\l__fp_exam_actual_tl
+\tl_new:N\l__fp_exam_effective_tl
+\int_new:N\l__fp_exam_seed_int
+\tl_new:N\l__fp_exam_leaf_tl
+\NewDocumentCommand\ProbBuildTrueFalse{m O{}}
+ {\IfNoValueTF{#1}
+   {\__fp_solver:nnnnn{true-false}{}{#2}{result,seed,into}{\__fp_exam_build:n}}
+   {\__fp_solver:nnnnn{true-false}{#1}{#2}{result,seed,into}{\__fp_exam_build:n}}}
+\cs_new_protected:Npn\__fp_exam_build:n #1
+ {
+  \tl_set:Nn\l__fp_exam_source_tl{#1}
+  \__fp_required:nN{into}\l__fp_exam_into_tl
+  \__fp_option:nnN{result}{}\l__fp_exam_result_tl
+  \__fp_option:nnN{seed}{0}\l_tmpa_tl
+  \exp_args:NnV\regex_match:nnTF{\A-?\d{1,9}\Z}\l_tmpa_tl
+   {\int_set:Nn\l__fp_exam_seed_int{\l_tmpa_tl}}
+   {\__fp_domain:n{seed}}
+  \__fp_stage:nn{source_id}{#1}
+  \__fp_stage:nV{result_id}\l__fp_exam_result_tl
+  \__fp_stage:ne{seed}{\int_use:N\l__fp_exam_seed_int}
+  \__fp_stage:nn{item_count}{4}
+  \bool_if:nT{\__fp_stage_ok_p:}
+   {
+    \str_case_e:nnF{\__fp_value:n{#1.kind}}
+     {
+      {events}{\__fp_exam_levels:nnnn{p_a,p_b,p_neither}{p_ab,p_only_a,p_only_b}{p_union,p_a_union_b}{p_a_given_b,p_b_given_a}}
+      {table}{\__fp_exam_table:n{#1}}
+      {urn}{\__fp_exam_levels:nnnn{n_omega}{n_a}{prob}{complement_prob}}
+      {rv}{\__fp_exam_rv:n{#1}}
+      {binomial}{\__fp_exam_rv:n{#1}}
+      {hypergeom}{\__fp_exam_rv:n{#1}}
+      {tree}{\__fp_exam_tree:n{#1}}
+     }{\__fp_error:nnn{fastprob}{insufficient-tf-candidates}{#1}}
+   }
+  \exp_args:NV\__fastprob_store_commit:nn\l__fp_exam_into_tl{true-false}
+ }
+\cs_new_protected:Npn\__fp_exam_levels:nnnn #1#2#3#4
+ {
+  \__fp_exam_level:nnnn{1}{NB}{\l__fp_exam_source_tl}{#1}
+  \__fp_exam_level:nnnn{2}{TH}{\l__fp_exam_source_tl}{#2}
+  \__fp_exam_level:nnnn{3}{VD}{\l__fp_exam_source_tl}{#3}
+  \__fp_exam_level:nnnn{4}{VDC}{\l__fp_exam_source_tl}{#4}
+ }
+\cs_new_protected:Npn\__fp_exam_rv:n #1
+ {
+  \tl_set:Nx\l_tmpa_tl{\__fp_value:n{#1.support}}
+  \tl_set:Nx\l_tmpb_tl{\clist_item:en{\l_tmpa_tl}{1}}
+  \use:e{\exp_not:N\__fp_exam_levels:nnnn{median,mode}{pmf.\l_tmpb_tl}{mean}{var,ex2}}
+ }
+\cs_new_protected:Npn\__fp_exam_table:n #1
+ {
+  \tl_set:Nx\l_tmpa_tl{\clist_item:en{\__fp_value:n{#1.rows}}{1}}
+  \tl_set:Nx\l_tmpb_tl{\clist_item:en{\__fp_value:n{#1.cols}}{1}}
+  \use:e{\exp_not:N\__fp_exam_levels:nnnn
+   {total,cell.\l_tmpa_tl.\l_tmpb_tl}{p_joint.\l_tmpa_tl.\l_tmpb_tl}
+   {p_row.\l_tmpa_tl,p_col.\l_tmpb_tl}{p_cond.\l_tmpa_tl.\l_tmpb_tl,ppv,npv}}
+ }
+\cs_new_protected:Npn\__fp_exam_tree:n #1
+ {
+  \tl_set:Nx\l_tmpa_tl{\clist_item:en{\__fp_value:n{#1.first_nodes}}{1}}
+  \tl_set:Nx\l__fp_exam_leaf_tl{\clist_item:en{\__fp_value:n{#1.leaf_paths}}{1}}
+  \use:e{\exp_not:N\__fp_exam_level:nnnn{1}{NB}{#1}{p_node.\l_tmpa_tl}}
+  \use:e{\exp_not:N\__fp_exam_level:nnnn{2}{TH}{#1}{p_leaf.\l__fp_exam_leaf_tl}}
+  \str_if_eq:eeTF{\__fp_value:n{\l__fp_exam_result_tl.kind}}{bayes}
+   {
+    \str_if_eq:eeF{\__fp_value:n{\l__fp_exam_result_tl.source_id}}{#1}
+     {\__fp_error:nnn{fastprob}{insufficient-tf-candidates}{result/source}}
+    \__fp_exam_level:nnnn{3}{VD}{\l__fp_exam_result_tl}{denominator}
+    \tl_set:Nx\l_tmpa_tl{\clist_item:en{\__fp_value:n{#1.first_nodes}}{1}}
+    \use:e{\exp_not:N\__fp_exam_level:nnnn{4}{VDC}{\l__fp_exam_result_tl}{posterior,posterior.\l_tmpa_tl}}
+   }{\__fp_error:nnn{fastprob}{insufficient-tf-candidates}{tree~requires~Bayes~result}}
+ }
+\cs_new_protected:Npn\__fp_exam_level:nnnn #1#2#3#4
+ {
+  \seq_clear:N\l__fp_exam_candidates_seq
+  \tl_set:Nx\l__fp_exam_effective_tl{#3}
+  \clist_map_inline:nn{#4}
+   {
+    \tl_set:Nx\l_tmpa_tl{\__fp_value:n{\l__fp_exam_effective_tl.##1}}
+    \exp_args:NnV\regex_match:nnT{\A-?\d+(?:/\d+|\.\d+)?\Z}\l_tmpa_tl
+     {
+      \seq_put_right:Nn\l__fp_exam_candidates_seq{{##1}{true}}
+      \seq_put_right:Nn\l__fp_exam_candidates_seq{{##1}{false}}
+     }
+   }
+  \seq_if_empty:NTF\l__fp_exam_candidates_seq
+   {\__fp_error:nnn{fastprob}{insufficient-tf-candidates}{#2}}
+   {
+    \exp_args:Ne\__fp_exam_select:nnn
+     {\seq_item:Nn\l__fp_exam_candidates_seq
+       {1+\int_mod:nn{\l__fp_exam_seed_int+#1-1}{\seq_count:N\l__fp_exam_candidates_seq}
+        +\int_compare:nNnTF{\int_mod:nn{\l__fp_exam_seed_int+#1-1}{\seq_count:N\l__fp_exam_candidates_seq}}<{0}
+          {\seq_count:N\l__fp_exam_candidates_seq}{0}}}{#1}{#2}
+   }
+ }
+\cs_new_protected:Npn\__fp_exam_select:nnn #1#2#3{\__fp_exam_select:nnnn#1{#2}{#3}}
+\cs_new_protected:Npn\__fp_exam_select:nnnn #1#2#3#4
+ {
+  \exp_args:Ne\__fp_rat_parse:nN
+   {\__fp_value:n{\l__fp_exam_effective_tl.#1}}\l__fp_exam_actual_tl
+  \tl_set_eq:NN\l__fp_exam_claim_tl\l__fp_exam_actual_tl
+  \str_if_eq:nnF{#2}{true}
+   {
+    \str_if_eq:VnTF\l__fp_exam_actual_tl{{0}{1}}
+     {\tl_set:Nn\l__fp_exam_claim_tl{{1}{1}}}
+     {
+      \regex_match:nnTF{\A(?:n_omega|n_a|total|cell\.)}{#1}
+       {\exp_args:NnV\__fastprob_rat_add:nnN{{1}{1}}\l__fp_exam_actual_tl\l__fp_exam_claim_tl}
+       {\__fastprob_rat_mul:nVN{{1}{2}}\l__fp_exam_actual_tl\l__fp_exam_claim_tl}
+     }
+   }
+  \__fp_rv_compare:VVN\l__fp_exam_claim_tl\l__fp_exam_actual_tl\l_tmpa_tl
+  \tl_set:Nx\l_tmpb_tl{\str_if_eq:VnTF\l_tmpa_tl{0}{true}{false}}
+  \str_if_eq:VnF\l_tmpb_tl{#2}
+   {\__fp_error:nnn{fastprob}{insufficient-tf-candidates}{#4}}
+  \__fp_stage:nn{item.#3.level}{#4}
+  \__fp_stage:nn{item.#3.template}{#1}
+  \__fp_stage:nV{item.#3.model}\l__fp_exam_effective_tl
+  \__fp_stage:nV{item.#3.answer}\l_tmpb_tl
+  \__fp_rv_stagerat:nN{item.#3.claim}\l__fp_exam_claim_tl
+  \__fp_rv_stagerat:nN{item.#3.actual}\l__fp_exam_actual_tl
+ }
+\tl_new:N\l__fp_short_input_tl
+\tl_new:N\l__fp_short_den_tl
+\int_new:N\l__fp_short_precision_int
+\int_new:N\l__fp_short_factors_int
+\keys_define:nn{fastprob/short}
+ {
+  value .tl_set:N=\l__fp_short_input_tl,
+  into .tl_set:N=\l__fp_access_into_tl,
+  decimals .tl_set:N=\l__fp_access_decimals_tl,
+  unknown .code:n=\__fp_error:nnn{fastprob}{unknown-key}{\l_keys_key_str},
+  decimal-mark .code:n=\__fp_access_mark:n{#1}
+ }
+\NewDocumentCommand\ProbFormatShortAnswer{m O{}}
+ {
+  \group_begin:\__fp_access_init:
+  \tl_clear:N\l__fp_short_input_tl
+  \tl_set:Nn\l__fp_access_decimals_tl{auto}
+  \keys_set:nn{fastprob/short}{#2}
+  \IfNoValueF{#1}
+   {
+    \tl_if_empty:NF\l__fp_short_input_tl
+     {\__fp_error:nnn{fastprob}{dual-target-conflict}{value}}
+    \__fp_access_fetch:nN{#1}\l__fp_short_input_tl
+   }
+  \bool_if:nT{\__fp_stage_ok_p:}
+   {
+    \exp_args:NV\__fp_rat_parse:nN\l__fp_short_input_tl\l__fp_access_rat_tl
+    \bool_if:nT{\__fp_stage_ok_p:}{\__fp_short_round:}
+   }
+  \bool_if:nTF{\__fp_stage_ok_p:}
+   {
+    \tl_if_empty:NTF\l__fp_access_into_tl
+     {\tl_use:N\l__fp_access_output_tl\group_end:}
+     {\__fp_access_assign:N\l__fp_access_output_tl}
+   }{\group_end:}
+ }
+\cs_new_protected:Npn\__fp_short_round:
+ {
+  \str_if_eq:VnTF\l__fp_access_decimals_tl{auto}
+   {
+    \tl_set:Nx\l__fp_short_den_tl{\exp_after:wN\__fp_rat_q:nn\l__fp_access_rat_tl}
+    \__fp_short_factor:n{2}
+    \int_set_eq:NN\l__fp_short_precision_int\l__fp_short_factors_int
+    \__fp_short_factor:n{5}
+    \int_set:Nn\l__fp_short_precision_int{\int_max:nn{\l__fp_short_precision_int}{\l__fp_short_factors_int}}
+    \str_if_eq:VnF\l__fp_short_den_tl{1}
+     {\__fp_error:nnn{fastprob}{short-answer-nonterminating}{\l__fp_short_input_tl}}
+    \int_compare:nNnT\l__fp_short_precision_int>{3}
+     {\__fp_error:nnn{fastprob}{short-answer-overflow}{\l__fp_short_input_tl}}
+   }
+   {\__fp_nat:VnN\l__fp_access_decimals_tl{3}\l__fp_short_precision_int}
+  \bool_if:nT{\__fp_stage_ok_p:}
+   {
+    \exp_args:NV\__fastprob_rat_round_dec:nnN\l__fp_access_rat_tl
+     {\l__fp_short_precision_int}\l__fp_access_output_tl
+    \exp_args:NnV\regex_match:nnT{\A-?0(?:\.0+)?\Z}\l__fp_access_output_tl
+     {\tl_set:Nn\l__fp_access_output_tl{0}}
+    \str_if_eq:VnT\l__fp_access_mark_tl{comma}
+     {\tl_replace_once:Nnn\l__fp_access_output_tl{.}{,}}
+    \int_compare:nNnT{\tl_count:N\l__fp_access_output_tl}>{4}
+     {\__fp_error:nnn{fastprob}{short-answer-overflow}{\l__fp_short_input_tl}}
+   }
+ }
+\cs_new_protected:Npn\__fp_short_factor:n #1
+ {
+  \int_zero:N\l__fp_short_factors_int
+  \__fastprob_bi_divmod:VnNN\l__fp_short_den_tl{#1}\l_tmpa_tl\l_tmpb_tl
+  \bool_while_do:nn{\str_if_eq_p:Vn\l_tmpb_tl{0}}
+   {
+    \int_incr:N\l__fp_short_factors_int
+    \tl_set_eq:NN\l__fp_short_den_tl\l_tmpa_tl
+    \__fastprob_bi_divmod:VnNN\l__fp_short_den_tl{#1}\l_tmpa_tl\l_tmpb_tl
+   }
+ }

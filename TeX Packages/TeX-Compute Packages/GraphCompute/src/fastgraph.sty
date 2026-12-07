@@ -1,0 +1,54 @@
+%% fastgraph.sty -- Layer L6: Main unified package loader for fastgraph.
+%% Loads all core modules (L0-L5) and presentation drivers (L6) in DAG order.
+\RequirePackage{expl3}
+\RequirePackage{xparse}
+\RequirePackage{amsmath}
+\ProvidesExplPackage{fastgraph}{2026-11-22}{2.0.0}
+  {fastgraph: Graph theory, combinatorics, discrete geometry computation and TikZ rendering}
+\bool_new:N \l__fastgraph_opt_draw_bool
+\bool_new:N \l__fastgraph_opt_table_bool
+\bool_set_true:N \l__fastgraph_opt_table_bool
+\DeclareOption { draw }   { \bool_set_true:N  \l__fastgraph_opt_draw_bool  }
+\DeclareOption { nodraw } { \bool_set_false:N \l__fastgraph_opt_draw_bool  }
+\DeclareOption { table }  { \bool_set_true:N  \l__fastgraph_opt_table_bool }
+\DeclareOption { all }
+  {
+    \bool_set_true:N \l__fastgraph_opt_draw_bool
+    \bool_set_true:N \l__fastgraph_opt_table_bool
+  }
+\ProcessOptions \relax
+% L0-L2
+\RequirePackage{fastgraph-kernel}
+\RequirePackage{fastgraph-parser}
+\RequirePackage{fastgraph-store}
+% L3
+\RequirePackage{fastgraph-services}
+\RequirePackage{fastgraph-core}
+\RequirePackage{fastgraph-tree}
+% L4
+\RequirePackage{fastgraph-analyze}
+\RequirePackage{fastgraph-algebra}
+\RequirePackage{fastgraph-algo-basic}
+\RequirePackage{fastgraph-algo-path}
+\RequirePackage{fastgraph-algo-euler}
+\RequirePackage{fastgraph-algo-hamilton}
+\RequirePackage{fastgraph-algo-mst}
+\RequirePackage{fastgraph-algo-matching}
+\RequirePackage{fastgraph-algo-flow}
+\RequirePackage{fastgraph-algo-coloring}
+\RequirePackage{fastgraph-algo-extremal}
+\RequirePackage{fastgraph-algo-tournament}
+\RequirePackage{fastgraph-geo}
+\RequirePackage{fastgraph-lattice}
+\RequirePackage{fastgraph-grid}
+% L5
+\RequirePackage{fastgraph-access}
+% L6 presentation drivers
+\bool_if:NT \l__fastgraph_opt_table_bool
+  {
+    \RequirePackage{fastgraph-table-driver}
+    \RequirePackage{fastgraph-exam}
+  }
+\bool_if:NT \l__fastgraph_opt_draw_bool
+  { \RequirePackage{fastgraph-tikz-driver} }
+\endinput

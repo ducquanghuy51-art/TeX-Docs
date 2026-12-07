@@ -1,0 +1,57 @@
+\section{Kết hợp với các gói khác}
+
+\subsection{Pha màu với xcolor}
+
+Cú pháp \verb|<màu>!<phần trăm>| của \texttt{xcolor} pha màu với trắng; \verb|<màu1>!<phần trăm>!<màu2>| pha hai màu với nhau. Cách này tạo được vô số sắc độ từ một màu gốc.
+
+\begin{vidu}
+\foreach \p in {10,30,50,70,90}
+  {\colorbox{fastIndigo!\p}{\strut\ \p\%\ }}
+
+\colorbox{fastRose!50!fastAmber}{\strut Rose pha Amber}
+\end{vidu}
+
+\subsection{Biểu đồ TikZ}
+
+Dùng bảng Okabe--Ito cho biểu đồ để người mù màu vẫn phân biệt được các cột.
+
+\begin{vidu}
+\begin{tikzpicture}[x=0.55cm, y=0.03cm]
+  \foreach \val/\col [count=\x] in
+    {40/safeBlue, 75/safeOrange, 55/safeBluishGreen,
+     90/safeVermillion, 30/safeSkyBlue}
+    \fill[\col] (\x,0) rectangle ++(0.7,\val);
+  \draw (0.8,0) -- (6,0);
+\end{tikzpicture}
+\end{vidu}
+
+\subsection{Hộp tcolorbox}
+
+Kết hợp cặp \texttt{Soft}/\texttt{Hover} cho hộp ghi chú: nền nhạt, viền và tiêu đề đậm hơn.
+
+\begin{vidu}
+\begin{tcolorbox}[colback=fastEmeraldSoft,
+    colframe=fastEmeraldHover, title=Ghi nhớ,
+    fonttitle=\bfseries\sffamily, arc=3pt]
+Màu \texttt{Soft} làm nền, \texttt{Hover} làm viền.
+\end{tcolorbox}
+\end{vidu}
+
+\subsection{Bảng có hàng tô màu}
+
+\begin{vidu}
+\begin{tabular}{lr}
+\rowcolor{fastSlateLight} Hạng mục & Điểm \\
+Bài 1 & \tcemerald{9,5} \\
+\rowcolor{fastSlateLight} Bài 2 & \tcrose{4,0} \\
+Bài 3 & \tcamber{6,5} \\
+\end{tabular}
+\end{vidu}
+
+\subsection{Lời khuyên}
+
+\begin{itemize}
+  \item Chọn \textbf{một màu chủ đạo} và \textbf{một màu nhấn}; thêm màu khác chỉ khi chúng mang ý nghĩa (đạt / chưa đạt, chuỗi số liệu).
+  \item Chữ trên nền màu cần đủ tương phản: nền \texttt{Soft} đi với chữ đen hoặc chữ \texttt{Hover}; nền đậm đi với chữ trắng.
+  \item Khi in đen trắng, các màu \texttt{math*} và \texttt{nord*} vẫn giữ được thứ bậc sáng tối rõ ràng.
+\end{itemize}

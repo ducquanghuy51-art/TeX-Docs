@@ -1,0 +1,19 @@
+build/
+__pycache__/
+*.pyc
+tests/bench/results/*.tmp
+
+# LaTeX by-products and editor backups (phase 6, task 6.2).  Files that are ALREADY tracked stay tracked: see
+# docs/cleanup-candidates.md for the list and for the commands that would remove them from the repository.
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.listing
+*.bak
+*.bak[0-9]
+*.pre-regroup.bak
+
+# release archive built by l3build ctan
+*.zip

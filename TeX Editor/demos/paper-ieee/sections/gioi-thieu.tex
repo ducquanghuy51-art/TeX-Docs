@@ -1,0 +1,16 @@
+\section{Giới thiệu}
+
+Kể từ khi Knuth công bố \TeX{}~\cite{knuth}, hệ thống này cùng \LaTeX{}~\cite{lamport} đã trở thành chuẩn mực cho xuất bản khoa học. Tuy nhiên, mô hình xử lý theo lô khiến mỗi lần lưu tệp đều phải nạp lại toàn bộ gói mở rộng, dù phần mở đầu hầu như không đổi.
+
+Với một bài báo điển hình nạp khoảng 30 gói, thời gian nạp chiếm hơn $80\%$ tổng thời gian biên dịch. Người viết phải chờ một đến hai giây sau mỗi chỉnh sửa nhỏ, đủ lâu để mất mạch suy nghĩ.
+
+Bài báo có ba đóng góp chính:
+\begin{enumerate}
+  \item Một cơ chế băm phần mở đầu để quyết định khi nào dùng lại bộ đệm định dạng;
+  \item Một thư mục bóng giữ toàn bộ tệp phụ, giúp thư mục dự án luôn sạch;
+  \item Đánh giá thực nghiệm trên 40 tài liệu thực tế với ba trình biên dịch phổ biến.
+\end{enumerate}
+
+\subsection{Các công trình liên quan}
+
+Đồng bộ hai chiều giữa mã nguồn và PDF đã được giải quyết bởi SyncTeX~\cite{laurens}. Ý tưởng đổ trạng thái bộ nhớ ra tệp \texttt{.fmt} có từ những phiên bản đầu của \TeX{}, nhưng thường chỉ được dùng cho định dạng chuẩn như \texttt{latex.fmt}, chưa áp dụng cho phần mở đầu riêng của từng tài liệu~\cite{mittelbach}.

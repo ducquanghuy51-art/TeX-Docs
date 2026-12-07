@@ -1,0 +1,38 @@
+\section{Số liệu}
+
+\subsection{Tiêu thụ tài nguyên theo kiến trúc}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Kiến trúc} & \textbf{CPU (giờ/ngày)} & \textbf{Bộ nhớ (GB)} & \textbf{Tiết kiệm} \\
+\midrule
+Truyền thống & 14\,820 & 256 & -- \\
+Tối ưu giao diện & 9\,240 & 128 & 37,6\% \\
+Tối giản toàn diện & 1\,180 & 18 & 92,0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Điện năng theo thời gian}
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm, y=0.045cm, font=\small]
+  \draw[themeGray!50] (0,0) -- (10.5,0);
+  \foreach \y in {0,40,80,120} {
+    \draw[themeGray!20] (0,\y) -- (10.5,\y);
+    \node[left, color=themeGray] at (0,\y) {\y};
+  }
+  \foreach \x/\yr in {0/2020, 2/2021, 4/2022, 6/2023, 8/2024, 10/2025} \node[below, color=themeGray] at (\x,0) {\yr};
+  \draw[very thick, themeGray] plot[smooth] coordinates {(0,100) (2,108) (4,115) (6,121) (8,126) (10,131)};
+  \draw[very thick, themeAccent] plot[smooth] coordinates {(0,100) (2,88) (4,70) (6,52) (8,38) (10,29)};
+  \node[anchor=west, color=themeGray] at (10.1,131) {thường};
+  \node[anchor=west, color=themeAccent] at (10.1,29) {tối giản};
+\end{tikzpicture}
+\end{center}
+
+\noindent{\small\color{themeGray} Chỉ số điện năng (năm 2020 = 100) của hai nhóm dịch vụ có cùng số người dùng.}
+
+\subsection{Nhận xét}
+
+Sau năm năm, nhóm dịch vụ áp dụng thiết kế tối giản tiêu thụ chưa tới một phần tư điện năng so với nhóm còn lại, trong khi mức độ hài lòng của người dùng tương đương.

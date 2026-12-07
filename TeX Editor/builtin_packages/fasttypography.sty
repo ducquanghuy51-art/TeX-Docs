@@ -1,0 +1,154 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttypography}[2026/10/27 v1.0 FastTeX Modern Modular Typography System]
+
+% ==============================================================================
+% 1. THANG TỶ LỆ CHỮ CHUẨN MỰC (MODULAR TYPE SCALE - MAJOR THIRD 1.25)
+% Cung cấp các cỡ chữ chuẩn hóa hình học kèm khoảng cách dòng (baseline) an toàn
+% ==============================================================================
+% Caption: 8pt / 11pt
+\newcommand{\fastfontCaption}[1]{%
+  \begingroup\fontsize{8pt}{11pt}\selectfont #1\endgroup%
+}
+\newcommand{\fastsizeCaption}{\fontsize{8pt}{11pt}\selectfont}
+
+% Footnote / Citation: 9pt / 12pt
+\newcommand{\fastfontFootnote}[1]{%
+  \begingroup\fontsize{9pt}{12pt}\selectfont #1\endgroup%
+}
+\newcommand{\fastsizeFootnote}{\fontsize{9pt}{12pt}\selectfont}
+
+% Body Text: 10.5pt / 15pt
+\newcommand{\fastfontBody}[1]{%
+  \begingroup\fontsize{10.5pt}{15pt}\selectfont #1\endgroup%
+}
+\newcommand{\fastsizeBody}{\fontsize{10.5pt}{15pt}\selectfont}
+
+% Lead Paragraph / Abstract: 13pt / 18pt
+\newcommand{\fastfontLead}[1]{%
+  \par\vspace{0.4em}\noindent%
+  \begingroup\fontsize{13pt}{18pt}\selectfont #1\par\vspace{0.4em}\endgroup%
+}
+\newcommand{\fastsizeLead}{\fontsize{13pt}{18pt}\selectfont}
+
+% Heading 4: 14pt / 19pt Bold
+\newcommand{\fastfontHFour}[1]{%
+  \par\vspace{0.5em}\noindent%
+  \begingroup\fontsize{14pt}{19pt}\bfseries\selectfont #1\par\vspace{0.3em}\endgroup%
+}
+\let\fastfontHIV=\fastfontHFour
+
+% Heading 3: 16pt / 22pt Bold
+\newcommand{\fastfontHThree}[1]{%
+  \par\vspace{0.8em}\noindent%
+  \begingroup\fontsize{16pt}{22pt}\bfseries\selectfont #1\par\vspace{0.4em}\endgroup%
+}
+\let\fastfontHIII=\fastfontHThree
+
+% Heading 2: 20pt / 26pt Bold
+\newcommand{\fastfontHTwo}[1]{%
+  \par\vspace{1.1em}\noindent%
+  \begingroup\fontsize{20pt}{26pt}\bfseries\selectfont #1\par\vspace{0.5em}\endgroup%
+}
+\let\fastfontHII=\fastfontHTwo
+
+% Heading 1: 25pt / 32pt Bold
+\newcommand{\fastfontHOne}[1]{%
+  \par\vspace{1.5em}\noindent%
+  \begingroup\fontsize{25pt}{32pt}\bfseries\selectfont #1\par\vspace{0.6em}\endgroup%
+}
+\let\fastfontHI=\fastfontHOne
+\let\fastfontH=\fastfontHOne
+
+% Display Heading: 32pt / 40pt Bold (Tiêu đề trang bìa, Poster)
+\newcommand{\fastfontDisplay}[1]{%
+  \par\vspace{1.8em}\noindent%
+  \begingroup\fontsize{32pt}{40pt}\bfseries\selectfont #1\par\vspace{0.8em}\endgroup%
+}
+
+% ==============================================================================
+% 2. NHỊP ĐỘ DÒNG (LEADING & LINE-HEIGHT TOKENS)
+% ==============================================================================
+% Hệ số dòng hẹp cho khối tiêu đề lớn nhiều dòng
+\newcommand{\fastleadingTight}{\linespread{1.15}\selectfont}
+% Hệ số dòng chuẩn cho văn bản đọc
+\newcommand{\fastleadingNormal}{\linespread{1.35}\selectfont}
+% Hệ số dòng thoáng cho bản thảo, hiệu đính hoặc slide
+\newcommand{\fastleadingRelaxed}{\linespread{1.60}\selectfont}
+
+% ==============================================================================
+% 3. ĐỊNH DẠNG VĂN BẢN BÁO CHÍ & XUẤT BẢN (EDITORIAL UTILITIES)
+% ==============================================================================
+% Kicker / Eyebrow Header: Chữ in hoa nhỏ dãn nhẹ phía trên tiêu đề chính
+\newcommand{\fasteyebrow}[2][]{%
+  \par\noindent%
+  \begingroup%
+  \fontsize{8.5pt}{12pt}\selectfont\sffamily\bfseries%
+  \ifx\relax#1\relax%
+    \textsf{\MakeUppercase{#2}}%
+  \else%
+    \textcolor{#1}{\MakeUppercase{#2}}%
+  \fi%
+  \par\vspace{0.25em}%
+  \endgroup%
+}
+
+% Lead Paragraph: Đoạn văn dẫn dắt mở đầu
+\newcommand{\fastlead}[1]{%
+  \par\vspace{0.5em}\noindent%
+  \begingroup\fontsize{12.5pt}{17.5pt}\selectfont #1\par\vspace{0.6em}\endgroup%
+}
+
+% Drop Cap (Chữ cái lớn đầu đoạn phong cách tạp chí)
+\IfFileExists{lettrine.sty}{%
+  \RequirePackage{lettrine}%
+  \newcommand{\fastdropcap}[3][]{%
+    \ifx\relax##1\relax%
+      \lettrine[lines=2,loversize=0.1]{##2}{##3}%
+    \else%
+      \lettrine[lines=2,loversize=0.1]{\textcolor{##1}{##2}}{##3}%
+    \fi%
+  }%
+}{%
+  \newcommand{\fastdropcap}[3][]{%
+    \noindent%
+    \begingroup%
+    \setbox0=\hbox{\fontsize{28pt}{28pt}\bfseries\selectfont%
+      \ifx\relax##1\relax ##2\else\textcolor{##1}{##2}\fi%
+    }%
+    \noindent\box0\kern 2pt ##3%
+    \endgroup%
+  }%
+}
+
+% Pull Quote: Khối trích dẫn nổi bật giữa trang
+\newcommand{\fastpullquote}[2]{%
+  \par\vspace{0.8em}\noindent%
+  \begingroup%
+  \begin{center}%
+  \begin{minipage}{0.88\linewidth}%
+    \rule{\linewidth}{0.4pt}\par\vspace{0.5em}%
+    \centering\fontsize{11.5pt}{16.5pt}\itshape ``#1''%
+    \ifx\relax#2\relax\else%
+      \par\vspace{0.4em}\hfill\textnormal{\small--- #2}%
+    \fi%
+    \par\vspace{0.5em}\rule{\linewidth}{0.4pt}%
+  \end{minipage}%
+  \end{center}%
+  \endgroup%
+  \par\vspace{0.8em}%
+}
+
+% ==============================================================================
+% 4. BIẾN THỂ KÝ TỰ SỐ (NUMBERS & FONT HELPERS)
+% ==============================================================================
+% Chữ số bảng thẳng hàng (Tabular Figures)
+\newcommand{\fastnumTabular}[1]{%
+  \begingroup\ttfamily #1\endgroup%
+}
+
+% Nhãn Code Snippet Inline
+\newcommand{\fastcodeinline}[1]{%
+  \begingroup\ttfamily\small #1\endgroup%
+}
+
+\endinput

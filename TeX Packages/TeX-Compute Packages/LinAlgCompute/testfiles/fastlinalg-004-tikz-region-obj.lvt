@@ -1,0 +1,29 @@
+\documentclass{article}
+\input{regression-test.tex}
+\usepackage[draw]{fastlinalg}
+
+\begin{document}
+\START
+
+\TEST{tikz-region-lattice-obj}{%
+  \LPDefineTheme{mono}[classicbw]{grid=true}
+  \LPDefineTheme{proof}[sgk-vietnam]{grid=false}
+  \LPTheme{proof}
+  \LPIneqSystem{R}[ineq={x+2*y<=10,2*x+y<8,x>=0,y>=0}]
+  \LPObjective{F}[expr={40*x+30*y}]
+  \LPOptimize{Q}[region=R,obj=F]
+  \OMIT
+  \begin{tikzpicture}
+    \LinAlgDrawRegion{R}[theme=mono,width=6cm,window={-2:6,-2:6},show-projections=false]
+    \LinAlgDrawLattice{R}[count-into=\Count,optimize-obj=F]
+    \LinAlgDrawObjective{Q}[levels={all-vertices}]
+    \LinAlgTestPoint{R}[points={T(1/2,1),N(4,1)}]
+    \LinAlgExportCoords{R}[prefix=r-]
+    \draw (r-O)--(B);
+  \end{tikzpicture}
+  \TIMO
+  \TYPE{lattice=\Count}
+}
+
+\END
+\end{document}

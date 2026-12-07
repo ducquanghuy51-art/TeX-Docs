@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Sổ tay Ghi chép Cornell",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Cột câu hỏi gợi nhớ và cột ghi chép · hình TikZ · thẻ tóm tắt cuối mỗi bài",
+  "pages": [2, 6],
+  "packages": ["fasttheme.sty", "fasttheme-education-cornell.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

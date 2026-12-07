@@ -1,0 +1,28 @@
+\section{Bắt đầu}
+
+Gói \texttt{fastspacing} đặt tên cho mọi khoảng cách hay dùng trong tài liệu: khoảng trống giữa các phần tử, bán kính bo góc, độ dày đường kẻ, đệm trong hộp và nhịp dọc của văn bản. Thay vì rải rác \verb|\vspace{7pt}|, \verb|\vspace{10pt}|\ldots{} khắp tài liệu, bạn dùng một thang chung nên mọi trang đều đều tay.
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+\usepackage{fastspacing}
+\end{Verbatim}
+
+Gói không phụ thuộc gói nào khác. Mọi giá trị là \textbf{thanh ghi độ dài} của \TeX{} (\verb|\newdimen|), dùng được ở bất cứ chỗ nào nhận một độ dài:
+
+\begin{vidu}
+Trước\hspace{\fastspaceXL}sau.
+
+\rule{\fastspaceXXL}{\fastborderThick}
+\end{vidu}
+
+\textbf{Ba nhóm lệnh:}
+\begin{enumerate}
+  \item \textbf{Độ dài:} \verb|\fastspace…|, \verb|\fastradius…|, \verb|\fastborder…|,
+    \verb|\fastpad…| và \verb|\fastflow…|;
+  \item \textbf{Giá trị dạng chữ} \verb|\fastspaceVal…| cho những chỗ cần văn bản thay vì thanh ghi;
+  \item \textbf{Lệnh tiện ích} \verb|\fastgap…|, \verb|\fastsetboxsep|, \verb|\fastdivider|.
+\end{enumerate}
+
+\textbf{Đổi giá trị cho cả tài liệu:} gán lại thanh ghi sau khi nạp gói, mọi chỗ dùng nó sẽ thay đổi theo.
+\begin{Verbatim}[frame=single, fontsize=\small]
+\fastspaceMD=14pt
+\end{Verbatim}

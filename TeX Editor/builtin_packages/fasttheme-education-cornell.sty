@@ -1,0 +1,38 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme-education-cornell}[2026/10/30 v1.0 FastTeX Cornell Note-taking System Style]
+
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+
+\providecolor{themePrimary}{HTML}{059669}   % Emerald
+\providecolor{themeAccent}{HTML}{4F46E5}    % Indigo
+\providecolor{themeDark}{HTML}{18181B}      % Zinc 900
+\providecolor{themeGray}{HTML}{71717A}      % Zinc 500
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\textsf{\scriptsize\bfseries\color{themePrimary}CORNELL STUDY SYSTEM}}
+\fancyhead[R]{\textsf{\scriptsize\color{themeGray}Trang \thepage}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\textsf{\scriptsize\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\titleformat{\section}
+  {\normalfont\large\sffamily\bfseries\color{themePrimary}}
+  {\thesection.}{0.6em}{}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\sffamily\bfseries\color{themeAccent}}
+  {\thesubsection}{0.6em}{}
+
+% Cornell Cue and Note Command
+\newcommand{\cornellCue}[1]{%
+  \par\vspace{0.8em}\noindent\textbf{\textsf{\color{themeAccent}$\blacktriangleright$ #1:}}\par\vspace{0.2em}%
+}
+
+\endinput

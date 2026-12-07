@@ -1,0 +1,9 @@
+{
+  "name": "Hướng dẫn - Gói fasttheme",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Tuỳ chọn type và style · 20 mô-đun phong cách · 4 hộp fastbox, fasttip, fastwarning, fasttheorem · viết mô-đun mới",
+  "pages": [5, 12],
+  "package": "fasttheme.sty",
+  "packages": ["fasttheme.sty", "fasttheme-book-tech.sty", "fastcolors.sty"]
+}

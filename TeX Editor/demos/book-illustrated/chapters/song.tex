@@ -1,0 +1,54 @@
+\chapter{Sóng Cơ}
+
+\section{Sóng ngang và sóng dọc}
+
+Sóng là dao động lan truyền trong môi trường. Phần tử môi trường chỉ dao động tại chỗ; thứ được truyền đi là \emph{năng lượng} và \emph{trạng thái dao động}.
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.1]
+  \draw[->] (0,0) -- (9,0) node[right] {$x$};
+  \draw[very thick, color=fastEmerald, domain=0:8.6, samples=120] plot (\x, {0.9*sin(1.5*\x r)});
+  \draw[{Stealth}-{Stealth}, color=fastAmber] (1.05,1.2) -- node[above, font=\small] {bước sóng $\lambda$} (5.24,1.2);
+  \foreach \x in {0.5,1.5,...,8.5} \draw[-{Stealth}, color=fastRose] (\x, {0.9*sin(1.5*\x r)}) -- (\x, {0.9*sin(1.5*\x r)+0.35});
+  \node[font=\small, color=fastRose] at (7.4,-1.3) {phần tử dao động lên xuống};
+\end{tikzpicture}
+\end{center}
+
+\begin{fastbox}[fastEmerald]{Liên hệ giữa các đại lượng}
+\[
+  v = \frac{\lambda}{T} = \lambda f
+\]
+trong đó $v$ là tốc độ truyền sóng, $\lambda$ là bước sóng, $T$ là chu kỳ và $f$ là tần số.
+\end{fastbox}
+
+\section{Giao thoa sóng}
+
+Hai nguồn kết hợp $S_1$, $S_2$ tạo ra các vân cực đại tại những điểm có hiệu đường đi bằng số nguyên lần bước sóng:
+\[
+  d_2 - d_1 = k\lambda, \qquad k \in \mathbb{Z}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \foreach \r in {0.6,1.2,...,3.6} {
+    \draw[color=fastEmerald!70] (-1,0) circle (\r);
+    \draw[color=fastAmber!80] (1,0) circle (\r);
+  }
+  \fill[color=fastEmerald] (-1,0) circle (3pt) node[below left] {$S_1$};
+  \fill[color=fastAmber] (1,0) circle (3pt) node[below right] {$S_2$};
+\end{tikzpicture}
+\end{center}
+
+\section{Số liệu tham khảo}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Môi trường} & \textbf{Tốc độ âm (m/s)} \\
+\midrule
+Không khí ($20^\circ$C) & 343 \\
+Nước & 1\,480 \\
+Thép & 5\,960 \\
+\bottomrule
+\end{tabular}
+\end{center}

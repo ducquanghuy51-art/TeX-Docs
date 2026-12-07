@@ -1,0 +1,52 @@
+% fastgeo-theme-book.sty: a book style for the figures of fastgeo (plan PLAN-FRONTEND-01, phase 5).
+%
+% Colour, thin strokes, italic serif labels.  A style package like this one does three things and nothing more:
+%   1. loads fastgeo-draw (which loads fastgeo and tikz),
+%   2. defines a theme with \GeoDefineTheme (the TikZ options of each element: see docs/fastgeo-draw-reference.md),
+%   3. offers what a theme cannot hold (numbers such as the number of arcs of an angle mark) as small commands of its own.
+% It uses only the public API of fastgeo and fastgeo-draw (`python qa/lint_frontend.py` checks it).
+%
+% Use:   \usepackage{fastgeo-theme-book}
+%        \begin{bookfigure} ... \end{bookfigure}       the same as \begin{geofigure}[theme=book]
+%        \GeoTheme{book}                                or the theme for the whole document
+% SPDX-License-Identifier: CC0-1.0
+% To the extent possible under law, the author(s) have dedicated all copyright and related and neighboring rights to this software to the
+% public domain worldwide. This software is distributed without any warranty. You may copy, modify, distribute and use it, even for
+% commercial purposes, without asking permission. See the file LICENSE (CC0 1.0 Universal) or https://creativecommons.org/publicdomain/zero/1.0/
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fastgeo-theme-book}[2026/11/12 0.1.0 Book style for fastgeo figures]
+\RequirePackage{fastgeo-draw}
+\RequirePackage{xcolor}
+
+\definecolor{geobook-blue}{RGB}{24,76,120}
+\definecolor{geobook-red}{RGB}{160,40,40}
+\definecolor{geobook-green}{RGB}{34,120,60}
+
+\GeoDefineTheme{book}{
+  point            = {fill=geobook-blue},
+  point label      = {font=\rmfamily\itshape\small},
+  segment          = {geobook-blue, line width=0.5pt},
+  line             = {geobook-blue, line width=0.5pt},
+  polygon          = {geobook-blue, line width=0.6pt},
+  circle           = {geobook-red, line width=0.6pt},
+  arc              = {geobook-red, line width=0.6pt},
+  fill             = {geobook-blue!8},
+  angle mark       = {geobook-green, line width=0.4pt},
+  right angle mark = {geobook-green, line width=0.4pt},
+  equal tick       = {geobook-green, line width=0.5pt},
+  leader           = {gray, very thin},
+  locus plot       = {geobook-green, line width=0.7pt},
+  primary          = {geobook-blue, line width=0.6pt, solid},
+  secondary        = {geobook-blue!70, line width=0.5pt, densely dashed},
+  auxiliary        = {geobook-blue!50, line width=0.4pt, densely dotted},
+  locus            = {geobook-green, line width=0.7pt, dashdotted},
+  aux point        = {rectangle, fill=white, draw=geobook-blue, line width=0.4pt, inner sep=1.3pt},
+  locus point      = {rectangle, rotate=45, fill=geobook-green, draw=geobook-green, line width=0.4pt, inner sep=1.1pt}
+}
+
+% a figure in this style
+\NewDocumentEnvironment{bookfigure}{O{}}{\geofigure[theme=book,#1]}{\endgeofigure}
+
+% an angle mark with a double arc, the book's habit (the number of arcs is a number, not a TikZ option, so a theme cannot hold it)
+\NewDocumentCommand\BookMarkAngle{O{}m}{\GeoMarkAngle[arcs=2,#1]{#2}}
+\endinput

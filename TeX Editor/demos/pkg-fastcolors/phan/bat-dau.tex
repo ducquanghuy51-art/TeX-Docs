@@ -1,0 +1,25 @@
+\section{Bắt đầu}
+
+Gói \texttt{fastcolors} cung cấp một bảng màu thống nhất cho tài liệu: hơn 70 màu đặt tên theo nhóm công dụng, cùng vài lệnh ngắn để tô chữ, gắn nhãn và làm nổi bật. Nạp gói trong phần mở đầu:
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+\usepackage{fastcolors}
+\end{Verbatim}
+
+Gói tự nạp \texttt{xcolor} nếu tài liệu chưa có. Mọi màu là màu \texttt{xcolor} bình thường, nên dùng được ở bất cứ đâu nhận tên màu: \verb|\textcolor|, \verb|\colorbox|, TikZ, \texttt{tcolorbox}, bảng biểu\ldots
+
+\begin{vidu}
+\textcolor{fastEmerald}{Chữ xanh ngọc},
+\colorbox{fastAmberSoft}{nền hổ phách nhạt}.
+\end{vidu}
+
+\subsection*{Quy ước đặt tên}
+
+\begin{itemize}
+  \item \textbf{Tiền tố} cho biết nhóm: \texttt{fast} (thương hiệu), \texttt{cyber} (neon), \texttt{math}, \texttt{edu}, \texttt{safe} (học thuật), \texttt{nord} (Bắc Âu), \texttt{retro}, \texttt{vintage}, \texttt{earth} (cổ điển), \texttt{sun}, \texttt{ocean} (pastel), \texttt{paper} (giấy in).
+  \item \textbf{Hậu tố} \texttt{Soft} là bản rất nhạt dùng làm nền; \texttt{Hover} là bản đậm hơn một bậc dùng cho viền hoặc chữ trên nền nhạt.
+\end{itemize}
+
+\begin{vidu}
+\colorbox{fastIndigoSoft}{\textcolor{fastIndigoHover}{Nền Soft, chữ Hover}}
+\end{vidu}

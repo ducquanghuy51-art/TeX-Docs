@@ -1,0 +1,45 @@
+% TEMPLATE-theme.sty: copy this file to start a style package for fastgeo (plan PLAN-FRONTEND-01, phase 5).
+%
+% 1. Copy it as  mybook-geo.sty  and replace `template` / TEMPLATE-theme below by your own names.  Keep the prefix of your commands and of your
+%    colours unique (here `geotemplate-`, `Template...`): two style packages can then be loaded in one document.
+% 2. Fill in the options of each element.  Every element is optional: one you leave out is taken from the theme you `inherit` from, then from
+%    the theme `default` (which holds what fastgeo.sty itself does when there is no theme).  An element set to {} is cleared on purpose.
+% 3. Use ONLY the public API (docs/api-conventions.md, "Backend API", and docs/fastgeo-draw-reference.md): \GeoDefineTheme, \GeoTheme,
+%    \GeoThemeStyle, \GeoIfDefined, \GeoNum, \GeoVal, \GeoScopeBegin/End, \GeoSetupPush/Pop, the \GeoDraw... commands and the figure
+%    environment geofigure.  Never a name that has `__fastgeo` in it, and never a register `g_fastgeo_obj_...`: `python qa/lint_frontend.py FILE`
+%    reports them, and they change without notice.
+% 4. What a theme cannot hold is a number (how many arcs an angle mark has, the size of a right-angle mark): make a small command of your own
+%    with the number in it, as \TemplateMarkAngle does.
+% 5. Run   python qa/lint_frontend.py mybook-geo.sty   and compile a figure with your theme and with theme `default` next to each other.
+%
+% The elements are: point, point label, segment, line, polygon, circle, arc, fill (a colour name; empty = no fill), angle mark,
+% right angle mark, equal tick, leader, legend, locus plot, primary, secondary, auxiliary, locus, aux point, locus point.
+% SPDX-License-Identifier: CC0-1.0
+% To the extent possible under law, the author(s) have dedicated all copyright and related and neighboring rights to this software to the
+% public domain worldwide. This software is distributed without any warranty. You may copy, modify, distribute and use it, even for
+% commercial purposes, without asking permission. See the file LICENSE (CC0 1.0 Universal) or https://creativecommons.org/publicdomain/zero/1.0/
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{TEMPLATE-theme}[2026/11/12 0.1.0 Template of a style package for fastgeo]
+\RequirePackage{fastgeo-draw}
+\RequirePackage{xcolor}
+
+\definecolor{geotemplate-main}{RGB}{40,40,40}
+\definecolor{geotemplate-accent}{RGB}{190,60,30}
+
+% a theme name that exists already (yours, another package's) is one warning and is not replaced: choose a name that is yours
+\GeoDefineTheme{template}{
+  inherits         = default,
+  point            = {fill=geotemplate-main},
+  point label      = {font=\small},
+  segment          = {geotemplate-main, line width=0.7pt},
+  line             = {geotemplate-main, line width=0.7pt},
+  circle           = {geotemplate-accent, line width=0.7pt},
+  angle mark       = {geotemplate-accent, line width=0.5pt}
+}
+
+% a figure in this style (optional: \begin{geofigure}[theme=template] does the same)
+\NewDocumentEnvironment{templatefigure}{O{}}{\geofigure[theme=template,#1]}{\endgeofigure}
+
+% a number your style wants, as a command
+\NewDocumentCommand\TemplateMarkAngle{O{}m}{\GeoMarkAngle[radius=0.5,#1]{#2}}
+\endinput

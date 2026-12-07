@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Cẩm nang Công thức Toán 12",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Khổ ngang 3 cột · hộp màu theo chủ đề · vòng tròn lượng giác TikZ · 2 trang in mang theo",
+  "pages": [2, 3],
+  "packages": ["fasttheme.sty", "fasttheme-education-cheatsheet.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

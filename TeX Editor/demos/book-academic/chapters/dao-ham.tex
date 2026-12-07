@@ -1,0 +1,50 @@
+\chapter{Đạo Hàm}
+
+\section{Định nghĩa}
+
+\begin{dinhnghia}
+Đạo hàm của hàm số $f$ tại điểm $x_0$ là giới hạn (nếu tồn tại và hữu hạn)
+\[
+  f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}.
+\]
+\end{dinhnghia}
+
+Về mặt hình học, $f'(x_0)$ là hệ số góc của tiếp tuyến với đồ thị tại điểm $\bigl(x_0, f(x_0)\bigr)$. Về mặt vật lý, nếu $f(t)$ là quãng đường đi được thì $f'(t)$ là vận tốc tức thời.
+
+\section{Quy tắc tính đạo hàm}
+
+\begin{table}[!htb]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Quy tắc} & \textbf{Công thức} \\
+\midrule
+Tổng & $(u + v)' = u' + v'$ \\
+Tích & $(uv)' = u'v + uv'$ \\
+Thương & $\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$ \\
+Hàm hợp & $\bigl(f(g(x))\bigr)' = f'(g(x))\, g'(x)$ \\
+\bottomrule
+\end{tabular}
+\caption{Các quy tắc đạo hàm cơ bản.}
+\end{table}
+
+\section{Các định lý giá trị trung bình}
+
+\begin{fasttheorem}{Định lý Rolle}{thm:rolle}
+Nếu $f$ liên tục trên $[a,b]$, khả vi trên $(a,b)$ và $f(a) = f(b)$ thì tồn tại $c \in (a,b)$ sao cho $f'(c) = 0$.
+\end{fasttheorem}
+
+\begin{fasttheorem}{Định lý Lagrange}{thm:lagrange}
+Nếu $f$ liên tục trên $[a,b]$ và khả vi trên $(a,b)$ thì tồn tại $c \in (a,b)$ sao cho
+\[
+  f'(c) = \frac{f(b) - f(a)}{b - a}.
+\]
+\end{fasttheorem}
+
+\begin{proof}
+Áp dụng định lý Rolle cho hàm $g(x) = f(x) - \dfrac{f(b)-f(a)}{b-a}(x - a)$, ta có $g(a) = g(b) = f(a)$, nên tồn tại $c$ với $g'(c) = 0$, tức là điều cần chứng minh.
+\end{proof}
+
+\begin{vidu}
+Với mọi $x > 0$ ta có $\dfrac{x}{1+x} < \ln(1+x) < x$. Áp dụng định lý Lagrange cho $f(t) = \ln(1+t)$ trên $[0,x]$: tồn tại $c \in (0,x)$ với $\ln(1+x) = \dfrac{x}{1+c}$, và $\dfrac{x}{1+x} < \dfrac{x}{1+c} < x$.
+\end{vidu}

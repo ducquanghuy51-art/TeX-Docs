@@ -1,0 +1,104 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs,longtable,enumitem}
+\usepackage[hidelinks]{hyperref}
+\title{fastcalc --- developer reference\\\large payload version 2, API level L6}
+\author{fastcalc backend}
+\date{\today}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{What the package is}
+\texttt{fastcalc} is a \emph{calculus back end} written in \texttt{expl3}.  It parses a
+function, differentiates and simplifies it, finds roots, limits, asymptotes, extrema,
+integrals, parametric conditions and more, and returns the answer as a \emph{payload}: a
+self-contained property list.  The core knows nothing about drawing, colours or units;
+those belong to drivers (section~\ref{sec:drivers}).
+
+\subsection*{Layers}
+The code is a strict DAG; a unit may only load units of lower layers (the few same-layer
+exceptions are listed in \texttt{scripts/layers.lua}) and a layer is released only when the
+tests of all layers up to it pass on pdf\TeX, Xe\TeX{} and Lua\TeX{} (\texttt{gate/L$k$.ok}).
+\begin{center}\small
+\begin{tabular}{cl}\toprule layer & units\\\midrule
+L0 & kernel (exact rationals, tolerances, extended reals)\\
+L1 & parser, object store\\
+L2 & symbolic (derivative, simplifier, \texttt{PolyM}), evaluator, truncated series\\
+L3 & solver, domain and limits, integrator, shape objects\\
+L4 & analysis units (variation, tangent, parametric, linear, measure, optimum, transform,\\
+   & parameter conditions, kinematics, series, numerics, conic)\\
+L5 & exporters (payload builders and schema validator)\\
+L6 & public \texttt{l3keys} interface\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Using the API}
+\begin{verbatim}
+\usepackage{fastcalc}
+\ExplSyntaxOn
+\prop_new:N \l_my_payload_prop
+\fastcalc_function_new:n { name = f , expr = { x^3 - 3x } }
+\fastcalc_get_variation_table:nN { func = f , with_concavity } \l_my_payload_prop
+\fastcalc_payload_valid:NTF \l_my_payload_prop { ... } { ... }
+\fastcalc_payload_get:NnN \l_my_payload_prop { schema } \l_tmpa_tl
+\fastcalc_payload_map_records:Nnn \l_my_payload_prop { nodes } { ... #1 ... }
+\ExplSyntaxOff
+\end{verbatim}
+Every query has the form \verb|\fastcalc_get_<name>:nN {<keys>} <prop>|.  A failed request
+leaves the property list \emph{empty} and sets \verb|\g__fastcalc_api_status_tl|
+(\texttt{ok}, \texttt{missing-func}, \texttt{wrong-kind}, \texttt{degenerate-range},
+\texttt{unassigned-param}, \texttt{too-many-params}, \texttt{periodic-needs-range}); an error
+message of module \texttt{fastcalc} is issued as well, so documents still compile
+when those errors are downgraded by the host.
+
+\subsection*{Accessors}
+\begin{description}\setlength\itemsep{0pt}
+\item[\texttt{\textbackslash fastcalc\_payload\_get:NnN}] scalar field into a token list (\verb|\q_no_value| if absent).
+\item[\texttt{\textbackslash fastcalc\_payload\_get\_fp:NnN}] the same, as an \texttt{l3fp} number.
+\item[\texttt{\textbackslash fastcalc\_payload\_count\_records:NnN}] number of records of a list field.
+\item[\texttt{\textbackslash fastcalc\_payload\_map\_records:Nnn}] run code on each record.
+\item[\texttt{\textbackslash fastcalc\_record\_get:nnN}] one key of a record.
+\item[\texttt{\textbackslash fastcalc\_payload\_valid:N(T)(F)(TF)}] schema check: required scalars exist and are non-empty, every record carries its keys.
+\end{description}
+
+\section{Guardrails}
+\begin{center}\small\begin{tabular}{ll}\toprule violation & behaviour\\\midrule
+unknown object & error \texttt{unknown-function}; payload empty or \texttt{status = unsupported}\\
+object of the wrong kind (e.g.\ polyline given to the variation table) & error \texttt{wrong-kind}; empty payload\\
+empty or reversed interval \texttt{range} & error \texttt{degenerate-range}; empty payload\\
+numeric command on a function with unassigned parameters & error \texttt{unassigned-param}; empty payload\\
+\verb|get_param_condition| with more than one free parameter & error \texttt{too-many-params}; empty payload\\
+periodic function (\texttt{sin}, \texttt{cos}, \texttt{tan}, \texttt{cot}) without finite \texttt{range} in
+ special points, variation table, optimum & error \texttt{periodic-needs-range}; empty payload\\
+root finder stops at \texttt{max\_iter = 30} & warning \texttt{not-converged}; \texttt{converged = false} in the special-points payload\\\bottomrule
+\end{tabular}\end{center}
+
+\input{fastcalc-generated}
+
+\section{Writing a driver}\label{sec:drivers}
+A driver is an ordinary package that \emph{only reads payloads}.  It must not call anything
+below layer L6 except the accessors above.  The recipe is always the same:
+\begin{enumerate}[nosep]
+\item call a \verb|\fastcalc_get_...| command into a property list;
+\item test it with \verb|\fastcalc_payload_valid:NTF|;
+\item read scalars with \verb|\fastcalc_payload_get:NnN| and records with
+      \verb|\fastcalc_payload_map_records:Nnn| + \verb|\fastcalc_record_get:nnN|;
+\item translate numbers and strings to the target language (TikZ, \texttt{tkz-tab}, JSON, \dots).
+\end{enumerate}
+Number fields \texttt{*\_val} are \texttt{l3fp} strings (or \texttt{+infinity}, \texttt{-infinity},
+\texttt{undefined}); \texttt{*\_display} fields are exact \TeX{} (\verb|\frac{1}{3}|, \verb|\sqrt{2}|).
+The reference drivers are in \texttt{drivers/}: \texttt{fastcalc-tikz-driver},
+\texttt{fastcalc-tkztab-driver}, \texttt{fastcalc-projection-driver},
+\texttt{fastcalc-json-driver}.
+
+\section{Known limits}
+\begin{itemize}[nosep]
+\item exact rationals use \TeX{} 32-bit integers; truncated-series coefficients beyond $1/12!$ are
+      recovered as fractions from floating-point values;
+\item \texttt{get\_param\_condition} covers the families of blueprint \S2.9.1 only; everything else is \texttt{unsupported};
+\item \texttt{spline}, \texttt{polyline} and \texttt{accumulation} objects are evaluated by
+      \texttt{fastcalc-shapes}; the solver and the variation analysis read expression-like objects only;
+\item the numeric solver window is $[-50,50]$ for unbounded intervals.
+\end{itemize}
+\end{document}

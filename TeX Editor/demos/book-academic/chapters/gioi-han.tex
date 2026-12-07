@@ -1,0 +1,70 @@
+\chapter{Giới Hạn của Dãy Số}
+
+\section{Định nghĩa}
+
+\begin{dinhnghia}
+Dãy số $(u_n)$ được gọi là \emph{hội tụ} về số thực $L$ nếu với mọi $\varepsilon > 0$, tồn tại số tự nhiên $N$ sao cho
+\[
+  |u_n - L| < \varepsilon \quad \text{với mọi } n \ge N .
+\]
+Khi đó ta viết $\lim\limits_{n\to\infty} u_n = L$.
+\end{dinhnghia}
+
+Định nghĩa trên do Cauchy và Weierstrass hoàn thiện vào thế kỷ XIX.\footnote{Trước đó, khái niệm giới hạn chỉ được hiểu theo trực giác hình học.} Nó biến một ý niệm mơ hồ, ``tiến gần đến'', thành một mệnh đề có thể kiểm chứng.
+
+\begin{vidu}
+Dãy $u_n = \dfrac{1}{n}$ hội tụ về $0$. Thật vậy, cho trước $\varepsilon > 0$, chọn $N > \dfrac{1}{\varepsilon}$; khi đó với $n \ge N$ ta có $\left|\dfrac1n - 0\right| = \dfrac1n \le \dfrac1N < \varepsilon$.
+\end{vidu}
+
+\section{Các định lý cơ bản}
+
+\begin{fasttheorem}{Tính duy nhất của giới hạn}{thm:duynhat}
+Nếu dãy $(u_n)$ hội tụ thì giới hạn của nó là duy nhất.
+\end{fasttheorem}
+
+\begin{proof}
+Giả sử $u_n \to L$ và $u_n \to L'$ với $L \ne L'$. Lấy $\varepsilon = \frac{|L-L'|}{2}$. Với $n$ đủ lớn, $|u_n - L| < \varepsilon$ và $|u_n - L'| < \varepsilon$, nên
+\[
+  |L - L'| \le |L - u_n| + |u_n - L'| < 2\varepsilon = |L - L'|,
+\]
+mâu thuẫn.
+\end{proof}
+
+\begin{fasttheorem}{Định lý kẹp}{thm:kep}
+Nếu $a_n \le u_n \le b_n$ với mọi $n$ và $\lim a_n = \lim b_n = L$ thì $\lim u_n = L$.
+\end{fasttheorem}
+
+\begin{vidu}
+Vì $-\dfrac1n \le \dfrac{\sin n}{n} \le \dfrac1n$ nên theo định lý kẹp, $\lim\limits_{n\to\infty}\dfrac{\sin n}{n} = 0$.
+\end{vidu}
+
+\section{Một số giới hạn quan trọng}
+
+\begin{table}[!htb]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Dãy số} & \textbf{Giới hạn} & \textbf{Điều kiện} \\
+\midrule
+$q^n$ & $0$ & $|q| < 1$ \\
+$\sqrt[n]{a}$ & $1$ & $a > 0$ \\
+$\left(1 + \frac1n\right)^n$ & $e \approx 2{,}71828$ & -- \\
+$\dfrac{n^k}{a^n}$ & $0$ & $a > 1$, $k \in \mathbb{N}$ \\
+\bottomrule
+\end{tabular}
+\caption{Các giới hạn thường gặp.}
+\end{table}
+
+\section{Bài tập}
+
+\begin{enumerate}
+  \item Dùng định nghĩa, chứng minh $\lim\limits_{n\to\infty} \dfrac{2n+1}{n+3} = 2$.
+  \item Tính $\lim\limits_{n\to\infty} \left(\sqrt{n^2+n} - n\right)$.
+  \item Chứng minh dãy $u_n = \left(1+\frac1n\right)^n$ tăng và bị chặn trên bởi $3$.
+  \item Cho $u_1 = 1$, $u_{n+1} = \sqrt{2 + u_n}$. Chứng minh dãy hội tụ và tìm giới hạn.
+  \item Tìm giới hạn $\lim\limits_{n\to\infty} \dfrac{1 + 2 + \dots + n}{n^2}$.
+\end{enumerate}
+
+\begin{fastbox}[mathNavy]{Gợi ý bài 4}
+Chứng minh bằng quy nạp rằng $u_n < 2$ và $u_{n+1} > u_n$. Giới hạn $L$ thoả mãn $L = \sqrt{2 + L}$, suy ra $L = 2$.
+\end{fastbox}

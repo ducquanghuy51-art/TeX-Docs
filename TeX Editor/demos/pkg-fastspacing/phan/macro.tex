@@ -1,0 +1,80 @@
+\section{Lệnh tiện ích}
+
+\subsection{Khoảng trống dọc}
+
+\lenh{fastgapY}{\{<độ dài>\}}
+Kết thúc đoạn hiện tại, chèn khoảng trống dọc đúng bằng độ dài, rồi bắt đầu đoạn mới không thụt đầu dòng.
+\begin{vidu}
+Khối A
+\fastgapY{\fastspaceLG}
+Khối B, cách A một khoảng LG.
+\end{vidu}
+
+Năm lệnh viết tắt cho các bậc thường dùng: \verb|\fastgapXS|, \verb|\fastgapSM|, \verb|\fastgapMD|, \verb|\fastgapLG|, \verb|\fastgapXL|. Lưu ý: dù tên bắt đầu bằng \texttt{fastgapX}, \verb|\fastgapXS| và \verb|\fastgapXL| là khoảng \emph{dọc} (cỡ XS và XL).
+
+\lenh{fastgapXS}{\quad \textbackslash fastgapSM \quad \textbackslash fastgapMD \quad \textbackslash fastgapLG \quad \textbackslash fastgapXL}
+\begin{vidu}
+Dòng 1 \fastgapXS
+Dòng 2 \fastgapSM
+Dòng 3 \fastgapMD
+Dòng 4 \fastgapLG
+Dòng 5 \fastgapXL
+Dòng 6
+\end{vidu}
+
+\subsection{Khoảng trống ngang}
+
+\lenh{fastgapX}{\{<độ dài>\}}
+Khoảng trống ngang trong dòng; không bị bỏ đi ở đầu dòng.
+\begin{vidu}
+A\fastgapX{\fastspaceXL}B
+\end{vidu}
+
+\lenh{fastgapXXS}{\quad \textbackslash fastgapXSM \quad \textbackslash fastgapXMD}
+Ba khoảng ngang viết tắt: XXS (2\,pt), SM (8\,pt), MD (12\,pt).
+\begin{vidu}
+A\fastgapXXS B\fastgapXSM C\fastgapXMD D
+\end{vidu}
+
+\subsection{Hộp và đường phân cách}
+
+\lenh{fastsetboxsep}{\{<độ dài>\}}
+Đặt khoảng đệm của \verb|\fbox|, \verb|\colorbox| và \verb|\fcolorbox| (thanh ghi \verb|\fboxsep|) cho phần còn lại của nhóm.
+\begin{vidu}
+{\fastsetboxsep{\fastspaceXS}
+ \colorbox{fastAmberSoft}{đệm XS}}
+{\fastsetboxsep{\fastspaceMD}
+ \colorbox{fastAmberSoft}{đệm MD}}
+\end{vidu}
+
+\lenh{fastdivider}{[<độ dày>]}
+Đường kẻ ngang hết dòng, cách trên dưới một khoảng SM. Độ dày mặc định \verb|\fastborderHairline|.
+\begin{vidu}
+Phần trên
+\fastdivider
+Phần giữa
+\fastdivider[\fastborderThick]
+Phần dưới
+\end{vidu}
+
+\section{Ví dụ tổng hợp: một thẻ thông tin}
+
+\begin{vidu}
+\begin{tcolorbox}[colback=white,
+    colframe=fastSlate!40,
+    boxrule=\fastborderThin,
+    arc=\fastradiusLG,
+    boxsep=0pt,
+    left=\fastpadBoxRegular,
+    right=\fastpadBoxRegular,
+    top=\fastpadBoxRegular,
+    bottom=\fastpadBoxRegular]
+{\bfseries Thẻ dự án}
+\fastgapXS
+{\small Mọi khoảng cách trong thẻ
+lấy từ thang của fastspacing.}
+\fastdivider
+\fastbadge{v1.0}\fastgapXSM
+\fastbadge[fastEmerald]{Ổn định}
+\end{tcolorbox}
+\end{vidu}

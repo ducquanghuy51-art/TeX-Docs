@@ -1,0 +1,27 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme-business-techreport}[2026/10/29 v1.0 FastTeX Engineering Whitepaper Style]
+
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+
+\providecolor{themePrimary}{HTML}{2563EB}   % Tech Blue
+\providecolor{themeEmerald}{HTML}{059669}   % Tech Green
+\providecolor{themeDark}{HTML}{0F172A}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[L]{\textsf{\scriptsize\color{themeDark}\textbf{TECHNICAL REPORT} | PROJECT SPECIFICATION}}
+\fancyhead[R]{\textsf{\scriptsize\color{themePrimary}\thepage}}
+
+\titleformat{\section}
+  {\normalfont\Large\sffamily\bfseries\color{themeDark}}
+  {\color{themePrimary}\thesection.}{0.8em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\sffamily\bfseries\color{themePrimary}}
+  {\thesubsection}{0.6em}{}
+
+
+\endinput

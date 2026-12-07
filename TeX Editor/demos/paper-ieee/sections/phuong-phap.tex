@@ -1,0 +1,39 @@
+\section{Phương pháp}
+
+\subsection{Tách và băm phần mở đầu}
+
+Gọi $D$ là văn bản tài liệu. Ta tách $D$ tại lệnh \verb|\begin{document}| thành phần mở đầu $P$ và phần thân $B$. Giá trị băm
+\begin{equation}
+  h(P) = \operatorname{XXH64}\bigl(\mathcal{N}(P) \,\|\, e\bigr)
+\end{equation}
+với $e$ là tên trình biên dịch và $\mathcal{N}$ là hàm chuẩn hoá. $\mathcal{N}$ loại bỏ chú thích và khoảng trắng thừa, để việc sửa một dòng chú thích không làm mất bộ đệm.
+
+\subsection{Thư mục bóng}
+
+Mỗi dự án có một thư mục bóng riêng. Trình biên dịch chạy với thư mục làm việc là thư mục bóng, còn biến \texttt{TEXINPUTS} trỏ về thư mục dự án để tìm mã nguồn và hình ảnh. Mọi tệp \texttt{.aux}, \texttt{.log}, \texttt{.toc} được ghi vào thư mục bóng.
+
+\subsection{Hội tụ tham chiếu}
+
+Sau mỗi lượt chạy, ta băm toàn bộ tệp \texttt{.aux}. Nếu giá trị băm không đổi và nhật ký không yêu cầu chạy lại, quá trình dừng:
+\begin{equation}
+  \text{dừng} \iff h_k(\text{aux}) = h_{k-1}(\text{aux}) \;\wedge\; \neg\,\text{rerun}_k .
+\end{equation}
+Trên thực tế, đa số tài liệu hội tụ sau hai lượt.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[font=\scriptsize\sffamily, node distance=4mm]
+  \tikzset{b/.style={draw=themeNavy, rounded corners=2pt, fill=themePrimary!8, minimum width=1.9cm, minimum height=0.6cm}}
+  \node[b] (a) {Tách $P$, $B$};
+  \node[b, below=of a] (b) {Băm $h(P)$};
+  \node[b, below left=4mm and -2mm of b] (c) {Dùng \texttt{.fmt}};
+  \node[b, below right=4mm and -2mm of b] (d) {Đổ \texttt{.fmt} mới};
+  \node[b, below=13mm of b] (e) {Chạy phần thân $B$};
+  \draw[->] (a) -- (b);
+  \draw[->] (b) -- node[left] {có} (c);
+  \draw[->] (b) -- node[right] {chưa} (d);
+  \draw[->] (c) -- (e); \draw[->] (d) -- (e);
+\end{tikzpicture}
+\caption{Luồng xử lý một lần biên dịch.}
+\label{fig:luong}
+\end{figure}

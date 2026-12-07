@@ -1,0 +1,59 @@
+\chapter{Kiến Trúc Tổng Quan}
+
+\fastlead{Một hệ thống biên dịch tức thì không chạy nhanh hơn \TeX{}; nó chỉ tránh làm lại những việc đã làm. Chương này mô tả ba tầng của kiến trúc và luồng dữ liệu giữa chúng.}
+
+\section{Ba tầng của hệ thống}
+
+Hệ thống được chia thành ba tầng độc lập. Mỗi tầng chỉ trao đổi với tầng kề bên qua một giao diện hẹp, nhờ đó có thể thay thế từng phần mà không ảnh hưởng phần còn lại.
+
+\begin{enumerate}
+  \item \textbf{Tầng dự án} giữ mã nguồn của người dùng: tệp gốc, các chương và hình ảnh.
+  \item \textbf{Tầng bóng} là bản sao làm việc riêng cho trình biên dịch, nơi chứa \fastcode{.aux}, \fastcode{.log} và bộ đệm định dạng.
+  \item \textbf{Tầng hiển thị} nhận PDF cùng chỉ mục SyncTeX để đồng bộ vị trí con trỏ.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=6pt, thick, text width=3cm, align=center, minimum height=1.3cm, font=\sffamily\small},
+  arrow/.style={-{Stealth[length=3mm]}, thick}
+]
+  \node[box, draw=fastIndigo, fill=fastIndigoSoft] (src) {\textbf{Tầng dự án}\\ mã nguồn \texttt{.tex}};
+  \node[box, draw=fastCyan, fill=fastCyanSoft, right=1.4cm of src] (shadow) {\textbf{Tầng bóng}\\ \texttt{.fmt}, \texttt{.aux}};
+  \node[box, draw=fastEmerald, fill=fastEmeraldSoft, right=1.4cm of shadow] (pdf) {\textbf{Tầng hiển thị}\\ PDF + SyncTeX};
+  \draw[arrow, fastIndigo] (src) -- node[above, font=\scriptsize\sffamily] {sao chép} (shadow);
+  \draw[arrow, fastEmerald] (shadow) -- node[above, font=\scriptsize\sffamily] {xuất bản} (pdf);
+  \draw[arrow, fastAmber, dashed] (pdf.south) to[bend left=25] node[below, font=\scriptsize\sffamily] {nhảy tới dòng nguồn} (src.south);
+\end{tikzpicture}
+\end{center}
+
+\section{Vòng đời một lần biên dịch}
+
+Mỗi lần người dùng lưu tệp, hệ thống thực hiện bốn bước theo thứ tự cố định:
+
+\begin{description}
+  \item[Tách tài liệu.] Văn bản được cắt tại \verb|\begin{document}| thành phần mở đầu và phần thân.
+  \item[Băm phần mở đầu.] Một giá trị băm 64 bit đại diện cho toàn bộ khai báo gói.
+  \item[Chọn đường đi.] Nếu giá trị băm đã có trong bộ đệm, chỉ phần thân cần được xử lý.
+  \item[Hội tụ tham chiếu.] Trình biên dịch chạy lại cho đến khi các tệp \texttt{.aux} không còn thay đổi.
+\end{description}
+
+\begin{fasttip}[Vì sao tách tại begin document?]
+Gần như toàn bộ thời gian nạp gói nằm trong phần mở đầu. Phần thân thay đổi liên tục khi viết, còn phần mở đầu hầu như đứng yên, nên đây là ranh giới tự nhiên để lưu đệm.
+\end{fasttip}
+
+\section{Giao diện giữa các tầng}
+
+Tầng dự án không biết gì về tệp phụ của \TeX{}. Mọi thứ trình biên dịch sinh ra đều nằm trong tầng bóng, nên thư mục dự án luôn sạch:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Loại tệp} & \textbf{Vị trí} & \textbf{Ai ghi} \\
+\midrule
+\texttt{.tex}, \texttt{.sty}, hình ảnh & Tầng dự án & Người dùng \\
+\texttt{.aux}, \texttt{.log}, \texttt{.toc} & Tầng bóng & Trình biên dịch \\
+\texttt{.fmt} & Bộ đệm định dạng & Bộ tiền biên dịch \\
+\texttt{.pdf}, \texttt{.synctex.gz} & Tầng hiển thị & Trình biên dịch \\
+\bottomrule
+\end{tabular}
+\end{center}

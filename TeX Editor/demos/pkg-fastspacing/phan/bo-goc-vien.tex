@@ -1,0 +1,68 @@
+\section{Bo góc và độ dày viền}
+
+\subsection{Bán kính bo góc}
+
+Dùng thống nhất cho nhãn, hộp, khối mã và thẻ. Hình dưới vẽ cùng một hộp với từng bán kính. Bán kính lớn hơn nửa chiều cao hộp (như \texttt{Pill}) nghĩa là bo tròn hẳn hai đầu, nên hình vẽ giới hạn ở nửa chiều cao.
+
+\begin{center}
+\begin{tikzpicture}
+  \foreach \r/\name [count=\x] in {\fastradiusNone/None, \fastradiusXS/XS, \fastradiusSM/SM,
+      \fastradiusMD/MD, \fastradiusLG/LG, \fastradiusXL/XL, \fastradiusPill/Pill} {
+    \draw[fastIndigo, thick, fill=fastIndigoSoft, rounded corners={min(\r,0.4cm)}] (\x*2.1,0) rectangle ++(1.7,0.8);
+    \node[font=\scriptsize\ttfamily] at (\x*2.1+0.85,-0.3) {\name};
+  }
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Độ dài} & \textbf{Giá trị} \\
+\midrule
+\verb|\fastradiusNone| & \the\fastradiusNone \\
+\verb|\fastradiusXS| & \the\fastradiusXS \\
+\verb|\fastradiusSM| & \the\fastradiusSM \\
+\verb|\fastradiusMD| & \the\fastradiusMD \\
+\verb|\fastradiusLG| & \the\fastradiusLG \\
+\verb|\fastradiusXL| & \the\fastradiusXL \\
+\verb|\fastradiusPill| & \the\fastradiusPill{} (bo tròn hẳn hai đầu) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{vidu}
+\begin{tcolorbox}[arc=\fastradiusLG,
+    colback=fastEmeraldSoft,
+    colframe=fastEmerald, width=4.5cm]
+Hộp bo góc LG
+\end{tcolorbox}
+\end{vidu}
+
+\subsection{Độ dày đường kẻ}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Độ dài} & \textbf{Giá trị} & \textbf{Mẫu} \\
+\midrule
+\verb|\fastborderHairline| & \the\fastborderHairline & \rule[0.5ex]{3cm}{\fastborderHairline} \\
+\verb|\fastborderThin| & \the\fastborderThin & \rule[0.5ex]{3cm}{\fastborderThin} \\
+\verb|\fastborderRegular| & \the\fastborderRegular & \rule[0.5ex]{3cm}{\fastborderRegular} \\
+\verb|\fastborderMedium| & \the\fastborderMedium & \rule[0.5ex]{3cm}{\fastborderMedium} \\
+\verb|\fastborderThick| & \the\fastborderThick & \rule[0.5ex]{3cm}{\fastborderThick} \\
+\verb|\fastborderStripe| & \the\fastborderStripe & \rule[0.5ex]{3cm}{\fastborderStripe} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{Hairline} cho đường phân cách nhẹ; \texttt{Thin}--\texttt{Regular} cho viền hộp và bảng; \texttt{Medium}--\texttt{Thick} cho nhấn mạnh; \texttt{Stripe} là vạch màu bên trái của hộp ghi chú.
+
+\begin{vidu}
+\begin{tcolorbox}[enhanced, colback=white,
+    boxrule=\fastborderHairline,
+    colframe=black!30,
+    borderline west={\fastborderStripe}{0pt}{fastAmber},
+    width=5.5cm]
+Ghi chú có vạch trái kiểu Stripe.
+\end{tcolorbox}
+\end{vidu}

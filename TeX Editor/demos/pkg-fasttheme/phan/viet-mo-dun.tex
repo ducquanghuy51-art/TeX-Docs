@@ -1,0 +1,54 @@
+\chapter{Viết một mô-đun phong cách mới}
+
+Một mô-đun là một tệp \texttt{.sty} bình thường đặt tên theo mẫu \texttt{fasttheme-<type>-<style>.sty}. Tạo nó trong màn \textbf{Gói TeX} (nút \emph{Tạo gói mới}) hoặc thêm thẳng vào dự án.
+
+\section{Khung tối thiểu}
+
+\begin{Verbatim}[frame=single, fontsize=\small, numbers=left]
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme-book-camlam}[2026/11/01 v1.0 Sách tông cam lam]
+
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+
+% 1. Màu: dùng \providecolor để tài liệu vẫn ghi đè được
+\providecolor{themePrimary}{HTML}{EA580C}
+\providecolor{themeAccent}{HTML}{0EA5E9}
+\providecolor{themeGray}{HTML}{64748B}
+
+% 2. Đầu trang và chân trang
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\textsf{\small\color{themeGray}\leftmark}}
+\fancyfoot[C]{\textsf{\small\thepage}}
+
+% 3. Tiêu đề chương và mục
+\titleformat{\chapter}[hang]
+  {\normalfont\sffamily\bfseries\Huge\color{themePrimary}}
+  {\thechapter}{0.6em}{}
+\titleformat{\section}
+  {\normalfont\sffamily\bfseries\Large\color{themeAccent}}
+  {\thesection}{0.8em}{}
+
+\endinput
+\end{Verbatim}
+
+\section{Dùng mô-đun}
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+\usepackage[type=book,style=camlam]{fasttheme}
+\end{Verbatim}
+
+\section{Danh sách kiểm tra}
+
+\begin{itemize}
+  \item Tên tệp và tên trong \verb|\ProvidesPackage| khớp nhau, chỉ gồm chữ không dấu, số và dấu gạch.
+  \item Khai báo màu bằng \verb|\providecolor| với các tên \texttt{themePrimary}, \texttt{themeAccent}, để hộp \texttt{fastbox} và tài liệu của người dùng dùng chung được.
+  \item Chỉ định nghĩa giao diện (tiêu đề, đầu trang, mục lục); không đặt lề trang, vì \texttt{fasttheme} đã lo phần đó.
+  \item Biên dịch thử với một tài liệu có chương, mục và mục lục để kiểm tra mọi cấp tiêu đề.
+\end{itemize}
+
+\begin{fasttip}[Học từ mô-đun có sẵn]
+Mở \texttt{fasttheme-book-tech.sty} trong màn Gói TeX, tab \emph{Mã nguồn}: đó là mô-đun đang tạo giao diện cho chính tài liệu này, gồm tiêu đề chương số lớn, đầu trang hai bên và mục lục có dấu chấm dẫn.
+\end{fasttip}

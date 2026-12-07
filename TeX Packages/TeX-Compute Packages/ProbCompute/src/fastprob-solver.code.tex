@@ -1,0 +1,162 @@
+
+% Shared solver transaction and option handling.
+\cs_new_protected:Npn \__fp_solver:nnnnn #1#2#3#4#5
+ {
+  \__fastprob_dispatch:nnnn{#1}{#2}{#3}
+   {\__fp_solver_run:nnn{#4}{#5}}
+ }
+\cs_new_protected:Npn \__fp_solver_run:nnn #1#2#3
+ {
+  \__fastprob_stage_begin:
+  \prop_map_inline:Nn\l__fastprob_dispatch_keys_prop
+   {\exp_args:Ne\clist_if_in:nnF{\tl_to_str:n{#1}}{##1}{\__fp_error:nnn{fastprob}{unknown-key}{##1}}}
+  \bool_if:nT{\__fp_stage_ok_p:}{#2{#3}}
+ }
+\cs_new_protected:Npn \__fp_option:nnN #1#2#3
+ {\prop_get:NnNF\l__fastprob_dispatch_keys_prop{#1}#3{\tl_set:Nn#3{#2}}}
+\cs_new_protected:Npn \__fp_required:nN #1#2
+ {
+  \__fp_option:nnN{#1}{}#2
+  \tl_if_blank:VT#2{\__fp_error:nnn{fastprob}{missing-required-key}{#1}}
+ }
+\cs_new_protected:Npn \__fp_stage:nn #1#2
+ {\prop_put:Nnn\l__fastprob_stage_prop{#1}{#2}}
+\cs_generate_variant:Nn \__fp_stage:nn {nV,ne,en,eV,ee}
+\cs_new_protected:Npn \__fp_domain:n #1
+ {\__fp_error:nnn{fastprob}{invalid-comb-domain}{#1}}
+\cs_new_protected:Npn \__fp_nat:nnN #1#2#3
+ {
+  \regex_match:nnTF{\A\d{1,5}\Z}{#1}
+   {\int_compare:nNnTF{#1}>{#2}{\__fp_domain:n{#1}}{\int_set:Nn#3{#1}}}
+   {\__fp_domain:n{#1}}
+ }
+\cs_generate_variant:Nn \__fp_nat:nnN {VnN}
+\cs_new_protected:Npn \__fp_nat_option:nnN #1#2#3
+ {
+  \__fp_required:nN{#1}\l_tmpa_tl
+  \__fp_nat:VnN\l_tmpa_tl{#2}#3
+ }
+\cs_new_protected:Npn \__fp_bool_option:nnN #1#2#3
+ {
+  \__fp_option:nnN{#1}{#2}\l_tmpa_tl
+  \str_case:VnF\l_tmpa_tl
+   {{true}{\bool_set_true:N#3}{false}{\bool_set_false:N#3}}
+   {\__fp_domain:n{#1}}
+ }
+\cs_new_protected:Npn \__fp_choose:nnN #1#2#3
+ {
+  \tl_set:Nn#3{0}
+  \bool_lazy_and:nnT{\int_compare_p:n{0<=#2}}{\int_compare_p:n{#2<=#1}}
+   {\__fp_choose_product:eeeN{\int_eval:n{#1}}{\int_eval:n{\int_min:nn{#2}{#1-(#2)}}}{C}#3}
+ }
+
+\cs_new_protected:Npn \__fp_choose_product:nnnN #1#2#3#4
+ {
+  \group_begin:
+  \tl_set:Nn\l__fp_r_tl{1}
+  \int_step_inline:nn{#2}
+   {
+    \tl_set:Nx\l__fp_a_tl{\int_eval:n{#1-##1+1}}
+    \__fastprob_bi_mul:VVN\l__fp_r_tl\l__fp_a_tl\l__fp_r_tl
+    \str_if_eq:nnT{#3}{C}
+     {\__fastprob_bi_divmod:VnNN\l__fp_r_tl{##1}\l__fp_r_tl\l__fp_b_tl}
+   }
+  \__fp_return:NN#4\l__fp_r_tl
+ }
+\cs_generate_variant:Nn \__fp_choose_product:nnnN {eeeN}
+\cs_new_protected:Npn \__fp_rat_sub:nnN #1#2#3
+ {
+  \group_begin:
+  \__fp_rat_neg:nN{#2}\l__fp_a_tl
+  \exp_args:NnV\__fastprob_rat_add:nnN{#1}\l__fp_a_tl\l__fp_r_tl
+  \__fp_return:NN#3\l__fp_r_tl
+ }
+\cs_new_protected:Npn \__fp_rat_div:nnN #1#2#3 {\__fp_rat_div:nnnnN#1#2#3}
+\cs_new_protected:Npn \__fp_rat_div:nnnnN #1#2#3#4#5
+ {
+  \group_begin:
+  \__fp_rat_reduce:nnN{#4}{#3}\l__fp_a_tl
+  \tl_clear:N\l__fp_r_tl
+  \tl_if_empty:NF\l__fp_a_tl
+   {\exp_args:NnV\__fastprob_rat_mul:nnN{{#1}{#2}}\l__fp_a_tl\l__fp_r_tl}
+  \__fp_return:NN#5\l__fp_r_tl
+ }
+\cs_generate_variant:Nn \__fastprob_rat_mul:nnN {VVN,nVN,VnN}
+\cs_generate_variant:Nn \__fp_rat_sub:nnN {VVN,nVN}
+\cs_generate_variant:Nn \__fp_rat_div:nnN {VVN,nVN,VnN}
+\cs_new_protected:Npn \__fp_stage_rat:nV #1#2
+ {\__fp_stage:ne{#1}{\exp_args:NV\__fp_rat_text:n#2}}
+
+\prop_new:N\l__fp_assignment_prop
+
+\tl_new:N\l__fp_ast_tl
+
+\int_new:N\l__fp_positive_int
+\int_new:N\l__fp_largest_int
+
+\cs_new:Npn \__fp_ast:n #1 {\__fp_ast:w#1\q_stop}
+\cs_new:Npn \__fp_ast:w #1#2\q_stop {\use:c{__fp_ast_#1:w}#2\q_stop}
+\cs_new:Npn \__fp_ast_not:w #1\q_stop {\bool_not_p:n{\__fp_ast:n{#1}}}
+\cs_new:Npn \__fp_ast_and:w #1#2\q_stop {\bool_lazy_and_p:nn{\__fp_ast:n{#1}}{\__fp_ast:n{#2}}}
+\cs_new:Npn \__fp_ast_or:w #1#2\q_stop {\bool_lazy_or_p:nn{\__fp_ast:n{#1}}{\__fp_ast:n{#2}}}
+\cs_new:Npn \__fp_ast_xor:w #1#2\q_stop
+ {\bool_if:nTF{\__fp_ast:n{#1}}{\bool_not_p:n{\__fp_ast:n{#2}}}{\__fp_ast:n{#2}}}
+\cs_new:Npn \__fp_ast_atom:w #1\q_stop
+ {
+  \str_case:nnF{#1}
+   {{all-same}{\int_compare_p:n{\l__fp_positive_int=1}}
+    {all-different}{\int_compare_p:n{\l__fp_largest_int<=1}}}
+   {\int_compare_p:n{\prop_item:Nn\l__fp_assignment_prop{#1}>0}}
+ }
+\cs_new:Npn \__fp_ast_compare:w #1#2#3\q_stop
+ {\__fp_ast_compare_aux:nnnn#1{#2}{#3}}
+\cs_new:Npn \__fp_ast_compare_aux:nnnn #1#2#3#4
+ {\int_compare_p:n{\prop_item:Nn\l__fp_assignment_prop{#2}#3#4}}
+\cs_new_protected:Npn \__fp_ast_validate:n #1 {\__fp_ast_validate:w#1\q_stop}
+\cs_new_protected:Npn \__fp_ast_validate:w #1#2\q_stop
+ {\use:c{__fp_ast_validate_#1:w}#2\q_stop}
+\cs_new_protected:Npn \__fp_ast_validate_not:w #1\q_stop {\__fp_ast_validate:n{#1}}
+\cs_new_protected:Npn \__fp_ast_validate_and:w #1#2\q_stop
+ {\__fp_ast_validate:n{#1}\__fp_ast_validate:n{#2}}
+\cs_new_eq:NN\__fp_ast_validate_or:w\__fp_ast_validate_and:w
+\cs_new_eq:NN\__fp_ast_validate_xor:w\__fp_ast_validate_and:w
+\cs_new_protected:Npn \__fp_ast_validate_atom:w #1\q_stop
+ {
+  \prop_if_in:NnF\l__fp_assignment_prop{#1}
+   {\bool_if:NTF\l__fp_ast_urn_bool
+     {\clist_if_in:nnF{all-same,all-different}{#1}{\__fp_parse_error:n{#1}}}
+     {\__fp_parse_error:n{#1}}}
+ }
+\bool_new:N\l__fp_ast_urn_bool
+\cs_new_protected:Npn \__fp_ast_validate_compare:w #1#2#3\q_stop
+ {
+  \bool_if:NF\l__fp_ast_urn_bool{\__fp_parse_error:n{comparison}}
+  \__fp_ast_validate:n{#1}
+  \regex_match:nnF{\A\d{1,5}\Z}{#3}{\__fp_parse_error:n{#3}}
+ }
+
+\cs_new:Npn \__fp_pow_two:n #1 {\int_case:nn{#1}{{0}{1}{1}{2}{2}{4}{3}{8}{4}{16}}}
+\cs_new:Npn \__fp_bit:nn #1#2
+ {\int_mod:nn{\int_div_truncate:nn{#1}{\__fp_pow_two:n{#2-1}}}{2}}
+% Fixed upper bound of four bits.
+\cs_new:Npn \__fp_card:n #1
+ {\int_eval:n{\__fp_bit:nn{#1}{1}+\__fp_bit:nn{#1}{2}+\__fp_bit:nn{#1}{3}+\__fp_bit:nn{#1}{4}}}
+\cs_new:Npn \__fp_subset_p:nn #1#2
+ {\bool_lazy_all_p:n
+   {{\int_compare_p:n{\__fp_bit:nn{#1}{1}<=\__fp_bit:nn{#2}{1}}}
+    {\int_compare_p:n{\__fp_bit:nn{#1}{2}<=\__fp_bit:nn{#2}{2}}}
+    {\int_compare_p:n{\__fp_bit:nn{#1}{3}<=\__fp_bit:nn{#2}{3}}}
+    {\int_compare_p:n{\__fp_bit:nn{#1}{4}<=\__fp_bit:nn{#2}{4}}}}}
+
+\cs_new_protected:Npn \__fp_source:nn #1#2
+ {
+  \str_if_eq:eeF{\prop_item:Nn\g__fastprob_reg_kind_prop{#1}}{#2}
+   {\__fp_error:nnn{fastprob}{unknown-id}{#1}}
+ }
+
+\cs_new_protected:Npn \__fp_concrete_prob:nN #1#2
+ {
+  \__fastprob_rat_parse_prob:nN{#1}#2
+  \str_if_eq:VnT#2{auto}{\tl_clear:N#2\__fp_error:nnn{fastprob}{invalid-number}{auto}}
+ }
+\cs_generate_variant:Nn \__fp_concrete_prob:nN {VN}

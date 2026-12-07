@@ -1,0 +1,53 @@
+\section{Kết Quả Tài Chính}
+
+\subsection{Doanh thu và lợi nhuận theo quý}
+
+\begin{table}[!htb]
+\centering
+\caption{Chỉ tiêu tài chính theo quý (tỷ đồng).}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Chỉ tiêu} & \textbf{Quý I} & \textbf{Quý II} & \textbf{Quý III} & \textbf{Quý IV} \\
+\midrule
+Doanh thu thuần & 92,4 & 104,8 & 112,5 & 118,8 \\
+Giá vốn hàng bán & 54,2 & 60,1 & 63,4 & 66,2 \\
+Lợi nhuận gộp & 38,2 & 44,7 & 49,1 & 52,6 \\
+EBITDA & 18,5 & 22,4 & 25,8 & 28,1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm, y=0.035cm, font=\sffamily\small]
+  \draw[themeGray] (0.4,0) -- (4.6,0);
+  \foreach \q/\rev/\gp in {1/92.4/38.2, 2/104.8/44.7, 3/112.5/49.1, 4/118.8/52.6} {
+    \fill[themePrimary] (\q-0.32,0) rectangle (\q-0.02,\rev);
+    \fill[themeGold] (\q+0.02,0) rectangle (\q+0.32,\gp);
+    \node[above, font=\scriptsize] at (\q-0.17,\rev) {\rev};
+    \node[above, font=\scriptsize] at (\q+0.17,\gp) {\gp};
+    \node[below] at (\q,0) {Quý \q};
+  }
+  \fill[themePrimary] (0.5,-28) rectangle (0.62,-22); \node[anchor=west, font=\scriptsize] at (0.65,-25) {Doanh thu};
+  \fill[themeGold] (1.9,-28) rectangle (2.02,-22); \node[anchor=west, font=\scriptsize] at (2.05,-25) {Lợi nhuận gộp};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Cơ cấu doanh thu}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Mảng kinh doanh} & \textbf{Doanh thu} & \textbf{Tỷ trọng} \\
+\midrule
+Dịch vụ đám mây & 186,3 & 43,5\% \\
+Giải pháp phần mềm & 142,0 & 33,1\% \\
+Tư vấn và triển khai & 100,2 & 23,4\% \\
+\midrule
+\textbf{Tổng} & \textbf{428,5} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{fastwarning}[Rủi ro cần theo dõi]
+Mảng tư vấn phụ thuộc vào 5 khách hàng lớn, chiếm 61\% doanh thu của mảng. Việc mất một hợp đồng có thể làm giảm 6\% doanh thu hợp nhất.
+\end{fastwarning}

@@ -1,0 +1,23 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme-education-handout}[2026/10/29 v1.0 FastTeX Lecture Handout Style]
+
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+
+\providecolor{themePrimary}{HTML}{6F8197}   % Education Slate
+\providecolor{themeAccent}{HTML}{E11D48}    % Rose Accent
+\providecolor{themeDark}{HTML}{18181B}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\textsf{\small\color{themePrimary}TÀI LIỆU PHÁT TAY BÀI GIẢNG}}
+\fancyhead[R]{\textsf{\small\thepage}}
+
+\titleformat{\section}
+  {\normalfont\large\sffamily\bfseries\color{themeDark}}
+  {\color{themeAccent}\S\thesection}{0.6em}{}
+
+
+\endinput

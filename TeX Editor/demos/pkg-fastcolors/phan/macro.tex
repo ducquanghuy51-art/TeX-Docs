@@ -1,0 +1,77 @@
+\section{Lệnh tiện ích}
+
+\subsection{Tô màu chữ nhanh}
+
+Mười hai lệnh một tham số, mỗi lệnh tương đương \verb|\textcolor{<màu>}{...}| với một màu hay dùng.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Lệnh} & \textbf{Màu} & \textbf{Kết quả} \\
+\midrule
+\verb|\tcblue| & \texttt{fastBlue} & \tcblue{Văn bản mẫu} \\
+\verb|\tcindigo| & \texttt{fastIndigo} & \tcindigo{Văn bản mẫu} \\
+\verb|\tcemerald| & \texttt{fastEmerald} & \tcemerald{Văn bản mẫu} \\
+\verb|\tcrose| & \texttt{fastRose} & \tcrose{Văn bản mẫu} \\
+\verb|\tcamber| & \texttt{fastAmber} & \tcamber{Văn bản mẫu} \\
+\verb|\tccyan| & \texttt{fastCyan} & \tccyan{Văn bản mẫu} \\
+\verb|\tcnavy| & \texttt{mathNavy} & \tcnavy{Văn bản mẫu} \\
+\verb|\tccrimson| & \texttt{mathCrimson} & \tccrimson{Văn bản mẫu} \\
+\verb|\tcnord| & \texttt{nordFrostBlue} & \tcnord{Văn bản mẫu} \\
+\verb|\tcvintage| & \texttt{retroOchre} & \tcvintage{Văn bản mẫu} \\
+\verb|\tcsunset| & \texttt{sunCoral} & \tcsunset{Văn bản mẫu} \\
+\verb|\tcearth| & \texttt{earthMoss} & \tcearth{Văn bản mẫu} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{vidu}
+Kết quả \tcemerald{đạt} ở phần A,
+\tcrose{chưa đạt} ở phần B.
+\end{vidu}
+
+\subsection{Nhãn, đánh dấu và mã}
+
+\lenh{fastbadge}{[<màu>]\{<nội dung>\}}
+Nhãn nhỏ chữ đậm không chân trên nền nhạt cùng màu. Màu mặc định \texttt{fastIndigo}. Dùng để đánh dấu trạng thái, phiên bản, mức độ.
+
+\begin{vidu}
+\fastbadge{MỚI}
+\fastbadge[fastEmerald]{ỔN ĐỊNH}
+\fastbadge[fastRose]{LỖI}
+\fastbadge[mathNavy]{v2.1}
+\end{vidu}
+
+\lenh{fasthighlight}{[<màu>]\{<nội dung>\}}
+Tô nền như bút dạ quang, chữ giữ màu đen. Màu mặc định \texttt{fastAmber}.
+
+\begin{vidu}
+Định lý đúng khi
+\fasthighlight{$f$ liên tục trên $[a;b]$}
+và \fasthighlight[fastCyan]{khả vi trên $(a;b)$}.
+\end{vidu}
+
+\lenh{fasttag}{[<màu>]\{<nội dung>\}}
+Thẻ chữ thường không chân, đệm rộng hơn \verb|\fastbadge|. Màu mặc định \texttt{fastEmerald}. Hợp với từ khoá, chủ đề, danh mục.
+
+\begin{vidu}
+\fasttag{Đại số} \fasttag[fastIndigo]{Hình học}
+\fasttag[fastAmber]{Tổ hợp}
+\end{vidu}
+
+\lenh{fastcode}{\{<mã>\}}
+Đoạn mã ngắn trong dòng: chữ máy chữ màu chàm trên nền xám rất nhạt. Các ký tự đặc biệt của \TeX{} vẫn phải viết dạng thoát như trong văn bản thường.
+
+\begin{vidu}
+Chạy lệnh \fastcode{git push} rồi mở
+\fastcode{main.tex}.
+\end{vidu}
+
+\lenh{definefastcolor}{\{<tên>\}\{<hệ màu>\}\{<giá trị>\}}
+Định nghĩa màu mới, tương đương \verb|\definecolor|. Hệ màu có thể là \texttt{HTML}, \texttt{RGB}, \texttt{rgb}, \texttt{cmyk}, \texttt{gray}.
+
+\begin{vidu}
+\definefastcolor{thuongHieu}{HTML}{0F766E}
+\fastbadge[thuongHieu]{Màu riêng}
+\textcolor{thuongHieu}{Chữ màu riêng}
+\end{vidu}

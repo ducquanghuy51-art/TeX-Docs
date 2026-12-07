@@ -1,0 +1,25 @@
+\section{Nguyên hàm}
+
+\begin{cornell}{Nguyên hàm là gì?}
+\tcblower
+Hàm $F$ là một nguyên hàm của $f$ trên khoảng $K$ nếu $F'(x) = f(x)$ với mọi $x \in K$. Nếu $F$ là một nguyên hàm thì mọi nguyên hàm có dạng $F(x) + C$.
+\end{cornell}
+
+\begin{cornell}{Bảng nguyên hàm cần thuộc}
+\tcblower
+$\displaystyle\int x^\alpha\,\mathrm{d}x = \frac{x^{\alpha+1}}{\alpha+1} + C \ (\alpha \ne -1)$, \quad
+$\displaystyle\int \frac{\mathrm{d}x}{x} = \ln|x| + C$, \\[0.5ex]
+$\displaystyle\int e^x\,\mathrm{d}x = e^x + C$, \quad
+$\displaystyle\int \cos x\,\mathrm{d}x = \sin x + C$, \quad
+$\displaystyle\int \sin x\,\mathrm{d}x = -\cos x + C$.
+\end{cornell}
+
+\begin{cornell}{Đổi biến số làm thế nào?}
+\tcblower
+Nếu $u = u(x)$ thì $\displaystyle\int f\bigl(u(x)\bigr)u'(x)\,\mathrm{d}x = \int f(u)\,\mathrm{d}u$. \\
+Ví dụ: $\displaystyle\int 2x\,e^{x^2}\,\mathrm{d}x = e^{x^2} + C$ (đặt $u = x^2$).
+\end{cornell}
+
+\begin{fastbox}[themePrimary]{Tóm tắt bài 1}
+Nguyên hàm là phép ngược của đạo hàm, luôn kèm hằng số $C$. Hai công cụ chính: bảng nguyên hàm cơ bản và đổi biến số.
+\end{fastbox}

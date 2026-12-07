@@ -1,0 +1,32 @@
+\section{Nhịp dòng}
+
+Ba lệnh đổi hệ số khoảng cách dòng (\verb|\linespread|) cho phần còn lại của nhóm. Đặt trong ngoặc nhọn và kết thúc đoạn bằng \verb|\par| để giới hạn phạm vi.
+
+\lenh{fastleadingTight}{}
+Hệ số 1,15. Dùng cho tiêu đề lớn nhiều dòng để các dòng không rời nhau.
+\begin{vidu}
+{\fastleadingTight
+Dòng hẹp: tiêu đề dài
+được ngắt thành nhiều dòng
+vẫn liền một khối.\par}
+\end{vidu}
+
+\lenh{fastleadingNormal}{}
+Hệ số 1,35. Khoảng cách thoải mái cho văn bản đọc dài.
+\begin{vidu}
+{\fastleadingNormal
+Dòng chuẩn: đoạn văn đọc
+dễ chịu trên màn hình
+và giấy in.\par}
+\end{vidu}
+
+\lenh{fastleadingRelaxed}{}
+Hệ số 1,6. Dùng cho bản thảo cần ghi chú giữa các dòng, hoặc trang trình chiếu.
+\begin{vidu}
+{\fastleadingRelaxed
+Dòng thoáng: còn chỗ
+để viết nhận xét
+khi hiệu đính.\par}
+\end{vidu}
+
+\textbf{Áp dụng cho cả tài liệu:} đặt \verb|\fastleadingNormal| ngay sau \verb|\begin{document}|.

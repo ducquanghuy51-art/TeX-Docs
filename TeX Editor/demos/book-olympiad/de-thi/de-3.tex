@@ -1,0 +1,109 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  ĐỀ 3 -- minh hoạ claim / proofofclaim / generalization / similarprob
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{examset}[nam=2025, kythi={Đề minh hoạ}, thoigian={180 phút}, tongdiem={21 điểm},
+  nguon={Biên soạn}, mota={Bất biến, chia hết và đa thức; mỗi bài đều bắt đầu từ ``Bài~1'' để thử độ bền của neo liên kết.}]%
+  {Đề thi chọn đội tuyển -- Ngày thứ hai}
+
+\begin{problem}[diem=7, dokho=4, chuyende={Tổ hợp, Bất biến}, nguon={Bài toán kinh điển}]
+Trên bảng viết các số $1,2,\dots,n$ với $n\ge2$. Mỗi lần thực hiện, ta chọn hai số $a,b$ bất kỳ trên bảng,
+xoá chúng đi và viết lên bảng số $a+b+ab$. Sau đúng $n-1$ lần, trên bảng còn lại một số. Chứng minh rằng
+số đó không phụ thuộc vào cách chọn và tìm giá trị của nó.
+
+\begin{hint}
+Xét đại lượng $\prod(x+1)$ lấy theo mọi số $x$ đang có trên bảng.
+\end{hint}
+
+\begin{solution}[Cách 1 -- bất biến]
+Gọi $x_1,\dots,x_k$ là các số đang có trên bảng và $T=\prod_{i=1}^{k}(x_i+1)$.
+\begin{claim}\label{cl:inv}
+Đại lượng $T$ không đổi sau mỗi lần thực hiện.
+\end{claim}
+\begin{proofofclaim}
+Thay $a,b$ bằng $a+b+ab$ thì thừa số $(a+1)(b+1)$ trong $T$ được thay bằng $(a+b+ab)+1$. Vì
+$(a+1)(b+1)=a+b+ab+1$ nên hai thừa số bằng nhau và $T$ giữ nguyên.
+\end{proofofclaim}
+\score{3.0}
+\begin{claim}
+Số cuối cùng $S$ thoả mãn $S+1=(n+1)!$.
+\end{claim}
+\begin{proofofclaim}
+Ban đầu $T=(1+1)(2+1)\cdots(n+1)=(n+1)!$. Khi chỉ còn một số $S$ thì $T=S+1$. Theo Khẳng định~\ref{cl:inv}
+hai giá trị này bằng nhau.
+\end{proofofclaim}
+\score{2.0}
+Vậy số cuối cùng bằng $S=(n+1)!-1$, không phụ thuộc cách chọn.\score{2.0}
+\end{solution}
+
+\begin{solution}[Cách 2 -- phép toán kết hợp]
+Đặt $a\ast b=a+b+ab$.
+\begin{claim}
+Phép toán $\ast$ giao hoán và kết hợp.
+\end{claim}
+\begin{proofofclaim}
+Giao hoán là hiển nhiên. Ta có $a\ast b+1=(a+1)(b+1)$ nên
+\[
+(a\ast b)\ast c+1=(a+1)(b+1)(c+1)=a\ast(b\ast c)+1 .
+\]
+\end{proofofclaim}
+\score{3.0}
+Do đó kết quả cuối cùng là $1\ast2\ast\cdots\ast n$, không phụ thuộc thứ tự thực hiện.\score{2.0}
+Đặt $F_n=1\ast\cdots\ast n$ thì $F_n+1=(F_{n-1}+1)(n+1)$, suy ra $F_n+1=(n+1)!$ và $F_n=(n+1)!-1$.\score{2.0}
+\end{solution}
+
+\begin{remark}
+Với $n=3$, ta có thể kiểm tra: $1\ast2=5$, $5\ast3=23=4!-1$; còn $2\ast3=11$, $1\ast11=23$.
+\end{remark}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Số học}, nguon={Chia hết}]
+Chứng minh rằng với mọi số nguyên $n$, số $n^{5}-n$ chia hết cho $30$.
+
+\begin{solution}
+Ta có $n^{5}-n=n(n-1)(n+1)(n^{2}+1)$.\score{1.0} Tích $(n-1)n(n+1)$ của ba số nguyên liên tiếp chia hết
+cho $2$ và cho $3$.\score{2.0} Còn modulo $5$:
+\[
+n\equiv0,\pm1\ \Rightarrow\ 5\mid n(n-1)(n+1),\qquad
+n\equiv\pm2\ \Rightarrow\ n^{2}+1\equiv 5\equiv0\pmod 5 .
+\]
+\score{3.0}
+Vì $2,3,5$ đôi một nguyên tố cùng nhau nên $30\mid n^{5}-n$.\score{1.0}
+\end{solution}
+
+\begin{generalization}
+Với mọi số nguyên dương $k\ge2$, tích của tất cả các số nguyên tố $p$ thoả mãn $(p-1)\mid(k-1)$ là một ước
+của $n^{k}-n$ với mọi số nguyên $n$ (theo định lý nhỏ Fermat). Với $k=5$ các số nguyên tố đó là $2,3,5$,
+cho lại kết quả $30\mid n^{5}-n$.
+\end{generalization}
+
+\begin{similarprob}[dapso={$m=42$}]
+Tìm số nguyên dương $m$ lớn nhất sao cho $m\mid n^{7}-n$ với mọi số nguyên $n$.
+\end{similarprob}
+\end{problem}
+
+\begin{problem}[diem=7, dokho=3, chuyende={Đại số, Đa thức}, nguon={Đa thức}]
+Tìm tất cả các đa thức $P(x)$ với hệ số thực thoả mãn
+\[ (x-1)P(x+1)-(x+2)P(x)=0\qquad\text{với mọi }x\in\R. \]
+
+\begin{solution}
+Lần lượt thay $x=1,\,0,\,-2$ ta được các giá trị đặc biệt:
+\[
+\begin{cases}
+x=1: & -3P(1)=0,\\
+x=0: & -P(1)-2P(0)=0,\\
+x=-2: & -3P(-1)=0.
+\end{cases}
+\]
+Suy ra $P(1)=P(0)=P(-1)=0$, tức là $P(x)=x(x-1)(x+1)Q(x)$ với $Q$ là một đa thức.\score{3.0}
+Thay vào phương trình và rút gọn:
+\begin{align*}
+(x-1)(x+1)x(x+2)\,Q(x+1)-(x+2)x(x-1)(x+1)\,Q(x)&=0\\
+x(x-1)(x+1)(x+2)\bigl[Q(x+1)-Q(x)\bigr]&=0 .\score{2.0}
+\end{align*}
+Vì đa thức khác $0$ chỉ có hữu hạn nghiệm nên $Q(x+1)=Q(x)$ với mọi $x$; do đó $Q(x)-Q(0)$ có vô số
+nghiệm $0,1,2,\dots$, nên $Q$ là hằng số. Vậy $P(x)=c\,(x^{3}-x)$ với $c\in\R$, và dễ kiểm tra
+lại thoả mãn.\score{2.0}
+\end{solution}
+\end{problem}
+
+\end{examset}

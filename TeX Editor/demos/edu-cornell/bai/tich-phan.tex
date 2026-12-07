@@ -1,0 +1,33 @@
+\section{Tích phân xác định}
+
+\begin{cornell}{Công thức Newton -- Leibniz?}
+\tcblower
+Nếu $f$ liên tục trên $[a;b]$ và $F$ là một nguyên hàm của $f$ thì
+\[ \int_a^b f(x)\,\mathrm{d}x = F(b) - F(a). \]
+\end{cornell}
+
+\begin{cornell}{Ý nghĩa hình học?}
+\tcblower
+Với $f \ge 0$, tích phân là diện tích hình phẳng giới hạn bởi đồ thị, trục hoành và hai đường thẳng $x = a$, $x = b$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \fill[themePrimary!20, domain=0.5:2.5, samples=40] (0.5,0) -- plot (\x, {0.4*\x*\x + 0.3}) -- (2.5,0) -- cycle;
+  \draw[->] (-0.2,0) -- (3.2,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,3.2) node[above] {$y$};
+  \draw[very thick, themePrimary, domain=0:2.8, samples=40] plot (\x, {0.4*\x*\x + 0.3});
+  \node[below] at (0.5,0) {$a$}; \node[below] at (2.5,0) {$b$};
+  \node at (1.6,0.6) {$S$};
+\end{tikzpicture}
+\end{center}
+\end{cornell}
+
+\begin{cornell}{Tích phân từng phần?}
+\tcblower
+\[ \int_a^b u\,\mathrm{d}v = \bigl[uv\bigr]_a^b - \int_a^b v\,\mathrm{d}u. \]
+Thứ tự ưu tiên chọn $u$: \emph{lô -- đa -- lượng -- mũ} (logarit, đa thức, lượng giác, mũ).
+\end{cornell}
+
+\begin{fastbox}[themePrimary]{Tóm tắt bài 2}
+Tính tích phân bằng một nguyên hàm bất kỳ (hằng số $C$ triệt tiêu). Tích phân từng phần dùng khi biểu thức là tích của hai loại hàm khác nhau.
+\end{fastbox}

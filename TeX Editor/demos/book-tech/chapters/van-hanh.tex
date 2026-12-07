@@ -1,0 +1,42 @@
+\chapter{Vận Hành và Xử Lý Sự Cố}
+
+\section{Phím tắt thường dùng}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Phím} & \textbf{Tác dụng} \\
+\midrule
+\fastcode{Ctrl+Enter} & Biên dịch toàn bộ tài liệu \\
+\fastcode{Alt+Enter} & Biên dịch riêng khối đang soạn \\
+\fastcode{Ctrl+K} & Mở bảng tìm lệnh \\
+\fastcode{Ctrl+Shift+D} & Mở bảng chẩn đoán lỗi \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Đọc thông báo lỗi}
+
+Mỗi lỗi được quy về ba thông tin: tệp, dòng và nội dung. Ví dụ, lệnh chưa định nghĩa ở dòng 42 của chương hai sẽ hiện thành
+\begin{center}
+\fastcode{chapters/bo-dem.tex:42: Undefined control sequence.}
+\end{center}
+Bấm vào dòng lỗi trong bảng chẩn đoán để nhảy thẳng tới vị trí tương ứng trong trình soạn thảo.
+
+\begin{fasttip}[Lỗi thiếu gói]
+Thông báo \texttt{File `xyz.sty' not found} kèm gợi ý lệnh \texttt{tlmgr install} để cài gói còn thiếu từ CTAN.
+\end{fasttip}
+
+\section{Danh sách kiểm tra khi PDF không cập nhật}
+
+\begin{enumerate}
+  \item Kiểm tra thanh trạng thái: nếu có lỗi đỏ, PDF cũ được giữ lại.
+  \item Dùng \fastbadge{Dựng lại .fmt} sau khi sửa một gói \texttt{.sty} cục bộ.
+  \item Xoá bộ nhớ đệm biên dịch nếu tệp \texttt{.aux} bị hỏng sau một lần dừng đột ngột.
+\end{enumerate}
+
+\begin{fastwarning}[Không sửa tệp trong thư mục bóng]
+Thư mục \texttt{.fasttex/shadow} được ghi đè ở mỗi lần biên dịch. Mọi thay đổi phải thực hiện trên tệp nguồn của dự án.
+\end{fastwarning}
+
+\fastpullquote{Một công cụ tốt là công cụ khiến người viết quên mất rằng nó đang chạy.}{Nhóm phát triển FastTeX}

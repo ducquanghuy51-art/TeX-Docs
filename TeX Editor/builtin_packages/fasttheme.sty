@@ -1,0 +1,81 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fasttheme}[2026/10/29 v2.1 FastTeX Master Modular Theme Dispatcher]
+
+% 1. Parse Options
+\RequirePackage{kvoptions}
+\RequirePackage{etoolbox}
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+
+% Ensure modern readable margins if user document has not loaded geometry yet
+\@ifpackageloaded{geometry}{}{%
+  \RequirePackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.5cm,right=2.5cm]{geometry}%
+}
+
+\DeclareStringOption[book]{type}
+\DeclareStringOption[tech]{style}
+
+\ProcessKeyvalOptions*
+
+% Universal Box Environments used across FastTeX styles
+\newtcolorbox{fastbox}[2][fastIndigo]{
+  colback=#1!5!white,
+  colframe=#1!80!black,
+  title={\sffamily\bfseries #2},
+  fonttitle=\sffamily\bfseries,
+  arc=4pt,
+  boxrule=1pt,
+  left=6pt,right=6pt,top=6pt,bottom=6pt,
+  breakable
+}
+
+\newtcolorbox{fasttip}[1][Mẹo Tối Ưu]{
+  colback=fastEmerald!5!white,
+  colframe=fastEmerald!80!black,
+  title={\sffamily\bfseries #1},
+  fonttitle=\sffamily\bfseries,
+  arc=4pt,
+  boxrule=1pt,
+  left=6pt,right=6pt,top=6pt,bottom=6pt,
+  breakable
+}
+
+\newtcolorbox{fastwarning}[1][Lưu Ý Quan Trọng]{
+  colback=fastAmber!5!white,
+  colframe=fastAmber!80!black,
+  title={\sffamily\bfseries #1},
+  fonttitle=\sffamily\bfseries,
+  arc=4pt,
+  boxrule=1pt,
+  left=6pt,right=6pt,top=6pt,bottom=6pt,
+  breakable
+}
+
+\newtcolorbox{fasttheorem}[2]{
+  colback=fastIndigo!4!white,
+  colframe=fastIndigo!80!black,
+  title={\sffamily\bfseries Định lý: #1},
+  fonttitle=\sffamily\bfseries,
+  arc=3pt,
+  boxrule=0.8pt,
+  left=6pt,right=6pt,top=6pt,bottom=6pt,
+  breakable
+}
+
+% 2. Dispatch and load specific style package
+\edef\fasttheme@targetpkg{fasttheme-\fasttheme@type-\fasttheme@style}
+
+\IfFileExists{\fasttheme@targetpkg.sty}{%
+  \RequirePackage{\fasttheme@targetpkg}%
+}{%
+  \PackageWarning{fasttheme}{%
+    Module '\fasttheme@targetpkg.sty' not found.
+    Falling back to 'fasttheme-book-tech.sty'.%
+  }%
+  \IfFileExists{fasttheme-book-tech.sty}{%
+    \RequirePackage{fasttheme-book-tech}%
+  }{}%
+}
+
+\endinput

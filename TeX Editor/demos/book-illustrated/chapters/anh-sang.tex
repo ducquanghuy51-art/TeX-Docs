@@ -1,0 +1,56 @@
+\chapter{Bản Chất của Ánh Sáng}
+
+\section{Tán sắc qua lăng kính}
+
+Ánh sáng trắng là hỗn hợp của nhiều ánh sáng đơn sắc. Khi đi qua lăng kính, mỗi màu bị lệch một góc khác nhau nên chùm sáng tách thành dải màu.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \draw[thick, fill=fastCyanSoft] (0,0) -- (2,0) -- (1,1.8) -- cycle;
+  \draw[very thick, color=gray] (-2.2,0.4) -- (0.55,0.95);
+  \foreach \col/\ang in {red/-8, orange/-13, yellow/-18, green/-23, blue/-28, violet/-33}
+    \draw[thick, color=\col] (1.5,0.95) -- ++(\ang:2.6);
+  \node[font=\small] at (-1.4,0.85) {ánh sáng trắng};
+\end{tikzpicture}
+\end{center}
+
+\section{Hiện tượng quang điện}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \fill[color=gray!20] (-3,-0.5) rectangle (3,0);
+  \draw[thick, color=gray!80] (-3,0) -- (3,0);
+  \node at (0,-0.25) {\textsf{\footnotesize Bề mặt kim loại (công thoát $A$)}};
+  \draw[-{Stealth}, thick, color=fastAmber, decorate, decoration={snake, amplitude=2.5mm, segment length=5mm}] (-2.2,2.2) -- (-0.6,0.3);
+  \node[above left, color=fastAmber] at (-1.5,1.5) {\textbf{Photon} ($E = hf$)};
+  \draw[-{Stealth}, very thick, color=fastEmerald] (0.5,0.2) -- (2.0,2.0);
+  \fill[color=fastEmerald] (0.5,0.2) circle (3pt);
+  \node[above right, color=fastEmerald] at (1.5,1.5) {\textbf{electron}};
+\end{tikzpicture}
+\end{center}
+
+\begin{fastbox}[fastEmerald]{Phương trình Einstein}
+\[
+  hf = A + \frac12 m v_{0\max}^2
+\]
+Hiện tượng chỉ xảy ra khi $f \ge f_0 = A/h$, bất kể cường độ ánh sáng lớn đến đâu.
+\end{fastbox}
+
+\begin{fastwarning}[Hiểu lầm thường gặp]
+Tăng cường độ ánh sáng chỉ làm \textbf{tăng số electron} bật ra, không làm tăng động năng của từng electron. Động năng chỉ phụ thuộc tần số ánh sáng.
+\end{fastwarning}
+
+\section{Bảng công thoát}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Kim loại} & \textbf{Công thoát (eV)} & \textbf{Giới hạn $\lambda_0$ (nm)} \\
+\midrule
+Xesi & 1{,}88 & 660 \\
+Natri & 2{,}36 & 525 \\
+Kẽm & 3{,}55 & 350 \\
+Đồng & 4{,}14 & 300 \\
+\bottomrule
+\end{tabular}
+\end{center}

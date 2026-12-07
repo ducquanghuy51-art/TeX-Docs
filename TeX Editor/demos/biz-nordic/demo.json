@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Sách trắng Tối giản",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "Sách trắng tối giản · trích dẫn nổi bật · bảng số liệu · biểu đồ đường TikZ",
+  "pages": [4, 9],
+  "packages": ["fasttheme.sty", "fasttheme-business-nordic.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

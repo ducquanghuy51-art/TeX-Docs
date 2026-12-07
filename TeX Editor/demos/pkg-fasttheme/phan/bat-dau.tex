@@ -1,0 +1,55 @@
+\chapter{Bắt đầu}
+
+\section{fasttheme làm gì}
+
+Gói \texttt{fasttheme} là \textbf{bộ khung} cho các phong cách tài liệu của FastTeX. Nó làm ba việc:
+\begin{enumerate}
+  \item Đọc hai tuỳ chọn \texttt{type} (thể loại) và \texttt{style} (kiểu) rồi nạp đúng mô-đun giao diện tương ứng;
+  \item Đặt lề trang mặc định nếu tài liệu chưa nạp \texttt{geometry};
+  \item Cung cấp bốn hộp dùng chung cho mọi phong cách: \texttt{fastbox}, \texttt{fasttip}, \texttt{fastwarning}, \texttt{fasttheorem}.
+\end{enumerate}
+
+Nút \textbf{Áp dụng vào tài liệu} trong màn Phong cách tài liệu chính là chèn dòng sau vào phần mở đầu:
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+\usepackage[type=...,style=...]{fasttheme}
+\end{Verbatim}
+
+\section{Nạp gói}
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+\usepackage{fastcolors}                      % màu cho các hộp
+\usepackage[type=book,style=tech]{fasttheme}
+\end{Verbatim}
+
+\textbf{Phụ thuộc.} Gói tự nạp \texttt{kvoptions}, \texttt{etoolbox}, \texttt{xcolor} và \texttt{tcolorbox} (thư viện \texttt{skins}, \texttt{breakable}). Các hộp dùng tên màu \texttt{fastIndigo}, \texttt{fastEmerald}, \texttt{fastAmber} của gói \texttt{fastcolors}, nên cần nạp \texttt{fastcolors} trước khi dùng hộp.
+
+\section{Tuỳ chọn}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tuỳ chọn} & \textbf{Mặc định} & \textbf{Ý nghĩa} \\
+\midrule
+\texttt{type} & \texttt{book} & Thể loại: \texttt{book}, \texttt{paper}, \texttt{business}, \texttt{education} \\
+\texttt{style} & \texttt{tech} & Kiểu giao diện trong thể loại đó \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hai tuỳ chọn ghép thành tên tệp mô-đun theo mẫu
+\begin{center}\texttt{fasttheme-<type>-<style>.sty}\end{center}
+Ví dụ \texttt{type=paper} và \texttt{style=ieee} cho mô-đun \texttt{fasttheme-paper-ieee}.
+
+\textbf{Khi không tìm thấy mô-đun}, gói ghi cảnh báo \emph{Module ... not found} vào nhật ký và dùng mô-đun \texttt{book-tech} thay thế, nên tài liệu vẫn biên dịch được. Nếu tiêu đề trông khác mong đợi, hãy mở bảng chẩn đoán để xem cảnh báo này.
+
+\section{Lề trang mặc định}
+
+Nếu tài liệu chưa nạp \texttt{geometry}, \texttt{fasttheme} đặt khổ A4 với lề trên 2,3\,cm, dưới 2,3\,cm, trái và phải 2,5\,cm. Muốn lề khác, nạp \texttt{geometry} \emph{trước} \texttt{fasttheme}:
+
+\begin{Verbatim}[frame=single, fontsize=\small]
+\usepackage[top=2cm,bottom=2cm,left=3.5cm,right=2cm]{geometry}
+\usepackage[type=paper,style=thesis]{fasttheme}
+\end{Verbatim}
+
+Tài liệu bạn đang đọc không nạp \texttt{geometry}, nên đang dùng đúng lề mặc định đó.

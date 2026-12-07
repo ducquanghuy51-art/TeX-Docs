@@ -1,0 +1,32 @@
+\documentclass[a4paper,11pt,openany]{book}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{fastcolors}
+\usepackage{fasttypography}
+\usepackage[type=book,style=academic]{fasttheme}
+
+\newtheorem{dinhnghia}{Định nghĩa}[chapter]
+\newtheorem{vidu}{Ví dụ}[chapter]
+
+\title{\Huge\bfseries Giáo Trình Giải Tích \\[1ex] \Large Giới Hạn, Liên Tục và Đạo Hàm}
+\author{\textsc{Khoa Toán -- Tin học}}
+\date{Bản minh hoạ 2026}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+
+\chapter{Lời nói đầu}
+Giáo trình này trình bày những khái niệm nền tảng của giải tích một biến: giới hạn của dãy số, tính liên tục của hàm số và đạo hàm. Mỗi chương mở đầu bằng định nghĩa chặt chẽ, tiếp theo là các định lý cùng chứng minh, và kết thúc bằng ví dụ minh hoạ.\footnote{Bản minh hoạ dùng để giới thiệu phong cách \emph{Hàn Lâm Kinh Điển} của FastTeX.}
+
+\mainmatter
+\include{chapters/gioi-han}
+\include{chapters/lien-tuc}
+\include{chapters/dao-ham}
+
+\end{document}

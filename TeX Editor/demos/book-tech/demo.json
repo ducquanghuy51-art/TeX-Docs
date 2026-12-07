@@ -1,0 +1,8 @@
+{
+  "name": "Mẫu - Cẩm nang Kỹ thuật Biên dịch",
+  "engine": "pdflatex",
+  "root": "main.tex",
+  "summary": "3 chương · sơ đồ TikZ · bảng hiệu năng · hộp mẹo và cảnh báo",
+  "pages": [6, 14],
+  "packages": ["fasttheme.sty", "fasttheme-book-tech.sty", "fastcolors.sty", "fasttypography.sty", "fastspacing.sty"]
+}

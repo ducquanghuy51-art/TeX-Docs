@@ -1,0 +1,51 @@
+\chapter{Dao Động Điều Hoà}
+
+\section{Con lắc lò xo}
+
+Một vật khối lượng $m$ gắn vào lò xo có độ cứng $k$, đặt trên mặt phẳng ngang không ma sát. Khi kéo vật lệch khỏi vị trí cân bằng rồi thả ra, vật dao động qua lại quanh vị trí đó.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \fill[color=gray!25] (-0.3,-0.2) rectangle (0,1.4);
+  \draw[thick] (0,-0.2) -- (0,1.4);
+  \draw[thick] (0,-0.2) -- (6.2,-0.2);
+  \draw[decorate, decoration={coil, aspect=0.5, segment length=3mm, amplitude=2.5mm}, thick, color=fastEmerald] (0,0.5) -- (3,0.5);
+  \draw[thick, fill=fastAmber!25, draw=fastAmber] (3,-0.2) rectangle (4.2,1.2);
+  \node at (3.6,0.5) {$m$};
+  \draw[dashed, color=themeGray] (3.6,-0.5) -- (3.6,1.5);
+  \node[below, font=\small] at (3.6,-0.5) {vị trí cân bằng};
+  \draw[-{Stealth}, thick, color=fastRose] (4.3,0.9) -- (5.4,0.9) node[right] {$x$};
+\end{tikzpicture}
+\end{center}
+
+\begin{fastbox}[fastEmerald]{Phương trình dao động}
+Theo định luật II Newton, $m\ddot x = -kx$. Nghiệm tổng quát là
+\[
+  x(t) = A\cos(\omega t + \varphi), \qquad \omega = \sqrt{\frac{k}{m}},
+\]
+với $A$ là biên độ và $\varphi$ là pha ban đầu.
+\end{fastbox}
+
+\section{Đồ thị li độ theo thời gian}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.2, yscale=1]
+  \draw[->] (0,0) -- (8,0) node[right] {$t$};
+  \draw[->] (0,-1.5) -- (0,1.6) node[above] {$x$};
+  \draw[very thick, color=fastEmerald, domain=0:7.6, samples=120] plot (\x, {1.2*cos(1.6*\x r)});
+  \draw[dashed, color=fastAmber] (0,1.2) node[left] {$A$} -- (7.6,1.2);
+  \draw[dashed, color=fastAmber] (0,-1.2) node[left] {$-A$} -- (7.6,-1.2);
+  \draw[{Stealth}-{Stealth}, color=fastRose] (0,-1.4) -- node[below, font=\small] {chu kỳ $T$} (3.93,-1.4);
+\end{tikzpicture}
+\end{center}
+
+\begin{fasttip}[Ghi nhớ nhanh]
+Chu kỳ $T = 2\pi\sqrt{m/k}$ \textbf{không phụ thuộc biên độ}. Kéo vật xa hơn thì vật chạy nhanh hơn, nhưng thời gian một vòng dao động vẫn như cũ.
+\end{fasttip}
+
+\section{Năng lượng}
+
+Cơ năng của con lắc được bảo toàn và chuyển hoá qua lại giữa động năng và thế năng:
+\[
+  W = \frac12 m v^2 + \frac12 k x^2 = \frac12 k A^2 .
+\]
