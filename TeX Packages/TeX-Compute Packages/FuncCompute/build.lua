@@ -6,7 +6,7 @@ ctanpkg  = "fastcalc"
 -- Sources live in src/ (core layers L0–L6); drivers/ is outside the core.
 sourcefiledir = "src"
 sourcefiles   = {"*.sty", "*.lua"}
-installfiles  = {"*.sty", "*.lua"}
+installfiles  = {"*.sty", "*.lua", "*.code.tex"}
 unpackfiles   = {}
 
 -- Regression tests: run on all three engines (plan-001 §0).
@@ -26,4 +26,16 @@ function checkinit_hook()
   local ok = os.execute("texlua scripts/lint-src.lua")
   if ok == true or ok == 0 then return 0 end
   return 1
+end
+
+-- drivers/ holds runtime files that src/ loads, so they must be unpacked and installed too.
+local unpack_src = bundleunpack
+function bundleunpack(sourcedirs, sources)
+  local err = unpack_src(sourcedirs, sources)
+  if err ~= 0 then return err end
+  for _, glob in ipairs(installfiles) do
+    err = cp(glob, "drivers", unpackdir)
+    if err ~= 0 then return err end
+  end
+  return 0
 end

@@ -101,6 +101,16 @@ function collectComputePackages(buildFirst, runGate) {
     const chosenDir = unpackedFiles.length > 0 ? unpackedDir : srcDir;
     const files = unpackedFiles.length > 0 ? unpackedFiles : listPackageFiles(srcDir);
 
+    // drivers/ holds runtime files that src/ loads. With drivers/PARTS only the
+    // assembled .sty files are runtime files; the .code.tex files are their sources.
+    const driverDir = path.join(pkgDir, 'drivers');
+    const assembled = fs.existsSync(path.join(driverDir, 'PARTS'));
+    const seen = new Set(files.map((f) => path.basename(f)));
+    for (const f of listPackageFiles(driverDir)) {
+      if (assembled && !f.endsWith('.sty')) continue;
+      if (!seen.has(path.basename(f))) files.push(f);
+    }
+
     entries.push({
       name: pkg,
       group: 'tex-compute',

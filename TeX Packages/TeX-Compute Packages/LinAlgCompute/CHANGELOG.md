@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
+
 ### Added
 - Chuẩn hóa đối xứng Nhóm 1 theo `AGENTS.md` Mục 9: bổ sung `\LPVersion`, `\LPVersionDate`, `\LPRequireVersion`, `\LPSetup`, `\LPSetupPush`, `\LPSetupPop`, `\LPClearWorkspace`, `\LPScopeBegin`, `\LPScopeEnd`, môi trường `LPScope`, `\LPValStrict`, `\LPThemeStyle`, chuẩn hóa `\LPDefineTheme` sang `{ m O{sgk-vietnam} m }`, loại bỏ 6 lệnh Theme/Style cũ & alias dư (`\LPTikzSet`, `\LPTikzDefineStyle`, `\LinAlgDrawSet`, `\LinAlgTikzDefineStyle`, `\LinAlgTheme`, `\LinAlgDefineTheme`) và cặp Cornell rời (`\LPTikzCornellSetup`, `\LinAlgCornellSetup`) để quy về đúng 3 lệnh Theme chuẩn (`\LPTheme`, `\LPDefineTheme`, `\LPThemeStyle`), và thêm kiểm thử `fastlinalg-902-group1-and-valstrict.lvt`.
 - Thêm ví dụ đầu tiên chuẩn `design-014` (`examples/example-01_2026-12-02_toi-uu-tuyen-tinh-thpt-qg-2026/`) giải và vẽ miền nghiệm bài toán tối ưu tuyến tính chuẩn Phần III THPT QG 2026 (pass `pdflatex`, `xelatex`, `lualatex`).

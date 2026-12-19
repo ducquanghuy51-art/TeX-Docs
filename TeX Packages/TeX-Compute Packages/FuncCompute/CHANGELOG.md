@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
+
 ### Added
 - Bổ sung `\CalcValStrict{<id>.<field>}` (`src/fastcalc-user.sty`) đối xứng với `\GeoValStrict`, phát lỗi `user-unknown-payload`/`user-no-field` khi truy xuất trường không tồn tại.
 - Bổ sung lệnh quản lý phạm vi và dọn dẹp workspace `\CalcSetupPush`, `\CalcSetupPop`, `\CalcClearWorkspace`, `\CalcScopeBegin`, `\CalcScopeEnd` và môi trường `CalcScope` (`src/fastcalc-store.sty`, `src/fastcalc-api.sty`, `src/fastcalc-user.sty`) đối xứng với `GeoCompute`.

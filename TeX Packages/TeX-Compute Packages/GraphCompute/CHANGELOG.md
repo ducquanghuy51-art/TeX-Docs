@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
+
 ### Added
 - Chuẩn hóa đối xứng Nhóm 1 theo `AGENTS.md` Mục 9: bổ sung `\GraphVersion`, `\GraphVersionDate`, `\GraphRequireVersion`, `\GraphSetup`, `\GraphSetupPush`, `\GraphSetupPop`, `\GraphClearWorkspace`, `\GraphScopeBegin`, `\GraphScopeEnd`, môi trường `GraphScope`, `\GraphValStrict`, `\GraphThemeStyle`, chuẩn hóa `\GraphDefineTheme` sang `{ m O{sgk-vietnam} m }`, loại bỏ bộ lệnh cũ `\GraphTikzSet`, `\GraphTikzDefineStyle`, `\GraphDrawSet` để đối xứng hoàn toàn 3 lệnh Theme (`\GraphTheme`, `\GraphDefineTheme`, `\GraphThemeStyle`), và thêm kiểm thử `fastgraph-902-group1-and-valstrict.lvt`.
 - Thêm ví dụ đầu tiên chuẩn `design-014` (`examples/example-01_2026-12-02_bai-2-vn-tst-2026-mang-san-bay-do-thi-bu/`) giải và kiểm chứng tự động Bài 2 Vietnam TST 2026 (pass `pdflatex`, `xelatex`, `lualatex`).

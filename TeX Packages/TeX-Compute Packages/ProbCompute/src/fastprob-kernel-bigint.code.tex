@@ -201,10 +201,10 @@
 
 
 \sys_if_engine_luatex:T
- {\file_if_exist:nT{src/fastprob-bigint.lua}
+ {\file_if_exist:nT{fastprob-bigint.lua}
  {
   \lua_now:n
-   {fastprob_bigint~=~dofile(assert(kpse.find_file("src/fastprob-bigint.lua","tex")))}
+   {fastprob_bigint~=~dofile(assert(kpse.find_file("fastprob-bigint.lua","tex")))}
   \cs_new:Npn \__fp_lua_run:nnn #1#2#3
    {
     \lua_now:e

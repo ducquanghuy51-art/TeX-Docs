@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
+
 ### Added
 ### Added
 - Chuẩn hóa đối xứng Giai đoạn 1 (`AGENTS.md` §9): bổ sung bộ lệnh Nhóm 1 (`\SetVersion`, `\SetVersionDate`, `\SetRequireVersion`, `\SetSetup`, `\SetSetupPush`, `\SetSetupPop`, `\SetClearWorkspace`, `\SetScopeBegin`, `\SetScopeEnd`, môi trường `SetScope`), lệnh `\SetValStrict`, và `\SetThemeStyle`; loại bỏ `\SetTikzThemeDefine`, `\SetTikzThemeUse`.

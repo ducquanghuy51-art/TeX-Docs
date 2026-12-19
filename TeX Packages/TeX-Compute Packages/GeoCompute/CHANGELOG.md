@@ -11,6 +11,9 @@ and the 2.0 / 2.1 of the example names were never consistent; 2.2.0 is chosen be
 
 ## [Unreleased]
 
+### Fixed
+- `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
+
 ### Added
 - Bổ sung đầy đủ 4+1 theme chuẩn `design-015` (`sgk-vietnam`, `cornell-pastel`, `handwriting-sketch`, `chalkboard-edu`, `class-sync`) cùng cầu nối `.cls` (`tcCanvas..tcGrid`, hook `begindocument`) vào `drivers/geodraw-theme.code.tex` (đã lắp ráp `drivers/fastgeo-draw.sty`), và chuẩn hóa `\GeoDefineTheme` sang `{ m O{default} m }`.
 - Thêm ví dụ đầu tiên chuẩn `design-014` (`examples/example-01_2026-12-02_bai-2-imo-2025-tiep-tuyen-duong-tron/`) mô phỏng và kiểm chứng Bài 2 IMO 2025 (pass `pdflatex`, `xelatex`, `lualatex`).
