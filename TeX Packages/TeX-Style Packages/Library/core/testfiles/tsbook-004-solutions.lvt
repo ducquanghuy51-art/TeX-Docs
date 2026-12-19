@@ -1,0 +1,32 @@
+\input{regression-test}
+\documentclass[solutions=end]{tsbook}
+\begin{document}
+\START
+\ExplSyntaxOn
+\cs_new_protected:Npn \showseqs
+  {
+    \TYPE { solutions = \seq_count:N \g_tsbook_solutions_seq }
+    \TYPE { answers = \seq_count:N \g_tsbook_answers_seq }
+  }
+\ExplSyntaxOff
+\TEST{postponed}{%
+  \BookChapter{A}
+  \begin{BookExample}
+    \begin{BookSolution}S\end{BookSolution}
+  \end{BookExample}
+  \begin{BookHint}H\end{BookHint}
+  \begin{BookMarkScheme}M\end{BookMarkScheme}
+  \BookAnswer{42}
+  \showseqs
+}
+\TEST{printed-and-cleared}{\BookPrintSolutions \BookPrintAnswers \showseqs}
+\ExplSyntaxOn
+\TEST{score-total-with-decimal-comma}
+  {
+    \begin { BookExam }
+      \BookScore { 0,5 } \BookScore { 2 }
+    \end { BookExam }
+    \TYPE { total = \fp_use:N \g_tsbook_score_fp }
+  }
+\ExplSyntaxOff
+\END

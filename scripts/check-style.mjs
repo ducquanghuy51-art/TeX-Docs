@@ -140,6 +140,7 @@ export function checkLibrary(library = DEFAULT_LIBRARY) {
         const body = module && group(code, module[1]);
         if (!body) continue;
         for (const m of body[0].matchAll(/(?:^|[,{])\s*([^\s,{}=]+)\s*\.[a-z_]+(?::[A-Za-z]*)?\s*(?:=|,|\})/gm)) {
+          if (m[1].includes('#')) continue; // key name passed in as an argument
           if (!m[1].split('/').every((part) => KEBAB.test(part))) error('LNG-7', at, `key "${m[1]}" is not kebab-case`);
         }
       }
