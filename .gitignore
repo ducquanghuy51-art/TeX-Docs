@@ -54,3 +54,6 @@ TeX Packages/TeX-Compute Packages/_backups/
 *.vrb
 *.fmt
 texput.log
+
+# Reference renders of the legacy library (regenerate with scripts/style-reference.mjs)
+TeX Packages/TeX-Style Packages/Library/reference/
