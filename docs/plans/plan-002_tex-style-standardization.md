@@ -1,6 +1,6 @@
 # Kế hoạch 002: Xây lại sạch `TeX-Style Packages` theo `TSS 2.0`
 
-> Trạng thái: **K1–K7 đã chốt ([adr-001](../design/adr-001_tex-style-rebuild.md)); P0 đã xong, P1 chưa bắt đầu** · Cập nhật: 2026-12-19
+> Trạng thái: **K1–K7 đã chốt ([adr-001](../design/adr-001_tex-style-rebuild.md)); P0, P1 đã xong** · Cập nhật: 2026-12-19
 > Tiêu chuẩn đích: [tex-style-standard-guide.md](../guides/tex-style-standard-guide.md) · Hiện trạng: [review-003](../reviews/review-003_tex-style-packages.md)
 > `Old/` = `TeX Packages/TeX-Style Packages/Book/` (chỉ để tham chiếu). `Library/` = `TeX Packages/TeX-Style Packages/Library/` (thư viện mới).
 
@@ -211,7 +211,7 @@ Xóa `Old/` vẫn khôi phục được phần đã commit qua tag `style-legacy
 ## 12. Tiến độ
 
 - [x] P0 Đóng băng, kiểm kê (01–07): [review-004](../reviews/review-004_style-p0.md)
-- [ ] P1 Công cụ (01–05)
+- [x] P1 Công cụ (01–05): [review-005](../reviews/review-005_style-p1.md)
 - [ ] P2 Lõi (01–15)
 - [ ] P3 Thí điểm (01–04)
 - [ ] P4 Mười một style (01–11)
