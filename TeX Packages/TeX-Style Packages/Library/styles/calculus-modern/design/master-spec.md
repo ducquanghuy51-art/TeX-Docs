@@ -1,0 +1,32 @@
+# Đặc tả thiết kế: `calculus-modern`
+
+> Gốc: `book-09` (tag `style-legacy`). Trích tự động ngày 2026-12-19 (plan-002, P0-05); **chưa được rà bằng mắt**.
+> Khi viết style, ảnh tham chiếu là chuẩn về hình: `Library/reference/calculus-modern/` (tạo bằng `node scripts/style-reference.mjs calculus-modern`).
+> Thành phần cần có: [component-inventory.md](../../../../../../docs/design/component-inventory.md), mục `calculus-modern`.
+
+## 1. Đặc tả cũ
+
+- [master_spec_scl_phan1.md](parts/master_spec_scl_phan1.md)
+- [master_spec_scl_phan2.md](parts/master_spec_scl_phan2.md)
+- [master_spec_scl_phan3.md](parts/master_spec_scl_phan3.md)
+- [master_spec_scl_phan4.md](parts/master_spec_scl_phan4.md)
+- [master_spec_scl_phan5.md](parts/master_spec_scl_phan5.md)
+- [master_spec_scl_phan6.md](parts/master_spec_scl_phan6.md)
+- [master_spec_scl_phan7.md](parts/master_spec_scl_phan7.md)
+- [master_spec_scl_tong_hop.md](parts/master_spec_scl_tong_hop.md)
+
+Các tệp này dùng tên lệnh, đường dẫn và tên phông của thư viện cũ; chỉ lấy phần số đo và bố cục.
+
+## 2. Khổ giấy và lề tìm thấy trong mã
+
+Không trích được tự động; đo trên ảnh tham chiếu.
+
+## 3. Màu tìm thấy trong mã (1)
+
+| Tên cũ | Hệ màu | Giá trị |
+| :--- | :--- | :--- |
+| `calcet-guidealt` | cmyk | `0.05,0.8,0.6,0` |
+
+## 4. Tệp phông được gọi
+
+Không gọi phông theo tên tệp.
