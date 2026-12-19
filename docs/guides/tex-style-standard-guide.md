@@ -240,7 +240,7 @@ Tùy chọn riêng của style khai bằng `\BookSetup`, không thêm tùy chọ
 
 | Mã | Quy tắc |
 | :--- | :--- |
-| TOK-1 | Màu dạng số (`HTML`, `cmyk`) và độ dài cố định chỉ nằm ở `tsbook-tokens`, khối token của style và `def/`. Mô-đun thành phần không viết số trực tiếp. |
+| TOK-1 | Màu dạng số (`HTML`, `cmyk`) và độ dài cố định chỉ nằm ở `tsbook-tokens`, tệp `*-tokens.sty`, tệp `.def`, hoặc khối token của style đặt giữa hai dòng `% <tokens>` và `% </tokens>`. `check-style.mjs` kiểm phần màu; độ dài vẫn rà bằng mắt. Mô-đun thành phần không viết số trực tiếp. |
 | TOK-2 | Tên token theo vai trò (`primary`, `box/pad-x`), không theo màu (`blue2`). |
 | TOK-3 | Lõi định nghĩa, style BẮT BUỘC giữ nghĩa của 9 màu ngữ nghĩa chung: `tcCanvas`, `tcInk`, `tcPrimary`, `tcSecondary`, `tcAccent`, `tcHighlight`, `tcMuted`, `tcAxis`, `tcGrid`. |
 | TOK-4 | Và 4 lệnh cầu nối: `\tcClassBWMode`, `\tcClassLineWidth`, `\tcClassLabelFont`, `\tcClassThemeActive`. |
@@ -348,7 +348,7 @@ Tài liệu viết tiếng Việt; tên lệnh, khóa, tệp giữ tiếng Anh.
 | G4 Tương thích | `\BookCheckComplete` và `conformance.tex` | C2 |
 | G5 Xuất bản | TYP, ACC, hình ảnh | C3 |
 
-Công cụ đích: một bộ kiểm tra chung `scripts/check-style.mjs` (chưa có; dùng Node như `sync-packages.mjs`), không sao chép script vào từng dự án.
+Công cụ đích: một bộ kiểm tra chung `scripts/check-style.mjs` (chạy cổng G0, G2; dùng Node như `sync-packages.mjs`), không sao chép script vào từng dự án.
 
 ## 14. Phiên bản, phát hành, cài đặt
 
@@ -660,7 +660,9 @@ Gói mẫu minh họa cơ chế, **chưa** đạt C3: chưa có `lang`, `mode`, 
 ```latex
 %% tsstyle-rule.sty -- a style = token overrides + the renderers it changes.
 \ProvidesExplPackage{tsstyle-rule}{2026-12-19}{1.0.0}{Ruled style}
+% <tokens>
 \definecolor { tcPrimary } { HTML } { 9F1239 }
+% </tokens>
 \tsbook_implement:nn { concept/begin }
   {
     \par \addvspace { \g_tsbook_space_block_dim }
