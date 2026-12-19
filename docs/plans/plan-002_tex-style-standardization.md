@@ -50,7 +50,7 @@ Sửa từng gói rồi mới chuẩn hóa sẽ làm hai lần cùng một việ
 
 ## 3. Cần duyệt
 
-Đã duyệt ngày 2026-12-19: K1 (theo yêu cầu), K3 (một lớp `tsbook`), K4 (chỉ LuaLaTeX), K6 cùng bảng tên ở mục 4. K2 (cây mới `Library/`), K5 (100% expl3) và K7 (chỉ phông tự do) còn chờ xác nhận.
+Đã duyệt ngày 2026-12-19: K1 (theo yêu cầu), K3 (một lớp `tsbook`), K4 (chỉ LuaLaTeX), K6 cùng bảng tên ở mục 4. K2 (cây mới `Library/`), K5 (100% expl3) và K7 (chỉ phông tự do) được nêu trước khi bắt đầu P0 và không bị phản đối ([adr-001](../design/adr-001_tex-style-rebuild.md)).
 
 | Cổng | Việc | Lý do |
 | :--- | :--- | :--- |
