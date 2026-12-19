@@ -197,3 +197,55 @@ Nội dung chương 2 với tiếng Việt hoàn chỉnh.
     let page_count = result.diagnostics.page_count.unwrap_or(0);
     assert!(page_count >= 3, "Expected at least 3 pages, got {}", page_count);
 }
+
+/// Windows short paths (`INTELP~1`) put a `~` in the input path, which TeX reads as an active character.
+#[tokio::test]
+async fn test_compile_in_a_folder_with_a_tilde() {
+    let tmp = tempdir().expect("failed to create temp dir");
+    let project_dir = tmp.path().join("THUMUC~1 có dấu cách");
+    std::fs::create_dir_all(&project_dir).unwrap();
+    let shadow_dir = project_dir.join(".fasttex").join("shadow");
+    let doc_file = project_dir.join("bai~1.tex");
+    std::fs::write(&doc_file, "\\documentclass{article}\n\\begin{document}\nA\n\\end{document}\n").unwrap();
+
+    let engines = TeXEngine::detect_available();
+    let runner = TeXLiveRunner::new(&project_dir, &shadow_dir);
+    // latexmk itself rejects a folder really named with a `~`; its short-name case is tested below.
+    for engine in [TeXEngine::PdfLatex, TeXEngine::XeLatex, TeXEngine::LuaLatex] {
+        if !engines.contains(&engine) {
+            continue;
+        }
+        for mode in [CompilationMode::Standard, CompilationMode::Full] {
+            let _ = std::fs::remove_dir_all(&shadow_dir);
+            let options = CompileOptions { engine, mode, synctex: true, max_passes: 2, export_pdf: false };
+            let result = runner.compile(&doc_file, &options).await.expect("compile failed to run");
+            assert!(!result.diagnostics.has_errors(), "{engine} {mode:?}: {:?}", result.diagnostics.diagnostics);
+            assert!(result.pdf_path.is_some(), "{engine} {mode:?}: no PDF");
+        }
+    }
+}
+
+/// latexmk rejects `~`, so a short 8.3 folder name must reach it spelled out.
+#[cfg(windows)]
+#[tokio::test]
+async fn test_latexmk_in_a_short_named_folder() {
+    let tmp = tempdir().expect("failed to create temp dir");
+    let long = tmp.path().join("a folder with a long name");
+    std::fs::create_dir_all(&long).unwrap();
+    std::fs::write(long.join("a.tex"), "\\documentclass{article}\n\\begin{document}\nA\n\\end{document}\n").unwrap();
+    // 8.3 names can be switched off per volume; then there is nothing to test.
+    let out = std::process::Command::new("cmd")
+        .args(["/c", "for %I in (.) do @echo %~sI"])
+        .current_dir(&long)
+        .output()
+        .expect("cmd failed");
+    let short = std::path::PathBuf::from(String::from_utf8_lossy(&out.stdout).trim());
+    if !short.to_string_lossy().contains('~') || !TeXEngine::detect_available().contains(&TeXEngine::Latexmk) {
+        return;
+    }
+
+    let runner = TeXLiveRunner::new(&short, short.join(".fasttex").join("shadow"));
+    let options = CompileOptions { engine: TeXEngine::Latexmk, mode: CompilationMode::Standard, synctex: true, max_passes: 1, export_pdf: false };
+    let result = runner.compile(&short.join("a.tex"), &options).await.expect("compile failed to run");
+    assert!(result.pdf_path.is_some(), "{:?}", result.diagnostics.diagnostics);
+}

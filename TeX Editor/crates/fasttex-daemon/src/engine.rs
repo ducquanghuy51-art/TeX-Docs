@@ -85,6 +85,11 @@ impl TeXEngine {
         fmt_path: Option<&Path>,
         synctex: bool,
     ) -> Vec<String> {
+        // latexmk refuses any file name with a `~`, so Windows short names are spelled out first.
+        let (input_file, output_dir) = match self {
+            TeXEngine::Latexmk => (long_path(input_file), long_path(output_dir)),
+            _ => (input_file.to_path_buf(), output_dir.to_path_buf()),
+        };
         let out_dir_str = output_dir.to_string_lossy().replace('\\', "/");
         let input_str = input_file.to_string_lossy().replace('\\', "/");
 
@@ -118,7 +123,16 @@ impl TeXEngine {
                     args.push(format!("-fmt={}", fmt_arg));
                 }
 
-                args.push(input_str);
+                // TeX reads a file name on its command line as TeX code, where `~` (Windows 8.3
+                // names such as `INTELP~1`) is an active character that cuts the name short.
+                if input_str.contains('~') {
+                    if let Some(stem) = input_file.file_stem() {
+                        args.push(format!("-jobname={}", stem.to_string_lossy()));
+                    }
+                    args.push(format!("\\input{{\\detokenize{{{}}}}}", input_str));
+                } else {
+                    args.push(input_str);
+                }
                 args
             }
         }
@@ -137,6 +151,20 @@ impl TeXEngine {
             .copied()
             .filter(|e| which_cmd(e.binary_name()).is_some())
             .collect()
+    }
+}
+
+/// Spells out Windows 8.3 names (`INTELP~1`). Paths without a `~`, or that do not exist, are unchanged.
+fn long_path(path: &Path) -> PathBuf {
+    if !path.to_string_lossy().contains('~') {
+        return path.to_path_buf();
+    }
+    let Ok(full) = path.canonicalize() else { return path.to_path_buf() };
+    let text = full.to_string_lossy();
+    match (text.strip_prefix(r"\\?\UNC\"), text.strip_prefix(r"\\?\")) {
+        (Some(share), _) => PathBuf::from(format!(r"\\{share}")),
+        (None, Some(local)) => PathBuf::from(local),
+        _ => full,
     }
 }
 
@@ -178,6 +206,17 @@ pub fn which_cmd(bin: &str) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_tilde_in_the_path_is_passed_as_literal_text() {
+        let args = |path: &str| TeXEngine::PdfLatex.build_compile_args(Path::new(path), Path::new("out"), None, false);
+        let short = args("C:/Users/INTELP~1/bai tap.tex");
+        assert!(short.contains(&"-jobname=bai tap".to_string()));
+        assert_eq!(short.last().unwrap(), "\\input{\\detokenize{C:/Users/INTELP~1/bai tap.tex}}");
+        let plain = args("C:/Users/me/a.tex");
+        assert_eq!(plain.last().unwrap(), "C:/Users/me/a.tex");
+        assert!(!plain.iter().any(|a| a.starts_with("-jobname")));
+    }
 
     #[test]
     fn tsbook_documents_require_lualatex() {

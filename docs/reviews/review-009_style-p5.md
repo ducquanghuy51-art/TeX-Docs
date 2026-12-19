@@ -14,14 +14,25 @@ Ngày: 2026-12-19. Nhánh: `style/p0-freeze` (chưa đẩy). Theo [plan-002](../
 | P5-06 | Máy này không có `~/.fasttex/packages`, không có gì để dọn |
 | P5-07 | Chưa làm, chờ duyệt |
 
-## Chưa kiểm
+## Kiểm trên máy (bổ sung 2026-12-19)
 
-Cổng ra của P5 **chưa đạt**:
+Đã cài Rust 1.100.1 và Visual Studio Build Tools 2022 (MSVC 14.44, Windows SDK 26100).
 
-- Máy này không có Rust: chưa biên dịch `fasttex-daemon` và `src-tauri`, chưa chạy `cargo test`.
-- Chưa mở demo trong ứng dụng.
+- `cargo test --workspace` đạt với `TEMP` mặc định của máy (đường dẫn rút gọn `INTELP~1`).
+- Demo `book-olympiad` dựng qua daemon: 15 trang, 10 cảnh báo (Underfull, Overfull), khoảng 95 giây.
+- `fasttex-studio` (bản debug) build được, mở được và hiện giao diện.
+- Giao diện: `tsc -b` đạt, `vitest` 19/19 đạt (6 tệp), `oxlint` không báo lỗi.
 
-Phần giao diện đã kiểm sau khi `npm ci`: `tsc -b` đạt, `vitest` 19/19 đạt (6 tệp), `oxlint` không báo lỗi.
+Còn lại:
+
+- Chưa mở và biên dịch demo bằng thao tác trong ứng dụng.
+
+## Lỗi đường dẫn có `~` (đã sửa)
+
+TeX đọc tên tệp trên dòng lệnh như mã TeX, nên `~` (tên rút gọn 8.3 của Windows) làm đường dẫn bị cắt và không ra PDF. Lỗi có từ trước P5.
+
+- pdfLaTeX, XeLaTeX, LuaLaTeX: khi đường dẫn có `~`, truyền `\input{\detokenize{...}}` kèm `-jobname`.
+- `latexmk` từ chối mọi tên có `~`: đổi tên rút gọn về tên đầy đủ trước khi gọi. Thư mục đặt tên thật có `~` thì `latexmk` vẫn không biên dịch.
 
 ## Đo đạc
 
