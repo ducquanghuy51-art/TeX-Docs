@@ -215,7 +215,7 @@ Xóa `Old/` vẫn khôi phục được phần đã commit qua tag `style-legacy
 - [x] P2 Lõi (01–15): [review-006](../reviews/review-006_style-p2.md)
 - [x] P3 Thí điểm (01–04): đã duyệt bằng mắt 2026-12-19 ([review-007](../reviews/review-007_style-p3.md))
 - [x] P4 Mười một style (01–11): đã duyệt bằng mắt 2026-12-19 ([review-008](../reviews/review-008_style-p4.md))
-- [ ] P5 Chuyển đổi (01–07): 01–04 đã viết, chờ chạy test Rust và UI; 05 còn `.gitignore`; 06 không có gì để dọn; 07 chờ duyệt ([review-009](../reviews/review-009_style-p5.md))
+- [ ] P5 Chuyển đổi (01–07): 01–04 đã viết, test UI đạt, chờ chạy test Rust; 05 còn `.gitignore`; 06 không có gì để dọn; 07 chờ duyệt ([review-009](../reviews/review-009_style-p5.md))
 - [ ] P6 Xuất bản (01–06)
 
 Phụ thuộc: P0 → P2; P1 → P2; P2 → P3 → P4 → P5 → P6. P1 làm song song được với P0-03 đến P0-05.

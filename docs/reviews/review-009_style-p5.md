@@ -19,8 +19,9 @@ Ngày: 2026-12-19. Nhánh: `style/p0-freeze` (chưa đẩy). Theo [plan-002](../
 Cổng ra của P5 **chưa đạt**:
 
 - Máy này không có Rust: chưa biên dịch `fasttex-daemon` và `src-tauri`, chưa chạy `cargo test`.
-- `ui/node_modules` chưa cài: chưa chạy `tsc` và `vitest`. Chỉ chạy thử `styleLine` và `rootIncludes` bằng Node.
 - Chưa mở demo trong ứng dụng.
+
+Phần giao diện đã kiểm sau khi `npm ci`: `tsc -b` đạt, `vitest` 19/19 đạt (6 tệp), `oxlint` không báo lỗi.
 
 ## Đo đạc
 
