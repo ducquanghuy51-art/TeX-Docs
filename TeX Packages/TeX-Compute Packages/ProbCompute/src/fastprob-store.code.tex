@@ -6,25 +6,25 @@
 \tl_new:N   \l__fastprob_scope_id_tl
 \prop_new:N \l__fastprob_stage_prop
 \bool_new:N \l__fastprob_stage_failed_bool
-\int_new:N \l__fp_stage_serial_int
-\cs_new:Npn \__fp_stage_ok_p:
+\int_new:N \l__fastprob_stage_serial_int
+\cs_new:Npn \__fastprob_stage_ok_p:
  {\bool_lazy_and_p:nn
   {!\l__fastprob_stage_failed_bool}
-  {\int_compare_p:n{\l__fp_stage_serial_int=\g__fp_error_serial_int}}}
+  {\int_compare_p:n{\l__fastprob_stage_serial_int=\g__fastprob_error_serial_int}}}
 \cs_new_protected:Npn \__fastprob_stage_begin:
  {\prop_clear:N\l__fastprob_stage_prop
-  \int_set_eq:NN\l__fp_stage_serial_int\g__fp_error_serial_int
+  \int_set_eq:NN\l__fastprob_stage_serial_int\g__fastprob_error_serial_int
   \bool_set_false:N\l__fastprob_stage_failed_bool}
 \cs_new_protected:Npn \__fastprob_stage_fail:
  {\bool_set_true:N\l__fastprob_stage_failed_bool}
 \cs_new_protected:Npn \__fastprob_store_commit:nn #1#2
  {
-  \bool_if:nT{\__fp_stage_ok_p:}
+  \bool_if:nT{\__fastprob_stage_ok_p:}
    {
     \regex_match:nnTF{\A[A-Za-z][-A-Za-z0-9_]*\Z}{#1}
      {
       \prop_if_in:NnTF\g__fastprob_reg_kind_prop{#1}
-       {\__fp_error:nnn{fastprob}{duplicate-id}{#1}}
+       {\__fastprob_error:nnn{fastprob}{duplicate-id}{#1}}
        {
         \prop_put:Nnn\l__fastprob_stage_prop{kind}{#2}
         \prop_put:Nnn\l__fastprob_stage_prop{schema_version}{2}
@@ -37,14 +37,14 @@
         \seq_gput_right:Nn\g__fastprob_scope_ids_seq{#1}
        }
      }
-     {\__fp_error:nnn{fastprob}{invalid-id}{#1}}
+     {\__fastprob_error:nnn{fastprob}{invalid-id}{#1}}
    }
  }
 \cs_new_protected:Npn \__fastprob_store_get:nnN #1#2#3
  {
   \prop_if_in:NnTF\g__fastprob_reg_kind_prop{#1}
    {\prop_get:cnNTF{g__fastprob_obj_#1_prop}{#2}#3{}{\tl_clear:N#3}}
-   {\tl_clear:N#3\__fp_error:nnn{fastprob}{unknown-id}{#1}}
+   {\tl_clear:N#3\__fastprob_error:nnn{fastprob}{unknown-id}{#1}}
  }
 \cs_new_protected:Npn \__fastprob_cache_ensure:nnn #1#2#3
  {
@@ -56,7 +56,7 @@
       \__fastprob_stage_begin:
       \prop_set_eq:Nc\l__fastprob_stage_prop{g__fastprob_obj_#1_prop}
       #3
-      \bool_if:nT{\__fp_stage_ok_p:}
+      \bool_if:nT{\__fastprob_stage_ok_p:}
        {
         \prop_gset_eq:cN{g__fastprob_obj_#1_prop}\l__fastprob_stage_prop
         \prop_gput:cnn{g__fastprob_cache_#1_prop}{#2}{1}
@@ -64,7 +64,7 @@
       \group_end:
      }
    }
-   {\__fp_error:nnn{fastprob}{unknown-id}{#1}}
+   {\__fastprob_error:nnn{fastprob}{unknown-id}{#1}}
  }
 
 \cs_new_protected:Npn \__fastprob_store_delete:n #1

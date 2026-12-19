@@ -1,6 +1,6 @@
 param(
     [Parameter(Position = 0)]
-    [ValidateSet("status", "sync", "release-sync", "editor", "check-compute", "test-demos", "verify-all", "help")]
+    [ValidateSet("status", "sync", "release-sync", "editor", "check-compute", "test-demos", "test-install", "verify-all", "help")]
     [string]$Command = "help",
     [string]$Demo = ""
 )
@@ -77,6 +77,10 @@ switch ($Command) {
     "check-compute" {
         exit (Invoke-ComputeGates)
     }
+    "test-install" {
+        node (Join-Path $rootDir "scripts\test-clean-install.mjs")
+        exit $LASTEXITCODE
+    }
     "test-demos" {
         & (Join-Path $rootDir "scripts\sync-packages.ps1") -SyncBuiltin
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -97,6 +101,10 @@ switch ($Command) {
     "verify-all" {
         $gateCode = Invoke-ComputeGates
         if ($gateCode -ne 0) { exit $gateCode }
+
+        Write-Host "`n=== Clean-install test ===" -ForegroundColor Cyan
+        node (Join-Path $rootDir "scripts\test-clean-install.mjs")
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
         & (Join-Path $rootDir "scripts\sync-packages.ps1") -SyncBuiltin
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -139,7 +147,8 @@ Commands:
   editor         Sync packages and start TeX Editor (cargo tauri dev)
   check-compute  Run gate/check.py across all 9 *Compute packages
   test-demos     Sync packages and compile TeX Editor/demos (optional: -Demo <id>)
-  verify-all     Run Compute gates, sync, Rust unit tests, UI tests & build
+  test-install   Install and sync into empty folders, load all Compute packages
+  verify-all     Run Compute gates, clean-install test, sync, Rust unit tests, UI tests & build
   status         Show git status for TeX Editor and TeX-Compute Packages
 "@
         exit 0

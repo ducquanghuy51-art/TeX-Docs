@@ -8,6 +8,9 @@
 - `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
 - The LuaTeX big-integer branch now finds `fastprob-bigint.lua` after installation (it looked for `src/fastprob-bigint.lua`).
 
+### Changed
+- Internal names moved from `__fp_` (the prefix of the LaTeX kernel module l3fp) to `__fastprob_`. Public commands are unchanged; code that called internal `__fp_` names of this package must use the new prefix.
+
 ### Added
 - Chuẩn hóa đối xứng Nhóm 1 theo `AGENTS.md` Mục 9: sửa `qa/lint_dag.py` nhận đủ 6 module `tikz-*`, bổ sung `\ProbVersion`, `\ProbVersionDate`, `\ProbRequireVersion`, `\ProbSetup`, `\ProbSetupPush`, `\ProbSetupPop`, `\ProbClearWorkspace`, `\ProbScopeBegin`, `\ProbScopeEnd`, môi trường `ProbScope`, `\ProbValStrict`, `\ProbThemeStyle`, chuẩn hóa `\ProbDefineTheme` sang `{ m O{sgk-vietnam} m }`, loại bỏ 3 lệnh Theme/Style cũ (`\ProbTikzSet`, `\ProbDrawSet`, `\ProbTikzDefineStyle`) và 4 lệnh Cornell rời (`\ProbCornellStyle`, `\ProbCornellPanel`, `\ProbCornellPad`, `\ProbCornellSplit`; chuyển tích hợp màu Cornell vào Theme `cornell-pastel`/`class-sync`), và thêm kiểm thử `fastprob-902-group1-and-valstrict.lvt`.
 - Regression test suite standardized to `design-017` (`T-Full`): added `900`/`901` contract & `[nodraw]` guard tests and expanded `testfiles/*.lvt` to >=85% public command coverage across `pdftex`, `xetex`, and `luatex`.

@@ -43,7 +43,7 @@
 \fp_check:nnn{hyp}{sd_surd}{{1}{14}{5}}
 \fp_check:nnn{geo}{mean}{2}
 \fp_check:nnn{geo}{tail}{1/8}
-\__fp_geometric_query:nnnN{geo}{cdf}{5}\l_tmpa_tl
+\__fastprob_geometric_query:nnnN{geo}{cdf}{5}\l_tmpa_tl
 \str_if_eq:VnF\l_tmpa_tl{{31}{32}}{\errmessage{Geometric~CDF}}
 \fp_check:nnn{poi}{pmf.0}{0.135335}
 \fp_check:nnn{poi}{var}{2}

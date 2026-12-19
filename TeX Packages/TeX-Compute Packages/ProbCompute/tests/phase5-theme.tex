@@ -32,11 +32,11 @@
 \end{multicols}
 \endgroup
 \ExplSyntaxOn
-\prop_if_in:NnT\l__fp_tikz_defaults_prop{theme}{\errmessage{Theme~escaped~its~group}}
+\prop_if_in:NnT\l__fastprob_tikz_defaults_prop{theme}{\errmessage{Theme~escaped~its~group}}
 \group_begin:
 \msg_redirect_name:nnn{fastprob}{tikz-key}{none}
 \ProbDefineTheme{typo}[axiz-color=black]
-\prop_if_in:NnT\g__fp_tikz_styles_prop{typo}{\errmessage{Invalid~theme~was~stored}}
+\prop_if_in:NnT\g__fastprob_tikz_styles_prop{typo}{\errmessage{Invalid~theme~was~stored}}
 \group_end:
 \ExplSyntaxOff
 \end{document}

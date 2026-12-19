@@ -83,7 +83,7 @@
 \par\ProbPrintRVTable{H1}[orientation=vertical,show-moments=false]
 \begingroup
 \ExplSyntaxOn
-\cs_set:Npn\__fp_view_exam_answer:nn #1#2{\errmessage{Student~answer~leak}}
+\cs_set:Npn\__fastprob_view_exam_answer:nn #1#2{\errmessage{Student~answer~leak}}
 \ExplSyntaxOff
 \par\ProbPrintTrueFalseItems{tf1}[mode=student,show-levels=true,layout=2col]
 \endgroup

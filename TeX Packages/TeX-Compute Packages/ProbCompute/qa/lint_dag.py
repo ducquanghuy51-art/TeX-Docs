@@ -33,7 +33,7 @@ VISUAL_CORE = {"msg", "parser", "solver", "store", "kernel-rat", "kernel-bigint"
                "events", "access"}
 MODULES.update({name: VISUAL_CORE | VISUAL_PARTS for name in VISUAL_PARTS})
 
-CONTROL_SEQUENCE = r"\\(?:__fastprob_|__fp_|[gl]__(?:fastprob|fp)_)[A-Za-z0-9_:]+"
+CONTROL_SEQUENCE = r"\\(?:__fastprob_|[gl]__fastprob_)[A-Za-z0-9_:]+"
 DEFINITION = re.compile(
     r"\\(?:cs_new(?:_protected)?:Npn|(?:int|bool|tl|prop|seq|box|dim|fp|clist|str|iow)_new:N|(?:int|tl|fp|clist|dim)_const:Nn|prg_new_conditional:Npnn)"
     r"\s*(" + CONTROL_SEQUENCE + ")"
