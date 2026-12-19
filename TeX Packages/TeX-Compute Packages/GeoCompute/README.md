@@ -19,24 +19,18 @@ Area $\GeoPrint{T.area}$, circumradius $\GeoPrint{T.R}$, orthocentre $\GeoPrint{
 \end{document}
 ```
 
-* **API Reference:** [`api/README.md`](./api/README.md) · [`api/fastgeo-user-api.md`](./api/fastgeo-user-api.md) (User) · [`api/fastgeo-developer-api.md`](./api/fastgeo-developer-api.md) (Developer).
-* **Manual:** `fastgeo-manual.tex` (typeset with XeLaTeX or LuaLaTeX). Part IV lists every command with its syntax, mathematical
-  convention, output fields and known limits.
-* **Upgrading:** [`manuals/UPGRADING.md`](manuals/UPGRADING.md) lists every visible change and the way back (`\GeoSetup{compat=2.1}`).
 * **Changes:** [`CHANGELOG.md`](CHANGELOG.md).
 * **Style packages (2.4):** `fastgeo-draw.sty` is a neutral drawing layer with themes (`\usepackage{fastgeo-draw}`); `examples/themes/` has two sample style packages (book, print-safe exam), a template for your own and a demo;
-  Part V of the manual and `manuals/fastgeo-draw-reference.md` explain how to write one.
 
 ## Requirements
 
 LaTeX with `expl3` and the `e` expansion type (LaTeX 2022 or later); `amsmath` and `array`. Works with pdfLaTeX, XeLaTeX and LuaLaTeX.
-TikZ is needed only for `\GeoExportTikZ` and the drawing helpers. **Tested** on TeX Live 2025 only (see `manuals/compatibility.md`:
-12 document classes, six companion-package setups, three engines); older TeX Live versions have not been tested.
+TikZ is needed only for `\GeoExportTikZ` and the drawing helpers. **Tested** on TeX Live 2025 only (12 document classes, six companion-package setups, three engines); older TeX Live versions have not been tested.
 
 ## Installing
 
 Copy `fastgeo.sty` (and `fastgeo-draw.sty` if you want figure themes) where LaTeX finds it (next to your document, or in a `texmf` tree), or `l3build ctan` to build an archive.
-`fastgeo.sty` is **generated** from the files in `src/` by `texlua tools/assemble.lua`; to change the package edit those files.
+`fastgeo.sty` is **generated** from the files in `src/` by `texlua scripts/assemble.lua`; to change the package edit those files.
 
 ## Quality assurance
 
@@ -63,6 +57,3 @@ Two things the dedication does not cover: it cannot clear the rights of other pe
 `examples/` state (some paraphrased) belong to their authors and organisers; this project did not check their terms), and it does not grant any trademark or patent right.
 A package that uses `fastgeo` as its backend needs no permission and no licence text from this project.
 
-## Quy ước thư mục `examples/`
-
-Các ví dụ trong `examples/` giữ quy ước đặt tên theo định lý và kỳ thi (ví dụ `vmo_2026_geometry`, `imo_2024_geometry`, `feuerbach_theorem`) — đây là ngoại lệ chính thức so với mẫu `example-NN_YYYY-MM-DD_<mô-tả>` của các gói `*Compute` khác.

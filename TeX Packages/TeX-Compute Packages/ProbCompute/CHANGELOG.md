@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Removed
+- Removed `api/`, `manuals/` and `examples/`; the gate no longer checks them.
+
 ### Fixed
 - `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
 - `\ProbFormatShortAnswer{}[value=...]` no longer raises `dual-target-conflict`: an empty id now means "no id", so `value=` works as documented.

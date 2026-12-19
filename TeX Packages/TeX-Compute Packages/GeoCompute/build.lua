@@ -15,8 +15,8 @@ do
   end
 end
 
-typesetfiles = {"manuals/fastgeo-manual.tex"}
-docfiles     = {"manuals/reference-commands.tex", "support/style-package.tex"}
+typesetfiles = {}
+docfiles     = {"support/style-package.tex"}
 
 testfiledir  = "testfiles"
 checkengines = {"pdftex", "xetex", "luatex"}
@@ -30,7 +30,7 @@ end
 
 ctanpkg     = "fastgeo"
 ctanreadme  = "README.md"
-textfiles   = {"README.md", "LICENSE", "CHANGELOG.md", "manuals/UPGRADING.md"}
+textfiles   = {"README.md", "LICENSE", "CHANGELOG.md"}
 typesetexe  = "xelatex"
 typesetruns = 2
 

@@ -24,9 +24,6 @@ Inside `\begin{document}` no `expl3` is needed: the LaTeX2e layer addresses payl
 \FastCalcCountRecords{vt1}{nodes}[\n]   % or print inline by omitting [\n]
 ```
 
-* [`api/README.md`](api/README.md) -- API documentation index (`fastcalc-user-api.md` & `fastcalc-developer-api.md`).
-* [`api/fastcalc-developer-api.md`](api/fastcalc-developer-api.md) -- full API reference (Vietnamese); section 7 is the LaTeX2e layer.
-* `docs/demo-user-api.tex` -- worked example of the LaTeX2e layer.
 * `docs/fastcalc-developer-reference.pdf` -- payload schemas, commands, keys, writing a driver.
 * `design/design-002_2026-11-17_architecture-blueprint-v2.md`, `plans/` -- design and execution plan.
 * `l3build check` runs the tests on pdfTeX, XeTeX and LuaTeX; `texlua scripts/gate.lua <k>` opens

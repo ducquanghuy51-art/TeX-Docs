@@ -1,6 +1,5 @@
 """QA settings of ProbCompute, read by the shared tools in ../tools/."""
 PREFIX = "fastprob"
-ALLOWED_PREFIXES = ("\\Prob",)
 
 _CORE = {
     "msg": set(),

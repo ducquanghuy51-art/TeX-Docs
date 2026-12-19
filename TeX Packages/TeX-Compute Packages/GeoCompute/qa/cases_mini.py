@@ -53,7 +53,4 @@ def cases():
             checks = []                      # the lines below only: it must compile without error or warning
         checks += [Check("@errors", 0, op="eq"), Check("@warnings", 0, op="eq")]
         out.append(Case("mini/" + p.stem, "examples/mini/" + p.name, checks, "mini"))
-    # the manual itself: slow (about a minute); reference-commands.tex is copied with it
-    out.append(Case("manual/fastgeo-manual", "manuals/fastgeo-manual.tex", [Check("@errors", 0, op="eq"), Check("@warnings", 0, op="eq")],
-                    "manual", passes=2, timeout=900, slow=True, files=("manuals/reference-commands.tex", "support/style-package.tex")))
     return out

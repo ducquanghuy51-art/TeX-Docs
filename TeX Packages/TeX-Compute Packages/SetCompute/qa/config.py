@@ -1,6 +1,5 @@
 """QA settings of SetCompute, read by the shared tools in ../tools/."""
 PREFIX = "fastset"
-ALLOWED_PREFIXES = ("\\Set", "\\Logic")
 
 _LAYERS = {
     "fastset-kernel": 0, "fastset-parser": 1, "fastset-store": 2, "fastset-real": 3,

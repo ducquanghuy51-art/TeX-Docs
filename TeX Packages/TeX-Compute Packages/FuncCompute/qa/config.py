@@ -1,6 +1,5 @@
 """QA settings of FuncCompute, read by the shared tools in ../tools/."""
 PREFIX = "fastcalc"
-ALLOWED_PREFIXES = ("\\Calc",)
 
 LINT = {"run": [["texlua", "scripts/lint-src.lua"]]}
 

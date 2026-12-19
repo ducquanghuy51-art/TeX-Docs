@@ -11,7 +11,7 @@
 
 2. **Cấu trúc & định tuyến tệp:**
    - Gốc gói chỉ gồm 5 tệp quản trị (`.gitignore`, `build.lua`, `CHANGELOG.md`, `LICENSE`, `README.md`) và `AGENTS.md` này (gói nằm trong monorepo `TeX Docs`, không phải submodule).
-   - Mã nguồn lõi đặt ở `src/`, tầng trình bày ở `drivers/`, kiểm thử `l3build` ở `testfiles/`, kiểm thử tự do ở `tests/`, ví dụ ở `examples/example-NN_YYYY-MM-DD_<mo-ta>/`, tham chiếu ở `api/`, hướng dẫn ở `manuals/`, script ở `scripts/`, phụ trợ ở `support/`, QA ở `qa/`, cổng kiểm tra ở `gate/`.
+   - Mã nguồn lõi đặt ở `src/`, tầng trình bày ở `drivers/`, kiểm thử `l3build` ở `testfiles/`, kiểm thử tự do ở `tests/`, script ở `scripts/`, phụ trợ ở `support/`, QA ở `qa/`, cổng kiểm tra ở `gate/`.
 
 3. **Các điều CẤM tuyệt đối:**
    - Không tạo thư mục/tệp ngoài chuẩn ở gốc gói; không đặt hai tệp chỉ khác hoa/thường trong cùng thư mục.
@@ -23,5 +23,5 @@
    - `python gate/check.py` → `exit 0`
    - Nếu có `qa/lint_dag.py`: `python qa/lint_dag.py` → `exit 0`
    - Nếu sửa mã nguồn/driver/testfile: `l3build check` → `All checks passed`
-   - Nếu sửa `.tex` trong `tests/` hoặc `examples/`: `python qa/qa.py`
+   - Nếu sửa `.tex` trong `tests/`: `python qa/qa.py`
    - Cập nhật `CHANGELOG.md` (`[Unreleased]`) và `README.md` liên quan.

@@ -11,6 +11,9 @@ and the 2.0 / 2.1 of the example names were never consistent; 2.2.0 is chosen be
 
 ## [Unreleased]
 
+### Removed
+- Removed `api/`, `manuals/` and `examples/`; the gate no longer checks them.
+
 ### Changed
 - The `table` option is now on by default, as in the other packages (it loads nothing extra).
 - Package dates are written `YYYY-MM-DD`; `\GeoVersionDate` returns that form.

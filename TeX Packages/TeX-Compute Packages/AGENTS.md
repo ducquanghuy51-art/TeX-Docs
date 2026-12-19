@@ -34,58 +34,46 @@ docs/
 
 - **Cấu trúc chuẩn một gói `<PkgName>Compute/`:**
   - Gốc gói: `.gitignore`, `build.lua`, `CHANGELOG.md`, `LICENSE`, `README.md` và `AGENTS.md`.
-  - Thư mục chuẩn: `src/`, `drivers/`, `tests/` (`bench/`, `visual/baseline/`), `testfiles/`, `qa/`, `examples/` (`common/`, `example-NN_YYYY-MM-DD_<mo-ta>/`), `api/`, `manuals/`, `design/`, `plans/`, `reviews/` (vị trí hiện tại; đích sau migration là `docs/{design,plans,reviews}/`, xem mục 2), `scripts/`, `support/`, `gate/`, `build/`.
+  - Thư mục chuẩn: `src/`, `drivers/`, `tests/` (`bench/`, `visual/baseline/`), `testfiles/`, `qa/`, `design/`, `plans/`, `reviews/` (vị trí hiện tại; đích sau migration là `docs/{design,plans,reviews}/`, xem mục 2), `scripts/`, `support/`, `gate/`, `build/`. `api/`, `manuals/`, `examples/` đã gỡ khỏi các gói; không tạo lại.
 - **Tên mã nguồn:** Chữ thường (`lowercase`), phân tách bằng `-` (`<pkg>.sty`, `<pkg>-<module>.code.tex`), không tạo hai tệp chỉ khác hoa/thường (Windows NTFS).
 - **Điều CẤM tuyệt đối:**
   1. Không thêm tệp/thư mục ngoài chuẩn ở gốc gói (`bench/`, `tools/`, `src-draw/`, `core/`, `module1/`, `evaluation/`, `attic/`).
   2. Không nạp tương đối `\file_input:n { src/... }`; phải nạp phẳng để `l3build` hoạt động độc lập.
   3. Không trộn mã trình bày (TikZ, `\textbf`, màu sắc, bảng biểu, đề thi) vào `src/` — phải đặt ở `drivers/`.
-  4. Không đặt `.sty`/`.code.tex`/`.log`/`.aux` vào `api/`.
-  5. Không commit artifacts biên dịch (`*.aux`, `*.log`, `*.out`, `*.toc`, `*.listing`, `texput.log`, `build/`, `__pycache__/`).
-  6. Không sửa trực tiếp tệp sinh tự động (`assemble.lua`, `gen-docs.lua`); phải sửa nguồn trong `src/` rồi chạy lại script.
-  7. Không tự tạo driver/test giả.
+  4. Không commit artifacts biên dịch (`*.aux`, `*.log`, `*.out`, `*.toc`, `*.listing`, `texput.log`, `build/`, `__pycache__/`).
+  5. Không sửa trực tiếp tệp sinh tự động (`assemble.lua`); phải sửa nguồn trong `src/` rồi chạy lại script.
+  6. Không tự tạo driver/test giả.
 - **Checklist kiểm chứng trước khi kết thúc công việc trên gói `<Pkg>`:**
   1. Kiểm tra cấu trúc & định tuyến tệp/tên tệp đúng chuẩn.
   2. Chạy `python <Pkg>/gate/check.py` → `exit 0`.
   3. Nếu có `qa/lint_dag.py`: chạy `python <Pkg>/qa/lint_dag.py` → `exit 0`.
   4. Nếu sửa mã nguồn/driver/testfile: chạy `l3build check` trong `<Pkg>/` → `All checks passed`.
-  5. Nếu thêm/sửa `.tex` trong `tests/` hoặc `examples/`: chạy `python <Pkg>/qa/qa.py` trên `pdflatex`, `xelatex`, `lualatex`.
-  6. Cập nhật `<Pkg>/CHANGELOG.md` (`[Unreleased]`), `<Pkg>/api/README.md`, `<Pkg>/examples/README.md` nếu liên quan.
+  5. Nếu thêm/sửa `.tex` trong `tests/`: chạy `python <Pkg>/qa/qa.py` trên `pdflatex`, `xelatex`, `lualatex`.
+  6. Cập nhật `<Pkg>/CHANGELOG.md` (`[Unreleased]`) và `<Pkg>/README.md` nếu liên quan.
 
-## 4. Quy chuẩn Ví dụ Thực tế (`examples/`)
-
-Quy chuẩn đầy đủ nằm tại `docs/design/design-014_2026-12-02_chuan-hoa-vi-du-thuc-te-va-quy-chuan-examples.md` (và quy tắc ràng buộc tại `.agents/rules/example-standards.md`). **Mọi ví dụ luôn phải nằm trong một thư mục con riêng** theo đúng quy tắc đặt tên `examples/example-NN_YYYY-MM-DD_<mo-ta-khong-dau>/` với tệp `.tex` và `.pdf` chính trùng tên thư mục (cấm đặt tệp rời trực tiếp ở `examples/`). Mọi ví dụ tạo mới phải ưu tiên bài toán thực tế (`Real-World Case Study`) hoặc SGK/đề thi chuẩn (`Exam / Textbook Problem`), ghi rõ nguồn gốc, và gồm đủ **6 thành phần bắt buộc**:
-
-1. **Khung Metadata bài toán** (tiêu đề, gói & lệnh trọng tâm, phân loại, nguồn gốc, engine QA).
-2. **Đề bài chuẩn** (đầy đủ giả thiết, điều kiện, đơn vị, ký hiệu chuẩn).
-3. **Kết quả trực quan & Lời giải tự động** (sinh trực tiếp từ gói qua `\*Val`/`\*Print`/`\*Get`; cấm hard-code kết quả).
-4. **Mã nguồn sử dụng gói** (dùng bộ tiền tố chuẩn `design-013`, khuyến nghị `tcblisting` / Single Source of Truth).
-5. **Bảng các gói phụ trợ & Mục đích sử dụng** (liệt kê mọi gói ngoài gói chính và vai trò tương ứng).
-6. **Đánh giá & Đề xuất tính năng mới cho gói** (điểm mạnh, điểm ma sát, đề xuất lệnh/khóa mới hoặc xác nhận chưa phát sinh đề xuất).
-
-## 5. Quy chuẩn API, Tiền tố, Cú pháp Lệnh & Hệ thống Theme (`design-012`, `013`, `015`, `016`)
+## 4. Quy chuẩn Tiền tố, Cú pháp Lệnh & Hệ thống Theme (`design-013`, `015`, `016`)
 
 Quy tắc chi tiết nằm tại `.agents/rules/api-syntax-and-theme-standards.md`. Mọi lệnh/khóa/driver mới hoặc chỉnh sửa trên 9 gói `*Compute` **bắt buộc** tuân thủ:
 
-1. **API (`design-012`) & Tiền tố (`design-013`):** Đủ 3 tệp `api/` (`README.md`, `*-user-api.md`, `*-developer-api.md`, khung `8+6`); lệnh công khai mới phải dùng đúng tiền tố chuẩn (`\Calc*`, `\Geo*`, `\Graph*`, `\LP*`, `\Prob*`, `\Seq*`/`\Fin*`, `\Set*`/`\Logic*`, `\Stat*`, `\Trig*`).
+1. **Tiền tố (`design-013`):** lệnh công khai mới phải dùng đúng tiền tố chuẩn (`\Calc*`, `\Geo*`, `\Graph*`, `\LP*`, `\Prob*`, `\Seq*`/`\Fin*`, `\Set*`/`\Logic*`, `\Stat*`, `\Trig*`).
 2. **Driver vẽ & Theme (`design-015`):** Nạp driver rời theo L1 (`[draw]`, `[nodraw]`, `[table]`, `[all]`) kèm guard báo lỗi; hỗ trợ đủ 4+1 theme chuẩn (`sgk-vietnam`, `cornell-pastel`, `handwriting-sketch`, `chalkboard-edu`, `class-sync`) với `\<Pfx>Theme[*]` và `\<Pfx>DefineTheme`.
 3. **Cú pháp lệnh & Khóa (`design-016`):**
    - Dùng cú pháp đơn thức `{ m O{} }`: `\<Pfx><Cmd>{<id>}[<keys>]` (**cấm** `[id=<id>, <keys>]` và **cấm** lặp `id=` trong `[...]`).
    - `\<Pfx>Val{<id>.<prop>}` dùng `\NewExpandableDocumentCommand { m }`; `\<Pfx>Get{<id>.<prop>}[into=\macro]`; `\<Pfx>Print{<id>.<prop>}[<opts>]`; `\<Pfx>Draw*{<id>}[<opts>]`.
    - **100% khóa `kebab-case`** (cấm `snake_case`/`camelCase`); **cấm tuyệt đối** argspec `g` và `{}`/`o` peek thủ công.
 
-## 6. Quy tắc Quản trị: Bắt buộc Ghi Chuẩn hóa vào Quy tắc
+## 5. Quy tắc Quản trị: Bắt buộc Ghi Chuẩn hóa vào Quy tắc
 
 - **Sau khi hoàn tất bất kỳ đợt chuẩn hóa nào (`design-NNN`), bắt buộc phải ghi rõ nội dung chuẩn hóa đó vào `AGENTS.md` và thư mục `.agents/rules/` ngay trong cùng đợt triển khai** để mọi lần thực hiện tiếp theo đều tự động tuân thủ nghiêm ngặt, không trôi lại chuẩn cũ.
 
-## 7. Quy chuẩn Kiểm thử Hồi quy `l3build` (`design-017`, `T-Full`)
+## 6. Quy chuẩn Kiểm thử Hồi quy `l3build` (`design-017`, `T-Full`)
 
 Quy tắc chi tiết nằm tại `.agents/rules/testing-standards.md` (và `docs/design/design-017_2026-12-02_chuan-hoa-kiem-thu-hoi-quy-l3build-t-full.md`). Mọi gói `*Compute` **bắt buộc** duy trì:
 
 1. **Độ phủ ≥ 85% lệnh công khai** trong `testfiles/*.lvt`, đặt tên `<pkg>-NNN-<mo-ta>.lvt`, gồm đủ 2 bài kiểm thử hợp đồng `<pkg>-900-contract-syntax-theme.lvt` (tiền tố `design-013`, cú pháp `{ m O{} }` `design-016`, `4+1` theme `design-015`) và `<pkg>-901-nodraw-guard.lvt` (guard `[nodraw]`).
 2. **Tệp `.lvt`/`.tlg` thuần ASCII, tương thích 3 engine (`pdftex`, `xetex`, `luatex`):** không đặt `\ExplSyntaxOn`/`\makeatletter` trong `\TEST{...}{...}`, bọc đầu ra TikZ/bảng biểu trong `\OMIT \hfuzz=\maxdimen \hbadness=10000 ... \par \TIMO`, và chỉ ghi giá trị xác định dạng ASCII qua `\TYPE{...}`.
 
-## 8. Quy chuẩn Giao diện, Phân nhóm & Hiển thị trên `TeXAtlas`
+## 7. Quy chuẩn Giao diện, Phân nhóm & Hiển thị trên `TeXAtlas`
 
 Quy chuẩn chi tiết nằm tại `.agents/rules/texatlas-and-compute-sync-standards.md`. Mọi thư viện `*Compute` hiện tại và sau này khi đồng bộ lên `TeXAtlas` **bắt buộc** tuân thủ:
 

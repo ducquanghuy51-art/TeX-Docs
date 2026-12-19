@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Removed
+- Removed `api/`, `manuals/` and `examples/`; the gate no longer checks them.
+
 ### Changed
 - The `table` option is now on by default, as in the other packages (it loads nothing extra).
 - Package dates are written `YYYY-MM-DD`.

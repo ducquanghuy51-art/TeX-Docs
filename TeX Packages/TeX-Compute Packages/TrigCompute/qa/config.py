@@ -1,6 +1,5 @@
 """QA settings of TrigCompute, read by the shared tools in ../tools/."""
 PREFIX = "fasttrig"
-ALLOWED_PREFIXES = ("\\Trig",)
 
 _BASE = {"fasttrig-kernel", "fasttrig-parser", "fasttrig-store"}
 _ANGLE = _BASE | {"fasttrig-angle"}

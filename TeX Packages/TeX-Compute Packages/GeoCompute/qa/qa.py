@@ -235,10 +235,9 @@ def cmd_run(args):
         if tbl.returncode != 0:
             assembly_bad = True
             print("LINT ERROR: the surd table is out of date (run: python scripts/gen_surd_table.py --write, then texlua scripts/assemble.lua)")
-    # static checks of phase 9: the mini examples carry the values of the independent oracle, the generated reference part
-    # of the manual is current, every command is documented and tested
+    # static checks of phase 9: the mini examples carry the values of the independent oracle and every
+    # command is tested
     for script, arg, what in ((QA_DIR / "mini_oracle.py", "--check", "expected values of the mini examples"),
-                              (ROOT / "scripts" / "make_reference.py", "--check", "reference-commands.tex"),
                               (ROOT / "scripts" / "coverage.py", "--check", "command coverage"),
                               (QA_DIR / "imo_prose_check.py", "--check", "numbers typed in the IMO examples")):
         if script.exists() and sty == (ROOT / "src" / "fastgeo.sty").resolve():

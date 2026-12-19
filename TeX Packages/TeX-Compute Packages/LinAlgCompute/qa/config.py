@@ -1,6 +1,5 @@
 """QA settings of LinAlgCompute, read by the shared tools in ../tools/."""
 PREFIX = "fastlinalg"
-ALLOWED_PREFIXES = ("\\LinAlg", "\\LP")
 
 _LAYERS = {
     "msg": 0, "kernel-bigint": 0, "kernel-rat": 0,

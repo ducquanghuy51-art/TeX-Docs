@@ -46,10 +46,6 @@ local doc = root .. "/doc/latex/fastcalc"
 local src = root .. "/source/latex/fastcalc"
 copydir("src", tex, function(e) return ext(e) == "sty" or ext(e) == "lua" end)
 copydir("drivers", tex, function(e) return ext(e) == "sty" end)
--- documentation: regenerate the reference first
-os.execute("texlua scripts/gen-docs.lua")
-os.execute('cd manuals && pdflatex -interaction=nonstopmode fastcalc-developer-reference.tex >nul && pdflatex -interaction=nonstopmode fastcalc-developer-reference.tex >nul')
-copydir("manuals", doc, function(e) return ext(e) == "tex" or ext(e) == "pdf" or ext(e) == "md" end)
 copydir("tests/bench", doc .. "/bench", function(e) return ext(e) == "tex" end)
 copydir("scripts", src .. "/scripts")
 copydir("testfiles", src .. "/testfiles")

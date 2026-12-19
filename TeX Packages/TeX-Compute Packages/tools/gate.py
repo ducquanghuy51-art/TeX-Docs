@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate check: verify required root files, core directories, api/ integrity and conventions before release."""
+"""Gate check: verify required root files, core directories and conventions before release."""
 import subprocess
 import sys
 from pathlib import Path
@@ -8,7 +8,7 @@ from common import parser
 
 TOOLS = Path(__file__).resolve().parent
 REQUIRED_FILES = ("build.lua", "README.md", "CHANGELOG.md", "LICENSE", ".gitignore")
-REQUIRED_DIRS = ("tests", "qa", "examples", "plans")
+REQUIRED_DIRS = ("tests", "qa", "plans")
 
 
 def main() -> int:
@@ -28,7 +28,7 @@ def main() -> int:
             print("MISSING DIRS:", ", ".join(missing_dirs))
         return 1
 
-    for tool in ("check_api.py", "check_conventions.py"):
+    for tool in ("check_conventions.py",):
         res = subprocess.run([sys.executable, str(TOOLS / tool), "--package", str(root)])
         if res.returncode != 0:
             return res.returncode

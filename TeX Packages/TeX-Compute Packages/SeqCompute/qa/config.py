@@ -1,6 +1,5 @@
 """QA settings of SeqCompute, read by the shared tools in ../tools/."""
 PREFIX = "fastseq"
-ALLOWED_PREFIXES = ("\\Seq", "\\Fin")
 
 _LAYERS = {
     "fastseq-kernel": 0, "fastseq-parser": 1, "fastseq-store": 2, "fastseq-sum": 3,

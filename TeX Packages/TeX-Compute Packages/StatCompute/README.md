@@ -18,13 +18,8 @@ Gói tuân theo cấu trúc chuẩn của bộ `*Compute`; xem
 
 ### Quy ước đặt tên tài liệu mới
 
-* Các tài liệu mới trong `plans/`, `manuals/`, `reviews/`, `design/` dùng định dạng chuẩn với dấu gạch ngang: `<loại>-<NNN>_<YYYY-MM-DD>_<mo-ta-ngan>.md` (ví dụ: `plan-010_2026-11-28_ke-hoach-moi.md`).
+* Các tài liệu mới trong `plans/`, `reviews/`, `design/` dùng định dạng chuẩn với dấu gạch ngang: `<loại>-<NNN>_<YYYY-MM-DD>_<mo-ta-ngan>.md` (ví dụ: `plan-010_2026-11-28_ke-hoach-moi.md`).
 * Các tệp cũ dùng dấu gạch dưới (`_`) được giữ nguyên để không làm gãy liên kết nội bộ.
-
-## Tài liệu & Tham chiếu API
-
-* Chỉ mục API: [api/README.md](./api/README.md)
-* Tài liệu chính: [api/faststats-user-api.md](./api/faststats-user-api.md) — Tài liệu đặc tả API hợp nhất `faststats`.
 
 ## Giấy phép
 
