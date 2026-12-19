@@ -8,6 +8,7 @@
     \TYPE { solutions = \seq_count:N \g_tsbook_solutions_seq }
     \TYPE { answers = \seq_count:N \g_tsbook_answers_seq }
   }
+\cs_new_protected:Npn \showitem { \TYPE { item = \int_use:N \g_tsbook_item_int } }
 \ExplSyntaxOff
 \TEST{postponed}{%
   \BookChapter{A}
@@ -29,4 +30,11 @@
     \TYPE { total = \fp_use:N \g_tsbook_score_fp }
   }
 \ExplSyntaxOff
+\TEST{links-between-problem-and-solution}{%
+  \begin{BookProblem}[topic={t}, level=1]p\end{BookProblem}
+  \begin{BookSolution}a\end{BookSolution}
+  \begin{BookSolution}b\end{BookSolution}
+  \BookPrintSolutions
+  \showitem
+}
 \END

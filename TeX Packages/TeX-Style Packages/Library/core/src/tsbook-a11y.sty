@@ -62,7 +62,7 @@
         \tsbook_contrast:nnN {#1} { tcCanvas } \l_tsbook_contrast_fp
         \fp_compare:nNnT \l_tsbook_contrast_fp < { 4.5 }
           {
-            \msg_warning:nnnne { tsbook/a11y } { contrast } {#1} { tcCanvas }
+            \msg_warning:nneee { tsbook/a11y } { contrast } {#1} { tcCanvas }
               { \fp_use:N \l_tsbook_contrast_fp }
           }
       }

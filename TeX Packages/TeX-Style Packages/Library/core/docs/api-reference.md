@@ -52,7 +52,7 @@ Mọi mục dưới đây có từ phiên bản 1.0.0. Khóa lạ và giá trị
 | `BookExercise` | `title`, `lead` | chứa các câu hỏi |
 | `\BookQuestion[keys]{..}` | `score`, `answer` | `\label` sau lệnh trỏ tới câu |
 | `\BookSubquestion[keys]{..}` | `score`, `answer` | a), b), … |
-| `BookProblem` | `title`, `score`, `answer` | |
+| `BookProblem` | `title`, `score`, `answer`, `topic`, `level` (số sao), `source` | `topic` cũng vào chỉ mục |
 | `\BookAnswer{..}` | | ghi đáp án cho mục hiện tại |
 | `\BookPrintSolutions` | | in rồi xóa lời giải đã dồn |
 | `\BookPrintAnswers` | | in rồi xóa đáp án; không in khi `solutions=hide` |
@@ -106,3 +106,6 @@ Mọi mục dưới đây có từ phiên bản 1.0.0. Khóa lạ và giá trị
 | `\tsbook_feature_type:nn {loại} {tên nhãn}` | Thêm loại `BookFeature` |
 | `\tcbset{tsbook/<vai>/.style=...}` | Đổi dáng hộp |
 | `\BookCheckComplete` | Báo thành phần chưa có phần vẽ |
+| `\l_tsbook_ref_tl` | Số chạy của bài hoặc ví dụ, và của lời giải dồn cuối thuộc về nó |
+| `\tsbook_page_ref:n {tên}` | Trang của `item.<số>`, `solution.<số>`, `hint.<số>`, `markscheme.<số>` |
+| `\tsbook_problem_meta:` | Dòng chủ đề, nguồn, độ khó của bài |

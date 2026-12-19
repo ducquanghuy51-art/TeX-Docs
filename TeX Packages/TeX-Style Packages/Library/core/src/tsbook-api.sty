@@ -30,12 +30,17 @@
 \clist_map_inline:nn
   {
     title , short , number , intro , summary , image , subtitle , author , year , lead ,
-    body , extra , file , caption , label , alt , width , answer , score , duration , code
+    body , extra , file , caption , label , alt , width , answer , score , duration , code ,
+    topic , source , ref
   }
   { \tl_new:c { l_tsbook_ #1 _tl } }
 \str_new:N \l_tsbook_kind_str
 \str_new:N \l_tsbook_type_str
 \int_new:N \l_tsbook_columns_int
+\int_new:N \l_tsbook_level_int
+%% Running number of the problems and examples; ties them to their deferred solutions.
+\int_new:N \g_tsbook_item_int
+\seq_new:N \g__tsbook_labels_seq
 \int_new:N \l_tsbook_lines_int
 \fp_new:N \l_tsbook_ratio_fp
 \bool_new:N \l_tsbook_qr_bool
@@ -110,6 +115,9 @@
     score    .tl_set:N = \l_tsbook_score_tl ,
     duration .tl_set:N = \l_tsbook_duration_tl ,
     code     .tl_set:N = \l_tsbook_code_tl ,
+    topic    .tl_set:N = \l_tsbook_topic_tl ,
+    source   .tl_set:N = \l_tsbook_source_tl ,
+    level    .int_set:N = \l_tsbook_level_int ,
     type     .str_set:N = \l_tsbook_type_str ,
     columns  .int_set:N = \l_tsbook_columns_int ,
     lines    .int_set:N = \l_tsbook_lines_int ,
@@ -133,7 +141,7 @@
     \clist_map_inline:nn
       {
         title , short , number , intro , summary , image , lead , body , extra , file ,
-        caption , label , alt , width , answer , score , duration , code
+        caption , label , alt , width , answer , score , duration , code , topic , source , ref
       }
       { \tl_clear:c { l_tsbook_ ##1 _tl } }
     \tl_set_eq:NN \l_tsbook_subtitle_tl \g_tsbook_subtitle_tl
@@ -142,6 +150,7 @@
     \str_clear:N \l_tsbook_kind_str
     \str_clear:N \l_tsbook_type_str
     \int_zero:N \l_tsbook_columns_int
+    \int_zero:N \l_tsbook_level_int
     \int_zero:N \l_tsbook_lines_int
     \fp_set:Nn \l_tsbook_ratio_fp { 0.5 }
     \bool_set_false:N \l_tsbook_qr_bool
@@ -223,21 +232,35 @@
           {
             \seq_gput_right:Ne \g_tsbook_solutions_seq
               {
-                \exp_not:N \__tsbook_deferred:nnnn {#1} { \exp_not:V \g_tsbook_context_tl }
-                  { \exp_not:n {#2} } { \exp_not:n {#3} }
+                \exp_not:N \__tsbook_deferred:nnnnn {#1} { \exp_not:V \g_tsbook_context_tl }
+                  { \int_use:N \g_tsbook_item_int } { \exp_not:n {#2} } { \exp_not:n {#3} }
               }
           }
         { hide } { }
       }
   }
-\cs_new_protected:Npn \__tsbook_deferred:nnnn #1#2#3#4
+\cs_new_protected:Npn \__tsbook_deferred:nnnnn #1#2#3#4#5
   {
     \group_begin:
-      \__tsbook_reset:n {#3}
+      \__tsbook_reset:n {#4}
       \tl_set:Nn \l_tsbook_extra_tl {#2}
-      \tsbook_use:n { #1/begin } #4 \tsbook_use:n { #1/end }
+      \tl_set:Nn \l_tsbook_ref_tl {#3}
+      \tsbook_use:n { #1/begin }
+      %% a second solution of the same item keeps the first page label
+      \seq_if_in:NnF \g__tsbook_labels_seq { #1. #3 }
+        {
+          \seq_gput_right:Nn \g__tsbook_labels_seq { #1. #3 }
+          \tsbook_page_label:e { #1. #3 }
+        }
+      #5 \tsbook_use:n { #1/end }
     \group_end:
   }
+
+%% Page labels of items and of their postponed solutions. ----------------------------
+\cs_new_protected:Npn \tsbook_page_label:n #1 { \label { tsbook. #1 } }
+\cs_generate_variant:Nn \tsbook_page_label:n { e }
+%% #1 is a name given to \tsbook_page_label:n, e.g. item.3 or solution.3
+\cs_new:Npn \tsbook_page_ref:n #1 { \pageref { tsbook. #1 } }
 
 %% Document side ------------------------------------------------------------------
 \NewDocumentCommand \BookSetup { m } { \keys_set:nn { tsbook / setup } {#1} }
@@ -254,12 +277,10 @@
 
 \__tsbook_new_env:nn { BookObjectives } { objectives }
 \__tsbook_new_env:nn { BookConcept }    { concept }
-\__tsbook_new_env:nn { BookExample }    { example }
 \__tsbook_new_env:nn { BookSummary }    { summary }
 \__tsbook_new_env:nn { BookTheorem }    { theorem }
 \__tsbook_new_env:nn { BookProof }      { proof }
 \__tsbook_new_env:nn { BookStrategy }   { strategy }
-\__tsbook_new_env:nn { BookProblem }    { problem }
 \__tsbook_new_env:nn { BookExercise }   { exercise }
 \__tsbook_new_env:nn { BookEssay }      { essay }
 \__tsbook_new_env:nn { BookExam }       { exam }
@@ -268,6 +289,25 @@
 \__tsbook_new_env:nn { BookChecklist }  { checklist }
 \__tsbook_new_env:nn { BookFormula }    { formula }
 \__tsbook_new_env:nn { BookCueLayout }  { cuelayout }
+
+%% Numbered items: \l_tsbook_ref_tl names them, and a topic goes into the index.
+\cs_new_protected:Npn \__tsbook_item:
+  {
+    \int_gincr:N \g_tsbook_item_int
+    \tl_set:Ne \l_tsbook_ref_tl { \int_use:N \g_tsbook_item_int }
+  }
+\NewDocumentEnvironment { BookExample } { O{} }
+  { \__tsbook_reset:n {#1} \__tsbook_item: \tsbook_use:n { example/begin } }
+  { \tsbook_use:n { example/end } }
+\NewDocumentEnvironment { BookProblem } { O{} }
+  {
+    \__tsbook_reset:n {#1}
+    \__tsbook_item:
+    \tsbook_use:n { problem/begin }
+    \tsbook_page_label:e { item. \l_tsbook_ref_tl }
+    \tl_if_empty:NF \l_tsbook_topic_tl { \exp_args:NV \index \l_tsbook_topic_tl }
+  }
+  { \tsbook_use:n { problem/end } }
 
 %% These three take their body as an argument: it may be printed later or never.
 \NewDocumentEnvironment { BookSolution } { O{} +b }

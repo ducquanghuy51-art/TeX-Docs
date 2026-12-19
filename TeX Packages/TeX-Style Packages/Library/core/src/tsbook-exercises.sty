@@ -142,6 +142,29 @@
     \end { enumerate }
   }
 
+%% Topic, difficulty (stars) and source of a problem, on one line when any is given.
+\cs_new_protected:Npn \tsbook_problem_meta:
+  {
+    \bool_lazy_all:nF
+      {
+        { \tl_if_empty_p:N \l_tsbook_topic_tl }
+        { \tl_if_empty_p:N \l_tsbook_source_tl }
+        { \int_compare_p:nNn \l_tsbook_level_int = 0 }
+      }
+      {
+        \noindent
+        { \small \sffamily \color { tcMuted }
+          \l_tsbook_topic_tl
+          \tl_if_empty:NF \l_tsbook_source_tl { \quad \textit { \l_tsbook_source_tl } }
+          \int_compare:nNnT \l_tsbook_level_int > 0
+            {
+              \quad \color { tcAccent }
+              \prg_replicate:nn { \l_tsbook_level_int } { \ensuremath { \star } }
+            }
+        }
+        \par
+      }
+  }
 \tsbook_implement:nn { problem/begin }
   {
     \refstepcounter { tsbookproblem }
@@ -155,6 +178,7 @@
           [ \l_tsbook_score_tl \c_space_tl \tsbook_label:n { point } ] }
         \par
       }
+    \tsbook_problem_meta:
     \tsbook_record_answer:V \l_tsbook_answer_tl
   }
 \tsbook_implement:nn { problem/end } { \tsbook_box_end: }
