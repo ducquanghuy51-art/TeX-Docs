@@ -218,7 +218,9 @@ Thành phần chỉ một thiết kế cần vẫn nên đưa vào tầng mở r
 | API-5 | Đổi tên hoặc gỡ lệnh: tăng major, ghi `CHANGELOG.md`, sửa mọi ví dụ trong repo cùng commit. Không giữ tên cũ. |
 | API-6 | Mỗi lệnh công khai có: chữ ký, khóa, mặc định, ví dụ, phiên bản xuất hiện. |
 
-Môi trường chuẩn dùng cặp `begin`/`end`, không nhận thân làm đối số.
+Môi trường chuẩn dùng cặp `begin`/`end`, không nhận thân làm đối số. Ngoại lệ: `BookSolution`, `BookHint`, `BookMarkScheme` nhận thân, vì nội dung có thể được in sau hoặc bỏ.
+
+Bảng trên là phần cốt lõi; toàn bộ giao diện 1.0.0 ở [api-reference của lõi](../../TeX%20Packages/TeX-Style%20Packages/Library/core/docs/api-reference.md). Lớp còn có tùy chọn `compute` để nạp gói `*Compute`.
 
 ### 8.3 Tùy chọn lớp
 
