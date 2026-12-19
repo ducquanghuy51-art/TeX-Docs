@@ -1,12 +1,12 @@
 # Thư viện `TeX-Style` mới
 
 Đang được xây theo [TSS 2.0](../../../docs/guides/tex-style-standard-guide.md) và [plan-002](../../../docs/plans/plan-002_tex-style-standardization.md).
-Đã có lõi `core/` (`tsbook` 1.0.0, chưa chốt API cho tới sau P3), bốn style (`plain`, `math-topics`, `olympiad-contest`, `cornell`) và `template/`.
+Đã có lõi `core/` (`tsbook` 1.0.0, chưa chốt API cho tới sau P3), đủ 14 style, `plain` và `template/`. Chưa thiết kế nào được duyệt bằng mắt.
 
 | Thư mục | Nội dung | Trong Git |
 | :--- | :--- | :---: |
 | `core/` | Lớp `tsbook` và các mô-đun ([hướng dẫn](core/docs/user-guide.md)) | Có |
-| `styles/<tên>/` | Mỗi thiết kế một dự án; mới có `plain` và ba style thí điểm | Có |
+| `styles/<tên>/` | Mỗi thiết kế một dự án; 14 style và `plain` | Có |
 | `template/` | Khung style mới | Có |
 | `styles/<tên>/design/` | Đặc tả thiết kế chuyển từ thư viện cũ | Có |
 | `reference/<tên>/` | Ảnh từng trang của thư viện cũ, tạo bằng `node scripts/style-reference.mjs` | Không |
