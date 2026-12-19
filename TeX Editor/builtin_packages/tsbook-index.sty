@@ -27,7 +27,10 @@
               { \sort_return_swapped: } { \sort_return_same: }
           }
         \section* { \tsbook_label:n { glossary } }
-        \begin { description } [ nosep , style = nextline ]
+        %% enumitem keys are unknown to the lists of a tagged PDF (\DocumentMetadata).
+        \IfDocumentMetadataTF
+          { \begin { description } }
+          { \begin { description } [ nosep , style = nextline ] }
           \seq_map_inline:Nn \g__tsbook_terms_seq
             { \item [ ##1 ] \prop_item:Nn \g__tsbook_terms_prop {##1} }
         \end { description }

@@ -19,3 +19,9 @@ Không trích được tự động (màu khai bằng cơ chế riêng); lấy t
 ## 4. Tệp phông được gọi
 
 Không gọi phông theo tên tệp.
+
+## Bản in (TYP-5)
+
+- Bật bằng tùy chọn lớp `mode=print`. Lõi nới mỗi cạnh giấy một khoảng bleed 3 mm (token `page/bleed`), vẽ dấu cắt và ghi `TrimBox`.
+- Vùng an toàn: chữ và cột lề nằm trong lề do token `page/inner`, `page/outer`, `page/top`, `page/bottom` quy định, tính từ đường cắt. Nền tràn lề phải kéo ra hết bleed.
+- Hệ màu: RGB. Chưa chuyển CMYK; nhà in chuyển đổi nếu cần. `color=gray` cho bản đen trắng.

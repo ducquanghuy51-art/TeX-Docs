@@ -39,6 +39,10 @@
     \bool_if:NT \g_tsbook_draft_bool { \geometry { showframe } }
   }
 \__tsbook_geometry:
+%% No single line of a paragraph alone at the foot or the head of a page (TYP-2).
+\int_gset:Nn \tex_widowpenalty:D { 10000 }
+\int_gset:Nn \tex_clubpenalty:D { 10000 }
+\int_gset:Nn \tex_displaywidowpenalty:D { 10000 }
 \AddToHook { begindocument/before } { \__tsbook_geometry: }
 
 %% Print mode: trim marks inside the bleed and a TrimBox for the printer.

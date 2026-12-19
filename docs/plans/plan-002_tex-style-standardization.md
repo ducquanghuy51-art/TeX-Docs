@@ -216,7 +216,7 @@ Xóa `Old/` vẫn khôi phục được phần đã commit qua tag `style-legacy
 - [x] P3 Thí điểm (01–04): đã duyệt bằng mắt 2026-12-19 ([review-007](../reviews/review-007_style-p3.md))
 - [x] P4 Mười một style (01–11): đã duyệt bằng mắt 2026-12-19 ([review-008](../reviews/review-008_style-p4.md))
 - [x] P5 Chuyển đổi (01–07): xong; chưa thử biên dịch demo bằng thao tác trong giao diện ([review-009](../reviews/review-009_style-p5.md))
-- [ ] P6 Xuất bản (01–06)
+- [ ] P6 Xuất bản (01–06): 02, 03 đã kiểm; 04 còn CNT-1 và rà quyền; 01, 05 chờ chọn style; 06 đã đo ([review-011](../reviews/review-011_style-p6.md))
 
 Phụ thuộc: P0 → P2; P1 → P2; P2 → P3 → P4 → P5 → P6. P1 làm song song được với P0-03 đến P0-05.
 

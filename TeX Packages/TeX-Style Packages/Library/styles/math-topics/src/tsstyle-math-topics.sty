@@ -106,7 +106,8 @@
     \cleardoublepage
     \refstepcounter { part }
     \__tsmt_topic_colour:
-    \addcontentsline { toc } { part } { \thepart \quad \l_tsbook_short_tl }
+    \addcontentsline { toc } { part }
+      { \thepart \texorpdfstring { \quad } { ~ } \l_tsbook_short_tl }
     \thispagestyle { plain }
     \tsmtCard
     \newpage

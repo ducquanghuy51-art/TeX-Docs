@@ -30,3 +30,9 @@ Các tệp này dùng tên lệnh, đường dẫn và tên phông của thư vi
 - `STIXTwoMath-Regular.otf`
 - `texgyretermes-math.otf`
 - `texgyretermes-regular.otf`
+
+## Bản in (TYP-5)
+
+- Bật bằng tùy chọn lớp `mode=print`. Lõi nới mỗi cạnh giấy một khoảng bleed 3 mm (token `page/bleed`), vẽ dấu cắt và ghi `TrimBox`.
+- Vùng an toàn: chữ và cột lề nằm trong lề do token `page/inner`, `page/outer`, `page/top`, `page/bottom` quy định, tính từ đường cắt. Nền tràn lề phải kéo ra hết bleed.
+- Hệ màu: RGB. Chưa chuyển CMYK; nhà in chuyển đổi nếu cần. `color=gray` cho bản đen trắng.

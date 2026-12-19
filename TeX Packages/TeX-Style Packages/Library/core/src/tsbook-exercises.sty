@@ -90,7 +90,10 @@
         \str_if_eq:VnF \g_tsbook_solutions_str { hide }
           {
             \section* { \tsbook_label:n { answers } }
-            \begin { description } [ nosep , style = nextline ]
+            %% enumitem keys are unknown to the lists of a tagged PDF (\DocumentMetadata).
+            \IfDocumentMetadataTF
+              { \begin { description } }
+              { \begin { description } [ nosep , style = nextline ] }
               \seq_map_inline:Nn \g_tsbook_answers_seq { \__tsbook_answer_item:nn ##1 }
             \end { description }
           }
