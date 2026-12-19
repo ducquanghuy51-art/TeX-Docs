@@ -12,7 +12,7 @@ use fasttex_diagnostics::{DiagnosticReport, LogParser};
 use fasttex_synctex::SyncIndex;
 
 use crate::block_scanner::BlockScanner;
-use crate::engine::TeXEngine;
+use crate::engine::{required_engine, TeXEngine};
 use crate::error::DaemonError;
 use crate::preamble::{split_document, PreambleCache};
 use crate::process::{run_tex, PASS_TIMEOUT};
@@ -55,6 +55,16 @@ impl TeXLiveRunner {
             .and_then(|s| s.to_str())
             .unwrap_or("document");
 
+        // A class that needs one engine overrides the chosen one. Its preamble loads fonts and Lua
+        // code, which LuaLaTeX cannot dump into a format, so no `.fmt` is tried.
+        let required = required_engine(&source_content);
+        let mut options = options.clone();
+        if let Some(engine) = required {
+            options.engine = engine;
+        }
+        let options = &options;
+        let dump = required.is_none() && options.engine.supports_format_dump();
+
         match options.mode {
             CompilationMode::Focus { cursor_line } => {
                 self.compile_focus_internal(
@@ -62,12 +72,13 @@ impl TeXLiveRunner {
                     &source_content,
                     cursor_line,
                     options,
+                    dump,
                     start_time,
                 )
                 .await
             }
             CompilationMode::Full => {
-                self.compile_full_internal(source_path, &source_content, jobname, options, start_time)
+                self.compile_full_internal(source_path, &source_content, jobname, options, dump, start_time)
                     .await
             }
             CompilationMode::Standard => {
@@ -84,6 +95,7 @@ impl TeXLiveRunner {
         content: &str,
         cursor_line: usize,
         options: &CompileOptions,
+        dump: bool,
         start_time: Instant,
     ) -> Result<CompileResult, DaemonError> {
         let active_block = BlockScanner::scan_active_block(content, cursor_line);
@@ -92,7 +104,7 @@ impl TeXLiveRunner {
         let split = split_document(content, options.engine);
 
         // Precompile or fetch format dump for preamble
-        let fmt_path = if options.engine.supports_format_dump() {
+        let fmt_path = if dump {
             match self
                 .preamble_cache
                 .get_or_dump_fmt(
@@ -160,11 +172,12 @@ impl TeXLiveRunner {
         content: &str,
         jobname: &str,
         options: &CompileOptions,
+        dump: bool,
         start_time: Instant,
     ) -> Result<CompileResult, DaemonError> {
         let split = split_document(content, options.engine);
 
-        let fmt_path = if options.engine.supports_format_dump() {
+        let fmt_path = if dump {
             match self
                 .preamble_cache
                 .get_or_dump_fmt(
@@ -357,7 +370,11 @@ impl TeXLiveRunner {
         let texinputs = self.shadow.texinputs();
 
         let mut cmd = Command::new(binary);
-        cmd.args(&args).current_dir(&self.shadow.shadow_dir).env("TEXINPUTS", &texinputs);
+        // LuaLaTeX finds a package's Lua modules through LUAINPUTS, not TEXINPUTS.
+        cmd.args(&args)
+            .current_dir(&self.shadow.shadow_dir)
+            .env("TEXINPUTS", &texinputs)
+            .env("LUAINPUTS", &texinputs);
 
         let output = run_tex(cmd, engine, PASS_TIMEOUT).await?;
         let stdout_str = String::from_utf8_lossy(&output.stdout).to_string();

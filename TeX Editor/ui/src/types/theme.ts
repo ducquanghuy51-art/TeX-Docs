@@ -12,7 +12,7 @@ export interface DocumentStyleOption {
   fontName: string;
   description: string;
   features: string[];
-  documentClass: 'report' | 'article' | 'book';
+  documentClass: 'report' | 'article' | 'book' | 'tsbook';
   classOptions: string;
   themeStyleParam: string;
   customPackageName?: string;

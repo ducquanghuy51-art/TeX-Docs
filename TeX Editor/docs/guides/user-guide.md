@@ -85,7 +85,7 @@ cargo run -p fasttex-cli -- watch tests/sample/document.tex
   - **Focus**: Chỉ cắt riêng môi trường (`\begin{...} ... \end{...}`) hoặc đoạn văn bản ngay tại con trỏ để xem trước tức thì.
 - **Chọn TeX Engine**: Hỗ trợ chuyển đổi giữa `pdflatex`, `xelatex`, `lualatex` và `latexmk` ngay trên thanh TopBar hoặc Command Palette.
 - **Mẫu dự án & Document Styles**: Tích hợp sẵn 18 dự án mẫu trong `demos/` và bộ style theo nhóm (`book`, `paper`, `business`, `education`) qua hộp thoại **Document Style** và **Workspace**.
-- **Library Manager (`Ctrl/Cmd + L`)**: Xem, chỉnh sửa và quản lý các gói `.sty` tích hợp (`fastcolors.sty`, `fastspacing.sty`, `fasttypography.sty`, `fasttheme*.sty`, `olympiadbook.sty`, `audino.sty`) cũng như gói người dùng lưu tại `~/.fasttex/packages`.
+- **Library Manager (`Ctrl/Cmd + L`)**: Xem, chỉnh sửa và quản lý các gói `.sty` tích hợp (`fastcolors.sty`, `fastspacing.sty`, `fasttypography.sty`, `fasttheme*.sty`, `audino.sty`, lớp `tsbook` cùng `tsstyle-olympiad-contest.sty`) cũng như gói người dùng lưu tại `~/.fasttex/packages`.
 - **SyncTeX 2 chiều & Diagnostics**: Nhấp từ mã nguồn sang vị trí tương ứng trên PDF (Forward Search) hoặc ngược lại (Inverse Search), kèm bảng phân tích lỗi/cảnh báo chi tiết từ log TeX.
 
 ---

@@ -1,6 +1,6 @@
 import { useCallback, type Dispatch, type SetStateAction } from 'react';
 import { COMPONENT_TEMPLATES, nextComponentPath, type ComponentTemplateId } from '../data/componentTemplates';
-import { styleLineRegex, styleUsepackageLine } from '../data/styleLine';
+import { applyStyle } from '../data/styleLine';
 import { notify } from '../services/feedback';
 import { IpcService } from '../services/ipc';
 import {
@@ -261,17 +261,7 @@ export function useProjectFiles({
         setEngine(style.requiredEngine);
       }
 
-      const pkgLine = styleUsepackageLine(style);
-      const existing = styleLineRegex(style, 'g');
-      const support = style.customPackageName ? '' : '\\usepackage{fastcolors}\n\\usepackage{fasttypography}\n';
-      let updatedMaster: string;
-      if (existing.test(master)) {
-        updatedMaster = master.replace(styleLineRegex(style, 'g'), pkgLine);
-      } else if (master.includes('\\begin{document}')) {
-        updatedMaster = master.replace('\\begin{document}', `${support}${pkgLine}\n\n\\begin{document}`);
-      } else {
-        updatedMaster = `${support}${pkgLine}\n${master}`;
-      }
+      const updatedMaster = applyStyle(master, style);
 
       setFiles((prev) => ({
         ...prev,

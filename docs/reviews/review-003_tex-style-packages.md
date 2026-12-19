@@ -1,5 +1,7 @@
 # Review 003: Cấu trúc và mức đồng bộ của `TeX-Style Packages`
 
+> **Trạng thái: đã đóng (2026-12-19).** Thư viện mới `Library/` thay 14 dự án được rà soát ở đây ([review-008](review-008_style-p4.md)).
+
 > Ngày: 2026-12-19. Phạm vi: 14 dự án `book-01` → `book-14` trong `TeX Packages/TeX-Style Packages/Book/`.
 > **Về tên gọi:** yêu cầu ghi "TeX-Interface Packages", repo không có thư mục này. Báo cáo hiểu đó là `TeX-Style Packages` (nhóm gói giao diện, trình bày). Nhóm Compute xem [review-002](review-002_tex-compute-packages.md).
 > Phương pháp: **phân tích tĩnh** (liệt kê tệp, đọc mã, đếm theo mẫu). **Chưa biên dịch, chưa chạy test hay công cụ kiểm tra Python.**

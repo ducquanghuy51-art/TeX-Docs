@@ -152,3 +152,17 @@ test('style-ci builds from the clean install; visual baseline detects a change',
   const broken = await styleCi({ library: dir, out, only: ['demo'] });
   assert.ok(broken.results.every((r) => r.problems.length > 0));
 });
+
+// The editor ships copies of the class (scripts/sync-packages.mjs --sync-builtin); they must not drift.
+test('editor builtin_packages mirrors the library', () => {
+  const builtin = path.join(ROOT, 'TeX Editor', 'builtin_packages');
+  const lib = path.join(ROOT, 'TeX Packages', 'TeX-Style Packages', 'Library');
+  const sources = ['core', 'styles/plain', 'styles/olympiad-contest']
+    .flatMap((dir) => fs.readdirSync(path.join(lib, dir, 'src')).map((name) => path.join(lib, dir, 'src', name)));
+  const text = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  for (const source of sources) {
+    const copy = path.join(builtin, path.basename(source));
+    assert.ok(fs.existsSync(copy), `missing ${path.basename(source)} in builtin_packages`);
+    assert.equal(text(copy), text(source), `${path.basename(source)} differs from the library`);
+  }
+});

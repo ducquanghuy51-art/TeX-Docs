@@ -18,10 +18,10 @@ Tài liệu này quy định nguyên tắc phối hợp ở cấp workspace gố
 
 1. **Nguồn gốc chỉnh sửa**:
    - Gói tính toán (`*Compute`): chỉnh sửa trong `TeX Packages/TeX-Compute Packages/<Pkg>Compute/src/` (và build bằng `l3build`).
-   - Gói trình bày (`TeX-Style Packages`): chỉnh sửa trong `TeX Packages/TeX-Style Packages/Book/.../src/`.
+   - Gói trình bày (`TeX-Style Packages`): chỉnh sửa trong `TeX Packages/TeX-Style Packages/Library/` (`core/src/`, `styles/<tên>/src/`); thư mục `Book/` cũ đã đóng băng, chờ gỡ.
 2. **Phát hành sang `TeX Editor`**:
    - Dùng `node scripts/sync-packages.mjs` (hoặc `.\scripts\sync-packages.ps1`) để đồng bộ gói sang `~/.fasttex/packages/` (thư mục được `fasttex-daemon` ưu tiên trong `TEXINPUTS`).
-   - Tránh sửa tay trực tiếp bản sao trong `TeX Editor/builtin_packages/` nếu gói đó thuộc `TeX Packages/`.
+   - Tránh sửa tay trực tiếp bản sao trong `TeX Editor/builtin_packages/` nếu gói đó thuộc `TeX Packages/`; cập nhật bằng `node scripts/sync-packages.mjs --sync-builtin` (test trong `scripts/style-tools.test.mjs` bắt bản lệch).
 
 ---
 

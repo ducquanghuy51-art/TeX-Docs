@@ -256,13 +256,13 @@ mod tests {
         let manifest = r#"{
             "packages": [
                 { "name": "FuncCompute", "group": "tex-compute", "files": ["fastcalc.sty"] },
-                { "name": "book-05", "group": "tex-style", "files": ["olympiadbook.sty"] }
+                { "name": "tsbook", "group": "tex-style", "files": ["tsbook.cls"] }
             ]
         }"#;
         fs::write(root.join("manifest.json"), manifest).unwrap();
         let groups = load_manifest_groups(&root);
         assert_eq!(groups.get("fastcalc.sty"), Some(&("tex-compute".to_string(), "FuncCompute".to_string())));
-        assert_eq!(groups.get("olympiadbook.sty"), Some(&("tex-style".to_string(), "book-05".to_string())));
+        assert_eq!(groups.get("tsbook.cls"), Some(&("tex-style".to_string(), "tsbook".to_string())));
         let _ = fs::remove_dir_all(&root);
     }
 }

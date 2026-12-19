@@ -92,8 +92,8 @@ export const SNIPPET_GROUPS: SnippetGroup[] = [
       {
         id: 'problem',
         label: 'Bài toán',
-        hint: 'problem (cần gói đề thi / olympiadbook)',
-        code: '\\begin{problem}\n  Cho hàm số $f(x) = x^3 - 3x + 1$. Tìm giá trị lớn nhất trên $[0, 2]$.\n\\end{problem}\n',
+        hint: 'BookProblem (lớp tsbook)',
+        code: '\\begin{BookProblem}\n  Cho hàm số $f(x) = x^3 - 3x + 1$. Tìm giá trị lớn nhất trên $[0, 2]$.\n\\end{BookProblem}\n',
       },
     ],
   },

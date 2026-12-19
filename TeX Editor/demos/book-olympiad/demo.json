@@ -1,8 +1,31 @@
 {
   "name": "Mẫu - Tuyển tập Đề thi Olympic",
-  "engine": "xelatex",
+  "engine": "lualatex",
   "root": "main.tex",
-  "summary": "Sách đầy đủ ~30 trang · 3 đề thi · lời giải tự gom ở Phần 2 · thang điểm lề · bảng tra cứu",
-  "pages": [20, 45],
-  "packages": ["olympiadbook.sty"]
+  "summary": "3 đề thi · gợi ý và lời giải gom về cuối sách · style olympiad-contest",
+  "pages": [
+    10,
+    45
+  ],
+  "packages": [
+    "tsbook-a11y.sty",
+    "tsbook-api.sty",
+    "tsbook-boxes.sty",
+    "tsbook-compute.sty",
+    "tsbook-exercises.sty",
+    "tsbook-floats.sty",
+    "tsbook-fonts.sty",
+    "tsbook-frontmatter.sty",
+    "tsbook-headings.sty",
+    "tsbook-index.sty",
+    "tsbook-lang.sty",
+    "tsbook-layout.sty",
+    "tsbook-margin.lua",
+    "tsbook-margin.sty",
+    "tsbook-math.sty",
+    "tsbook-toc.sty",
+    "tsbook-tokens.sty",
+    "tsbook.cls",
+    "tsstyle-olympiad-contest.sty"
+  ]
 }

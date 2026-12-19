@@ -140,6 +140,16 @@ impl TeXEngine {
     }
 }
 
+/// Engine a document cannot be compiled without. `tsbook` (the TeX-Style class) is LuaLaTeX only.
+pub fn required_engine(source: &str) -> Option<TeXEngine> {
+    source
+        .lines()
+        .map(|line| line.split('%').next().unwrap_or("").trim())
+        .take_while(|code| !code.starts_with("\\begin{document}"))
+        .any(|code| code.starts_with("\\documentclass") && code.contains("{tsbook}"))
+        .then_some(TeXEngine::LuaLatex)
+}
+
 /// Simple cross-platform command resolver in PATH.
 pub fn which_cmd(bin: &str) -> Option<PathBuf> {
     let path_var = std::env::var_os("PATH")?;
@@ -163,4 +173,18 @@ pub fn which_cmd(bin: &str) -> Option<PathBuf> {
         }
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tsbook_documents_require_lualatex() {
+        let doc = "% head\n\\documentclass[style=olympiad-contest]{tsbook} % book\n\\begin{document}";
+        assert_eq!(required_engine(doc), Some(TeXEngine::LuaLatex));
+        assert_eq!(required_engine("\\documentclass{book}\n\\begin{document}"), None);
+        assert_eq!(required_engine("% \\documentclass{tsbook}\n\\documentclass{article}"), None);
+        assert_eq!(required_engine("\\documentclass{article}\n\\begin{document}\n\\documentclass{tsbook}"), None);
+    }
 }

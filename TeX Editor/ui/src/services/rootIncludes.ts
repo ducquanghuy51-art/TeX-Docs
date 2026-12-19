@@ -2,7 +2,7 @@
  * Editing the root document's `\include` / `\input` lines that pull project files into the compile.
  */
 
-const CHAPTER_CLASSES = new Set(['book', 'report', 'memoir', 'scrbook', 'scrreprt', 'ctexbook', 'ctexrep']);
+const CHAPTER_CLASSES = new Set(['book', 'report', 'memoir', 'scrbook', 'scrreprt', 'ctexbook', 'ctexrep', 'tsbook']);
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -23,7 +23,7 @@ function stripComment(line: string): string {
 export function rootHasChapters(root: string): boolean {
   const code = root.split('\n').map(stripComment).join('\n');
   const cls = /\\documentclass\s*(?:\[[^\]]*\])?\s*\{([^}]+)\}/.exec(code)?.[1]?.trim();
-  return (cls !== undefined && CHAPTER_CLASSES.has(cls)) || /\\chapter\s*\*?\s*\{/.test(code) || /olympiadbook/.test(code);
+  return (cls !== undefined && CHAPTER_CLASSES.has(cls)) || /\\(?:Book)?[Cc]hapter\s*\*?\s*[[{]/.test(code);
 }
 
 /** Filesystem- and \include-safe name: strips Vietnamese diacritics, spaces -> '-', keeps folders. */
