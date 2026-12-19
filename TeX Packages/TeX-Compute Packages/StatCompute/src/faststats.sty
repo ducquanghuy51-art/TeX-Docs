@@ -4,6 +4,7 @@
 
 \bool_new:N \l__faststats_opt_draw_bool
 \bool_new:N \l__faststats_opt_table_bool
+\bool_set_true:N \l__faststats_opt_table_bool
 \DeclareOption { draw }   { \bool_set_true:N  \l__faststats_opt_draw_bool  }
 \DeclareOption { nodraw } { \bool_set_false:N \l__faststats_opt_draw_bool  }
 \DeclareOption { table }  { \bool_set_true:N  \l__faststats_opt_table_bool }

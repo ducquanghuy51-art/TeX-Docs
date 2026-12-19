@@ -20,7 +20,7 @@
 
 ### 1.1. Thông tin định danh & Môi trường vận hành
 - **Tên gói chính:** `fastset` ([src/fastset.sty](../src/fastset.sty))
-- **Ngày phát hành / Phiên bản:** `2026/11/22` — `3.0.0`
+- **Ngày phát hành / Phiên bản:** `2026-11-22` — `3.0.0`
 - **Định dạng yêu cầu:** LaTeX2e hiện đại (TeX Live 2020+ / có sẵn nhân `expl3` & `ltcmd`).
 - **Động cơ (Engines):** Biên dịch đồng nhất trên **cả 3 engine `pdfLaTeX`, `XeLaTeX`, `LuaLaTeX`** (tự động thích nghi UTF-8; với `pdfLaTeX` dùng văn bản tiếng Việt ở tầng `L6`, khuyến nghị nạp `\usepackage[T5]{fontenc}` nếu tài liệu có dấu tiếng Việt). Không yêu cầu module Lua rời.
 
@@ -70,7 +70,7 @@ Gói `fastset` được tổ chức theo đồ thị có hướng không chu tr�
 | Lệnh / Môi trường | Phân hệ | Cú pháp gọi chuẩn | Chức năng tóm tắt (1 dòng) |
 | :--- | :--- | :--- | :--- |
 | `\SetVersion` | Cấu hình (`L0`) | `\SetVersion` *(expandable)* | Trả về chuỗi phiên bản gói hiện tại (`3.0.0`). |
-| `\SetVersionDate` | Cấu hình (`L0`) | `\SetVersionDate` *(expandable)* | Trả về ngày phát hành phiên bản gói (`2026/11/22`). |
+| `\SetVersionDate` | Cấu hình (`L0`) | `\SetVersionDate` *(expandable)* | Trả về ngày phát hành phiên bản gói (`2026-11-22`). |
 | `\SetRequireVersion` | Cấu hình (`L0`) | `\SetRequireVersion{<ver>}` | Kiểm tra phiên bản tối thiểu, phát lỗi `version-too-old` nếu cũ hơn. |
 | `\SetSetup` | Cấu hình (`L0`) | `\SetSetup{<keys>}` | Thiết lập cấu hình toàn cục (`on-error`, `locale`, `backend`). |
 | `\SetSetupPush` | Cấu hình (`L0`) | `\SetSetupPush` | Lưu trạng thái cấu hình `\SetSetup` hiện tại lên ngăn xếp. |

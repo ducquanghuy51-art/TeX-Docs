@@ -11,6 +11,11 @@ and the 2.0 / 2.1 of the example names were never consistent; 2.2.0 is chosen be
 
 ## [Unreleased]
 
+### Changed
+- The `table` option is now on by default, as in the other packages (it loads nothing extra).
+- Package dates are written `YYYY-MM-DD`; `\GeoVersionDate` returns that form.
+- QA tooling is shared: `gate/check.py` and the `qa/` entry points call `../tools/`, with per-package settings in `qa/config.py`. The gate also checks date format, key naming and the `table` default.
+
 ### Fixed
 - `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
 

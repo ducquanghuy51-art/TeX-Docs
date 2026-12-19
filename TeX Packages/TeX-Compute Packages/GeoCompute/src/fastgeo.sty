@@ -3,11 +3,12 @@
 % public domain worldwide. This software is distributed without any warranty. You may copy, modify, distribute and use it, even for
 % commercial purposes, without asking permission. See the file LICENSE (CC0 1.0 Universal) or https://creativecommons.org/publicdomain/zero/1.0/
 \RequirePackage{expl3}
-\ProvidesExplPackage {fastgeo} {2026/11/12} {2.4.0}
+\ProvidesExplPackage {fastgeo} {2026-11-12} {2.4.0}
   {Fast Key-Value 2D and 3D Computational Geometry Engine}
 
 \bool_new:N \l__fastgeo_opt_draw_bool
 \bool_new:N \l__fastgeo_opt_table_bool
+\bool_set_true:N \l__fastgeo_opt_table_bool
 \DeclareOption { draw }   { \bool_set_true:N  \l__fastgeo_opt_draw_bool  }
 \DeclareOption { nodraw } { \bool_set_false:N \l__fastgeo_opt_draw_bool  }
 \DeclareOption { table }  { \bool_set_true:N  \l__fastgeo_opt_table_bool }
@@ -24,7 +25,7 @@
 
 % Version and date of the package (single source: src/VERSION).  \GeoVersion is expandable.
 \NewExpandableDocumentCommand \GeoVersion { } { 2.4.0 }
-\NewExpandableDocumentCommand \GeoVersionDate { } { 2026/11/12 }
+\NewExpandableDocumentCommand \GeoVersionDate { } { 2026-11-12 }
 
 \RequirePackage{amsmath}
 \RequirePackage{array}

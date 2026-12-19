@@ -2,6 +2,7 @@
 \ProvidesExplPackage{lpcompute}{2026-11-20}{3.0.0-alpha.4}{LPCompute}
 \bool_new:N \l__lpcompute_opt_draw_bool
 \bool_new:N \l__lpcompute_opt_table_bool
+\bool_set_true:N \l__lpcompute_opt_table_bool
 \DeclareOption { draw }   { \bool_set_true:N  \l__lpcompute_opt_draw_bool  }
 \DeclareOption { nodraw } { \bool_set_false:N \l__lpcompute_opt_draw_bool  }
 \DeclareOption { table }  { \bool_set_true:N  \l__lpcompute_opt_table_bool }

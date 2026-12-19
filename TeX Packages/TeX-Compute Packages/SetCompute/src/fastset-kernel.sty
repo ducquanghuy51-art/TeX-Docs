@@ -2,7 +2,7 @@
 % BigInt (base 10^4), Rat (p/q), QuadRad (a + b\sqrt{d}),
 % Endpoint (inf_flag, val, tex, closed), MINSTD PRNG, 20 l3msg codes.
 \RequirePackage{expl3}
-\ProvidesExplPackage{fastset-kernel}{2026/11/22}{3.0.0}
+\ProvidesExplPackage{fastset-kernel}{2026-11-22}{3.0.0}
   {fastSet v3.0 L0 Kernel: BigInt, Rat, QuadRad, Endpoint, PRNG, l3msg}
 
 % ============================================================================
@@ -1118,7 +1118,7 @@
   }
 
 \NewExpandableDocumentCommand \SetVersion { } { 3.0.0 }
-\NewExpandableDocumentCommand \SetVersionDate { } { 2026/11/22 }
+\NewExpandableDocumentCommand \SetVersionDate { } { 2026-11-22 }
 
 \cs_new:Npn \__fastset_ver_code:w #1.#2.#3 \q_stop
   { \int_eval:n { (#1) * 10000 + (#2) * 100 + (#3) } }

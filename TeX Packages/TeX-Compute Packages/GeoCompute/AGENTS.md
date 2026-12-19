@@ -10,7 +10,7 @@
    - *Lưu ý chuyển tiếp:* Hiện tại `gate/check.py` vẫn kiểm tra `plans/` ở cấp 1 cùng `design/`, `reviews/` cũ; không tự ý di chuyển hàng loạt các thư mục cũ này nếu chưa cập nhật đồng bộ `gate/check.py`.
 
 2. **Cấu trúc & định tuyến tệp:**
-   - Gốc gói chỉ gồm 5 tệp quản trị (`.gitignore`, `build.lua`, `CHANGELOG.md`, `LICENSE`, `README.md`) cộng `AGENTS.md` này (do gói có `.git` riêng).
+   - Gốc gói chỉ gồm 5 tệp quản trị (`.gitignore`, `build.lua`, `CHANGELOG.md`, `LICENSE`, `README.md`) và `AGENTS.md` này (gói nằm trong monorepo `TeX Docs`, không phải submodule).
    - Mã nguồn lõi đặt ở `src/`, tầng trình bày ở `drivers/`, kiểm thử `l3build` ở `testfiles/`, kiểm thử tự do ở `tests/`, ví dụ ở `examples/example-NN_YYYY-MM-DD_<mo-ta>/`, tham chiếu ở `api/`, hướng dẫn ở `manuals/`, script ở `scripts/`, phụ trợ ở `support/`, QA ở `qa/`, cổng kiểm tra ở `gate/`.
 
 3. **Các điều CẤM tuyệt đối:**

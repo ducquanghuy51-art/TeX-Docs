@@ -9,6 +9,7 @@
 - The LuaTeX big-integer branch now finds `fastprob-bigint.lua` after installation (it looked for `src/fastprob-bigint.lua`).
 
 ### Changed
+- QA tooling is shared: `gate/check.py`, `qa/check_api.py` and `qa/lint_dag.py` call `../tools/`, with per-package settings in `qa/config.py`. The gate also checks date format, key naming and the `table` default.
 - Internal names moved from `__fp_` (the prefix of the LaTeX kernel module l3fp) to `__fastprob_`. Public commands are unchanged; code that called internal `__fp_` names of this package must use the new prefix.
 
 ### Added

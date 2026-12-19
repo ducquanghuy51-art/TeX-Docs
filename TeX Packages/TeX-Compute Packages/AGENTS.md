@@ -4,8 +4,8 @@ Tài liệu quy chuẩn đầy đủ nằm tại `docs/design/design-000_2026-12
 
 ## 1. Phân cấp Dự án Tổng thể & Dự án Con
 
-- **Dự án tổng thể (`TeX-Compute Packages/`):** Kho lưu trữ cấp cao quản lý kiến trúc chung, kế hoạch/đánh giá cấp workspace trong `docs/`, và tập hợp các gói LaTeX con. Thư mục `_backups/` chỉ dùng để lưu trữ dự phòng (không chỉnh sửa trực tiếp).
-- **Các dự án con (`<PkgName>Compute/`):** Gồm 9 gói độc lập (`FuncCompute`, `GeoCompute`, `GraphCompute`, `LinAlgCompute`, `ProbCompute`, `SeqCompute`, `SetCompute`, `StatCompute`, `TrigCompute`). Cả 9 gói đều là repo Git submodule riêng và có `AGENTS.md` kế thừa quy tắc tại gốc mỗi gói.
+- **Dự án tổng thể (`TeX-Compute Packages/`):** Kho lưu trữ cấp cao quản lý kiến trúc chung, kế hoạch/đánh giá cấp workspace trong `docs/`, và tập hợp các gói LaTeX con. Thư mục `_backups/` chỉ dùng để lưu trữ dự phòng (không chỉnh sửa trực tiếp). Công cụ QA dùng chung cho 9 gói nằm ở `tools/`; cấu hình riêng của từng gói ở `<Pkg>/qa/config.py`, còn `gate/check.py`, `qa/check_api.py`, `qa/lint_dag.py`, `qa/qa.py` trong gói chỉ gọi sang `tools/` (riêng `qa.py` của `GeoCompute`, `LinAlgCompute` và `ProbCompute` là bộ kiểm thử riêng của gói).
+- **Các dự án con (`<PkgName>Compute/`):** Gồm 9 gói độc lập (`FuncCompute`, `GeoCompute`, `GraphCompute`, `LinAlgCompute`, `ProbCompute`, `SeqCompute`, `SetCompute`, `StatCompute`, `TrigCompute`). Cả 9 gói là thư mục thường trong Git monorepo `TeX Docs` (không phải submodule, không có `.git` riêng); mỗi gói có `AGENTS.md` ở gốc gói kế thừa quy tắc này.
 
 ## 2. Quy tắc Thư mục `docs/` & Đặt tên Tài liệu
 
@@ -33,8 +33,8 @@ docs/
 ## 3. Quy tắc Chuẩn cho Các Dự án con `*Compute` (theo `design-000`)
 
 - **Cấu trúc chuẩn một gói `<PkgName>Compute/`:**
-  - Gốc gói: `.gitignore`, `build.lua`, `CHANGELOG.md`, `LICENSE`, `README.md` (cộng `AGENTS.md` nếu là repo `.git` riêng).
-  - Thư mục chuẩn: `src/`, `drivers/`, `tests/` (`bench/`, `visual/baseline/`), `testfiles/`, `qa/`, `examples/` (`common/`, `example-NN_YYYY-MM-DD_<mo-ta>/`), `api/`, `manuals/`, `docs/` (`design/`, `plans/`, `reviews/`), `scripts/`, `support/`, `gate/`, `build/`.
+  - Gốc gói: `.gitignore`, `build.lua`, `CHANGELOG.md`, `LICENSE`, `README.md` và `AGENTS.md`.
+  - Thư mục chuẩn: `src/`, `drivers/`, `tests/` (`bench/`, `visual/baseline/`), `testfiles/`, `qa/`, `examples/` (`common/`, `example-NN_YYYY-MM-DD_<mo-ta>/`), `api/`, `manuals/`, `design/`, `plans/`, `reviews/` (vị trí hiện tại; đích sau migration là `docs/{design,plans,reviews}/`, xem mục 2), `scripts/`, `support/`, `gate/`, `build/`.
 - **Tên mã nguồn:** Chữ thường (`lowercase`), phân tách bằng `-` (`<pkg>.sty`, `<pkg>-<module>.code.tex`), không tạo hai tệp chỉ khác hoa/thường (Windows NTFS).
 - **Điều CẤM tuyệt đối:**
   1. Không thêm tệp/thư mục ngoài chuẩn ở gốc gói (`bench/`, `tools/`, `src-draw/`, `core/`, `module1/`, `evaluation/`, `attic/`).

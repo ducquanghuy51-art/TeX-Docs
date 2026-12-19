@@ -30,7 +30,7 @@ local header = table.concat({
   "\\RequirePackage{tikz}",
   "\\usetikzlibrary{backgrounds,decorations.pathreplacing,patterns}",
   "\\RequirePackage{expl3}",
-  "\\ProvidesExplPackage {fastgeo-draw} {2026/11/19} {2.0.0} {Unified TikZ drawing layer and 3-tier theme engine for fastgeo}",
+  "\\ProvidesExplPackage {fastgeo-draw} {2026-11-19} {2.0.0} {Unified TikZ drawing layer and 3-tier theme engine for fastgeo}",
   "",
 }, "\n")
 

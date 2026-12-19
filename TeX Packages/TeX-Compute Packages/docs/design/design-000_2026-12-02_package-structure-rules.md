@@ -8,10 +8,10 @@
 ## 1. Phân cấp Dự án Tổng thể & Dự án Con
 
 - **Dự án tổng thể (Workspace Root — `TeX-Compute Packages/`):**
-  - Chứa cấu hình quy tắc chung cho AI (`AGENTS.md`, `.agents/rules/`), tài liệu chung trong `docs/` (`docs/design/`, `docs/plans/`, `docs/reviews/`), cấu hình Git/Submodule (`.gitignore`, `.gitmodules`), và thư mục lưu trữ dự phòng `_backups/` (chỉ đọc/lưu trữ, không sửa đổi trực tiếp).
+  - Chứa cấu hình quy tắc chung cho AI (`AGENTS.md`, `.agents/rules/`), tài liệu chung trong `docs/` (`docs/design/`, `docs/plans/`, `docs/reviews/`), công cụ QA dùng chung trong `tools/`, cấu hình Git (`.gitignore`), và thư mục lưu trữ dự phòng `_backups/` (chỉ đọc/lưu trữ, không sửa đổi trực tiếp).
 - **Dự án con (`<PkgName>Compute/`):**
   - Gồm 9 gói LaTeX độc lập: `FuncCompute`, `GeoCompute`, `GraphCompute`, `LinAlgCompute`, `ProbCompute`, `SeqCompute`, `SetCompute`, `StatCompute`, `TrigCompute`.
-  - Cả 9 gói đều là repo Git submodule độc lập, nên mỗi gói có tệp `AGENTS.md` riêng ở gốc gói để AI luôn nạp được quy tắc ngay cả khi mở trực tiếp từng gói.
+  - Cả 9 gói là thư mục thường trong Git monorepo `TeX Docs` (không phải submodule, không có `.git` riêng). Mỗi gói vẫn có tệp `AGENTS.md` ở gốc gói để AI nạp được quy tắc khi mở trực tiếp từng gói.
 
 ---
 
@@ -58,12 +58,12 @@ Trong đó:
 
 ### 3.1 Cấu trúc tệp gốc và thư mục cấp 1
 
-Mỗi gói `<PkgName>Compute/` giữ bộ tệp gốc quản trị gói chuẩn mực (cộng ngoại lệ tệp cấu hình AI Agent `AGENTS.md` hoặc `.agents/` đối với các gói có repo `.git` riêng):
+Mỗi gói `<PkgName>Compute/` giữ bộ tệp gốc quản trị gói chuẩn mực (cộng ngoại lệ tệp cấu hình AI Agent `AGENTS.md` hoặc `.agents/`):
 
 ```text
 <PkgName>Compute/
 ├── .gitignore                 # Bỏ qua artifacts LaTeX, build/, __pycache__/, /*.pdf
-├── AGENTS.md                  # (Chỉ khi gói có .git riêng) Trỏ quy tắc từ dự án tổng thể
+├── AGENTS.md                  # Trỏ quy tắc từ dự án tổng thể
 ├── build.lua                  # Cấu hình l3build (sourcefiledir = "src", testfiledir = "testfiles")
 ├── CHANGELOG.md               # Lịch sử thay đổi theo Keep a Changelog
 ├── LICENSE                    # CC0 1.0 Universal
@@ -140,7 +140,7 @@ Mỗi gói `<PkgName>Compute/` giữ bộ tệp gốc quản trị gói chuẩn 
 
 ## 5. Các điều CẤM tuyệt đối (Hard Rules cho AI)
 
-1. **KHÔNG thêm tệp hay thư mục ngoài chuẩn ở gốc gói:** Gốc gói chỉ dùng đúng 5 tệp quản trị gói (cộng `AGENTS.md`/`.agents/` nếu là repo `.git` độc lập) và các thư mục chuẩn liệt kê ở Mục 3.1. Không tạo `bench/`, `tools/`, `src-draw/`, `core/`, `module1/`, `evaluation/`, `attic/` ở cấp 1.
+1. **KHÔNG thêm tệp hay thư mục ngoài chuẩn ở gốc gói:** Gốc gói chỉ dùng đúng 5 tệp quản trị gói (cộng `AGENTS.md`/`.agents/`) và các thư mục chuẩn liệt kê ở Mục 3.1. Không tạo `bench/`, `tools/`, `src-draw/`, `core/`, `module1/`, `evaluation/`, `attic/` ở cấp 1.
 2. **KHÔNG đặt tài liệu thiết kế/kế hoạch/đánh giá mới ngoài chuẩn:** Ở dự án tổng thể phải đặt vào `docs/{design,plans,reviews}/` đúng quy ước `<tiền-tố>-<STT>_<YYYY-MM-DD>_<nội-dung>.md`.
 3. **KHÔNG dùng đường dẫn tương đối `src/` khi nạp mô-đun:** Cấm `\file_input:n { src/... }`. Phải nạp phẳng (`\RequirePackage{<pkg>-...}` hoặc `\file_input:n { <pkg>-....code.tex }`) để `l3build check` và `l3build install` hoạt động độc lập.
 4. **KHÔNG trộn mã trình bày vào `src/`:** Lệnh TikZ, `\textbf`, màu sắc, bảng biểu sư phạm, macro đề thi phải đặt trong `drivers/`, không đặt trong `src/`.
