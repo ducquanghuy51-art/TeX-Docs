@@ -26,8 +26,6 @@ __pycache__/
 *.pyc
 
 # Large reference PDFs & binary backup bundles (>50MB / >100MB GitHub limit)
-TeX Packages/TeX-Style Packages/Book/Raw/
-TeX Packages/TeX-Style Packages/Book/**/raw/
 TeX Packages/TeX-Compute Packages/_backups/
 *.bundle
 
@@ -55,5 +53,5 @@ TeX Packages/TeX-Compute Packages/_backups/
 *.fmt
 texput.log
 
-# Reference renders of the legacy library (regenerate with scripts/style-reference.mjs)
+# Reference renders of the legacy library (tag style-legacy)
 TeX Packages/TeX-Style Packages/Library/reference/

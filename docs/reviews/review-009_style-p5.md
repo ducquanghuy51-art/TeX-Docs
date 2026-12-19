@@ -10,9 +10,9 @@ Ngày: 2026-12-19. Nhánh: `style/p0-freeze` (chưa đẩy). Theo [plan-002](../
 | P5-02 | Catalog, `styleLine`, `rootIncludes`, `snippets` hiểu style chọn bằng `\documentclass` |
 | P5-03 | `demos/book-olympiad` viết lại, dựng bằng `latexmk` được 15 trang |
 | P5-04 | Daemon tự chọn LuaLaTeX cho `tsbook`, bỏ bước dump `.fmt`, đặt `LUAINPUTS` |
-| P5-05 | Sửa `AGENTS.md`, hướng dẫn editor, đóng review-003. `.gitignore` sửa cùng P5-07 |
-| P5-06 | Máy này không có `~/.fasttex/packages`, không có gì để dọn |
-| P5-07 | Chưa làm, chờ duyệt |
+| P5-05 | Sửa `AGENTS.md`, hướng dẫn editor, đóng review-003. Bỏ dòng `Book/` trong `.gitignore` cùng P5-07 |
+| P5-06 | `~/.fasttex/packages` đồng bộ theo manifest mới; ngoài manifest chỉ có 3 gói `fast*` của editor, không còn tệp style cũ |
+| P5-07 | Người dùng duyệt; đã xoá `Book/` (6769 tệp) và `scripts/style-reference.mjs`. Khôi phục: `git checkout style-legacy -- "TeX Packages/TeX-Style Packages/Book"` |
 
 ## Kiểm trên máy (bổ sung 2026-12-19)
 
@@ -26,6 +26,7 @@ Ngày: 2026-12-19. Nhánh: `style/p0-freeze` (chưa đẩy). Theo [plan-002](../
 Còn lại:
 
 - Chưa mở và biên dịch demo bằng thao tác trong ứng dụng.
+- Tag `style-legacy` chưa được đẩy lên remote.
 
 ## Lỗi đường dẫn có `~` (đã sửa)
 

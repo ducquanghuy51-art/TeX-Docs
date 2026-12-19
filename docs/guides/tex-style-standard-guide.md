@@ -1,7 +1,7 @@
 # Tiêu chuẩn thiết kế các gói `TeX-Style` (`TSS` 2.0)
 
 > Ngày: 2026-12-19. Phạm vi: thư viện mới `TeX Packages/TeX-Style Packages/Library/`.
-> Định hướng: **xây sạch từ đầu, không tương thích ngược**. Thư mục `Book/` cũ chỉ là mẫu thiết kế và sẽ được gỡ.
+> Định hướng: **xây sạch từ đầu, không tương thích ngược**. Thư mục `Book/` cũ chỉ là mẫu thiết kế, đã gỡ (tag `style-legacy`).
 > Kế hoạch thực thi: [plan-002](../plans/plan-002_tex-style-standardization.md). Hiện trạng cũ: [review-003](../reviews/review-003_tex-style-packages.md).
 > Trạng thái: D1–D4 đã chốt ngày 2026-12-19; D5, D6 còn chờ (mục 16).
 

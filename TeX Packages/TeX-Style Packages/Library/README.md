@@ -9,7 +9,7 @@
 | `styles/<tên>/` | Mỗi thiết kế một dự án; 14 style và `plain` | Có |
 | `template/` | Khung style mới | Có |
 | `styles/<tên>/design/` | Đặc tả thiết kế chuyển từ thư viện cũ | Có |
-| `reference/<tên>/` | Ảnh từng trang của thư viện cũ, tạo bằng `node scripts/style-reference.mjs` | Không |
+| `reference/<tên>/` | Ảnh từng trang của thư viện cũ (chỉ có ở máy đã dựng; mã cũ ở tag `style-legacy`) | Không |
 
 ## Công cụ
 

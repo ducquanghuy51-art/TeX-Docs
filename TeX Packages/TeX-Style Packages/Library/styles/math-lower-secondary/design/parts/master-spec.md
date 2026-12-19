@@ -574,7 +574,7 @@ Nguyên nhân chi tiết nằm trong file phần tương ứng.
 
 ## 15. M19: Kiến trúc triển khai
 
-Tên gói là `mcs` (ADR-002). Bố trí theo `Book/AI_PROJECT_STRUCTURE_GUIDE.md` (nằm ở thư mục cha của dự án). API hiện hành: `docs/api-reference.md`. Đoạn mã bên dưới là phác thảo lúc phân tích; hiện thực nằm trong `src/`.
+Tên gói là `mcs` (ADR-002). Bố trí theo `Book/AI_PROJECT_STRUCTURE_GUIDE.md` của thư viện cũ (tag `style-legacy`). API hiện hành: `docs/api-reference.md`. Đoạn mã bên dưới là phác thảo lúc phân tích; hiện thực nằm trong `src/`.
 
 | File | Nội dung |
 |---|---|

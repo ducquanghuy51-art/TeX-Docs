@@ -1,7 +1,7 @@
 # Đặc tả thiết kế: `physics-university`
 
 > Gốc: `book-08` (tag `style-legacy`). Trích tự động ngày 2026-12-19 (plan-002, P0-05); **chưa được rà bằng mắt**.
-> Khi viết style, ảnh tham chiếu là chuẩn về hình: `Library/reference/physics-university/` (tạo bằng `node scripts/style-reference.mjs physics-university`).
+> Khi viết style, ảnh tham chiếu là chuẩn về hình: `Library/reference/physics-university/` (ảnh của thư viện cũ, không nằm trong Git; mã cũ ở tag `style-legacy`).
 > Thành phần cần có: [component-inventory.md](../../../../../../docs/design/component-inventory.md), mục `physics-university`.
 
 ## 1. Đặc tả cũ

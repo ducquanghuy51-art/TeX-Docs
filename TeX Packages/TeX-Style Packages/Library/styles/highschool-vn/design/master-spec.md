@@ -1,7 +1,7 @@
 # Đặc tả thiết kế: `highschool-vn`
 
 > Gốc: `book-04` (tag `style-legacy`). Trích tự động ngày 2026-12-19 (plan-002, P0-05); **chưa được rà bằng mắt**.
-> Khi viết style, ảnh tham chiếu là chuẩn về hình: `Library/reference/highschool-vn/` (tạo bằng `node scripts/style-reference.mjs highschool-vn`).
+> Khi viết style, ảnh tham chiếu là chuẩn về hình: `Library/reference/highschool-vn/` (ảnh của thư viện cũ, không nằm trong Git; mã cũ ở tag `style-legacy`).
 > Thành phần cần có: [component-inventory.md](../../../../../../docs/design/component-inventory.md), mục `highschool-vn`.
 
 ## 1. Đặc tả cũ

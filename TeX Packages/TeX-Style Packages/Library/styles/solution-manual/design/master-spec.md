@@ -1,7 +1,7 @@
 # Đặc tả thiết kế: `solution-manual`
 
 > Gốc: `book-03` (tag `style-legacy`). Trích tự động ngày 2026-12-19 (plan-002, P0-05); **chưa được rà bằng mắt**.
-> Khi viết style, ảnh tham chiếu là chuẩn về hình: `Library/reference/solution-manual/` (tạo bằng `node scripts/style-reference.mjs solution-manual`).
+> Khi viết style, ảnh tham chiếu là chuẩn về hình: `Library/reference/solution-manual/` (ảnh của thư viện cũ, không nằm trong Git; mã cũ ở tag `style-legacy`).
 > Thành phần cần có: [component-inventory.md](../../../../../../docs/design/component-inventory.md), mục `solution-manual`.
 
 ## 1. Đặc tả cũ
