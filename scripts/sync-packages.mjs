@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { DEFAULT_LIBRARY, installFiles, listProjects } from './style-lib.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -29,6 +30,7 @@ function parseArgs(argv) {
     gate: false,
     includeTest: false,
     syncBuiltin: false,
+    library: DEFAULT_LIBRARY,
     verbose: false,
     dest: path.join(os.homedir(), '.fasttex', 'packages'),
   };
@@ -45,6 +47,7 @@ function parseArgs(argv) {
     else if (a === '--sync-builtin') args.syncBuiltin = true;
     else if (a === '--verbose' || a === '-v') args.verbose = true;
     else if (a === '--dest' && argv[i + 1]) args.dest = path.resolve(argv[++i]);
+    else if (a === '--library' && argv[i + 1]) args.library = path.resolve(argv[++i]);
     else if (a === '--help' || a === '-h') {
       console.log(`Usage: node scripts/sync-packages.mjs [options]
   --dry-run       Preview files without copying
@@ -53,6 +56,7 @@ function parseArgs(argv) {
   --release       Shorthand for --gate --build --sync-builtin
   --include-test  Include TeX-Style Packages/Test/* packages
   --sync-builtin  Update matching files in TeX Editor/builtin_packages/ from TeX Packages
+  --library <dir> TeX-Style library to install (default: TeX-Style Packages/Library)
   --dest <dir>    Target directory (default: ~/.fasttex/packages)
   --verbose, -v   Print every copied file`);
       process.exit(0);
@@ -121,29 +125,19 @@ function collectComputePackages(buildFirst, runGate) {
   return entries;
 }
 
-function collectStylePackages(includeTest) {
-  const bookDir = path.join(ROOT_DIR, 'TeX Packages', 'TeX-Style Packages', 'Book');
+// The TeX-Style group comes from Library/ only: core/src and styles/*/src, installed flat.
+function collectStylePackages(includeTest, library) {
   const entries = [];
 
-  if (fs.existsSync(bookDir)) {
-    for (const cat of fs.readdirSync(bookDir, { withFileTypes: true })) {
-      if (!cat.isDirectory() || cat.name.startsWith('_') || cat.name === 'Raw' || cat.name === 'dist' || cat.name === 'tools') {
-        continue;
-      }
-      const catDir = path.join(bookDir, cat.name);
-      for (const proj of fs.readdirSync(catDir, { withFileTypes: true })) {
-        if (!proj.isDirectory()) continue;
-        const srcDir = path.join(catDir, proj.name, 'src');
-        const files = listPackageFiles(srcDir);
-        if (files.length > 0) {
-          entries.push({
-            name: proj.name,
-            group: 'tex-style',
-            sourceDir: path.relative(ROOT_DIR, srcDir).replace(/\\/g, '/'),
-            files,
-          });
-        }
-      }
+  for (const project of listProjects(library).projects) {
+    const files = installFiles(project);
+    if (files.length > 0) {
+      entries.push({
+        name: project.kind === 'core' ? 'tsbook' : `tsstyle-${project.name}`,
+        group: 'tex-style',
+        sourceDir: path.relative(ROOT_DIR, path.join(project.dir, 'src')).replace(/\\/g, '/'),
+        files,
+      });
     }
   }
 
@@ -169,17 +163,55 @@ function collectStylePackages(includeTest) {
   return entries;
 }
 
+// The kpathsea search of ~/.fasttex/packages is flat, so every installed name must be unique.
+function findDuplicates(entries) {
+  const owners = new Map();
+  for (const entry of entries) {
+    for (const file of entry.files) {
+      const key = path.basename(file).toLowerCase();
+      owners.set(key, [...(owners.get(key) ?? []), path.relative(ROOT_DIR, file).replace(/\\/g, '/')]);
+    }
+  }
+  return [...owners].filter(([, files]) => files.length > 1);
+}
+
+// Files written by an earlier run, according to its manifest. Nothing else is ever deleted.
+function previouslyInstalled(dest) {
+  const manifestFile = path.join(dest, 'manifest.json');
+  if (!fs.existsSync(manifestFile)) return [];
+  try {
+    const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+    return manifest.packages.flatMap((p) => p.files).filter((name) => name === path.basename(name));
+  } catch {
+    console.warn(`[warn] Unreadable ${manifestFile}; no old file is removed`);
+    return [];
+  }
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const computeEntries = collectComputePackages(args.build, args.gate);
-  const styleEntries = collectStylePackages(args.includeTest);
+  const styleEntries = collectStylePackages(args.includeTest, args.library);
   const allEntries = [...computeEntries, ...styleEntries];
 
-  const seenFiles = new Map();
+  const duplicates = findDuplicates(allEntries);
+  if (duplicates.length > 0) {
+    for (const [name, files] of duplicates) console.error(`[error] Duplicate file name "${name}": ${files.join(', ')}`);
+    process.exit(1);
+  }
+
   let totalFiles = 0;
 
   if (!args.dryRun) {
     fs.mkdirSync(args.dest, { recursive: true });
+  }
+
+  const installed = new Set(allEntries.flatMap((e) => e.files.map((f) => path.basename(f).toLowerCase())));
+  for (const name of previouslyInstalled(args.dest)) {
+    const stale = path.join(args.dest, name);
+    if (installed.has(name.toLowerCase()) || !fs.existsSync(stale)) continue;
+    console.log(`${args.dryRun ? '[dry-run]' : '[remove]'} ${stale} (no longer part of any package)`);
+    if (!args.dryRun) fs.rmSync(stale);
   }
 
   const manifestPackages = [];
@@ -188,10 +220,6 @@ function main() {
     const copiedNames = [];
     for (const srcFile of entry.files) {
       const fileName = path.basename(srcFile);
-      if (seenFiles.has(fileName)) {
-        console.warn(`[warn] Duplicate file "${fileName}" from ${entry.sourceDir} (already seen in ${seenFiles.get(fileName)})`);
-      }
-      seenFiles.set(fileName, entry.sourceDir);
       copiedNames.push(fileName);
       totalFiles++;
 
