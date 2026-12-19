@@ -6,6 +6,8 @@
 
 ### Fixed
 - `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
+- `\ProbFormatShortAnswer{}[value=...]` no longer raises `dual-target-conflict`: an empty id now means "no id", so `value=` works as documented.
+- Outdated tests updated to the current syntax: `sum=` of `\ProbRVTransform` takes an empty id and `into=` (`phase3`); `phase5-theme` loads `[draw]`, uses `\ProbDefineTheme{name}[base]{keys}` and no longer calls the removed `\ProbCornellPanel`.
 - The LuaTeX big-integer branch now finds `fastprob-bigint.lua` after installation (it looked for `src/fastprob-bigint.lua`).
 
 ### Changed

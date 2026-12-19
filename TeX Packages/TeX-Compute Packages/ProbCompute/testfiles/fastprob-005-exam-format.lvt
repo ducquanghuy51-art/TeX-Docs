@@ -12,6 +12,8 @@
   \ProbClassical{cl}[favorable=3,omega=8]
   \ProbFormatShortAnswer{cl.prob}[decimals=2,into=\Short]
   \TYPE{short=\Short}
+  \ProbFormatShortAnswer{}[value=1/4,into=\Short]
+  \TYPE{short-value=\Short}
   \OMIT
   \ProbPrintTrueFalseItems{tf1}[mode=student,show-levels=true,layout=2col]
   \TIMO

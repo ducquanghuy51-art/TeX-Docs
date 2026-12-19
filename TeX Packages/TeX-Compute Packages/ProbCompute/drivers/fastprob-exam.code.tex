@@ -144,7 +144,7 @@
   \tl_clear:N\l__fastprob_short_input_tl
   \tl_set:Nn\l__fastprob_access_decimals_tl{auto}
   \keys_set:nn{fastprob/short}{#2}
-  \IfNoValueF{#1}
+  \tl_if_blank:nF{#1}
    {
     \tl_if_empty:NF\l__fastprob_short_input_tl
      {\__fastprob_error:nnn{fastprob}{dual-target-conflict}{value}}

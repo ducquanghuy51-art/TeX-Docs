@@ -1,6 +1,7 @@
 \documentclass{article}
-\usepackage{fastprob,multicol}
-\ProbDefineTheme{lesson}[preset=textbook,axis-color=black,tick-style={inner sep=1pt}]
+\usepackage[draw]{fastprob}
+\usepackage{multicol}
+\ProbDefineTheme{lesson}[textbook]{axis-color=black,tick-style={inner sep=1pt}}
 \input{tests/visual-probe.tex}
 \begin{document}
 \ProbTree{T}[branches={A/.6->{B/.8,nB/auto},nA/auto->{B/.2,nB/auto}}]
@@ -28,14 +29,14 @@
 \begin{multicols}{2}
 \ProbDrawTree{T}[print=true,max-width=\linewidth,show-joint=false,highlight=R]
 \columnbreak
-\ProbCornellPanel[55mm]{\ProbDrawDistribution{X}[show-mean=true]}
+\ProbDrawDistribution{X}[show-mean=true,max-width=55mm]
 \end{multicols}
 \endgroup
 \ExplSyntaxOn
 \prop_if_in:NnT\l__fastprob_tikz_defaults_prop{theme}{\errmessage{Theme~escaped~its~group}}
 \group_begin:
 \msg_redirect_name:nnn{fastprob}{tikz-key}{none}
-\ProbDefineTheme{typo}[axiz-color=black]
+\ProbDefineTheme{typo}{axiz-color=black}
 \prop_if_in:NnT\g__fastprob_tikz_styles_prop{typo}{\errmessage{Invalid~theme~was~stored}}
 \group_end:
 \ExplSyntaxOff

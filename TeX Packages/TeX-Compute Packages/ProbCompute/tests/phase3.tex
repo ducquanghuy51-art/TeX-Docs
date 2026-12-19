@@ -13,9 +13,9 @@
 \ProbRVTransform{hyp}[linear={-2,3},into=linear]
 \ProbRVTransform{hyp}[linear={10,-5},into=ten]
 \ProbRVTransform{hyp}[linear={0,3},into=constant]
-\ProbRVTransform{total}[sum={deg,hyp}]
+\ProbRVTransform{}[sum={deg,hyp},into=total]
 \ProbBinomial{coin}[n=1,p=1/2]
-\ProbRVTransform{coins}[sum={coin,coin}]
+\ProbRVTransform{}[sum={coin,coin},into=coins]
 \ProbRVTransform{sample}[markov-a=2,into=markov]
 \ProbRVTransform{sample}[chebyshev-k=1,into=cheb]
 \ExplSyntaxOn
