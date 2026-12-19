@@ -1,7 +1,7 @@
 # Thư viện `TeX-Style` mới
 
 Đang được xây theo [TSS 2.0](../../../docs/guides/tex-style-standard-guide.md) và [plan-002](../../../docs/plans/plan-002_tex-style-standardization.md).
-Đã có lõi `core/` (`tsbook` 1.0.0, chưa chốt API cho tới sau P3), đủ 14 style, `plain` và `template/`. Chưa thiết kế nào được duyệt bằng mắt.
+Đã có lõi `core/` (`tsbook` 1.0.0, chưa chốt API cho tới sau P3), đủ 14 style, `plain` và `template/`. 14 thiết kế đã duyệt bằng mắt, có ảnh baseline.
 
 | Thư mục | Nội dung | Trong Git |
 | :--- | :--- | :---: |

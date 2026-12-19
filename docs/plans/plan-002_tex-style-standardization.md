@@ -213,8 +213,8 @@ Xóa `Old/` vẫn khôi phục được phần đã commit qua tag `style-legacy
 - [x] P0 Đóng băng, kiểm kê (01–07): [review-004](../reviews/review-004_style-p0.md)
 - [x] P1 Công cụ (01–05): [review-005](../reviews/review-005_style-p1.md)
 - [x] P2 Lõi (01–15): [review-006](../reviews/review-006_style-p2.md)
-- [ ] P3 Thí điểm (01–04): đã viết và đạt cổng máy, chờ duyệt bằng mắt ([review-007](../reviews/review-007_style-p3.md))
-- [ ] P4 Mười một style (01–11): đã viết và đạt cổng máy, chờ duyệt bằng mắt ([review-008](../reviews/review-008_style-p4.md))
+- [x] P3 Thí điểm (01–04): đã duyệt bằng mắt 2026-12-19 ([review-007](../reviews/review-007_style-p3.md))
+- [x] P4 Mười một style (01–11): đã duyệt bằng mắt 2026-12-19 ([review-008](../reviews/review-008_style-p4.md))
 - [ ] P5 Chuyển đổi (01–07)
 - [ ] P6 Xuất bản (01–06)
 

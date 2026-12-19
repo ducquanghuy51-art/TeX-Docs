@@ -11,7 +11,7 @@ Thư viện có đủ 14 style và `plain`. Một lượt `scripts/verify-style.
 | `check-style` | 16 dự án, 0 lỗi, 0 cảnh báo |
 | `style-ci` | 30/30 bản dựng đạt |
 | `l3build check` (core) | đạt |
-| So ảnh | bỏ qua 15 style vì chưa có baseline được duyệt |
+| So ảnh | lúc viết P4 chưa có baseline; xem mục Duyệt |
 
 | Đợt | Style | Commit |
 | :--- | :--- | :--- |
@@ -20,6 +20,10 @@ Thư viện có đủ 14 style và `plain`. Một lượt `scripts/verify-style.
 | 3 (P4-09..11) | `solution-manual`, `highschool-vn`, `olympiad-topic` | `cb0e554` |
 
 Cổng ra của P4 (14/14 đạt C2 bằng một lệnh) đã đạt ở phần máy kiểm.
+
+## Duyệt
+
+Ngày 2026-12-19 người dùng duyệt cả 14 thiết kế. Baseline nằm ở `styles/<tên>/tests/baseline/pages.json` (72 dpi). Sau khi dựng lại, 14/14 khớp baseline. `plain` chưa có baseline.
 
 ## Sửa trong lõi
 
@@ -41,7 +45,7 @@ Mỗi style ghi phần không mang sang trong `styles/<tên>/docs/api-reference.
 
 ## Giới hạn
 
-- Chưa thiết kế nào được duyệt bằng mắt, kể cả ba style thí điểm của P3. Bản mới chỉ gần với bản cũ về bố cục và màu, không trùng.
+- Bản mới chỉ gần với bản cũ về bố cục và màu, không trùng.
 - Showcase ngắn, không phủ hết thành phần của từng style; bản đen trắng, chế độ in và khổ giấy khác chưa được soát bằng mắt.
 - `compute={geo}` của `olympiad-topic` mới thử nạp được gói với đường dẫn tới `GeoCompute/src`, chưa dựng hình và không nằm trong CI.
 - Ở `highschool-vn`, điểm của câu có phương án nằm ở dòng riêng sau các phương án.
