@@ -1,0 +1,118 @@
+name: TeX package tests
+
+# Chạy trên cloud toàn bộ test của 9 gói *Compute và thư viện TeX-Style,
+# để máy phát triển chỉ cần chạy test liên quan tới phần đang sửa.
+
+on:
+  push:
+    paths: &paths
+      - "TeX Packages/TeX-Compute Packages/*Compute/**"
+      - "TeX Packages/TeX-Style Packages/Library/**"
+      - "scripts/**"
+      - ".github/workflows/tex-tests.yml"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Push mới trên cùng nhánh thì huỷ lượt cũ, đỡ tốn phút chạy.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compute:
+    name: ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - FuncCompute
+          - GeoCompute
+          - GraphCompute
+          - LinAlgCompute
+          - ProbCompute
+          - SeqCompute
+          - SetCompute
+          - StatCompute
+          - TrigCompute
+    steps:
+      - uses: actions/checkout@v4
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-latexextra
+            collection-pictures
+            collection-fontsrecommended
+            collection-mathscience
+            collection-xetex
+            collection-luatex
+            l3build
+      - name: l3build check (pdftex, xetex, luatex)
+        working-directory: TeX Packages/TeX-Compute Packages/${{ matrix.package }}
+        run: l3build check -q
+      - name: Lưu log và diff khi lỗi
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.package }}-test-output
+          path: TeX Packages/TeX-Compute Packages/${{ matrix.package }}/build/test*/
+          if-no-files-found: ignore
+
+  style:
+    name: TeX-Style
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIBRARY: TeX Packages/TeX-Style Packages/Library
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-latexextra
+            collection-pictures
+            collection-fontsrecommended
+            collection-mathscience
+            collection-luatex
+            collection-langother
+            l3build
+            latexmk
+            makeindex
+            libertinus-fonts
+            sourcesans
+            sourceserif
+            fira
+            librefranklin
+            tex-gyre
+            tex-gyre-math
+            lm
+            lm-math
+      - name: Lint cấu trúc
+        run: node scripts/check-style.mjs
+      - name: Build conformance và showcase của mọi style
+        run: node scripts/style-ci.mjs --out "$RUNNER_TEMP/style-ci"
+      - name: l3build check (core)
+        if: success() || failure()
+        working-directory: ${{ env.LIBRARY }}/core
+        run: l3build check -q
+      - name: Lưu log khi lỗi
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: style-test-output
+          path: |
+            ${{ runner.temp }}/style-ci/**/*.log
+            ${{ env.LIBRARY }}/core/build/test*/
+          if-no-files-found: ignore
