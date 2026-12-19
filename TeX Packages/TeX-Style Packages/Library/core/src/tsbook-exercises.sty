@@ -29,9 +29,9 @@
   {
     \tl_if_empty:NF #1
       {
-        %% Vietnamese decimals use a comma
+        %% Vietnamese decimals use a comma, often written {,} as in math
         \tl_set_eq:NN \l_tmpa_tl #1
-        \tl_replace_all:Nnn \l_tmpa_tl { , } { . }
+        \regex_replace_all:nnN { \{ , \} | , } { . } \l_tmpa_tl
         \fp_gadd:Nn \g_tsbook_score_fp { \l_tmpa_tl }
       }
   }

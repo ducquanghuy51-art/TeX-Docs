@@ -23,6 +23,8 @@
 \renewcommand{\headrulewidth}{0pt}
 \ExplSyntaxOn
 \pagestyle { fancy }
+%% A style changes the type area after fancyhdr has stored its head width.
+\AddToHook { begindocument } { \dim_set:Nn \headwidth { \textwidth } }
 
 %% number=none: unnumbered; number=<integer>: restart counting there.
 \cs_new_protected:Npn \__tsbook_sectioning:NN #1#2
