@@ -137,8 +137,12 @@
       { \prg_return_false: }
   }
 
-% Fully expandable O(1) raw property lookup; returns 'na' if missing
+% Fully expandable O(1) raw property lookup; returns 'na' if missing.
+% Both arguments are e-expanded (as \fasttrig_store_exists:n does), so ids and
+% property names may be held in str/tl variables.
 \cs_new:Npn \fasttrig_store_get_raw:nn #1#2
+  { \exp_args:Nee \__fasttrig_store_get_raw:nn {#1} {#2} }
+\cs_new:Npn \__fasttrig_store_get_raw:nn #1#2
   {
     \prop_if_in:NnTF \g__fasttrig_registry_prop { #1 }
       {

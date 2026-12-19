@@ -10,6 +10,7 @@
 - QA tooling is shared: `gate/check.py` and the `qa/` entry points call `../tools/`, with per-package settings in `qa/config.py`. The gate also checks date format, key naming and the `table` default.
 
 ### Fixed
+- `qa/` documents brought up to the current API: `\LinAlgDraw*`, `\LinAlgExportCoords` and `\LinAlgTestPoint` replace the removed `\LPTikz*` names, `\LPDefineTheme` replaces named styles, and `\LPGet` takes `{id}[into=]`. Picture defaults formerly set by `\LPTikzSet`/`\LPTikzCornellSetup` are set through a QA-only alias (`\QADefaults`). The documents also load the drawing driver with `[draw]` (the default is `nodraw`), and the runner's per-document time limit is 300 s: `phase2` alone takes over 60 s.
 - `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
 
 ### Added

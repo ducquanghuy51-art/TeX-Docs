@@ -1,5 +1,10 @@
 \documentclass{article}
-\usepackage{lpcompute}
+\usepackage[draw]{lpcompute}
+% QA only: \LPTikzSet was removed from the public API (see CHANGELOG); \QADefaults reaches
+% the same picture-defaults layer of the driver.
+\ExplSyntaxOn
+\cs_new_eq:NN \QADefaults \__lpcompute_tikz_set:n
+\ExplSyntaxOff
 \pagestyle{empty}
 \begin{document}
 \LPIneqSystem{R}[ineq={x>=0,y>=0,x<=4,x+y<=7}]
@@ -13,36 +18,36 @@
 \LPOptimize{I}[region=R,obj={7*x+y},goal=max,domain=integer]
 \LPOptimize{K}[region=R,obj={3},goal=max]
 \typeout{VISUAL-P3-SOLVER=\LPVal{P.max},\LPVal{P.max_point},\LPVal{U.max_status},\LPVal{U.sup}}
-\LPDefineTheme{proof}[grid=false,region-style={fill=lpAccent!22!lpPaper}]
+\LPDefineTheme{proof}{grid=false,region-style={fill=lpAccent!22!lpPaper}}
 \newcommand\DrawP[1]{%
   \begin{tikzpicture}[lpcompute layers]
-    \LPTikzDrawRegion{R}[theme=#1,window={-1:6,-1:8},width=6cm,height=6cm,aspect-ratio=auto]
-    \LPTikzDrawObjective{P}[levels={14,22,max},gradient-mode=normal]
-    \LPTikzTestPoint{R}[points={V(2,2)},auto-verify=true]
+    \LinAlgDrawRegion{R}[theme=#1,window={-1:6,-1:8},width=6cm,height=6cm,aspect-ratio=auto]
+    \LinAlgDrawObjective{P}[levels={14,22,max},gradient-mode=normal]
+    \LinAlgTestPoint{R}[points={V(2,2)},auto-verify=true]
   \end{tikzpicture}\par}
 \DrawP{textbook}
 \DrawP{obsidian}
 \newpage
 \begingroup\LPTheme{proof}
-\LPTikzSet[print=true,width=6cm,height=5cm,aspect-ratio=auto]
+\QADefaults{print=true,width=6cm,height=5cm,aspect-ratio=auto}
 \begin{tikzpicture}[lpcompute layers]
-  \LPTikzDrawRegion{E}[window={-1:5,-1:5}]
-  \LPTikzDrawObjective{T}[levels={1,max},show-gradient=false]
+  \LinAlgDrawRegion{E}[window={-1:5,-1:5}]
+  \LinAlgDrawObjective{T}[levels={1,max},show-gradient=false]
 \end{tikzpicture}\par
 \begin{tikzpicture}[lpcompute layers]
-  \LPTikzDrawRegion{S}[window={-1:5,-1:5}]
-  \LPTikzDrawObjective{U}[levels={max},show-gradient=false]
+  \LinAlgDrawRegion{S}[window={-1:5,-1:5}]
+  \LinAlgDrawObjective{U}[levels={max},show-gradient=false]
 \end{tikzpicture}\par
 \endgroup
 \newpage
 \begin{tikzpicture}[lpcompute layers]
-  \LPTikzDrawRegion{H}[theme=classicbw,window={-1:6,-1:5},width=6cm]
-  \LPTikzDrawObjective{J}[levels={max},show-gradient=false]
+  \LinAlgDrawRegion{H}[theme=classicbw,window={-1:6,-1:5},width=6cm]
+  \LinAlgDrawObjective{J}[levels={max},show-gradient=false]
 \end{tikzpicture}\par
 \begin{tikzpicture}[lpcompute layers]
-  \LPTikzDrawRegion{R}[theme=classicbw,window={-1:6,-1:8},width=6cm]
-  \LPTikzDrawObjective{I}[levels={max},show-gradient=false]
-  \LPTikzDrawObjective{K}
+  \LinAlgDrawRegion{R}[theme=classicbw,window={-1:6,-1:8},width=6cm]
+  \LinAlgDrawObjective{I}[levels={max},show-gradient=false]
+  \LinAlgDrawObjective{K}
 \end{tikzpicture}\par
 \ExplSyntaxOn
 \cs_new_protected:Npn \__lpcompute_test_face:n #1

@@ -1,23 +1,28 @@
 \documentclass{article}
-\usepackage{lpcompute}
+\usepackage[draw]{lpcompute}
+% QA only: \LPTikzSet was removed from the public API (see CHANGELOG); \QADefaults reaches
+% the same picture-defaults layer of the driver.
+\ExplSyntaxOn
+\cs_new_eq:NN \QADefaults \__lpcompute_tikz_set:n
+\ExplSyntaxOff
 \IfFileExists{cornellnote.sty}{\usepackage{cornellnote}}{}
 \begin{document}
 \LPIneqSystem{R}[ineq={x>=0,y>=0,x+y<=4}]
 \LPOptimize{Q}[region=R,obj={x+2*y},goal=max]
 \newcommand\LPFigure{%
-  \LPTikzDrawRegion{R}[window={-.6:4.7,-.6:4.7},export-coords=false]
-  \LPTikzDrawObjective{Q}[levels={max},show-gradient=false]}
+  \LinAlgDrawRegion{R}[window={-.6:4.7,-.6:4.7},export-coords=false]
+  \LinAlgDrawObjective{Q}[levels={max},show-gradient=false]}
 \ifdefined\CornellGeoPad
   \CornellGeoPad[width=5.5cm,height=5cm,grid=none,auto-fit=false]{%
-    \LPTikzCornellSetup{5.5cm}{5cm}\LPFigure}
+    \QADefaults{width=5.5cm,height=5cm,theme=cornell}\LPFigure}
   \par
   \CornellGeoSplit[height=5cm,grid=none,auto-fit=false]{%
-    \LPTikzCornellSetup{\linewidth-4pt}{5cm}\LPFigure}{\(\max F=8\).}
+    \QADefaults{width=\linewidth-4pt,height=5cm,theme=cornell}\LPFigure}{\(\max F=8\).}
   \typeout{VISUAL-P3-CORNELL=real}
 \else
   \noindent\begin{minipage}{5.5cm}
     \begin{tikzpicture}[lpcompute layers]
-      \LPTikzCornellSetup{\linewidth}{5cm}\LPFigure
+      \QADefaults{width=\linewidth,height=5cm,theme=cornell}\LPFigure
     \end{tikzpicture}
   \end{minipage}
   \typeout{VISUAL-P3-CORNELL=fallback}

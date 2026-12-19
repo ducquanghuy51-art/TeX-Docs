@@ -117,7 +117,7 @@ def run(engine, phase, directory, env):
         [engine, "-interaction=nonstopmode", "-halt-on-error",
          f"-output-directory={directory}", f"qa/{phase}.tex"],
         cwd=ROOT, env=env, capture_output=True, text=True,
-        encoding="utf-8", errors="replace", timeout=120,
+        encoding="utf-8", errors="replace", timeout=300,  # phase2 alone takes over 60 s (big-integer arithmetic)
     )
     lines = set(result.stdout.splitlines())
     missing = [

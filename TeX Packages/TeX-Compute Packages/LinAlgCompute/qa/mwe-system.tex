@@ -1,12 +1,12 @@
 \documentclass{article}
-\usepackage{lpcompute}
+\usepackage[draw]{lpcompute}
 
 \begin{document}
 \LPSystem{he}[eq={2*x+y=4,x-y=-1},solve=false]
 \LPSolve{he}
 \LPPrintGaussSteps{he}[style=augmented]
 \LPCasioSystemKeys{he}[model=580]
-\LPTikzDrawSystem{he}[width=6.5cm,align=center,caption={$M(1;2)$}]
+\LinAlgDrawSystem{he}[width=6.5cm,align=center,caption={$M(1;2)$}]
 
 \LPSystem{he_m}[param=m,eq={m*x+y=m+1,x+m*y=2}]
 \LPPrintParamDiscussion{he_m}[show-determinants=true]

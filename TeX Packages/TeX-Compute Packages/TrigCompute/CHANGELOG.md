@@ -8,6 +8,7 @@
 - QA tooling is shared: `gate/check.py` and the `qa/` entry points call `../tools/`, with per-package settings in `qa/config.py`. The gate also checks date format, key naming and the `table` default.
 
 ### Fixed
+- `\TrigBuildTrueFalse` with `domain=` no longer reads the domain object's variable name instead of its id: items 3 and 4 printed `na` for even seeds and odd seeds stopped with "Missing number". `\fasttrig_store_get_raw:nn` now e-expands both arguments, like `\fasttrig_store_exists:n` (this also repairs the derived-field lookup in `fasttrig-access.sty`).
 - `build.lua` now unpacks and installs the runtime files in `drivers/`, which `src/` loads; a clean install no longer lacks them.
 
 ### Added
