@@ -140,6 +140,9 @@ def timed(loops, runs, prelude=""):
     return result
 
 
+CHAIN = 40  # số phép cộng trong chuỗi
+
+
 def measure_rat(runs=5):
     result = {}
     for case, (op, a, b, times) in CASES.items():
@@ -160,25 +163,25 @@ def measure_rat(runs=5):
         if kernel == "A":
             step = "\\tl_set:Ne \\l_r_tl { \\exp_args:NV \\rata_add:nn \\l_r_tl { {1} {##1} } }"
         zero = "0" if kernel == "graph" else "{0}{1}"
-        inner = f"\\tl_set:Nn \\l_r_tl {{ {zero} }} \\int_step_inline:nn {{ 40 }} {{ {step} }}"
-        chain[kernel] = (inner, 5)
+        inner = f"\\tl_set:Nn \\l_r_tl {{ {zero} }} \\int_step_inline:nn {{ {CHAIN} }} {{ {step} }}"
+        chain[kernel] = (inner, 1)
     prelude = "\\cs_generate_variant:Nn \\__fastprob_rat_add:nnN { VnN }\n"
     body = prelude + "\\int_new:N \\l_b_int\n"
     for kernel, (code, times) in chain.items():
         body += (f"\\int_set:Nn \\l_b_int {{ \\sys_timer: }}\n\\int_step_inline:nn {{ {times} }} "
-                 f"{{ {code.replace('##1', '####1')} }}\n"
+                 f"{{ {code} }}\n"
                  f"\\iow_term:x {{ T~{kernel}~=~\\int_eval:n {{ \\sys_timer: - \\l_b_int }} }}\n"
                  f"\\iow_term:x {{ C~{kernel}~=~\\tl_to_str:N \\l_r_tl }}\n")
-    logs = [run(latex(body)) for _ in range(runs)]
-    want = sum(Fraction(1, k) for k in range(1, 41))
-    name = "chuỗi 40 phép cộng 1/k (ms)"
+    logs = [run(latex(body)) for _ in range(min(runs, 3))]
+    want = sum(Fraction(1, k) for k in range(1, CHAIN + 1))
+    name = f"chuỗi {CHAIN} phép cộng 1/k (ms)"
     result[name] = {}
     for kernel in chain:
         got = re.search(rf"^C {kernel} = (.*)$", logs[0], re.M)[1].replace(" ", "")
         parts = re.fullmatch(r"\{(-?\d+)\}\{(\d+)\}", got)
         value = Fraction(int(parts[1]), int(parts[2])) if parts else Fraction(got)
         ticks = statistics.median(int(re.search(rf"^T {kernel} = (\d+)$", log, re.M)[1]) for log in logs)
-        result[name][kernel] = round(ticks / 65536 / 5 * 1000, 1) if value == want else f"SAI: {got[:40]}"
+        result[name][kernel] = round(ticks / 65536 * 1000, 1) if value == want else f"SAI: {got[:40]}"
     print(name, result[name])
     return result
 
@@ -206,7 +209,11 @@ def measure_store(runs=5):
     # (số trường, số đối tượng có sẵn, số lần ghi)
     for fields, objects, writes in ((8, 1, 500), (8, 1000, 500), (50, 100, 100), (500, 10, 10)):
         setup = prelude + "".join(
-            f"\\int_step_inline:nn {{ {objects} }} {{ \\{s}_write:nn {{ o##1 }} {{ {fields} }} }}\n" for s in STORES)
+            f"\\int_step_inline:nn {{ {objects} }} {{ \\{s}_write:nn {{ o#1 }} {{ {fields} }} }}\n"
+            # Dừng nếu đối tượng cuối không đọc được: số đo khi đó vô nghĩa.
+            f"\\str_if_eq:eeTF {{ \\{s}_item:nn {{ o{objects} }} {{ f{fields} }} }} {{ v{fields} }} "
+            f"{{ }} {{ \\errmessage {{ setup~failed~{s} }} }}\n"
+            for s in STORES)
         loops = {}
         for s in STORES:
             last = f"{{o{objects}}} {{f{fields}}}"
