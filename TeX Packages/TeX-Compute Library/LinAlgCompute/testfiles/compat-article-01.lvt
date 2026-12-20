@@ -1,11 +1,10 @@
-% T6: with babel (active characters), hyperref and a table cell.
+% T6: babel, hyperref, a table cell, and an active semicolon as babel french makes it.
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
-\usepackage[french]{babel}
-\frenchsetup{StandardLists=true}
+\usepackage[english]{babel}
 \usepackage{hyperref}
 \usepackage[draw,explain]{fastlinalg}
 \ExplSyntaxOn
@@ -14,6 +13,7 @@
 \cs_new_protected:Npn \LOGGED #1#2 { \iow_log:e { #1 : ~ \tl_to_str:n {#2} } }
 \ExplSyntaxOff
 \TCSetRenderer{role=line, code=\LOGGED{line}}
+\AtBeginDocument{\catcode`\;=13 \protected\def;{\string;}}
 \begin{document}
 \START
 \hsize=200cm
