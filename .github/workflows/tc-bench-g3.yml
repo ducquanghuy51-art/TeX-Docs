@@ -1,0 +1,54 @@
+name: TeX-Compute bench G3
+
+# plan-003, cổng G3: từng phép của tccore so với nhân của các gói cũ.
+# Mọi phương án đo trên cùng một máy trong một lượt nên so được với nhau.
+
+on:
+  push:
+    paths:
+      - "TeX Packages/TeX-Compute Library/bench/g3/*.py"
+      - ".github/workflows/tc-bench-g3.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LIBRARY: TeX Packages/TeX-Compute Library
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-latexextra
+            collection-pictures
+            collection-fontsrecommended
+            collection-mathscience
+            collection-luatex
+            l3build
+            vntex
+      - name: Giải nén tccore
+        run: cd "$LIBRARY/core" && l3build unpack
+      - name: Đo
+        run: python "$LIBRARY/bench/g3/run.py"
+      # Ghi chú đọc được trên trang tổng quan của lượt chạy.
+      - name: Công bố số đo
+        run: |
+          for key in rat_us chain_ms store_us lua_us; do
+            echo "::notice title=$key::$(jq -c .$key "$LIBRARY/bench/g3/results.json")"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g3-results
+          path: ${{ env.LIBRARY }}/bench/g3/results.json
