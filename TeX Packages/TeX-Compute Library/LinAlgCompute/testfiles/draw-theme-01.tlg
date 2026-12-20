@@ -11,6 +11,7 @@ palette.title=primary
 palette.result=accent
 palette.table-header=primary
 palette.highlight=highlight
+palette.canvas=canvas
 ============================================================
 ============================================================
 TEST 2: probe-tokens
@@ -23,6 +24,7 @@ palette.title=secondary
 palette.result=primary
 palette.table-header=accent
 palette.highlight=grid
+palette.canvas=canvas
 ============================================================
 ============================================================
 TEST 3: probe-figure
@@ -44,5 +46,6 @@ palette.title=primary
 palette.result=accent
 palette.table-header=primary
 palette.highlight=highlight
+palette.canvas=canvas
 explained
 ============================================================

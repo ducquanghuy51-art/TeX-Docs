@@ -12,7 +12,8 @@
   {
     \clist_map_inline:nn
       { mark.radius , layout.figure , layout.explain-fill , palette.text , palette.title ,
-        palette.result , palette.table-header , palette.highlight }
+        palette.result , palette.table-header , palette.highlight ,
+        palette.canvas }
       { \iow_log:e { ##1 = \tc_theme_token:n {##1} } }
   }
 \msg_redirect_class:nn { warning } { info }

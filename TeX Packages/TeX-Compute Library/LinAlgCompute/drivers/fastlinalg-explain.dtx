@@ -94,6 +94,7 @@
                 { explain.result } { result }
                 { table.header }   { table-header }
                 { table.highlight } { highlight }
+                { explain.canvas } { canvas }
               }
               { text }
           }
@@ -127,7 +128,7 @@
       {
         \group_begin:
         \dim_zero:N \fboxsep
-        \colorbox { tcCanvas }
+        \colorbox { \@@_colour_of:n { explain.canvas } }
           { \parbox { \linewidth } { \@@_element:nn {#1} {#2} } }
         \group_end:
       }
