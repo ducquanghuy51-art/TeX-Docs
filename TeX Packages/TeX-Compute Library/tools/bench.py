@@ -11,6 +11,7 @@ Gói được nạp thẳng từ cây nguồn qua TEXINPUTS, không dùng bản 
 """
 import argparse
 import datetime
+import hashlib
 import json
 import os
 import platform
@@ -139,7 +140,7 @@ def output(*command):
     return subprocess.run(command, cwd=LIBRARY, capture_output=True, text=True, check=True).stdout
 
 
-def measure_library(runs):
+def measure_library(runs, skip_failing=False):
     """Tỉ số thời gian so với một phép chuẩn, để bớt phụ thuộc máy."""
     reference = "\\ExplSyntaxOn\\int_step_inline:nn{2000}{\\fp_set:Nn\\l_tmpa_fp{sin(1.2345)}}\\ExplSyntaxOff x"
     jobs = {"(empty)": (document(), None), "(reference)": (document(body=reference), None)}
@@ -151,8 +152,16 @@ def measure_library(runs):
         env = dict(os.environ, TEXINPUTS=os.pathsep.join([".", unpacked, (core / "build" / "unpacked").as_posix(), ""]))
         for path in sorted((root / "bench").glob("*.tex")):
             jobs[f"{root.name}/{path.stem}"] = (path.read_text(encoding="utf-8"), env)
-    samples = {name: [] for name in jobs}
+    digests = {name: hashlib.sha256(source.encode()).hexdigest()[:12] for name, (source, _) in jobs.items()}
     with tempfile.TemporaryDirectory() as tmp:
+        if skip_failing:  # commit gốc có thể chưa có lệnh mà bài đo mới dùng
+            for name, (source, env) in list(jobs.items()):
+                try:
+                    pdflatex(Path(tmp), source, env or environment())
+                except SystemExit:
+                    print(f"bỏ qua {name}: không biên dịch được")
+                    del jobs[name]
+        samples = {name: [] for name in jobs}
         for _ in range(runs):
             for name, (source, env) in jobs.items():
                 elapsed, _log = pdflatex(Path(tmp), source, env or environment())
@@ -163,7 +172,8 @@ def measure_library(runs):
     return {
         "reference_s": round(unit, 3),
         "jobs": {
-            name: {"seconds": round(value - empty, 3), "ratio": round((value - empty) / unit, 3)}
+            name: {"seconds": round(value - empty, 3), "ratio": round((value - empty) / unit, 3),
+                   "source": digests[name]}
             for name, value in median.items()
         },
     }
@@ -176,7 +186,8 @@ def regressions(base, current):
         if name.endswith("/load") and job["seconds"] > LOAD_LIMIT_S:
             found.append(f"[G2] {name}: nạp {job['seconds']} s, ngưỡng {LOAD_LIMIT_S} s")
         old = base.get("jobs", {}).get(name)
-        if old is None:
+        # bài đo đã đổi nội dung thì hai số không so được
+        if old is None or old.get("source") != job.get("source"):
             continue
         allowed = old["ratio"] * current["reference_s"]
         if job["seconds"] > allowed * 1.10 and job["seconds"] - allowed > NOISE_FLOOR_S:
@@ -184,18 +195,43 @@ def regressions(base, current):
     return found
 
 
+def self_test(base, current):
+    """Mốc hạ còn một nửa phải làm mọi bài đủ lớn báo G4; nếu không, cổng vô dụng."""
+    lowered = {"jobs": {name: {**job, "ratio": job["ratio"] / 2} for name, job in base.get("jobs", {}).items()}}
+    compared = [name for name, job in current["jobs"].items()
+                if job["seconds"] > 4 * NOISE_FLOOR_S
+                and lowered["jobs"].get(name, {}).get("source", "?") == job.get("source")]
+    flagged = [line for line in regressions(lowered, current) if line.startswith("[G4]")]
+    return compared, [name for name in compared if not any(f" {name}:" in line for line in flagged)]
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("mode", choices=["old", "update", "check"])
     parser.add_argument("--runs", type=int, default=5)
+    parser.add_argument("--self-test", action="store_true",
+                        help="với check: kiểm cả việc cổng G4 báo đỏ khi mốc hạ một nửa")
     parser.add_argument("--baseline", type=Path, default=LIBRARY / "bench" / "baseline.json")
+    parser.add_argument("--skip-failing", action="store_true",
+                        help="với update: bỏ bài không biên dịch được")
     args = parser.parse_args()
     data = json.loads(args.baseline.read_text(encoding="utf-8")) if args.baseline.exists() else {}
     if args.mode == "check":
         if "library" not in data:
             sys.exit(f"{args.baseline} chưa có mốc thư viện; chạy `bench.py update`")
-        found = regressions(data["library"], measure_library(args.runs))
+        current = measure_library(args.runs)
+        for name, job in current["jobs"].items():
+            old = data["library"].get("jobs", {}).get(name, {})
+            same = old.get("source") == job["source"]
+            print(f"  {name}: {job['seconds']} s, tỉ số {job['ratio']}"
+                  + (f", mốc {old['ratio']}" if same else ", không có mốc"))
+        found = regressions(data["library"], current)
+        if args.self_test:
+            compared, missed = self_test(data["library"], current)
+            print(f"tự kiểm: {len(compared)} bài, mốc hạ một nửa")
+            if missed or not compared:
+                found.append(f"[G4] cổng không báo đỏ khi mốc hạ một nửa: {missed or 'không có bài nào để so'}")
         print("\n".join(found) or "hiệu năng đạt")
         sys.exit(1 if found else 0)
     result = {
@@ -206,7 +242,7 @@ def main():
         "runs": args.runs,
     }
     if args.mode == "update":
-        result.update(measure_library(args.runs))
+        result.update(measure_library(args.runs, args.skip_failing))
         data["library"] = result
     else:
         result["uncommitted_changes"] = bool(output("git", "status", "--porcelain", "--", str(OLD)).strip())

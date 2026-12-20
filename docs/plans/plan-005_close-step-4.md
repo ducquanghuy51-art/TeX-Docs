@@ -1,0 +1,82 @@
+# Plan 005: Chốt bước 4 của plan-003 (`LinAlgCompute` qua đủ G1–G7)
+
+> Ngày: 2026-12-20. Trạng thái: **đã duyệt**. Nhánh `style/p0-freeze`, sau plan-004 (đợt 4a–4g).
+
+## 1. Hiện trạng
+
+| Cổng | Đã có | Còn thiếu |
+| :--- | :--- | :--- |
+| G1 | Oracle Python đạt; 606 ca khớp gói cũ | Không |
+| G2, G3 | Đo ở plan-004, mục 6 | Không |
+| G4 | `tools/bench.py`, job `perf` | Chưa đo lần nào: job chỉ chạy khi có pull request, và `main` chưa có thư viện nên không có mốc để so |
+| G5 | 22 lệnh, mọi khóa và 19 thông báo đều xuất hiện trong test; lệnh có tài liệu (rà tự động, ở mức "có mặt") | Đầu vào biên, đảo thứ tự khóa (K2, T2); tương thích `beamer`, `babel`, `hyperref`, ô bảng (T6) |
+| G6 | Actions xanh, 0 cảnh báo | Không |
+| G7 | Vai trò, bộ vẽ thay thế, hook | Có chỗ gán cứng; chưa có test chứng minh (T9); chưa so ảnh (T7) |
+
+Chỗ gán cứng đã thấy, mà `check.py` (luật H1) không bắt:
+
+| Tệp | Chỗ |
+| :--- | :--- |
+| `fastlinalg-draw.dtx` | nhãn ép `text = tcInk`, đè lên vai trò `label`; bề rộng hình cố định 7 cm |
+| `fastlinalg-draw-figures.dtx` | `circle [ radius = 1.5pt ]`, không dùng token `mark.size` |
+| `fastlinalg-explain.dtx` | bảng màu theo vai trò viết trong driver (`tcPrimary`, `tcAccent`, `tcInk`) |
+| theme nền tối | hình và lời giải không tô nền `tcCanvas` |
+
+## 2. Các đợt
+
+Mỗi đợt kết thúc bằng push và Actions xanh.
+
+### 4h. Hồi quy tốc độ (G4)
+
+1. `LinAlgCompute/bench/`: `load.tex` không tùy chọn (đúng định nghĩa G2), thêm `load-drivers.tex` và `solve.tex` (bộ đầu vào cố định cho sáu loại bài).
+2. Job `perf` chạy cả khi push: so với commit trước (`github.event.before`), thêm `workflow_dispatch`. Xét cả `drivers/`, không chỉ `src/`.
+3. `bench.py`: giới hạn G2 chỉ áp cho bài `load`.
+
+**Xong khi:** job `perf` chạy thật trên Actions, và một lần thử với mốc hạ thấp làm nó báo đỏ.
+
+### 4i. Theme (G7)
+
+1. Sửa bốn chỗ gán cứng ở mục 1: cỡ chấm và bề rộng hình lấy từ token, màu chữ theo vai trò, màu lời giải khai trong theme, theme nền tối tô nền.
+2. `check.py`: H1 bắt thêm tên màu `tc*`, `radius =` và kích thước viết số trong driver.
+3. Test T9: một theme thử đổi mọi token và vai trò của `fastlinalg`; mỗi vai trò có một test cho bộ vẽ thay thế và hook.
+4. So ảnh (T7): dựng ảnh chuẩn cho hình và lời giải bằng `pdftoppm`, chạy trên Actions.
+
+**Xong khi:** mọi vai trò đổi được bằng theme mà không sửa thư viện, và test ảnh đỏ khi đổi màu một vai trò.
+
+### 4j. Độ phủ và tương thích (G5, T6)
+
+1. Test đầu vào biên và đảo thứ tự khóa cho 22 lệnh.
+2. Test `beamer` (cả `draw` và `explain`), `babel` tiếng Việt, `hyperref`, lệnh đặt trong ô bảng.
+3. Test thông báo tiếng Việt (`locale = vi`).
+
+**Xong khi:** các test trên đạt với ba engine.
+
+### 4k. Tính năng thiếu và đóng bước
+
+1. Làm các tính năng được chọn ở mục 3.
+2. Chạy lại `compare_legacy.py`, đo G2–G4.
+3. Ghi kết quả từng cổng vào plan-003; ghi các vấp váp mới vào mục 12.1.
+
+## 3. Cần quyết định: tính năng gói cũ có, gói mới chưa có
+
+| Tính năng | Đề xuất | Lý do |
+| :--- | :--- | :--- |
+| Chấm rỗng cho đỉnh bị loại | Làm ở 4k | Hình hiện tại vẽ sai nghĩa toán học |
+| Vẽ điểm thử | Làm ở 4k | Dùng trong lời giải phổ thông |
+| Vẽ từng bước trong `beamer` | Để sau, trước bước 7 | Đã có `\LPDrawStep{step = k}` để tự ghép |
+| Chiếu đỉnh lên trục | Để sau, trước bước 7 | Chỉ là trang trí |
+| Hướng của miền không bị chặn | Để sau, trước bước 7 | Chưa có nơi nào dùng |
+
+Mục "để sau" được ghi vào plan-003 mục 11 như điều kiện xóa gói cũ.
+
+## 4. Rủi ro
+
+| Rủi ro | Giảm thiểu |
+| :--- | :--- |
+| Máy CI dao động làm G4 báo nhầm | Đo hai commit trên cùng máy, trung vị; giữ ngưỡng 10% và 0,05 giây |
+| So ảnh lệch giữa TeX Live 2025 và latest | Chỉ so ảnh trên một bản, bằng pdfTeX |
+| Sửa lõi theme làm đổi hình các gói sau | Sửa bây giờ, trước khi có gói thứ hai; chạy test mọi gói |
+
+## 5. Ngoài phạm vi
+
+Bước 5 (bảy gói còn lại), xóa gói cũ, trỏ `sync-packages.mjs` và TeX Editor sang thư viện mới.

@@ -7,6 +7,7 @@ on:
       - ".github/workflows/tc-library.yml"
   pull_request:
     paths: *paths
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -65,7 +66,7 @@ jobs:
       - run: python "$LIBRARY/tools/check.py" full
 
   perf:
-    if: github.event_name == 'pull_request'
+    # G4: so với commit gốc của pull request, hoặc với commit trước khi push.
     needs: fast
     runs-on: ubuntu-latest
     steps:
@@ -79,15 +80,40 @@ jobs:
         with:
           packages: *packages
       # Máy CI khác máy đo mốc, nên so hai commit trên cùng một máy.
-      - name: Đo commit gốc
+      - name: Chọn commit gốc
+        id: base
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          git diff --quiet ${{ github.event.pull_request.base.sha }} HEAD -- "$LIBRARY/*/src" && exit 0
-          git worktree add ../base ${{ github.event.pull_request.base.sha }}
+          base="$BEFORE"
+          git cat-file -e "$base^{commit}" 2>/dev/null || base=$(git rev-parse HEAD~1)
+          if git diff --quiet "$base" HEAD -- "$LIBRARY/*/src" "$LIBRARY/*/drivers" "$LIBRARY/*/bench" \
+              "$LIBRARY/tools/bench.py" .github/workflows/tc-library.yml; then
+            echo "Mã không đổi so với $base, không đo."
+          else
+            echo "sha=$base" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Đo commit gốc
+        if: steps.base.outputs.sha
+        run: |
+          git worktree add ../base ${{ steps.base.outputs.sha }}
           if [ -f "../base/$LIBRARY/tools/bench.py" ]; then
-            python "../base/$LIBRARY/tools/bench.py" update --baseline "$RUNNER_TEMP/base.json"
+            # cùng công cụ và cùng bài đo; chỉ mã nguồn là của commit gốc
+            cp "$LIBRARY"/tools/*.py "../base/$LIBRARY/tools/"
+            for bench in "$LIBRARY"/*/bench; do
+              package="../base/${bench%/bench}"
+              if [ -d "$package" ]; then rm -rf "$package/bench" && cp -r "$bench" "$package/bench"; fi
+            done
+            python "../base/$LIBRARY/tools/bench.py" update --skip-failing --baseline "$RUNNER_TEMP/base.json"
           fi
       - name: So với commit gốc
+        if: steps.base.outputs.sha
         run: |
           if [ -f "$RUNNER_TEMP/base.json" ]; then
-            python "$LIBRARY/tools/check.py" perf --baseline "$RUNNER_TEMP/base.json"
+            python "$LIBRARY/tools/bench.py" check --self-test --baseline "$RUNNER_TEMP/base.json" | tee perf.txt
+            exit "${PIPESTATUS[0]}"
           fi
+      - name: Công bố số đo
+        if: always() && hashFiles('perf.txt') != ''
+        run: |
+          while IFS= read -r line; do echo "::notice title=perf::$line"; done < <(grep -v '^ *$' perf.txt | tail -9)
