@@ -53,6 +53,13 @@ Giới hạn: chỉ bài trên 0,2 giây mới đủ lớn để bắt hồi quy
 
 **Xong khi:** mọi vai trò đổi được bằng theme mà không sửa thư viện, và test ảnh đỏ khi đổi màu một vai trò.
 
+**Kết quả** (lượt chạy 50688062803, commit `a82dc87`): xong các mục 1–3, mục 4 để lại.
+
+- Bốn chỗ gán cứng đã chuyển sang theme: token mới `mark.radius`, `layout.figure`, `palette.text/title/result/table-header/highlight`, vai trò mới `background` (hình được tô nền `tcCanvas`).
+- `check.py` luật H1 bắt thêm tên màu `tc*`, `radius = <số>` và kích thước viết số.
+- Test `draw-theme-01`: một theme đổi mọi token mới; hình ra đúng bán kính, có nền.
+- **Chưa làm:** so ảnh (T7), và lời giải (`explain`) chưa tô nền trong theme tối. Hai việc này chuyển sang đợt 4j.
+
 ### 4j. Độ phủ và tương thích (G5, T6)
 
 1. Test đầu vào biên và đảo thứ tự khóa cho 22 lệnh.
