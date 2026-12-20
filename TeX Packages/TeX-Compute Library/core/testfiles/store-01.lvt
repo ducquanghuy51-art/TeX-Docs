@@ -6,7 +6,7 @@
 \ExplSyntaxOff
 \usepackage{tccore}
 \ExplSyntaxOn
-\tl_gset:Nn \g_tc_locale_tl { en }
+\tl_set:Nn \l_tc_locale_tl { en }
 \prop_new:N \l_test_prop
 \tl_new:N \l_test_tl
 \cs_new_protected:Npn \ShowItem #1#2

@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Push mới lên cùng nhánh thì hủy lần chạy cũ.
+concurrency:
+  group: tc-library-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   LIBRARY: TeX Packages/TeX-Compute Library
 
@@ -25,7 +30,6 @@ jobs:
       - run: python "$LIBRARY/tools/check.py" fast
 
   full:
-    if: github.event_name == 'pull_request'
     needs: fast
     runs-on: ubuntu-latest
     strategy:

@@ -13,6 +13,8 @@
 \DocInput{tccore-number.dtx}
 \DocInput{tccore-surd.dtx}
 \DocInput{tccore-parse.dtx}
+\DocInput{tccore-setup.dtx}
+\DocInput{tccore-command.dtx}
 \end{document}
 %</driver>
 % \fi
@@ -24,7 +26,8 @@
 %
 % \begin{documentation}
 %
-% The shared core of the library. It defines no document commands yet.
+% The shared core of the library. Its document commands are
+% \cs{TCDefinePreset} and \cs{TCShow}.
 % The options |draw| and |explain| are accepted and do nothing: the
 % core has no driver.
 %
@@ -53,6 +56,8 @@
 \file_input:n { tccore-number.code.tex }
 \file_input:n { tccore-surd.code.tex }
 \file_input:n { tccore-parse.code.tex }
+\file_input:n { tccore-setup.code.tex }
+\file_input:n { tccore-command.code.tex }
 %</package>
 %    \end{macrocode}
 %

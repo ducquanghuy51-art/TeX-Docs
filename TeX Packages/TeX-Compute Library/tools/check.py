@@ -32,6 +32,7 @@ FORBIDDEN_PRIMITIVES = re.compile(
     r"\\(def|edef|gdef|xdef|newcommand|renewcommand|providecommand|makeatletter|"
     r"NewDocumentCommand|NewExpandableDocumentCommand)(?![A-Za-z_:])"
 )
+DOCUMENT_COMMAND = re.compile(r"\\New(Expandable)?DocumentCommand(?![A-Za-z_:])")
 PRESENTATION = re.compile(
     r"\\(draw|node|fill|path|textbf|textit|color|textcolor|definecolor|usetikzlibrary)(?![A-Za-z_:])"
     r"|\{\s*(tikz|xcolor|color|booktabs)\s*\}"
@@ -159,7 +160,10 @@ def check_code(report, root, manifest):
                 if number - start + 1 > MAX_FUNCTION_LINES and function not in limits:
                     report.add("S6", here, f"hàm `{function}` dài hơn {MAX_FUNCTION_LINES} dòng")
                 start = None
-            if found := FORBIDDEN_PRIMITIVES.search(code):
+            # Chỉ module sinh lệnh của lõi được định nghĩa lệnh tài liệu (6.7).
+            allowed = path.name == "tccore-command.dtx"
+            searched = DOCUMENT_COMMAND.sub("", code) if allowed else code
+            if found := FORBIDDEN_PRIMITIVES.search(searched):
                 report.add("L1", here, f"dùng `{found.group(0)}`")
             for owner in re.findall(r"\\(?:[lgc]_)?__([a-z]+)_", code):
                 if owner != short:

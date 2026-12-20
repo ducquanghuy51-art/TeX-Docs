@@ -26,6 +26,20 @@
 %   argument. Empty if the field does not exist. Constant time.
 % \end{function}
 %
+% \begin{function}[EXP]{\tc_store_value:n}
+%   \begin{syntax}
+%     \cs{tc_store_value:n} \Arg{id.field}
+%   \end{syntax}
+%   The value of a reference. Raises |unknown-field| if there is none.
+% \end{function}
+%
+% \begin{function}{\tc_store_fields:nN}
+%   \begin{syntax}
+%     \cs{tc_store_fields:nN} \Arg{id} \meta{seq var}
+%   \end{syntax}
+%   The field names, in the order they were written.
+% \end{function}
+%
 % \begin{function}{\tc_store_get:nnN}
 %   \begin{syntax}
 %     \cs{tc_store_get:nnN} \Arg{id} \Arg{field} \meta{tl var}
@@ -99,6 +113,18 @@
 \cs_new:Npn \tc_store_item:nn #1#2
   { \cs_if_exist:cT { g_@@_obj_#1.#2 }
     { \exp_not:v { g_@@_obj_#1.#2 } } }
+\cs_new:Npn \tc_store_value:n #1
+  {
+    \cs_if_exist:cTF { g_@@_obj_#1 }
+      { \exp_not:v { g_@@_obj_#1 } }
+      { \msg_expandable_error:nnn { tccore } { unknown-ref } {#1} }
+  }
+\cs_new_protected:Npn \tc_store_fields:nN #1#2
+  {
+    \seq_if_exist:cTF { g_@@_fields_#1_seq }
+      { \seq_set_eq:Nc #2 { g_@@_fields_#1_seq } }
+      { \seq_clear:N #2 }
+  }
 \prg_new_conditional:Npnn \tc_store_if_exist:n #1 { p , T , F , TF }
   {
     \cs_if_exist:cTF { g_@@_fields_#1_seq }

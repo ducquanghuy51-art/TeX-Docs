@@ -6,7 +6,7 @@
 \ExplSyntaxOff
 \usepackage{tccore}
 \ExplSyntaxOn
-\tl_gset:Nn \g_tc_locale_tl { en }
+\tl_set:Nn \l_tc_locale_tl { en }
 \tl_new:N \l_test_tl
 \cs_new_protected:Npn \Show #1 { \iow_log:e {#1} }
 \ExplSyntaxOff
@@ -36,10 +36,10 @@
 \TEST { format }
   {
     \Show { \tc_number_format_decimal:nn { {-5}{4} } { 4 } }
-    \tl_gset:Nn \g_tc_locale_tl { vi }
+    \tl_set:Nn \l_tc_locale_tl { vi }
     \Show { \tc_number_format_decimal:nn { {-5}{4} } { 4 } }
     \Show { \tc_number_format_decimal:nn { {7}{1} } { 4 } }
-    \tl_gset:Nn \g_tc_locale_tl { en }
+    \tl_set:Nn \l_tc_locale_tl { en }
     \Show { \tc_number_format_fraction:n { {-1}{2} } }
     \Show { \tc_number_format_fraction:n { {1}{1} } }
     \Show { \tc_number_format_fraction:n { {0}{1} } }

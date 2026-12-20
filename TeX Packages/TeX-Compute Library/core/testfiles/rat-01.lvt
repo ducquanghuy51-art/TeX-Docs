@@ -6,7 +6,7 @@
 \ExplSyntaxOff
 \usepackage{tccore}
 \ExplSyntaxOn
-\tl_gset:Nn \g_tc_locale_tl { en }
+\tl_set:Nn \l_tc_locale_tl { en }
 \cs_new_protected:Npn \Show #1 { \iow_log:e {#1} }
 \ExplSyntaxOff
 \begin{document}

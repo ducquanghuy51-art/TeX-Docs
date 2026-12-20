@@ -6,7 +6,7 @@
 \ExplSyntaxOff
 \usepackage{tccore}
 \ExplSyntaxOn
-\tl_gset:Nn \g_tc_locale_tl { en }
+\tl_set:Nn \l_tc_locale_tl { en }
 \tl_new:N \l_test_tl
 \tl_new:N \l_test_field_tl
 \seq_new:N \l_test_seq

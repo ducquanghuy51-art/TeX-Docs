@@ -60,7 +60,7 @@
       {#1} \l_@@_number_parts_seq
       { \@@_number_build:N #2 }
       {
-        \msg_error:nnnn { tccore } { bad-input } {#1} { number }
+        \msg_error:nnnn { tccore } { bad-input } {#1} { numeral }
         \tl_set:Nn #2 { { 0 } { 1 } }
       }
   }
@@ -171,7 +171,7 @@
   {
     #1
     \tl_if_empty:nF {#2}
-      { \str_if_eq:VnTF \g_tc_locale_tl { en } { . } { { , } } #2 }
+      { \str_if_eq:VnTF \l_tc_locale_tl { en } { . } { { , } } #2 }
   }
 \cs_new:Npn \tc_number_format_fraction:n #1
   { \@@_number_multiple:nnn #1 { } }

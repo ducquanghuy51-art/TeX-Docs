@@ -8,9 +8,20 @@
 %
 % Every message has an English and a Vietnamese text.
 %
-% \begin{variable}{\g_tc_locale_tl}
-%   Language of the messages: |vi| (default) or |en|.
+% \begin{variable}{\l_tc_locale_tl}
+%   Language of the messages and of numbers: |vi| (default) or |en|.
 % \end{variable}
+%
+% \begin{variable}{\l_tc_msg_on_error_tl}
+%   |error| (default), |warning| or |silent|.
+% \end{variable}
+%
+% \begin{function}{\tc_msg_report:nnn}
+%   \begin{syntax}
+%     \cs{tc_msg_report:nnn} \Arg{message} \Arg{arg 1} \Arg{arg 2}
+%   \end{syntax}
+%   Raises a message of |tccore| at the current level.
+% \end{function}
 %
 % \end{documentation}
 %
@@ -21,14 +32,16 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=tc>
-\tl_new:N \g_tc_locale_tl
-\tl_gset:Nn \g_tc_locale_tl { vi }
+\tl_new:N \l_tc_locale_tl
+\tl_new:N \l_tc_msg_on_error_tl
+\tl_set:Nn \l_tc_msg_on_error_tl { error }
+\tl_set:Nn \l_tc_locale_tl { vi }
 %    \end{macrocode}
 %
 % The arguments are the English and the Vietnamese text.
 %    \begin{macrocode}
 \cs_new:Npn \@@_msg_text:nn #1#2
-  { \str_if_eq:VnTF \g_tc_locale_tl { en } {#1} {#2} }
+  { \str_if_eq:VnTF \l_tc_locale_tl { en } {#1} {#2} }
 %    \end{macrocode}
 %
 %    \begin{macrocode}
@@ -43,12 +56,20 @@
     \str_case:nn {#1}
       {
         { id }       { an~id:~not~empty,~no~dot }
-        { number }   { an~integer,~a~decimal~or~a~fraction }
+        { numeral }  { an~integer,~a~decimal~or~a~fraction }
         { radicand } { a~value~that~is~not~negative }
         { int }      { an~integer }
         { pair }     { name=value }
         { point }    { a~point~such~as~(1,~2) }
         { ref }      { id.field }
+        { preset }   { the~name~of~a~defined~preset }
+        { command }  { the~name~of~a~command }
+        { decimals } { an~integer~that~is~not~negative }
+        { number }   { exact~or~float }
+        { locale }   { vi~or~en }
+        { on-error } { error,~warning~or~silent }
+        { into }     { a~macro }
+        { all }      { true~or~false }
       }
   }
 \cs_new:Npn \@@_msg_expected_vi:n #1
@@ -56,12 +77,20 @@
     \str_case:nn {#1}
       {
         { id }       { một~id:~không~rỗng,~không~có~dấu~chấm }
-        { number }   { số~nguyên,~số~thập~phân~hoặc~phân~số }
+        { numeral }  { số~nguyên,~số~thập~phân~hoặc~phân~số }
         { radicand } { một~giá~trị~không~âm }
         { int }      { số~nguyên }
         { pair }     { tên=giá~trị }
         { point }    { một~điểm,~ví~dụ~(1,~2) }
         { ref }      { id.trường }
+        { preset }   { tên~một~preset~đã~đặt }
+        { command }  { tên~một~lệnh }
+        { decimals } { số~nguyên~không~âm }
+        { number }   { exact~hoặc~float }
+        { locale }   { vi~hoặc~en }
+        { on-error } { error,~warning~hoặc~silent }
+        { into }     { một~macro }
+        { all }      { true~hoặc~false }
       }
   }
 \msg_new:nnn { tccore } { unknown-id }
@@ -75,6 +104,12 @@
     \@@_msg_text:nn
       { Object~'#1'~has~no~field~'#2'. }
       { Đối~tượng~'#1'~không~có~trường~'#2'. }
+  }
+\msg_new:nnn { tccore } { unknown-ref }
+  {
+    \@@_msg_text:nn
+      { There~is~no~value~'#1'. }
+      { Không~có~giá~trị~'#1'. }
   }
 \msg_new:nnn { tccore } { zero-division }
   {
@@ -99,6 +134,33 @@
     \@@_msg_text:nn
       { Key~'#1'~is~given~twice. }
       { Khóa~'#1'~được~ghi~hai~lần. }
+  }
+\msg_new:nnn { tccore } { unknown-key }
+  {
+    \@@_msg_text:nn
+      {
+        Unknown~key~'#1'.
+        \tl_if_empty:nF {#2} { ~Did~you~mean~'#2'? }
+      }
+      {
+        Không~có~khóa~'#1'.
+        \tl_if_empty:nF {#2} { ~Có~phải~bạn~muốn~viết~'#2'? }
+      }
+  }
+\msg_new:nnn { tccore } { missing-key }
+  {
+    \@@_msg_text:nn
+      { The~key~'#1'~is~required. }
+      { Thiếu~khóa~bắt~buộc~'#1'. }
+  }
+\cs_new_protected:Npn \tc_msg_report:nnn #1#2#3
+  {
+    \str_case:VnF \l_tc_msg_on_error_tl
+      {
+        { warning } { \msg_warning:nnnn { tccore } {#1} {#2} {#3} }
+        { silent }  { }
+      }
+      { \msg_error:nnnn { tccore } {#1} {#2} {#3} }
   }
 %</code>
 %    \end{macrocode}

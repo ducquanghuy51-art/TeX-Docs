@@ -1,0 +1,71 @@
+% User commands: keys, priority, common commands, errors.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_new:N \l_test_tl
+\prop_new:N \l_test_prop
+\tc_command_prefix:n { Test }
+\tc_command_new:nnn { TestEcho } { id! , decimals , locale , preset , on-error }
+  {
+    \tc_command_get:nNT { id } \l_test_tl { \iow_log:e { id = \l_test_tl } }
+    \tc_command_get:nNTF { decimals } \l_test_tl
+      { \iow_log:e { decimals = \l_test_tl } }
+      { \iow_log:e { decimals~unset } }
+    \tc_command_format:nN { 2/3 } \l_test_tl
+    \iow_log:e { format = \exp_not:V \l_test_tl }
+  }
+\prop_put:Nnn \l_test_prop { p } { 2/3 }
+\prop_put:Nnn \l_test_prop { note } { \alpha }
+\tc_store_set:nN { u1 } \l_test_prop
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{priority-setup-scope-preset-command}{
+  \TestEcho{id=a}
+  \TestSetup{decimals=1}
+  \TestEcho{id=b}
+  \begin{TestScope}[decimals=2]
+    \TestEcho{id=c}
+    \TCDefinePreset{name=p, decimals=3}
+    \TestEcho{id=d, preset=p}
+    \TestEcho{id=e, preset=p, decimals=0}
+  \end{TestScope}
+  \TestEcho{id=f}
+}
+\TEST{get-val-print-clear}{
+  \TestGet{from=u1.p, into=\x}
+  \TYPE{x = \meaning\x}
+  \edef\y{\TestVal{u1.note}}
+  \TYPE{y = \meaning\y}
+  \setbox0=\hbox{\TestPrint{from=u1.p}\TestPrint{from=u1.note}}
+  \TCShow{id=u1}
+  \TestClear{id=u1}
+  \TCShow{id=u1}
+  \TestClear{all}
+}
+\TEST{show-command}{\TCShow{command=TestGet}}
+\TEST{errors-unknown-key-missing-key-duplicate-key}{
+  \TestEcho{id=a, decimal=2}
+  \TestEcho{decimals=2}
+  \TestEcho{id=a, id=b}
+}
+\TEST{errors-bad-input-unknown-ref}{
+  \TestEcho{id=a, decimals=-1}
+  \TestEcho{id}
+  \TestEcho{id=a, preset=nothing}
+  \TestGet{from=u9.p, into=\x}
+  \edef\y{\TestVal{u9.p}}
+  \TestClear{}
+}
+\TEST{on-error-and-locale}{
+  \TestEcho{id=a, other=1, on-error=silent}
+  \TestEcho{id=a, other=1, on-error=warning}
+  \TestEcho{id=a, locale=vi, decimals=2}
+  \TestEcho{id=a, decimals=2}
+}
+\END

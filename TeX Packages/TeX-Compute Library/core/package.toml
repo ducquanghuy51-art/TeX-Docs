@@ -9,3 +9,29 @@ rat    = ["msg", "bigint"]
 number = ["msg", "bigint", "rat"]
 surd   = ["msg", "bigint", "rat", "number"]
 parse  = ["msg"]
+setup  = []
+command = ["msg", "number", "parse", "store", "setup"]
+
+[keys.name]
+type = "text"
+meaning = "Tên của thứ đang đặt"
+
+[keys.command]
+type = "text"
+meaning = "Tên lệnh cần xem"
+
+[keys.all]
+type = "bool"
+meaning = "Áp dụng cho mọi đối tượng"
+
+[commands.TCDefinePreset]
+group  = "N1"
+level  = "basic"
+status = "experimental"
+keys   = ["name", "decimals", "number", "locale", "on-error"]
+
+[commands.TCShow]
+group  = "N7"
+level  = "basic"
+status = "experimental"
+keys   = ["command", "id"]
