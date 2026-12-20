@@ -498,7 +498,10 @@
     \exp_args:Ne \@@_bigint_short_start:nn
       {
         \prg_replicate:nn
-          { \int_mod:nn { 4 - \int_mod:nn { \str_count:n {#1} } { 4 } } { 4 } }
+          {
+            \int_mod:nn
+              { 4 - \int_mod:nn { \str_count:n {#1} } { 4 } } { 4 }
+          }
           { 0 }
         #1
       }
