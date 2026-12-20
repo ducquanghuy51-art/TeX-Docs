@@ -118,6 +118,7 @@
       { \A \s* \( (.*) \) \s* \Z } {#1} \l_@@_parse_seq
       {
         \tl_set:Ne \l_@@_parse_tl { \seq_item:Nn \l_@@_parse_seq { 2 } }
+        \tl_set:Ne \l_@@_parse_tl { \tl_to_str:N \l_@@_parse_tl }
         \tl_if_in:NnTF \l_@@_parse_tl { ; }
           { \seq_set_split:NnV #2 { ; } \l_@@_parse_tl }
           { \seq_set_split:NnV #2 { , } \l_@@_parse_tl }

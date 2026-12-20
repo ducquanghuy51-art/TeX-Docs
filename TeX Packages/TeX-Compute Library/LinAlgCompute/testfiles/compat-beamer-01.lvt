@@ -1,0 +1,25 @@
+% T6: inside a beamer frame.
+\input{regression-test.tex}
+\documentclass{beamer}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage[draw,explain]{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{frame}{
+  \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
+  \LPSolveRegion{id=R}
+  \begin{frame}
+    \LPDrawRegion{id=R}
+  \end{frame}
+  \begin{frame}
+    \LPExplainRegion{id=R}
+  \end{frame}
+  \TYPE{frame done}
+}
+\END

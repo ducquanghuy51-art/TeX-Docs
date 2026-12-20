@@ -51,6 +51,10 @@ jobs:
             pgf
             csquotes
             vntex
+            babel-french
+            babel-vietnamese
+            beamer
+            hyperref
       - run: python tools/check.py full
 
   perf:

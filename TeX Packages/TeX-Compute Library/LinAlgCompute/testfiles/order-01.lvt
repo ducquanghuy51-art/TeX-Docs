@@ -1,0 +1,66 @@
+% K2: the order of the keys does not matter.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_new:N \l_test_a_tl
+\tl_new:N \l_test_b_tl
+\cs_new_protected:Npn \Collect #1#2
+  {
+    \tl_clear:N #2
+    \tc_store_fields:nN {#1} \l_test_seq
+    \seq_map_inline:Nn \l_test_seq
+      { \tl_put_right:Ne #2 { ##1 = \tc_store_item:nn {#1} {##1} ; } }
+  }
+\seq_new:N \l_test_seq
+\cs_new_protected:Npn \Same #1#2
+  {
+    \Collect {#1} \l_test_a_tl
+    \Collect {#2} \l_test_b_tl
+    \tl_if_empty:NTF \l_test_a_tl
+      { \iow_log:n { #1 ~ is ~ empty } }
+      {
+        \tl_if_eq:NNTF \l_test_a_tl \l_test_b_tl
+          { \iow_log:e { #1 ~ and ~ #2 ~ are ~ the ~ same } }
+          { \iow_log:e { #1 ~ and ~ #2 ~ DIFFER } }
+      }
+  }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{systems}{
+  \LPDefineSystem{id=A1, eq={2x + y = 4, x - y = -1}}
+  \LPDefineSystem{eq={2x + y = 4, x - y = -1}, id=A2}
+  \LPSolveSystem{id=A1, method=cramer}
+  \LPSolveSystem{method=cramer, id=A2}
+  \Same{A1}{A2}
+}
+\TEST{regions-and-objectives}{
+  \LPDefineRegion{id=R1, ineq={x+2y<=10, 2x+y<=8, x>=0, y>=0}}
+  \LPDefineRegion{ineq={x+2y<=10, 2x+y<=8, x>=0, y>=0}, id=R2}
+  \LPSolveRegion{id=R1}
+  \LPSolveRegion{id=R2}
+  \Same{R1}{R2}
+  \LPDefineObjective{id=f1, expr=40x+30y}
+  \LPDefineObjective{expr=40x+30y, id=f2}
+  \Same{f1}{f2}
+  \LPSolveOptimum{id=Q1, region=R1, expr=40x+30y}
+  \LPSolveOptimum{expr=40x+30y, region=R1, id=Q2}
+  \Same{Q1}{Q2}
+}
+\TEST{matrices-and-reactions}{
+  \LPDefineMatrix{id=M1, entries={1/2,2;3,-4/5}}
+  \LPDefineMatrix{entries={1/2,2;3,-4/5}, id=M2}
+  \LPSolveMatrix{id=M1}
+  \LPSolveMatrix{id=M2}
+  \Same{M1}{M2}
+  \LPSolveReaction{id=C1, reaction={H2 + O2 -> H2O}}
+  \LPSolveReaction{reaction={H2 + O2 -> H2O}, id=C2}
+  \Same{C1}{C2}
+}
+\END

@@ -1,0 +1,28 @@
+% T6: the messages in Vietnamese.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage[T5]{fontenc}
+\usepackage[draw,explain]{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { vi }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{vietnamese-messages}{
+  \LPSetup{on-error=warning}
+  \LPDefineMatrix{id=M, entries={1,2;3}}
+  \LPSolveSystem{id=Nothing}
+  \LPDefineSystem{id=S, eq={x+y=1, x+y=2}}
+  \LPSolveSystem{id=S}
+  \LPDrawRegion{id=S}
+}
+\TEST{vietnamese-words}{
+  \LPDefineSystem{id=A, eq={x+y=1, x-y=1}}
+  \LPSolveSystem{id=A}
+  \LPExplainSystem{id=A}
+}
+\END

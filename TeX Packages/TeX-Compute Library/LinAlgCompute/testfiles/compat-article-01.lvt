@@ -1,0 +1,37 @@
+% T6: with babel (active characters), hyperref and a table cell.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\usepackage[draw,explain]{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\msg_redirect_class:nn { warning } { info }
+\cs_new_protected:Npn \LOGGED #1#2 { \iow_log:e { #1 : ~ \tl_to_str:n {#2} } }
+\ExplSyntaxOff
+\TCSetRenderer{role=line, code=\LOGGED{line}}
+\begin{document}
+\START
+\hsize=200cm
+\TEST{babel-and-hyperref}{
+  \LPDefineSystem{id=A, eq={2x + y = 4, x - y = -1}}
+  \LPSolveSystem{id=A}
+  \TYPE{x = \LPVal{A.x}, y = \LPVal{A.y}}
+}
+\TEST{in-a-table-cell}{
+  \LPDefineMatrix{id=M, entries={1/2,2;3,-4/5}}
+  \LPSolveMatrix{id=M}
+  \begin{tabular}{cc} \LPVal{M.rows} & \LPVal{M.cols} \ \end{tabular}
+  \TYPE{cell done}
+}
+\TEST{figure-and-explanation}{
+  \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
+  \LPSolveRegion{id=R}
+  \LPDrawRegion{id=R}
+  \LPExplainRegion{id=R}
+  \TYPE{figure done}
+}
+\END
