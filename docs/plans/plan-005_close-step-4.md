@@ -72,7 +72,13 @@ Giới hạn: chỉ bài trên 0,2 giây mới đủ lớn để bắt hồi quy
 
 - Test mới: `order-01` (đảo thứ tự khóa của 10 lệnh), `compat-article-01` (babel, hyperref, ô bảng, dấu `;` hoạt động), `compat-beamer-01` (hai khung), `locale-01` (thông báo tiếng Việt, log riêng từng engine).
 - **Lỗi thật tìm được:** `\LPDefineMatrix` và `\tc_parse_point:nN` từ chối ma trận và điểm khi `;` là ký tự hoạt động (babel tiếng Pháp). Đã sửa trong `fastlinalg-store.dtx` và `tccore-parse.dtx`.
-- **Chưa làm:** đầu vào biên cho từng lệnh; so ảnh (T7) vì máy này không có `pdftoppm` để dựng ảnh chuẩn, cần dựng trên Actions; nền tối cho lời giải; test với `babel` tiếng Việt thật và `polyglossia`. Chuyển sang đợt 4k.
+- **Làm nốt** (lượt chạy 50697084114, commit `42f1f6b`, xanh cả hai bản TeX Live):
+  - `edge-01`: đầu vào thiếu, rỗng, sai loại, id lạ, khóa lạ cho mọi lệnh định nghĩa, giải, bảng, giải thích và vẽ; mọi lỗi được báo bằng thông báo, không có lỗi TeX.
+  - `compat-vietnamese-01`: `babel` (pdfTeX) và `polyglossia` (XeTeX, LuaTeX), kèm `hyperref`.
+  - Nền cho lời giải: token `layout.explain-fill` và `palette.canvas`; theme `chalkboard-edu` bật. Test trong `draw-theme-01`.
+  - So ảnh (T7, T9): `tools/images.py` dựng ảnh bằng `pdftoppm` trên Actions, kiểm hình không trống, dựng hai lần giống nhau, đổi theme thì ảnh đổi và nền tối có đúng màu canvas. Dùng kiểm tra tương đối, không lưu ảnh chuẩn, nên không lệch giữa các bản TeX Live. Không chạy được trên máy này (thiếu `pdftoppm`), chỉ chạy ở bước `cài sạch` trên Actions.
+  - Lần chạy đầu cho thấy kiểm tra ảnh bị bỏ qua âm thầm trên Actions vì thiếu `pdftoppm`; nay thiếu là lỗi.
+- Giới hạn còn lại: `\LPSolveReaction{reaction={Xx -> Yy}}` (nguyên tố không tồn tại) không báo gì; chưa thử `polyglossia` với tiếng Pháp.
 - Bài học: `\tl_replace_all` không thay được ký tự hoạt động qua mở rộng `e`; dùng `\tl_to_str:N`.
 
 ### 4k. Tính năng thiếu và đóng bước
