@@ -69,7 +69,7 @@
     \bool_lazy_or:nnTF
       { \tl_if_empty_p:n {#1} }
       { ! \tl_if_empty_p:e { \@@_store_after_dot:n {#1} } }
-      { \msg_error:nnn { tccore } { bad-input } {#1} }
+      { \msg_error:nnnn { tccore } { bad-input } {#1} { id } }
       {
         \seq_if_exist:cTF { g_@@_fields_#1_seq }
           { \tc_store_clear:n {#1} }

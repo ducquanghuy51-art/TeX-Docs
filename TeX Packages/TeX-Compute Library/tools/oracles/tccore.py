@@ -14,6 +14,16 @@ def pair(value):
     return f"{{{value.numerator}}}{{{value.denominator}}}"
 
 
+def decimal(value, places):
+    """Làm tròn nửa ra xa 0, bỏ số 0 thừa ở cuối."""
+    scaled = math.floor(abs(value) * 10**places + Fraction(1, 2))
+    if not scaled:
+        return "0"
+    whole, rest = divmod(scaled, 10**places)
+    digits = f"{rest:0{places}d}".rstrip("0") if places else ""
+    return ("-" if value < 0 else "") + str(whole) + ("." + digits if digits else "")
+
+
 def cases(rng, count):
     found = []
     for _ in range(count // 2):
@@ -39,4 +49,17 @@ def cases(rng, count):
             want = pair({"add": lambda: a + b, "sub": lambda: a - b,
                          "mul": lambda: a * b, "div": lambda: a / b}[op]())
         found.append((f"\\tc_rat_{op}:nn {{{pair(a)}}}{{{pair(b)}}}", want))
+    for _ in range(40):
+        value = Fraction(integer(rng), abs(integer(rng)) or 1)
+        places = rng.randint(0, 6)
+        found.append((f"\\tc_number_round:nn {{{pair(value)}}}{{{places}}}",
+                      decimal(value, places)))
+        value = Fraction(rng.randint(0, 5000), rng.randint(1, 60))
+        out, rest = 1, value.numerator * value.denominator
+        for k in range(math.isqrt(rest), 1, -1):
+            while rest % (k * k) == 0:
+                out, rest = out * k, rest // (k * k)
+        coefficient = Fraction(out if rest else 0, value.denominator)
+        found.append((f"\\tc_surd_sqrt:n {{{pair(value)}}}",
+                      pair(coefficient) + f"{{{rest or 1}}}"))
     return found

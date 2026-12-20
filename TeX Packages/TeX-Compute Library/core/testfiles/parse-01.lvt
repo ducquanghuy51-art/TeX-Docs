@@ -1,0 +1,57 @@
+% Input readers: integers, lists, named values, points, references.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_gset:Nn \g_tc_locale_tl { en }
+\tl_new:N \l_test_tl
+\tl_new:N \l_test_field_tl
+\seq_new:N \l_test_seq
+\prop_new:N \l_test_prop
+\cs_new_protected:Npn \Show #1 { \iow_log:e {#1} }
+\cs_new_protected:Npn \Seq
+  { \Show { [ \seq_use:Nn \l_test_seq { | } ] } }
+\cs_new_protected:Npn \Int #1
+  { \tc_parse_int:nN {#1} \l_test_tl \Show { [ \l_test_tl ] } }
+\cs_new_protected:Npn \Point #1
+  { \tc_parse_point:nN {#1} \l_test_seq \Seq }
+\cs_new_protected:Npn \Ref #1
+  {
+    \tc_parse_ref:nNN {#1} \l_test_tl \l_test_field_tl
+    \Show { [ \l_test_tl ] [ \l_test_field_tl ] }
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST { int }
+  { \Int { 12 } \Int { -007 } \Int { +0 } \Int { -000 } \Int { ~5~ } }
+\TEST { list }
+  { \tc_parse_list:nN { a, ~b~, , {c,d} } \l_test_seq \Seq }
+\TEST { keyval }
+  {
+    \tc_parse_keyval:nN { red = 5, ~blue~=~3 } \l_test_prop
+    \Show { \prop_item:Nn \l_test_prop { red } ;
+      \prop_item:Nn \l_test_prop { blue } }
+  }
+\TEST { point }
+  {
+    \Point { (1,~2) } \Point { (1/2,~-3,~0.5) }
+    \Point { (1,5;~2) }
+  }
+\TEST { ref } { \Ref { u1.probability } \Ref { ~t.cell.1.2~ } }
+\TEST { errors-bad-input }
+  {
+    \Int { 1.5 } \Int { } \Point { 1,~2 } \Point { (1) }
+    \Point { (1,,2) } \Ref { nodot } \Ref { .x }
+  }
+\TEST { errors-duplicate-key }
+  {
+    \tc_parse_keyval:nN { a = 1, b, a = 2 } \l_test_prop
+    \Show { \prop_item:Nn \l_test_prop { a } }
+  }
+\ExplSyntaxOff
+\END

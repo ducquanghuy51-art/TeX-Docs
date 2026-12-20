@@ -1,0 +1,113 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: int
+============================================================
+[12]
+[-7]
+[0]
+[0]
+[5]
+============================================================
+============================================================
+TEST 2: list
+============================================================
+[a|b|c,d]
+============================================================
+============================================================
+TEST 3: keyval
+============================================================
+5;3
+============================================================
+============================================================
+TEST 4: point
+============================================================
+[1|2]
+[1/2|-3|0.5]
+[1,5|2]
+============================================================
+============================================================
+TEST 5: ref
+============================================================
+[u1][probability]
+[t][cell.1.2]
+============================================================
+============================================================
+TEST 6: errors-bad-input
+============================================================
+! Package tccore Error: Invalid value '1.5'. Expected an integer.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+[]
+! Package tccore Error: Invalid value ''. Expected an integer.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+[]
+! Package tccore Error: Invalid value '1, 2'. Expected a point such as (1, 2).
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+[]
+! Package tccore Error: Invalid value '(1)'. Expected a point such as (1, 2).
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+[]
+! Package tccore Error: Invalid value '(1,,2)'. Expected a point such as (1, 2).
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+[]
+! Package tccore Error: Invalid value 'nodot'. Expected id.field.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+[][]
+! Package tccore Error: Invalid value '.x'. Expected id.field.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+[][]
+============================================================
+============================================================
+TEST 7: errors-duplicate-key
+============================================================
+! Package tccore Error: Invalid value 'b'. Expected name=value.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Key 'a' is given twice.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+1
+============================================================

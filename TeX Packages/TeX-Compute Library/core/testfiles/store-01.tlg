@@ -35,14 +35,14 @@ e exists: no
 ============================================================
 TEST 6: errors-bad-input-unknown-id-unknown-field
 ============================================================
-! Package tccore Error: Invalid id 'x.y'. An id is not empty and has no dot.
+! Package tccore Error: Invalid value 'x.y'. Expected an id: not empty, no dot.
 Type <return> to continue.
  ...                                              
 l. ...  }
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
-! Package tccore Error: Invalid id ''. An id is not empty and has no dot.
+! Package tccore Error: Invalid value ''. Expected an id: not empty, no dot.
 Type <return> to continue.
  ...                                              
 l. ...  }

@@ -35,8 +35,34 @@
 \msg_new:nnn { tccore } { bad-input }
   {
     \@@_msg_text:nn
-      { Invalid~id~'#1'.~An~id~is~not~empty~and~has~no~dot. }
-      { Id~'#1'~không~hợp~lệ.~Id~không~rỗng~và~không~có~dấu~chấm. }
+      { Invalid~value~'#1'.~Expected~\@@_msg_expected_en:n {#2}. }
+      { Giá~trị~'#1'~không~hợp~lệ.~Cần~\@@_msg_expected_vi:n {#2}. }
+  }
+\cs_new:Npn \@@_msg_expected_en:n #1
+  {
+    \str_case:nn {#1}
+      {
+        { id }       { an~id:~not~empty,~no~dot }
+        { number }   { an~integer,~a~decimal~or~a~fraction }
+        { radicand } { a~value~that~is~not~negative }
+        { int }      { an~integer }
+        { pair }     { name=value }
+        { point }    { a~point~such~as~(1,~2) }
+        { ref }      { id.field }
+      }
+  }
+\cs_new:Npn \@@_msg_expected_vi:n #1
+  {
+    \str_case:nn {#1}
+      {
+        { id }       { một~id:~không~rỗng,~không~có~dấu~chấm }
+        { number }   { số~nguyên,~số~thập~phân~hoặc~phân~số }
+        { radicand } { một~giá~trị~không~âm }
+        { int }      { số~nguyên }
+        { pair }     { tên=giá~trị }
+        { point }    { một~điểm,~ví~dụ~(1,~2) }
+        { ref }      { id.trường }
+      }
   }
 \msg_new:nnn { tccore } { unknown-id }
   {
@@ -55,6 +81,24 @@
     \@@_msg_text:nn
       { Division~by~zero. }
       { Không~chia~được~cho~0. }
+  }
+\msg_new:nnn { tccore } { limit-exceeded }
+  {
+    \@@_msg_text:nn
+      { '#1'~is~too~large~for~an~exact~square~root. }
+      { '#1'~quá~lớn~để~khai~căn~chính~xác. }
+  }
+\msg_new:nnn { tccore } { not-exact }
+  {
+    \@@_msg_text:nn
+      { The~result~has~no~exact~form~here. }
+      { Kết~quả~không~viết~được~ở~dạng~chính~xác~tại~đây. }
+  }
+\msg_new:nnn { tccore } { duplicate-key }
+  {
+    \@@_msg_text:nn
+      { Key~'#1'~is~given~twice. }
+      { Khóa~'#1'~được~ghi~hai~lần. }
   }
 %</code>
 %    \end{macrocode}

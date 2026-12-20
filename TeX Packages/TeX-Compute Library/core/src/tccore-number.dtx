@@ -1,0 +1,206 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Numbers}
+%
+% Exact values are pairs \Arg{p}\Arg{q} as in the rational module.
+% Formatting functions produce math-mode material; a decimal comma is
+% used when \cs{g_tc_locale_tl} is |vi|.
+%
+% \begin{function}{\tc_number_read:nN}
+%   \begin{syntax}
+%     \cs{tc_number_read:nN} \Arg{text} \meta{tl var}
+%   \end{syntax}
+%   Reads an integer, a decimal (|.| or |,|) or a fraction into an exact
+%   pair. Raises |bad-input| and stores $0/1$ otherwise.
+% \end{function}
+%
+% \begin{function}[EXP]{\tc_number_round:nn}
+%   \begin{syntax}
+%     \cs{tc_number_round:nn} \{\Arg{p}\Arg{q}\} \Arg{places}
+%   \end{syntax}
+%   Decimal with at most \meta{places} decimals, half away from zero,
+%   without trailing zeros, always with a point.
+% \end{function}
+%
+% \begin{function}[EXP]
+%   {
+%     \tc_number_format_decimal:nn, \tc_number_format_fraction:n,
+%     \tc_number_format_multiple:nn
+%   }
+%   \begin{syntax}
+%     \cs{tc_number_format_multiple:nn} \{\Arg{p}\Arg{q}\} \Arg{symbol}
+%   \end{syntax}
+%   The rounded decimal in the current locale; the fraction; and the
+%   fraction times a symbol such as |\pi|.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Numbers}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=tc>
+\tl_new:N \l_@@_number_num_tl
+\tl_new:N \l_@@_number_den_tl
+\seq_new:N \l_@@_number_parts_seq
+\cs_new_protected:Npn \tc_number_read:nN #1#2
+  {
+    \regex_extract_once:nnNTF
+      {
+        \A \s* ([\+\-]?) \s* (\d+)
+        (?: [\.\,] (\d+) | \s* / \s* ([\+\-]?\d+) )? \s* \Z
+      }
+      {#1} \l_@@_number_parts_seq
+      { \@@_number_build:N #2 }
+      {
+        \msg_error:nnnn { tccore } { bad-input } {#1} { number }
+        \tl_set:Nn #2 { { 0 } { 1 } }
+      }
+  }
+\cs_new_protected:Npn \@@_number_build:N #1
+  {
+    \tl_set:Ne \l_@@_number_num_tl
+      {
+        \seq_item:Nn \l_@@_number_parts_seq { 2 }
+        \seq_item:Nn \l_@@_number_parts_seq { 3 }
+        \seq_item:Nn \l_@@_number_parts_seq { 4 }
+      }
+    \tl_set:Ne \l_@@_number_den_tl
+      { \seq_item:Nn \l_@@_number_parts_seq { 5 } }
+    \tl_if_empty:NT \l_@@_number_den_tl
+      {
+        \tl_set:Ne \l_@@_number_den_tl
+          {
+            1
+            \prg_replicate:nn
+              { \str_count:e { \seq_item:Nn \l_@@_number_parts_seq { 4 } } }
+              { 0 }
+          }
+      }
+    \tl_set:Ne #1
+      {
+        \exp_args:Nee \tc_rat_norm:nn
+          { \tc_bigint_norm:n { \l_@@_number_num_tl } }
+          { \tc_bigint_norm:n { \l_@@_number_den_tl } }
+      }
+  }
+\cs_generate_variant:Nn \str_count:n { e }
+%    \end{macrocode}
+%
+% \subsection{Rounding}
+%
+% The digits are $\lfloor (2|p|10^d + q) / 2q \rfloor$.
+%    \begin{macrocode}
+\cs_new:Npn \tc_number_round:nn #1#2 { \@@_number_round:nnn #1 {#2} }
+\cs_new:Npn \@@_number_round:nnn #1#2#3
+  {
+    \exp_args:Ne \@@_number_place:nnn
+      {
+        \tc_bigint_udiv:nn
+          {
+            \tc_bigint_add:nn
+              {
+                \tc_bigint_mul:nn { \tc_bigint_abs:n {#1} }
+                  { 2 \prg_replicate:nn {#3} { 0 } }
+              }
+              {#2}
+          }
+          { \tc_bigint_mul:nn {#2} { 2 } }
+      }
+      {#3}
+      { \int_compare:nNnT { \tc_bigint_sign:n {#1} } < { 0 } { - } }
+  }
+%    \end{macrocode}
+% Pads with zeros so that there is a digit before the point.
+%    \begin{macrocode}
+\cs_new:Npn \@@_number_place:nnn #1#2#3
+  {
+    \str_if_eq:nnTF {#1} { 0 }
+      { 0 }
+      {
+        #3
+        \int_compare:nNnTF {#2} = { 0 }
+          {#1}
+          {
+            \exp_args:Ne \@@_number_split:nn
+              {
+                \prg_replicate:nn
+                  { \int_max:nn { 0 } { #2 + 1 - \str_count:n {#1} } } { 0 }
+                #1
+              }
+              {#2}
+          }
+      }
+  }
+\cs_new:Npn \@@_number_split:nn #1#2
+  {
+    \str_range:nnn {#1} { 1 } { - #2 - 1 }
+    \exp_args:Ne \@@_number_tail:n { \str_range:nnn {#1} { - #2 } { -1 } }
+  }
+\cs_new:Npn \@@_number_tail:n #1
+  {
+    \tl_if_empty:nF {#1}
+      {
+        \str_if_eq:eeTF { \str_item:nn {#1} { -1 } } { 0 }
+          {
+            \exp_args:Ne \@@_number_tail:n
+              { \str_range:nnn {#1} { 1 } { -2 } }
+          }
+          { . #1 }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Formatting}
+%
+%    \begin{macrocode}
+\cs_new:Npn \tc_number_format_decimal:nn #1#2
+  {
+    \exp_args:Ne \@@_number_localise:n { \tc_number_round:nn {#1} {#2} }
+  }
+\cs_new:Npn \@@_number_localise:n #1
+  { \@@_number_point:w #1 . . \q_stop }
+\cs_new:Npn \@@_number_point:w #1 . #2 . #3 \q_stop
+  {
+    #1
+    \tl_if_empty:nF {#2}
+      { \str_if_eq:VnTF \g_tc_locale_tl { en } { . } { { , } } #2 }
+  }
+\cs_new:Npn \tc_number_format_fraction:n #1
+  { \@@_number_multiple:nnn #1 { } }
+\cs_new:Npn \tc_number_format_multiple:nn #1#2
+  { \@@_number_multiple:nnn #1 {#2} }
+\cs_new:Npn \@@_number_multiple:nnn #1#2#3
+  {
+    \str_if_eq:nnTF {#1} { 0 }
+      { 0 }
+      {
+        \int_compare:nNnT { \tc_bigint_sign:n {#1} } < { 0 } { - }
+        \exp_args:Ne \@@_number_over:nn
+          { \@@_number_times:en { \tc_bigint_abs:n {#1} } {#3} } {#2}
+      }
+  }
+\cs_new:Npn \@@_number_times:nn #1#2
+  {
+    \tl_if_empty:nTF {#2}
+      { \exp_not:n {#1} }
+      { \str_if_eq:nnF {#1} { 1 } { \exp_not:n {#1} } \exp_not:n {#2} }
+  }
+\cs_generate_variant:Nn \@@_number_times:nn { e }
+\cs_new:Npn \@@_number_over:nn #1#2
+  {
+    \str_if_eq:nnTF {#2} { 1 }
+      { \exp_not:n {#1} }
+      { \exp_not:N \frac { \exp_not:n {#1} } {#2} }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
