@@ -57,6 +57,10 @@ jobs:
       - name: l3build check (pdftex, xetex, luatex)
         working-directory: TeX Packages/TeX-Compute Packages/${{ matrix.package }}
         run: l3build check -q
+      - name: In diff khi lỗi
+        if: failure()
+        working-directory: TeX Packages/TeX-Compute Packages/${{ matrix.package }}
+        run: find build -name "*.diff" -exec cat {} +
       - name: Lưu log và diff khi lỗi
         if: failure()
         uses: actions/upload-artifact@v4

@@ -29,10 +29,10 @@ end
 
 local function list_src()
   local files = {}
-  local p = io.popen('dir /b "src" 2>nul')
-  if not p then return files end
-  for name in p:lines() do files[#files + 1] = name end
-  p:close()
+  -- lfs ships with texlua and lists a directory on Windows and Linux alike
+  for name in require("lfs").dir("src") do
+    if name ~= "." and name ~= ".." then files[#files + 1] = name end
+  end
   table.sort(files)
   return files
 end
