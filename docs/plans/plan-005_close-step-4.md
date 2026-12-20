@@ -34,6 +34,16 @@ Mỗi đợt kết thúc bằng push và Actions xanh.
 
 **Xong khi:** job `perf` chạy thật trên Actions, và một lần thử với mốc hạ thấp làm nó báo đỏ.
 
+**Kết quả** (lượt chạy 50648174484, commit `c94a026`): đạt. Thay cho một lần thử tay, mỗi lượt `perf` tự kiểm rằng mốc hạ một nửa thì G4 báo đỏ.
+
+| Bài | Giây | Tỉ số | Mốc |
+| :--- | ---: | ---: | ---: |
+| `LinAlgCompute/solve` | 1,637 | 3,97 | 4,08 |
+| `LinAlgCompute/load-drivers` | 0,176 | 0,43 | 0,45 |
+| `LinAlgCompute/load` | 0,027 | 0,07 | 0,07 |
+
+Giới hạn: chỉ bài trên 0,2 giây mới đủ lớn để bắt hồi quy 10% (ngưỡng nhiễu 0,05 giây), hiện là `solve`.
+
 ### 4i. Theme (G7)
 
 1. Sửa bốn chỗ gán cứng ở mục 1: cỡ chấm và bề rộng hình lấy từ token, màu chữ theo vai trò, màu lời giải khai trong theme, theme nền tối tô nền.
