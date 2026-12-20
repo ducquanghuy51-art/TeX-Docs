@@ -68,6 +68,8 @@ jobs:
             babel-vietnamese
             beamer
             hyperref
+      - name: Cài pdftoppm cho phép so ảnh
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
       - run: python "$LIBRARY/tools/check.py" full
 
   perf:
