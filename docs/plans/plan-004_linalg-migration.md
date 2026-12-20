@@ -108,3 +108,23 @@ Nhập liệu: gói mới nhận `2x`, gói cũ bắt buộc `2*x`. Gói cũ d�
 
 G2 và G3 đo trên Actions bằng `bench/linalg/run.py` (workflow `tc-bench-linalg.yml`).
 
+Số đo trên Actions (TeX Live 2026, Ubuntu, commit `43dd54d`):
+
+| G2: thời gian nạp trừ tài liệu rỗng | Giây |
+| :--- | :--- |
+| Gói cũ | 0,047 |
+| Gói mới | 0,032 |
+| Gói mới, `explain` | 0,067 |
+| Gói mới, `draw` (gồm TikZ) | 0,179 |
+
+| G3: thời gian giải mỗi ca (ms) | Cũ | Mới | Nhanh hơn |
+| :--- | ---: | ---: | ---: |
+| Hệ tuyến tính | 176,7 | 35,4 | 5,0 lần |
+| Biện luận tham số | 328,3 | 40,0 | 8,2 lần |
+| Ma trận | 74,2 | 10,2 | 7,3 lần |
+| Miền nghiệm | 436,9 | 75,8 | 5,8 lần |
+| Cực trị | 538,2 | 97,1 | 5,5 lần |
+| Phương trình hóa học | 287,9 | 10,8 | 26,7 lần |
+
+Cả hai cổng đạt: nạp dưới 0,5 giây, và mọi loại bài nhanh hơn gói cũ ít nhất 5 lần.
+
