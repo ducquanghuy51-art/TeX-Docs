@@ -28,6 +28,17 @@
     \tc_bigint_divmod:nnNN { -17 } { 5 } \l_test_q_tl \l_test_r_tl
     \Show { \l_test_q_tl ; \l_test_r_tl }
   }
+% A divisor of up to five digits takes the dividend four digits at a time.
+\TEST { short-division }
+  {
+    \Show { \tc_bigint_udiv:nn { 1000000000 } { 1 } }
+    \Show { \tc_bigint_udiv:nn { 1000000000000 } { 99999 } }
+    \Show { \tc_bigint_umod:nn { 1000000000000 } { 99999 } }
+    \Show { \tc_bigint_udiv:nn { 1000000000000 } { 100000 } }
+    \Show { \tc_bigint_udiv:nn { 123456789000000000007 } { 3 } }
+    \Show { \tc_bigint_umod:nn { 123456789000000000007 } { 3 } }
+    \Show { \tc_bigint_udiv:nn { 700000000000000000000 } { 7 } }
+  }
 \TEST { sign-abs-neg-cmp }
   {
     \Show { \tc_bigint_norm:n { -000 } ; \tc_bigint_sign:n { -12 } }

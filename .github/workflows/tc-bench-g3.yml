@@ -8,6 +8,8 @@ on:
     paths:
       - "TeX Packages/TeX-Compute Library/bench/g3/*.py"
       - ".github/workflows/tc-bench-g3.yml"
+      - "TeX Packages/TeX-Compute Library/core/src/tccore-bigint.dtx"
+      - "TeX Packages/TeX-Compute Library/core/src/tccore-rat.dtx"
   workflow_dispatch:
 
 permissions:

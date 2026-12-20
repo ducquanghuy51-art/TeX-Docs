@@ -481,8 +481,53 @@
                 { \int_eval:n { \int_div_truncate:nn {#1} {#2} } }
                 { \int_eval:n { \int_mod:nn {#1} {#2} } }
               }
-              { \@@_bigint_udiv_digits:nnnn {} { 0 } {#2} {#1} }
+              {
+                \int_compare:nNnTF { \str_count:n {#2} } < { 6 }
+                  { \@@_bigint_short:nn {#1} {#2} }
+                  { \@@_bigint_udiv_digits:nnnn {} { 0 } {#2} {#1} }
+              }
           }
+      }
+  }
+%    \end{macrocode}
+% A divisor of at most five digits takes the dividend four digits at a
+% time: remainder times $10^4$ plus a group still fits in |\int|.
+%    \begin{macrocode}
+\cs_new:Npn \@@_bigint_short:nn #1#2
+  {
+    \exp_args:Ne \@@_bigint_short_start:nn
+      {
+        \prg_replicate:nn
+          { \int_mod:nn { 4 - \int_mod:nn { \str_count:n {#1} } { 4 } } { 4 } }
+          { 0 }
+        #1
+      }
+      {#2}
+  }
+\cs_new:Npn \@@_bigint_short_start:nn #1#2
+  {
+    \@@_bigint_short_loop:nnnNNNN {#2} { 0 } { } #1
+      \q_stop \q_stop \q_stop \q_stop
+  }
+%    \end{macrocode}
+% |#1| divisor, |#2| remainder, |#3| quotient so far, then four digits.
+%    \begin{macrocode}
+\cs_new:Npn \@@_bigint_short_loop:nnnNNNN #1#2#3#4#5#6#7
+  {
+    \cs_if_eq:NNTF #4 \q_stop
+      { { \@@_bigint_strip_zeros:n {#3} } {#2} }
+      {
+        \exp_args:Ne \@@_bigint_short_step:nnn
+          { \int_eval:n { #2 * 10000 + #4#5#6#7 } } {#1} {#3}
+      }
+  }
+\cs_new:Npn \@@_bigint_short_step:nnn #1#2#3
+  {
+    \exp_args:Nnee \@@_bigint_short_loop:nnnNNNN {#2}
+      { \int_mod:nn {#1} {#2} }
+      {
+        #3
+        \@@_bigint_pad_four:n { \int_div_truncate:nn {#1} {#2} }
       }
   }
 \cs_new:Npn \@@_bigint_udiv_digits:nnnn #1#2#3#4
