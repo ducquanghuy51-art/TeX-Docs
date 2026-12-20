@@ -1,0 +1,49 @@
+% Design B: protected.  \ratb_add:nnN {{p}{q}} {{p}{q}} \l_result_tl
+% Fast path on \int registers, else the fastprob/lpcompute protected kernel.
+\int_new:N \l__ratb_p_int  \int_new:N \l__ratb_q_int
+\int_new:N \l__ratb_x_int  \int_new:N \l__ratb_y_int  \int_new:N \l__ratb_t_int
+\cs_new_protected:Npn \ratb_add:nnN #1#2 { \__ratb_add:nnnnN #1#2 }
+\cs_new_protected:Npn \ratb_mul:nnN #1#2 { \__ratb_mul:nnnnN #1#2 }
+\cs_new_protected:Npn \__ratb_add:nnnnN #1#2#3#4#5
+  {
+    \bool_lazy_all:nTF
+      {
+        { \int_compare_p:nNn { \tl_count:n { #1 #4 } } < { 10 } }
+        { \int_compare_p:nNn { \tl_count:n { #3 #2 } } < { 10 } }
+        { \int_compare_p:nNn { \tl_count:n { #2 #4 } } < { 10 } }
+      }
+      {
+        \int_set:Nn \l__ratb_p_int { #1 * #4 + #3 * #2 }
+        \int_set:Nn \l__ratb_q_int { #2 * #4 }
+        \__ratb_reduce:N #5
+      }
+      { \__ratb_big_add:nnN { {#1} {#2} } { {#3} {#4} } #5 }
+  }
+\cs_new_protected:Npn \__ratb_mul:nnnnN #1#2#3#4#5
+  {
+    \bool_lazy_and:nnTF
+      { \int_compare_p:nNn { \tl_count:n { #1 #3 } } < { 10 } }
+      { \int_compare_p:nNn { \tl_count:n { #2 #4 } } < { 10 } }
+      {
+        \int_set:Nn \l__ratb_p_int { #1 * #3 }
+        \int_set:Nn \l__ratb_q_int { #2 * #4 }
+        \__ratb_reduce:N #5
+      }
+      { \__ratb_big_mul:nnN { {#1} {#2} } { {#3} {#4} } #5 }
+  }
+\cs_new_protected:Npn \__ratb_reduce:N #1
+  {
+    \int_set:Nn \l__ratb_x_int { \int_abs:n { \l__ratb_p_int } }
+    \int_set_eq:NN \l__ratb_y_int \l__ratb_q_int
+    \int_until_do:nNnn { \l__ratb_y_int } = { 0 }
+      {
+        \int_set:Nn \l__ratb_t_int { \int_mod:nn { \l__ratb_x_int } { \l__ratb_y_int } }
+        \int_set_eq:NN \l__ratb_x_int \l__ratb_y_int
+        \int_set_eq:NN \l__ratb_y_int \l__ratb_t_int
+      }
+    \tl_set:Ne #1
+      {
+        { \int_eval:n { \l__ratb_p_int / \l__ratb_x_int } }
+        { \int_eval:n { \l__ratb_q_int / \l__ratb_x_int } }
+      }
+  }

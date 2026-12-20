@@ -1,0 +1,49 @@
+# Từ điển khóa chung (plan-003, mục 6.2). Một tên chỉ có một nghĩa và một kiểu.
+# Kiểu: int, number, rational, point, list, id, ref, macro, choice, bool, text, keyval.
+
+[id]
+type = "id"
+meaning = "Đối tượng được tạo hoặc dùng"
+
+[from]
+type = "ref"
+meaning = "Giá trị nguồn, dạng id.trường"
+
+[into]
+type = "macro"
+meaning = "Macro nhận kết quả"
+
+[preset]
+type = "text"
+meaning = "Nhóm khóa đã đặt tên"
+
+[theme]
+type = "text"
+meaning = "Theme đang dùng"
+
+[style]
+type = "keyval"
+meaning = "Ghi đè hình thức tại chỗ"
+
+[number]
+type = "choice"
+choices = ["exact", "float"]
+default = "exact"
+meaning = "Kiểu số"
+
+[decimals]
+type = "int"
+default = 4
+meaning = "Số chữ số thập phân, không âm"
+
+[locale]
+type = "choice"
+choices = ["vi", "en"]
+default = "vi"
+meaning = "Ngôn ngữ định dạng và thông báo"
+
+[on-error]
+type = "choice"
+choices = ["error", "warning", "silent"]
+default = "error"
+meaning = "Cách xử lý khi có lỗi"

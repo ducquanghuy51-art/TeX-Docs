@@ -1,0 +1,49 @@
+% \iffalse meta-comment
+%<*driver>
+\documentclass{l3doc}
+\ifdefined\UserDocOnly \DisableImplementation \fi
+\begin{document}
+\DocInput{fastsample.dtx}
+\DocInput{fastsample-msg.dtx}
+\DocInput{fastsample-draw.dtx}
+\DocInput{fastsample-explain.dtx}
+\end{document}
+%</driver>
+% \fi
+%
+% \title{The \pkg{fastsample} package}
+% \author{TeX-Compute Library}
+% \date{}
+% \maketitle
+%
+% \begin{documentation}
+%
+% The empty template package of the library. It defines no document commands.
+% Options |draw| and |explain| (both off by default) load the drivers.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Entry point}
+%
+%    \begin{macrocode}
+%<*package>
+%<@@=fastsample>
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesExplPackage{fastsample}{@DATE@}{@VERSION@}{Template package}
+\keys_define:nn { fastsample }
+  {
+    draw    .bool_gset:N = \g_@@_draw_bool ,
+    explain .bool_gset:N = \g_@@_explain_bool
+  }
+\ProcessKeyOptions [ fastsample ]
+\file_input:n { fastsample-msg.code.tex }
+\bool_if:NT \g_@@_draw_bool
+  { \file_input:n { fastsample-draw.code.tex } }
+\bool_if:NT \g_@@_explain_bool
+  { \file_input:n { fastsample-explain.code.tex } }
+%</package>
+%    \end{macrocode}
+%
+% \end{implementation}

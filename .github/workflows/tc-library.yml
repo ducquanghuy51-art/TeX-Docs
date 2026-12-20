@@ -1,0 +1,87 @@
+name: TeX-Compute Library
+
+on:
+  push:
+    paths: &paths
+      - "TeX Packages/TeX-Compute Library/**"
+      - ".github/workflows/tc-library.yml"
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+env:
+  LIBRARY: TeX Packages/TeX-Compute Library
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python "$LIBRARY/tools/check.py" fast
+
+  full:
+    if: github.event_name == 'pull_request'
+    needs: fast
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # TeX Live hiện hành và năm trước.
+        texlive: ["latest", "2025"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          version: ${{ matrix.texlive }}
+          packages: &packages |
+            scheme-basic
+            collection-latexrecommended
+            collection-fontsrecommended
+            collection-xetex
+            collection-luatex
+            l3build
+            alphalph
+            enumitem
+            fancyvrb
+            hologo
+            hypdoc
+            underscore
+            makeindex
+            csquotes
+      - run: python "$LIBRARY/tools/check.py" full
+
+  perf:
+    if: github.event_name == 'pull_request'
+    needs: fast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: *packages
+      # Máy CI khác máy đo mốc, nên so hai commit trên cùng một máy.
+      - name: Đo commit gốc
+        run: |
+          git diff --quiet ${{ github.event.pull_request.base.sha }} HEAD -- "$LIBRARY/*/src" && exit 0
+          git worktree add ../base ${{ github.event.pull_request.base.sha }}
+          if [ -f "../base/$LIBRARY/tools/bench.py" ]; then
+            python "../base/$LIBRARY/tools/bench.py" update --baseline "$RUNNER_TEMP/base.json"
+          fi
+      - name: So với commit gốc
+        run: |
+          if [ -f "$RUNNER_TEMP/base.json" ]; then
+            python "$LIBRARY/tools/check.py" perf --baseline "$RUNNER_TEMP/base.json"
+          fi
