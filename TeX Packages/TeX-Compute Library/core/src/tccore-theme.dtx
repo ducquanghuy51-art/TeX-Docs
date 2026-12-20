@@ -118,9 +118,8 @@
         \file_if_exist:nT { tctheme-#1.code.tex }
           {
             \group_begin:
-            \cctab_begin:N \c_document_cctab
+            \ExplSyntaxOff
             \file_input:n { tctheme-#1.code.tex }
-            \cctab_end:
             \group_end:
           }
       }
