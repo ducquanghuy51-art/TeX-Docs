@@ -39,6 +39,7 @@ def share(pixels, colour, tolerance=4):
 def render(work, name, theme, engine, env, compile_tex, tag):
     select = f"\\TCTheme{{name={theme}}}\n" if theme else ""
     source = ("\\documentclass{article}\n\\usepackage[draw,explain]{" + name + "}\n"
+              "\\ExplSyntaxOn\\tl_set:Nn\\l_tc_locale_tl{en}\\ExplSyntaxOff\n"
               "\\pagestyle{empty}\n\\begin{document}\n" + select + BODY + "\\end{document}\n")
     compile_tex(work, source, env, engine=engine, recorder=False)
     prefix = work / tag
