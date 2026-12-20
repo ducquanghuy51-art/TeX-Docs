@@ -120,7 +120,8 @@
     \tl_new:c { g_@@_command_#1_prefix_tl }
     \seq_map_inline:Nn \g_@@_command_prefix_seq
       {
-        \str_if_in:nnT { ^^^^0001 #1 } { ^^^^0001 ##1 }
+        \str_if_eq:eeT
+          { \str_range:nnn {#1} { 1 } { \str_count:n {##1} } } {##1}
           { \tl_gset:cn { g_@@_command_#1_prefix_tl } {##1} }
       }
     \cs_new_protected:cpn { @@_command_#1_code: } {#3}

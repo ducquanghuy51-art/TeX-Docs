@@ -285,10 +285,12 @@ def clean_install(root, name, work):
     home = work / "texmf"
     run(["l3build", "install", "--texmfhome", str(home)], root)
     env = tex_env(TEXMFHOME=home.as_posix())
-    for options in ("", "[draw,explain]"):
+    # Mọi engine: test l3build đổi bảng catcode nên không bắt được lỗi lúc nạp.
+    for engine, options in [(e, o) for e in ("pdflatex", "xelatex", "lualatex")
+                            for o in ("", "[draw,explain]")]:
         source = ("\\documentclass{article}\n\\usepackage" + options + "{" + name + "}\n"
                   "\\begin{document}\nx\n\\end{document}\n")
-        compile_tex(work, source, env, recorder=True)
+        compile_tex(work, source, env, engine=engine, recorder=True)
         loaded = [line for line in (work / "job.fls").read_text(errors="replace").splitlines()
                   if line.startswith("INPUT ") and line.endswith(f"/{name}.sty")]
         if not loaded or "/texmf/" not in loaded[0]:
