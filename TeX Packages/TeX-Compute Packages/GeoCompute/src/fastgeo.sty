@@ -3,7 +3,7 @@
 % public domain worldwide. This software is distributed without any warranty. You may copy, modify, distribute and use it, even for
 % commercial purposes, without asking permission. See the file LICENSE (CC0 1.0 Universal) or https://creativecommons.org/publicdomain/zero/1.0/
 \RequirePackage{expl3}
-\ProvidesExplPackage {fastgeo} {2026-11-12} {2.4.0}
+\ProvidesExplPackage {fastgeo} {2026-12-19} {2.5.0}
   {Fast Key-Value 2D and 3D Computational Geometry Engine}
 
 \bool_new:N \l__fastgeo_opt_draw_bool
@@ -24,8 +24,8 @@
 % Edit the parts, not this file; `texlua tools/assemble.lua --check' tells whether they agree.
 
 % Version and date of the package (single source: src/VERSION).  \GeoVersion is expandable.
-\NewExpandableDocumentCommand \GeoVersion { } { 2.4.0 }
-\NewExpandableDocumentCommand \GeoVersionDate { } { 2026-11-12 }
+\NewExpandableDocumentCommand \GeoVersion { } { 2.5.0 }
+\NewExpandableDocumentCommand \GeoVersionDate { } { 2026-12-19 }
 
 \RequirePackage{amsmath}
 \RequirePackage{array}
@@ -2593,6 +2593,9 @@
 \NewExpandableDocumentCommand \GeoIfThemesOn { +m +m }
   { \bool_if:NTF \g__fastgeo_themes_bool {#1} {#2} }
 
+% locale = vi | en.  Empty until set: \GeoPrintLegend then keeps its own default, lang = en.
+\tl_new:N \g__fastgeo_locale_tl
+
 \keys_define:nn { fastgeo / setup }
   {
     seed     .code:n = { \__fastgeo_set_seed:n {#1} },
@@ -2601,6 +2604,8 @@
     overwrite .choices:nn = { allow, warn, error }
       { \tl_gset_eq:NN \g__fastgeo_overwrite_mode_tl \l_keys_choice_tl },
     prefix    .tl_set:N = \l__fastgeo_scope_prefix_tl,
+    locale    .choices:nn = { vi, en }
+      { \tl_gset_eq:NN \g__fastgeo_locale_tl \l_keys_choice_tl },
     % legacy-zero = true restores the behaviour of the earlier releases: quantities that cannot be determined
     % (parallel lines, a missing object or attribute, weights summing to 0, ...) silently become 0 instead of nan.
     legacy-zero .bool_gset:N = \g__fastgeo_legacy_zero_bool,
@@ -2663,12 +2668,15 @@
     \keys_set:nn { fastgeo / setup } {#1}
   }
 % \GeoSetupPush / \GeoSetupPop (version 2.4, plan PLAN-FRONTEND-01): save and restore the values that \GeoSetup sets (on-error, overwrite,
-% legacy-zero, tol, assert-legacy, snap-zero, surd-search, triangle-objects, themes; compat is a mix of these).  \GeoSetup is global, also inside a
+% legacy-zero, tol, assert-legacy, snap-zero, surd-search, triangle-objects, themes, locale; compat is a mix of these).  \GeoSetup is global, also inside a
 % TeX group, so a figure that changes a setting changed the next figure too; a figure environment pushes before and pops after.  Pairs nest;
 % a pop with nothing pushed does nothing.  The random seed and the prefix are not saved.
 \seq_new:N \g__fastgeo_setup_stack_seq
+% locale has its own stack: the restore function below already takes nine arguments
+\seq_new:N \g__fastgeo_setup_locale_seq
 \NewDocumentCommand \GeoSetupPush { }
   {
+    \seq_gpush:NV \g__fastgeo_setup_locale_seq \g__fastgeo_locale_tl
     \seq_gpush:Ne \g__fastgeo_setup_stack_seq
       {
         { \exp_not:V \g__fastgeo_on_error_tl }
@@ -2698,7 +2706,11 @@
   {
     \seq_gpop:NN \g__fastgeo_setup_stack_seq \l_tmpa_tl
     \quark_if_no_value:NF \l_tmpa_tl
-      { \exp_last_unbraced:NV \__fastgeo_setup_restore:nnnnnnnnn \l_tmpa_tl }
+      {
+        \exp_last_unbraced:NV \__fastgeo_setup_restore:nnnnnnnnn \l_tmpa_tl
+        \seq_gpop:NN \g__fastgeo_setup_locale_seq \l_tmpa_tl
+        \tl_gset_eq:NN \g__fastgeo_locale_tl \l_tmpa_tl
+      }
   }
 
 \NewDocumentCommand \GeoSetSeed { m }
@@ -18813,10 +18825,11 @@
       }
   }
 
-% 5.1 \GeoPrint[format=surd|frac|dec|raw, precision=4]{<id>}[<field>]
+% 5.1 \GeoPrint[format=surd|frac|dec|raw, decimals=4]{<id>}[<field>]
 \keys_define:nn { fastgeo / print }
   {
     format    .tl_set:N  = \l__fastgeo_pr_format_tl,
+    decimals  .int_set:N = \l__fastgeo_pr_prec_int,
     precision .int_set:N = \l__fastgeo_pr_prec_int,
     field     .tl_set:N  = \l__fastgeo_pr_fieldkey_tl,
   }
@@ -18855,6 +18868,7 @@
     id        .tl_set:N  = \l__fastgeo_get_id_tl,
     field     .tl_set:N  = \l__fastgeo_get_field_tl,
     format    .tl_set:N  = \l__fastgeo_get_format_tl,
+    decimals  .int_set:N = \l__fastgeo_get_prec_int,
     precision .int_set:N = \l__fastgeo_get_prec_int,
     into      .tl_set:N  = \l__fastgeo_get_into_tl,
   }
@@ -20537,6 +20551,7 @@
 \keys_define:nn { fastgeo / legend }
   {
     format        .tl_set:N   = \l__fastgeo_lg_format_tl,
+    decimals      .int_set:N  = \l__fastgeo_lg_prec_int,
     precision     .int_set:N  = \l__fastgeo_lg_prec_int,
     lang          .tl_set:N   = \l__fastgeo_lg_lang_tl,
     header        .bool_set:N = \l__fastgeo_lg_hdr_bool,
@@ -20559,7 +20574,9 @@
   {
     \tl_set:Nn \l__fastgeo_lg_format_tl {surd}
     \int_set:Nn \l__fastgeo_lg_prec_int {4}
-    \tl_set:Nn \l__fastgeo_lg_lang_tl   {en}
+    \tl_if_empty:NTF \g__fastgeo_locale_tl
+      { \tl_set:Nn \l__fastgeo_lg_lang_tl {en} }
+      { \tl_set_eq:NN \l__fastgeo_lg_lang_tl \g__fastgeo_locale_tl }
     \bool_set_true:N \l__fastgeo_lg_hdr_bool
     \tl_set:Nn \l__fastgeo_lg_align_tl  { c c l }
     \tl_clear:N \l__fastgeo_lg_lbl_obj_tl

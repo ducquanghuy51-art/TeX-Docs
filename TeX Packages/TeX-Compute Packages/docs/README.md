@@ -5,7 +5,9 @@ Thư mục `docs/` lưu trữ tập trung tài liệu kiến trúc, kế hoạch
 - `design/` — Đặc tả thiết kế, kiến trúc và quy chuẩn (`design-<STT>_<YYYY-MM-DD>_<mo-ta>.md`)
 - `plans/` — Kế hoạch triển khai, lộ trình thực thi (`plan-<STT>_<YYYY-MM-DD>_<mo-ta>.md`)
 - `reviews/` — Báo cáo rà soát, kiểm toán, đánh giá (`rev-<STT>_<YYYY-MM-DD>_<mo-ta>.md`)
-- `templates/` — Khuôn mẫu dùng chung (`examples/` theo `design-014` và `class-sync-demo/` theo `design-015`)
+- `templates/` — Khuôn mẫu dùng chung (`class-sync-demo/` theo `design-015`; `examples/` theo `design-014` chỉ còn giá trị lịch sử)
+
+> `api/`, `manuals/`, `examples/` đã gỡ khỏi các gói. Tài liệu nói về các thư mục này (`design-012`, `design-014`, `rev-012`, `rev-013`) là hồ sơ lịch sử.
 
 ## 1. Thiết kế & Quy chuẩn (`docs/design/`)
 
@@ -29,6 +31,7 @@ Thư mục `docs/` lưu trữ tập trung tài liệu kiến trúc, kế hoạch
 | **015** | 2026-12-02 | [design-015_2026-12-02_chuan-hoa-driver-ve-va-he-thong-theme.md](./design/design-015_2026-12-02_chuan-hoa-driver-ve-va-he-thong-theme.md) | Đặc tả chuẩn hóa driver vẽ hình (L1), 4+1 theme chuẩn & cầu nối `.cls` (`class-sync`) |
 | **016** | 2026-12-02 | [design-016_2026-12-02_chuan-hoa-cu-phap-lenh-va-khoa-9-goi.md](./design/design-016_2026-12-02_chuan-hoa-cu-phap-lenh-va-khoa-9-goi.md) | Đặc tả chuẩn hóa cú pháp lệnh (`{id}[keys]`, `into=\macro`), 100% `kebab-case` & bỏ `g` cho 9 gói |
 | **017** | 2026-12-02 | [design-017_2026-12-02_chuan-hoa-kiem-thu-hoi-quy-l3build-t-full.md](./design/design-017_2026-12-02_chuan-hoa-kiem-thu-hoi-quy-l3build-t-full.md) | Đặc tả chuẩn hóa kiểm thử hồi quy `l3build` mức `T-Full` (≥ 85% phủ lệnh, hợp đồng `design-015`/`016`) |
+| **018** | 2026-12-19 | [design-018_2026-12-19_de-xuat-loi-so-dung-chung.md](./design/design-018_2026-12-19_de-xuat-loi-so-dung-chung.md) | Đề xuất lõi số dùng chung (`fastnum`), chưa triển khai |
 
 ## 2. Bảng ánh xạ Plan ↔ Review (`docs/plans/` ↔ `docs/reviews/`)
 

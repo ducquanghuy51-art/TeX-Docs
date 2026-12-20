@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+### Changed (review-010)
+
+- `decimals` is the key of `\CalcFormatNumber`; `digits` remains as an alias.
+- New key `eval-engine={l3fp,lua}`; `backend={l3fp,lua}` remains as an alias.
+
+
 ### Removed
 - Removed `api/`, `manuals/` and `examples/`; the gate no longer checks them.
 

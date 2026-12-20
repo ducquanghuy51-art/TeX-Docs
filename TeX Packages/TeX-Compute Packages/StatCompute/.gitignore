@@ -9,6 +9,11 @@
 *.synctex.gz
 texput.log
 
+# editor backups and release archives
+*.bak
+*.bak[0-9]
+*.zip
+
 # l3build output
 build/
 
@@ -16,5 +21,7 @@ build/
 __pycache__/
 *.pyc
 
-# PDF tạm ở gốc gói (PDF trong examples/ và tests/ vẫn được giữ)
+# compiled PDFs (package root and tests/)
 /*.pdf
+tests/**/*.pdf
+tests/bench/results/*.tmp

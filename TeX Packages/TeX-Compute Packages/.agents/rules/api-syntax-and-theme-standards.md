@@ -2,9 +2,9 @@
 
 Mọi thay đổi, bổ sung lệnh mới hoặc bảo trì trên 9 gói `*Compute` **bắt buộc** tuân thủ nghiêm ngặt các quy chuẩn đã hoàn tất dưới đây:
 
-## 1. Hệ thống Tài liệu `api/` (`design-012`)
-- Mỗi gói `*Compute` có đúng 3 tệp chuẩn trong `api/`: `README.md`, `<pkg>-user-api.md` (8 mục chuẩn), `<pkg>-developer-api.md` (6 mục chuẩn).
-- Danh mục lệnh trong `api/*.md` phải khớp 100% với mã nguồn `src/` và `drivers/`, không có liên kết chết.
+## 1. Tài liệu lệnh
+- Thư mục `api/`, `manuals/`, `examples/` đã gỡ khỏi các gói (`design-012`, `design-014` chỉ còn giá trị lịch sử); **không tạo lại**.
+- Lệnh công khai được mô tả trong `<Pkg>/README.md`; thay đổi ghi vào `<Pkg>/CHANGELOG.md`.
 
 ## 2. Tiền tố & Đặt tên Lệnh Công khai (`design-013`)
 Mọi lệnh công khai mới phải dùng đúng tiền tố chuẩn của gói tương ứng (cấm tạo tiền tố mới ngoài bảng):
@@ -41,3 +41,8 @@ Mọi lệnh công khai mới phải dùng đúng tiền tố chuẩn của gói
 - **Lệnh vẽ / biểu đồ:** `\<Pfx>Draw*{<id>}[<opts>]` / `\<Pfx>Plot*{<id>}[<opts>]` — tùy chọn đặt sau đối tượng chính `{<id>}`.
 - **100% Khóa `kebab-case`:** Toàn bộ khóa `l3keys` công khai mới chỉ dùng chữ thường và dấu gạch nối `-` (`[a-z0-9-]`); **CẤM** thêm khóa công khai mới dạng `snake_case` hoặc `camelCase`.
 - **Cấm tuyệt đối:** Không dùng argspec `g` (deprecated) và không dùng `{}`/`o` peek thủ công cho lệnh mới.
+
+## 5. Tên thống nhất giữa các gói (review-010)
+- **Tiền tố LinAlg:** tiền tố chuẩn là `\LP*`, kể cả lệnh vẽ (`\LPDraw*`, `\LPExportCoords`, `\LPTestPoint`). Dạng `\LinAlg*` chỉ là alias tương thích (`\NewCommandCopy`), không thêm lệnh mới chỉ có dạng `\LinAlg*`.
+- **Số chữ số làm tròn:** khóa chuẩn là `decimals`. `precision`, `digits` chỉ là alias của `decimals` (`check_conventions.py` kiểm tra).
+- **`backend`** chỉ chọn kiểu số học (`exact`, `fp`). Chọn công cụ đánh giá biểu thức (l3fp hay Lua, ở `FuncCompute`) dùng khóa `eval-engine={l3fp,lua}`; `backend={l3fp,lua}` của Func và `backend=l3fp` của Stat là alias tương thích.

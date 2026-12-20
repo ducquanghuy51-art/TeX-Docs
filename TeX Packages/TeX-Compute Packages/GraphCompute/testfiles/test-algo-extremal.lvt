@@ -1,7 +1,7 @@
 % test-algo-extremal.lvt -- unit tests for \GraphExtremal (Clique, Alpha, Forbidden, Max-Cut)
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-algo-extremal}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

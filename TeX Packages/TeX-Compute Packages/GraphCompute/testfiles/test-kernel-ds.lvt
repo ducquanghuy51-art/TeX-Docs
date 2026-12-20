@@ -1,7 +1,7 @@
 % test-kernel-ds.lvt -- unit tests for L0 Binary Min-Heap, DSU, and Deterministic PRNG
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-kernel}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \tl_new:N  \l_fg_k_tl

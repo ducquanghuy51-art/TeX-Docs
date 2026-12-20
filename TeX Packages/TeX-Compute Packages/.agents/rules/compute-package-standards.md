@@ -8,19 +8,16 @@ description: Quy chuẩn cấu trúc gói *Compute, định tuyến tệp, đi�
 Chi tiết đầy đủ xem tại `docs/design/design-000_2026-12-02_package-structure-rules.md`.
 
 1. **Cấu trúc chuẩn của mỗi gói `<PkgName>Compute/`:**
-   - **Tệp gốc:** Đúng 5 tệp quản trị gói (`.gitignore`, `build.lua`, `CHANGELOG.md`, `LICENSE`, `README.md`), cộng ngoại lệ `AGENTS.md` (hoặc `.agents/`) cho từng repo `.git` độc lập (`*Compute/`).
-   - **Thư mục chuẩn:**
+   - **Tệp gốc:** Đúng 5 tệp quản trị gói (`.gitignore`, `build.lua`, `CHANGELOG.md`, `LICENSE`, `README.md`), cộng `AGENTS.md` ở gốc gói.
+   - **Thư mục chuẩn** (`api/`, `manuals/`, `examples/` đã gỡ; **không tạo lại**):
      - `src/` — Mã nguồn lõi (`.sty`, `.code.tex`, `.lua`) & entry-point `<pkg>.sty`.
      - `drivers/` — Tầng trình bày tách rời (TikZ, bảng biểu, đề thi).
      - `tests/` — Kiểm thử biên dịch tự do (`.tex`), `tests/bench/`, `tests/visual/baseline/<engine>/<dpi>/`.
      - `testfiles/` — Kiểm thử hồi quy `l3build` (`<pkg>-NNN-<mo-ta>.lvt` + `.tlg`).
      - `qa/` — Script kiểm tra tự động (`qa.py`, `lint_dag.py`, `golden/`).
-     - `examples/` — `common/` + `example-NN_YYYY-MM-DD_<mo-ta-khong-dau>/` (tệp `.tex`/`.pdf` chính trùng tên thư mục).
-     - `api/` — Tài liệu tham chiếu API (chỉ `.md`/`.tex`, kèm `api/README.md`).
-     - `manuals/` — Sổ tay hướng dẫn người dùng (`manual-NN_YYYY-MM-DD_<mo-ta>.md`, `.tex`, `.pdf`).
      - `docs/` — Tài liệu quản trị/kiến trúc chuẩn (`docs/design/`, `docs/plans/`, `docs/reviews/`). *(Trong giai đoạn chưa migration đồng bộ, `design/`, `plans/`, `reviews/` cũ ở cấp 1 vẫn tồn tại để qua `gate/check.py`.)*
      - `scripts/` — Script build, sinh tài liệu, lint (Lua/Python).
-     - `support/` — Tệp phụ trợ test/doc (`*-test.sty`, `style-package.tex`).
+     - `support/` — Tệp phụ trợ test (`*-test.sty`, `style-package.tex`).
      - `gate/` — Cổng kiểm tra trước release (`check.py`, `check.sh`, `L*.ok`).
      - `build/` — Đầu ra build tạm (gitignore).
 
@@ -32,7 +29,6 @@ Chi tiết đầy đủ xem tại `docs/design/design-000_2026-12-02_package-str
    - **KHÔNG** thêm tệp/thư mục ngoài chuẩn ở gốc gói (`bench/`, `tools/`, `src-draw/`, `core/`, `module1/`, `evaluation/`, `attic/`).
    - **KHÔNG** dùng đường dẫn tương đối `src/` khi nạp mô-đun (`\file_input:n { src/... }`); phải nạp phẳng để `l3build` hoạt động độc lập.
    - **KHÔNG** trộn mã trình bày (TikZ, `\textbf`, màu sắc, bảng biểu sư phạm, macro đề thi) vào `src/` — phải đặt trong `drivers/`.
-   - **KHÔNG** đặt mã nguồn `.sty`/`.code.tex` hay `.log`/`.aux` vào `api/`.
    - **KHÔNG** commit artifacts biên dịch (`*.aux`, `*.log`, `*.out`, `*.toc`, `*.listing`, `texput.log`, `build/`, `__pycache__/`).
    - **KHÔNG** sửa trực tiếp tệp sinh tự động (như kết quả của `assemble.lua`, `gen-docs.lua`); phải sửa nguồn trong `src/` và chạy lại script.
    - **KHÔNG** tự tạo driver/test giả khi chưa có nội dung thực tế.
@@ -42,5 +38,5 @@ Chi tiết đầy đủ xem tại `docs/design/design-000_2026-12-02_package-str
    2. Chạy `python <Pkg>/gate/check.py` → `exit 0`.
    3. Nếu có `qa/lint_dag.py`: chạy `python <Pkg>/qa/lint_dag.py` → `exit 0`.
    4. Nếu sửa mã nguồn/driver/testfile: chạy `l3build check` trong `<Pkg>/` → `All checks passed`.
-   5. Nếu thêm/sửa `.tex` trong `tests/` hoặc `examples/`: chạy `python <Pkg>/qa/qa.py` kiểm tra pass trên `pdflatex`, `xelatex`, `lualatex`.
-   6. Cập nhật `<Pkg>/CHANGELOG.md` (`[Unreleased]`), `<Pkg>/api/README.md` hoặc `<Pkg>/examples/README.md` nếu liên quan.
+   5. Nếu thêm/sửa `.tex` trong `tests/`: chạy `python <Pkg>/qa/qa.py` kiểm tra pass trên `pdflatex`, `xelatex`, `lualatex`.
+   6. Cập nhật `<Pkg>/CHANGELOG.md` (`[Unreleased]`) và `<Pkg>/README.md` nếu liên quan.

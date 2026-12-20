@@ -3,7 +3,7 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Version, TypeOf, IfDefined, IfType, DistanceVal, ValStrict
 ============================================================
-ver=2.4.0
+ver=2.5.0
 vdate=....-..-..
 typeA=point
 ispt=yes

@@ -10,8 +10,8 @@
 \LPIneqSystem{R}[ineq={x>=0,y>=0,x+y<=4}]
 \LPOptimize{Q}[region=R,obj={x+2*y},goal=max]
 \newcommand\LPFigure{%
-  \LinAlgDrawRegion{R}[window={-.6:4.7,-.6:4.7},export-coords=false]
-  \LinAlgDrawObjective{Q}[levels={max},show-gradient=false]}
+  \LPDrawRegion{R}[window={-.6:4.7,-.6:4.7},export-coords=false]
+  \LPDrawObjective{Q}[levels={max},show-gradient=false]}
 \ifdefined\CornellGeoPad
   \CornellGeoPad[width=5.5cm,height=5cm,grid=none,auto-fit=false]{%
     \QADefaults{width=5.5cm,height=5cm,theme=cornell}\LPFigure}

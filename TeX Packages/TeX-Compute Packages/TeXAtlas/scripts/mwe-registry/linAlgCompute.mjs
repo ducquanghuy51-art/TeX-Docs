@@ -62,22 +62,22 @@ const MWE = {
   LinAlgBalanceChemEq: `\\LinAlgBalanceChemEq[reaction={Fe + O2 -> Fe2O3}, style=system, into=Fe]`,
 
   // 6. Vẽ TikZ — Miền nghiệm & Hệ Phương trình
-  LinAlgDrawRegion: `${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LinAlgDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n\\end{tikzpicture}`,
-  LinAlgDrawSystem: `${BASE_SYS}\n\\begin{tikzpicture}\n  \\LinAlgDrawSystem{G}[line-labels=eq]\n\\end{tikzpicture}`,
-  LinAlgDrawStep: `${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LinAlgDrawStep{R}[step=2, title={Bước 2}]\n\\end{tikzpicture}`,
+  LPDrawRegion: `${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LPDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n\\end{tikzpicture}`,
+  LPDrawSystem: `${BASE_SYS}\n\\begin{tikzpicture}\n  \\LPDrawSystem{G}[line-labels=eq]\n\\end{tikzpicture}`,
+  LPDrawStep: `${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LPDrawStep{R}[step=2, title={Bước 2}]\n\\end{tikzpicture}`,
 
   // 7. Vẽ TikZ — Đường tham số, Hàm mục tiêu & Lưới nguyên
-  LinAlgDrawParamLine: `\\begin{tikzpicture}\n  \\LinAlgDrawParamLine[eq={(m-1)*x+y=2*m-1}, values={-1,0,2}]\n\\end{tikzpicture}`,
-  LinAlgDrawObjective: `${BASE_INEQ}\n${BASE_OBJ}\n\\LPOptimize{Opt}[region=R, obj=F]\n\\begin{tikzpicture}\n  \\LinAlgDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n  \\LinAlgDrawObjective{Opt}[levels={all-vertices}]\n\\end{tikzpicture}`,
-  LinAlgDrawLattice: `${BASE_INEQ}\n${BASE_OBJ}\n\\begin{tikzpicture}\n  \\LinAlgDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n  \\LinAlgDrawLattice{R}[count-into=\\Count, optimize-obj=F]\n\\end{tikzpicture}`,
+  LPDrawParamLine: `\\begin{tikzpicture}\n  \\LPDrawParamLine[eq={(m-1)*x+y=2*m-1}, values={-1,0,2}]\n\\end{tikzpicture}`,
+  LPDrawObjective: `${BASE_INEQ}\n${BASE_OBJ}\n\\LPOptimize{Opt}[region=R, obj=F]\n\\begin{tikzpicture}\n  \\LPDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n  \\LPDrawObjective{Opt}[levels={all-vertices}]\n\\end{tikzpicture}`,
+  LPDrawLattice: `${BASE_INEQ}\n${BASE_OBJ}\n\\begin{tikzpicture}\n  \\LPDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n  \\LPDrawLattice{R}[count-into=\\Count, optimize-obj=F]\n\\end{tikzpicture}`,
 
   // 8. Vẽ TikZ — Điểm thử, Xuất Tọa độ & Khung Cornell
-  LinAlgTestPoint: `${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LinAlgDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n  \\LinAlgTestPoint{R}[points={T(1/2,1), N(4,1)}]\n\\end{tikzpicture}`,
-  LinAlgExportCoords: `${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LinAlgDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n  \\LinAlgExportCoords{R}[prefix=r-]\n  \\draw[dashed, red] (r-O) -- (r-B);\n\\end{tikzpicture}`,
+  LPTestPoint: `${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LPDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n  \\LPTestPoint{R}[points={T(1/2,1), N(4,1)}]\n\\end{tikzpicture}`,
+  LPExportCoords: `${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LPDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n  \\LPExportCoords{R}[prefix=r-]\n  \\draw[dashed, red] (r-O) -- (r-B);\n\\end{tikzpicture}`,
 
   // 9. Hệ thống Theme
-  LPTheme: `\\LPTheme{cornell-pastel}\n${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LinAlgDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n\\end{tikzpicture}`,
-  LPDefineTheme: `\\LPDefineTheme{my-lp}[sgk-vietnam]{grid=false, line-style={draw=blue, line width=1pt}}\n\\LPTheme{my-lp}\n${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LinAlgDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n\\end{tikzpicture}`,
+  LPTheme: `\\LPTheme{cornell-pastel}\n${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LPDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n\\end{tikzpicture}`,
+  LPDefineTheme: `\\LPDefineTheme{my-lp}[sgk-vietnam]{grid=false, line-style={draw=blue, line width=1pt}}\n\\LPTheme{my-lp}\n${BASE_INEQ}\n\\begin{tikzpicture}\n  \\LPDrawRegion{R}[window={-1:6,-1:6}, show-projections=false]\n\\end{tikzpicture}`,
   LPThemeStyle: `\\LPTheme{sgk-vietnam}\nStyle đường viền mặc định: \\texttt{\\detokenize\\expandafter{\\LPThemeStyle{line-style}}}`,
 };
 

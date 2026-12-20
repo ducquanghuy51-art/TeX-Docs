@@ -1,6 +1,6 @@
 # LinAlgCompute — Hệ phương trình, quy hoạch tuyến tính và ma trận
 
-> Gói LaTeX `fastlinalg` (phiên bản 3.0.0-alpha.4), thuộc bộ `*Compute`.
+> Gói LaTeX `fastlinalg` (phiên bản 3.0.0-alpha.5), thuộc bộ `*Compute`.
 
 ## Sử dụng
 

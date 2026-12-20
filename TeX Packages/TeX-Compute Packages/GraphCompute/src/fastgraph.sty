@@ -3,7 +3,7 @@
 \RequirePackage{expl3}
 \RequirePackage{xparse}
 \RequirePackage{amsmath}
-\ProvidesExplPackage{fastgraph}{2026-11-22}{2.0.0}
+\ProvidesExplPackage{fastgraph}{2026-12-19}{2.1.0}
   {fastgraph: Graph theory, combinatorics, discrete geometry computation and TikZ rendering}
 \bool_new:N \l__fastgraph_opt_draw_bool
 \bool_new:N \l__fastgraph_opt_table_bool
@@ -18,31 +18,31 @@
   }
 \ProcessOptions \relax
 % L0-L2
-\RequirePackage{fastgraph-kernel}
-\RequirePackage{fastgraph-parser}
-\RequirePackage{fastgraph-store}
+\file_input:n {fastgraph-kernel.code.tex}
+\file_input:n {fastgraph-parser.code.tex}
+\file_input:n {fastgraph-store.code.tex}
 % L3
-\RequirePackage{fastgraph-services}
-\RequirePackage{fastgraph-core}
-\RequirePackage{fastgraph-tree}
+\file_input:n {fastgraph-services.code.tex}
+\file_input:n {fastgraph-core.code.tex}
+\file_input:n {fastgraph-tree.code.tex}
 % L4
-\RequirePackage{fastgraph-analyze}
-\RequirePackage{fastgraph-algebra}
-\RequirePackage{fastgraph-algo-basic}
-\RequirePackage{fastgraph-algo-path}
-\RequirePackage{fastgraph-algo-euler}
-\RequirePackage{fastgraph-algo-hamilton}
-\RequirePackage{fastgraph-algo-mst}
-\RequirePackage{fastgraph-algo-matching}
-\RequirePackage{fastgraph-algo-flow}
-\RequirePackage{fastgraph-algo-coloring}
-\RequirePackage{fastgraph-algo-extremal}
-\RequirePackage{fastgraph-algo-tournament}
-\RequirePackage{fastgraph-geo}
-\RequirePackage{fastgraph-lattice}
-\RequirePackage{fastgraph-grid}
+\file_input:n {fastgraph-analyze.code.tex}
+\file_input:n {fastgraph-algebra.code.tex}
+\file_input:n {fastgraph-algo-basic.code.tex}
+\file_input:n {fastgraph-algo-path.code.tex}
+\file_input:n {fastgraph-algo-euler.code.tex}
+\file_input:n {fastgraph-algo-hamilton.code.tex}
+\file_input:n {fastgraph-algo-mst.code.tex}
+\file_input:n {fastgraph-algo-matching.code.tex}
+\file_input:n {fastgraph-algo-flow.code.tex}
+\file_input:n {fastgraph-algo-coloring.code.tex}
+\file_input:n {fastgraph-algo-extremal.code.tex}
+\file_input:n {fastgraph-algo-tournament.code.tex}
+\file_input:n {fastgraph-geo.code.tex}
+\file_input:n {fastgraph-lattice.code.tex}
+\file_input:n {fastgraph-grid.code.tex}
 % L5
-\RequirePackage{fastgraph-access}
+\file_input:n {fastgraph-access.code.tex}
 % L6 presentation drivers
 \bool_if:NT \l__fastgraph_opt_table_bool
   {

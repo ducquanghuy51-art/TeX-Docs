@@ -3,6 +3,7 @@
 
   dates   package dates and *VersionDate are written YYYY-MM-DD
   keys    a snake_case key exists only as the alias of a kebab-case key
+  digits  a precision or digits key exists only as the alias of decimals
   table   the table option is on by default (TABLE_DEFAULT = False in qa/config.py
           exempts a package whose table driver loads TikZ)
 """
@@ -15,6 +16,8 @@ from common import config, parser
 DATE_LINE = re.compile(r"\\Provides(?:Expl)?(?:Package|Class|File)|VersionDate\s*\{")
 SLASH_DATE = re.compile(r"\b20\d\d/\d\d/\d\d\b")
 SNAKE_KEY = re.compile(r"^[ \t]*,?[ \t]*([a-z]+(?:_[a-z0-9]+)+)[ \t]*\.[a-z_]+(?::\w+)?[ \t]*[=:]", re.M)
+OLD_DIGITS = re.compile(r"^[ \t]*(precision|digits)[ \t]*\.(?:int|tl)_(?:g?set)", re.M)
+DECIMALS = re.compile(r"^[ \t]*decimals[ \t]*\.", re.M)
 TABLE_ON = re.compile(r"^\\bool_set_true:N\s+\\l__\w+_opt_table_bool", re.M)
 
 
@@ -37,6 +40,10 @@ def check(root: Path, table_default: bool) -> list:
                 if not re.search(rf"^[ \t]*,?[ \t]*{kebab}[ \t]*\.", text, re.M):
                     number = text.count("\n", 0, match.start(1)) + 1
                     errors.append(f"{rel}:{number}: key '{match[1]}' has no kebab-case form '{kebab}'")
+            if not DECIMALS.search(text):
+                for match in OLD_DIGITS.finditer(text):
+                    number = text.count("\n", 0, match.start(1)) + 1
+                    errors.append(f"{rel}:{number}: key '{match[1]}' has no 'decimals' form")
             has_table_on = has_table_on or bool(TABLE_ON.search(text))
     if has_table_on != table_default:
         errors.append(f"table option: default is {'on' if has_table_on else 'off'}, expected {'on' if table_default else 'off'}")

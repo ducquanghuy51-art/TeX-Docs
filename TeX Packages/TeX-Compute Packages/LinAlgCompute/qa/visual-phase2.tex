@@ -39,9 +39,9 @@
 \LPOptimize{M}[region=C,obj=F]
 \noindent\begin{minipage}{6cm}
   \sbox{\LPFitBox}{\begin{tikzpicture}[lpcompute layers,xscale=1.4,yscale=.8]
-    \LinAlgExportCoords{W}[prefix=w-,window={0:100,0:10},
+    \LPExportCoords{W}[prefix=w-,window={0:100,0:10},
       aspect-ratio=auto,max-width=.98\linewidth,max-height=5cm,x-unit=1mm,y-unit=4mm]
-    \LinAlgDrawRegion{W}[window={0:100,0:10},
+    \LPDrawRegion{W}[window={0:100,0:10},
       line-labels=eq,vertex-labels=both,export-coords=false,exclude-mode=band]
     \path (100,0) coordinate (raw-A);
     \pgfextractx{\dimen0}{\pgfpointanchor{w-A}{center}}
@@ -64,7 +64,7 @@
 \begin{multicols}{2}
 \noindent
 \sbox{\LPFitBox}{\begin{tikzpicture}[lpcompute layers,xscale=.9,yscale=1.2]
-  \LinAlgDrawRegion{N}[window={0:80,0:6},aspect-ratio=auto,grid=true,
+  \LPDrawRegion{N}[window={0:80,0:6},aspect-ratio=auto,grid=true,
     line-labels=eq,vertex-labels=name,exclude-mode=band,max-height=5cm]
 \end{tikzpicture}}
 \ifdim\wd\LPFitBox<\linewidth\typeout{VISUAL-P2-MULTICOLS=fits}\fi
@@ -72,11 +72,11 @@
 \columnbreak
 \noindent
 \begin{tikzpicture}[lpcompute layers]
-  \LinAlgDrawRegion{C}[window={0:1,-.5:6},aspect-ratio=auto,
+  \LPDrawRegion{C}[window={0:1,-.5:6},aspect-ratio=auto,
     width=5cm,height=5cm,vertex-labels=both,line-labels=eq,exclude-mode=band,
     tick-step={1/6,1}]
-  \LinAlgDrawObjective{M}[levels={0,57/5,min}]
-  \LinAlgTestPoint{C}[points={T(2/5,1),N(1/4,2)}]
+  \LPDrawObjective{M}[levels={0,57/5,min}]
+  \LPTestPoint{C}[points={T(2/5,1),N(1/4,2)}]
   \ExplSyntaxOn
   \int_compare:nNnT{\seq_count:c{\__lpcompute_tikz_boxes:}}>{5}
     {\typeout{VISUAL-P2-LABELS=measured}\__lpcompute_test_check_boxes:}

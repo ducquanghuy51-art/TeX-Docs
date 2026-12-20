@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
+### Changed (review-010)
+
+- `decimals` added to the transform keys; `precision` remains as an alias.
+- `\StatSetup{backend=...}` takes `fp` or `exact`, default `fp`; `l3fp` remains as an alias of `fp`.
+
+
 ### Removed
 - Removed `api/`, `manuals/` and `examples/`; the gate no longer checks them.
 

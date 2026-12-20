@@ -1,7 +1,7 @@
 % test-store-guards.lvt -- unit tests for L2 Object Store, Fail-Before-Commit & Lazy Flags
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-store}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \bool_new:N \l_fg_ok_bool

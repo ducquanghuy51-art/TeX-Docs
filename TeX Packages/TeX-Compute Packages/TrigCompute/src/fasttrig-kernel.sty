@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesExplPackage{fasttrig-kernel}{2026-11-23}{3.0.0}
+\ProvidesExplPackage{fasttrig-kernel}{2026-12-19}{3.1.0}
   {fastTrig L0 exact arithmetic kernel, PRNG, and l3msg diagnostics}
 
 % =============================================================================
@@ -1650,14 +1650,15 @@
   {
     on-error .choices:nn = { error, warning, silent }
       { \tl_gset:NV \g__fasttrig_on_error_tl \l_keys_choice_tl },
-    locale .tl_gset:N = \g__fasttrig_locale_tl,
+    locale .choices:nn = { vi, en }
+      { \tl_gset:Ne \g__fasttrig_locale_tl { \l_keys_choice_tl } },
     backend .choices:nn = { exact, fp }
       { \tl_gset:NV \g__fasttrig_backend_tl \l_keys_choice_tl },
     unknown .code:n = { }
   }
 
-\NewExpandableDocumentCommand \TrigVersion { } { 3.0.0 }
-\NewExpandableDocumentCommand \TrigVersionDate { } { 2026-11-23 }
+\NewExpandableDocumentCommand \TrigVersion { } { 3.1.0 }
+\NewExpandableDocumentCommand \TrigVersionDate { } { 2026-12-19 }
 
 \cs_new:Npn \__fasttrig_ver_code:w #1.#2.#3 \q_stop
   { \int_eval:n { (#1) * 10000 + (#2) * 100 + (#3) } }
@@ -1670,8 +1671,8 @@
     \int_compare:nNnT { \seq_count:N \l_tmpa_seq } = { 1 }
       { \tl_put_right:Nn \l_tmpa_tl { .0.0 } }
     \int_compare:nNnT
-      { \exp_after:wN \__fasttrig_ver_code:w \l_tmpa_tl \q_stop } > { 30000 }
-      { \fasttrig_raise_msg:nnn { version-too-old } { #1 } { 3.0.0 } }
+      { \exp_after:wN \__fasttrig_ver_code:w \l_tmpa_tl \q_stop } > { \exp_last_unbraced:Ne \__fasttrig_ver_code:w { \TrigVersion } \q_stop }
+      { \exp_args:Nnne \fasttrig_raise_msg:nnn { version-too-old } { #1 } { \TrigVersion } }
   }
 \NewDocumentCommand \TrigRequireVersion { m }
   { \__fasttrig_require_version:n { #1 } }

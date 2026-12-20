@@ -21,9 +21,9 @@
 \LPDefineTheme{proof}{grid=false,region-style={fill=lpAccent!22!lpPaper}}
 \newcommand\DrawP[1]{%
   \begin{tikzpicture}[lpcompute layers]
-    \LinAlgDrawRegion{R}[theme=#1,window={-1:6,-1:8},width=6cm,height=6cm,aspect-ratio=auto]
-    \LinAlgDrawObjective{P}[levels={14,22,max},gradient-mode=normal]
-    \LinAlgTestPoint{R}[points={V(2,2)},auto-verify=true]
+    \LPDrawRegion{R}[theme=#1,window={-1:6,-1:8},width=6cm,height=6cm,aspect-ratio=auto]
+    \LPDrawObjective{P}[levels={14,22,max},gradient-mode=normal]
+    \LPTestPoint{R}[points={V(2,2)},auto-verify=true]
   \end{tikzpicture}\par}
 \DrawP{textbook}
 \DrawP{obsidian}
@@ -31,23 +31,23 @@
 \begingroup\LPTheme{proof}
 \QADefaults{print=true,width=6cm,height=5cm,aspect-ratio=auto}
 \begin{tikzpicture}[lpcompute layers]
-  \LinAlgDrawRegion{E}[window={-1:5,-1:5}]
-  \LinAlgDrawObjective{T}[levels={1,max},show-gradient=false]
+  \LPDrawRegion{E}[window={-1:5,-1:5}]
+  \LPDrawObjective{T}[levels={1,max},show-gradient=false]
 \end{tikzpicture}\par
 \begin{tikzpicture}[lpcompute layers]
-  \LinAlgDrawRegion{S}[window={-1:5,-1:5}]
-  \LinAlgDrawObjective{U}[levels={max},show-gradient=false]
+  \LPDrawRegion{S}[window={-1:5,-1:5}]
+  \LPDrawObjective{U}[levels={max},show-gradient=false]
 \end{tikzpicture}\par
 \endgroup
 \newpage
 \begin{tikzpicture}[lpcompute layers]
-  \LinAlgDrawRegion{H}[theme=classicbw,window={-1:6,-1:5},width=6cm]
-  \LinAlgDrawObjective{J}[levels={max},show-gradient=false]
+  \LPDrawRegion{H}[theme=classicbw,window={-1:6,-1:5},width=6cm]
+  \LPDrawObjective{J}[levels={max},show-gradient=false]
 \end{tikzpicture}\par
 \begin{tikzpicture}[lpcompute layers]
-  \LinAlgDrawRegion{R}[theme=classicbw,window={-1:6,-1:8},width=6cm]
-  \LinAlgDrawObjective{I}[levels={max},show-gradient=false]
-  \LinAlgDrawObjective{K}
+  \LPDrawRegion{R}[theme=classicbw,window={-1:6,-1:8},width=6cm]
+  \LPDrawObjective{I}[levels={max},show-gradient=false]
+  \LPDrawObjective{K}
 \end{tikzpicture}\par
 \ExplSyntaxOn
 \cs_new_protected:Npn \__lpcompute_test_face:n #1

@@ -1,6 +1,6 @@
 # GraphCompute — Lý thuyết đồ thị (thuật toán và vẽ TikZ)
 
-> Gói LaTeX `fastgraph` (phiên bản 2.0.0), thuộc bộ `*Compute`.
+> Gói LaTeX `fastgraph` (phiên bản 2.1.0), thuộc bộ `*Compute`.
 
 ## Sử dụng
 

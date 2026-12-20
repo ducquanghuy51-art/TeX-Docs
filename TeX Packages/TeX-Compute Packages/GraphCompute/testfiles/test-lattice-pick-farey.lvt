@@ -1,7 +1,7 @@
 % test-lattice-pick-farey.lvt -- unit tests for \GraphLatticePolygon and \GraphFarey
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-lattice}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

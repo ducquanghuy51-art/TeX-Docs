@@ -1,7 +1,7 @@
 % test-tree-prufer.lvt -- unit tests for \GraphFromPrufer & two-way Prüfer bijection
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-tree}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \tl_new:N \l_fg_code_tl

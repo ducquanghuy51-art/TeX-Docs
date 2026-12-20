@@ -48,6 +48,9 @@
 \NewExpandableDocumentCommand \GeoIfThemesOn { +m +m }
   { \bool_if:NTF \g__fastgeo_themes_bool {#1} {#2} }
 
+% locale = vi | en.  Empty until set: \GeoPrintLegend then keeps its own default, lang = en.
+\tl_new:N \g__fastgeo_locale_tl
+
 \keys_define:nn { fastgeo / setup }
   {
     seed     .code:n = { \__fastgeo_set_seed:n {#1} },
@@ -56,6 +59,8 @@
     overwrite .choices:nn = { allow, warn, error }
       { \tl_gset_eq:NN \g__fastgeo_overwrite_mode_tl \l_keys_choice_tl },
     prefix    .tl_set:N = \l__fastgeo_scope_prefix_tl,
+    locale    .choices:nn = { vi, en }
+      { \tl_gset_eq:NN \g__fastgeo_locale_tl \l_keys_choice_tl },
     % legacy-zero = true restores the behaviour of the earlier releases: quantities that cannot be determined
     % (parallel lines, a missing object or attribute, weights summing to 0, ...) silently become 0 instead of nan.
     legacy-zero .bool_gset:N = \g__fastgeo_legacy_zero_bool,
@@ -118,12 +123,15 @@
     \keys_set:nn { fastgeo / setup } {#1}
   }
 % \GeoSetupPush / \GeoSetupPop (version 2.4, plan PLAN-FRONTEND-01): save and restore the values that \GeoSetup sets (on-error, overwrite,
-% legacy-zero, tol, assert-legacy, snap-zero, surd-search, triangle-objects, themes; compat is a mix of these).  \GeoSetup is global, also inside a
+% legacy-zero, tol, assert-legacy, snap-zero, surd-search, triangle-objects, themes, locale; compat is a mix of these).  \GeoSetup is global, also inside a
 % TeX group, so a figure that changes a setting changed the next figure too; a figure environment pushes before and pops after.  Pairs nest;
 % a pop with nothing pushed does nothing.  The random seed and the prefix are not saved.
 \seq_new:N \g__fastgeo_setup_stack_seq
+% locale has its own stack: the restore function below already takes nine arguments
+\seq_new:N \g__fastgeo_setup_locale_seq
 \NewDocumentCommand \GeoSetupPush { }
   {
+    \seq_gpush:NV \g__fastgeo_setup_locale_seq \g__fastgeo_locale_tl
     \seq_gpush:Ne \g__fastgeo_setup_stack_seq
       {
         { \exp_not:V \g__fastgeo_on_error_tl }
@@ -153,7 +161,11 @@
   {
     \seq_gpop:NN \g__fastgeo_setup_stack_seq \l_tmpa_tl
     \quark_if_no_value:NF \l_tmpa_tl
-      { \exp_last_unbraced:NV \__fastgeo_setup_restore:nnnnnnnnn \l_tmpa_tl }
+      {
+        \exp_last_unbraced:NV \__fastgeo_setup_restore:nnnnnnnnn \l_tmpa_tl
+        \seq_gpop:NN \g__fastgeo_setup_locale_seq \l_tmpa_tl
+        \tl_gset_eq:NN \g__fastgeo_locale_tl \l_tmpa_tl
+      }
   }
 
 \NewDocumentCommand \GeoSetSeed { m }

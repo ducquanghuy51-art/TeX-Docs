@@ -1313,6 +1313,7 @@
 \keys_define:nn { fastgeo / legend }
   {
     format        .tl_set:N   = \l__fastgeo_lg_format_tl,
+    decimals      .int_set:N  = \l__fastgeo_lg_prec_int,
     precision     .int_set:N  = \l__fastgeo_lg_prec_int,
     lang          .tl_set:N   = \l__fastgeo_lg_lang_tl,
     header        .bool_set:N = \l__fastgeo_lg_hdr_bool,
@@ -1335,7 +1336,9 @@
   {
     \tl_set:Nn \l__fastgeo_lg_format_tl {surd}
     \int_set:Nn \l__fastgeo_lg_prec_int {4}
-    \tl_set:Nn \l__fastgeo_lg_lang_tl   {en}
+    \tl_if_empty:NTF \g__fastgeo_locale_tl
+      { \tl_set:Nn \l__fastgeo_lg_lang_tl {en} }
+      { \tl_set_eq:NN \l__fastgeo_lg_lang_tl \g__fastgeo_locale_tl }
     \bool_set_true:N \l__fastgeo_lg_hdr_bool
     \tl_set:Nn \l__fastgeo_lg_align_tl  { c c l }
     \tl_clear:N \l__fastgeo_lg_lbl_obj_tl

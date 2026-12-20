@@ -4,7 +4,7 @@
 --   R1  No display vocabulary in src/: \draw, \node, \tikz*, \pgf*,
 --       colour commands, colour/tikz/pgf packages, and numeric dimensions with
 --       a physical unit (pt, mm, bp, in, em, ex). `%` comments are ignored.
---   R2  Layer DAG: a file may only \RequirePackage fastgraph files of a lower
+--   R2  Layer DAG: a file may only declare (%% requires:) fastgraph files of a lower
 --       layer (plus the same-layer exceptions in layers.lua).
 --   R3  Gatekeeping: a file at layer k >= 1 is allowed only if gate/L<k-1>.ok
 --       exists (written by gate.lua after unit tests of layer k-1 pass).
@@ -45,8 +45,8 @@ local banned_pkg = { "xcolor", "color", "tikz", "pgf", "pgfplots", "tcolorbox" }
 local units = { "pt", "mm", "bp", "in", "em", "ex" }
 
 for _, fname in ipairs(list_src()) do
-  local base, ext = fname:match("^(.*)%.(%w+)$")
-  if base and ext == "sty" then
+  local base = fname:match("^(.*)%.code%.tex$") or fname:match("^(.*)%.sty$")
+  if base then
     local path = "src/" .. fname
     local fh = io.open(path, "r")
     local mylayer = layers.layer[base]
@@ -80,7 +80,7 @@ for _, fname in ipairs(list_src()) do
         end
       end
       if mylayer ~= nil then
-        for list in code:gmatch("\\RequirePackage%s*{([^}]*)}") do
+        for list in (line:match("^%%%% requires:%s*(.*)$") or ""):gmatch("[^\r]+") do
           for dep in list:gmatch("[^,%s]+") do
             local dl = layers.layer[dep]
             if dl ~= nil then

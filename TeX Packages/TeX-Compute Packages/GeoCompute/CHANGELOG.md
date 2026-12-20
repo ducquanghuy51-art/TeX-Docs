@@ -11,6 +11,13 @@ and the 2.0 / 2.1 of the example names were never consistent; 2.2.0 is chosen be
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-19
+
+### Changed (review-010)
+
+- `decimals` is the key for the number of decimals in `\GeoPrint`, `\GeoGet` and the legend; `precision` remains as an alias.
+
+
 ### Removed
 - Removed `api/`, `manuals/` and `examples/`; the gate no longer checks them.
 

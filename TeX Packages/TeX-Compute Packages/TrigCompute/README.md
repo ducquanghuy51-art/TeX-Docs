@@ -1,6 +1,6 @@
 # TrigCompute — Lượng giác
 
-> Gói LaTeX `fasttrig` (phiên bản 3.0.0), thuộc bộ `*Compute`.
+> Gói LaTeX `fasttrig` (phiên bản 3.1.0), thuộc bộ `*Compute`.
 
 ## Sử dụng
 

@@ -1,7 +1,7 @@
 % test-access-dot.lvt -- unit tests for L5 Data Contract (\GraphVal, \GraphPrint, \GraphGet)
 \documentclass{article}
 \input{regression-test.tex}
-\usepackage{fastgraph-access}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \tl_new:N \l_fg_tmp_tl

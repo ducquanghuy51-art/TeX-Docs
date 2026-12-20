@@ -1,7 +1,7 @@
 % test-algo-hamilton.lvt -- unit tests for \GraphHamilton (Dirac/Ore, TSP, Longest Path, Budget)
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-algo-hamilton}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

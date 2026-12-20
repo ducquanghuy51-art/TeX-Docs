@@ -8,7 +8,7 @@
 %% and addressed by a string <payload-id> made of [A-Za-z0-9_-].
 \RequirePackage{expl3}
 \RequirePackage{fastcalc-api}
-\ProvidesExplPackage{fastcalc-user}{2026-11-17}{0.1.0}
+\ProvidesExplPackage{fastcalc-user}{2026-12-19}{0.2.0}
   {fastcalc: LaTeX2e user-facing command layer}
 
 % ---------------------------------------------------------------------------
@@ -190,8 +190,8 @@
 % ===========================================================================
 % 1. Setup, version and object life cycle
 % ===========================================================================
-\NewExpandableDocumentCommand \CalcVersion { } { 0.1.0 }
-\NewExpandableDocumentCommand \CalcVersionDate { } { 2026-11-17 }
+\NewExpandableDocumentCommand \CalcVersion { } { 0.2.0 }
+\NewExpandableDocumentCommand \CalcVersionDate { } { 2026-12-19 }
 \msg_new:nnn { fastcalc } { version-too-old }
   { fastcalc~#1~or~newer~is~required~but~#2~is~loaded;~update~fastcalc.sty. }
 \seq_new:N \l__fastcalc_rv_req_seq
@@ -487,8 +487,10 @@
 \tl_new:N  \l__fastcalc_usr_loc_tl
 \keys_define:nn { fastcalc / fmt }
   {
-    digits .int_set:N = \l__fastcalc_usr_digits_int ,
-    locale .tl_set:N  = \l__fastcalc_usr_loc_tl ,
+    decimals .int_set:N = \l__fastcalc_usr_digits_int ,
+    digits   .int_set:N = \l__fastcalc_usr_digits_int ,
+    locale .choices:nn = { vi , en }
+      { \tl_set:Ne \l__fastcalc_usr_loc_tl { \l_keys_choice_tl } } ,
   }
 \NewDocumentCommand \CalcFormatNumber { O{} m }
   {

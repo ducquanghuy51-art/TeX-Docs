@@ -5,7 +5,7 @@
 \RequirePackage{fastcalc-exporter}
 \RequirePackage{fastcalc-exporter-batch2}
 \RequirePackage{fastcalc-exporter-batch3}
-\ProvidesExplPackage{fastcalc-api}{2026-11-17}{0.1.0}
+\ProvidesExplPackage{fastcalc-api}{2026-12-19}{0.2.0}
   {fastcalc public interface (l3keys), payload version 2}
 
 \ExplSyntaxOn
@@ -849,10 +849,11 @@
 \cs_generate_variant:Nn \__fastcalc_ex_differentiability:nN { VN }
 
 \cs_new_protected:Npn \fastcalc_set_locale:n #1
-  { \tl_gset:Ne \g_fastcalc_locale_tl { \tl_trim_spaces:n {#1} } }
+  { \keys_set:nn { fastcalc } { locale = {#1} } }
 \keys_define:nn { fastcalc }
   {
-    locale .code:n = { \fastcalc_set_locale:n {#1} } ,
+    locale .choices:nn = { vi , en }
+      { \tl_gset:Ne \g_fastcalc_locale_tl { \l_keys_choice_tl } } ,
   }
 
 \seq_new:N \g__fastcalc_setup_stack_seq
@@ -866,7 +867,7 @@
       }
   }
 \cs_new_protected:Npn \__fastcalc_setup_restore:nnn #1 #2 #3
-  { \fastcalc_set:n { backend = {#1} , on-error = {#2} , locale = {#3} } }
+  { \fastcalc_set:n { eval-engine = {#1} , on-error = {#2} , locale = {#3} } }
 \cs_new_protected:Npn \fastcalc_setup_pop:
   {
     \seq_gpop:NNT \g__fastcalc_setup_stack_seq \l_tmpa_tl

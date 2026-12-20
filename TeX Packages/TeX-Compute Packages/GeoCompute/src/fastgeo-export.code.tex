@@ -129,10 +129,11 @@
       }
   }
 
-% 5.1 \GeoPrint[format=surd|frac|dec|raw, precision=4]{<id>}[<field>]
+% 5.1 \GeoPrint[format=surd|frac|dec|raw, decimals=4]{<id>}[<field>]
 \keys_define:nn { fastgeo / print }
   {
     format    .tl_set:N  = \l__fastgeo_pr_format_tl,
+    decimals  .int_set:N = \l__fastgeo_pr_prec_int,
     precision .int_set:N = \l__fastgeo_pr_prec_int,
     field     .tl_set:N  = \l__fastgeo_pr_fieldkey_tl,
   }
@@ -171,6 +172,7 @@
     id        .tl_set:N  = \l__fastgeo_get_id_tl,
     field     .tl_set:N  = \l__fastgeo_get_field_tl,
     format    .tl_set:N  = \l__fastgeo_get_format_tl,
+    decimals  .int_set:N = \l__fastgeo_get_prec_int,
     precision .int_set:N = \l__fastgeo_get_prec_int,
     into      .tl_set:N  = \l__fastgeo_get_into_tl,
   }

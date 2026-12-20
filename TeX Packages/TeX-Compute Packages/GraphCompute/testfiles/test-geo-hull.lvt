@@ -1,7 +1,7 @@
 % test-geo-hull.lvt -- unit tests for \GraphFromPoints and \GraphConvexHull
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-geo}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

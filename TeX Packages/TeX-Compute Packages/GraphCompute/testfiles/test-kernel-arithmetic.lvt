@@ -1,7 +1,7 @@
 % test-kernel-arithmetic.lvt -- unit tests for L0 BigInt, BigRat, Gauss det, Cyclotomic
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-kernel}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \tl_new:N \l_fg_a_tl

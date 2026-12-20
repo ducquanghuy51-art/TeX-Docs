@@ -1,7 +1,7 @@
 % test-algo-flow.lvt -- unit tests for \GraphFlow (Edmonds-Karp & Menger)
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-algo-flow}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

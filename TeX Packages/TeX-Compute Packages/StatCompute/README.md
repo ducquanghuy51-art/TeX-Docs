@@ -1,6 +1,6 @@
 # StatCompute — Thống kê mô tả và xác suất thống kê
 
-> Gói LaTeX `faststats` (phiên bản 1.0.0-phase2), thuộc bộ `*Compute`.
+> Gói LaTeX `faststats` (phiên bản 1.1.0), thuộc bộ `*Compute`.
 
 ## Sử dụng
 

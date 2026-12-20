@@ -1,7 +1,7 @@
 % test-core-new.lvt -- unit tests for \GraphNew and all 11 classic presets
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-core}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

@@ -1,7 +1,7 @@
 % test-algo-tournament.lvt -- unit tests for \GraphTournament (Landau, Redei, Camion, Kings, Triples)
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-algo-tournament}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

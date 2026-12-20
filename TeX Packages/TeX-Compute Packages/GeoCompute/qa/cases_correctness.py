@@ -333,7 +333,7 @@ def c18_ifdefined():
 
 
 def c19_require_version():
-    """GeoRequireVersion: silent for a version up to the loaded one (2.4.0), one error for each newer one (2.4.1, 2.5, 3)."""
+    """GeoRequireVersion: silent for a version up to the loaded one (2.5.0), one error for each newer one (2.5.1, 2.6, 3)."""
     ck = [flag("ok_so_far", 1), flag("done", 1), Check("@errors", 3, op="eq")]
     return Case("correctness/c19_require_version", "tests/correctness/c19_require_version.tex", ck, "correctness")
 

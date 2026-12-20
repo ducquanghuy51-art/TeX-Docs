@@ -4,10 +4,13 @@
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-19
+
 ### Removed
 - Removed `api/`, `manuals/` and `examples/`; the gate no longer checks them.
 
 ### Changed
+- The modules in `src/` are now `fastgraph-*.code.tex`, loaded by `fastgraph.sty` with `\file_input:n`; dependencies are declared in `%% requires:` comments. A single module can no longer be loaded with `\usepackage`.
 - QA tooling is shared: `gate/check.py` and the `qa/` entry points call `../tools/`, with per-package settings in `qa/config.py`. The gate also checks date format, key naming and the `table` default.
 
 ### Fixed

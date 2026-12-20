@@ -1101,7 +1101,7 @@
               at~\__lpcompute_tikz_at:nn\l__lpcompute_tikz_u_fp\l__lpcompute_tikz_v_fp;}}
          {\__lpcompute_fail:nn{invalid-syntax}{coordinate~outside~TeX~range}}}}
      {\exp_args:Nne\__lpcompute_fail:nn{invalid-id}{TikZ~\l__lpcompute_tikz_coord_name_tl}}}
-\NewDocumentCommand\LinAlgDrawRegion{m O{}}
+\NewDocumentCommand\LPDrawRegion{m O{}}
   {\__lpcompute_tikz_do:nnNN{#1}{#2}\__lpcompute_tikz_load_region:\__lpcompute_tikz_region_draw:}
 \cs_new_protected:Npn \__lpcompute_tikz_region_draw:
   {\seq_set_eq:NN\l__lpcompute_tikz_active_rows_seq\l__lpcompute_halfplanes_seq
@@ -1127,7 +1127,7 @@
    \__lpcompute_tikz_on:nT{show-intercepts}
       {\seq_map_inline:Nn\l__lpcompute_tikz_intercepts_seq{\__lpcompute_tikz_intercept_draw:nnnn ##1}}
    \__lpcompute_tikz_axis_ticks:}
-\NewDocumentCommand\LinAlgExportCoords{m O{}}
+\NewDocumentCommand\LPExportCoords{m O{}}
   {\__lpcompute_tikz_begin:nn{#1}{#2}
    \bool_if:NF\l__lpcompute_tikz_inside_bool{\__lpcompute_fail:nn{tikz-invalid-context}{export-coords}}
    \bool_if:NF\l__lpcompute_error_bool{\__lpcompute_tikz_load_region:}
@@ -1147,7 +1147,7 @@
       {\seq_map_inline:Nn\l__lpcompute_tikz_intercepts_seq{\__lpcompute_tikz_intercept_draw:nnnn ##1}}
    \__lpcompute_tikz_on:nT{show-vertices}
       {\seq_map_inline:Nn\l__lpcompute_tikz_points_seq{\__lpcompute_tikz_marker_draw:nnnn ##1}}}
-\NewDocumentCommand\LinAlgDrawSystem{m O{}}
+\NewDocumentCommand\LPDrawSystem{m O{}}
   {\__lpcompute_tikz_do:nnNN{#1}{#2}\__lpcompute_tikz_load_system:\__lpcompute_tikz_lines_draw:}
 \cs_new_protected:Npn \__lpcompute_tikz_load_system:
   {\tl_if_empty:NTF\l__lpcompute_tikz_id_tl{\__lpcompute_fail:nn{missing-id}{TikZ~system}}
@@ -1193,7 +1193,7 @@
 \tl_new:N \l__lpcompute_tikz_par_val_tl
 \int_new:N \l__lpcompute_tikz_sample_int
 \prop_new:N \l__lpcompute_tikz_sample_styles_prop
-\NewDocumentCommand\LinAlgDrawParamLine{O{}}
+\NewDocumentCommand\LPDrawParamLine{O{}}
   {\exp_args:NV\__lpcompute_tikz_do:nnNN\c_novalue_tl{#1}\__lpcompute_tikz_load_param:\__lpcompute_tikz_lines_draw:}
 \cs_new_protected:Npn \__lpcompute_tikz_load_param:
   {\tl_set:Ne\l__lpcompute_tikz_pa_tl{\__lpcompute_tikz_get:n{param}}
@@ -1268,7 +1268,7 @@
       \__lpcompute_rat_div:VVN\l__lpcompute_x_tl\l__lpcompute_d_tl\l__lpcompute_x_tl
       \__lpcompute_rat_div:VVN\l__lpcompute_y_tl\l__lpcompute_d_tl\l__lpcompute_y_tl
       \__lpcompute_tikz_marker:nNNn{I}\l__lpcompute_x_tl\l__lpcompute_y_tl{true}}}
-\NewDocumentCommand\LinAlgTestPoint{m O{}}
+\NewDocumentCommand\LPTestPoint{m O{}}
   {\__lpcompute_tikz_do:nnNN{#1}{#2}\__lpcompute_tikz_load_tests:\__lpcompute_tikz_draw_tests:}
 \cs_new_protected:Npn \__lpcompute_tikz_load_tests:
   {\__lpcompute_tikz_load_region:
@@ -1300,7 +1300,7 @@
 \int_new:N \l__lpcompute_tikz_step_first_int
 \bool_new:N \l__lpcompute_tikz_overlay_bool
 \prop_new:N \l__lpcompute_tikz_step_prop
-\NewDocumentCommand\LinAlgDrawStep{m O{}}
+\NewDocumentCommand\LPDrawStep{m O{}}
   {\__lpcompute_tikz_do:nnNN{#1}{#2}\__lpcompute_tikz_load_step:\__lpcompute_tikz_draw_step:}
 \cs_new_protected:Npn \__lpcompute_tikz_load_step:
   {\__lpcompute_tikz_load_region:
@@ -1371,7 +1371,7 @@
 \fp_new:N \l__lpcompute_tikz_f_hi_fp
 \fp_new:N \l__lpcompute_tikz_f_a_fp
 \fp_new:N \l__lpcompute_tikz_f_b_fp
-\NewDocumentCommand\LinAlgDrawObjective{m O{}}
+\NewDocumentCommand\LPDrawObjective{m O{}}
   {\__lpcompute_tikz_do:nnNN{#1}{#2}\__lpcompute_tikz_load_objective:\__lpcompute_tikz_objective_draw:}
 \cs_new_protected:Npn \__lpcompute_tikz_load_objective:
   {\tl_if_empty:NTF\l__lpcompute_tikz_id_tl
@@ -1736,7 +1736,7 @@
 \bool_new:N \l__lpcompute_tikz_lattice_boundary_bool
 \bool_new:N \l__lpcompute_tikz_lattice_row_visible_bool
 \cs_generate_variant:Nn \__lpcompute_bi_compare:nn {VV}
-\NewDocumentCommand\LinAlgDrawLattice{m O{}}
+\NewDocumentCommand\LPDrawLattice{m O{}}
   {\__lpcompute_tikz_begin:nn{#1}{#2}
    \bool_if:NF\l__lpcompute_error_bool{\__lpcompute_tikz_load_lattice:}
    \bool_if:NF\l__lpcompute_error_bool{\__lpcompute_tikz_intercepts:\__lpcompute_tikz_frame:}
@@ -2494,6 +2494,15 @@
 % Width and height are the public lengths supplied to the container.
 
 % --- Canonical Option A aliases (design-013 N1) ---
+% --- Compatibility aliases of the drawing commands (canonical prefix: \LP*) ---
+\NewCommandCopy \LinAlgDrawRegion \LPDrawRegion
+\NewCommandCopy \LinAlgExportCoords \LPExportCoords
+\NewCommandCopy \LinAlgDrawSystem \LPDrawSystem
+\NewCommandCopy \LinAlgDrawParamLine \LPDrawParamLine
+\NewCommandCopy \LinAlgTestPoint \LPTestPoint
+\NewCommandCopy \LinAlgDrawStep \LPDrawStep
+\NewCommandCopy \LinAlgDrawObjective \LPDrawObjective
+\NewCommandCopy \LinAlgDrawLattice \LPDrawLattice
 % --- Canonical \LinAlg* remaining aliases (design-013 N2) ---
 % --- design-015 Layer 1 Semantic Tokens (fallback only; .cls overrides via \definecolor) ---
 \providecolor{tcCanvas}{HTML}{FFFFFF}

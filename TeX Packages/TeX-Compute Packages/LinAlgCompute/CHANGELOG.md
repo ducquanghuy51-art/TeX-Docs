@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [3.0.0-alpha.5] - 2026-12-19
+
+### Changed (review-010)
+
+- The drawing commands are now `\LPDrawRegion`, `\LPDrawSystem`, `\LPDrawStep`, `\LPDrawParamLine`, `\LPDrawObjective`, `\LPDrawLattice`, `\LPTestPoint` and `\LPExportCoords`. The `\LinAlg*` names remain as aliases.
+
+
 ### Removed
 - Removed `api/`, `manuals/` and `examples/`; the gate no longer checks them.
 

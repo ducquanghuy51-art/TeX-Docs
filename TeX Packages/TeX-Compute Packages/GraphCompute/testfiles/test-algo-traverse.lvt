@@ -1,7 +1,7 @@
 % test-algo-traverse.lvt -- unit tests for \GraphTraverse (BFS & DFS)
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-algo-basic}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

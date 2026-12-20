@@ -1,6 +1,6 @@
 # SetCompute — Tập hợp, logic, Venn và Hasse
 
-> Gói LaTeX `fastset` (phiên bản 3.0.0), thuộc bộ `*Compute`.
+> Gói LaTeX `fastset` (phiên bản 3.1.0), thuộc bộ `*Compute`.
 
 ## Sử dụng
 

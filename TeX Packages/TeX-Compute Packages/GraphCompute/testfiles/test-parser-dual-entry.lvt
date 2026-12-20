@@ -1,7 +1,7 @@
 % test-parser-dual-entry.lvt -- unit tests for L1 Parser & Dual-Entry Dispatcher
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-parser}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \tl_new:N   \l_fg_last_id_tl
@@ -17,7 +17,7 @@
   }
 \NewDocumentCommand \MockGraphCmd { m O{} }
   { \fastgraph_dispatch_target_keys:nnnN { MockGraphCmd } {#1} {#2} \__fg_mock_cmd:nn }
-\NewDocumentCommand \GraphAnalyze { m O{} }
+\RenewDocumentCommand \GraphAnalyze { m O{} }
   { \fastgraph_dispatch_target_keys:nnnN { GraphAnalyze } {#1} {#2} \__fg_mock_cmd:nn }
 \ExplSyntaxOff
 \START

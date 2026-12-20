@@ -20,7 +20,7 @@ Area $\GeoPrint{T.area}$, circumradius $\GeoPrint{T.R}$, orthocentre $\GeoPrint{
 ```
 
 * **Changes:** [`CHANGELOG.md`](CHANGELOG.md).
-* **Style packages (2.4):** `fastgeo-draw.sty` is a neutral drawing layer with themes (`\usepackage{fastgeo-draw}`); `examples/themes/` has two sample style packages (book, print-safe exam), a template for your own and a demo;
+* **Style packages (2.4):** `fastgeo-draw.sty` is a neutral drawing layer with themes (`\usepackage{fastgeo-draw}`);
 
 ## Requirements
 
@@ -37,12 +37,11 @@ Copy `fastgeo.sty` (and `fastgeo-draw.sty` if you want figure themes) where LaTe
 | What | Command |
 |---|---|
 | numeric checks against independent references (3 engines) | `python qa/qa.py run --engine pdflatex` (also `xelatex`, `lualatex`) |
-| the shipped documents, text and pixels | `python qa/golden.py check` |
 | log-based tests | `l3build check` |
 | engine x class x package matrix | `python qa/matrix.py` |
 | comparison with the original package | `python qa/release_diff.py` |
 | findings of the evaluation against the tests | `python qa/acceptance.py` |
-| command coverage | `python tools/coverage.py --check` |
+| command coverage | `python scripts/coverage.py --check` |
 
 See `qa/README.md` for the details.
 
@@ -50,10 +49,10 @@ See `qa/README.md` for the details.
 
 `fastgeo` is **free for everyone, for any purpose, without asking permission**: it is dedicated to the public domain under
 [CC0 1.0 Universal](LICENSE) (<https://creativecommons.org/publicdomain/zero/1.0/>). You may use, copy, modify, merge, publish, sell and
-redistribute `fastgeo.sty`, `fastgeo-draw.sty`, the manual, the examples and the test suite, in whole or in part, with or without changes,
+redistribute `fastgeo.sty`, `fastgeo-draw.sty`, and the test suite, in whole or in part, with or without changes,
 in free or commercial work, and you do not have to keep any notice or name the author. The software is provided as it is, **without any warranty**.
 
-Two things the dedication does not cover: it cannot clear the rights of other people (the competition problems that the examples in
-`examples/` state (some paraphrased) belong to their authors and organisers; this project did not check their terms), and it does not grant any trademark or patent right.
+Two things the dedication does not cover: it cannot clear the rights of other people (the competition problems that the tests
+state (some paraphrased) belong to their authors and organisers; this project did not check their terms), and it does not grant any trademark or patent right.
 A package that uses `fastgeo` as its backend needs no permission and no licence text from this project.
 

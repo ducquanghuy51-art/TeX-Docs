@@ -45,7 +45,7 @@ Mọi gói `*Compute` đều phải đồng bộ Nhóm 1 theo chuẩn đối x�
    - `\<Pfx>ThemeStyle { m }`: `\NewExpandableDocumentCommand` trả về chuỗi style TikZ của `<slot>` trong theme hiện hành.
 3. **Chuẩn hóa khóa `theme=` ở tầng Driver:**
    - Mọi khóa `theme=` trong lệnh vẽ (`\CalcDraw`, `\CalcDrawSubplots`, `geofigure`, ...) phải đi qua hàm chuẩn hóa tên theme trước khi tra cứu bảng đăng ký.
-   - Xóa bỏ hoàn toàn các lệnh theme deprecated cũ (như `\GeoActivatePrintStyles`) khỏi `src/`, `testfiles/`, `tests/`, `api/`, và `TeXAtlas`.
+   - Xóa bỏ hoàn toàn các lệnh theme deprecated cũ (như `\GeoActivatePrintStyles`) khỏi `src/`, `testfiles/`, `tests/`, và `TeXAtlas`.
 
 ---
 
@@ -70,7 +70,7 @@ Mọi gói `*Compute` đều phải đồng bộ Nhóm 1 theo chuẩn đối x�
 
 Mỗi khi cập nhật mã nguồn gói `*Compute` hoặc danh mục/MWE trên `TeXAtlas`, bắt buộc chạy đủ các cổng sau:
 
-1. `python <Pkg>/gate/check.py` → `exit 0` (đủ 3 tệp `api/`, cấu trúc `8+6`, 100% độ phủ lệnh công khai, `0 broken links`).
+1. `python <Pkg>/gate/check.py` → `exit 0` (đủ tệp và thư mục bắt buộc, đạt `check_conventions.py`).
 2. `python <Pkg>/qa/lint_dag.py` → `exit 0` (nếu có).
 3. `l3build check` trong `<Pkg>/` trên cả 3 engine (`pdftex`, `xetex`, `luatex`) → `All checks passed`.
 4. `node TeXAtlas/scripts/sync-compute-libraries.mjs` → đồng bộ lại `.ts`.

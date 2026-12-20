@@ -32,7 +32,7 @@
   \LPTheme{chalkboard-edu}
   \LPTheme*{sgk-vietnam}
   \OMIT
-  \begin{tikzpicture}\LinAlgDrawRegion{R}\end{tikzpicture}
+  \begin{tikzpicture}\LPDrawRegion{R}\end{tikzpicture}
   \TIMO
   \TYPE{themes=ok}
 }
@@ -46,9 +46,24 @@
   \def\tcClassThemeActive{1}
   \LPTheme{class-sync}
   \OMIT
-  \begin{tikzpicture}\LinAlgDrawRegion{R}\end{tikzpicture}
+  \begin{tikzpicture}\LPDrawRegion{R}\end{tikzpicture}
   \TIMO
   \TYPE{class-sync=ok}
+}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \CheckAlias #1#2
+  { \cs_if_eq:NNTF #1 #2 { \iow_term:n {alias=OK} \iow_log:n {alias=OK} } { \iow_log:n {alias=BAD} } }
+\ExplSyntaxOff
+\TEST{LinAlg-draw-aliases}{%
+  \CheckAlias\LinAlgDrawRegion\LPDrawRegion
+  \CheckAlias\LinAlgDrawSystem\LPDrawSystem
+  \CheckAlias\LinAlgDrawStep\LPDrawStep
+  \CheckAlias\LinAlgDrawParamLine\LPDrawParamLine
+  \CheckAlias\LinAlgDrawObjective\LPDrawObjective
+  \CheckAlias\LinAlgDrawLattice\LPDrawLattice
+  \CheckAlias\LinAlgTestPoint\LPTestPoint
+  \CheckAlias\LinAlgExportCoords\LPExportCoords
 }
 
 \END

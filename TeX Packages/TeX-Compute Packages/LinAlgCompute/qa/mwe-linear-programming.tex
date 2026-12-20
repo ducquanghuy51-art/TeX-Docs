@@ -16,11 +16,11 @@
 
 \begin{center}
 \begin{tikzpicture}
-  \LinAlgDrawRegion{mien}[preset=exam-bw,width=8cm,
+  \LPDrawRegion{mien}[preset=exam-bw,width=8cm,
     vertex-labels=name,show-projections=false]
-  \LinAlgDrawLattice{mien}[point-style={circle,fill=black,inner sep=0.9pt},
+  \LPDrawLattice{mien}[point-style={circle,fill=black,inner sep=0.9pt},
     count-into=\DiemNguyen]
-  \LinAlgDrawObjective{loi}[levels={max},show-gradient=false,
+  \LPDrawObjective{loi}[levels={max},show-gradient=false,
     optimal-line-style={thick,dashed,black}]
   \draw[densely dotted] (O)--(B);
   \typeout{T21-LP=\LPVal{mien.area},\LPVal{loi.max},\DiemNguyen}

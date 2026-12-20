@@ -1,6 +1,6 @@
 # SeqCompute — Dãy số, chuỗi và tài chính
 
-> Gói LaTeX `fastseq` (phiên bản 3.0.0), thuộc bộ `*Compute`.
+> Gói LaTeX `fastseq` (phiên bản 3.1.0), thuộc bộ `*Compute`.
 
 ## Sử dụng
 

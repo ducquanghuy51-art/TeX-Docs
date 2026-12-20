@@ -1,7 +1,7 @@
 % test-algo-path.lvt -- unit tests for \GraphDijkstra (MWE 1) & \GraphFloydWarshall
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-algo-path}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

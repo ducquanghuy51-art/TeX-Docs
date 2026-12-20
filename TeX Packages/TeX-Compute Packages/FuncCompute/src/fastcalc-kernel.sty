@@ -2,7 +2,7 @@
 %% Exact rational arithmetic (Rat), extended reals, central tolerance table,
 %% engine bridge (l3fp / Lua).  Knows nothing about "functions".
 \RequirePackage{expl3}
-\ProvidesExplPackage{fastcalc-kernel}{2026-11-17}{0.1.0}
+\ProvidesExplPackage{fastcalc-kernel}{2026-12-19}{0.2.0}
   {fastcalc Core.Kernel: Rat, extended reals, tolerances, engine bridge}
 
 \ExplSyntaxOn
@@ -290,7 +290,7 @@
 
 % ---------------------------------------------------------------------------
 % Engine bridge.  \__fastcalc_fp_eval:n returns an l3fp-style value (`nan', `inf',
-% `-inf' or a number) and never stops TeX.  With backend=lua under LuaTeX the
+% `-inf' or a number) and never stops TeX.  With eval-engine=lua under LuaTeX the
 % expression is evaluated by fastcalc-kernel.lua instead of l3fp.
 % ---------------------------------------------------------------------------
 \bool_new:N \g__fastcalc_lua_bool
@@ -298,9 +298,9 @@
 \tl_gset:Nn \g__fastcalc_on_error_tl { error }
 \keys_define:nn { fastcalc }
   {
-    backend .choice: ,
-    backend / l3fp .code:n = { \bool_gset_false:N \g__fastcalc_lua_bool } ,
-    backend / lua  .code:n =
+    eval-engine .choice: ,
+    eval-engine / l3fp .code:n = { \bool_gset_false:N \g__fastcalc_lua_bool } ,
+    eval-engine / lua  .code:n =
       {
         \sys_if_engine_luatex:TF
           { \__fastcalc_lua_load: \bool_gset_true:N \g__fastcalc_lua_bool }
@@ -309,6 +309,10 @@
             \bool_gset_false:N \g__fastcalc_lua_bool
           }
       } ,
+    % Compatibility alias: in the other packages backend means the arithmetic type.
+    backend .choice: ,
+    backend / l3fp .code:n = { \keys_set:nn { fastcalc } { eval-engine = l3fp } } ,
+    backend / lua  .code:n = { \keys_set:nn { fastcalc } { eval-engine = lua } } ,
     on-error .choices:nn = { error , warning , silent }
       {
         \tl_gset_eq:NN \g__fastcalc_on_error_tl \l_keys_choice_tl
@@ -333,7 +337,7 @@
       } ,
   }
 \msg_new:nnn { fastcalc } { lua-unavailable }
-  { backend=lua~requires~LuaTeX;~using~l3fp. }
+  { eval-engine=lua~requires~LuaTeX;~using~l3fp. }
 \cs_new_protected:Npn \fastcalc_set:n #1 { \keys_set:nn { fastcalc } {#1} }
 
 \sys_if_engine_luatex:T

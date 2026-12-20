@@ -1,6 +1,6 @@
 # ProbCompute — Xác suất và tổ hợp
 
-> Gói LaTeX `fastprob` (phiên bản 2.0.0), thuộc bộ `*Compute`.
+> Gói LaTeX `fastprob` (phiên bản 2.1.0), thuộc bộ `*Compute`.
 
 ## Sử dụng
 

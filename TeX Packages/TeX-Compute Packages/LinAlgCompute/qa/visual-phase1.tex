@@ -16,15 +16,15 @@
   axes=false,grid=false,show-vertices=false,line-labels=none,
   exclude-mode=band,mode=exclude-hatch}}
 \Setup
-\LinAlgDrawRegion{R}[hatch-width=3.5mm]
+\LPDrawRegion{R}[hatch-width=3.5mm]
 \newpage
-\LinAlgDrawRegion{D}[band-width=3.5mm]
+\LPDrawRegion{D}[band-width=3.5mm]
 \newpage
 \QADefaults{mode=both,show-vertices=true,grid=true,axes=true}
 \begin{tikzpicture}[lpcompute layers]
-\LinAlgDrawRegion{D}[boundary-mode=feasible]
-\LinAlgDrawObjective{Q}[levels={max},show-gradient=false]
-\LinAlgExportCoords{R}[prefix=a-]
+\LPDrawRegion{D}[boundary-mode=feasible]
+\LPDrawObjective{Q}[levels={max},show-gradient=false]
+\LPExportCoords{R}[prefix=a-]
 \draw[thin] (a-O) -- (a-B);
 \path (3,1) coordinate (raw-B);
 \pgfextractx{\dimen0}{\pgfpointanchor{a-B}{center}}
@@ -44,15 +44,15 @@
 \end{tikzpicture}
 \newpage
 \begin{tikzpicture}[lpcompute layers]
-\LinAlgDrawObjective{Q}[levels={max},show-gradient=false]
-\LinAlgDrawRegion{D}[boundary-mode=feasible]
-\LinAlgExportCoords{R}[prefix=a-]
+\LPDrawObjective{Q}[levels={max},show-gradient=false]
+\LPDrawRegion{D}[boundary-mode=feasible]
+\LPExportCoords{R}[prefix=a-]
 \draw[thin] (a-O) -- (a-B);
 \end{tikzpicture}
 \newpage
 \begin{tikzpicture}[lpcompute layers behind,xscale=1.3,yscale=.7]
 \draw[red,very thick] (0,0) -- (2,2);
-\LinAlgDrawRegion{D}[mode=feasible-fill,boundary-mode=constraints]
+\LPDrawRegion{D}[mode=feasible-fill,boundary-mode=constraints]
 \end{tikzpicture}
 \ExplSyntaxOn
 \fp_set:Nn \l__lpcompute_tikz_norm_fp {1}

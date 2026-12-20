@@ -5,7 +5,7 @@ ctanpkg  = "fastgraph"
 
 -- Core layers L0–L6 live in src/; presentation drivers live in drivers/.
 sourcefiledir = "src"
-sourcefiles   = {"*.sty"}
+sourcefiles   = {"*.sty", "*.code.tex"}
 installfiles  = {"*.sty", "*.code.tex"}
 unpackfiles   = {}
 

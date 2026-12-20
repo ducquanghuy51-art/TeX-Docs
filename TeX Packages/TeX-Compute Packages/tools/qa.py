@@ -19,7 +19,7 @@ from pathlib import Path
 from common import parser
 
 ENGINES = ["pdflatex", "xelatex", "lualatex"]
-FAIL_RE = re.compile(r"\[FAIL\]|FAIL=([1-9]\d*)")
+FAIL_RE = re.compile(r"\[FAIL\]|FAIL=([1-9]\d*)|\bFAIL:|TESTS_FAILED")
 
 
 def texinputs(root: Path) -> str:

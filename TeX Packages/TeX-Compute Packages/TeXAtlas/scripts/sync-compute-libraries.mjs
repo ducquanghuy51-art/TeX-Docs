@@ -253,15 +253,15 @@ const LINALG_COMPUTE_TAXONOMY = [
   },
   {
     name: '6. Vẽ TikZ — Miền nghiệm & Hệ Phương trình',
-    cmds: ['LinAlgDrawRegion', 'LinAlgDrawSystem', 'LinAlgDrawStep'],
+    cmds: ['LPDrawRegion', 'LinAlgDrawRegion', 'LPDrawSystem', 'LinAlgDrawSystem', 'LPDrawStep', 'LinAlgDrawStep'],
   },
   {
     name: '7. Vẽ TikZ — Đường tham số, Hàm mục tiêu & Lưới nguyên',
-    cmds: ['LinAlgDrawParamLine', 'LinAlgDrawObjective', 'LinAlgDrawLattice'],
+    cmds: ['LPDrawParamLine', 'LinAlgDrawParamLine', 'LPDrawObjective', 'LinAlgDrawObjective', 'LPDrawLattice', 'LinAlgDrawLattice'],
   },
   {
     name: '8. Vẽ TikZ — Điểm thử & Xuất Tọa độ',
-    cmds: ['LinAlgTestPoint', 'LinAlgExportCoords'],
+    cmds: ['LPTestPoint', 'LinAlgTestPoint', 'LPExportCoords', 'LinAlgExportCoords'],
   },
   {
     name: '9. Hệ thống Theme',

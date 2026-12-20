@@ -1,7 +1,7 @@
 % test-core-transform.lvt -- unit tests for \GraphTransform (8 operations)
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-core}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

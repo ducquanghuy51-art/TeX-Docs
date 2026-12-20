@@ -1,7 +1,7 @@
 % test-algo-euler.lvt -- unit tests for \GraphEuler (Fleury, Hierholzer, Chinese Postman)
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-algo-euler}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

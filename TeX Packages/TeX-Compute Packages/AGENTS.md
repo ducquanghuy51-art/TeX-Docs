@@ -62,6 +62,12 @@ Quy tắc chi tiết nằm tại `.agents/rules/api-syntax-and-theme-standards.m
    - `\<Pfx>Val{<id>.<prop>}` dùng `\NewExpandableDocumentCommand { m }`; `\<Pfx>Get{<id>.<prop>}[into=\macro]`; `\<Pfx>Print{<id>.<prop>}[<opts>]`; `\<Pfx>Draw*{<id>}[<opts>]`.
    - **100% khóa `kebab-case`** (cấm `snake_case`/`camelCase`); **cấm tuyệt đối** argspec `g` và `{}`/`o` peek thủ công.
 
+**Tên thống nhất giữa các gói** (chi tiết: mục 5 của `.agents/rules/api-syntax-and-theme-standards.md`):
+
+- LinAlg dùng `\LP*` cho mọi lệnh, kể cả `\LPDraw*`; `\LinAlg*` chỉ là alias.
+- Khóa làm tròn là `decimals`; `precision`, `digits` chỉ là alias.
+- `backend` chỉ chọn kiểu số học (`exact`, `fp`); Func chọn l3fp/Lua bằng `eval-engine`.
+
 ## 5. Quy tắc Quản trị: Bắt buộc Ghi Chuẩn hóa vào Quy tắc
 
 - **Sau khi hoàn tất bất kỳ đợt chuẩn hóa nào (`design-NNN`), bắt buộc phải ghi rõ nội dung chuẩn hóa đó vào `AGENTS.md` và thư mục `.agents/rules/` ngay trong cùng đợt triển khai** để mọi lần thực hiện tiếp theo đều tự động tuân thủ nghiêm ngặt, không trôi lại chuẩn cũ.

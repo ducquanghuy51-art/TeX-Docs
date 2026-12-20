@@ -1,7 +1,7 @@
 % test-algo-mst.lvt -- unit tests for \GraphMST (MWE 3 Kruskal DSU & Prim Min-Heap)
 \documentclass{minimal}
 \input{regression-test.tex}
-\usepackage{fastgraph-algo-mst}
+\usepackage{fastgraph}
 \usepackage{fastgraph-test}
 \ExplSyntaxOn
 \ExplSyntaxOff

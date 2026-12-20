@@ -331,7 +331,7 @@
 \tl_new:N \g__faststats_locale_tl
 \tl_gset:Nn \g__faststats_locale_tl { vi }
 \tl_new:N \g__faststats_backend_tl
-\tl_gset:Nn \g__faststats_backend_tl { l3fp }
+\tl_gset:Nn \g__faststats_backend_tl { fp }
 \seq_new:N \g__faststats_setup_stack_seq
 
 \msg_new:nnnn { faststats } { version-too-old }
@@ -367,14 +367,17 @@
   {
     on-error .choices:nn = { error, warning, silent }
       { \tl_gset:NV \g__faststats_on_error_tl \l_keys_choice_tl },
-    locale .tl_gset:N = \g__faststats_locale_tl,
-    backend .choices:nn = { l3fp, exact }
-      { \tl_gset:NV \g__faststats_backend_tl \l_keys_choice_tl },
+    locale .choices:nn = { vi, en }
+      { \tl_gset:Ne \g__faststats_locale_tl { \l_keys_choice_tl } },
+    backend .choice:,
+    backend / exact .code:n = { \tl_gset:Nn \g__faststats_backend_tl { exact } },
+    backend / fp    .code:n = { \tl_gset:Nn \g__faststats_backend_tl { fp } },
+    backend / l3fp  .code:n = { \tl_gset:Nn \g__faststats_backend_tl { fp } },
     unknown .code:n = { }
   }
 
-\NewExpandableDocumentCommand \StatVersion { } { 1.0.0 }
-\NewExpandableDocumentCommand \StatVersionDate { } { 2026-11-28 }
+\NewExpandableDocumentCommand \StatVersion { } { 1.1.0 }
+\NewExpandableDocumentCommand \StatVersionDate { } { 2026-12-19 }
 
 \cs_new:Npn \__faststats_ver_code:w #1.#2.#3 \q_stop
   { \int_eval:n { (#1) * 10000 + (#2) * 100 + (#3) } }
@@ -387,8 +390,8 @@
     \int_compare:nNnT { \seq_count:N \l_tmpa_seq } = { 1 }
       { \tl_put_right:Nn \l_tmpa_tl { .0.0 } }
     \int_compare:nNnT
-      { \exp_after:wN \__faststats_ver_code:w \l_tmpa_tl \q_stop } > { 10000 }
-      { \faststats_raise_msg:nnn { version-too-old } { #1 } { 1.0.0 } }
+      { \exp_after:wN \__faststats_ver_code:w \l_tmpa_tl \q_stop } > { \exp_last_unbraced:Ne \__faststats_ver_code:w { \StatVersion } \q_stop }
+      { \exp_args:Nnne \faststats_raise_msg:nnn { version-too-old } { #1 } { \StatVersion } }
   }
 \NewDocumentCommand \StatRequireVersion { m }
   { \__faststats_require_version:n { #1 } }

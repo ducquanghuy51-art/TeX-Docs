@@ -6,8 +6,8 @@ description: Phân cấp dự án tổng thể/dự án con, tổ chức thư m�
 # Quy tắc Phân cấp Dự án & Tài liệu `docs/`
 
 1. **Phân cấp dự án (`TeX-Compute Packages`):**
-   - Thư mục gốc (`TeX-Compute Packages/`) là **dự án tổng thể**: lưu quy tắc chung, tài liệu kiến trúc/kế hoạch/đánh giá cấp workspace trong `docs/`, cấu hình Git/Submodule (`.gitignore`, `.gitmodules`), và kho dự phòng `_backups/` (**chỉ đọc**, không chỉnh sửa trực tiếp).
-   - Các thư mục gói `*Compute/` (`FuncCompute`, `GeoCompute`, `GraphCompute`, `LinAlgCompute`, `ProbCompute`, `SeqCompute`, `SetCompute`, `StatCompute`, `TrigCompute`) là các **dự án con** độc lập trong dự án lớn (mỗi gói là một repo Git submodule riêng).
+   - Thư mục gốc (`TeX-Compute Packages/`) là **dự án tổng thể**: lưu quy tắc chung, tài liệu kiến trúc/kế hoạch/đánh giá cấp workspace trong `docs/`, cấu hình Git (`.gitignore`), và kho dự phòng `_backups/` (**chỉ đọc**, không chỉnh sửa trực tiếp).
+   - Các thư mục gói `*Compute/` (`FuncCompute`, `GeoCompute`, `GraphCompute`, `LinAlgCompute`, `ProbCompute`, `SeqCompute`, `SetCompute`, `StatCompute`, `TrigCompute`) là các **dự án con** độc lập trong dự án lớn (thư mục thường trong Git monorepo `TeX Docs`, không phải submodule).
 
 2. **Tổ chức thư mục `docs/` (áp dụng cho dự án tổng thể và tương tự cho các dự án con):**
    - Tài liệu phải đặt tập trung trong `docs/` với các thư mục con chuẩn:
