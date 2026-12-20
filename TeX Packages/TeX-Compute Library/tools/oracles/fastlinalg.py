@@ -1,5 +1,7 @@
 """Linear systems: TeX against exact arithmetic in Python (plan-003, T4)."""
 from fractions import Fraction
+from functools import cmp_to_key
+from math import ceil, floor
 from math import isqrt
 
 OPTIONS = ""
@@ -238,6 +240,129 @@ def reactions():
     return found
 
 
+def value(coefficients, point):
+    return coefficients[0] * point[0] + coefficients[1] * point[1]
+
+
+def holds(row, point):
+    total = value(row, point) + row[2]
+    return total < 0 if row[3] else total <= 0
+
+
+def generators(rows):
+    """Points and directions spanning the closure of a region of the plane."""
+    closure = [(a, b, c, False) for a, b, c, _ in rows]
+    points = set()
+    for i, (a, b, c, _) in enumerate(rows):
+        for d, e, f, _ in rows[i + 1:]:
+            det = a * e - d * b
+            if det:
+                points.add(((b * f - e * c) / det, (c * d - f * a) / det))
+    points = {p for p in points if all(holds(r, p) for r in closure)}
+    corners = sorted(points)
+    if not points:
+        for a, b, c, _ in rows:
+            if a or b:
+                foot = (-c * a / (a * a + b * b), -c * b / (a * a + b * b))
+                if all(holds(r, foot) for r in closure):
+                    points.add(foot)
+    one = Fraction(1)
+    candidates = [(one, 0), (-one, 0), (0, one), (0, -one)]
+    for a, b, _, _ in rows:
+        candidates += [(b, -a), (-b, a), (-a, -b)]
+    rays = [d for d in candidates
+            if any(d) and all(value(r, d) <= 0 for r in rows)]
+    nonempty = bool(points) and all(
+        any(value(r, p) + r[2] < 0 for p in points) or any(value(r, d) < 0 for d in rays)
+        for r in rows if r[3])
+    return nonempty, corners if nonempty else [], points, rays
+
+
+def counterclockwise(corners):
+    if len(corners) > 2:
+        first, rest = corners[0], corners[1:]
+        cross = lambda p, q: ((p[0] - first[0]) * (q[1] - first[1])
+                              - (p[1] - first[1]) * (q[0] - first[0]))
+        corners = [first] + sorted(rest, key=cmp_to_key(lambda p, q: -1 if cross(p, q) > 0 else 1))
+    if (0, 0) in corners:
+        at = corners.index((0, 0))
+        corners = corners[at:] + corners[:at]
+    return corners
+
+
+def optimum(rows, objective, sign, points, rays):
+    """Status, value and uniqueness of the largest sign * objective."""
+    if any(sign * value(objective, d) > 0 for d in rays):
+        return "unbounded", None, None
+    best = max(sign * value(objective, p) for p in points)
+    face = [p for p in points if sign * value(objective, p) == best]
+    along = [d for d in rays if value(objective, d) == 0]
+    reached = all(any(value(r, p) + r[2] < 0 for p in face) or any(value(r, d) < 0 for d in along)
+                  for r in rows if r[3])
+    result = sign * best + objective[2]
+    if not reached:
+        return "unattained", result, None
+    return "attained", result, len(face) == 1 and not along
+
+
+def region(rng, id_):
+    number = lambda: Fraction(rng.randint(-3, 3), rng.choice([1, 1, 1, 2]))
+    rows = []
+    for _ in range(rng.randint(1, 3)):
+        a, b = number(), number()
+        if not a and not b:
+            a = Fraction(1)
+        rows.append((a, b, Fraction(rng.randint(-6, 4)), rng.random() < 0.2))
+    if rng.random() < 0.6:
+        side = Fraction(rng.randint(2, 5))
+        rows += [(Fraction(-1), Fraction(0), -side, False), (Fraction(1), Fraction(0), -side, False),
+                 (Fraction(0), Fraction(-1), Fraction(0), rng.random() < 0.3),
+                 (Fraction(0), Fraction(1), -side, False)]
+    text = ",".join(f"({a})x+({b})y{'<' if strict else '<='}({-c})" for a, b, c, strict in rows)
+    nonempty, corners, points, rays = generators(rows)
+    corners = counterclockwise(corners)
+    bounded = nonempty and not rays
+    status = "empty" if not nonempty else "bounded" if bounded else "unbounded"
+    setup = f"\\LPDefineRegion{{id={id_},ineq={{{text}}}}}\\LPSolveRegion{{id={id_}}}"
+    code, want = get(id_, "status") + get(id_, "vertices"), f"{status}{len(corners)}"
+    for i, (x, y) in enumerate(corners, 1):
+        code += get(id_, f"vertex.{i}.x") + get(id_, f"vertex.{i}.y")
+        want += pair(x) + pair(y)
+    inside = []
+    if bounded:
+        area = sum((p[0] * q[1] - q[0] * p[1] for p, q in zip(corners, corners[1:] + corners[:1])),
+                   Fraction(0)) / 2
+        span = lambda i: range(floor(min(p[i] for p in corners)), ceil(max(p[i] for p in corners)) + 1)
+        inside = [(x, y) for x in span(0) for y in span(1) if all(holds(r, (x, y)) for r in rows)]
+        code += get(id_, "area") + get(id_, "lattice")
+        want += f"{pair(area)}{len(inside)}"
+    found = [(setup, code, want)]
+    objective = (number(), number(), number())
+    text = f"({objective[0]})x+({objective[1]})y+({objective[2]})"
+    domain = "integer" if bounded and rng.random() < 0.5 else "real"
+    setup = f"\\LPSolveOptimum{{id={id_}o,region={id_},expr={{{text}}},domain={domain}}}"
+    code, want = "", ""
+    for side, sign in (("max", 1), ("min", -1)):
+        if domain == "integer" and inside:
+            results = [value(objective, p) + objective[2] for p in inside]
+            best = sign * max(sign * r for r in results)
+            state, result, unique = "attained", best, results.count(best) == 1
+        elif domain == "integer" or not nonempty:
+            state, result, unique = "infeasible", None, None
+        else:
+            state, result, unique = optimum(rows, objective, sign, points, rays)
+        code += get(f"{id_}o", f"{side}.status")
+        want += state
+        if result is not None:
+            code += get(f"{id_}o", side)
+            want += pair(result)
+        if unique is not None:
+            code += get(f"{id_}o", f"{side}.unique")
+            want += "true" if unique else "false"
+    found.append((setup, code, want))
+    return found
+
+
 def cases(rng, count):
     found = []
     for i in range(count // 4):
@@ -245,4 +370,6 @@ def cases(rng, count):
         found += parametric(rng, f"p{i}")
         found += singular(rng, f"s{i}")
         found += matrices(rng, f"m{i}")
+        found += region(rng, f"g{i}")
+        found += region(rng, f"h{i}")
     return found + reactions()

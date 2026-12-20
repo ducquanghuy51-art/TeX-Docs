@@ -9,6 +9,9 @@ solve-system = ["msg", "store"]
 solve-param  = ["msg", "solve-system"]
 solve-matrix   = ["msg", "solve-system"]
 solve-reaction = ["msg", "solve-system"]
+solve-plane    = ["msg"]
+solve-region   = ["msg", "solve-plane", "parse", "store", "solve-system"]
+solve-optimize = ["msg", "parse", "solve-region"]
 
 [keys.eq]
 type = "list"
@@ -105,3 +108,43 @@ group  = "N3"
 level  = "basic"
 status = "experimental"
 keys   = ["id", "reaction", "locale", "on-error"]
+
+[keys.points]
+type = "text"
+meaning = "Các điểm cần thử, dạng T(1,2)"
+
+[keys.region]
+type = "text"
+meaning = "Mã miền nghiệm"
+
+[keys.objective]
+type = "text"
+meaning = "Mã hàm mục tiêu"
+
+[keys.goal]
+type = "choice"
+choices = ["max", "min", "both"]
+meaning = "Cần cực đại, cực tiểu hay cả hai"
+
+[keys.domain]
+type = "choice"
+choices = ["real", "integer"]
+meaning = "Xét điểm thực hay điểm nguyên"
+
+[commands.LPSolveRegion]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]
+
+[commands.LPSolvePoint]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "points", "locale", "on-error"]
+
+[commands.LPSolveOptimum]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "region", "objective", "expr", "goal", "domain", "locale", "on-error"]

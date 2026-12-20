@@ -1,0 +1,491 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Regions}
+%
+% \begin{function}{\LPSolveRegion}
+%   \begin{syntax}
+%     \cs{LPSolveRegion}|{id=}|
+%   \end{syntax}
+%   Adds to the region |id| the fields |status| (|empty|, |bounded| or
+%   |unbounded|), |vertices| (how many), and for each vertex $i$
+%   |vertex.|$i$|.x|, |.y|, |.in| (|true| if it belongs to the region) and
+%   |.name| (|O| for the origin, then |A|, |B|, \dots). The vertices are
+%   the corners of the closure, counterclockwise, the origin first if it is
+%   one. A bounded region also gets |area| and |lattice|, the number of
+%   points with whole coordinates; |lattice| is left out if the region is
+%   more than $1000$ wide.
+% \end{function}
+%
+% \begin{function}{\LPSolvePoint}
+%   \begin{syntax}
+%     \cs{LPSolvePoint}|{id=, points={T(1/2,1), N(4,1)}}|
+%   \end{syntax}
+%   Adds to the region |id|, for each point, |point.|$name$|.x|, |.y| and
+%   |.inside| (|true| if it satisfies every inequality). |\LPSolveRegion|
+%   removes these fields.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Regions}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\seq_new:N \l_@@_work_seq
+\seq_new:N \l_@@_vertices_seq
+\seq_new:N \l_@@_fields_seq
+\clist_new:N \l_@@_plane_clist
+\tl_new:N \l_@@_x_tl
+\tl_new:N \l_@@_y_tl
+\tl_new:N \l_@@_cross_tl
+\tl_new:N \l_@@_area_tl
+\tl_new:N \l_@@_count_tl
+\tl_new:N \l_@@_name_tl
+\tl_new:N \l_@@_first_tl
+\tl_new:N \l_@@_points_tl
+\int_new:N \l_@@_first_int
+\int_new:N \l_@@_last_int
+\int_new:N \l_@@_bottom_int
+\int_new:N \l_@@_top_int
+\int_new:N \l_@@_label_int
+\bool_new:N \l_@@_bounded_bool
+\bool_new:N \l_@@_closed_bool
+\bool_new:N \l_@@_in_bool
+\cs_generate_variant:Nn \clist_set:Nn { NV }
+\cs_generate_variant:Nn \@@_result:nn { eV , ee }
+\tc_msg_new:nnnn { fastlinalg } { region-too-wide }
+  { The~region~'#1'~is~too~wide~to~try~every~whole~point. }
+  { Miền~'#1'~quá~rộng~để~thử~từng~điểm~nguyên. }
+%    \end{macrocode}
+%
+% \subsection{Reading a region}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_load_region:n #1
+  {
+    \@@_read:nnN {#1} { vars } \l_@@_cell_tl
+    \clist_set:NV \l_@@_plane_clist \l_@@_cell_tl
+    \@@_read:nnN {#1} { rows } \l_@@_cell_tl
+    \int_set:Nn \l_@@_m_int { \l_@@_cell_tl }
+    \seq_clear:N \l_@@_halfplanes_seq
+    \int_step_inline:nn { \l_@@_m_int }
+      {
+        \@@_read:nnN {#1} { row.##1. \clist_item:Nn
+          \l_@@_plane_clist 1 }
+          \l_@@_x_tl
+        \@@_read:nnN {#1} { row.##1. \clist_item:Nn
+          \l_@@_plane_clist 2 }
+          \l_@@_y_tl
+        \@@_read:nnN {#1} { row.##1.const }
+          \l_@@_cell_tl
+        \@@_read:nnN {#1} { row.##1.rel }
+          \l_@@_other_tl
+        \seq_put_right:Ne \l_@@_halfplanes_seq
+          {
+            { \l_@@_x_tl } { \l_@@_y_tl } {
+              \l_@@_cell_tl }
+            { \str_if_eq:VnTF \l_@@_other_tl { < } 1 0 }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_load_region:n { V }
+%    \end{macrocode}
+% All the fields of an object, to add to it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_keep_all:
+  {
+    \prop_clear:N \l_@@_result_prop
+    \exp_args:NV \tc_store_fields:nN \l_@@_id_tl
+      \l_@@_fields_seq
+    \seq_map_inline:Nn \l_@@_fields_seq { \@@_keep:n
+      {##1} }
+  }
+%    \end{macrocode}
+%
+% \subsection{Vertices}
+%
+% Whether the point $(x,y)$ is in the closure, and in the region.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_test_point:nn #1#2
+  {
+    \bool_set_true:N \l_@@_closed_bool
+    \bool_set_true:N \l_@@_in_bool
+    \seq_map_inline:Nn \l_@@_halfplanes_seq
+      { \@@_test_row:nnnnnn {#1} {#2} ##1 }
+  }
+\cs_new_protected:Npn \@@_test_row:nnnnnn #1#2#3#4#5#6
+  {
+    \int_case:nn
+      {
+        \@@_sign:n
+          {
+            \@@_add:nn
+              { \@@_add:nn { \@@_mul:nn {#3} {#1} }
+                { \@@_mul:nn {#4} {#2} } }
+              {#5}
+          }
+      }
+      {
+        { 1 }
+        {
+          \bool_set_false:N \l_@@_closed_bool
+          \bool_set_false:N \l_@@_in_bool
+        }
+        { 0 }
+        { \int_compare:nNnT {#6} = 1 { \bool_set_false:N
+          \l_@@_in_bool } }
+      }
+  }
+%    \end{macrocode}
+% Every crossing of two boundary lines that lies in the closure.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_crossings:
+  {
+    \seq_clear:N \l_@@_vertices_seq
+    \seq_set_eq:NN \l_@@_work_seq
+      \l_@@_halfplanes_seq
+    \seq_map_inline:Nn \l_@@_halfplanes_seq
+      {
+        \seq_pop_left:NN \l_@@_work_seq \l_tmpa_tl
+        \seq_map_inline:Nn \l_@@_work_seq
+          { \@@_crossing:nnnnnnnn ##1 ####1 }
+      }
+    \seq_remove_duplicates:N \l_@@_vertices_seq
+  }
+\cs_new_protected:Npn \@@_crossing:nnnnnnnn #1#2#3#4#5#6#7#8
+  {
+    \tl_set:Ne \l_@@_cross_tl
+      { \@@_sub:nn { \@@_mul:nn {#1} {#6} } {
+        \@@_mul:nn {#5} {#2} } }
+    \int_compare:nNnF { \@@_sign:n { \l_@@_cross_tl
+      }
+      } = 0
+      {
+        \tl_set:Ne \l_@@_x_tl
+          {
+            \@@_div:nn
+              { \@@_sub:nn { \@@_mul:nn {#2} {#7} }
+                { \@@_mul:nn {#6} {#3} } }
+              { \l_@@_cross_tl }
+          }
+        \tl_set:Ne \l_@@_y_tl
+          {
+            \@@_div:nn
+              { \@@_sub:nn { \@@_mul:nn {#3} {#5} }
+                { \@@_mul:nn {#7} {#1} } }
+              { \l_@@_cross_tl }
+          }
+        \exp_args:NVV \@@_test_point:nn \l_@@_x_tl
+          \l_@@_y_tl
+        \bool_if:NT \l_@@_closed_bool
+          {
+            \seq_put_right:Ne \l_@@_vertices_seq
+              { { \l_@@_x_tl } { \l_@@_y_tl } }
+          }
+      }
+  }
+%    \end{macrocode}
+% Counterclockwise: from the leftmost (then lowest) corner the others are
+% sorted by angle. Then the list is turned until the origin leads.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_order_vertices:
+  {
+    \seq_sort:Nn \l_@@_vertices_seq
+      { \@@_leftmost:nnnn ##1 ##2 }
+    \int_compare:nNnT { \seq_count:N \l_@@_vertices_seq } > 2
+      {
+        \seq_pop_left:NN \l_@@_vertices_seq
+          \l_@@_first_tl
+        \seq_sort:Nn \l_@@_vertices_seq
+          {
+            \exp_after:wN \@@_turn:nnnnnn
+              \l_@@_first_tl ##1 ##2
+          }
+        \seq_put_left:NV \l_@@_vertices_seq
+          \l_@@_first_tl
+      }
+    \tl_set:Ne \l_@@_first_tl { { \c_@@_zero_tl } {
+      \c_@@_zero_tl } }
+    \seq_if_in:NVT \l_@@_vertices_seq \l_@@_first_tl
+      { \@@_origin_first: }
+  }
+\cs_new_protected:Npn \@@_origin_first:
+  {
+    \seq_get_left:NN \l_@@_vertices_seq \l_tmpa_tl
+    \tl_if_eq:NNF \l_tmpa_tl \l_@@_first_tl
+      {
+        \seq_pop_left:NN \l_@@_vertices_seq \l_tmpa_tl
+        \seq_put_right:NV \l_@@_vertices_seq \l_tmpa_tl
+        \@@_origin_first:
+      }
+  }
+\cs_new_protected:Npn \@@_leftmost:nnnn #1#2#3#4
+  {
+    \int_set:Nn \l_tmpa_int { \@@_cmp:nn {#1} {#3} }
+    \int_compare:nNnT \l_tmpa_int = 0
+      { \int_set:Nn \l_tmpa_int { \@@_cmp:nn {#2} {#4} } }
+    \int_compare:nNnTF \l_tmpa_int > 0
+      { \sort_return_swapped: }
+      { \sort_return_same: }
+  }
+\cs_new_protected:Npn \@@_turn:nnnnnn #1#2#3#4#5#6
+  {
+    \int_compare:nNnTF
+      {
+        \@@_cmp:nn
+          { \@@_mul:nn { \@@_sub:nn {#3} {#1} } {
+            \@@_sub:nn {#6} {#2} } }
+          { \@@_mul:nn { \@@_sub:nn {#4} {#2} } {
+            \@@_sub:nn {#5} {#1} } }
+      }
+      < 0
+      { \sort_return_swapped: }
+      { \sort_return_same: }
+  }
+%    \end{macrocode}
+%
+% \subsection{The analysis}
+%
+% Sets |empty| and |bounded|, and finds the vertices.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_shape:
+  {
+    \bool_set_true:N \l_@@_bounded_bool
+    \seq_clear:N \l_@@_vertices_seq
+    \@@_swap:NN \l_@@_halfplanes_seq
+      \l_@@_work_seq
+    \@@_project:N \l_@@_work_seq
+    \@@_note_bounded:
+    \@@_project:N \l_@@_halfplanes_seq
+    \@@_note_bounded:
+    \bool_if:NF \l_@@_empty_bool
+      {
+        \@@_crossings:
+        \@@_order_vertices:
+      }
+  }
+\cs_new_protected:Npn \@@_note_bounded:
+  {
+    \bool_lazy_or:nnT
+      { \tl_if_empty_p:N \l_@@_lo_tl }
+      { \tl_if_empty_p:N \l_@@_hi_tl }
+      { \bool_set_false:N \l_@@_bounded_bool }
+  }
+\cs_new_protected:Npn \@@_solve_region:
+  {
+    \@@_load_region:V \l_@@_id_tl
+    \prop_clear:N \l_@@_result_prop
+    \clist_map_inline:nn { type , vars , rows } { \@@_keep:n
+      {##1} }
+    \int_step_inline:nn { \l_@@_m_int }
+      {
+        \clist_map_inline:Nn \l_@@_plane_clist
+          { \@@_keep:n { row.##1.####1 } }
+        \@@_keep:n { row.##1.const }
+        \@@_keep:n { row.##1.rel }
+      }
+    \@@_shape:
+    \@@_result:ne { status }
+      {
+        \bool_if:NTF \l_@@_empty_bool { empty }
+          { \bool_if:NTF \l_@@_bounded_bool { bounded } {
+            unbounded } }
+      }
+    \@@_result:ne { vertices } { \seq_count:N
+      \l_@@_vertices_seq }
+    \int_zero:N \l_@@_label_int
+    \seq_map_indexed_inline:Nn \l_@@_vertices_seq
+      { \@@_publish_vertex:nnn {##1} ##2 }
+    \bool_lazy_and:nnT
+      { ! \l_@@_empty_bool }
+      { \l_@@_bounded_bool }
+      {
+        \@@_area:
+        \@@_lattice:
+      }
+    \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+      \l_@@_result_prop
+  }
+\cs_new_protected:Npn \@@_publish_vertex:nnn #1#2#3
+  {
+    \@@_result:nn { vertex.#1.x } {#2}
+    \@@_result:nn { vertex.#1.y } {#3}
+    \@@_test_point:nn {#2} {#3}
+    \@@_result:ne { vertex.#1.in }
+      { \bool_if:NTF \l_@@_in_bool { true } { false } }
+    \str_if_eq:nnTF { #2 #3 } { { 0 } { 1 } { 0 } { 1 } }
+      { \tl_set:Nn \l_@@_name_tl { O } }
+      {
+        \int_incr:N \l_@@_label_int
+        \tl_set:Ne \l_@@_name_tl { \int_to_Alph:n {
+          \l_@@_label_int } }
+      }
+    \@@_result:nV { vertex.#1.name } \l_@@_name_tl
+  }
+\cs_new_protected:Npn \@@_area:
+  {
+    \tl_set_eq:NN \l_@@_area_tl \c_@@_zero_tl
+    \seq_map_indexed_inline:Nn \l_@@_vertices_seq
+      {
+        \tl_set:Ne \l_tmpa_tl
+          {
+            \seq_item:Nn \l_@@_vertices_seq
+              { \int_mod:nn {##1} { \seq_count:N
+                \l_@@_vertices_seq } + 1 }
+          }
+        \use:e
+          {
+            \exp_not:N \@@_area_edge:nnnn \exp_not:n { ##2 }
+            \exp_not:V \l_tmpa_tl
+          }
+      }
+    \@@_result:ne { area } { \@@_div:nn {
+      \l_@@_area_tl } { { 2 } { 1 } } }
+  }
+\cs_new_protected:Npn \@@_area_edge:nnnn #1#2#3#4
+  {
+    \tl_set:Ne \l_@@_area_tl
+      {
+        \@@_add:nn { \l_@@_area_tl }
+          { \@@_sub:nn { \@@_mul:nn {#1} {#4} } {
+            \@@_mul:nn {#3} {#2} } }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Whole points}
+%
+% |#1| is run for each whole $x$ whose slice holds whole points, with |x|
+% in |first_int| and the range of $y$ in |bottom| and |top|. The flag
+% |small| becomes false if the region is too wide.
+%    \begin{macrocode}
+\int_new:N \l_@@_column_int
+\cs_new_protected:Npn \@@_scan:n #1
+  {
+    \@@_project:N \l_@@_halfplanes_seq
+    \@@_int_range:NN \l_@@_first_int
+      \l_@@_last_int
+    \int_compare:nNnT { \l_@@_last_int -
+      \l_@@_first_int } > { 1000 }
+      { \bool_set_false:N \l_@@_small_bool }
+    \bool_if:NT \l_@@_small_bool
+      {
+        \int_step_inline:nnn { \l_@@_first_int } {
+          \l_@@_last_int }
+          {
+            \int_set:Nn \l_@@_column_int {##1}
+            \@@_slice:Nn \l_@@_halfplanes_seq { {
+              ##1 } { 1 } }
+            \bool_if:NF \l_@@_empty_bool
+              {
+                \@@_int_range:NN \l_@@_bottom_int
+                  \l_@@_top_int
+                \int_compare:nNnF \l_@@_bottom_int >
+                  \l_@@_top_int {#1}
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_lattice:
+  {
+    \tl_set:Nn \l_@@_count_tl { 0 }
+    \@@_scan:n
+      {
+        \tl_set:Ne \l_@@_count_tl
+          {
+            \exp_args:Nee \tc_bigint_add:nn { \l_@@_count_tl }
+              { \int_eval:n { \l_@@_top_int -
+                \l_@@_bottom_int + 1 } }
+          }
+      }
+    \bool_if:NT \l_@@_small_bool
+      { \@@_result:nV { lattice } \l_@@_count_tl }
+  }
+%    \end{macrocode}
+%
+% \subsection{The commands}
+%
+%    \begin{macrocode}
+\tc_command_new:nnn { LPSolveRegion }
+  { id! , locale , on-error }
+  {
+    \@@_check_object:nnT { region } { region } {
+      \@@_solve_region: }
+  }
+\tc_command_new:nnn { LPSolvePoint }
+  { id! , points! , locale , on-error }
+  {
+    \@@_check_object:nnT { region } { region }
+      {
+        \@@_load_region:V \l_@@_id_tl
+        \@@_keep_all:
+        \tc_command_get:nN { points } \l_@@_points_tl
+        \@@_points:V \l_@@_points_tl
+        \bool_if:NT \l_@@_ok_bool
+          { \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+            \l_@@_result_prop }
+      }
+  }
+%    \end{macrocode}
+% One point |name(x,y)|. The brackets protect nothing from the splitting of
+% the list, so the whole list is matched instead.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_points:n #1
+  {
+    \str_set:Nn \l_tmpa_str {#1}
+    \regex_replace_all:nnN { \s+ } { } \l_tmpa_str
+    \regex_extract_all:nVN
+      { [A-Za-z][A-Za-z0-9']* \( [^(),]+ , [^(),]+ \) }
+      \l_tmpa_str \l_tmpa_seq
+    \str_if_eq:eeTF { \seq_use:Nn \l_tmpa_seq { , } } { \l_tmpa_str }
+      { \seq_map_function:NN \l_tmpa_seq \@@_point:n }
+      { \@@_bad_point:n {#1} }
+  }
+\cs_generate_variant:Nn \@@_points:n { V }
+\cs_new_protected:Npn \@@_bad_point:n #1
+  {
+    \bool_set_false:N \l_@@_ok_bool
+    \tc_msg_report:nnn { bad-input } {#1} { point }
+  }
+\cs_new_protected:Npn \@@_point:n #1
+  {
+    \regex_extract_once:nnN { \A ([^(]+) \( ([^,]+) , ([^)]+) \) \Z }
+      {#1} \l_tmpb_seq
+    \tl_set:Ne \l_@@_name_tl { \seq_item:Nn \l_tmpb_seq { 2 }
+      }
+    \bool_set_true:N \l_tmpa_bool
+    \@@_coordinate:nN { 3 } \l_@@_x_tl
+    \@@_coordinate:nN { 4 } \l_@@_y_tl
+    \bool_if:NTF \l_tmpa_bool
+      {
+        \exp_args:NVV \@@_test_point:nn \l_@@_x_tl
+          \l_@@_y_tl
+        \@@_result:eV { point. \l_@@_name_tl .x }
+          \l_@@_x_tl
+        \@@_result:eV { point. \l_@@_name_tl .y }
+          \l_@@_y_tl
+        \@@_result:ee { point. \l_@@_name_tl .inside
+          }
+          { \bool_if:NTF \l_@@_in_bool { true } { false } }
+      }
+      { \@@_bad_point:n {#1} }
+  }
+\cs_new_protected:Npn \@@_coordinate:nN #1#2
+  {
+    \tl_set:Ne \l_@@_cell_tl { \seq_item:Nn \l_tmpb_seq {#1} }
+    \regex_match:nVTF { \A [\+\-]? \ur{c_@@_number_regex} \Z }
+      \l_@@_cell_tl
+      { \exp_args:NV \tc_number_read:nN \l_@@_cell_tl #2 }
+      { \bool_set_false:N \l_tmpa_bool }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

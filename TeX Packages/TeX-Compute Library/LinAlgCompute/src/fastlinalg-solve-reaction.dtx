@@ -157,9 +157,11 @@
     \int_compare:nNnTF { \seq_count:N \l_@@_sides_seq } = 2
       {
         \exp_args:Ne \@@_side:nnn
-          { \seq_item:Nn \l_@@_sides_seq { 1 } } { 1 } { reactants }
+          { \seq_item:Nn \l_@@_sides_seq { 1 } } { 1 } {
+            reactants }
         \exp_args:Ne \@@_side:nnn
-          { \seq_item:Nn \l_@@_sides_seq { 2 } } { -1 } { products }
+          { \seq_item:Nn \l_@@_sides_seq { 2 } } { -1 } {
+            products }
       }
       { \@@_bad_reaction: }
   }

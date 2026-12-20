@@ -94,7 +94,7 @@ TEST 4: errors
 --- unknown-id
 Package tccore Info: There is no object 'nothing'. Create it before reading it.
 --- wrong-type
-Package fastlinalg Info: 'M' is not a system.
+Package fastlinalg Info: 'M' is not of type 'system'.
 --- method-not-applicable
 Package fastlinalg Info: Method 'cramer' cannot be used here: it needs a square system with one solution and no parameter.
 Package fastlinalg Info: Method 'inverse' cannot be used here: it needs a square system with one solution and no parameter.

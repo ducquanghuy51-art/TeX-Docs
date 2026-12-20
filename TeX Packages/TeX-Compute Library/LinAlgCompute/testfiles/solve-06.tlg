@@ -1,0 +1,116 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: vertex
+============================================================
+Q.type=optimum
+Q.region=R
+Q.value.1={0}{1}
+Q.value.2={160}{1}
+Q.value.3={200}{1}
+Q.value.4={150}{1}
+Q.max.status=attained
+Q.max={200}{1}
+Q.max.x={2}{1}
+Q.max.y={4}{1}
+Q.max.unique=true
+Q.min.status=attained
+Q.min={0}{1}
+Q.min.x={0}{1}
+Q.min.y={0}{1}
+Q.min.unique=true
+Q.type=optimum
+Q.region=R
+Q.value.1={0}{1}
+Q.value.2={4}{1}
+Q.value.3={10}{1}
+Q.value.4={10}{1}
+Q.max.status=attained
+Q.max={10}{1}
+Q.max.x={2}{1}
+Q.max.y={4}{1}
+Q.max.unique=false
+Q.type=optimum
+Q.region=R
+Q.value.1={3}{1}
+Q.value.2={3}{1}
+Q.value.3={3}{1}
+Q.value.4={3}{1}
+Q.min.status=attained
+Q.min={3}{1}
+Q.min.x={2}{1}
+Q.min.y={2}{1}
+Q.min.unique=false
+============================================================
+============================================================
+TEST 2: open-and-unbounded
+============================================================
+Q.type=optimum
+Q.region=S
+Q.value.1={0}{1}
+Q.value.2={2}{1}
+Q.value.3={2}{1}
+Q.max.status=unattained
+Q.max={2}{1}
+Q.min.status=unattained
+Q.min={0}{1}
+Q.type=optimum
+Q.region=H
+Q.max.status=unbounded
+Q.min.status=attained
+Q.min={2}{1}
+Q.min.x={0}{1}
+Q.min.y={1}{1}
+Q.min.unique=false
+Q.type=optimum
+Q.region=E
+Q.max.status=infeasible
+Q.min.status=infeasible
+============================================================
+============================================================
+TEST 3: integer
+============================================================
+Q.type=optimum
+Q.region=R
+Q.value.1={0}{1}
+Q.value.2={160}{1}
+Q.value.3={200}{1}
+Q.value.4={150}{1}
+Q.max.status=attained
+Q.max={200}{1}
+Q.max.x={2}{1}
+Q.max.y={4}{1}
+Q.max.unique=true
+Q.min.status=attained
+Q.min={0}{1}
+Q.min.x={0}{1}
+Q.min.y={0}{1}
+Q.min.unique=true
+Q.type=optimum
+Q.region=T
+Q.value.1={1}{3}
+Q.value.2={2}{3}
+Q.value.3={2}{3}
+Q.value.4={1}{3}
+Q.max.status=infeasible
+Q.min.status=infeasible
+============================================================
+============================================================
+TEST 4: errors-write-nothing
+============================================================
+--- region-unbounded
+Package fastlinalg Info: The region 'H' is unbounded: whole points cannot be tried.
+--- region-too-wide
+Package fastlinalg Info: The region 'W' is too wide to try every whole point.
+--- vars-differ
+Package fastlinalg Info: The variables of 'g' are not those of the region.
+--- other
+Package tccore Info: The key 'expr' is required.
+--- two-objectives
+Package fastlinalg Info: Give 'objective' or 'expr', not both.
+--- other
+Package fastlinalg Info: 'f' is not of type 'region'.
+Package fastlinalg Info: 'R' is not of type 'objective'.
+Package fastlinalg Info: 'x+z' uses 'z', which is not one of the variables.
+N is not defined
+============================================================

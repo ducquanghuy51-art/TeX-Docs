@@ -1,0 +1,466 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Optimisation}
+%
+% \begin{function}{\LPSolveOptimum}
+%   \begin{syntax}
+%     \cs{LPSolveOptimum}|{id=, region=, objective=, goal=, domain=}|
+%     \cs{LPSolveOptimum}|{id=, region=, expr=}|
+%   \end{syntax}
+%   The extreme values on the region |region| of the objective |objective|,
+%   or of the expression |expr| in the variables of the region. |goal| is
+%   |max|, |min| or |both| (the default); |domain| is |real| (the default) or
+%   |integer|. Writes a new object |id| with, for each side $s$,
+%   $s$|.status|: |attained|, with the value $s$, a point $s$|.x|, $s$|.y|
+%   and $s$|.unique|; |unattained|, with the bound $s$ that no point of the
+%   region reaches; |unbounded|; or |infeasible|. |value.|$i$ is the value at
+%   vertex $i$ of the region. Whole points need a bounded region at most
+%   $1000$ wide.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Optimisation}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\tl_new:N \l_@@_region_tl
+\tl_new:N \l_@@_oa_tl
+\tl_new:N \l_@@_ob_tl
+\tl_new:N \l_@@_oc_tl
+\tl_new:N \l_@@_goal_tl
+\tl_new:N \l_@@_domain_tl
+\tl_new:N \l_@@_best_tl
+\tl_new:N \l_@@_px_tl
+\tl_new:N \l_@@_py_tl
+\tl_new:N \l_@@_limit_tl
+\seq_new:N \l_@@_turned_seq
+\seq_new:N \l_@@_goals_seq
+\int_new:N \l_@@_ties_int
+\bool_new:N \l_@@_unique_bool
+\bool_new:N \l_@@_vertex_bool
+\tc_setup_key:nnn { goal } { choice } { max , min , both }
+\tc_setup_key:nnn { domain } { choice } { real , integer }
+\tc_msg_new:nnnn { fastlinalg } { two-objectives }
+  { Give~'objective'~or~'expr',~not~both. }
+  { Chỉ~cho~'objective'~hoặc~'expr',~không~cho~cả~hai. }
+\tc_msg_new:nnnn { fastlinalg } { vars-differ }
+  { The~variables~of~'#1'~are~not~those~of~the~region. }
+  { Biến~của~'#1'~không~trùng~với~biến~của~miền. }
+\tc_msg_new:nnnn { fastlinalg } { region-unbounded }
+  { The~region~'#1'~is~unbounded:~whole~points~cannot~be~tried. }
+  { Miền~'#1'~không~bị~chặn:~không~thử~được~từng~điểm~nguyên. }
+%    \end{macrocode}
+%
+% \subsection{The objective}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_load_objective:
+  {
+    \seq_set_from_clist:NN \l_@@_vars_seq
+      \l_@@_plane_clist
+    \str_clear:N \l_@@_param_str
+    \tc_command_get:nNTF { objective } \l_@@_value_tl
+      {
+        \tc_command_get:nNTF { expr } \l_@@_list_tl
+          { \@@_need:nN { objective } \l_@@_list_tl
+            \bool_set_false:N \l_@@_ok_bool
+            \tc_msg_report:nnnn { fastlinalg } { two-objectives } { } {
+              } }
+          { \@@_objective_object: }
+      }
+      { \@@_objective_expr: }
+  }
+\cs_new_protected:Npn \@@_objective_expr:
+  {
+    \@@_need:nN { expr } \l_@@_list_tl
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \exp_args:NV \@@_parse_row:nn \l_@@_list_tl
+          { }
+        \bool_if:NT \l_@@_ok_bool
+          {
+            \prop_get:NeN \l_@@_parse_prop
+              { \clist_item:Nn \l_@@_plane_clist 1 }
+                \l_@@_oa_tl
+            \prop_get:NeN \l_@@_parse_prop
+              { \clist_item:Nn \l_@@_plane_clist 2 }
+                \l_@@_ob_tl
+            \prop_get:NnN \l_@@_parse_prop { const }
+              \l_@@_oc_tl
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_objective_object:
+  {
+    \exp_args:NV \@@_if_type:nnnTF \l_@@_value_tl
+      { objective } { objective }
+      {
+        \@@_read:VnN \l_@@_value_tl { vars }
+          \l_@@_cell_tl
+        \exp_args:NNe \seq_set_from_clist:Nn \l_tmpa_seq
+          { \l_@@_cell_tl }
+        \seq_sort:Nn \l_tmpa_seq { \@@_by_letter:nn {##1}
+          {##2} }
+        \seq_set_eq:NN \l_tmpb_seq \l_@@_vars_seq
+        \seq_sort:Nn \l_tmpb_seq { \@@_by_letter:nn {##1}
+          {##2} }
+        \str_if_eq:eeTF { \seq_use:Nn \l_tmpa_seq { , } }
+          { \seq_use:Nn \l_tmpb_seq { , } }
+          {
+            \@@_read:VnN \l_@@_value_tl
+              { coef. \clist_item:Nn \l_@@_plane_clist 1 }
+                \l_@@_oa_tl
+            \@@_read:VnN \l_@@_value_tl
+              { coef. \clist_item:Nn \l_@@_plane_clist 2 }
+                \l_@@_ob_tl
+            \@@_read:VnN \l_@@_value_tl { const }
+              \l_@@_oc_tl
+          }
+          { \@@_fail:nVn { vars-differ }
+            \l_@@_value_tl { } }
+      }
+      { \bool_set_false:N \l_@@_ok_bool }
+  }
+\cs_new_protected:Npn \@@_by_letter:nn #1#2
+  {
+    \int_compare:nNnTF { `#1 } > { `#2 }
+      { \sort_return_swapped: }
+      { \sort_return_same: }
+  }
+\cs_new:Npn \@@_objective_at:nn #1#2
+  {
+    \@@_add:nn
+      {
+        \@@_add:nn { \@@_mul:nn {
+          \l_@@_oa_tl } {#1} }
+          { \@@_mul:nn { \l_@@_ob_tl } {#2} }
+      }
+      { \l_@@_oc_tl }
+  }
+%    \end{macrocode}
+%
+% \subsection{Real points}
+%
+% With $f=Ax+By$, the rows are rewritten in $(f,y)$, or in $(f,x)$ if
+% $A=0$. The projection on $f$ gives its bounds and whether they are
+% reached.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_turn_rows:
+  {
+    \seq_clear:N \l_@@_turned_seq
+    \bool_lazy_and:nnF
+      { \int_compare_p:nNn { \@@_sign:n {
+        \l_@@_oa_tl } } = 0 }
+      { \int_compare_p:nNn { \@@_sign:n {
+        \l_@@_ob_tl } } = 0 }
+      { \@@_turn_each: }
+  }
+\cs_new_protected:Npn \@@_turn_each:
+  {
+    \seq_map_inline:Nn \l_@@_halfplanes_seq
+      {
+        \int_compare:nNnTF { \@@_sign:n {
+          \l_@@_oa_tl } } = 0
+          { \@@_turn_b:nnnn ##1 }
+          { \@@_turn_a:nnnn ##1 }
+      }
+  }
+\cs_new_protected:Npn \@@_turn_a:nnnn #1#2#3#4
+  {
+    \seq_put_right:Ne \l_@@_turned_seq
+      {
+        { \@@_div:nn {#1} { \l_@@_oa_tl } }
+        {
+          \@@_sub:nn {#2}
+            { \@@_div:nn { \@@_mul:nn {#1} {
+              \l_@@_ob_tl } } { \l_@@_oa_tl } }
+        }
+        { \exp_not:n {#3} } {#4}
+      }
+  }
+\cs_new_protected:Npn \@@_turn_b:nnnn #1#2#3#4
+  {
+    \seq_put_right:Ne \l_@@_turned_seq
+      {
+        { \@@_div:nn {#2} { \l_@@_ob_tl } }
+        { \exp_not:n {#1} } { \exp_not:n {#3} } {#4}
+      }
+  }
+\cs_new_protected:Npn \@@_side_real:n #1
+  {
+    \bool_lazy_and:nnTF
+      { \int_compare_p:nNn { \@@_sign:n {
+        \l_@@_oa_tl } } = 0 }
+      { \int_compare_p:nNn { \@@_sign:n {
+        \l_@@_ob_tl } } = 0 }
+      { \@@_constant:n {#1} }
+      {
+        \@@_project:N \l_@@_turned_seq
+        \str_if_eq:nnTF {#1} { max }
+          {
+            \tl_set_eq:NN \l_@@_limit_tl
+              \l_@@_hi_tl
+            \bool_set_eq:NN \l_tmpa_bool \l_@@_hi_open_bool
+          }
+          {
+            \tl_set_eq:NN \l_@@_limit_tl
+              \l_@@_lo_tl
+            \bool_set_eq:NN \l_tmpa_bool \l_@@_lo_open_bool
+          }
+        \tl_if_empty:NTF \l_@@_limit_tl
+          { \@@_result:nn { #1 .status } { unbounded } }
+          {
+            \tl_set:Ne \l_@@_best_tl
+              { \@@_add:nn { \l_@@_limit_tl } {
+                \l_@@_oc_tl } }
+            \bool_if:NTF \l_tmpa_bool
+              {
+                \@@_result:nn { #1 .status } { unattained }
+                \@@_result:nV {#1} \l_@@_best_tl
+              }
+              { \@@_attain:n {#1} }
+          }
+      }
+  }
+%    \end{macrocode}
+% A point where the bound is reached: a vertex if one does, else any point
+% of the slice.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_attain:n #1
+  {
+    \exp_args:NNV \@@_slice:Nn \l_@@_turned_seq
+      \l_@@_limit_tl
+    \@@_single:TF
+      { \bool_set_true:N \l_@@_unique_bool }
+      { \bool_set_false:N \l_@@_unique_bool }
+    \bool_set_false:N \l_@@_vertex_bool
+    \seq_map_inline:Nn \l_@@_vertices_seq {
+      \@@_try_vertex:nn ##1 }
+    \bool_if:NF \l_@@_vertex_bool
+      {
+        \@@_sample:
+        \int_compare:nNnTF { \@@_sign:n {
+          \l_@@_oa_tl } } = 0
+          {
+            \tl_set_eq:NN \l_@@_px_tl
+              \l_@@_sample_tl
+            \tl_set:Ne \l_@@_py_tl
+              { \@@_div:nn { \l_@@_limit_tl } {
+                \l_@@_ob_tl } }
+          }
+          {
+            \tl_set_eq:NN \l_@@_py_tl
+              \l_@@_sample_tl
+            \tl_set:Ne \l_@@_px_tl
+              {
+                \@@_div:nn
+                  {
+                    \@@_sub:nn { \l_@@_limit_tl }
+                      { \@@_mul:nn { \l_@@_ob_tl } {
+                        \l_@@_py_tl } }
+                  }
+                  { \l_@@_oa_tl }
+              }
+          }
+      }
+    \@@_publish_side:n {#1}
+  }
+\cs_new_protected:Npn \@@_try_vertex:nn #1#2
+  {
+    \bool_if:NF \l_@@_vertex_bool
+      {
+        \@@_test_point:nn {#1} {#2}
+        \bool_lazy_and:nnT
+          { \l_@@_in_bool }
+          {
+            \int_compare_p:nNn
+              { \@@_cmp:nn { \@@_objective_at:nn
+                {#1} {#2} }
+                  { \l_@@_best_tl } } = 0
+          }
+          {
+            \bool_set_true:N \l_@@_vertex_bool
+            \tl_set:Nn \l_@@_px_tl {#1}
+            \tl_set:Nn \l_@@_py_tl {#2}
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_constant:n #1
+  {
+    \@@_project:N \l_@@_halfplanes_seq
+    \@@_single:TF
+      { \bool_set_true:N \l_@@_unique_bool }
+      { \bool_set_false:N \l_@@_unique_bool }
+    \@@_sample:
+    \tl_set_eq:NN \l_@@_px_tl \l_@@_sample_tl
+    \exp_args:NNV \@@_slice:Nn \l_@@_halfplanes_seq
+      \l_@@_px_tl
+    \@@_single:F { \bool_set_false:N
+      \l_@@_unique_bool }
+    \@@_sample:
+    \tl_set_eq:NN \l_@@_py_tl \l_@@_sample_tl
+    \tl_set_eq:NN \l_@@_best_tl \l_@@_oc_tl
+    \@@_publish_side:n {#1}
+  }
+\cs_new_protected:Npn \@@_publish_side:n #1
+  {
+    \@@_result:nn { #1 .status } { attained }
+    \@@_result:nV {#1} \l_@@_best_tl
+    \@@_result:nV { #1 .x } \l_@@_px_tl
+    \@@_result:nV { #1 .y } \l_@@_py_tl
+    \@@_result:ne { #1 .unique }
+      { \bool_if:NTF \l_@@_unique_bool { true } { false } }
+  }
+%    \end{macrocode}
+%
+% \subsection{Whole points}
+%
+% For each column the objective is extreme at one end of the range of $y$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_side_integer:n #1
+  { \bool_if:NT \l_@@_ok_bool { \@@_integer:n {#1} }
+    }
+\cs_new_protected:Npn \@@_integer:n #1
+  {
+    \int_zero:N \l_@@_ties_int
+    \@@_scan:n { \@@_candidate:n {#1} }
+    \bool_if:NTF \l_@@_small_bool
+      {
+        \int_compare:nNnTF \l_@@_ties_int = 0
+          { \@@_result:nn { #1 .status } { infeasible } }
+          {
+            \int_compare:nNnTF \l_@@_ties_int = 1
+              { \bool_set_true:N \l_@@_unique_bool }
+              { \bool_set_false:N \l_@@_unique_bool }
+            \@@_publish_side:n {#1}
+          }
+      }
+      { \@@_fail:nVn { region-too-wide }
+        \l_@@_region_tl { } }
+  }
+\cs_new_protected:Npn \@@_candidate:n #1
+  {
+    \int_set:Nn \l_tmpa_int
+      {
+        \@@_sign:n { \l_@@_ob_tl }
+        \str_if_eq:nnT {#1} { min } { * -1 }
+      }
+    \tl_set:Ne \l_@@_y_tl
+      {
+        {
+          \int_compare:nNnTF \l_tmpa_int > 0
+            { \int_use:N \l_@@_top_int }
+            { \int_use:N \l_@@_bottom_int }
+        }
+        { 1 }
+      }
+    \tl_set:Ne \l_@@_x_tl { { \int_use:N
+      \l_@@_column_int } { 1 } }
+    \tl_set:Ne \l_@@_cell_tl
+      { \@@_objective_at:nn { \l_@@_x_tl } {
+        \l_@@_y_tl } }
+    \int_set:Nn \l_tmpb_int
+      {
+        \int_compare:nNnTF \l_tmpa_int = 0
+          { \l_@@_top_int - \l_@@_bottom_int + 1 } {
+            1 }
+      }
+    \int_set:Nn \l_tmpa_int
+      {
+        \int_compare:nNnTF \l_@@_ties_int = 0 { 1 }
+          {
+            \@@_cmp:nn { \l_@@_cell_tl } {
+              \l_@@_best_tl }
+            \str_if_eq:nnT {#1} { min } { * -1 }
+          }
+      }
+    \int_case:nn \l_tmpa_int
+      {
+        { 1 }
+        {
+          \tl_set_eq:NN \l_@@_best_tl
+            \l_@@_cell_tl
+          \tl_set_eq:NN \l_@@_px_tl \l_@@_x_tl
+          \tl_set_eq:NN \l_@@_py_tl \l_@@_y_tl
+          \int_set_eq:NN \l_@@_ties_int \l_tmpb_int
+        }
+        { 0 } { \int_add:Nn \l_@@_ties_int \l_tmpb_int }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The command}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_optimise:
+  {
+    \prop_clear:N \l_@@_result_prop
+    \@@_result:nn { type } { optimum }
+    \@@_result:nV { region } \l_@@_region_tl
+    \tc_command_get:nNF { goal } \l_@@_goal_tl
+      { \tl_set:Nn \l_@@_goal_tl { both } }
+    \tc_command_get:nNF { domain } \l_@@_domain_tl
+      { \tl_set:Nn \l_@@_domain_tl { real } }
+    \str_if_eq:VnTF \l_@@_goal_tl { both }
+      { \seq_set_from_clist:Nn \l_@@_goals_seq { max , min }
+        }
+      { \seq_set_from_clist:NV \l_@@_goals_seq
+        \l_@@_goal_tl }
+    \@@_shape:
+    \seq_map_indexed_inline:Nn \l_@@_vertices_seq
+      { \@@_vertex_value:nnn {##1} ##2 }
+    \bool_if:NTF \l_@@_empty_bool
+      {
+        \seq_map_inline:Nn \l_@@_goals_seq
+          { \@@_result:nn { ##1 .status } { infeasible } }
+      }
+      {
+        \str_if_eq:VnTF \l_@@_domain_tl { real }
+          {
+            \@@_turn_rows:
+            \seq_map_function:NN \l_@@_goals_seq
+              \@@_side_real:n
+          }
+          {
+            \bool_if:NTF \l_@@_bounded_bool
+              { \seq_map_function:NN \l_@@_goals_seq
+                \@@_side_integer:n }
+              { \@@_fail:nVn { region-unbounded }
+                \l_@@_region_tl { } }
+          }
+      }
+    \bool_if:NT \l_@@_ok_bool
+      { \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+        \l_@@_result_prop }
+  }
+\cs_new_protected:Npn \@@_vertex_value:nnn #1#2#3
+  { \@@_result:ne { value.#1 } { \@@_objective_at:nn
+    {#2} {#3} } }
+\tc_command_new:nnn { LPSolveOptimum }
+  { id! , region! , objective , expr , goal , domain , locale , on-error
+    }
+  {
+    \bool_set_true:N \l_@@_ok_bool
+    \tc_command_get:nN { id } \l_@@_id_tl
+    \tc_command_get:nN { region } \l_@@_region_tl
+    \exp_args:NV \@@_if_type:nnnTF \l_@@_region_tl {
+      region } { region }
+      {
+        \@@_load_region:V \l_@@_region_tl
+        \@@_load_objective:
+        \bool_if:NT \l_@@_ok_bool { \@@_optimise: }
+      }
+      { }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
