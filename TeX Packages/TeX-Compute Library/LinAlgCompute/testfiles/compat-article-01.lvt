@@ -5,6 +5,7 @@
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
 \usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
 \usepackage{hyperref}
 \usepackage[draw,explain]{fastlinalg}
 \ExplSyntaxOn

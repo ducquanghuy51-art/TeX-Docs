@@ -52,6 +52,7 @@ jobs:
             csquotes
             vntex
             babel-french
+            hyphen-french
             babel-vietnamese
             beamer
             hyperref
