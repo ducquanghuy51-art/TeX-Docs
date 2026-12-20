@@ -439,6 +439,15 @@ Xóa gói cũ khi gói mới đạt G1–G7, T8 không còn sai khác chưa gi�
 | 6 | `GeoCompute` | G1–G7 |
 | 7 | Xóa gói cũ | Chỉ còn thư viện mới |
 
+### 12.1 Vấp váp của gói thử (bước 4), áp cho các gói sau
+
+- Tên biến expl3 CẤM chứa chữ số (`\l_value3_tl` bị tách tên).
+- Trong mã expl3 viết chỉ số bằng `\sb`, `\sp`; `_` và `^` không còn nghĩa toán học.
+- Phải có test nạp mọi driver cùng lúc: hai driver có thể định nghĩa trùng một lệnh.
+- Test chỉ ghi nội dung; hình và lời giải phải dựng PDF và xem bằng mắt.
+- Trường lưu phân số dạng `{p}{q}`: kiểm cả `<P>Val`, `<P>Print`, không chỉ đọc bằng `\tc_store_item:nn`.
+- Driver vượt 600 dòng thì tách thành `<driver>-<chủ-đề>` ngay từ đầu.
+
 ## 13. Rủi ro và điểm chưa biết
 
 | Rủi ro | Giảm thiểu |

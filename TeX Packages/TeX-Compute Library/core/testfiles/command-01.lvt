@@ -22,6 +22,20 @@
 \prop_put:Nnn \l_test_prop { p } { 2/3 }
 \prop_put:Nnn \l_test_prop { note } { \alpha }
 \tc_store_set:nN { u1 } \l_test_prop
+% rationals as the solvers store them; a macro, for the test below
+\cs_new_protected:Npn \StoreRationals
+  {
+    \prop_clear:N \l_test_prop
+    \prop_put:Nnn \l_test_prop { whole } { {200} {1} }
+    \prop_put:Nnn \l_test_prop { third } { {-1} {3} }
+    \prop_put:Nnn \l_test_prop { triple } { {1} {2} {3} }
+    \tc_store_set:nN { r1 } \l_test_prop
+  }
+\cs_new_protected:Npn \LogFormat
+  {
+    \tc_command_format:nN { {-1} {3} } \l_test_tl
+    \iow_log:e { print~=~\exp_not:V \l_test_tl }
+  }
 % the warning raised on purpose is logged as info, the gate G6 rejects warnings
 \cs_new_protected:Npn \RedirectWarnings
   { \msg_redirect_class:nn { warning } { info } }
@@ -50,6 +64,14 @@
   \TestClear{id=u1}
   \TCShow{id=u1}
   \TestClear{all}
+}
+\TEST{rational-values}{
+  \StoreRationals
+  \edef\y{\TestVal{r1.whole}, \TestVal{r1.third}, \TestVal{r1.triple}}
+  \TYPE{val = \meaning\y}
+  \TestGet{from=r1.third, into=\x}
+  \TYPE{get = \meaning\x}
+  \LogFormat
 }
 \TEST{show-command}{\TCShow{command=TestGet}}
 \TEST{errors-unknown-key-missing-key-duplicate-key}{

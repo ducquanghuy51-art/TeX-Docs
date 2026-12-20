@@ -1,0 +1,52 @@
+name: TeX-Compute bench linalg
+
+# plan-004, đợt 4g: so fastlinalg mới với gói cũ (T8), đo G2 và G3.
+# Cần gói cũ trong monorepo; không chạy được ở repo riêng của thư viện.
+on:
+  push:
+    paths:
+      - "TeX Packages/TeX-Compute Library/bench/linalg/*.py"
+      - "TeX Packages/TeX-Compute Library/tools/compare_legacy.py"
+      - ".github/workflows/tc-bench-linalg.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LIBRARY: TeX Packages/TeX-Compute Library
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-latexextra
+            collection-pictures
+            collection-fontsrecommended
+            collection-mathscience
+            l3build
+            vntex
+      - name: Giải nén
+        run: |
+          (cd "$LIBRARY/core" && l3build unpack)
+          (cd "$LIBRARY/LinAlgCompute" && l3build unpack)
+      - name: So kết quả với gói cũ
+        run: python "$LIBRARY/tools/compare_legacy.py"
+      - name: Đo
+        run: python "$LIBRARY/bench/linalg/run.py"
+      - name: Công bố số đo
+        run: |
+          for key in load_s solve; do
+            echo "::notice title=$key::$(jq -c .$key "$LIBRARY/bench/linalg/results.json")"
+          done

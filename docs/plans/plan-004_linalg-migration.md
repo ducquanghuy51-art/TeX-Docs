@@ -1,6 +1,6 @@
 # Plan 004: Chuyển `LinAlgCompute` sang `TeX-Compute Library` (bước 4 của plan-003)
 
-> Ngày: 2026-12-20. Trạng thái: **đã duyệt**; đợt 4a–4f đã viết.
+> Ngày: 2026-12-20. Trạng thái: **đã duyệt**; đợt 4a–4g đã viết.
 
 ## 1. Gói cũ
 
@@ -74,3 +74,37 @@ Mỗi đợt kết thúc bằng test `.lvt`, push và Actions xanh.
 - Driver TikZ lớn nhất và khó kiểm tự động nhất: cần ảnh chuẩn chạy trên Actions.
 - G2 (nạp ≤ 0,5 giây): `tccore` đã nạp 11 tệp; đo ngay ở đợt 4a.
 - Gói cũ vẫn dùng được trong suốt thời gian chuyển; CẤM đồng bộ gói mới vào `~/.fasttex/packages/` (plan-003, mục 11).
+
+## 6. Kết quả đối chiếu với gói cũ (T8)
+
+`python tools/compare_legacy.py` giải cùng đầu vào ngẫu nhiên bằng hai gói và so bằng phân số chính xác.
+
+| Hạng mục | Số ca | Trường được so |
+| :--- | :--- | :--- |
+| Hệ tuyến tính | 150 | loại nghiệm, hạng, nghiệm hoặc công thức theo ẩn tự do |
+| Biện luận tham số 2×2 | 100 | ba định thức, các giá trị đặc biệt và loại nghiệm |
+| Ma trận vuông | 100 | hạng, định thức, vết |
+| Miền nghiệm | 120 | rỗng / bị chặn, đỉnh và đỉnh thuộc miền, diện tích, số điểm nguyên |
+| Cực trị | 120 | trạng thái và giá trị lớn nhất, nhỏ nhất |
+| Phương trình hóa học | 16 | hệ số |
+
+Không còn chênh lệch kết quả. Một chênh lệch về cách đọc kết quả đã sửa ở lõi: `\LPVal`, `\LPGet`, `\LPPrint` đưa nguyên cặp `{p}{q}` ra, nay trả `p/q` như gói cũ (test `command-01`, `store-01`).
+
+Khác biệt có chủ ý hoặc chưa làm ở gói mới:
+
+| Gói cũ | Gói mới |
+| :--- | :--- |
+| `\LPSystem`, `\LPSolve`, ... với đối số vị trí | `\LPDefine...`, `\LPSolve...` dạng key-value (K1) |
+| `\LPSetupPush`, `\LPSetupPop`, `\LPScopeBegin` | môi trường `LPScope` |
+| `\LPClearWorkspace` | `\LPClear{all}` |
+| `\LPValStrict` | không cần: `\LPVal` báo lỗi khi thiếu |
+| `\LPVersion`, `\LPRequireVersion` | ngày phiên bản của `\usepackage` |
+| `\LPTheme`, `\LPDefineTheme` | `\TCTheme`, `\TCDefineTheme` |
+| `\LPTestPoint` (vẽ điểm thử) | chỉ tính bằng `\LPSolvePoint`, **chưa vẽ** |
+| Hình: `step=beamer`, chiếu đỉnh lên trục, xuất tọa độ tự động, chấm riêng cho đỉnh bị loại | **chưa có** |
+| Tia của miền không bị chặn (`recession.*`) | **chưa công bố** |
+
+Nhập liệu: gói mới nhận `2x`, gói cũ bắt buộc `2*x`. Gói cũ dừng giữa chừng khi giải khoảng 70 bài cực trị trong một tài liệu, nên công cụ chạy theo lô 30 ca.
+
+G2 và G3 đo trên Actions bằng `bench/linalg/run.py` (workflow `tc-bench-linalg.yml`).
+

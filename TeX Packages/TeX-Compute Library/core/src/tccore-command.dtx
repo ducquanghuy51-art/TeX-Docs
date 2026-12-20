@@ -405,6 +405,71 @@
   }
 \cs_new_protected:Npn \tc_command_format:nN #1#2
   {
+    \@@_command_if_pair:nTF {#1}
+      {
+        \tl_set:Nn #2 {#1}
+        \@@_command_apply_decimals:N #2
+      }
+      { \@@_command_format_text:nN {#1} #2 }
+  }
+%    \end{macrocode}
+% A rational that a solver stored as |{p}{q}|: two items, neither a group,
+% with a denominator that starts with a digit.
+%    \begin{macrocode}
+\prg_new_conditional:Npnn \@@_command_if_pair:n #1 { TF }
+  {
+    \tl_if_head_is_group:nTF {#1}
+      {
+        \int_compare:nNnTF { \tl_count:n {#1} } = 2
+          { \@@_command_if_integers:nn #1 }
+          { \prg_return_false: }
+      }
+      { \prg_return_false: }
+  }
+\cs_new:Npn \@@_command_if_integers:nn #1#2
+  {
+    \bool_lazy_or:nnTF
+      { \tl_if_head_is_group_p:n {#1} }
+      { \tl_if_head_is_group_p:n {#2} }
+      { \prg_return_false: }
+      {
+        \str_case_e:nnTF { \tl_head:n {#2} }
+          {
+            { 1 } { } { 2 } { } { 3 } { } { 4 } { } { 5 } { }
+            { 6 } { } { 7 } { } { 8 } { } { 9 } { }
+          }
+          { \prg_return_true: }
+          { \prg_return_false: }
+      }
+  }
+\cs_new_protected:Npn \@@_command_apply_decimals:N #1
+  {
+    \tc_command_get:nNTF { decimals } \l_@@_command_tl
+      {
+        \tl_set:Ne #1
+          {
+            \exp_args:NV \tc_number_format_decimal:nn #1
+              \l_@@_command_tl
+          }
+      }
+      { \tl_set:Ne #1 { \exp_args:NV \tc_number_format_fraction:n #1 } }
+  }
+%    \end{macrocode}
+% The text of a stored value for |Val| and |Get|: |p| or |p/q| for a
+% rational, anything else as it is. Expandable.
+%    \begin{macrocode}
+\cs_new:Npn \@@_command_plain:n #1
+  {
+    \@@_command_if_pair:nTF {#1}
+      { \@@_command_plain:nn #1 }
+      { \exp_not:n {#1} }
+  }
+\cs_new:Npn \@@_command_plain:nn #1#2
+  { #1 \str_if_eq:nnF {#2} { 1 } { / #2 } }
+\cs_new:Npn \@@_command_value:n #1
+  { \exp_args:Ne \@@_command_plain:n { \tc_store_value:n {#1} } }
+\cs_new_protected:Npn \@@_command_format_text:nN #1#2
+  {
     \regex_match:nnTF
       {
         \A \s* [\+\-]? \d+ (?: [\.\,] \d+ | \s* / \s* [\+\-]? \d+ )? \s*
@@ -450,7 +515,7 @@
         \tc_command_new:nnn { #1 Clear } { id , all , on-error , locale }
           { \@@_command_clear: }
         \exp_args:Nc \NewExpandableDocumentCommand { #1 Val } { m }
-          { \tc_store_value:n {##1} }
+          { \@@_command_value:n {##1} }
         \NewDocumentEnvironment { #1 Scope } { O{} }
           { \use:c { #1 Setup } {##1} }
           { }
@@ -480,7 +545,8 @@
   { \@@_command_with_value:N \@@_command_assign: }
 \cs_new_protected:Npn \@@_command_assign:
   {
-    \tl_set_eq:NN \l_@@_command_id_tl \l_@@_command_tl
+    \tl_set:Ne \l_@@_command_id_tl
+      { \exp_args:NV \@@_command_plain:n \l_@@_command_tl }
     \tc_command_get:nNT { into } \l_@@_command_tl
       {
         \exp_after:wN \@@_command_into:N \l_@@_command_tl

@@ -14,6 +14,9 @@ giải (tùy chọn `explain`): `\LPTableMatrix`, `\LPTableVertices`,
 `\LPDrawRegion`, `\LPDrawStep`, `\LPDrawLattice`, `\LPDrawObjective`,
 `\LPDrawSystem`, `\LPDrawParamLine`, `\LPDrawCoords`.
 
+`\LPVal{id.trường}` và `\LPGet` trả số ở dạng `p` hoặc `p/q`; `\LPPrint` in phân số,
+hoặc số thập phân khi có khóa `decimals`.
+
 ```latex
 \usepackage{fastlinalg}
 \LPDefineSystem{id = S, eq = {2*x + y = 4, x - y = -1}}

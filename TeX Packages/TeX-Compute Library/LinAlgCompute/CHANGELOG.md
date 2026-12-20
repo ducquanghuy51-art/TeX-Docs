@@ -12,4 +12,5 @@
 - Tùy chọn `draw`: `\LPDrawRegion`, `\LPDrawStep`, `\LPDrawLattice`, `\LPDrawObjective`, `\LPDrawSystem`, `\LPDrawParamLine`, `\LPDrawCoords`.
 - `\LPSolveOptimum` lưu thêm hàm mục tiêu (`objective.x`, `objective.y`, `objective.const`).
 - tccore: thêm vai trò `curve.strict` (mặc định nét đứt) cho biên không thuộc miền.
+- Đối chiếu kết quả với gói cũ: `tools/compare_legacy.py` (plan-004, mục 6).
 - `\LPSolveSystem` bằng Gauss lưu thêm các bước (`steps`, `step.k.op`, `step.k.matrix`).
