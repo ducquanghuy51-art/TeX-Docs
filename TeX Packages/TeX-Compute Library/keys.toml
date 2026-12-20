@@ -33,7 +33,6 @@ meaning = "Kiểu số"
 
 [decimals]
 type = "int"
-default = 4
 meaning = "Số chữ số thập phân, không âm"
 
 [locale]

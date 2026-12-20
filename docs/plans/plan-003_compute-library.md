@@ -200,7 +200,7 @@ Tệp `keys.toml` ở gốc thư viện giữ: tên, kiểu, nghĩa, mặc đị
 | `preset` | Nhóm khóa đã đặt tên |
 | `theme`, `style` | Hình thức (mục 7) |
 | `number` | `exact` (mặc định), `float` |
-| `decimals` | Số nguyên ≥ 0, mặc định `4` |
+| `decimals` | Số nguyên ≥ 0, không có mặc định: bỏ trống thì in phân số chính xác |
 | `locale` | `vi` (mặc định), `en` |
 | `on-error` | `error` (mặc định), `warning`, `silent` |
 
