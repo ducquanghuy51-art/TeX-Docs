@@ -68,6 +68,13 @@ Giới hạn: chỉ bài trên 0,2 giây mới đủ lớn để bắt hồi quy
 
 **Xong khi:** các test trên đạt với ba engine.
 
+**Kết quả** (lượt chạy 50692630529, commit `2063d91`): đạt ba engine, hai bản TeX Live.
+
+- Test mới: `order-01` (đảo thứ tự khóa của 10 lệnh), `compat-article-01` (babel, hyperref, ô bảng, dấu `;` hoạt động), `compat-beamer-01` (hai khung), `locale-01` (thông báo tiếng Việt, log riêng từng engine).
+- **Lỗi thật tìm được:** `\LPDefineMatrix` và `\tc_parse_point:nN` từ chối ma trận và điểm khi `;` là ký tự hoạt động (babel tiếng Pháp). Đã sửa trong `fastlinalg-store.dtx` và `tccore-parse.dtx`.
+- **Chưa làm:** đầu vào biên cho từng lệnh; so ảnh (T7) vì máy này không có `pdftoppm` để dựng ảnh chuẩn, cần dựng trên Actions; nền tối cho lời giải; test với `babel` tiếng Việt thật và `polyglossia`. Chuyển sang đợt 4k.
+- Bài học: `\tl_replace_all` không thay được ký tự hoạt động qua mở rộng `e`; dùng `\tl_to_str:N`.
+
 ### 4k. Tính năng thiếu và đóng bước
 
 1. Làm các tính năng được chọn ở mục 3.
