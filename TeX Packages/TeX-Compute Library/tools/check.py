@@ -14,6 +14,7 @@ import tempfile
 import tomllib
 from pathlib import Path
 
+import images
 import oracle
 from texrun import LIBRARY, TEMPLATES, compile_tex, discover, run, tex_env
 
@@ -304,6 +305,9 @@ def clean_install(root, name, work):
             raise RuntimeError(f"{name}.sty không được nạp từ bản vừa cài: {loaded}")
         if found := warnings_in(work):
             raise RuntimeError("cảnh báo khi cài sạch: " + "; ".join(found))
+    if name == "fastlinalg":
+        if found := images.check(work, name, env, compile_tex):
+            raise RuntimeError("; ".join(found))
 
 
 def full(packages):

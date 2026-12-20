@@ -5,6 +5,7 @@ TEST 1: defaults
 ============================================================
 mark.radius=1.5pt
 layout.figure=7cm
+layout.explain-fill=false
 palette.text=ink
 palette.title=primary
 palette.result=accent
@@ -16,6 +17,7 @@ TEST 2: probe-tokens
 ============================================================
 mark.radius=4pt
 layout.figure=5cm
+layout.explain-fill=false
 palette.text=muted
 palette.title=secondary
 palette.result=primary
@@ -29,4 +31,18 @@ background: (-1,-1) rectangle (4,4)
 point: (0,0) circle[radius=4pt]
 point: (3,0) circle[radius=4pt]
 point: (0,3) circle[radius=4pt]
+============================================================
+============================================================
+TEST 4: dark-explanation
+============================================================
+(tctheme-chalkboard-edu.code.tex)
+mark.radius=1.5pt
+layout.figure=7cm
+layout.explain-fill=true
+palette.text=ink
+palette.title=primary
+palette.result=accent
+palette.table-header=primary
+palette.highlight=highlight
+explained
 ============================================================

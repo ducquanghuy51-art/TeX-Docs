@@ -121,7 +121,19 @@
   }
 \cs_generate_variant:Nn \@@_element:nn { ne , nV }
 \cs_new_protected:Npn \@@_line:nn #1#2
-  { \par \noindent \@@_element:nn {#1} {#2} \par }
+  {
+    \par \noindent
+    \str_if_eq:eeTF { \tc_theme_token:n { layout.explain-fill } } { true }
+      {
+        \group_begin:
+        \dim_zero:N \fboxsep
+        \colorbox { tcCanvas }
+          { \parbox { \linewidth } { \@@_element:nn {#1} {#2} } }
+        \group_end:
+      }
+      { \@@_element:nn {#1} {#2} }
+    \par
+  }
 \cs_generate_variant:Nn \@@_line:nn { ne , nV }
 \cs_new_protected:Npn \@@_math_line:nn #1#2
   { \@@_line:nn {#1} { \ensuremath {#2} } }

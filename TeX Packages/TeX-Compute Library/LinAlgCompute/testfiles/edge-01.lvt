@@ -1,0 +1,85 @@
+% G5: every command, with an input that is missing, empty, of the wrong kind
+% or unknown. Errors are logged as information.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage[draw,explain]{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\hsize=200cm
+\TEST{definitions}{
+  \LPSetup{on-error=warning}
+  \LPDefineSystem{id=A}
+  \LPDefineSystem{eq={x=1}}
+  \LPDefineSystem{id=A, eq={}}
+  \LPDefineSystem{id=A, eq={x=}}
+  \LPDefineSystem{id=A, eq={x+y}}
+  \LPDefineSystem{id=A, eq={x=1}, nokey=1}
+  \LPDefineRegion{id=R}
+  \LPDefineRegion{id=R, ineq={}}
+  \LPDefineRegion{id=R, ineq={x=1}}
+  \LPDefineObjective{id=f}
+  \LPDefineObjective{id=f, expr={x^2}}
+  \LPDefineMatrix{id=M}
+  \LPDefineMatrix{id=M, entries={}}
+  \LPDefineMatrix{id=M, entries={a,b;c,d}}
+  \LPDefineMatrix{id=M, entries={1,2;3}}
+}
+\TEST{solving-unknown-objects}{
+  \LPSetup{on-error=warning}
+  \LPSolveSystem{id=None}
+  \LPSolveSystem{}
+  \LPSolveMatrix{id=None}
+  \LPSolveReaction{id=C}
+  \LPSolveReaction{id=C, reaction={}}
+  \LPSolveReaction{id=C, reaction={H2 + O2}}
+  \LPSolveReaction{id=C, reaction={Xx -> Yy}}
+  \LPSolveRegion{id=None}
+  \LPSolvePoint{id=None}
+  \LPSolveOptimum{id=Q}
+  \LPSolveOptimum{id=Q, region=None, expr=x}
+}
+\TEST{explaining-and-drawing-unknown-objects}{
+  \LPSetup{on-error=warning}
+  \LPTableMatrix{id=None}
+  \LPTableVertices{id=None}
+  \LPExplainSystem{id=None}
+  \LPExplainRegion{id=None}
+  \LPExplainCasio{id=None}
+  \LPDrawRegion{id=None}
+  \LPDrawStep{id=None}
+  \LPDrawLattice{id=None}
+  \LPDrawObjective{id=None}
+  \LPDrawSystem{id=None}
+  \LPDrawParamLine{id=None}
+  \LPDrawCoords{id=None}
+}
+\TEST{wrong-kind-of-object}{
+  \LPSetup{on-error=warning}
+  \LPDefineSystem{id=S, eq={x+y=1, x-y=1}}
+  \LPDefineMatrix{id=M, entries={1,2;3,4}}
+  \LPSolveSystem{id=M}
+  \LPSolveMatrix{id=S}
+  \LPSolveRegion{id=S}
+  \LPExplainRegion{id=S}
+  \LPTableMatrix{id=S}
+  \LPDrawRegion{id=M}
+  \LPDrawSystem{id=M}
+}
+\TEST{before-solving-and-bad-options}{
+  \LPSetup{on-error=warning}
+  \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>=0}}
+  \LPDrawRegion{id=R}
+  \LPSolveRegion{id=R}
+  \LPDrawRegion{id=R, window={a,b,c}}
+  \LPDrawRegion{id=R, theme=nothing}
+  \LPExplainCasio{id=R, model=none}
+  \LPSolveSystem{id=S, method=none}
+}
+\END

@@ -11,7 +11,7 @@
 \cs_new_protected:Npn \TOKENS
   {
     \clist_map_inline:nn
-      { mark.radius , layout.figure , palette.text , palette.title ,
+      { mark.radius , layout.figure , layout.explain-fill , palette.text , palette.title ,
         palette.result , palette.table-header , palette.highlight }
       { \iow_log:e { ##1 = \tc_theme_token:n {##1} } }
   }
@@ -40,5 +40,13 @@
   \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
   \LPSolveRegion{id=R}
   \LPDrawRegion{id=R}
+}
+\TEST{dark-explanation}{
+  \TCTheme{name=chalkboard-edu}
+  \TOKENS
+  \LPDefineSystem{id=A, eq={2x + y = 4, x - y = -1}}
+  \LPSolveSystem{id=A}
+  \LPExplainSystem{id=A}
+  \TYPE{explained}
 }
 \END
