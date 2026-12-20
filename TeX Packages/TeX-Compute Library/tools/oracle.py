@@ -50,7 +50,9 @@ def check(packages):
         spec.loader.exec_module(module)
         unpacked = (root / "build" / "unpacked").as_posix()
         # Phần tử rỗng cuối giữ lại đường dẫn mặc định của TeX.
-        env = tex_env(max_print_line="10000", TEXINPUTS=os.pathsep.join([".", unpacked, ""]))
+        core = (LIBRARY / "core" / "build" / "unpacked").as_posix()
+        paths = os.pathsep.join([".", unpacked, core, ""])
+        env = tex_env(max_print_line="10000", TEXINPUTS=paths)
         options = f"[{module.OPTIONS}]" if module.OPTIONS else ""
         cases = module.cases(random.Random(SEED), COUNT)
         for code, want, got in compare(cases, f"\\usepackage{options}{{{name}}}", env):

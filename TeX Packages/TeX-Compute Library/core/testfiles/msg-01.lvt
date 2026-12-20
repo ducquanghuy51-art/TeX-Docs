@@ -1,0 +1,25 @@
+% Messages of a package built on the core.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tc_msg_new:nnnn { demo } { oops } { English~'#1'~'#2'. } { Tieng~Viet~'#1'~'#2'. }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST { levels-and-languages }
+  {
+    \tl_set:Nn \l_tc_msg_on_error_tl { warning }
+    \tc_msg_report:nnnn { demo } { oops } { a } { b }
+    \tl_set:Nn \l_tc_locale_tl { en }
+    \tc_msg_report:nnnn { demo } { oops } { c } { d }
+    \tl_set:Nn \l_tc_msg_on_error_tl { silent }
+    \tc_msg_report:nnnn { demo } { oops } { e } { f }
+  }
+\ExplSyntaxOff
+\END

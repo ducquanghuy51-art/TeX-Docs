@@ -143,10 +143,12 @@ def measure_library(runs):
     """Tỉ số thời gian so với một phép chuẩn, để bớt phụ thuộc máy."""
     reference = "\\ExplSyntaxOn\\int_step_inline:nn{2000}{\\fp_set:Nn\\l_tmpa_fp{sin(1.2345)}}\\ExplSyntaxOff x"
     jobs = {"(empty)": (document(), None), "(reference)": (document(body=reference), None)}
+    core = LIBRARY / "core"
+    run(["l3build", "unpack"], core)
     for root in discover():
         run(["l3build", "unpack"], root)
         unpacked = (root / "build" / "unpacked").as_posix()
-        env = dict(os.environ, TEXINPUTS=os.pathsep.join([".", unpacked, ""]))
+        env = dict(os.environ, TEXINPUTS=os.pathsep.join([".", unpacked, (core / "build" / "unpacked").as_posix(), ""]))
         for path in sorted((root / "bench").glob("*.tex")):
             jobs[f"{root.name}/{path.stem}"] = (path.read_text(encoding="utf-8"), env)
     samples = {name: [] for name in jobs}

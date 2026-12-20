@@ -1,0 +1,55 @@
+name     = "fastlinalg"
+prefixes = ["LP"]
+
+[modules]            # tên = các module được phép phụ thuộc
+msg   = []
+parse = ["msg"]
+store = ["msg", "parse"]
+
+[keys.eq]
+type = "list"
+meaning = "Các phương trình"
+
+[keys.ineq]
+type = "list"
+meaning = "Các bất phương trình"
+
+[keys.expr]
+type = "text"
+meaning = "Biểu thức bậc nhất"
+
+[keys.entries]
+type = "text"
+meaning = "Phần tử ma trận"
+
+[keys.vars]
+type = "list"
+meaning = "Tên các ẩn"
+
+[keys.param]
+type = "text"
+meaning = "Tên tham số"
+
+[commands.LPDefineSystem]
+group  = "N2"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "eq", "vars", "param", "locale", "on-error"]
+
+[commands.LPDefineRegion]
+group  = "N2"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "ineq", "vars", "locale", "on-error"]
+
+[commands.LPDefineObjective]
+group  = "N2"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "expr", "vars", "locale", "on-error"]
+
+[commands.LPDefineMatrix]
+group  = "N2"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "entries", "locale", "on-error"]

@@ -14,3 +14,4 @@
 - Module `setup` và `command`: từ điển khóa, `Setup`/`Scope`/preset, `\tc_command_new:nnn`, bộ lệnh chung theo tiền tố, `\TCDefinePreset`, `\TCShow`.
 - Module `parse`: đọc số nguyên, danh sách, `tên=giá trị`, điểm, `id.trường`; thông báo `duplicate-key`.
 - Thông báo `limit-exceeded`, `not-exact`; `bad-input` dùng chung cho mọi loại giá trị.
+- `\tc_msg_new:nnnn`, `\tc_msg_report:nnnn` cho thông báo của gói dùng lõi.

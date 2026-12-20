@@ -244,7 +244,7 @@ def check_coverage(report, root, manifest):
             report.add("T2", where, f"lệnh `{command}` chưa có test")
     for path in (root / "src").glob("*.dtx"):
         for _number, code in macrocode(path):
-            for message in re.findall(r"\\msg_new:nn(?:nn|n)\s*\{[^}]*\}\s*\{\s*([a-z-]+)", code):
+            for message in re.findall(r"\\(?:msg_new:nn(?:nn|n)|tc_msg_new:nnnn)\s*\{[^}]*\}\s*\{\s*([a-z-]+)", code):
                 if message not in tests:
                     report.add("T2", where, f"thông báo `{message}` chưa có test")
 
@@ -287,7 +287,8 @@ def warnings_in(folder):
 def clean_install(root, name, work):
     """Cài vào một TEXMFHOME trống rồi biên dịch từ đó."""
     home = work / "texmf"
-    run(["l3build", "install", "--texmfhome", str(home)], root)
+    for package in dict.fromkeys([LIBRARY / "core", root]):
+        run(["l3build", "install", "--texmfhome", str(home)], package)
     env = tex_env(TEXMFHOME=home.as_posix())
     # Mọi engine: test l3build đổi bảng catcode nên không bắt được lỗi lúc nạp.
     for engine, options in [(e, o) for e in ("pdflatex", "xelatex", "lualatex")

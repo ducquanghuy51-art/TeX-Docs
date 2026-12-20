@@ -23,6 +23,22 @@
 %   Raises a message of |tccore| at the current level.
 % \end{function}
 %
+% \begin{function}{\tc_msg_new:nnnn}
+%   \begin{syntax}
+%     \cs{tc_msg_new:nnnn} \Arg{module} \Arg{message}
+%     ~~\Arg{English text} \Arg{Vietnamese text}
+%   \end{syntax}
+%   A message of a package built on \pkg{tccore}, in the two languages.
+% \end{function}
+%
+% \begin{function}{\tc_msg_report:nnnn}
+%   \begin{syntax}
+%     \cs{tc_msg_report:nnnn} \Arg{module} \Arg{message}
+%     ~~\Arg{arg 1} \Arg{arg 2}
+%   \end{syntax}
+%   Raises such a message at the current level.
+% \end{function}
+%
 % \end{documentation}
 %
 % \begin{implementation}
@@ -156,14 +172,18 @@
       { Thiếu~khóa~bắt~buộc~'#1'. }
   }
 \cs_new_protected:Npn \tc_msg_report:nnn #1#2#3
+  { \tc_msg_report:nnnn { tccore } {#1} {#2} {#3} }
+\cs_new_protected:Npn \tc_msg_report:nnnn #1#2#3#4
   {
     \str_case:VnF \l_tc_msg_on_error_tl
       {
-        { warning } { \msg_warning:nnnn { tccore } {#1} {#2} {#3} }
+        { warning } { \msg_warning:nnnn {#1} {#2} {#3} {#4} }
         { silent }  { }
       }
-      { \msg_error:nnnn { tccore } {#1} {#2} {#3} }
+      { \msg_error:nnnn {#1} {#2} {#3} {#4} }
   }
+\cs_new_protected:Npn \tc_msg_new:nnnn #1#2#3#4
+  { \msg_new:nnn {#1} {#2} { \@@_msg_text:nn {#3} {#4} } }
 \msg_new:nnn { tccore } { unknown-theme }
   {
     \@@_msg_text:nn

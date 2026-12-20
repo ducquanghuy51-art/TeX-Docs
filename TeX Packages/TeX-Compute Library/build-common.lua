@@ -108,6 +108,20 @@ function bundleunpack(sourcedirs, sources)
   return 0
 end
 
+-- Gói dùng lõi (`usescore = true`): l3build chỉ bung nguồn của gói phụ thuộc,
+-- nên tệp của lõi được chép vào thư mục test tại đây.
+if usescore then
+  local coredir = libraryroot .. "/core"
+  checkdeps = {coredir}
+  function checkinit_hook()
+    for _, glob in ipairs(installfiles) do
+      local err = cp(glob, coredir .. "/build/unpacked", testdir)
+      if err ~= 0 then return err end
+    end
+    return 0
+  end
+end
+
 -- Tài liệu nhà phát triển là <name>.dtx; tài liệu người dùng ẩn phần cài đặt.
 function docinit_hook()
   local err = cp("*.dtx", unpackdir, typesetdir)

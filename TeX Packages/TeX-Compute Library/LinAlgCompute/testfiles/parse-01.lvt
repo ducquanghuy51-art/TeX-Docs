@@ -1,0 +1,77 @@
+% Linear equations, inequalities and objectives.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{system}{
+  \LPDefineSystem{id=S, eq={2x + 3*y = 4, x - y - 1.5 = 2/3 - x}}
+  \SHOW{S}
+}
+\TEST{system-variables-and-parameter}{
+  \LPDefineSystem{id=P, eq={m*x + (2m-1)y = m + 3, x + m = -m*y}, param=m}
+  \SHOW{P}
+  \LPDefineSystem{id=V, eq={z+a=1, -a+2z=0}}
+  \SHOW{V}
+  \LPDefineSystem{id=W, eq={y=1}, vars={x,y}}
+  \SHOW{W}
+}
+\TEST{region-turns-greater-into-less}{
+  \LPDefineRegion{id=R, ineq={x + y >= 2, 2x - y < 4, x > 0, y <= 3}}
+  \SHOW{R}
+}
+\TEST{objective}{
+  \LPDefineObjective{id=F, expr={40x + 30y - 5}}
+  \SHOW{F}
+  \LPDefineObjective{id=G, expr={b - 2a}, vars={a,b}}
+  \SHOW{G}
+}
+\TEST{bad-expressions-write-nothing}{
+  \LPSetup{on-error=warning}
+  \TYPE{--- bad-equation}
+  \LPDefineSystem{id=A, eq={x*y = 1}}
+  \LPDefineSystem{id=A, eq={x + = 1}}
+  \LPDefineSystem{id=A, eq={x + y}}
+  \LPDefineSystem{id=A, eq={x <= 1}}
+  \LPDefineSystem{id=A, eq={x/0 = 1}}
+  \LPDefineSystem{id=A, eq={1/0 x = 1}}
+  \LPDefineSystem{id=A, eq={(m+q)x = 1}, param=m}
+  \LPDefineSystem{id=A, eq={m*m = 1}, param=m}
+  \LPDefineSystem{id=A, eq={}}
+  \SHOW{A}
+  \LPDefineRegion{id=B, ineq={x + y = 1}}
+  \TYPE{--- unknown-variable}
+  \LPDefineRegion{id=B, ineq={x + z < 1}}
+  \TYPE{--- bad-vars}
+  \LPDefineRegion{id=B, ineq={x < 1}, vars={x}}
+  \LPDefineRegion{id=B, ineq={x < 1}, vars={x,x}}
+  \LPDefineObjective{id=B, expr={x}, vars={xy,y}}
+  \LPDefineSystem{id=B, eq={x=1}, param=mn}
+  \SHOW{B}
+}
+\TEST{a-failed-command-keeps-the-object}{
+  \LPDefineObjective{id=K, expr={x+y}}
+  \LPDefineObjective{id=K, expr={x*y}, on-error=warning, locale=en}
+  \SHOW{K}
+}
+\END

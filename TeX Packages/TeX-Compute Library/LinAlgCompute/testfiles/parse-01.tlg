@@ -1,0 +1,131 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: system
+============================================================
+S.type=system
+S.vars=x,y
+S.param=
+S.rows=2
+S.row.1.x={2}{1}
+S.row.1.y={3}{1}
+S.row.1.const={-4}{1}
+S.row.1.rel==
+S.row.2.x={2}{1}
+S.row.2.y={-1}{1}
+S.row.2.const={-13}{6}
+S.row.2.rel==
+============================================================
+============================================================
+TEST 2: system-variables-and-parameter
+============================================================
+P.type=system
+P.vars=x,y
+P.param=m
+P.rows=2
+P.row.1.x={0}{1}
+P.row.1.x.param={1}{1}
+P.row.1.y={-1}{1}
+P.row.1.y.param={2}{1}
+P.row.1.const={-3}{1}
+P.row.1.const.param={-1}{1}
+P.row.1.rel==
+P.row.2.x={1}{1}
+P.row.2.x.param={0}{1}
+P.row.2.y={0}{1}
+P.row.2.y.param={1}{1}
+P.row.2.const={0}{1}
+P.row.2.const.param={1}{1}
+P.row.2.rel==
+V.type=system
+V.vars=a,z
+V.param=
+V.rows=2
+V.row.1.a={1}{1}
+V.row.1.z={1}{1}
+V.row.1.const={-1}{1}
+V.row.1.rel==
+V.row.2.a={-1}{1}
+V.row.2.z={2}{1}
+V.row.2.const={0}{1}
+V.row.2.rel==
+W.type=system
+W.vars=x,y
+W.param=
+W.rows=1
+W.row.1.x={0}{1}
+W.row.1.y={1}{1}
+W.row.1.const={-1}{1}
+W.row.1.rel==
+============================================================
+============================================================
+TEST 3: region-turns-greater-into-less
+============================================================
+R.type=region
+R.vars=x,y
+R.rows=4
+R.row.1.x={-1}{1}
+R.row.1.y={-1}{1}
+R.row.1.const={2}{1}
+R.row.1.rel=<=
+R.row.2.x={2}{1}
+R.row.2.y={-1}{1}
+R.row.2.const={-4}{1}
+R.row.2.rel=<
+R.row.3.x={-1}{1}
+R.row.3.y={0}{1}
+R.row.3.const={0}{1}
+R.row.3.rel=<
+R.row.4.x={0}{1}
+R.row.4.y={1}{1}
+R.row.4.const={-3}{1}
+R.row.4.rel=<=
+============================================================
+============================================================
+TEST 4: objective
+============================================================
+F.type=objective
+F.vars=x,y
+F.coef.x={40}{1}
+F.coef.y={30}{1}
+F.const={-5}{1}
+G.type=objective
+G.vars=a,b
+G.coef.a={-2}{1}
+G.coef.b={1}{1}
+G.const={0}{1}
+============================================================
+============================================================
+TEST 5: bad-expressions-write-nothing
+============================================================
+--- bad-equation
+Package fastlinalg Info: 'x*y=1' is not a linear expression this command accepts.
+Package fastlinalg Info: 'x+=1' is not a linear expression this command accepts.
+Package fastlinalg Info: 'x+y' is not a linear expression this command accepts.
+Package fastlinalg Info: 'x<=1' is not a linear expression this command accepts.
+Package fastlinalg Info: 'x/0=1' is not a linear expression this command accepts.
+Package fastlinalg Info: '1/0x=1' is not a linear expression this command accepts.
+Package fastlinalg Info: '(m+q)x=1' is not a linear expression this command accepts.
+Package fastlinalg Info: 'm*m=1' is not a linear expression this command accepts.
+Package fastlinalg Info: '' is not a linear expression this command accepts.
+A is not defined
+Package fastlinalg Info: 'x+y=1' is not a linear expression this command accepts.
+--- unknown-variable
+Package fastlinalg Info: 'x+z<1' uses 'z', which is not one of the variables.
+--- bad-vars
+Package fastlinalg Info: 'x' is not a valid list of variables.
+Package fastlinalg Info: 'x,x' is not a valid list of variables.
+Package fastlinalg Info: 'xy,y' is not a valid list of variables.
+Package fastlinalg Info: 'mn' is not a valid list of variables.
+B is not defined
+============================================================
+============================================================
+TEST 6: a-failed-command-keeps-the-object
+============================================================
+Package fastlinalg Info: 'x*y' is not a linear expression this command accepts.
+K.type=objective
+K.vars=x,y
+K.coef.x={1}{1}
+K.coef.y={1}{1}
+K.const={0}{1}
+============================================================

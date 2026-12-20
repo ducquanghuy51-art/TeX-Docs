@@ -1,0 +1,56 @@
+% \iffalse meta-comment
+%<*driver>
+\documentclass{l3doc}
+\ifdefined\UserDocOnly \DisableImplementation \fi
+\begin{document}
+\DocInput{fastlinalg.dtx}
+\DocInput{fastlinalg-msg.dtx}
+\DocInput{fastlinalg-parse.dtx}
+\DocInput{fastlinalg-store.dtx}
+\end{document}
+%</driver>
+% \fi
+%
+% \title{The \pkg{fastlinalg} package}
+% \author{TeX-Compute Library}
+% \date{}
+% \maketitle
+%
+% \begin{documentation}
+%
+% Linear systems, linear programming and matrices, built on \pkg{tccore}.
+% The package is being moved from the earlier \pkg{fastlinalg}: it can
+% define objects, but cannot solve or draw them yet. The options |draw|
+% and |explain| are accepted and do nothing for now.
+%
+% Every command takes one list of |key = value| pairs. The commands
+% \cs{LPSetup}, \cs{LPVal}, \cs{LPGet}, \cs{LPPrint}, \cs{LPClear} and
+% the environment |LPScope| come from \pkg{tccore}.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Entry point}
+%
+%    \begin{macrocode}
+%<*package>
+%<@@=fastlinalg>
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesExplPackage{fastlinalg}{@DATE@}{@VERSION@}
+  {Linear algebra and linear programming}
+\RequirePackage { tccore }
+\keys_define:nn { fastlinalg }
+  {
+    draw    .code:n = { } ,
+    explain .code:n = { }
+  }
+\ProcessKeyOptions [ fastlinalg ]
+\tc_command_prefix:n { LP }
+\file_input:n { fastlinalg-msg.code.tex }
+\file_input:n { fastlinalg-parse.code.tex }
+\file_input:n { fastlinalg-store.code.tex }
+%</package>
+%    \end{macrocode}
+%
+% \end{implementation}

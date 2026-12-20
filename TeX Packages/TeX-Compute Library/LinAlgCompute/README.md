@@ -1,0 +1,14 @@
+# fastlinalg
+
+Hệ phương trình, quy hoạch tuyến tính và ma trận trên nền `tccore`. Đang chuyển từ
+gói `fastlinalg` cũ (`docs/plans/plan-004_linalg-migration.md`); **chưa dùng cho tài liệu thật**.
+
+Hiện có: khai báo đối tượng (`\LPDefineSystem`, `\LPDefineRegion`,
+`\LPDefineObjective`, `\LPDefineMatrix`) và các lệnh chung `\LPSetup`, `\LPVal`,
+`\LPGet`, `\LPPrint`, `\LPClear`, `LPScope`. Chưa có lệnh giải, bảng, hình.
+
+```latex
+\usepackage{fastlinalg}
+\LPDefineSystem{id = S, eq = {2*x + y = 4, x - y = -1}}
+$x$ có hệ số $\LPPrint{from = S.row.1.x}$.
+```
