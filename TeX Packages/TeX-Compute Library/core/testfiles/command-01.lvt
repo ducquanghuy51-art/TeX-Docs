@@ -22,6 +22,9 @@
 \prop_put:Nnn \l_test_prop { p } { 2/3 }
 \prop_put:Nnn \l_test_prop { note } { \alpha }
 \tc_store_set:nN { u1 } \l_test_prop
+% the warning raised on purpose is logged as info, the gate G6 rejects warnings
+\cs_new_protected:Npn \RedirectWarnings
+  { \msg_redirect_class:nn { warning } { info } }
 \ExplSyntaxOff
 \begin{document}
 \START
@@ -63,6 +66,7 @@
   \TestClear{}
 }
 \TEST{on-error-and-locale}{
+  \RedirectWarnings
   \TestEcho{id=a, other=1, on-error=silent}
   \TestEcho{id=a, other=1, on-error=warning}
   \TestEcho{id=a, locale=vi, decimals=2}

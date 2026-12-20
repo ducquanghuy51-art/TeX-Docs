@@ -128,7 +128,8 @@
     \tl_set_eq:NN \l_@@_command_locale_tl \l_tc_locale_tl
     \tl_set_eq:NN \l_@@_command_onerror_tl \l_tc_msg_on_error_tl
     \tl_set:Nn \l_@@_command_name_tl {#1}
-    \tl_set_eq:Nc \l_@@_command_prefix_tl { g_@@_command_#1_prefix_tl }
+    \tl_set_eq:Nc \l_@@_command_prefix_tl
+      { g_@@_command_#1_prefix_tl }
     \bool_set_true:N \l_@@_command_ok_bool
     \@@_command_read:n {#2}
     \@@_command_resolve:
@@ -162,14 +163,17 @@
 \cs_new_protected:Npn \@@_command_resolve:
   {
     \prop_clear:N \l_@@_command_prop
-    \tc_setup_get:nN { \l_@@_command_prefix_tl } \l_@@_command_layer_prop
+    \tc_setup_get:nN { \l_@@_command_prefix_tl }
+      \l_@@_command_layer_prop
     \@@_command_layer:
-    \prop_get:NnNT \l_@@_command_given_prop { preset } \l_@@_command_tl
+    \prop_get:NnNT \l_@@_command_given_prop { preset }
+      \l_@@_command_tl
       {
         \exp_args:NV \tc_setup_preset_get:nNTF \l_@@_command_tl
           \l_@@_command_layer_prop
           { \@@_command_layer: }
-          { \@@_command_fail:nVn { bad-input } \l_@@_command_tl { preset } }
+          { \@@_command_fail:nVn { bad-input } \l_@@_command_tl
+            { preset } }
       }
     \prop_map_inline:Nn \l_@@_command_given_prop
       { \prop_put:Nnn \l_@@_command_prop {##1} {##2} }
@@ -254,7 +258,8 @@
   {
     \int_set:Nn \l_tmpa_int
       {
-        \@@_command_common:ee { \tl_to_str:n {#1} } { \tl_to_str:n {#2} }
+        \@@_command_common:ee { \tl_to_str:n {#1} }
+          { \tl_to_str:n {#2} }
         +
         \@@_command_common:ee
           { \tl_reverse:e { \tl_to_str:n {#1} } }
@@ -305,7 +310,8 @@
   {
     \regex_match:nnTF
       {
-        \A \s* [\+\-]? \d+ (?: [\.\,] \d+ | \s* / \s* [\+\-]? \d+ )? \s* \Z
+        \A \s* [\+\-]? \d+ (?: [\.\,] \d+ | \s* / \s* [\+\-]? \d+ )? \s*
+          \Z
       }
       {#1}
       {
@@ -338,7 +344,8 @@
         \tc_command_new:nnn { #1 Setup }
           { decimals , number , locale , on-error }
           { \@@_command_setup:n {#1} }
-        \tc_command_new:nnn { #1 Get } { from! , into! , on-error , locale }
+        \tc_command_new:nnn { #1 Get }
+          { from! , into! , on-error , locale }
           { \@@_command_get_value: }
         \tc_command_new:nnn { #1 Print }
           { from! , decimals , locale , preset , on-error }
@@ -366,7 +373,8 @@
         \tl_if_empty:NF \l_@@_command_id_tl
           {
             \exp_args:NVV \tc_store_get:nnN
-              \l_@@_command_id_tl \l_@@_command_field_tl \l_@@_command_tl
+              \l_@@_command_id_tl \l_@@_command_field_tl
+                \l_@@_command_tl
             \tl_if_empty:NF \l_@@_command_tl {#1}
           }
       }

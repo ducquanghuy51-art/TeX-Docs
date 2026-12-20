@@ -266,7 +266,7 @@ def fast(library=LIBRARY, packages=None):
     return report.errors
 
 
-WARNING = re.compile(r"^(LaTeX.*Warning|Package \S+ Warning|Class \S+ Warning|Overfull|Underfull|pdfTeX warning)", re.M)
+WARNING = re.compile(r"^(LaTeX.*Warning|Package \S+ Warning|Class \S+ Warning|Overfull|Underfull|pdfTeX warning).*", re.M)
 
 
 def warnings_in(folder):
