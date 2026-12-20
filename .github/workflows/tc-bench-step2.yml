@@ -1,0 +1,54 @@
+name: TeX-Compute bench step 2
+
+# plan-003, bước 2: đo hai thiết kế `rat` và các cách lưu `store`.
+# Mọi phương án đo trên cùng một máy trong một lượt nên so được với nhau;
+# KHÔNG so số tuyệt đối với bench/baseline.json (đo trên máy khác).
+
+on:
+  push:
+    paths:
+      - "TeX Packages/TeX-Compute Library/bench/step2/*"
+      - ".github/workflows/tc-bench-step2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LIBRARY: TeX Packages/TeX-Compute Library
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-latexextra
+            collection-pictures
+            collection-fontsrecommended
+            collection-mathscience
+            l3build
+            vntex
+      - name: Đối chiếu kết quả
+        run: python "$LIBRARY/bench/step2/run.py" check
+      - name: Đo rat và store
+        run: python "$LIBRARY/bench/step2/run.py" rat store
+      # Ghi chú đọc được trên trang tổng quan của lượt chạy.
+      - name: Công bố số đo
+        run: |
+          for file in "$LIBRARY"/bench/step2/results-*.json; do
+            echo "::notice title=$(basename "$file")::$(jq -c . "$file")"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step2-results
+          path: ${{ env.LIBRARY }}/bench/step2/results-*.json
