@@ -106,6 +106,13 @@ theme default (colour)
  mark.size = 3pt (from default)
  layout.label-sep = 2pt (from default)
  layout.sep = 6pt (from default)
+ layout.figure = 7cm (from default)
+ mark.radius = 1.5pt (from default)
+ palette.highlight = highlight (from default)
+ palette.text = ink (from default)
+ palette.title = primary (from default)
+ palette.result = accent (from default)
+ palette.table-header = primary (from default)
  line: draw=tcInk, line width=\TCToken {line.normal}
  axis: draw=tcInk, line width=\TCToken {line.normal},draw=tcAxis, ->
  grid: draw=tcInk, line width=\TCToken {line.normal},draw=tcGrid, line width=\TCToken {line.thin}
@@ -120,6 +127,7 @@ theme default (colour)
  label: text=tcInk, font=\TCToken {font.label},inner sep=\TCToken {layout.label-sep}
  title: text=tcInk, font=\TCToken {font.label},font=\TCToken {font.title}
  area: fill=tcHighlight, fill opacity=0.5
+ background: fill=tcCanvas, draw=none
  table: 
  explain: text=tcInk, font=\TCToken {font.label}
  tree.edge: draw=tcInk, line width=\TCToken {line.normal}

@@ -9,20 +9,20 @@ line: (0,-1) -- (0,4)
 line: (-1,4) -- (4,-1)
 line: (0,-1) -- (0,4)
 strict: (-1,0) -- (4,0)
-label: (4,0) node[anchor=90,text=tcInk]{$x$}
-label: (0,4) node[anchor=360,text=tcInk]{$y$}
-label: (1,0) node[anchor=90,text=tcInk]{$1$}
-label: (2,0) node[anchor=90,text=tcInk]{$2$}
-label: (3,0) node[anchor=90,text=tcInk]{$3$}
-label: (0,1) node[anchor=360,text=tcInk]{$1$}
-label: (0,2) node[anchor=360,text=tcInk]{$2$}
-label: (0,3) node[anchor=360,text=tcInk]{$3$}
+label: (4,0) node[anchor=90]{$x$}
+label: (0,4) node[anchor=360]{$y$}
+label: (1,0) node[anchor=90]{$1$}
+label: (2,0) node[anchor=90]{$2$}
+label: (3,0) node[anchor=90]{$3$}
+label: (0,1) node[anchor=360]{$1$}
+label: (0,2) node[anchor=360]{$2$}
+label: (0,3) node[anchor=360]{$3$}
 point: (0,0) circle[radius=1.5pt]
-label: (0,0) node[anchor=45,text=tcInk]{$O$}
+label: (0,0) node[anchor=45]{$O$}
 point: (3,0) circle[radius=1.5pt]
-label: (3,0) node[anchor=225,text=tcInk]{$A$}
+label: (3,0) node[anchor=225]{$A$}
 point: (0,3) circle[radius=1.5pt]
-label: (0,3) node[anchor=225,text=tcInk]{$B$}
+label: (0,3) node[anchor=225]{$B$}
 ============================================================
 ============================================================
 TEST 2: step-lattice-objective
@@ -31,28 +31,28 @@ area: (-1,-1) -- (4,-1) -- (-1,4) -- cycle
 line: (-1,0) -- (4,0)
 line: (0,-1) -- (0,4)
 line: (-1,4) -- (4,-1)
-label: (4,0) node[anchor=90,text=tcInk]{$x$}
-label: (0,4) node[anchor=360,text=tcInk]{$y$}
-label: (1,0) node[anchor=90,text=tcInk]{$1$}
-label: (2,0) node[anchor=90,text=tcInk]{$2$}
-label: (3,0) node[anchor=90,text=tcInk]{$3$}
-label: (0,1) node[anchor=360,text=tcInk]{$1$}
-label: (0,2) node[anchor=360,text=tcInk]{$2$}
-label: (0,3) node[anchor=360,text=tcInk]{$3$}
+label: (4,0) node[anchor=90]{$x$}
+label: (0,4) node[anchor=360]{$y$}
+label: (1,0) node[anchor=90]{$1$}
+label: (2,0) node[anchor=90]{$2$}
+label: (3,0) node[anchor=90]{$3$}
+label: (0,1) node[anchor=360]{$1$}
+label: (0,2) node[anchor=360]{$2$}
+label: (0,3) node[anchor=360]{$3$}
 area: (0,0) -- (3,0) -- (0,3) -- cycle
 line: (-1,0) -- (4,0)
 line: (0,-1) -- (0,4)
 line: (-1,4) -- (4,-1)
 line: (0,-1) -- (0,4)
 strict: (-1,0) -- (4,0)
-label: (4,0) node[anchor=90,text=tcInk]{$x$}
-label: (0,4) node[anchor=360,text=tcInk]{$y$}
-label: (1,0) node[anchor=90,text=tcInk]{$1$}
-label: (2,0) node[anchor=90,text=tcInk]{$2$}
-label: (3,0) node[anchor=90,text=tcInk]{$3$}
-label: (0,1) node[anchor=360,text=tcInk]{$1$}
-label: (0,2) node[anchor=360,text=tcInk]{$2$}
-label: (0,3) node[anchor=360,text=tcInk]{$3$}
+label: (4,0) node[anchor=90]{$x$}
+label: (0,4) node[anchor=360]{$y$}
+label: (1,0) node[anchor=90]{$1$}
+label: (2,0) node[anchor=90]{$2$}
+label: (3,0) node[anchor=90]{$3$}
+label: (0,1) node[anchor=360]{$1$}
+label: (0,2) node[anchor=360]{$2$}
+label: (0,3) node[anchor=360]{$3$}
 point: (0,1) circle[radius=1.5pt]
 point: (0,2) circle[radius=1.5pt]
 point: (0,3) circle[radius=1.5pt]
@@ -60,11 +60,11 @@ point: (1,1) circle[radius=1.5pt]
 point: (1,2) circle[radius=1.5pt]
 point: (2,1) circle[radius=1.5pt]
 point: (0,0) circle[radius=1.5pt]
-label: (0,0) node[anchor=45,text=tcInk]{$O$}
+label: (0,0) node[anchor=45]{$O$}
 point: (3,0) circle[radius=1.5pt]
-label: (3,0) node[anchor=225,text=tcInk]{$A$}
+label: (3,0) node[anchor=225]{$A$}
 point: (0,3) circle[radius=1.5pt]
-label: (0,3) node[anchor=225,text=tcInk]{$B$}
+label: (0,3) node[anchor=225]{$B$}
 area: (0,0) -- (3,0) -- (0,3) -- cycle
 line: (-1,0) -- (4,0)
 line: (0,-1) -- (0,4)
@@ -73,20 +73,20 @@ line: (0,-1) -- (0,4)
 strict: (-1,0) -- (4,0)
 level: (-1,3.5) -- (4,1)
 level: (-1,0.5) -- (2,-1)
-label: (4,0) node[anchor=90,text=tcInk]{$x$}
-label: (0,4) node[anchor=360,text=tcInk]{$y$}
-label: (1,0) node[anchor=90,text=tcInk]{$1$}
-label: (2,0) node[anchor=90,text=tcInk]{$2$}
-label: (3,0) node[anchor=90,text=tcInk]{$3$}
-label: (0,1) node[anchor=360,text=tcInk]{$1$}
-label: (0,2) node[anchor=360,text=tcInk]{$2$}
-label: (0,3) node[anchor=360,text=tcInk]{$3$}
+label: (4,0) node[anchor=90]{$x$}
+label: (0,4) node[anchor=360]{$y$}
+label: (1,0) node[anchor=90]{$1$}
+label: (2,0) node[anchor=90]{$2$}
+label: (3,0) node[anchor=90]{$3$}
+label: (0,1) node[anchor=360]{$1$}
+label: (0,2) node[anchor=360]{$2$}
+label: (0,3) node[anchor=360]{$3$}
 point: (0,0) circle[radius=1.5pt]
-label: (0,0) node[anchor=45,text=tcInk]{$O$}
+label: (0,0) node[anchor=45]{$O$}
 point: (3,0) circle[radius=1.5pt]
-label: (3,0) node[anchor=225,text=tcInk]{$A$}
+label: (3,0) node[anchor=225]{$A$}
 point: (0,3) circle[radius=1.5pt]
-label: (0,3) node[anchor=225,text=tcInk]{$B$}
+label: (0,3) node[anchor=225]{$B$}
 ============================================================
 ============================================================
 TEST 3: systems
@@ -95,24 +95,24 @@ line: (-2,0) -- (2,0)
 line: (0,-1) -- (0,3)
 line: (1,-1) -- (1,3)
 line: (-2,-1) -- (2,3)
-label: (2,0) node[anchor=90,text=tcInk]{$x$}
-label: (0,3) node[anchor=360,text=tcInk]{$y$}
-label: (-1,0) node[anchor=90,text=tcInk]{$-1$}
-label: (1,0) node[anchor=90,text=tcInk]{$1$}
-label: (0,1) node[anchor=360,text=tcInk]{$1$}
-label: (0,2) node[anchor=360,text=tcInk]{$2$}
+label: (2,0) node[anchor=90]{$x$}
+label: (0,3) node[anchor=360]{$y$}
+label: (-1,0) node[anchor=90]{$-1$}
+label: (1,0) node[anchor=90]{$1$}
+label: (0,1) node[anchor=360]{$1$}
+label: (0,2) node[anchor=360]{$2$}
 point: (1,2) circle[radius=1.5pt]
-label: (1,2) node[anchor=225,text=tcInk]{$\left (1;2\right )$}
+label: (1,2) node[anchor=225]{$\left (1;2\right )$}
 (tctheme-chalkboard-edu.code.tex)
 line: (-2,0) -- (1,0)
 line: (0,-1) -- (0,2)
 line: (-2,-1) -- (1,2)
 line: (-1,-1) -- (1,1)
 line: (-2,1) -- (1,1)
-label: (1,0) node[anchor=90,text=tcInk]{$x$}
-label: (0,2) node[anchor=360,text=tcInk]{$y$}
-label: (-1,0) node[anchor=90,text=tcInk]{$-1$}
-label: (0,1) node[anchor=360,text=tcInk]{$1$}
+label: (1,0) node[anchor=90]{$x$}
+label: (0,2) node[anchor=360]{$y$}
+label: (-1,0) node[anchor=90]{$-1$}
+label: (0,1) node[anchor=360]{$1$}
 ============================================================
 ============================================================
 TEST 4: coordinates

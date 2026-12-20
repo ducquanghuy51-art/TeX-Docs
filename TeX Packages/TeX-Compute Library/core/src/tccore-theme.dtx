@@ -470,7 +470,9 @@
     color.canvas , color.ink , color.primary , color.secondary ,
     color.accent , color.highlight , color.muted , color.axis ,
     color.grid , color.source , line.thin , line.normal , line.thick ,
-    font.label , font.title , mark.size , layout.label-sep , layout.sep
+    font.label , font.title , mark.size , layout.label-sep , layout.sep ,
+    layout.figure , mark.radius , palette.highlight , palette.text , palette.title , palette.result ,
+    palette.table-header
   }
   { \tc_theme_new_token:n {#1} }
 \tc_theme_new_role:nn { line } { }
@@ -487,6 +489,7 @@
 \tc_theme_new_role:nn { label } { text }
 \tc_theme_new_role:nn { title } { text }
 \tc_theme_new_role:nn { area } { }
+\tc_theme_new_role:nn { background } { }
 \tc_theme_new_role:nn { table } { }
 \tc_theme_new_role:nn { explain } { text }
 %</code>

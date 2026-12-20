@@ -134,7 +134,7 @@
   {
     \@@_draw:ne { label }
       {
-        #1 ~ node [ anchor = \fp_eval:n { #2 + 180 } , text = tcInk ]
+        #1 ~ node [ anchor = \fp_eval:n { #2 + 180 } ]
           { \exp_not:n {#3} }
       }
   }
@@ -221,7 +221,8 @@
           {
             \fp_eval:n
               {
-                round ( 7 / max
+                round ( \dim_to_decimal_in_unit:nn
+                  { \tc_theme_token:n { layout.figure } } { 1 cm } / max
                   ( \@@_fp:V \l_@@_xmax_tl -
                     \@@_fp:V \l_@@_xmin_tl ,
                     \@@_fp:V \l_@@_ymax_tl -
@@ -501,6 +502,7 @@
   }
 \cs_new_protected:Npn \@@_inside:n #1
   {
+    \@@_background:
     \use:e
       {
         \exp_not:N \begin { scope }
@@ -515,6 +517,15 @@
     \end { scope }
     \@@_axis_labels:
     #1
+  }
+\cs_new_protected:Npn \@@_background:
+  {
+    \@@_draw:ne { background }
+      {
+        \@@_point_at:nn { \l_@@_xmin_tl } { \l_@@_ymin_tl } ~
+        rectangle ~
+        \@@_point_at:nn { \l_@@_xmax_tl } { \l_@@_ymax_tl }
+      }
   }
 %    \end{macrocode}
 % The area and the lines are clipped; names and numbers are not.

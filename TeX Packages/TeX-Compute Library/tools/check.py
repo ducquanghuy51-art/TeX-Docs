@@ -39,6 +39,7 @@ PRESENTATION = re.compile(
 )
 HARDCODED_STYLE = re.compile(
     r"(?<![A-Za-z])(red|blue|green|black|gray|orange|cyan|magenta|yellow)(?![A-Za-z])"
+    r"|(?<![A-Za-z_])tc[A-Z][a-z]+(?![A-Za-z_])|radius\s*=\s*[\d.]+|[\d.](pt|cm|mm)(?![A-Za-z_])"
     r"|line\s*width\s*=\s*[\d.]+|\\(bfseries|itshape|sffamily|small|footnotesize|large)(?![A-Za-z_:])"
 )
 

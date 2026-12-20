@@ -105,7 +105,8 @@
 \cs_new_protected:Npn \@@_dot:nn #1#2
   {
     \@@_draw:ne { point }
-      { \@@_point_at:nn {#1} {#2} ~ circle [ radius = 1.5pt ]
+      { \@@_point_at:nn {#1} {#2} ~ circle
+          [ radius = \TCToken { mark.radius } ]
         }
   }
 \cs_generate_variant:Nn \@@_dot:nn { VV }

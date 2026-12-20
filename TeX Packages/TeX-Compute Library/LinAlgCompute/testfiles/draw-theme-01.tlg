@@ -1,0 +1,32 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: defaults
+============================================================
+mark.radius=1.5pt
+layout.figure=7cm
+palette.text=ink
+palette.title=primary
+palette.result=accent
+palette.table-header=primary
+palette.highlight=highlight
+============================================================
+============================================================
+TEST 2: probe-tokens
+============================================================
+mark.radius=4pt
+layout.figure=5cm
+palette.text=muted
+palette.title=secondary
+palette.result=primary
+palette.table-header=accent
+palette.highlight=grid
+============================================================
+============================================================
+TEST 3: probe-figure
+============================================================
+background: (-1,-1) rectangle (4,4)
+point: (0,0) circle[radius=4pt]
+point: (3,0) circle[radius=4pt]
+point: (0,3) circle[radius=4pt]
+============================================================

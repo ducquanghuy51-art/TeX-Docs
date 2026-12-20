@@ -82,13 +82,22 @@
   { \str_if_eq:VnTF \l_tc_locale_tl { en } {#2} {#1} }
 \cs_new:Npn \@@_colour_of:n #1
   {
-    \str_case:nnF {#1}
+    tc
+    \text_titlecase_first:n
       {
-        { explain.title }  { tcPrimary }
-        { explain.result } { tcAccent }
-        { table.header }   { tcPrimary }
+        \exp_args:Ne \tc_theme_token:n
+          {
+            palette.
+            \str_case:nnF {#1}
+              {
+                { explain.title }  { title }
+                { explain.result } { result }
+                { table.header }   { table-header }
+                { table.highlight } { highlight }
+              }
+              { text }
+          }
       }
-      { tcInk }
   }
 \cs_new_protected:Npn \@@_define_colour:nnn #1#2#3
   { \definecolor {#1} {#2} {#3} }
@@ -277,7 +286,7 @@
       {
         \tl_set:Ne \l_@@_part_tl
           {
-            \exp_not:n { \colorbox { tcHighlight } }
+            \exp_not:N \colorbox { \@@_colour_of:n { table.highlight } }
               { \exp_not:N \@@_element:nn { table.highlight }
                 { \exp_not:V \l_@@_part_tl } }
           }

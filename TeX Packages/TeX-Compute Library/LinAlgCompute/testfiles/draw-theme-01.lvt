@@ -1,0 +1,44 @@
+% G7 / T9: a theme changes the figures and the explanations, the library does not.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage[draw,explain]{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\cs_new_protected:Npn \LOGGED #1#2 { \iow_log:e { #1 : ~ \tl_to_str:n {#2} } }
+\cs_new_protected:Npn \TOKENS
+  {
+    \clist_map_inline:nn
+      { mark.radius , layout.figure , palette.text , palette.title ,
+        palette.result , palette.table-header , palette.highlight }
+      { \iow_log:e { ##1 = \tc_theme_token:n {##1} } }
+  }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\TCSetRenderer{role=background, code=\LOGGED{background}}
+\TCSetRenderer{role=point, code=\LOGGED{point}}
+\TCDefineTheme{
+  name   = probe,
+  tokens = {
+    mark.radius = 4pt, layout.figure = 5cm, palette.text = muted,
+    palette.title = secondary, palette.result = primary,
+    palette.table-header = accent, palette.highlight = grid,
+  },
+}
+\begin{document}
+\START
+\hsize=200cm
+\TEST{defaults}{ \TOKENS }
+\TEST{probe-tokens}{
+  \TCTheme{name=probe}
+  \TOKENS
+}
+\TEST{probe-figure}{
+  \TCTheme{name=probe}
+  \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
+  \LPSolveRegion{id=R}
+  \LPDrawRegion{id=R}
+}
+\END
