@@ -54,6 +54,7 @@ jobs:
             collection-xetex
             collection-luatex
             l3build
+            vntex
       - name: l3build check (pdftex, xetex, luatex)
         working-directory: TeX Packages/TeX-Compute Packages/${{ matrix.package }}
         run: l3build check -q
