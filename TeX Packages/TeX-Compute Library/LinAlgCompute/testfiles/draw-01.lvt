@@ -43,6 +43,8 @@
 \TCSetRenderer{role=label, code=\LOGGED{label}}
 \begin{document}
 \START
+% the figures of a test share one paragraph: give it room
+\hsize=200cm
 \TEST{region}{
   \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
   \LPSolveRegion{id=R}

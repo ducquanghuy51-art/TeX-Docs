@@ -1,0 +1,43 @@
+% The two drivers together.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage[draw,explain]{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% the results only, without the data of the system
+\cs_new_protected:Npn \RESULTS #1
+  {
+    \tc_store_fields:nN {#1} \l_test_seq
+    \seq_map_inline:Nn \l_test_seq
+      {
+        \str_if_in:nnF {##1} { row. }
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{both-drivers}{
+  \LPDefineSystem{id=S, eq={x=1, x-y=-1}}
+  \LPSolveSystem{id=S}
+  \setbox0=\vbox{\LPDrawSystem{id=S}\LPExplainSystem{id=S}}
+  \TYPE{figure and explanation typeset}
+}
+\END

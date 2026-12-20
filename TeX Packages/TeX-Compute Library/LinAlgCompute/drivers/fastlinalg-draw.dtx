@@ -87,7 +87,7 @@
 % \subsection{Elements}
 %
 %    \begin{macrocode}
-\cs_new_protected:Npn \@@_define_colour:nnn #1#2#3
+\cs_new_protected:Npn \@@_draw_colour:nnn #1#2#3
   { \definecolor {#1} {#2} {#3} }
 %    \end{macrocode}
 % The theme of the key |theme|, or the one in force.
@@ -109,7 +109,7 @@
               \l_tmpa_tl { }
           }
       }
-    \tc_theme_map_colors:N \@@_define_colour:nnn
+    \tc_theme_map_colors:N \@@_draw_colour:nnn
   }
 \cs_new_protected:Npn \@@_draw:nn #1#2
   {
