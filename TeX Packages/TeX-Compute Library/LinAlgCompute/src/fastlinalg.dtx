@@ -19,6 +19,8 @@
 \DocInput{fastlinalg-access.dtx}
 \DocInput{fastlinalg-explain.dtx}
 \DocInput{fastlinalg-explain-system.dtx}
+\DocInput{fastlinalg-draw.dtx}
+\DocInput{fastlinalg-draw-figures.dtx}
 \end{document}
 %</driver>
 % \fi
@@ -34,8 +36,8 @@
 % The package is being moved from the earlier \pkg{fastlinalg}: it can
 % define objects, solve linear systems, compute with matrices, balance
 % chemical equations, and analyse and optimise over regions of the plane,
-% but cannot draw yet. The option |explain| (off by default) loads tables
-% and worked solutions; |draw| is accepted and does nothing for now.
+% typeset. The options |explain| (tables and worked solutions) and |draw|
+% (figures) are off by default.
 %
 % Every command takes one list of |key = value| pairs. The commands
 % \cs{LPSetup}, \cs{LPVal}, \cs{LPGet}, \cs{LPPrint}, \cs{LPClear} and
@@ -56,7 +58,7 @@
 \RequirePackage { tccore }
 \keys_define:nn { fastlinalg }
   {
-    draw    .code:n = { } ,
+    draw    .bool_gset:N = \g_@@_draw_bool ,
     explain .bool_gset:N = \g_@@_explain_bool
   }
 \ProcessKeyOptions [ fastlinalg ]
@@ -72,24 +74,41 @@
 \file_input:n { fastlinalg-solve-region.code.tex }
 \file_input:n { fastlinalg-solve-optimize.code.tex }
 \file_input:n { fastlinalg-access.code.tex }
+\cs_new_protected:Npn \@@_driver_missing:nn #1#2
+  {
+    \clist_map_inline:nn {#2}
+      {
+        \tc_command_new:nnn {##1}
+          { id , brackets , model , step , values , theme , window ,
+            locale , on-error }
+          {
+            \tc_msg_report:nnnn { fastlinalg } { driver-missing }
+              {##1} {#1}
+          }
+      }
+  }
+\bool_if:NTF \g_@@_draw_bool
+  {
+    \file_input:n { fastlinalg-draw.code.tex }
+    \file_input:n { fastlinalg-draw-figures.code.tex }
+  }
+  {
+    \@@_driver_missing:nn { draw }
+      {
+        LPDrawRegion , LPDrawStep , LPDrawLattice , LPDrawObjective ,
+        LPDrawSystem , LPDrawParamLine , LPDrawCoords
+      }
+  }
 \bool_if:NTF \g_@@_explain_bool
   {
     \file_input:n { fastlinalg-explain.code.tex }
     \file_input:n { fastlinalg-explain-system.code.tex }
   }
   {
-    \clist_map_inline:nn
+    \@@_driver_missing:nn { explain }
       {
         LPTableMatrix , LPTableVertices , LPExplainSystem ,
         LPExplainRegion , LPExplainCasio
-      }
-      {
-        \tc_command_new:nnn {#1}
-          { id , brackets , model , locale , on-error }
-          {
-            \tc_msg_report:nnnn { fastlinalg } { driver-missing }
-              {#1} { explain }
-          }
       }
   }
 %</package>

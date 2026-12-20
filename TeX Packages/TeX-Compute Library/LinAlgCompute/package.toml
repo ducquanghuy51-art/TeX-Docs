@@ -151,6 +151,8 @@ status = "experimental"
 keys   = ["id", "region", "objective", "expr", "goal", "domain", "locale", "on-error"]
 
 [drivers]
+draw           = ["msg", "access"]
+draw-figures   = ["msg", "access", "draw"]
 explain        = ["msg", "access"]
 explain-system = ["msg", "access", "explain"]
 
@@ -193,3 +195,57 @@ group  = "N5"
 level  = "basic"
 status = "experimental"
 keys   = ["id", "model", "locale", "on-error"]
+
+[keys.window]
+type = "list"
+meaning = "Khung nhìn: xmin, xmax, ymin, ymax"
+
+[keys.values]
+type = "list"
+meaning = "Các giá trị của tham số"
+
+[keys.step]
+type = "int"
+meaning = "Số bất phương trình đầu được vẽ"
+
+[commands.LPDrawRegion]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "theme", "window", "locale", "on-error"]
+
+[commands.LPDrawStep]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "step", "theme", "window", "locale", "on-error"]
+
+[commands.LPDrawLattice]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "theme", "window", "locale", "on-error"]
+
+[commands.LPDrawObjective]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "theme", "window", "locale", "on-error"]
+
+[commands.LPDrawSystem]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "theme", "window", "locale", "on-error"]
+
+[commands.LPDrawParamLine]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "values", "theme", "window", "locale", "on-error"]
+
+[commands.LPDrawCoords]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]

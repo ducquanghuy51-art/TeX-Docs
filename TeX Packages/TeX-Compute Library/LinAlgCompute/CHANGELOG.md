@@ -9,4 +9,7 @@
 - `\LPSolveReaction`: cân bằng phương trình hóa học.
 - `\LPSolveRegion`, `\LPSolvePoint`, `\LPSolveOptimum`: miền nghiệm, thử điểm, cực trị trên điểm thực hoặc điểm nguyên.
 - Tùy chọn `explain`: `\LPTableMatrix`, `\LPTableVertices`, `\LPExplainSystem`, `\LPExplainRegion`, `\LPExplainCasio`.
+- Tùy chọn `draw`: `\LPDrawRegion`, `\LPDrawStep`, `\LPDrawLattice`, `\LPDrawObjective`, `\LPDrawSystem`, `\LPDrawParamLine`, `\LPDrawCoords`.
+- `\LPSolveOptimum` lưu thêm hàm mục tiêu (`objective.x`, `objective.y`, `objective.const`).
+- tccore: thêm vai trò `curve.strict` (mặc định nét đứt) cho biên không thuộc miền.
 - `\LPSolveSystem` bằng Gauss lưu thêm các bước (`steps`, `step.k.op`, `step.k.matrix`).

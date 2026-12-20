@@ -414,6 +414,9 @@
         }
       { \seq_set_from_clist:NV \l_@@_goals_seq
         \l_@@_goal_tl }
+    \@@_result:nV { objective.x } \l_@@_oa_tl
+    \@@_result:nV { objective.y } \l_@@_ob_tl
+    \@@_result:nV { objective.const } \l_@@_oc_tl
     \@@_shape:
     \seq_map_indexed_inline:Nn \l_@@_vertices_seq
       { \@@_vertex_value:nnn {##1} ##2 }

@@ -59,6 +59,7 @@ jobs:
             hypdoc
             underscore
             makeindex
+            pgf
             csquotes
             vntex
       - run: python "$LIBRARY/tools/check.py" full

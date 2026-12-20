@@ -39,5 +39,6 @@
   \TYPE{--- driver-missing}
   \LPTableMatrix{id=A}
   \LPExplainSystem{id=A}
+  \LPDrawRegion{id=A}
 }
 \END

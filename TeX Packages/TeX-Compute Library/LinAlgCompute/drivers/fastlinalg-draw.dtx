@@ -1,0 +1,535 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Figures}
+%
+% Loaded by the option |draw|, which loads TikZ. A command makes its own
+% |tikzpicture|; inside one, it adds to it with the units of that picture.
+% All commands but |\LPDrawCoords| take
+% \begin{itemize}
+%   \item |theme|: a theme for this figure;
+%   \item |window={xmin,xmax,ymin,ymax}|: the part of the plane shown,
+%     chosen from the data if left out.
+% \end{itemize}
+% Every element has a theme role: |area|, |curve|, |curve.strict|,
+% |curve.secondary|, |axis|, |point| and |label|. |\TCStyle| changes a role,
+% |\TCSetRenderer| replaces it (the code takes the TikZ path as one
+% argument) and the hooks |tc/draw/|\meta{role}|/before| and |after|
+% surround it.
+%
+% \begin{function}{\LPDrawRegion, \LPDrawStep, \LPDrawLattice}
+%   \begin{syntax}
+%     \cs{LPDrawRegion}|{id=}|
+%     \cs{LPDrawStep}|{id=, step=2}|
+%     \cs{LPDrawLattice}|{id=}|
+%   \end{syntax}
+%   A solved region with its boundary lines (dashed if excluded) and vertex
+%   names; the region of its first |step| inequalities; the region with its
+%   points of whole coordinates.
+% \end{function}
+%
+% \begin{function}{\LPDrawObjective}
+%   \begin{syntax}
+%     \cs{LPDrawObjective}|{id=}|
+%   \end{syntax}
+%   The region of the optimum |id|, the level lines at its extreme values and
+%   the points where they are reached.
+% \end{function}
+%
+% \begin{function}{\LPDrawSystem, \LPDrawParamLine}
+%   \begin{syntax}
+%     \cs{LPDrawSystem}|{id=}|
+%     \cs{LPDrawParamLine}|{id=, values={-1, 1, 2}}|
+%   \end{syntax}
+%   The lines of a system in two unknowns and its solution; for a system
+%   with a parameter, the lines at the given values.
+% \end{function}
+%
+% \begin{function}{\LPDrawCoords}
+%   \begin{syntax}
+%     \cs{LPDrawCoords}|{id=}|
+%   \end{syntax}
+%   Inside a |tikzpicture|, defines the coordinate of each vertex of a solved
+%   region, under its name.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Figures}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\RequirePackage { tikz }
+\tc_setup_key:nn { step } { int }
+\seq_new:N \l_@@_lines_seq
+\seq_new:N \l_@@_window_seq
+\tl_new:N \l_@@_path_tl
+\tl_new:N \l_@@_style_tl
+\tl_new:N \l_@@_xmin_tl
+\tl_new:N \l_@@_xmax_tl
+\tl_new:N \l_@@_ymin_tl
+\tl_new:N \l_@@_ymax_tl
+\tl_new:N \l_@@_unit_tl
+\tl_new:N \l_@@_drawn_tl
+\tl_new:N \l_@@_source_tl
+\fp_new:N \l_@@_left_fp
+\fp_new:N \l_@@_right_fp
+\fp_new:N \l_@@_bottom_fp
+\fp_new:N \l_@@_top_fp
+%    \end{macrocode}
+%
+% \subsection{Elements}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_define_colour:nnn #1#2#3
+  { \definecolor {#1} {#2} {#3} }
+%    \end{macrocode}
+% The theme of the key |theme|, or the one in force.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_figure_style:
+  {
+    \tc_theme_use:n { fastlinalg }
+    \tc_command_get:nNT { theme } \l_tmpa_tl
+      {
+        \exp_args:NV \tc_theme_load:n \l_tmpa_tl
+        \exp_args:NV \tc_theme_if_exist:nTF \l_tmpa_tl
+          {
+            \exp_args:NV \tc_theme_set:nn \l_tmpa_tl { fastlinalg }
+            \tc_theme_use:n { fastlinalg }
+          }
+          {
+            \bool_set_false:N \l_@@_ok_bool
+            \exp_args:NnV \tc_msg_report:nnn { unknown-theme }
+              \l_tmpa_tl { }
+          }
+      }
+    \tc_theme_map_colors:N \@@_define_colour:nnn
+  }
+\cs_new_protected:Npn \@@_draw:nn #1#2
+  {
+    \tc_theme_hook:nn {#1} { before }
+    \tc_theme_renderer:nNTF {#1} \l_tmpa_tl
+      { \l_tmpa_tl {#2} }
+      {
+        \tc_theme_role:nN {#1} \l_@@_style_tl
+        \use:e
+          {
+            \exp_not:N \path [ \exp_not:V \l_@@_style_tl ]
+              \exp_not:n {#2} ;
+          }
+      }
+    \tc_theme_hook:nn {#1} { after }
+  }
+\cs_generate_variant:Nn \@@_draw:nn { ne , nV }
+%    \end{macrocode}
+% A label |#3| at the point |#1| on the side given by the angle |#2|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_label:nnn #1#2#3
+  {
+    \@@_draw:ne { label }
+      {
+        #1 ~ node [ anchor = \fp_eval:n { #2 + 180 } , text = tcInk ]
+          { \exp_not:n {#3} }
+      }
+  }
+\cs_generate_variant:Nn \@@_label:nnn { nee , een , ene , eee
+  }
+\cs_new:Npn \@@_fp:n #1 { \exp_after:wN \@@_fp:nn
+  \exp:w \exp_end_continue_f:w #1 }
+\cs_new:Npn \@@_fp:nn #1#2 { \fp_eval:n { round ( #1 / #2 , 4
+  ) } }
+\cs_generate_variant:Nn \@@_fp:n { e , V }
+\cs_new:Npn \@@_point_at:nn #1#2 { ( \@@_fp:e {#1} ,
+  \@@_fp:e {#2} ) }
+%    \end{macrocode}
+%
+% \subsection{The window}
+%
+% Points of interest widen the window; the result has whole bounds, one unit
+% around them.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_window_reset:
+  {
+    \fp_zero:N \l_@@_left_fp
+    \fp_zero:N \l_@@_right_fp
+    \fp_zero:N \l_@@_bottom_fp
+    \fp_zero:N \l_@@_top_fp
+  }
+\cs_new_protected:Npn \@@_window_x:n #1
+  {
+    \fp_set:Nn \l_tmpa_fp { \@@_fp:e {#1} }
+    \fp_compare:nNnT { abs ( \l_tmpa_fp ) } < { 1000 }
+      {
+        \fp_set:Nn \l_@@_left_fp { min (
+          \l_@@_left_fp , \l_tmpa_fp ) }
+        \fp_set:Nn \l_@@_right_fp { max (
+          \l_@@_right_fp , \l_tmpa_fp ) }
+      }
+  }
+\cs_new_protected:Npn \@@_window_y:n #1
+  {
+    \fp_set:Nn \l_tmpa_fp { \@@_fp:e {#1} }
+    \fp_compare:nNnT { abs ( \l_tmpa_fp ) } < { 1000 }
+      {
+        \fp_set:Nn \l_@@_bottom_fp { min (
+          \l_@@_bottom_fp , \l_tmpa_fp ) }
+        \fp_set:Nn \l_@@_top_fp { max ( \l_@@_top_fp
+          , \l_tmpa_fp ) }
+      }
+  }
+%    \end{macrocode}
+% Where each line of |lines| cuts the axes.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_window_line:nnnn #1#2#3#4
+  {
+    \int_compare:nNnF { \@@_sign:n {#1} } = 0
+      { \@@_window_x:n { \@@_neg:n {
+        \@@_div:nn {#3} {#1} } } }
+    \int_compare:nNnF { \@@_sign:n {#2} } = 0
+      { \@@_window_y:n { \@@_neg:n {
+        \@@_div:nn {#3} {#2} } } }
+  }
+\cs_new_protected:Npn \@@_window:
+  {
+    \tc_command_get:nNTF { window } \l_tmpa_tl
+      { \@@_window_given: }
+      {
+        \seq_map_inline:Nn \l_@@_lines_seq {
+          \@@_window_line:nnnn ##1 }
+        \tl_set:Ne \l_@@_xmin_tl
+          { { \fp_to_int:n { floor ( \l_@@_left_fp ) - 1 } } {
+            1 } }
+        \tl_set:Ne \l_@@_xmax_tl
+          { { \fp_to_int:n { ceil ( \l_@@_right_fp ) + 1 } } {
+            1 } }
+        \tl_set:Ne \l_@@_ymin_tl
+          { { \fp_to_int:n { floor ( \l_@@_bottom_fp ) - 1 } }
+            { 1 } }
+        \tl_set:Ne \l_@@_ymax_tl
+          { { \fp_to_int:n { ceil ( \l_@@_top_fp ) + 1 } } { 1
+            } }
+      }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \tl_set:Ne \l_@@_unit_tl
+          {
+            \fp_eval:n
+              {
+                round ( 7 / max
+                  ( \@@_fp:V \l_@@_xmax_tl -
+                    \@@_fp:V \l_@@_xmin_tl ,
+                    \@@_fp:V \l_@@_ymax_tl -
+                      \@@_fp:V \l_@@_ymin_tl ) , 4 )
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_window_given:
+  {
+    \seq_set_from_clist:NV \l_@@_window_seq \l_tmpa_tl
+    \bool_set_true:N \l_tmpa_bool
+    \int_compare:nNnF { \seq_count:N \l_@@_window_seq } = 4
+      { \bool_set_false:N \l_tmpa_bool }
+    \seq_map_inline:Nn \l_@@_window_seq
+      {
+        \regex_match:nnF
+          { \A [\+\-]? \ur{c_@@_number_regex} \Z } {##1}
+          { \bool_set_false:N \l_tmpa_bool }
+      }
+    \bool_if:NT \l_tmpa_bool
+      {
+        \@@_window_bound:nN { 1 } \l_@@_xmin_tl
+        \@@_window_bound:nN { 2 } \l_@@_xmax_tl
+        \@@_window_bound:nN { 3 } \l_@@_ymin_tl
+        \@@_window_bound:nN { 4 } \l_@@_ymax_tl
+        \bool_lazy_and:nnF
+          {
+            \int_compare_p:nNn
+              { \@@_cmp:nn { \l_@@_xmin_tl } {
+                \l_@@_xmax_tl } } < 0
+          }
+          {
+            \int_compare_p:nNn
+              { \@@_cmp:nn { \l_@@_ymin_tl } {
+                \l_@@_ymax_tl } } < 0
+          }
+          { \bool_set_false:N \l_tmpa_bool }
+      }
+    \bool_if:NF \l_tmpa_bool
+      {
+        \bool_set_false:N \l_@@_ok_bool
+        \exp_args:NnV \tc_msg_report:nnn { bad-input } \l_tmpa_tl { list
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_window_bound:nN #1#2
+  {
+    \exp_args:Ne \tc_number_read:nN
+      { \seq_item:Nn \l_@@_window_seq {#1} } #2
+  }
+%    \end{macrocode}
+%
+% \subsection{Lines and areas}
+%
+% The part of the line $ax+by+c=0$ inside the window, drawn with role |#1|:
+% the interval of $x$, or of $y$ for a vertical line, that keeps the point
+% in the window.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_line:nnnn #1#2#3#4
+  {
+    \int_compare:nNnTF { \@@_sign:n {#3} } = 0
+      {
+        \int_compare:nNnF { \@@_sign:n {#2} } = 0
+          { \@@_vertical:ne {#1} { \@@_neg:n {
+            \@@_div:nn {#4} {#2} } } }
+      }
+      { \@@_sloped:nnnn {#1} {#2} {#3} {#4} }
+  }
+\cs_new_protected:Npn \@@_vertical:nn #1#2
+  {
+    \bool_lazy_and:nnT
+      { ! \int_compare_p:nNn { \@@_cmp:nn {#2} {
+        \l_@@_xmin_tl } } < 0 }
+      { ! \int_compare_p:nNn { \@@_cmp:nn {#2} {
+        \l_@@_xmax_tl } } > 0 }
+      {
+        \@@_draw:ne {#1}
+          {
+            \@@_point_at:nn {#2} { \l_@@_ymin_tl } ~
+              -- ~
+            \@@_point_at:nn {#2} { \l_@@_ymax_tl }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_vertical:nn { ne }
+\cs_new_protected:Npn \@@_sloped:nnnn #1#2#3#4
+  {
+    \seq_clear:N \l_@@_slice_seq
+    \@@_limit:ee { { -1 } { 1 } } { \l_@@_xmin_tl }
+    \@@_limit:ee { { 1 } { 1 } } { \@@_neg:n {
+      \l_@@_xmax_tl } }
+    \@@_limit:ee {#2}
+      { \@@_add:nn { \@@_mul:nn {#3} {
+        \l_@@_ymin_tl } } {#4} }
+    \@@_limit:ee { \@@_neg:n {#2} }
+      { \@@_neg:n { \@@_add:nn {
+        \@@_mul:nn {#3} { \l_@@_ymax_tl } } {#4} }
+      }
+    \int_compare:nNnT { \@@_sign:n {#3} } < 0 {
+      \@@_flip_limits: }
+    \@@_project:N \l_@@_slice_seq
+    \bool_if:NF \l_@@_empty_bool
+      {
+        \@@_draw:ne {#1}
+          {
+            \@@_on_line:nnnn { \l_@@_lo_tl } {#2}
+              {#3} {#4} ~ -- ~
+            \@@_on_line:nnnn { \l_@@_hi_tl } {#2}
+              {#3} {#4}
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_limit:nn #1#2
+  {
+    \seq_put_right:Ne \l_@@_slice_seq
+      { {#1} { { 0 } { 1 } } {#2} { 0 } }
+  }
+\cs_generate_variant:Nn \@@_limit:nn { ee }
+%    \end{macrocode}
+% The two conditions on $y$ were multiplied by $b$, so for $b<0$ they are
+% turned around.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_flip_limits:
+  {
+    \seq_pop_right:NN \l_@@_slice_seq \l_tmpa_tl
+    \seq_pop_right:NN \l_@@_slice_seq \l_tmpb_tl
+    \exp_after:wN \@@_flip:nnnn \l_tmpa_tl
+    \exp_after:wN \@@_flip:nnnn \l_tmpb_tl
+  }
+\cs_new_protected:Npn \@@_flip:nnnn #1#2#3#4
+  { \@@_limit:ee { \@@_neg:n {#1} } {
+    \@@_neg:n {#3} } }
+\cs_new:Npn \@@_on_line:nnnn #1#2#3#4
+  {
+    \@@_point_at:nn {#1}
+      { \@@_neg:n { \@@_div:nn {
+        \@@_add:nn { \@@_mul:nn {#2} {#1} } {#4} }
+          {#3} } }
+  }
+\cs_new_protected:Npn \@@_boundary:nnnn #1#2#3#4
+  {
+    \int_compare:nNnTF {#4} = 1
+      { \@@_line:nnnn { curve.strict } {#1} {#2} {#3} }
+      { \@@_line:nnnn { curve } {#1} {#2} {#3} }
+  }
+%    \end{macrocode}
+% The region cut to the window is the region of its rows and the four of
+% the window.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_area_in_window:
+  {
+    \seq_set_eq:NN \l_@@_halfplanes_seq
+      \l_@@_lines_seq
+    \@@_window_row:ee { { { -1 } { 1 } } { { 0 } { 1 } } }
+      { \l_@@_xmin_tl }
+    \@@_window_row:ee { { { 1 } { 1 } } { { 0 } { 1 } } }
+      { \@@_neg:n { \l_@@_xmax_tl } }
+    \@@_window_row:ee { { { 0 } { 1 } } { { -1 } { 1 } } }
+      { \l_@@_ymin_tl }
+    \@@_window_row:ee { { { 0 } { 1 } } { { 1 } { 1 } } }
+      { \@@_neg:n { \l_@@_ymax_tl } }
+    \@@_crossings:
+    \@@_order_vertices:
+    \int_compare:nNnT { \seq_count:N \l_@@_vertices_seq } > 2
+      {
+        \tl_clear:N \l_@@_path_tl
+        \seq_map_inline:Nn \l_@@_vertices_seq
+          { \tl_put_right:Ne \l_@@_path_tl {
+            \@@_corner:nn ##1 } }
+        \tl_put_right:Nn \l_@@_path_tl { cycle }
+        \@@_draw:nV { area } \l_@@_path_tl
+      }
+  }
+\cs_new_protected:Npn \@@_window_row:nn #1#2
+  { \seq_put_right:Ne \l_@@_halfplanes_seq { #1 {#2} { 0 } } }
+\cs_generate_variant:Nn \@@_window_row:nn { ee }
+\cs_new:Npn \@@_corner:nn #1#2 { \@@_point_at:nn
+  {#1} {#2} ~ -- ~ }
+%    \end{macrocode}
+%
+% \subsection{Axes}
+%
+% Numbers every |step| units, at most about ten on an axis.
+%    \begin{macrocode}
+\int_new:N \l_@@_tick_int
+\cs_new_protected:Npn \@@_axes:
+  {
+    \@@_draw:ne { axis }
+      {
+        \@@_point_at:nn { \l_@@_xmin_tl } { { 0 } {
+          1 } } ~ -- ~
+        \@@_point_at:nn { \l_@@_xmax_tl } { { 0 } {
+          1 } }
+      }
+    \@@_draw:ne { axis }
+      {
+        \@@_point_at:nn { { 0 } { 1 } } {
+          \l_@@_ymin_tl } ~ -- ~
+        \@@_point_at:nn { { 0 } { 1 } } {
+          \l_@@_ymax_tl }
+      }
+  }
+%    \end{macrocode}
+% Names and numbers come after the clip, so that none is cut.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_axis_labels:
+  {
+    \@@_label:een { \@@_point_at:nn {
+      \l_@@_xmax_tl } { { 0 } { 1 } } }
+      { -90 } { $ x $ }
+    \@@_label:een { \@@_point_at:nn { { 0 } { 1 } }
+      { \l_@@_ymax_tl } }
+      { 180 } { $ y $ }
+    \int_set:Nn \l_@@_tick_int
+      {
+        \fp_to_int:n
+          {
+            ceil ( max
+              ( \@@_fp:V \l_@@_xmax_tl -
+                \@@_fp:V \l_@@_xmin_tl ,
+                \@@_fp:V \l_@@_ymax_tl -
+                  \@@_fp:V \l_@@_ymin_tl ) / 10 )
+          }
+      }
+    \@@_ticks:NNn \l_@@_xmin_tl
+      \l_@@_xmax_tl { x }
+    \@@_ticks:NNn \l_@@_ymin_tl
+      \l_@@_ymax_tl { y }
+  }
+\cs_new_protected:Npn \@@_ticks:NNn #1#2#3
+  {
+    \int_step_inline:nnnn
+      {
+        \l_@@_tick_int *
+        \fp_to_int:n { ceil ( ( \@@_fp:V #1 + 1 ) /
+          \l_@@_tick_int ) }
+      }
+      { \l_@@_tick_int }
+      { \fp_to_int:n { floor ( \@@_fp:V #2 ) - 1 } }
+      {
+        \int_compare:nNnF {##1} = 0
+          {
+            \str_if_eq:nnTF {#3} { x }
+              { \@@_label:nnn { (##1,0) } { -90 } { $ ##1 $ }
+                }
+              { \@@_label:nnn { (0,##1) } { 180 } { $ ##1 $ }
+                }
+          }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The picture}
+%
+% Runs |#1| between |tikzpicture| and a clip to the window; inside a picture
+% of the user, only the clip.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_picture:n #1
+  {
+    \@@_window:
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \str_if_eq:eeTF { \use:c { @currenvir } } { tikzpicture }
+          { \@@_inside:n {#1} }
+          {
+            \use:e
+              {
+                \exp_not:N \begin { tikzpicture }
+                  [ x = \l_@@_unit_tl cm , y =
+                    \l_@@_unit_tl cm ]
+                \exp_not:n { \@@_inside:n {#1} }
+                \exp_not:N \end { tikzpicture }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_inside:n #1
+  {
+    \use:e
+      {
+        \exp_not:N \begin { scope }
+        \exp_not:N \clip
+          \@@_point_at:nn { \l_@@_xmin_tl } {
+            \l_@@_ymin_tl } ~
+          rectangle ~
+          \@@_point_at:nn { \l_@@_xmax_tl } {
+            \l_@@_ymax_tl } ;
+      }
+    \@@_clipped:
+    \end { scope }
+    \@@_axis_labels:
+    #1
+  }
+%    \end{macrocode}
+% The area and the lines are clipped; names and numbers are not.
+%    \begin{macrocode}
+\bool_new:N \l_@@_area_bool
+\cs_new_protected:Npn \@@_clipped:
+  {
+    \bool_if:NT \l_@@_area_bool {
+      \@@_area_in_window: }
+    \@@_axes:
+    \seq_map_inline:Nn \l_@@_lines_seq {
+      \@@_boundary:nnnn ##1 }
+    \l_@@_drawn_tl
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

@@ -1,0 +1,90 @@
+% Figures.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage[draw]{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% the results only, without the data of the system
+\cs_new_protected:Npn \RESULTS #1
+  {
+    \tc_store_fields:nN {#1} \l_test_seq
+    \seq_map_inline:Nn \l_test_seq
+      {
+        \str_if_in:nnF {##1} { row. }
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\ExplSyntaxOn
+\cs_new_protected:Npn \LOGGED #1#2 { \iow_log:e { #1 : ~ \tl_to_str:n {#2} } }
+\ExplSyntaxOff
+\TCSetRenderer{role=area, code=\LOGGED{area}}
+\TCSetRenderer{role=line, code=\LOGGED{line}}
+\TCSetRenderer{role=curve.strict, code=\LOGGED{strict}}
+\TCSetRenderer{role=curve.secondary, code=\LOGGED{level}}
+\TCSetRenderer{role=point, code=\LOGGED{point}}
+\TCSetRenderer{role=label, code=\LOGGED{label}}
+\begin{document}
+\START
+\TEST{region}{
+  \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
+  \LPSolveRegion{id=R}
+  \LPDrawRegion{id=R}
+}
+\TEST{step-lattice-objective}{
+  \LPDrawStep{id=R, step=1, window={-1,4,-1,4}}
+  \LPDrawLattice{id=R}
+  \LPSolveOptimum{id=Q, region=R, expr=x+2y}
+  \LPDrawObjective{id=Q}
+}
+\TEST{systems}{
+  \LPDefineSystem{id=S, eq={x=1, x-y=-1}}
+  \LPSolveSystem{id=S}
+  \LPDrawSystem{id=S}
+  \LPDefineSystem{id=P, eq={m x + y = 1, x - y = 0}, param=m}
+  \LPDrawParamLine{id=P, values={-1,0}, theme=chalkboard-edu}
+}
+\TEST{coordinates}{
+  \begin{tikzpicture}
+    \LPDrawCoords{id=R}
+    \typeout{B: \ifcsname pgf@sh@ns@B\endcsname defined\else missing\fi}
+  \end{tikzpicture}
+}
+\TEST{errors-draw-nothing}{
+  \LPSetup{on-error=warning}
+  \LPDefineRegion{id=U, ineq={x>=0}}
+  \TYPE{--- not-solved}
+  \LPDrawRegion{id=U}
+  \LPSolveRegion{id=U}
+  \TYPE{--- region-unbounded}
+  \LPDrawLattice{id=U}
+  \LPDefineSystem{id=T, eq={x+y+z=1}}
+  \LPSolveSystem{id=T}
+  \TYPE{--- not-plane}
+  \LPDrawSystem{id=T}
+  \TYPE{--- bad values}
+  \LPDrawRegion{id=R, window={1,0,0,1}}
+  \LPDrawRegion{id=R, window={a,1}}
+  \LPDrawRegion{id=R, theme=nothing}
+  \LPDrawStep{id=R, step=9}
+  \LPDrawParamLine{id=P, values={a}}
+  \LPDrawObjective{id=R}
+}
+\END

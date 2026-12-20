@@ -10,7 +10,9 @@ Hiện có: khai báo đối tượng (`\LPDefineSystem`, `\LPDefineRegion`,
 hóa học: `\LPSolveReaction`. Miền nghiệm: `\LPSolveRegion`, `\LPSolvePoint`; cực trị:
 `\LPSolveOptimum`; bảng và lời
 giải (tùy chọn `explain`): `\LPTableMatrix`, `\LPTableVertices`,
-`\LPExplainSystem`, `\LPExplainRegion`, `\LPExplainCasio`. Chưa có hình vẽ.
+`\LPExplainSystem`, `\LPExplainRegion`, `\LPExplainCasio`. Hình TikZ (tùy chọn `draw`):
+`\LPDrawRegion`, `\LPDrawStep`, `\LPDrawLattice`, `\LPDrawObjective`,
+`\LPDrawSystem`, `\LPDrawParamLine`, `\LPDrawCoords`.
 
 ```latex
 \usepackage{fastlinalg}

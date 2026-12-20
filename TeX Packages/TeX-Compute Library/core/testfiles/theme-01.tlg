@@ -112,6 +112,7 @@ theme default (colour)
  curve: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
  curve.primary: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
  curve.secondary: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick},draw=tcSecondary
+ curve.strict: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick},dashed
  edge: draw=tcInk, line width=\TCToken {line.normal}
  point: fill=tcInk, mark=*, mark size=\TCToken {mark.size}
  vertex: fill=tcInk, mark=*, mark size=\TCToken {mark.size},circle, draw=tcInk, fill=tcCanvas
