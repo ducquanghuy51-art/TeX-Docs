@@ -522,9 +522,11 @@
   {
     \@@_draw:ne { background }
       {
-        \@@_point_at:nn { \l_@@_xmin_tl } { \l_@@_ymin_tl } ~
+        \@@_point_at:nn
+          { \l_@@_xmin_tl } { \l_@@_ymin_tl } ~
         rectangle ~
-        \@@_point_at:nn { \l_@@_xmax_tl } { \l_@@_ymax_tl }
+        \@@_point_at:nn
+          { \l_@@_xmax_tl } { \l_@@_ymax_tl }
       }
   }
 %    \end{macrocode}

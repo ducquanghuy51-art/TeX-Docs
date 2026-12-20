@@ -286,7 +286,8 @@
       {
         \tl_set:Ne \l_@@_part_tl
           {
-            \exp_not:N \colorbox { \@@_colour_of:n { table.highlight } }
+            \exp_not:N \colorbox
+              { \@@_colour_of:n { table.highlight } }
               { \exp_not:N \@@_element:nn { table.highlight }
                 { \exp_not:V \l_@@_part_tl } }
           }
