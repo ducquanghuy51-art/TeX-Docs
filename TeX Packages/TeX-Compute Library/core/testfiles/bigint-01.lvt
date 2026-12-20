@@ -1,0 +1,38 @@
+% Big integers: signs, carries, products, division.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_new:N \l_test_q_tl
+\tl_new:N \l_test_r_tl
+\cs_new_protected:Npn \Show #1 { \iow_log:e {#1} }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST { add-sub-mul }
+  {
+    \Show { \tc_bigint_add:nn { 999999999999 } { 1 } }
+    \Show { \tc_bigint_sub:nn { 1 } { 1000000000000 } }
+    \Show { \tc_bigint_mul:nn { -123456789012 } { 987654321098 } }
+    \Show { \tc_bigint_mul:nn { 0 } { -5 } }
+  }
+\TEST { division-and-gcd }
+  {
+    \Show { \tc_bigint_udiv:nn { 1000000000000 } { 7 } }
+    \Show { \tc_bigint_umod:nn { 1000000000000 } { 7 } }
+    \Show { \tc_bigint_gcd:nn { 123456789000000 } { -9000000 } }
+    \tc_bigint_divmod:nnNN { -17 } { 5 } \l_test_q_tl \l_test_r_tl
+    \Show { \l_test_q_tl ; \l_test_r_tl }
+  }
+\TEST { sign-abs-neg-cmp }
+  {
+    \Show { \tc_bigint_norm:n { -000 } ; \tc_bigint_sign:n { -12 } }
+    \Show { \tc_bigint_abs:n { -12 } ; \tc_bigint_neg:n { -12 } }
+    \Show { \tc_bigint_cmp:nn { -10000000000 } { 3 } }
+  }
+\ExplSyntaxOff
+\END

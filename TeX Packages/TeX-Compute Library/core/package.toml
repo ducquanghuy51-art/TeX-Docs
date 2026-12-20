@@ -3,4 +3,6 @@ prefixes = ["TC"]
 
 [modules]            # tên = các module được phép phụ thuộc
 msg   = []
-store = ["msg"]
+store  = ["msg"]
+bigint = []
+rat    = ["msg", "bigint"]

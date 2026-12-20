@@ -97,7 +97,8 @@
 %
 %    \begin{macrocode}
 \cs_new:Npn \tc_store_item:nn #1#2
-  { \cs_if_exist:cT { g_@@_obj_#1.#2 } { \exp_not:v { g_@@_obj_#1.#2 } } }
+  { \cs_if_exist:cT { g_@@_obj_#1.#2 }
+    { \exp_not:v { g_@@_obj_#1.#2 } } }
 \prg_new_conditional:Npnn \tc_store_if_exist:n #1 { p , T , F , TF }
   {
     \cs_if_exist:cTF { g_@@_fields_#1_seq }
