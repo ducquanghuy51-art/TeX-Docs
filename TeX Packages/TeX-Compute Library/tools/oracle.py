@@ -5,6 +5,7 @@ Mỗi gói có giải toán đặt `tools/oracles/<name>.py` với:
 
     OPTIONS = ""                 # tùy chọn gói
     def cases(rng, count):       # trả list (mã TeX mở rộng được, chuỗi mong đợi)
+                                 # hoặc (lệnh chạy trước, mã, chuỗi mong đợi)
 
 Ghi kết quả bằng \\iow_term, mỗi ca một dòng, rồi so từng ký tự.
 """
@@ -24,14 +25,16 @@ SEED, COUNT = 20261219, 200
 
 def compare(cases, preamble="", env=None):
     """Trả danh sách (mã, mong đợi, nhận được) cho các ca sai."""
-    body = "".join(f"\\iow_term:x {{ ORACLE~{i}~=~{code} }}\n" for i, (code, _) in enumerate(cases))
+    cases = [case if len(case) == 3 else ("", *case) for case in cases]
+    body = "".join(f"{setup}\n\\iow_term:x {{ ORACLE~{i}~=~{code} }}\n"
+                   for i, (setup, code, _) in enumerate(cases))
     source = ("\\documentclass{article}\n" + preamble + "\n\\begin{document}\n"
               "\\ExplSyntaxOn\n" + body + "\\ExplSyntaxOff\nx\n\\end{document}\n")
     with tempfile.TemporaryDirectory() as tmp:
         # max_print_line lớn để log không ngắt dòng giữa một kết quả.
         log = compile_tex(Path(tmp), source, env or tex_env(max_print_line="10000"))
     found = dict(re.findall(r"^ORACLE (\d+) = (.*)$", log, re.M))
-    return [(code, want, found.get(str(i))) for i, (code, want) in enumerate(cases)
+    return [(setup + code, want, found.get(str(i))) for i, (setup, code, want) in enumerate(cases)
             if found.get(str(i)) != want]
 
 

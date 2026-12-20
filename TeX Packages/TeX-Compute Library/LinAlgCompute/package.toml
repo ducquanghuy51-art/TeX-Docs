@@ -5,6 +5,8 @@ prefixes = ["LP"]
 msg   = []
 parse = ["msg"]
 store = ["msg", "parse"]
+solve-system = ["msg", "store"]
+solve-param  = ["msg", "solve-system"]
 
 [keys.eq]
 type = "list"
@@ -53,3 +55,14 @@ group  = "N2"
 level  = "basic"
 status = "experimental"
 keys   = ["id", "entries", "locale", "on-error"]
+
+[keys.method]
+type = "choice"
+choices = ["gauss", "cramer", "inverse"]
+meaning = "Phương pháp giải hệ"
+
+[commands.LPSolveSystem]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "method", "locale", "on-error"]

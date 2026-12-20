@@ -1,6 +1,6 @@
 # Plan 004: Chuyển `LinAlgCompute` sang `TeX-Compute Library` (bước 4 của plan-003)
 
-> Ngày: 2026-12-20. Trạng thái: **đã duyệt**; đợt 4a đã viết.
+> Ngày: 2026-12-20. Trạng thái: **đã duyệt**; đợt 4a, 4b đã viết.
 
 ## 1. Gói cũ
 

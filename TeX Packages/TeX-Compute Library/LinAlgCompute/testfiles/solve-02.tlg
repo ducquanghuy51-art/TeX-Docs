@@ -1,0 +1,140 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: rational-cases
+============================================================
+Q.type=system
+Q.vars=x,y
+Q.param=m
+Q.rows=2
+Q.status=parametric
+Q.det.0={-1}{1}
+Q.det.1={0}{1}
+Q.det.2={1}{1}
+Q.det.x.0={-2}{1}
+Q.det.x.1={1}{1}
+Q.det.x.2={1}{1}
+Q.det.y.0={-1}{1}
+Q.det.y.1={1}{1}
+Q.det.y.2={0}{1}
+Q.generic.status=unique
+Q.case.1.value={-1}{1}
+Q.case.1.status=none
+Q.case.1.rank=1
+Q.case.1.rank.augmented=2
+Q.case.2.value={1}{1}
+Q.case.2.status=infinite
+Q.case.2.rank=1
+Q.case.2.rank.augmented=1
+Q.cases=2
+============================================================
+============================================================
+TEST 2: irrational-cases
+============================================================
+I.type=system
+I.vars=x,y
+I.param=m
+I.rows=2
+I.status=parametric
+I.det.0={-2}{1}
+I.det.1={0}{1}
+I.det.2={1}{1}
+I.det.x.0={-2}{1}
+I.det.x.1={1}{1}
+I.det.x.2={0}{1}
+I.det.y.0={-1}{1}
+I.det.y.1={1}{1}
+I.det.y.2={0}{1}
+I.generic.status=unique
+I.case.1.value={0}{1}
+I.case.1.root={-1}{1}{2}
+I.case.1.status=none
+I.case.1.rank=1
+I.case.1.rank.augmented=2
+I.case.2.value={0}{1}
+I.case.2.root={1}{1}{2}
+I.case.2.status=none
+I.case.2.rank=1
+I.case.2.rank.augmented=2
+I.cases=2
+============================================================
+============================================================
+TEST 3: determinant-always-zero
+============================================================
+S.type=system
+S.vars=x,y
+S.param=m
+S.rows=2
+S.status=parametric
+S.det.0={0}{1}
+S.det.1={0}{1}
+S.det.2={0}{1}
+S.det.x.0={0}{1}
+S.det.x.1={0}{1}
+S.det.x.2={0}{1}
+S.det.y.0={2}{1}
+S.det.y.1={0}{1}
+S.det.y.2={-1}{1}
+S.generic.status=none
+S.case.1.value={0}{1}
+S.case.1.root={-1}{1}{2}
+S.case.1.status=infinite
+S.case.1.rank=1
+S.case.1.rank.augmented=1
+S.case.2.value={0}{1}
+S.case.2.root={1}{1}{2}
+S.case.2.status=infinite
+S.case.2.rank=1
+S.case.2.rank.augmented=1
+S.cases=2
+Z.type=system
+Z.vars=x,y
+Z.param=m
+Z.rows=2
+Z.status=parametric
+Z.det.0={0}{1}
+Z.det.1={0}{1}
+Z.det.2={0}{1}
+Z.det.x.0={0}{1}
+Z.det.x.1={0}{1}
+Z.det.x.2={0}{1}
+Z.det.y.0={0}{1}
+Z.det.y.1={0}{1}
+Z.det.y.2={0}{1}
+Z.generic.status=infinite
+Z.cases=0
+============================================================
+============================================================
+TEST 4: no-special-value
+============================================================
+N.type=system
+N.vars=x,y
+N.param=m
+N.rows=2
+N.status=parametric
+N.det.0={-2}{1}
+N.det.1={0}{1}
+N.det.2={0}{1}
+N.det.x.0={-1}{1}
+N.det.x.1={-1}{1}
+N.det.x.2={0}{1}
+N.det.y.0={1}{1}
+N.det.y.1={-1}{1}
+N.det.y.2={0}{1}
+N.generic.status=unique
+N.cases=0
+============================================================
+============================================================
+TEST 5: errors
+============================================================
+--- param-size
+Package fastlinalg Info: 'T': only two equations in two variables can have a parameter.
+--- method-not-applicable
+Package fastlinalg Info: Method 'gauss' cannot be used here: it needs a square system with one solution and no parameter.
+--- limit-exceeded
+Package tccore Info: '4877015700/1' is too large for an exact square root.
+L.type=system
+L.vars=x,y
+L.param=m
+L.rows=2
+============================================================

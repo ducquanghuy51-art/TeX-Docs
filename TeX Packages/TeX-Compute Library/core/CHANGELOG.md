@@ -15,3 +15,4 @@
 - Module `parse`: đọc số nguyên, danh sách, `tên=giá trị`, điểm, `id.trường`; thông báo `duplicate-key`.
 - Thông báo `limit-exceeded`, `not-exact`; `bad-input` dùng chung cho mọi loại giá trị.
 - `\tc_msg_new:nnnn`, `\tc_msg_report:nnnn` cho thông báo của gói dùng lõi.
+- Thông báo `bad-input` không còn để trống phần "Cần ..." với khóa của gói khác.

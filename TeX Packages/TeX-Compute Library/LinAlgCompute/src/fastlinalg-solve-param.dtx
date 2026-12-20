@@ -1,0 +1,498 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Systems with a parameter}
+%
+% \cs{LPSolveSystem} discusses a system of two equations in two variables
+% whose coefficients and right-hand sides depend linearly on the parameter
+% $m$ (or the letter given by |param|). With the determinants $D$, $D_x$
+% and $D_y$, the fields are:
+% \begin{itemize}
+%   \item |status| is |parametric|;
+%   \item |det.|$k$, |det.x.|$k$, |det.y.|$k$: the coefficient of $m^k$ in
+%     $D$, $D_x$, $D_y$, for $k=0,1,2$ ($x$, $y$ stand for the two
+%     variables);
+%   \item |generic.status|: the kind of solution set for every other $m$;
+%   \item |cases|: the number of special values of $m$, in increasing
+%     order; for the $k$-th, |case.|$k$|.value|, |.status|, |.rank| and
+%     |.rank.augmented|. An irrational value is |value| plus the square
+%     root in |case.|$k$|.root|, a triple $\{p\}\{q\}\{r\}$ for
+%     $(p/q)\sqrt r$.
+% \end{itemize}
+% A square root of a discriminant with more than nine digits raises
+% |limit-exceeded|.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Systems with a parameter}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\tl_new:N \l_@@_poly_d_tl
+\tl_new:N \l_@@_poly_x_tl
+\tl_new:N \l_@@_poly_y_tl
+\tl_new:N \l_@@_disc_tl
+\tl_new:N \l_@@_root_tl
+\tl_new:N \l_@@_mid_tl
+\tl_new:N \l_@@_value_a_tl
+\tl_new:N \l_@@_value_b_tl
+\tl_new:N \l_@@_a_i_tl
+\tl_new:N \l_@@_b_i_tl
+\tl_new:N \l_@@_c_i_tl
+\tl_new:N \l_@@_a_ii_tl
+\tl_new:N \l_@@_b_ii_tl
+\tl_new:N \l_@@_c_ii_tl
+\seq_new:N \l_@@_roots_seq
+\prop_new:N \l_@@_seen_prop
+\str_new:N \l_@@_generic_str
+\int_new:N \l_@@_generic_int
+\int_new:N \l_@@_case_int
+\int_new:N \l_@@_sample_int
+%    \end{macrocode}
+%
+% \subsection{Polynomials}
+%
+% An entry is $\{k_0\}\{k_1\}$ for $k_0+k_1m$; a determinant is
+% $\{c_0\}\{c_1\}\{c_2\}$.
+%    \begin{macrocode}
+\cs_new:Npn \@@_poly_times:nn #1#2 {
+  \@@_poly_times:nnnn #1 #2 }
+\cs_new:Npn \@@_poly_times:nnnn #1#2#3#4
+  {
+    { \tc_rat_mul:nn {#1} {#3} }
+    {
+      \exp_args:Nee \tc_rat_add:nn
+        { \tc_rat_mul:nn {#1} {#4} } { \tc_rat_mul:nn {#2} {#3} }
+    }
+    { \tc_rat_mul:nn {#2} {#4} }
+  }
+\cs_new:Npn \@@_poly_minus:nn #1#2 {
+  \@@_poly_minus:nnnnnn #1 #2 }
+\cs_new:Npn \@@_poly_minus:nnnnnn #1#2#3#4#5#6
+  {
+    { \tc_rat_sub:nn {#1} {#4} }
+    { \tc_rat_sub:nn {#2} {#5} }
+    { \tc_rat_sub:nn {#3} {#6} }
+  }
+%    \end{macrocode}
+% $ab - cd$ for four entries.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_poly_det:NNNNN #1#2#3#4#5
+  {
+    \tl_set:Ne \l_@@_value_a_tl
+      { \exp_args:NVV \@@_poly_times:nn #1 #2 }
+    \tl_set:Ne \l_@@_value_b_tl
+      { \exp_args:NVV \@@_poly_times:nn #3 #4 }
+    \tl_set:Ne #5
+      {
+        \exp_args:NVV \@@_poly_minus:nn
+          \l_@@_value_a_tl \l_@@_value_b_tl
+      }
+  }
+%    \end{macrocode}
+% The six entries of $a_i x + b_i y = c_i$; a row of the object holds
+% $-c_i$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_entry:nnN #1#2#3
+  {
+    \prop_get:NnN \l_@@_result_prop { row.#1.#2 }
+      \l_@@_cell_tl
+    \prop_get:NnN \l_@@_result_prop { row.#1.#2.param }
+      \l_@@_other_tl
+    \tl_set:Ne #3
+      {
+        { \exp_not:V \l_@@_cell_tl } { \exp_not:V
+          \l_@@_other_tl }
+      }
+  }
+\cs_generate_variant:Nn \@@_entry:nnN { neN }
+\cs_new:Npn \@@_negate:nn #1#2
+  {
+    { \exp_args:NV \tc_rat_sub:nn \c_@@_zero_tl {#1} }
+    { \exp_args:NV \tc_rat_sub:nn \c_@@_zero_tl {#2} }
+  }
+\cs_new_protected:Npn \@@_entries:
+  {
+    \@@_entry:neN { 1 } { \seq_item:Nn
+      \l_@@_names_seq { 1 } } \l_@@_a_i_tl
+    \@@_entry:neN { 2 } { \seq_item:Nn
+      \l_@@_names_seq { 1 } } \l_@@_a_ii_tl
+    \@@_entry:neN { 1 } { \seq_item:Nn
+      \l_@@_names_seq { 2 } } \l_@@_b_i_tl
+    \@@_entry:neN { 2 } { \seq_item:Nn
+      \l_@@_names_seq { 2 } } \l_@@_b_ii_tl
+    \@@_entry:nnN { 1 } { const } \l_@@_c_i_tl
+    \@@_entry:nnN { 2 } { const } \l_@@_c_ii_tl
+    \tl_set:Ne \l_@@_c_i_tl { \exp_after:wN
+      \@@_negate:nn \l_@@_c_i_tl }
+    \tl_set:Ne \l_@@_c_ii_tl { \exp_after:wN
+      \@@_negate:nn \l_@@_c_ii_tl }
+  }
+%    \end{macrocode}
+%
+% \subsection{Candidate values}
+%
+% A root is $\{u\}\{s\}\{P\}$: the value $u+s$, where $s$ is empty or a
+% surd, and the polynomial it solves. Too large a discriminant stops the
+% command.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_roots:N #1
+  { \exp_after:wN \@@_roots_of:nnnN #1 #1 }
+\cs_new_protected:Npn \@@_roots_of:nnnN #1#2#3#4
+  {
+    \str_if_eq:nnTF {#3} { { 0 } { 1 } }
+      {
+        \str_if_eq:nnF {#2} { { 0 } { 1 } }
+          {
+            \tl_set:Ne \l_@@_mid_tl
+              {
+                \exp_args:Ne \tc_rat_div:nn
+                  { \exp_args:NV \tc_rat_sub:nn \c_@@_zero_tl
+                    {#1} } {#2}
+              }
+            \@@_add_root:VnV
+              \l_@@_mid_tl { } #4
+          }
+      }
+      { \@@_roots_square:nnnN {#1} {#2} {#3} #4 }
+  }
+\cs_new_protected:Npn \@@_roots_square:nnnN #1#2#3#4
+  {
+    \tl_set:Ne \l_@@_disc_tl
+      {
+        \exp_args:Nee \tc_rat_sub:nn
+          { \tc_rat_mul:nn {#2} {#2} }
+          {
+            \exp_args:Nne \tc_rat_mul:nn { { 4 } { 1 } }
+              { \tc_rat_mul:nn {#1} {#3} }
+          }
+      }
+    \int_compare:nNnF
+      { \exp_args:NV \tc_rat_cmp:nn \l_@@_disc_tl { { 0 } { 1
+        } } } < 0
+      {
+        \exp_after:wN \@@_check_size:nn
+          \l_@@_disc_tl
+        \bool_if:NT \l_@@_ok_bool {
+          \@@_roots_both:nnN {#2} {#3} #4 }
+      }
+  }
+\cs_new_protected:Npn \@@_check_size:nn #1#2
+  {
+    \int_compare:nNnT { \str_count:n { #1 #2 } } > 9
+      {
+        \bool_set_false:N \l_@@_ok_bool
+        \tc_msg_report:nnn { limit-exceeded } { #1 / #2 } { }
+      }
+  }
+%    \end{macrocode}
+% The roots are $-c_1/2c_2 \pm \sqrt{\Delta}/|2c_2|$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_roots_both:nnN #1#2#3
+  {
+    \tl_set:Ne \l_@@_value_a_tl { \tc_rat_mul:nn { { 2 } { 1 }
+      } {#2} }
+    \tl_set:Ne \l_@@_mid_tl
+      {
+        \exp_args:NeV \tc_rat_div:nn
+          { \exp_args:NV \tc_rat_sub:nn \c_@@_zero_tl {#1} }
+          \l_@@_value_a_tl
+      }
+    \tl_set:Ne \l_@@_root_tl { \exp_args:NV \tc_surd_sqrt:n
+      \l_@@_disc_tl }
+    \exp_after:wN \@@_root_scale:nnn \l_@@_root_tl
+    \int_compare:nNnTF { \exp_after:wN \use_iii:nnn
+      \l_@@_root_tl } = 1
+      { \@@_roots_rational:N #3 }
+      { \@@_roots_surd:N #3 }
+  }
+% divides the square root by $|2c_2|$
+\cs_new_protected:Npn \@@_root_scale:nnn #1#2#3
+  {
+    \tl_set:Ne \l_@@_value_b_tl
+      { \exp_args:NnV \tc_rat_div:nn { {#1} {#2} }
+        \l_@@_value_a_tl }
+    \tl_set:Ne \l_@@_root_tl
+      { \exp_after:wN \@@_surd_abs:nnn
+        \l_@@_value_b_tl {#3} }
+  }
+\cs_new:Npn \@@_surd_abs:nnn #1#2#3
+  { { \tc_bigint_abs:n {#1} } {#2} {#3} }
+\cs_new:Npn \@@_surd_rational:nnn #1#2#3 { {#1} {#2} }
+\cs_new:Npn \@@_surd_negate:nnn #1#2#3 { { - #1 } {#2} {#3} }
+\cs_new_protected:Npn \@@_roots_rational:N #1
+  {
+    \tl_set:Ne \l_@@_value_b_tl
+      { \exp_after:wN \@@_surd_rational:nnn
+        \l_@@_root_tl }
+    \tl_set:Ne \l_@@_root_tl
+      { \exp_args:NVV \tc_rat_sub:nn \l_@@_mid_tl
+        \l_@@_value_b_tl }
+    \@@_add_root:VnV \l_@@_root_tl {
+      } #1
+    \tl_set:Ne \l_@@_root_tl
+      { \exp_args:NVV \tc_rat_add:nn \l_@@_mid_tl
+        \l_@@_value_b_tl }
+    \@@_add_root:VnV \l_@@_root_tl {
+      } #1
+  }
+\cs_new_protected:Npn \@@_roots_surd:N #1
+  {
+    \tl_set:Ne \l_@@_value_b_tl
+      { \exp_after:wN \@@_surd_negate:nnn
+        \l_@@_root_tl }
+    \@@_add_root:VVV \l_@@_mid_tl
+      \l_@@_value_b_tl #1
+    \@@_add_root:VVV \l_@@_mid_tl
+      \l_@@_root_tl #1
+  }
+%    \end{macrocode}
+% Each value is kept once.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_add_root:nnn #1#2#3
+  {
+    \prop_if_in:NnF \l_@@_seen_prop { #1 / #2 }
+      {
+        \prop_put:Nnn \l_@@_seen_prop { #1 / #2 } { }
+        \seq_put_right:Nn \l_@@_roots_seq { {#1} {#2} {#3} }
+      }
+  }
+\cs_generate_variant:Nn \@@_add_root:nnn { VnV , VVV }
+%    \end{macrocode}
+% Increasing order; floating point only decides the order.
+%    \begin{macrocode}
+\cs_new:Npn \@@_root_fp:nnn #1#2#3
+  {
+    \@@_pair_fp:nn #1
+    \tl_if_empty:nF {#2} { + \@@_surd_fp:nnn #2 }
+  }
+\cs_new:Npn \@@_pair_fp:nn #1#2 { #1 / #2 }
+\cs_new:Npn \@@_surd_fp:nnn #1#2#3 { #1 / #2 * sqrt ( #3 ) }
+\cs_new_protected:Npn \@@_sort_roots:
+  {
+    \seq_sort:Nn \l_@@_roots_seq
+      {
+        \fp_compare:nTF
+          { \@@_root_fp:nnn ##1 > \@@_root_fp:nnn
+            ##2 }
+          { \sort_return_swapped: }
+          { \sort_return_same: }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The kind of solution set at a value}
+%
+% At a rational value the $2\times3$ matrix is reduced as usual.
+%    \begin{macrocode}
+\cs_new:Npn \@@_at:nnn #1#2#3
+  { \exp_args:Nne \tc_rat_add:nn {#1} { \tc_rat_mul:nn {#2} {#3} } }
+\cs_new_protected:Npn \@@_put_at:nnNn #1#2#3#4
+  {
+    \@@_cell_put:nne {#1} {#2}
+      { \exp_after:wN \@@_at:nnn #3 {#4} }
+  }
+\cs_new_protected:Npn \@@_rank_at:n #1
+  {
+    \prop_clear:N \l_@@_grid_prop
+    \int_set:Nn \l_@@_w_int { 3 }
+    \@@_put_at:nnNn { 1 } { 1 } \l_@@_a_i_tl {#1}
+    \@@_put_at:nnNn { 1 } { 2 } \l_@@_b_i_tl {#1}
+    \@@_put_at:nnNn { 1 } { 3 } \l_@@_c_i_tl {#1}
+    \@@_put_at:nnNn { 2 } { 1 } \l_@@_a_ii_tl {#1}
+    \@@_put_at:nnNn { 2 } { 2 } \l_@@_b_ii_tl {#1}
+    \@@_put_at:nnNn { 2 } { 3 } \l_@@_c_ii_tl {#1}
+    \@@_reduce:
+    \@@_classify:
+  }
+\cs_generate_variant:Nn \@@_rank_at:n { e }
+%    \end{macrocode}
+% At an irrational value an entry that is not identically zero does not
+% vanish, so the rank is~1 (the value is a root of $D$, or $D=0$). A
+% determinant vanishes there exactly when it is a multiple of the
+% polynomial $P$ of that value.
+%    \begin{macrocode}
+\prg_new_conditional:Npnn \@@_if_multiple:nn #1#2 { p }
+  { \@@_multiple:nnnnnn #1 #2 }
+\cs_new:Npn \@@_multiple:nnnnnn #1#2#3#4#5#6
+  {
+    \bool_lazy_and:nnTF
+      {
+        \str_if_eq_p:ee
+          { \tc_rat_mul:nn {#1} {#6} } { \tc_rat_mul:nn {#3} {#4} }
+      }
+      {
+        \str_if_eq_p:ee
+          { \tc_rat_mul:nn {#2} {#6} } { \tc_rat_mul:nn {#3} {#5} }
+      }
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_rank_irrational:n #1
+  {
+    \int_set:Nn \l_@@_rank_int { 1 }
+    \bool_lazy_and:nnTF
+      { \exp_args:NV \@@_if_multiple_p:nn
+        \l_@@_poly_x_tl {#1} }
+      { \exp_args:NV \@@_if_multiple_p:nn
+        \l_@@_poly_y_tl {#1} }
+      {
+        \int_set:Nn \l_@@_augmented_int { 1 }
+        \str_set:Nn \l_@@_status_str { infinite }
+      }
+      {
+        \int_set:Nn \l_@@_augmented_int { 2 }
+        \str_set:Nn \l_@@_status_str { none }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The discussion}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_solve_parametric:
+  {
+    \bool_lazy_or:nnTF
+      { ! \int_compare_p:nNn \l_@@_m_int = 2 }
+      { ! \int_compare_p:nNn \l_@@_n_int = 2 }
+      { \@@_fail:nVn { param-size } \l_@@_id_tl { }
+        }
+      {
+        \tl_if_empty:NTF \l_@@_method_tl
+          { \@@_discuss: }
+          { \@@_fail:nVn { method-not-applicable }
+            \l_@@_method_tl { } }
+      }
+  }
+\cs_new_protected:Npn \@@_discuss:
+  {
+    \@@_entries:
+    \@@_poly_det:NNNNN \l_@@_a_i_tl
+      \l_@@_b_ii_tl
+      \l_@@_a_ii_tl \l_@@_b_i_tl
+        \l_@@_poly_d_tl
+    \@@_poly_det:NNNNN \l_@@_c_i_tl
+      \l_@@_b_ii_tl
+      \l_@@_c_ii_tl \l_@@_b_i_tl
+        \l_@@_poly_x_tl
+    \@@_poly_det:NNNNN \l_@@_a_i_tl
+      \l_@@_c_ii_tl
+      \l_@@_a_ii_tl \l_@@_c_i_tl
+        \l_@@_poly_y_tl
+    \seq_clear:N \l_@@_roots_seq
+    \prop_clear:N \l_@@_seen_prop
+    \exp_args:NV \str_if_eq:nnTF \l_@@_poly_d_tl
+      { { { 0 } { 1 } } { { 0 } { 1 } } { { 0 } { 1 } } }
+      { \@@_candidates_singular: }
+      { \@@_candidates_regular: }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_sort_roots:
+        \@@_publish_parametric:
+      }
+  }
+\cs_new_protected:Npn \@@_candidates_regular:
+  {
+    \str_set:Nn \l_@@_generic_str { unique }
+    \int_set:Nn \l_@@_generic_int { 2 }
+    \@@_roots:N \l_@@_poly_d_tl
+  }
+%    \end{macrocode}
+% When $D=0$ for every $m$, the rank can change only at a root of $D_x$,
+% $D_y$ or of an entry. The other values are represented by the first
+% natural number that is not such a root.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_candidates_singular:
+  {
+    \@@_roots:N \l_@@_poly_x_tl
+    \@@_roots:N \l_@@_poly_y_tl
+    \@@_roots_entry:N \l_@@_a_i_tl
+    \@@_roots_entry:N \l_@@_b_i_tl
+    \@@_roots_entry:N \l_@@_c_i_tl
+    \@@_roots_entry:N \l_@@_a_ii_tl
+    \@@_roots_entry:N \l_@@_b_ii_tl
+    \@@_roots_entry:N \l_@@_c_ii_tl
+    \int_zero:N \l_@@_sample_int
+    \@@_find_sample:
+    \@@_rank_at:e { { \int_use:N \l_@@_sample_int }
+      { 1 } }
+    \str_set_eq:NN \l_@@_generic_str
+      \l_@@_status_str
+    \int_set_eq:NN \l_@@_generic_int \l_@@_rank_int
+  }
+\cs_new_protected:Npn \@@_roots_entry:N #1
+  {
+    \tl_set:Ne \l_tmpa_tl { \exp_not:V #1 { \exp_not:V
+      \c_@@_zero_tl } }
+    \@@_roots:N \l_tmpa_tl
+  }
+\cs_new_protected:Npn \@@_find_sample:
+  {
+    \prop_if_in:NeT \l_@@_seen_prop
+      { { \int_use:N \l_@@_sample_int } { 1 } / }
+      {
+        \int_incr:N \l_@@_sample_int
+        \@@_find_sample:
+      }
+  }
+\cs_new_protected:Npn \@@_poly_fields:nnnn #1#2#3#4
+  {
+    \@@_result:nn { #4 .0 } {#1}
+    \@@_result:nn { #4 .1 } {#2}
+    \@@_result:nn { #4 .2 } {#3}
+  }
+\cs_new_protected:Npn \@@_publish_poly:nN #1#2
+  { \exp_after:wN \@@_poly_fields:nnnn #2 {#1} }
+\cs_new_protected:Npn \@@_publish_parametric:
+  {
+    \@@_result:nn { status } { parametric }
+    \@@_publish_poly:nN { det } \l_@@_poly_d_tl
+    \@@_publish_poly:nN { det.x } \l_@@_poly_x_tl
+    \@@_publish_poly:nN { det.y } \l_@@_poly_y_tl
+    \@@_result:nV { generic.status }
+      \l_@@_generic_str
+    \int_zero:N \l_@@_case_int
+    \seq_map_inline:Nn \l_@@_roots_seq {
+      \@@_case:nnn ##1 }
+    \@@_result:ne { cases } { \int_use:N
+      \l_@@_case_int }
+    \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+      \l_@@_result_prop
+  }
+\cs_new_protected:Npn \@@_case:nnn #1#2#3
+  {
+    \tl_if_empty:nTF {#2}
+      { \@@_rank_at:n {#1} }
+      { \@@_rank_irrational:n {#3} }
+    \bool_lazy_and:nnF
+      { \str_if_eq_p:NN \l_@@_status_str
+        \l_@@_generic_str }
+      { \int_compare_p:nNn \l_@@_rank_int =
+        \l_@@_generic_int }
+      {
+        \int_incr:N \l_@@_case_int
+        \@@_case_field:nn { value } {#1}
+        \tl_if_empty:nF {#2} { \@@_case_field:nn { root } {#2}
+          }
+        \@@_case_field:ne { status } {
+          \l_@@_status_str }
+        \@@_case_field:ne { rank } { \int_use:N
+          \l_@@_rank_int }
+        \@@_case_field:ne { rank.augmented }
+          { \int_use:N \l_@@_augmented_int }
+      }
+  }
+\cs_new_protected:Npn \@@_case_field:nn #1#2
+  { \@@_result:en { case. \int_use:N \l_@@_case_int
+    . #1 } {#2} }
+\cs_generate_variant:Nn \@@_case_field:nn { ne }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

@@ -1,0 +1,439 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Solving linear systems}
+%
+% \begin{function}{\LPSolveSystem}
+%   \begin{syntax}
+%     \cs{LPSolveSystem}|{id=, method=gauss/cramer/inverse}|
+%   \end{syntax}
+%   Solves a system made with \cs{LPDefineSystem} and adds the results to
+%   it. All values are exact. Fields: |status| (|unique|, |none| or
+%   |infinite|), |rank|, |rank.augmented|, and |det| if there are as many
+%   equations as variables. A unique solution is in the fields named after
+%   the variables. With infinitely many, a free variable $t$ has
+%   |t.free| and every other $v$ has |v.const| and |v.coef.t|. The methods
+%   |cramer| and |inverse| need a square system with one solution; they add
+%   |det.|$v$ or |inverse.|$i$|.|$j$. A system with a parameter takes no
+%   |method|: see the next section.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Solving linear systems}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\prop_new:N \l_@@_grid_prop
+\prop_new:N \l_@@_pivot_prop
+\prop_new:N \l_@@_result_prop
+\seq_new:N \l_@@_names_seq
+\int_new:N \l_@@_m_int
+\int_new:N \l_@@_n_int
+\int_new:N \l_@@_w_int
+\int_new:N \l_@@_rank_int
+\int_new:N \l_@@_augmented_int
+\int_new:N \l_@@_found_int
+\tl_new:N \l_@@_det_tl
+\tl_new:N \l_@@_pivot_tl
+\tl_new:N \l_@@_factor_tl
+\tl_new:N \l_@@_cell_tl
+\tl_new:N \l_@@_other_tl
+\tl_new:N \l_@@_method_tl
+\str_new:N \l_@@_status_str
+\tl_const:Nn \c_@@_zero_tl { { 0 } { 1 } }
+\tl_const:Nn \c_@@_one_tl { { 1 } { 1 } }
+\tc_setup_key:nnn { method } { choice } { gauss , cramer , inverse }
+%    \end{macrocode}
+%
+% \subsection{Elimination}
+%
+% The matrix is in a property list with keys $i.j$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cell_get:nnN #1#2#3
+  {
+    \prop_get:NeN \l_@@_grid_prop
+      { \int_eval:n {#1} . \int_eval:n {#2} } #3
+  }
+\cs_new_protected:Npn \@@_cell_put:nnn #1#2#3
+  {
+    \prop_put:Nee \l_@@_grid_prop
+      { \int_eval:n {#1} . \int_eval:n {#2} } { \exp_not:n {#3} }
+  }
+\cs_generate_variant:Nn \@@_cell_put:nnn { nnV , nne }
+\prg_new_conditional:Npnn \@@_if_zero:N #1 { T , F , TF }
+  {
+    \tl_if_eq:NNTF #1 \c_@@_zero_tl
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+%    \end{macrocode}
+% Gauss--Jordan reduction of an $m\times w$ matrix, with pivots in the
+% first $n$ columns. |det| is the determinant of those columns when
+% $m=n$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_reduce:
+  {
+    \int_zero:N \l_@@_rank_int
+    \prop_clear:N \l_@@_pivot_prop
+    \tl_set_eq:NN \l_@@_det_tl \c_@@_one_tl
+    \int_step_inline:nn { \l_@@_n_int }
+      {
+        \int_compare:nNnT \l_@@_rank_int <
+          \l_@@_m_int
+          { \@@_reduce_column:n {##1} }
+      }
+    \int_compare:nNnT \l_@@_rank_int < \l_@@_n_int
+      { \tl_set_eq:NN \l_@@_det_tl \c_@@_zero_tl }
+  }
+\cs_new_protected:Npn \@@_reduce_column:n #1
+  {
+    \int_zero:N \l_@@_found_int
+    \int_step_inline:nnn { \l_@@_rank_int + 1 } {
+      \l_@@_m_int }
+      {
+        \int_compare:nNnT \l_@@_found_int = 0
+          {
+            \@@_cell_get:nnN {##1} {#1}
+              \l_@@_pivot_tl
+            \@@_if_zero:NF \l_@@_pivot_tl
+              { \int_set:Nn \l_@@_found_int {##1} }
+          }
+      }
+    \int_compare:nNnT \l_@@_found_int > 0 {
+      \@@_reduce_pivot:n {#1} }
+  }
+\cs_new_protected:Npn \@@_reduce_pivot:n #1
+  {
+    \int_incr:N \l_@@_rank_int
+    \prop_put:Nne \l_@@_pivot_prop {#1} { \int_use:N
+      \l_@@_rank_int }
+    \@@_cell_get:nnN \l_@@_found_int {#1}
+      \l_@@_pivot_tl
+    \tl_set:Ne \l_@@_det_tl
+      { \exp_args:NVV \tc_rat_mul:nn \l_@@_det_tl
+        \l_@@_pivot_tl }
+    \int_compare:nNnF \l_@@_found_int =
+      \l_@@_rank_int { \@@_swap: }
+    \int_step_inline:nn { \l_@@_w_int }
+      {
+        \@@_cell_get:nnN \l_@@_rank_int {##1}
+          \l_@@_cell_tl
+        \@@_cell_put:nne \l_@@_rank_int {##1}
+          { \exp_args:NVV \tc_rat_div:nn \l_@@_cell_tl
+            \l_@@_pivot_tl }
+      }
+    \int_step_inline:nn { \l_@@_m_int }
+      {
+        \int_compare:nNnF {##1} = \l_@@_rank_int
+          { \@@_eliminate:nn {##1} {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_swap:
+  {
+    \tl_set:Ne \l_@@_det_tl
+      { \exp_args:NVV \tc_rat_sub:nn \c_@@_zero_tl
+        \l_@@_det_tl }
+    \int_step_inline:nn { \l_@@_w_int }
+      {
+        \@@_cell_get:nnN \l_@@_rank_int {##1}
+          \l_@@_cell_tl
+        \@@_cell_get:nnN \l_@@_found_int {##1}
+          \l_@@_other_tl
+        \@@_cell_put:nnV \l_@@_rank_int {##1}
+          \l_@@_other_tl
+        \@@_cell_put:nnV \l_@@_found_int {##1}
+          \l_@@_cell_tl
+      }
+  }
+\cs_new_protected:Npn \@@_eliminate:nn #1#2
+  {
+    \@@_cell_get:nnN {#1} {#2} \l_@@_factor_tl
+    \@@_if_zero:NF \l_@@_factor_tl
+      {
+        \int_step_inline:nn { \l_@@_w_int }
+          {
+            \@@_cell_get:nnN \l_@@_rank_int {##1}
+              \l_@@_other_tl
+            \@@_cell_get:nnN {#1} {##1}
+              \l_@@_cell_tl
+            \tl_set:Ne \l_@@_other_tl
+              {
+                \exp_args:NVV \tc_rat_mul:nn
+                  \l_@@_factor_tl \l_@@_other_tl
+              }
+            \@@_cell_put:nne {#1} {##1}
+              { \exp_args:NVV \tc_rat_sub:nn \l_@@_cell_tl
+                \l_@@_other_tl }
+          }
+      }
+  }
+%    \end{macrocode}
+% After reducing an augmented matrix whose right-hand side is column
+% $n+1$: the rank of the augmented matrix and the kind of solution set.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_classify:
+  {
+    \int_set_eq:NN \l_@@_augmented_int
+      \l_@@_rank_int
+    \int_step_inline:nnn { \l_@@_rank_int + 1 } {
+      \l_@@_m_int }
+      {
+        \@@_cell_get:nnN {##1} { \l_@@_n_int + 1 }
+          \l_@@_cell_tl
+        \@@_if_zero:NF \l_@@_cell_tl
+          {
+            \int_set:Nn \l_@@_augmented_int {
+              \l_@@_rank_int + 1 }
+          }
+      }
+    \str_set:Ne \l_@@_status_str
+      {
+        \int_compare:nNnTF \l_@@_augmented_int >
+          \l_@@_rank_int
+          { none }
+          {
+            \int_compare:nNnTF \l_@@_rank_int =
+              \l_@@_n_int
+              { unique } { infinite }
+          }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The command}
+%
+% The object is rebuilt from its data, so that solving again leaves no
+% old result behind.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_read:nnN #1#2#3
+  { \tl_set:Ne #3 { \tc_store_item:nn {#1} {#2} } }
+\cs_generate_variant:Nn \@@_read:nnN { V }
+\cs_new_protected:Npn \@@_keep:n #1
+  {
+    \@@_read:VnN \l_@@_id_tl {#1}
+      \l_@@_cell_tl
+    \prop_put:NnV \l_@@_result_prop {#1}
+      \l_@@_cell_tl
+  }
+\cs_generate_variant:Nn \@@_keep:n { e }
+\cs_generate_variant:Nn \seq_set_from_clist:Nn { NV }
+\cs_new_protected:Npn \@@_load_system:
+  {
+    \prop_clear:N \l_@@_result_prop
+    \clist_map_inline:nn { type , vars , param , rows } {
+      \@@_keep:n {##1} }
+    \@@_read:VnN \l_@@_id_tl { vars }
+      \l_@@_cell_tl
+    \seq_set_from_clist:NV \l_@@_names_seq
+      \l_@@_cell_tl
+    \int_set:Nn \l_@@_n_int { \seq_count:N
+      \l_@@_names_seq }
+    \@@_read:VnN \l_@@_id_tl { rows }
+      \l_@@_cell_tl
+    \int_set:Nn \l_@@_m_int { \l_@@_cell_tl }
+    \@@_read:VnN \l_@@_id_tl { param }
+      \l_@@_cell_tl
+    \str_set:NV \l_@@_param_str \l_@@_cell_tl
+    \int_step_inline:nn { \l_@@_m_int }
+      {
+        \seq_map_inline:Nn \l_@@_names_seq {
+          \@@_keep_term:nn {##1} {####1} }
+        \@@_keep_term:nn {##1} { const }
+        \@@_keep:n { row.##1.rel }
+      }
+  }
+\cs_new_protected:Npn \@@_keep_term:nn #1#2
+  {
+    \@@_keep:n { row.#1.#2 }
+    \str_if_empty:NF \l_@@_param_str { \@@_keep:n {
+      row.#1.#2.param } }
+  }
+%    \end{macrocode}
+% The augmented matrix $(A \mid b)$, followed by the identity when
+% |method=inverse|. A row is $a\cdot v + \mathit{const} = 0$, so
+% $b = -\mathit{const}$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_fill_system:
+  {
+    \prop_clear:N \l_@@_grid_prop
+    \int_set:Nn \l_@@_w_int { \l_@@_n_int + 1 }
+    \int_step_inline:nn { \l_@@_m_int }
+      {
+        \seq_map_indexed_inline:Nn \l_@@_names_seq
+          {
+            \prop_get:NnN \l_@@_result_prop { row.##1.####2 }
+              \l_@@_cell_tl
+            \@@_cell_put:nnV {##1} {####1}
+              \l_@@_cell_tl
+          }
+        \prop_get:NnN \l_@@_result_prop { row.##1.const }
+          \l_@@_cell_tl
+        \@@_cell_put:nne {##1} \l_@@_w_int
+          { \exp_args:NVV \tc_rat_sub:nn \c_@@_zero_tl
+            \l_@@_cell_tl }
+      }
+    \str_if_eq:VnT \l_@@_method_tl { inverse } {
+      \@@_fill_identity: }
+  }
+\cs_new_protected:Npn \@@_fill_identity:
+  {
+    \int_set:Nn \l_@@_w_int { 2 * \l_@@_n_int + 1 }
+    \int_step_inline:nn { \l_@@_m_int }
+      {
+        \int_step_inline:nn { \l_@@_n_int }
+          {
+            \@@_cell_put:nne {##1} { \l_@@_n_int + 1
+              + ####1 }
+              { { \int_compare:nNnTF {##1} = {####1} 1 0 } { 1 } }
+          }
+      }
+  }
+\tc_command_new:nnn { LPSolveSystem } { id! , method , locale , on-error
+  }
+  {
+    \@@_check_object:nnT { system } { system }
+      {
+        \tc_command_get:nNF { method } \l_@@_method_tl
+          { \tl_clear:N \l_@@_method_tl }
+        \@@_load_system:
+        \str_if_empty:NTF \l_@@_param_str
+          { \@@_solve_numeric: }
+          { \@@_solve_parametric: }
+      }
+  }
+%    \end{macrocode}
+% |#1| is the type the object must have, |#2| its name in the message.
+%    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \@@_check_object:nn #1#2 {
+  T }
+  {
+    \bool_set_true:N \l_@@_ok_bool
+    \tc_command_get:nN { id } \l_@@_id_tl
+    \exp_args:NV \tc_store_if_exist:nTF \l_@@_id_tl
+      {
+        \@@_read:VnN \l_@@_id_tl { type }
+          \l_@@_cell_tl
+        \str_if_eq:VnTF \l_@@_cell_tl {#1}
+          { \prg_return_true: }
+          {
+            \@@_fail:nVn { wrong-type } \l_@@_id_tl
+              {#2}
+            \prg_return_false:
+          }
+      }
+      {
+        \exp_args:NnV \tc_msg_report:nnn { unknown-id }
+          \l_@@_id_tl { }
+        \prg_return_false:
+      }
+  }
+\cs_new_protected:Npn \@@_solve_numeric:
+  {
+    \@@_fill_system:
+    \@@_reduce:
+    \@@_classify:
+    \bool_lazy_and:nnTF
+      {
+        ! \str_if_eq_p:Vn \l_@@_method_tl { gauss }
+        && ! \tl_if_empty_p:N \l_@@_method_tl
+      }
+      {
+        ! \str_if_eq_p:Vn \l_@@_status_str { unique }
+        || ! \int_compare_p:nNn \l_@@_m_int =
+          \l_@@_n_int
+      }
+      { \@@_fail:nVn { method-not-applicable }
+        \l_@@_method_tl { } }
+      { \@@_publish_numeric: }
+  }
+\cs_new_protected:Npn \@@_result:nn #1#2
+  { \prop_put:Nnn \l_@@_result_prop {#1} {#2} }
+\cs_generate_variant:Nn \@@_result:nn { nV , ne , en }
+\cs_new_protected:Npn \@@_publish_numeric:
+  {
+    \@@_result:nV { status } \l_@@_status_str
+    \@@_result:ne { rank } { \int_use:N
+      \l_@@_rank_int }
+    \@@_result:ne { rank.augmented } { \int_use:N
+      \l_@@_augmented_int }
+    \int_compare:nNnT \l_@@_m_int = \l_@@_n_int
+      { \@@_result:nV { det } \l_@@_det_tl }
+    \str_case:Vn \l_@@_status_str
+      {
+        { unique } { \@@_publish_unique: }
+        { infinite }
+        {
+          \seq_map_indexed_function:NN \l_@@_names_seq
+            \@@_publish_free:nn
+        }
+      }
+    \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+      \l_@@_result_prop
+  }
+\cs_new_protected:Npn \@@_publish_unique:
+  {
+    \seq_map_indexed_inline:Nn \l_@@_names_seq
+      {
+        \@@_cell_get:nnN {##1} { \l_@@_n_int + 1 }
+          \l_@@_cell_tl
+        \@@_result:nV {##2} \l_@@_cell_tl
+        \str_if_eq:VnT \l_@@_method_tl { cramer }
+          {
+            \@@_result:ne { det.##2 }
+              { \exp_args:NVV \tc_rat_mul:nn \l_@@_det_tl
+                \l_@@_cell_tl }
+          }
+      }
+    \str_if_eq:VnT \l_@@_method_tl { inverse }
+      {
+        \int_step_inline:nn { \l_@@_n_int }
+          {
+            \int_step_inline:nn { \l_@@_n_int }
+              {
+                \@@_cell_get:nnN {##1} { \l_@@_n_int
+                  + 1 + ####1 }
+                  \l_@@_cell_tl
+                \@@_result:nV { inverse.##1.####1 }
+                  \l_@@_cell_tl
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% Variable |#2| is column |#1|; without a pivot it is free.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_publish_free:nn #1#2
+  {
+    \prop_get:NnNTF \l_@@_pivot_prop {#1}
+      \l_@@_pivot_tl
+      {
+        \@@_cell_get:nnN \l_@@_pivot_tl {
+          \l_@@_n_int + 1 } \l_@@_cell_tl
+        \@@_result:nV { #2 .const } \l_@@_cell_tl
+        \seq_map_indexed_inline:Nn \l_@@_names_seq
+          {
+            \prop_if_in:NnF \l_@@_pivot_prop {##1}
+              {
+                \@@_cell_get:nnN \l_@@_pivot_tl
+                  {##1} \l_@@_cell_tl
+                \@@_result:ne { #2 .coef. ##2 }
+                  {
+                    \exp_args:NVV \tc_rat_sub:nn
+                      \c_@@_zero_tl \l_@@_cell_tl
+                  }
+              }
+          }
+      }
+      { \@@_result:nn { #2 .free } { true } }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

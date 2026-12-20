@@ -69,7 +69,7 @@
   }
 \cs_new:Npn \@@_msg_expected_en:n #1
   {
-    \str_case:nn {#1}
+    \str_case:nnF {#1}
       {
         { id }       { an~id:~not~empty,~no~dot }
         { numeral }  { an~integer,~a~decimal~or~a~fraction }
@@ -88,10 +88,11 @@
         { all }      { true~or~false }
         { mode }     { color~or~bw }
       }
+      { another~value~of~this~key }
   }
 \cs_new:Npn \@@_msg_expected_vi:n #1
   {
-    \str_case:nn {#1}
+    \str_case:nnF {#1}
       {
         { id }       { một~id:~không~rỗng,~không~có~dấu~chấm }
         { numeral }  { số~nguyên,~số~thập~phân~hoặc~phân~số }
@@ -110,6 +111,7 @@
         { all }      { true~hoặc~false }
         { mode }     { color~hoặc~bw }
       }
+      { một~giá~trị~khác~của~khóa~này }
   }
 \msg_new:nnn { tccore } { unknown-id }
   {

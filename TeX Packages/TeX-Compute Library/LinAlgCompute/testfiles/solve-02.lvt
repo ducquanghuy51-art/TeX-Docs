@@ -1,0 +1,72 @@
+% Systems with a parameter.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% the results only, without the data of the system
+\cs_new_protected:Npn \RESULTS #1
+  {
+    \tc_store_fields:nN {#1} \l_test_seq
+    \seq_map_inline:Nn \l_test_seq
+      {
+        \str_if_in:nnF {##1} { row. }
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{rational-cases}{
+  \LPDefineSystem{id=Q, eq={m x + y = m + 1, x + m y = 2}, param=m}
+  \LPSolveSystem{id=Q}
+  \RESULTS{Q}
+}
+\TEST{irrational-cases}{
+  \LPDefineSystem{id=I, eq={m x + 2y = 1, x + m y = 1}, param=m}
+  \LPSolveSystem{id=I}
+  \RESULTS{I}
+}
+\TEST{determinant-always-zero}{
+  \LPDefineSystem{id=S, eq={x = m, m x = 2}, vars={x,y}, param=m}
+  \LPSolveSystem{id=S}
+  \RESULTS{S}
+  \LPDefineSystem{id=Z, eq={m x + m y = m, x + y = 1}, param=m}
+  \LPSolveSystem{id=Z}
+  \RESULTS{Z}
+}
+\TEST{no-special-value}{
+  \LPDefineSystem{id=N, eq={x + y = m, x - y = 1}, param=m}
+  \LPSolveSystem{id=N}
+  \RESULTS{N}
+}
+\TEST{errors}{
+  \LPSetup{on-error=warning}
+  \TYPE{--- param-size}
+  \LPDefineSystem{id=T, eq={x + m y = 1}, param=m}
+  \LPSolveSystem{id=T}
+  \TYPE{--- method-not-applicable}
+  \LPSolveSystem{id=Q, method=gauss}
+  \TYPE{--- limit-exceeded}
+  \LPDefineSystem{id=L, eq={(12345m)x + y = 1, x + (98765m)y = 7}, param=m}
+  \LPSolveSystem{id=L}
+  \RESULTS{L}
+}
+\END

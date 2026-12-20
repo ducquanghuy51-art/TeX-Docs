@@ -36,6 +36,21 @@
     '#1'~không~phải~ma~trận:~các~hàng~cách~nhau~bởi~';',~các~ô~bởi~',';~
     mọi~hàng~có~cùng~số~lượng~số.
   }
+\tc_msg_new:nnnn { fastlinalg } { wrong-type }
+  { '#1'~is~not~a~#2. }
+  { '#1'~không~phải~#2. }
+\tc_msg_new:nnnn { fastlinalg } { method-not-applicable }
+  {
+    Method~'#1'~cannot~be~used~here:~it~needs~a~square~system~with~one~
+    solution~and~no~parameter.
+  }
+  {
+    Không~dùng~được~phương~pháp~'#1':~cần~hệ~vuông~có~nghiệm~duy~nhất~
+    và~không~có~tham~số.
+  }
+\tc_msg_new:nnnn { fastlinalg } { param-size }
+  { '#1':~only~two~equations~in~two~variables~can~have~a~parameter. }
+  { '#1':~chỉ~hệ~hai~phương~trình~hai~ẩn~mới~có~tham~số. }
 %</code>
 %    \end{macrocode}
 %
