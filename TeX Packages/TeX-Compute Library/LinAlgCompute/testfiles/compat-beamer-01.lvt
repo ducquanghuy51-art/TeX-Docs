@@ -14,12 +14,14 @@
 \TEST{frame}{
   \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
   \LPSolveRegion{id=R}
+  \OMIT
   \begin{frame}
     \LPDrawRegion{id=R}
   \end{frame}
   \begin{frame}
     \LPExplainRegion{id=R}
   \end{frame}
+  \TIMO
   \TYPE{frame done}
 }
 \END

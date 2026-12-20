@@ -1,0 +1,25 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: vietnamese-messages
+============================================================
+Package fastlinalg Info: '1,2;3' kh^^f4ng phải ma trận: c^^e1c h^^e0ng c^^e1ch nhau bởi ';', c^^e1c ^^f4 bởi ','; mọi h^^e0ng c^^f3 c^^f9ng số lượng số.
+Package tccore Info: Kh^^f4ng c^^f3 đối tượng 'Nothing'. H^^e3y tạo n^^f3 trước khi đọc.
+Package fastlinalg Info: 'S' kh^^f4ng phải region.
+============================================================
+============================================================
+TEST 2: vietnamese-words
+============================================================
+Missing character: There is no ả (U+1EA3) in font t5-lmr10!
+Missing character: There is no ệ (U+1EC7) in font t5-lmr10!
+Missing character: There is no ư (U+01B0) in font t5-lmr10!
+Missing character: There is no ơ (U+01A1) in font t5-lmr10!
+Missing character: There is no ả (U+1EA3) in font t5-lmr10!
+Missing character: There is no ệ (U+1EC7) in font t5-lmr10!
+Missing character: There is no ư (U+01B0) in font t5-lmr10!
+Missing character: There is no ơ (U+01A1) in font t5-lmr10!
+Missing character: There is no ệ (U+1EC7) in font t5-lmr10!
+Missing character: There is no ấ (U+1EA5) in font t5-lmr10!
+Missing character: There is no ệ (U+1EC7) in font t5-lmr10!
+Missing character: There is no ấ (U+1EA5) in font t5-lmr10!
+============================================================
