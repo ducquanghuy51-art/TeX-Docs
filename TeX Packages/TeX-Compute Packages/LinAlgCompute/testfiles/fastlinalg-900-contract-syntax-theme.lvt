@@ -52,8 +52,16 @@
 }
 
 \ExplSyntaxOn
+% \NewCommandCopy gives the alias its own internals, so \cs_if_eq is false:
+% compare the argument specifications instead (an undefined alias raises an error).
 \cs_new_protected:Npn \CheckAlias #1#2
-  { \cs_if_eq:NNTF #1 #2 { \iow_term:n {alias=OK} \iow_log:n {alias=OK} } { \iow_log:n {alias=BAD} } }
+  {
+    \GetDocumentCommandArgSpec #1
+    \tl_set_eq:NN \l_tmpa_tl \ArgumentSpecification
+    \GetDocumentCommandArgSpec #2
+    \tl_if_eq:NNTF \l_tmpa_tl \ArgumentSpecification
+      { \iow_log:n {alias=OK} } { \iow_log:n {alias=BAD} }
+  }
 \ExplSyntaxOff
 \TEST{LinAlg-draw-aliases}{%
   \CheckAlias\LinAlgDrawRegion\LPDrawRegion
