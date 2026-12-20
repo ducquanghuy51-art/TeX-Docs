@@ -20,6 +20,14 @@
 %   below.
 % \end{function}
 %
+% \begin{function}{\tc_command_run:nn}
+%   \begin{syntax}
+%     \cs{tc_command_run:nn} \Arg{name} \Arg{keys and values}
+%   \end{syntax}
+%   Runs a registered command from code, as the document command does:
+%   same priority of values, same errors.
+% \end{function}
+%
 % \begin{function}{\tc_command_get:nNTF, \tc_command_get:nN}
 %   \begin{syntax}
 %     \cs{tc_command_get:nNTF} \Arg{key} \meta{tl var}
@@ -74,6 +82,59 @@
 %   \end{syntax}
 %   The value of a token, for use inside styles.
 % \end{function}
+%
+% \subsection{Examples}
+%
+% Each example is a document body and is compiled by the tests.
+%
+% A group of settings, then what a command accepts.
+% \begin{verbatim}
+%    \TCDefinePreset{name = exam, decimals = 2, locale = vi}
+%    \TCShow{command = TCTheme}
+% \end{verbatim}
+%
+% A theme of your own, selected inside a group.
+% \begin{verbatim}
+%    \TCDefineTheme{
+%      name   = exam,
+%      parent = sgk-vietnam,
+%      tokens = {color.primary = {HTML}{1B365D}, line.thick = 1.1pt},
+%      roles  = {point = {mark = square}},
+%    }
+%    \begingroup
+%      \TCTheme{name = exam, mode = bw}
+%      \TCShow{theme}
+%    \endgroup
+% \end{verbatim}
+%
+% More keys for one role, and the value of a token.
+% \begin{verbatim}
+%    \TCStyle{role = graph.vertex, style = {fill = tcHighlight}}
+%    \TCStyle{role = axis, style = {line width = \TCToken{line.thick}}}
+% \end{verbatim}
+%
+% A renderer of your own for one kind of element.
+% \begin{verbatim}
+%    \newcommand\mypoint{}
+%    \TCSetRenderer{role = geo.point, code = \mypoint}
+% \end{verbatim}
+%
+% The commands every package gets from its prefix, here |Demo|.
+% \begin{verbatim}
+%    \ExplSyntaxOn
+%    \tc_command_prefix:n { Demo }
+%    \prop_new:N \l_demo_prop
+%    \prop_put:Nnn \l_demo_prop { p } { 2/3 }
+%    \tc_store_set:nN { u1 } \l_demo_prop
+%    \ExplSyntaxOff
+%    \DemoSetup{decimals = 2}
+%    \DemoPrint{from = u1.p}
+%    \DemoGet{from = u1.p, into = \x}
+%    \begin{DemoScope}[decimals = 4]
+%      \DemoPrint{from = u1.p} \DemoVal{u1.p}
+%    \end{DemoScope}
+%    \DemoClear{id = u1}
+% \end{verbatim}
 %
 % The store is global: a \texttt{<P>Scope} isolates settings, not yet
 % objects.

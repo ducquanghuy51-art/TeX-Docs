@@ -110,4 +110,13 @@
 \TEST{no-tikz}{
   \ifdefined\tikzpicture\TYPE{tikz loaded}\else\TYPE{tikz not loaded}\fi
 }
+\TEST{token-command}{
+  \edef\z{\TCToken{line.thick}}
+  \TYPE{thick = \meaning\z}
+  \begingroup
+    \TCTheme{name=chalkboard-edu}
+    \edef\z{\TCToken{color.canvas}}
+    \TYPE{canvas = \meaning\z}
+  \endgroup
+}
 \END

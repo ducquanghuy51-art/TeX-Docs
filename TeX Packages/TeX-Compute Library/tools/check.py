@@ -235,6 +235,10 @@ def check_coverage(report, root, manifest):
         path = root / "testfiles" / filename
         if not path.exists() or path.read_text(encoding="utf-8") != expected:
             report.add("T3", f"{where}/testfiles/{filename}", "khác mẫu; chạy check.py --generate")
+    used = {k for spec in manifest.get("commands", {}).values() for k in spec.get("keys", [])}
+    for key in sorted(used):
+        if not re.search(rf"(?<![A-Za-z_-]){key}\s*[=,}}]", tests):
+            report.add("T2", where, f"khóa `{key}` chưa có test")
     for command in manifest.get("commands", {}):
         if not re.search(rf"\\{command}(?![A-Za-z])", tests):
             report.add("T2", where, f"lệnh `{command}` chưa có test")

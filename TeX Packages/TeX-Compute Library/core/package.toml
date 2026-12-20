@@ -46,6 +46,7 @@ meaning = "Gói được áp dụng"
 
 [keys.mode]
 type = "choice"
+choices = ["color", "bw"]
 meaning = "In màu hay đen trắng"
 
 [keys.role]

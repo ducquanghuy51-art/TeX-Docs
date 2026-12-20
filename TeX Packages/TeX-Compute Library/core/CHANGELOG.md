@@ -9,6 +9,7 @@
 - Module `number` (đọc, làm tròn chính xác, định dạng `vi/en`, bội của π) và `surd` (căn thức).
 - Module `lua`: nhân, chia, ước chung số lớn chạy bằng Lua trên LuaTeX, kết quả giống hệt nhánh TeX.
 - Chia số lớn cho số tối đa 5 chữ số tính theo khối 4 chữ số, nhanh hơn nhiều lần.
+- Tài liệu: trạng thái, độ phức tạp, ví dụ biên dịch được, bảng khóa sinh tự động.
 - Module `theme`: token, vai trò, kế thừa, `\TCDefineTheme`, `\TCTheme`, `\TCStyle`, `\TCSetRenderer`, hook; 5 theme có sẵn.
 - Module `setup` và `command`: từ điển khóa, `Setup`/`Scope`/preset, `\tc_command_new:nnn`, bộ lệnh chung theo tiền tố, `\TCDefinePreset`, `\TCShow`.
 - Module `parse`: đọc số nguyên, danh sách, `tên=giá trị`, điểm, `id.trường`; thông báo `duplicate-key`.

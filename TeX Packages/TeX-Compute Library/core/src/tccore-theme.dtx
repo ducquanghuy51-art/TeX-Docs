@@ -26,6 +26,65 @@
 %   Declares a name. The parent may be empty.
 % \end{function}
 %
+% \begin{function}{\tc_theme_define:nnNN}
+%   \begin{syntax}
+%     \cs{tc_theme_define:nnNN} \Arg{theme} \Arg{parent}
+%     ~~\meta{token prop} \meta{role prop}
+%   \end{syntax}
+%   Defines or replaces a theme, globally. The parent may be empty. Names
+%   are not checked: \cs{TCDefineTheme} does that.
+% \end{function}
+%
+% \begin{function}{\tc_theme_load:n}
+%   \begin{syntax}
+%     \cs{tc_theme_load:n} \Arg{theme}
+%   \end{syntax}
+%   Reads the file of a theme if the theme is not defined yet. Does
+%   nothing if there is no such file.
+% \end{function}
+%
+% \begin{function}[pTF]{\tc_theme_if_exist:n}
+%   \begin{syntax}
+%     \cs{tc_theme_if_exist:nTF} \Arg{theme} \Arg{true} \Arg{false}
+%   \end{syntax}
+%   Whether a theme is defined. It does not load anything.
+% \end{function}
+%
+% \begin{function}[TF]{\tc_theme_if_role:n, \tc_theme_if_token:n}
+%   \begin{syntax}
+%     \cs{tc_theme_if_role:nTF} \Arg{role} \Arg{true} \Arg{false}
+%     \cs{tc_theme_if_token:nTF} \Arg{token} \Arg{true} \Arg{false}
+%   \end{syntax}
+%   Whether a name is known. A role is known if it or a more general name
+%   of it was declared.
+% \end{function}
+%
+% \begin{function}{\tc_theme_set:nn, \tc_theme_mode:n}
+%   \begin{syntax}
+%     \cs{tc_theme_set:nn} \Arg{theme} \Arg{package}
+%     \cs{tc_theme_mode:n} \Arg{color or bw}
+%   \end{syntax}
+%   Selects a theme, for one package or, if \meta{package} is empty, for
+%   all; selects colour or black and white. Both are local.
+% \end{function}
+%
+% \begin{function}{\tc_theme_style:nn, \tc_theme_renderer_set:nn}
+%   \begin{syntax}
+%     \cs{tc_theme_style:nn} \Arg{role} \Arg{keys}
+%     \cs{tc_theme_renderer_set:nn} \Arg{role} \Arg{code}
+%   \end{syntax}
+%   Adds keys to the style of a role; replaces its renderer. Both are
+%   local.
+% \end{function}
+%
+% \begin{function}{\tc_theme_show:}
+%   \begin{syntax}
+%     \cs{tc_theme_show:}
+%   \end{syntax}
+%   Writes to the log the selected theme, every token with the theme it
+%   comes from, and the style of every role.
+% \end{function}
+%
 % \begin{function}{\tc_theme_use:n}
 %   \begin{syntax}
 %     \cs{tc_theme_use:n} \Arg{package}

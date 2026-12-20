@@ -72,4 +72,10 @@
   \TestEcho{id=a, locale=vi, decimals=2}
   \TestEcho{id=a, decimals=2}
 }
+\TEST{number-key}{
+  \TCDefinePreset{name=q, number=float}
+  \TestSetup{number=exact}
+  \TestSetup{number=decimal}
+  \TCDefinePreset{name=r, number=decimal}
+}
 \END

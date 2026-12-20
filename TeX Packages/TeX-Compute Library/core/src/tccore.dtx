@@ -39,6 +39,57 @@
 % The options |draw| and |explain| are accepted and do nothing: the
 % core has no driver.
 %
+% \subsection{Status and cost}
+%
+% Every command and function of this version is experimental: names and
+% signatures may still change. A function marked with a star is
+% expandable. With $n$ and $m$ the lengths of the operands:
+%
+% \begin{center}
+% \begin{tabular}{@{}ll@{}}
+% Operation & Cost \\
+% \hline
+% store: read one field & does not grow with the number of objects \\
+% store: write or clear an object & linear in its number of fields \\
+% big integers: add, subtract, compare & $O(n)$ \\
+% big integers: multiply, long division & $O(nm)$ \\
+% big integers: divisor of at most 5 digits & $O(n)$ groups \\
+% greatest common divisor & one division per Euclidean step \\
+% square root of $p/q$ & trial division up to $\sqrt{pq}$ \\
+% parsing & linear in the input \\
+% style of a role & remembered until a theme or style changes \\
+% \end{tabular}
+% \end{center}
+%
+% \subsection{Keys}
+%
+% The table is written by |tools/keytable.py| from the key dictionaries.
+%
+% BEGIN KEYS
+% \begin{center}
+% \begin{tabular}{@{}llll@{}}
+% Key & Type & Default & Meaning \\
+% \hline
+% |code| & text & -- & Bộ vẽ thay thế \\
+% |command| & text & -- & Tên lệnh cần xem \\
+% |decimals| & int & |4| & Số chữ số thập phân, không âm \\
+% |for| & text & -- & Gói được áp dụng \\
+% |id| & id & -- & Đối tượng được tạo hoặc dùng \\
+% |locale| & vi / en & |vi| & Ngôn ngữ định dạng và thông báo \\
+% |mode| & color / bw & -- & In màu hay đen trắng \\
+% |name| & text & -- & Tên của thứ đang đặt \\
+% |number| & exact / float & |exact| & Kiểu số \\
+% |on-error| & error / warning / silent & |error| & Cách xử lý khi có lỗi \\
+% |parent| & text & -- & Theme cha \\
+% |role| & text & -- & Vai trò cần đổi \\
+% |roles| & keyval & -- & Vai trò của theme \\
+% |style| & keyval & -- & Ghi đè hình thức tại chỗ \\
+% |theme| & text & -- & Theme đang dùng \\
+% |tokens| & keyval & -- & Token của theme \\
+% \end{tabular}
+% \end{center}
+% END KEYS
+%
 % \end{documentation}
 %
 % \begin{implementation}

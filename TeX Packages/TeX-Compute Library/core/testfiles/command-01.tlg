@@ -134,3 +134,21 @@ id=a
 decimals=2
 format=0.67
 ============================================================
+============================================================
+TEST 7: number-key
+============================================================
+! Package tccore Error: Invalid value 'decimal'. Expected exact or float.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Invalid value 'decimal'. Expected exact or float.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
