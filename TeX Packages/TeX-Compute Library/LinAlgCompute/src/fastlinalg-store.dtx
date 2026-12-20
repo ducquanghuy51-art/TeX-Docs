@@ -78,7 +78,8 @@
 \cs_new_protected:Npn \@@_commit:
   {
     \bool_if:NT \l_@@_ok_bool
-      { \exp_args:NV \tc_store_set:nN \l_@@_id_tl \l_@@_object_prop }
+      { \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+        \l_@@_object_prop }
   }
 %    \end{macrocode}
 % Variables given by the user: distinct single letters other than the
@@ -94,7 +95,8 @@
             { ! \str_if_eq_p:Vn \l_@@_param_str {##1} }
           }
           {
-            \exp_args:Ne \@@_vars_add:nn { \tl_to_str:n {##1} } {#1}
+            \exp_args:Ne \@@_vars_add:nn { \tl_to_str:n {##1}
+              } {#1}
           }
           { \@@_fail:nnn { bad-vars } {#1} { } }
       }
@@ -137,8 +139,10 @@
     \exp_args:NV \@@_vars_given:n \l_@@_vars_tl
     \bool_lazy_and:nnT
       { \l_@@_ok_bool }
-      { ! \int_compare_p:nNn { \seq_count:N \l_@@_vars_seq } = 2 }
-      { \@@_fail:nVn { bad-vars } \l_@@_vars_tl { } }
+      { ! \int_compare_p:nNn { \seq_count:N \l_@@_vars_seq } =
+        2 }
+      { \@@_fail:nVn { bad-vars } \l_@@_vars_tl { }
+        }
   }
 \cs_new_protected:Npn \@@_put_vars:
   {
@@ -180,15 +184,20 @@
       {
         \str_set:NV \l_@@_param_str \l_@@_value_tl
         \regex_match:nVF { \A [A-Za-z] \Z } \l_@@_param_str
-          { \@@_fail:nVn { bad-vars } \l_@@_value_tl { } }
+          { \@@_fail:nVn { bad-vars } \l_@@_value_tl
+            { } }
       }
     \tc_command_get:nN { eq } \l_@@_list_tl
     \tc_command_get:nNTF { vars } \l_@@_vars_tl
-      { \exp_args:NV \@@_vars_given:n \l_@@_vars_tl }
-      { \exp_args:NV \@@_vars_found:n \l_@@_list_tl }
+      { \exp_args:NV \@@_vars_given:n \l_@@_vars_tl
+        }
+      { \exp_args:NV \@@_vars_found:n \l_@@_list_tl
+        }
     \@@_put_vars:
-    \prop_put:NnV \l_@@_object_prop { param } \l_@@_param_str
-    \bool_if:NT \l_@@_ok_bool { \@@_rows:Vn \l_@@_list_tl { = } }
+    \prop_put:NnV \l_@@_object_prop { param }
+      \l_@@_param_str
+    \bool_if:NT \l_@@_ok_bool { \@@_rows:Vn
+      \l_@@_list_tl { = } }
     \@@_commit:
   }
 \tc_command_new:nnn { LPDefineRegion }
@@ -199,7 +208,8 @@
     \@@_vars_plane:
     \@@_put_vars:
     \bool_if:NT \l_@@_ok_bool
-      { \@@_rows:Vn \l_@@_list_tl { <= | >= | < | > } }
+      { \@@_rows:Vn \l_@@_list_tl { <= | >= | < | >
+        } }
     \@@_commit:
   }
 \tc_command_new:nnn { LPDefineObjective }
@@ -211,12 +221,15 @@
     \@@_put_vars:
     \bool_if:NT \l_@@_ok_bool
       {
-        \exp_args:NV \@@_parse_row:nn \l_@@_list_tl { }
+        \exp_args:NV \@@_parse_row:nn \l_@@_list_tl
+          { }
         \prop_map_inline:Nn \l_@@_parse_prop
           {
             \str_if_eq:nnTF {##1} { const }
-              { \prop_put:Nnn \l_@@_object_prop { const } {##2} }
-              { \prop_put:Nnn \l_@@_object_prop { coef.##1 } {##2} }
+              { \prop_put:Nnn \l_@@_object_prop { const }
+                {##2} }
+              { \prop_put:Nnn \l_@@_object_prop { coef.##1 }
+                {##2} }
           }
       }
     \@@_commit:
@@ -231,27 +244,33 @@
   {
     \@@_start:n { matrix }
     \tc_command_get:nN { entries } \l_@@_list_tl
-    \seq_set_split:NnV \l_@@_rows_seq { ; } \l_@@_list_tl
+    \seq_set_split:NnV \l_@@_rows_seq { ; }
+      \l_@@_list_tl
     \int_zero:N \l_@@_cols_int
-    \seq_map_indexed_function:NN \l_@@_rows_seq \@@_matrix_row:nn
+    \seq_map_indexed_function:NN \l_@@_rows_seq
+      \@@_matrix_row:nn
     \prop_put:Nne \l_@@_object_prop { rows }
       { \seq_count:N \l_@@_rows_seq }
-    \prop_put:NnV \l_@@_object_prop { cols } \l_@@_cols_int
+    \prop_put:NnV \l_@@_object_prop { cols }
+      \l_@@_cols_int
     \@@_commit:
   }
 \cs_new_protected:Npn \@@_matrix_row:nn #1#2
   {
     \seq_set_split:Nnn \l_@@_cells_seq { , } {#2}
     \int_compare:nNnTF \l_@@_cols_int = 0
-      { \int_set:Nn \l_@@_cols_int { \seq_count:N \l_@@_cells_seq } }
+      { \int_set:Nn \l_@@_cols_int { \seq_count:N
+        \l_@@_cells_seq } }
       {
-        \int_compare:nNnF { \seq_count:N \l_@@_cells_seq } = \l_@@_cols_int
+        \int_compare:nNnF { \seq_count:N \l_@@_cells_seq } =
+          \l_@@_cols_int
           { \@@_matrix_bad: }
       }
     \seq_map_indexed_inline:Nn \l_@@_cells_seq
       {
         \regex_match:nnTF
-          { \A \s* [\+\-]? \ur{c_@@_number_regex} \s* \Z } {##2}
+          { \A \s* [\+\-]? \ur{c_@@_number_regex} \s* \Z }
+            {##2}
           {
             \tc_number_read:nN {##2} \l_@@_value_tl
             \prop_put:NnV \l_@@_object_prop { cell.#1.##1 }
@@ -266,7 +285,8 @@
 \cs_new_protected:Npn \@@_matrix_bad:
   {
     \bool_if:NT \l_@@_ok_bool
-      { \@@_fail:nVn { bad-matrix } \l_@@_list_tl { } }
+      { \@@_fail:nVn { bad-matrix } \l_@@_list_tl {
+        } }
   }
 %</code>
 %    \end{macrocode}
