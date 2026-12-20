@@ -1,0 +1,425 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Matrices}
+%
+% \begin{function}{\LPSolveMatrix}
+%   \begin{syntax}
+%     \cs{LPSolveMatrix}|{id=}|
+%     \cs{LPSolveMatrix}|{id=, op=, a=, b=, scalar=, power=}|
+%   \end{syntax}
+%   Without |op|, adds to the matrix |id| the field |rank|, and |det| and
+%   |trace| if it is square. With |op|, writes under |id| a new matrix made
+%   from the matrix |a|: |add|, |sub| and |mul| also take |b|, |smul| takes
+%   |scalar| (a number), |power| takes |power| (an integer, at least~0),
+%   |transpose| and |inv| take nothing more. All values are exact.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Matrices}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\prop_new:N \l_@@_a_prop
+\prop_new:N \l_@@_b_prop
+\prop_new:N \l_@@_c_prop
+\int_new:N \l_@@_ar_int
+\int_new:N \l_@@_ac_int
+\int_new:N \l_@@_br_int
+\int_new:N \l_@@_bc_int
+\int_new:N \l_@@_power_int
+\tl_new:N \l_@@_op_tl
+\tl_new:N \l_@@_key_tl
+\tl_new:N \l_@@_sum_tl
+\tc_setup_key:nnn { op } { choice }
+  { add , sub , mul , smul , power , transpose , inv }
+\tc_setup_key:nn { power } { nonneg }
+%    \end{macrocode}
+%
+% \subsection{Reading and writing}
+%
+% A matrix in memory is a property list with keys $i.j$, and its two sizes.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_matrix_load:nNNN #1#2#3#4
+  {
+    \@@_if_type:nnnTF {#1} { matrix } { matrix }
+      {
+        \@@_read:nnN {#1} { rows } \l_@@_cell_tl
+        \int_set:Nn #3 { \l_@@_cell_tl }
+        \@@_read:nnN {#1} { cols } \l_@@_cell_tl
+        \int_set:Nn #4 { \l_@@_cell_tl }
+        \prop_clear:N #2
+        \int_step_inline:nn {#3}
+          {
+            \int_step_inline:nn {#4}
+              {
+                \@@_read:nnN {#1} { cell.##1.####1 }
+                  \l_@@_cell_tl
+                \prop_put:NnV #2 { ##1 . ####1 } \l_@@_cell_tl
+              }
+          }
+      }
+      { \bool_set_false:N \l_@@_ok_bool }
+  }
+\cs_generate_variant:Nn \@@_matrix_load:nNNN { V }
+%    \end{macrocode}
+% A key that the operation needs.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_need:nN #1#2
+  {
+    \tc_command_get:nNF {#1} #2
+      {
+        \tl_clear:N #2
+        \bool_set_false:N \l_@@_ok_bool
+        \tc_msg_report:nnn { missing-key } {#1} { }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Rank, determinant, trace}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_matrix_grid:
+  {
+    \prop_set_eq:NN \l_@@_grid_prop \l_@@_a_prop
+    \int_set_eq:NN \l_@@_m_int \l_@@_ar_int
+    \int_set_eq:NN \l_@@_n_int \l_@@_ac_int
+    \int_set_eq:NN \l_@@_w_int \l_@@_ac_int
+  }
+\cs_new_protected:Npn \@@_analyse:
+  {
+    \@@_matrix_load:VNNN \l_@@_id_tl
+      \l_@@_a_prop \l_@@_ar_int
+        \l_@@_ac_int
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \prop_clear:N \l_@@_result_prop
+        \clist_map_inline:nn { type , rows , cols } {
+          \@@_keep:n {##1} }
+        \prop_map_inline:Nn \l_@@_a_prop
+          { \@@_result:nn { cell.##1 } {##2} }
+        \@@_matrix_grid:
+        \@@_reduce:
+        \@@_result:ne { rank } { \int_use:N
+          \l_@@_rank_int }
+        \int_compare:nNnT \l_@@_ar_int =
+          \l_@@_ac_int
+          {
+            \@@_result:nV { det } \l_@@_det_tl
+            \@@_trace:
+            \@@_result:nV { trace } \l_@@_sum_tl
+          }
+        \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+          \l_@@_result_prop
+      }
+  }
+\cs_new_protected:Npn \@@_trace:
+  {
+    \tl_set_eq:NN \l_@@_sum_tl \c_@@_zero_tl
+    \int_step_inline:nn { \l_@@_ar_int }
+      {
+        \prop_get:NnN \l_@@_a_prop { ##1 . ##1 }
+          \l_@@_cell_tl
+        \tl_set:Ne \l_@@_sum_tl
+          { \exp_args:NVV \tc_rat_add:nn \l_@@_sum_tl
+            \l_@@_cell_tl }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Operations}
+%
+% Each operation replaces |a| by its result.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_square:T #1
+  {
+    \int_compare:nNnTF \l_@@_ar_int = \l_@@_ac_int
+      {#1}
+      { \@@_fail:nVn { not-square } \l_@@_key_tl { }
+        }
+  }
+\cs_new_protected:Npn \@@_op_add: {
+  \@@_elementwise:N \tc_rat_add:nn }
+\cs_new_protected:Npn \@@_op_sub: {
+  \@@_elementwise:N \tc_rat_sub:nn }
+\cs_new_protected:Npn \@@_load_b:
+  {
+    \@@_need:nN { b } \l_@@_key_tl
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_matrix_load:VNNN \l_@@_key_tl
+          \l_@@_b_prop \l_@@_br_int
+            \l_@@_bc_int
+      }
+  }
+\cs_new_protected:Npn \@@_elementwise:N #1
+  {
+    \@@_load_b:
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \bool_lazy_and:nnTF
+          { \int_compare_p:nNn \l_@@_ar_int =
+            \l_@@_br_int }
+          { \int_compare_p:nNn \l_@@_ac_int =
+            \l_@@_bc_int }
+          {
+            \prop_map_inline:Nn \l_@@_b_prop
+              {
+                \prop_get:NnN \l_@@_a_prop {##1}
+                  \l_@@_cell_tl
+                \tl_set:Ne \l_@@_cell_tl { \exp_args:NV #1
+                  \l_@@_cell_tl {##2} }
+                \prop_put:NnV \l_@@_a_prop {##1}
+                  \l_@@_cell_tl
+              }
+          }
+          { \@@_fail:nVn { size-mismatch }
+            \l_@@_op_tl { } }
+      }
+  }
+%    \end{macrocode}
+% The product of the $m\times k$ matrix |#1| and the $k\times n$ matrix
+% |#2|, where $m$ and $k$ are the sizes of~|a|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_product:NNnN #1#2#3#4
+  {
+    \prop_clear:N \l_@@_c_prop
+    \int_step_inline:nn { \l_@@_ar_int }
+      {
+        \int_step_inline:nn {#3}
+          {
+            \tl_set_eq:NN \l_@@_sum_tl \c_@@_zero_tl
+            \int_step_inline:nn { \l_@@_ac_int }
+              {
+                \prop_get:NnN #1 { ##1 . ########1 }
+                  \l_@@_cell_tl
+                \prop_get:NnN #2 { ########1 . ####1 }
+                  \l_@@_other_tl
+                \tl_set:Ne \l_@@_cell_tl
+                  {
+                    \exp_args:NVV \tc_rat_mul:nn
+                      \l_@@_cell_tl \l_@@_other_tl
+                  }
+                \tl_set:Ne \l_@@_sum_tl
+                  {
+                    \exp_args:NVV \tc_rat_add:nn
+                      \l_@@_sum_tl \l_@@_cell_tl
+                  }
+              }
+            \prop_put:NnV \l_@@_c_prop { ##1 . ####1 }
+              \l_@@_sum_tl
+          }
+      }
+    \prop_set_eq:NN #4 \l_@@_c_prop
+  }
+\cs_new_protected:Npn \@@_op_mul:
+  {
+    \@@_load_b:
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \int_compare:nNnTF \l_@@_ac_int =
+          \l_@@_br_int
+          {
+            \@@_product:NNnN \l_@@_a_prop
+              \l_@@_b_prop
+              \l_@@_bc_int \l_@@_a_prop
+            \int_set_eq:NN \l_@@_ac_int \l_@@_bc_int
+          }
+          { \@@_fail:nVn { size-mismatch }
+            \l_@@_op_tl { } }
+      }
+  }
+\cs_new_protected:Npn \@@_op_smul:
+  {
+    \@@_need:nN { scalar } \l_@@_key_tl
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \regex_match:nVTF
+          { \A \s* [\+\-]? \ur{c_@@_number_regex} \s* \Z }
+            \l_@@_key_tl
+          {
+            \exp_args:NV \tc_number_read:nN \l_@@_key_tl
+              \l_@@_factor_tl
+            \prop_map_inline:Nn \l_@@_a_prop
+              {
+                \tl_set:Ne \l_@@_cell_tl
+                  { \exp_args:NV \tc_rat_mul:nn
+                    \l_@@_factor_tl {##2} }
+                \prop_put:NnV \l_@@_a_prop {##1}
+                  \l_@@_cell_tl
+              }
+          }
+          {
+            \bool_set_false:N \l_@@_ok_bool
+            \exp_args:NnV \tc_msg_report:nnn { bad-input }
+              \l_@@_key_tl
+              { numeral }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_op_transpose:
+  {
+    \prop_clear:N \l_@@_c_prop
+    \int_step_inline:nn { \l_@@_ar_int }
+      {
+        \int_step_inline:nn { \l_@@_ac_int }
+          {
+            \prop_get:NnN \l_@@_a_prop { ##1 . ####1 }
+              \l_@@_cell_tl
+            \prop_put:NnV \l_@@_c_prop { ####1 . ##1 }
+              \l_@@_cell_tl
+          }
+      }
+    \prop_set_eq:NN \l_@@_a_prop \l_@@_c_prop
+    \int_set_eq:NN \l_tmpa_int \l_@@_ar_int
+    \int_set_eq:NN \l_@@_ar_int \l_@@_ac_int
+    \int_set_eq:NN \l_@@_ac_int \l_tmpa_int
+  }
+\cs_new_protected:Npn \@@_op_inv:
+  {
+    \@@_square:T
+      {
+        \@@_matrix_grid:
+        \int_set:Nn \l_@@_w_int { 2 * \l_@@_n_int }
+        \int_step_inline:nn { \l_@@_n_int }
+          {
+            \int_step_inline:nn { \l_@@_n_int }
+              {
+                \@@_cell_put:nne {##1} { \l_@@_n_int
+                  + ####1 }
+                  { { \int_compare:nNnTF {##1} = {####1} 1 0 } { 1 } }
+              }
+          }
+        \@@_reduce:
+        \int_compare:nNnTF \l_@@_rank_int =
+          \l_@@_n_int
+          { \@@_take_inverse: }
+          { \@@_fail:nVn { singular } \l_@@_key_tl {
+            } }
+      }
+  }
+\cs_new_protected:Npn \@@_take_inverse:
+  {
+    \int_step_inline:nn { \l_@@_n_int }
+      {
+        \int_step_inline:nn { \l_@@_n_int }
+          {
+            \@@_cell_get:nnN {##1} { \l_@@_n_int +
+              ####1 } \l_@@_cell_tl
+            \prop_put:NnV \l_@@_a_prop { ##1 . ####1 }
+              \l_@@_cell_tl
+          }
+      }
+  }
+%    \end{macrocode}
+% Powers by repeated squaring.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_op_power:
+  {
+    \@@_need:nN { power } \l_@@_cell_tl
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \int_set:Nn \l_@@_power_int { \l_@@_cell_tl
+          }
+        \@@_square:T
+          {
+            \prop_set_eq:NN \l_@@_b_prop
+              \l_@@_a_prop
+            \int_step_inline:nn { \l_@@_ar_int }
+              {
+                \int_step_inline:nn { \l_@@_ar_int }
+                  {
+                    \prop_put:Nne \l_@@_a_prop { ##1 . ####1 }
+                      { { \int_compare:nNnTF {##1} = {####1} 1 0 } { 1 }
+                        }
+                  }
+              }
+            \@@_power_step:
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_power_step:
+  {
+    \int_if_odd:nT { \l_@@_power_int }
+      {
+        \@@_product:NNnN \l_@@_a_prop
+          \l_@@_b_prop
+          \l_@@_ac_int \l_@@_a_prop
+      }
+    \int_set:Nn \l_@@_power_int
+      { \int_div_truncate:nn { \l_@@_power_int } { 2 } }
+    \int_compare:nNnT \l_@@_power_int > 0
+      {
+        \@@_product:NNnN \l_@@_b_prop
+          \l_@@_b_prop
+          \l_@@_ac_int \l_@@_b_prop
+        \@@_power_step:
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The command}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_operate:
+  {
+    \@@_need:nN { a } \l_@@_key_tl
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_matrix_load:VNNN \l_@@_key_tl
+          \l_@@_a_prop \l_@@_ar_int
+            \l_@@_ac_int
+      }
+    \bool_if:NT \l_@@_ok_bool { \use:c { @@_op_
+      \l_@@_op_tl : } }
+    \bool_if:NT \l_@@_ok_bool { \@@_publish_matrix:
+      }
+  }
+\cs_new_protected:Npn \@@_publish_matrix:
+  {
+    \prop_clear:N \l_@@_result_prop
+    \@@_result:nn { type } { matrix }
+    \@@_result:ne { rows } { \int_use:N \l_@@_ar_int
+      }
+    \@@_result:ne { cols } { \int_use:N \l_@@_ac_int
+      }
+    \int_step_inline:nn { \l_@@_ar_int }
+      {
+        \int_step_inline:nn { \l_@@_ac_int }
+          {
+            \prop_get:NnN \l_@@_a_prop { ##1 . ####1 }
+              \l_@@_cell_tl
+            \@@_result:nV { cell.##1.####1 }
+              \l_@@_cell_tl
+          }
+      }
+    \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+      \l_@@_result_prop
+  }
+\tc_command_new:nnn { LPSolveMatrix }
+  { id! , op , a , b , scalar , power , locale , on-error }
+  {
+    \bool_set_true:N \l_@@_ok_bool
+    \tc_command_get:nN { id } \l_@@_id_tl
+    \tc_command_get:nNTF { op } \l_@@_op_tl
+      { \@@_operate: }
+      {
+        \clist_map_inline:nn { a , b , scalar , power }
+          {
+            \tc_command_get:nNT {##1} \l_@@_key_tl
+              { \@@_need:nN { op } \l_@@_op_tl }
+          }
+        \bool_if:NT \l_@@_ok_bool { \@@_analyse: }
+      }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

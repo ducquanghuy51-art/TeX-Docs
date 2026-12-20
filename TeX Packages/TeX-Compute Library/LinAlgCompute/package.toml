@@ -7,6 +7,8 @@ parse = ["msg"]
 store = ["msg", "parse"]
 solve-system = ["msg", "store"]
 solve-param  = ["msg", "solve-system"]
+solve-matrix   = ["msg", "solve-system"]
+solve-reaction = ["msg", "solve-system"]
 
 [keys.eq]
 type = "list"
@@ -66,3 +68,40 @@ group  = "N3"
 level  = "basic"
 status = "experimental"
 keys   = ["id", "method", "locale", "on-error"]
+
+[keys.op]
+type = "choice"
+choices = ["add", "sub", "mul", "smul", "power", "transpose", "inv"]
+meaning = "Phép toán ma trận"
+
+[keys.a]
+type = "text"
+meaning = "Ma trận thứ nhất"
+
+[keys.b]
+type = "text"
+meaning = "Ma trận thứ hai"
+
+[keys.scalar]
+type = "rational"
+meaning = "Số nhân vào ma trận"
+
+[keys.power]
+type = "int"
+meaning = "Số mũ, không âm"
+
+[keys.reaction]
+type = "text"
+meaning = "Phương trình phản ứng"
+
+[commands.LPSolveMatrix]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "op", "a", "b", "scalar", "power", "locale", "on-error"]
+
+[commands.LPSolveReaction]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "reaction", "locale", "on-error"]

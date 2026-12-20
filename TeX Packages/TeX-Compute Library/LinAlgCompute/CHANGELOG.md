@@ -5,3 +5,5 @@
 - Khung gói trên `tccore`; đọc biểu thức bậc nhất, có tham số.
 - `\LPDefineSystem`, `\LPDefineRegion`, `\LPDefineObjective`, `\LPDefineMatrix`.
 - `\LPSolveSystem`: nghiệm chính xác, hạng, định thức; biện luận tham số.
+- `\LPSolveMatrix` (hạng, định thức, vết; cộng, trừ, nhân, lũy thừa, chuyển vị, nghịch đảo).
+- `\LPSolveReaction`: cân bằng phương trình hóa học.

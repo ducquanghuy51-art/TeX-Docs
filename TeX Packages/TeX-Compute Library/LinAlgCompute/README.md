@@ -6,7 +6,8 @@ gói `fastlinalg` cũ (`docs/plans/plan-004_linalg-migration.md`); **chưa dùng
 Hiện có: khai báo đối tượng (`\LPDefineSystem`, `\LPDefineRegion`,
 `\LPDefineObjective`, `\LPDefineMatrix`) và các lệnh chung `\LPSetup`, `\LPVal`,
 `\LPGet`, `\LPPrint`, `\LPClear`, `LPScope`. Giải hệ tuyến tính bằng `\LPSolveSystem` (Gauss, Cramer, ma trận nghịch đảo, biện luận hệ
-2×2 theo tham số). Chưa giải ma trận, miền nghiệm, tối ưu; chưa có bảng, hình.
+2×2 theo tham số). Ma trận: `\LPSolveMatrix`; phương trình
+hóa học: `\LPSolveReaction`. Chưa giải miền nghiệm, tối ưu; chưa có bảng, hình.
 
 ```latex
 \usepackage{fastlinalg}

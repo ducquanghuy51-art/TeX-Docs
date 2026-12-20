@@ -11,6 +11,8 @@
 \DocInput{fastlinalg-store.dtx}
 \DocInput{fastlinalg-solve-system.dtx}
 \DocInput{fastlinalg-solve-param.dtx}
+\DocInput{fastlinalg-solve-matrix.dtx}
+\DocInput{fastlinalg-solve-reaction.dtx}
 \end{document}
 %</driver>
 % \fi
@@ -24,7 +26,8 @@
 %
 % Linear systems, linear programming and matrices, built on \pkg{tccore}.
 % The package is being moved from the earlier \pkg{fastlinalg}: it can
-% define objects and solve linear systems, but cannot draw yet. The options |draw|
+% define objects, solve linear systems, compute with matrices and balance
+% chemical equations, but cannot draw yet. The options |draw|
 % and |explain| are accepted and do nothing for now.
 %
 % Every command takes one list of |key = value| pairs. The commands
@@ -56,6 +59,8 @@
 \file_input:n { fastlinalg-store.code.tex }
 \file_input:n { fastlinalg-solve-system.code.tex }
 \file_input:n { fastlinalg-solve-param.code.tex }
+\file_input:n { fastlinalg-solve-matrix.code.tex }
+\file_input:n { fastlinalg-solve-reaction.code.tex }
 %</package>
 %    \end{macrocode}
 %

@@ -161,10 +161,88 @@ def singular(rng, id_):
     return cases
 
 
+def determinant(rows):
+    if len(rows) == 1:
+        return rows[0][0]
+    return sum((-1) ** j * v * determinant([r[:j] + r[j + 1:] for r in rows[1:]])
+               for j, v in enumerate(rows[0]) if v)
+
+
+def cells(id_, matrix):
+    code = get(id_, "rows") + get(id_, "cols")
+    want = f"{len(matrix)}{len(matrix[0])}"
+    for i, row in enumerate(matrix, 1):
+        for j, v in enumerate(row, 1):
+            code += get(id_, f"cell.{i}.{j}")
+            want += pair(v)
+    return code, want
+
+
+def matrices(rng, id_):
+    value = lambda: Fraction(rng.randint(-3, 3), rng.choice([1, 1, 2, 3]))
+    make = lambda m, n: [[value() for _ in range(n)] for _ in range(m)]
+    entries = lambda x: ";".join(",".join(str(v) for v in row) for row in x)
+    product = lambda x, y: [[sum(a * b for a, b in zip(r, c)) for c in zip(*y)] for r in x]
+    n = rng.randint(1, 3)
+    a = make(n, n)
+    if n > 1 and rng.random() < 0.25:
+        a[-1] = [2 * v for v in a[0]]
+    b = make(n, n)
+    setup = (f"\\LPDefineMatrix{{id={id_}a,entries={{{entries(a)}}}}}"
+             f"\\LPDefineMatrix{{id={id_}b,entries={{{entries(b)}}}}}"
+             f"\\LPSolveMatrix{{id={id_}a}}")
+    rank = len(reduce(a, n)[1])
+    found = [(setup, get(f"{id_}a", "rank") + get(f"{id_}a", "det") + get(f"{id_}a", "trace"),
+              f"{rank}{pair(determinant(a))}{pair(sum((a[i][i] for i in range(n)), Fraction(0)))}")]
+    identity = [[Fraction(int(i == j)) for j in range(n)] for i in range(n)]
+    power = rng.randint(0, 3)
+    powered = identity
+    for _ in range(power):
+        powered = product(powered, a)
+    operations = [("mul", f",b={id_}b", product(a, b)),
+                  ("add", f",b={id_}b", [[x + y for x, y in zip(r, s)] for r, s in zip(a, b)]),
+                  ("transpose", "", [list(c) for c in zip(*a)]),
+                  ("power", f",power={power}", powered)]
+    if rank == n:
+        augmented = [row + identity[i] for i, row in enumerate(a)]
+        operations.append(("inv", "", [row[n:] for row in reduce(augmented, n)[0]]))
+    op, extra, result = rng.choice(operations)
+    code, want = cells(f"{id_}c", result)
+    found.append((f"\\LPSolveMatrix{{id={id_}c,op={op},a={id_}a{extra}}}", code, want))
+    return found
+
+
+# Balanced by hand: the expected coefficients, reactants first.
+REACTIONS = [
+    ("H2 + O2 -> H2O", [2, 1, 2]),
+    ("Fe + O2 -> Fe2O3", [4, 3, 2]),
+    ("Al + HCl -> AlCl3 + H2", [2, 6, 2, 3]),
+    ("C3H8 + O2 -> CO2 + H2O", [1, 5, 3, 4]),
+    ("KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O", [2, 16, 2, 2, 5, 8]),
+    ("Cu + HNO3 -> Cu(NO3)2 + NO + H2O", [3, 8, 3, 2, 4]),
+    ("Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O", [3, 2, 1, 6]),
+    ("FeS2 + O2 -> Fe2O3 + SO2", [4, 11, 2, 8]),
+    ("Al2(SO4)3 + NaOH -> Al(OH)3 + Na2SO4", [1, 6, 2, 3]),
+    ("K4(Fe(CN)6) + H2SO4 + H2O -> K2SO4 + FeSO4 + (NH4)2SO4 + CO", [1, 6, 6, 2, 1, 3, 6]),
+]
+
+
+def reactions():
+    found = []
+    for i, (text, coefficients) in enumerate(REACTIONS):
+        code = get(f"r{i}", "status") + get(f"r{i}", "reactants") + get(f"r{i}", "products") + "".join(get(f"r{i}", f"coefficient.{k}")
+                                                 for k in range(1, len(coefficients) + 1))
+        left, right = (len(side.split("+")) for side in text.split("->"))
+        found.append((f"\\LPSolveReaction{{id=r{i},reaction={{{text}}}}}", code,
+                      f"balanced{left}{right}" + "".join(map(str, coefficients))))
+    return found
+
+
 def cases(rng, count):
     found = []
     for i in range(count // 4):
         found += numeric(rng, f"n{i}")
         found += parametric(rng, f"p{i}")
         found += singular(rng, f"s{i}")
-    return found
+        found += matrices(rng, f"m{i}")
+    return found + reactions()

@@ -1,6 +1,6 @@
 # Plan 004: Chuyển `LinAlgCompute` sang `TeX-Compute Library` (bước 4 của plan-003)
 
-> Ngày: 2026-12-20. Trạng thái: **đã duyệt**; đợt 4a, 4b đã viết.
+> Ngày: 2026-12-20. Trạng thái: **đã duyệt**; đợt 4a, 4b, 4c đã viết.
 
 ## 1. Gói cũ
 
@@ -20,7 +20,8 @@ Phụ thuộc ngoài: `scripts/test-clean-install.mjs`. Tài liệu `design/desi
 | :--- | :--- |
 | `msg`, `parse`, `store` | Thông báo; biểu thức và (bất) phương trình tuyến tính; đối tượng |
 | `solve-system` | Gauss, Cramer, ma trận nghịch đảo, biện luận tham số |
-| `solve-matrix` | Phép toán ma trận, cân bằng phương trình hóa học |
+| `solve-matrix` | Phép toán ma trận |
+| `solve-reaction` | Cân bằng phương trình hóa học |
 | `solve-region` | Miền nghiệm, đỉnh, thử điểm, điểm nguyên |
 | `solve-optimize` | Cực trị hàm mục tiêu |
 | driver `explain`, `draw` | Bảng, lời giải; hình TikZ |
