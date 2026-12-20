@@ -1,0 +1,56 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Messages}
+%
+% Every message has an English and a Vietnamese text.
+%
+% \begin{variable}{\g_tc_locale_tl}
+%   Language of the messages: |vi| (default) or |en|.
+% \end{variable}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Messages}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=tc>
+\tl_new:N \g_tc_locale_tl
+\tl_gset:Nn \g_tc_locale_tl { vi }
+%    \end{macrocode}
+%
+% The arguments are the English and the Vietnamese text.
+%    \begin{macrocode}
+\cs_new:Npn \@@_msg_text:nn #1#2
+  { \str_if_eq:VnTF \g_tc_locale_tl { en } {#1} {#2} }
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+\msg_new:nnn { tccore } { bad-input }
+  {
+    \@@_msg_text:nn
+      { Invalid~id~'#1'.~An~id~is~not~empty~and~has~no~dot. }
+      { Id~'#1'~không~hợp~lệ.~Id~không~rỗng~và~không~có~dấu~chấm. }
+  }
+\msg_new:nnn { tccore } { unknown-id }
+  {
+    \@@_msg_text:nn
+      { There~is~no~object~'#1'.~Create~it~before~reading~it. }
+      { Không~có~đối~tượng~'#1'.~Hãy~tạo~nó~trước~khi~đọc. }
+  }
+\msg_new:nnn { tccore } { unknown-field }
+  {
+    \@@_msg_text:nn
+      { Object~'#1'~has~no~field~'#2'. }
+      { Đối~tượng~'#1'~không~có~trường~'#2'. }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

@@ -1,0 +1,69 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: write-and-read
+============================================================
+a.p=[1/2]
+a.cell.1.2=[\alpha ]
+a exists: yes
+b exists: no
+============================================================
+============================================================
+TEST 2: replace-drops-old-fields
+============================================================
+a.p=[9]
+a.q=[]
+a.cell.1.2=[]
+============================================================
+============================================================
+TEST 3: store-is-global
+============================================================
+g.p=[7]
+============================================================
+============================================================
+TEST 4: clear-one-then-all
+============================================================
+a exists: no
+g exists: yes
+g exists: no
+============================================================
+============================================================
+TEST 5: empty-list-leaves-no-object
+============================================================
+e exists: no
+============================================================
+============================================================
+TEST 6: errors-bad-input-unknown-id-unknown-field
+============================================================
+! Package tccore Error: Invalid id 'x.y'. An id is not empty and has no dot.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Invalid id ''. An id is not empty and has no dot.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+x.y exists: no
+! Package tccore Error: There is no object 'none'. Create it before reading it.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Object 'a' has no field 'zz'.
+Type <return> to continue.
+ ...                                              
+l. ...  }
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+value=[]
+value=[1]
+============================================================

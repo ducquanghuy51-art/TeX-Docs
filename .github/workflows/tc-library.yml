@@ -56,6 +56,7 @@ jobs:
             underscore
             makeindex
             csquotes
+            vntex
       - run: python "$LIBRARY/tools/check.py" full
 
   perf:

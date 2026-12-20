@@ -1,0 +1,49 @@
+% \iffalse meta-comment
+%<*driver>
+\documentclass{l3doc}
+% T5: the messages shown in the code are Vietnamese.
+\usepackage[T5]{fontenc}
+\ifdefined\UserDocOnly \DisableImplementation \fi
+\begin{document}
+\DocInput{tccore.dtx}
+\DocInput{tccore-msg.dtx}
+\DocInput{tccore-store.dtx}
+\end{document}
+%</driver>
+% \fi
+%
+% \title{The \pkg{tccore} package}
+% \author{TeX-Compute Library}
+% \date{}
+% \maketitle
+%
+% \begin{documentation}
+%
+% The shared core of the library. It defines no document commands yet.
+% The options |draw| and |explain| are accepted and do nothing: the
+% core has no driver.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Entry point}
+%
+%    \begin{macrocode}
+%<*package>
+%<@@=tc>
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesExplPackage{tccore}{@DATE@}{@VERSION@}
+  {TeX-Compute core}
+\keys_define:nn { tccore }
+  {
+    draw    .code:n = { } ,
+    explain .code:n = { }
+  }
+\ProcessKeyOptions [ tccore ]
+\file_input:n { tccore-msg.code.tex }
+\file_input:n { tccore-store.code.tex }
+%</package>
+%    \end{macrocode}
+%
+% \end{implementation}

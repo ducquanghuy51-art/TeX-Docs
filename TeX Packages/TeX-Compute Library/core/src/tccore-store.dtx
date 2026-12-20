@@ -1,0 +1,139 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Object store}
+%
+% An object is a set of named fields under an id. The store is global.
+% An id is not empty and contains no dot; a field name may contain dots.
+%
+% \begin{function}{\tc_store_set:nN}
+%   \begin{syntax}
+%     \cs{tc_store_set:nN} \Arg{id} \meta{prop var}
+%   \end{syntax}
+%   Writes the object \meta{id} from a property list. An existing object
+%   is replaced as a whole. An empty list leaves no object. Linear in
+%   the number of old and new fields.
+% \end{function}
+%
+% \begin{function}[EXP]{\tc_store_item:nn}
+%   \begin{syntax}
+%     \cs{tc_store_item:nn} \Arg{id} \Arg{field}
+%   \end{syntax}
+%   Leaves the value in the input stream, unexpanded in an |e| or |x|
+%   argument. Empty if the field does not exist. Constant time.
+% \end{function}
+%
+% \begin{function}{\tc_store_get:nnN}
+%   \begin{syntax}
+%     \cs{tc_store_get:nnN} \Arg{id} \Arg{field} \meta{tl var}
+%   \end{syntax}
+%   Sets the variable to the value. Raises |unknown-id| or
+%   |unknown-field| and leaves the variable empty if it cannot.
+% \end{function}
+%
+% \begin{function}[EXP, pTF]{\tc_store_if_exist:n}
+%   \begin{syntax}
+%     \cs{tc_store_if_exist:nTF} \Arg{id} \Arg{true} \Arg{false}
+%   \end{syntax}
+%   Tests whether the object exists.
+% \end{function}
+%
+% \begin{function}{\tc_store_clear:n, \tc_store_clear_all:}
+%   \begin{syntax}
+%     \cs{tc_store_clear:n} \Arg{id}
+%   \end{syntax}
+%   Removes one object, or all of them.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Object store}
+%
+% One control sequence per field and one sequence of field names per
+% object (design-001).
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=tc>
+\seq_new:N \g_@@_store_ids_seq
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \tc_store_set:nN #1#2
+  {
+    \bool_lazy_or:nnTF
+      { \tl_if_empty_p:n {#1} }
+      { ! \tl_if_empty_p:e { \@@_store_after_dot:n {#1} } }
+      { \msg_error:nnn { tccore } { bad-input } {#1} }
+      {
+        \seq_if_exist:cTF { g_@@_fields_#1_seq }
+          { \tc_store_clear:n {#1} }
+          {
+            \seq_new:c { g_@@_fields_#1_seq }
+            \seq_gput_right:Nn \g_@@_store_ids_seq {#1}
+          }
+        \prop_map_inline:Nn #2
+          {
+            \tl_new:c { g_@@_obj_#1.##1 }
+            \tl_gset:cn { g_@@_obj_#1.##1 } {##2}
+            \seq_gput_right:cn { g_@@_fields_#1_seq } {##1}
+          }
+      }
+  }
+%    \end{macrocode}
+%
+% Non-empty if and only if the id contains a dot.
+%    \begin{macrocode}
+\cs_new:Npn \@@_store_after_dot:n #1
+  { \@@_store_after_dot:w #1 \q_mark . \q_mark \q_stop }
+\cs_new:Npn \@@_store_after_dot:w #1 . #2 \q_mark #3 \q_stop
+  { \tl_to_str:n {#2} }
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+\cs_new:Npn \tc_store_item:nn #1#2
+  { \cs_if_exist:cT { g_@@_obj_#1.#2 } { \exp_not:v { g_@@_obj_#1.#2 } } }
+\prg_new_conditional:Npnn \tc_store_if_exist:n #1 { p , T , F , TF }
+  {
+    \cs_if_exist:cTF { g_@@_fields_#1_seq }
+      {
+        \int_compare:nNnTF { \seq_count:c { g_@@_fields_#1_seq } } > 0
+          { \prg_return_true: }
+          { \prg_return_false: }
+      }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \tc_store_get:nnN #1#2#3
+  {
+    \cs_if_exist:cTF { g_@@_obj_#1.#2 }
+      { \tl_set_eq:Nc #3 { g_@@_obj_#1.#2 } }
+      {
+        \tl_clear:N #3
+        \tc_store_if_exist:nTF {#1}
+          { \msg_error:nnnn { tccore } { unknown-field } {#1} {#2} }
+          { \msg_error:nnn { tccore } { unknown-id } {#1} }
+      }
+  }
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \tc_store_clear:n #1
+  {
+    \seq_if_exist:cT { g_@@_fields_#1_seq }
+      {
+        \seq_map_inline:cn { g_@@_fields_#1_seq }
+          { \cs_undefine:c { g_@@_obj_#1.##1 } }
+        \seq_gclear:c { g_@@_fields_#1_seq }
+      }
+  }
+\cs_new_protected:Npn \tc_store_clear_all:
+  { \seq_map_function:NN \g_@@_store_ids_seq \tc_store_clear:n }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
