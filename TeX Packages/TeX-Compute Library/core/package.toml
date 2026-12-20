@@ -13,6 +13,7 @@ surd   = ["msg", "bigint", "rat", "number"]
 parse  = ["msg"]
 setup  = []
 theme  = ["msg"]
+lua    = ["bigint"]
 command = ["msg", "number", "parse", "store", "setup", "theme"]
 
 [keys.name]

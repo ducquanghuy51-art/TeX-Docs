@@ -60,7 +60,7 @@
 \tl_new:N \l_@@_bigint_tmp_tl
 % Helper: normalize integer string (strip leading zeros, handle "-0" -> "0")
 \cs_new:Npn \tc_bigint_norm:n #1
-  { \@@_bigint_norm_i:e { \tl_trim_spaces:n {#1} } }
+  { \@@_bigint_norm_i:e { \exp_args:Ne \tl_trim_spaces:n {#1} } }
 \cs_new:Npn \@@_bigint_norm_i:n #1
   {
     \tl_if_empty:nTF {#1}

@@ -59,6 +59,11 @@ local function write_ins(dtxfiles)
     local target, guard = stem .. ".code.tex", "code"
     if stem == module then target, guard = stem .. ".sty", "package" end
     lines[#lines + 1] = "  \\file{" .. target .. "}{\\from{" .. dtx .. "}{" .. guard .. "}}"
+    -- <name>-lua.dtx còn sinh <name>-lua.lua (guard `lua`), không lời đầu TeX.
+    if stem == module .. "-lua" then
+      lines[#lines + 1] = "  \\file{" .. stem .. ".lua}{\\nopreamble\\nopostamble\\from{"
+        .. dtx .. "}{lua}}"
+    end
   end
   lines[#lines + 1] = "}"
   lines[#lines + 1] = "\\endbatchfile"
