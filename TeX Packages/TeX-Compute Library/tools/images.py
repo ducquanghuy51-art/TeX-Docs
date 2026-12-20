@@ -1,4 +1,5 @@
 """T7 và T9: kiểm tra ảnh của hình vẽ và lời giải."""
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -52,6 +53,8 @@ def render(work, name, theme, engine, env, compile_tex, tag):
 def check(work, name, env, compile_tex, engine="pdflatex"):
     """Trả về danh sách lỗi; bỏ qua nếu máy không có pdftoppm."""
     if not shutil.which("pdftoppm"):
+        if os.environ.get("CI"):  # trên Actions không được bỏ qua
+            return ["[T7] máy CI không có pdftoppm"]
         print("  ảnh: bỏ qua (không có pdftoppm)", flush=True)
         return []
     errors = []
@@ -67,4 +70,5 @@ def check(work, name, env, compile_tex, engine="pdflatex"):
         errors.append("[T9] đổi theme không làm đổi ảnh")
     if share(dark[2], (0x1F, 0x3A, 0x33)) < 0.01:
         errors.append("[T9] theme nền tối không tô màu nền của hình và lời giải")
+    print(f"  ảnh: {first[0]}x{first[1]}, trắng {white:.2f}, nền tối {share(dark[2], (0x1F, 0x3A, 0x33)):.2f}", flush=True)
     return errors
