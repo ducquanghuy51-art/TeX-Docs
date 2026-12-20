@@ -119,7 +119,9 @@ def check_modules(report, root, manifest):
             report.add("2", where, f"phụ thuộc vòng qua `{module}`")
     for folder, expected in (("src", modules), ("drivers", drivers)):
         found = {p.stem for p in (root / folder).glob("*.dtx")}
-        wanted = {f"{name}-{m}" for m in expected} | ({name} if folder == "src" else set())
+        wanted = {f"{name}-{m}" for m in expected}
+        if folder == "src":
+            wanted |= {name} | {f"tctheme-{t}" for t in manifest.get("themes", [])}
         for stem in sorted(found - wanted):
             report.add("2", where, f"`{folder}/{stem}.dtx` không khai báo trong package.toml")
         for stem in sorted(wanted - found):
@@ -176,7 +178,8 @@ def check_code(report, root, manifest):
                 report.add("L6", here, f"mã trình bày trong src/: `{found.group(0)}`")
             if is_driver and (found := HARDCODED_STYLE.search(code)):
                 report.add("H1", here, f"viết cứng hình thức: `{found.group(0)}`")
-            if user_command and (found := user_command.search(code)):
+            theme_file = path.name.startswith("tctheme-")  # viết bằng API công khai (7.5)
+            if user_command and not theme_file and (found := user_command.search(code)):
                 report.add("A4", here, f"gọi lệnh người dùng `{found.group(0)}`")
 
 

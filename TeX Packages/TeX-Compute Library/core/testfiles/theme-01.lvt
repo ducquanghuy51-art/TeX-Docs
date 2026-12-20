@@ -1,0 +1,113 @@
+% Themes: inheritance, selection, styles, modes, catalogue, errors.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_new:N \l_test_tl
+\tc_theme_new_role:nn { tree.edge } { edge }
+\cs_new_protected:Npn \Role #1
+  {
+    \tc_theme_role:nN {#1} \l_test_tl
+    \iow_log:e { #1 :~ \exp_not:V \l_test_tl }
+  }
+\cs_new_protected:Npn \Token #1
+  { \iow_log:e { #1 = \tc_theme_token:n {#1} } }
+\cs_new_protected:Npn \Color #1#2#3 { \iow_log:e { #1 ~ #2 ~ #3 } }
+\cs_new_protected:Npn \Colors { \tc_theme_map_colors:N \Color }
+\cs_new_protected:Npn \Use #1 { \tc_theme_use:n {#1} }
+\cs_new_protected:Npn \Renderer #1
+  {
+    \tc_theme_renderer:nNTF {#1} \l_test_tl
+      { \iow_log:e { #1 ~ uses ~ \exp_not:V \l_test_tl } }
+      { \iow_log:e { #1 ~ uses ~ the ~ default } }
+  }
+\cs_new_protected:Npn \Hook #1 { \tc_theme_hook:nn {#1} { after } }
+\cs_new_protected:Npn \ClassColour
+  { \cs_new:cpn { \c_backslash_str color@tcPrimary } { } }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{default-inheritance}{
+  \Role{line}
+  \Role{prob.tree.edge}
+  \Token{line.thick}
+  \Colors
+}
+\TEST{style-is-local}{
+  \begingroup
+    \TCStyle{role=line, style={red}}
+    \Role{prob.tree.edge}
+    \TCStyle{role=prob.tree.edge, style={blue}}
+    \Role{prob.tree.edge}
+  \endgroup
+  \Role{prob.tree.edge}
+}
+\TEST{select-theme}{
+  \begingroup
+    \TCTheme{name=sgk-vietnam}
+    \Role{axis}
+    \Token{line.thick}
+    \TCTheme{name=chalkboard-edu, for=prob}
+    \Use{prob}\Token{color.canvas}
+    \Use{geo}\Token{color.canvas}
+  \endgroup
+  \Use{prob}\Token{color.canvas}
+}
+\TEST{every-theme-loads}{
+  \TCTheme{name=cornell-pastel}\Token{color.ink}
+  \TCTheme{name=handwriting-sketch}\Role{line}
+  \TCTheme{name=default}
+}
+\TEST{define-theme}{
+  \TCDefineTheme{name=exam, parent=sgk-vietnam,
+    tokens={color.primary={HTML}{1B365D}, line.thick=2pt},
+    roles={point={mark=square, mark size=2pt}}}
+  \TCTheme{name=exam}
+  \Token{color.primary}
+  \Token{line.thick}
+  \Role{vertex}
+  \TCTheme{name=default}
+}
+\TEST{bw-mode}{
+  \begingroup
+    \TCTheme{mode=bw}
+    \Role{curve.secondary}
+    \Colors
+  \endgroup
+  \Role{curve.secondary}
+}
+\TEST{class-sync-keeps-class-colours}{
+  \begingroup
+    \ClassColour
+    \TCTheme{name=class-sync}
+    \Colors
+  \endgroup
+}
+\TEST{renderer-and-hook}{
+  \Renderer{geo.point}
+  \TCSetRenderer{role=point, code=\mypoint}
+  \Renderer{geo.point}
+  \AddToHook{tc/draw/axis/after}{\TYPE{hook ran}}
+  \Hook{axis}
+  \Hook{grid}
+}
+\TEST{show-theme}{\TCShow{theme}}
+\TEST{errors-unknown-theme-unknown-role-unknown-token}{
+  \TCTheme{name=nothing}
+  \TCTheme{mode=grey}
+  \TCStyle{role=nothing.here, style={red}}
+  \Role{nothing}
+  \TCDefineTheme{name=bad, tokens={color.nope=1}}
+  \TCDefineTheme{name=bad, roles={nope={red}}}
+  \TCDefineTheme{name=bad, parent=nothing}
+  \TCTheme{name=bad}
+  \Token{nope.token}
+}
+\TEST{no-tikz}{
+  \ifdefined\tikzpicture\TYPE{tikz loaded}\else\TYPE{tikz not loaded}\fi
+}
+\END

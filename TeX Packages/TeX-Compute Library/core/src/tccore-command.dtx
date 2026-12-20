@@ -51,8 +51,28 @@
 %     \cs{TCDefinePreset}|{| name = \meta{name}, \meta{settings} |}|
 %     \cs{TCShow}|{| command = \meta{name}, id = \meta{id} |}|
 %   \end{syntax}
-%   Names a group of settings. Writes to the log the keys of a command or
-%   the fields of an object.
+%   Names a group of settings. Writes to the log the keys of a command,
+%   the fields of an object, or with |theme| the catalogue of tokens and
+%   roles in force.
+% \end{function}
+%
+% \begin{function}{\TCDefineTheme, \TCTheme, \TCStyle, \TCSetRenderer}
+%   \begin{syntax}
+%     \cs{TCDefineTheme}|{name=, parent=, tokens={}, roles={}}|
+%     \cs{TCTheme}|{name=, for=, mode=color or bw}|
+%     \cs{TCStyle}|{role=, style={}}|
+%     \cs{TCSetRenderer}|{role=, code=}|
+%   \end{syntax}
+%   Defines a theme; selects one, for all packages or for one; adds keys
+%   to a role; replaces the renderer of a role. Selection and styles are
+%   local to the group.
+% \end{function}
+%
+% \begin{function}[EXP]{\TCToken}
+%   \begin{syntax}
+%     \cs{TCToken}\Arg{token}
+%   \end{syntax}
+%   The value of a token, for use inside styles.
 % \end{function}
 %
 % The store is global: a \texttt{<P>Scope} isolates settings, not yet
@@ -72,6 +92,9 @@
 \prop_new:N \l_@@_command_layer_prop
 \seq_new:N \l_@@_command_twice_seq
 \seq_new:N \l_@@_command_alone_seq
+\prop_new:N \l_@@_command_token_prop
+\prop_new:N \l_@@_command_role_prop
+\tl_new:N \l_@@_command_parent_tl
 \seq_new:N \g_@@_command_prefix_seq
 \tl_new:N \l_@@_command_name_tl
 \tl_new:N \l_@@_command_prefix_tl
@@ -92,6 +115,7 @@
   {
     \seq_new:c { g_@@_command_#1_keys_seq }
     \seq_new:c { g_@@_command_#1_need_seq }
+    \seq_new:c { g_@@_command_#1_free_seq }
     \clist_map_inline:nn {#2} { \@@_command_key:nn {#1} {##1} }
     \tl_new:c { g_@@_command_#1_prefix_tl }
     \seq_map_inline:Nn \g_@@_command_prefix_seq
@@ -103,16 +127,20 @@
     \exp_args:Nc \NewDocumentCommand {#1} { +m }
       { \tc_command_run:nn {#1} {##1} }
   }
+\cs_new_protected:Npn \@@_command_mark:nnn #1#2#3
+  {
+    \tl_if_in:NnT \l_@@_command_tl {#2}
+      {
+        \tl_remove_all:Nn \l_@@_command_tl {#2}
+        \seq_gput_right:ce { g_@@_command_#1_#3_seq }
+          { \tl_to_str:N \l_@@_command_tl }
+      }
+  }
 \cs_new_protected:Npn \@@_command_key:nn #1#2
   {
     \tl_set:Nn \l_@@_command_tl {#2}
-    \tl_if_in:NnTF \l_@@_command_tl { ! }
-      {
-        \tl_remove_all:Nn \l_@@_command_tl { ! }
-        \seq_gput_right:ce { g_@@_command_#1_need_seq }
-          { \tl_to_str:N \l_@@_command_tl }
-      }
-      { }
+    \@@_command_mark:nnn {#1} { ! } { need }
+    \@@_command_mark:nnn {#1} { ? } { free }
     \seq_gput_right:ce { g_@@_command_#1_keys_seq }
           { \tl_to_str:N \l_@@_command_tl }
   }
@@ -232,8 +260,12 @@
     \bool_set_false:N \l_tmpa_bool
     \seq_if_in:NnT \l_@@_command_alone_seq {#1}
       {
-        \tc_setup_if_type:nnF {#1} { bool }
-          { \bool_set_true:N \l_tmpa_bool }
+        \seq_if_in:cnF
+          { g_@@_command_ \l_@@_command_name_tl _free_seq } {#1}
+          {
+            \tc_setup_if_type:nnF {#1} { bool }
+              { \bool_set_true:N \l_tmpa_bool }
+          }
       }
     \bool_if:NTF \l_tmpa_bool
       { \@@_command_fail:nnn { bad-input } {#1} { pair } }
@@ -300,6 +332,8 @@
 % \subsection{Developer access}
 %
 %    \begin{macrocode}
+\cs_new_protected:Npn \tc_command_get:nN #1#2
+  { \prop_get:NnN \l_@@_command_prop {#1} #2 }
 \prg_new_protected_conditional:Npnn \tc_command_get:nN #1#2 { TF , T , F }
   {
     \prop_get:NnNTF \l_@@_command_prop {#1} #2
@@ -433,8 +467,9 @@
           \l_@@_command_layer_prop
       }
   }
-\tc_command_new:nnn { TCShow } { command , id }
+\tc_command_new:nnn { TCShow } { command , id , theme? }
   {
+    \tc_command_get:nNT { theme } \l_@@_command_tl { \tc_theme_show: }
     \tc_command_get:nNT { command } \l_@@_command_tl
       { \exp_args:NV \@@_command_show:n \l_@@_command_tl }
     \tc_command_get:nNT { id } \l_@@_command_tl
@@ -468,6 +503,124 @@
       }
       { \tc_msg_report:nnn { unknown-id } {#1} { } }
   }
+%    \end{macrocode}
+%
+% \subsection{Themes}
+%
+% Nothing is defined if a token, a role or the parent is unknown.
+%    \begin{macrocode}
+\tc_command_new:nnn { TCDefineTheme }
+  { name! , parent , tokens , roles , on-error }
+  { \@@_command_define_theme: }
+\cs_new_protected:Npn \@@_command_define_theme:
+  {
+    \tc_command_get:nN { name } \l_@@_command_id_tl
+    \tc_command_get:nNF { parent } \l_@@_command_parent_tl
+      {
+        \tl_set:Nn \l_@@_command_parent_tl { default }
+        \str_if_eq:VnT \l_@@_command_id_tl { default }
+          { \tl_clear:N \l_@@_command_parent_tl }
+      }
+    \tc_command_get:nNF { tokens } \l_@@_command_field_tl
+      { \tl_clear:N \l_@@_command_field_tl }
+    \tc_command_get:nNF { roles } \l_@@_command_best_tl
+      { \tl_clear:N \l_@@_command_best_tl }
+    \@@_command_pairs:NNn \l_@@_command_token_prop
+      \l_@@_command_field_tl { token }
+    \@@_command_pairs:NNn \l_@@_command_role_prop
+      \l_@@_command_best_tl { role }
+    \@@_command_parent:
+    \bool_if:NT \l_@@_command_ok_bool
+      {
+        \exp_args:NVV \tc_theme_define:nnNN \l_@@_command_id_tl
+          \l_@@_command_parent_tl \l_@@_command_token_prop
+          \l_@@_command_role_prop
+      }
+  }
+%    \end{macrocode}
+% Loading the parent runs the commands of its file in a group, so the
+% values read above survive.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_command_parent:
+  {
+    \tl_if_empty:NF \l_@@_command_parent_tl
+      {
+        \exp_args:NV \tc_theme_load:n \l_@@_command_parent_tl
+        \exp_args:NV \tc_theme_if_exist:nF \l_@@_command_parent_tl
+          {
+            \@@_command_fail:nVn { unknown-theme }
+              \l_@@_command_parent_tl { }
+          }
+      }
+  }
+%    \end{macrocode}
+% Reads |name = value| pairs into |#1| and checks every name.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_command_pairs:NNn #1#2#3
+  {
+    \exp_args:NV \tc_parse_keyval:nN #2 #1
+    \prop_map_inline:Nn #1
+      {
+        \tl_set:Nn \l_@@_command_tl {##1}
+        \tl_remove_once:Ne \l_@@_command_tl { \tl_to_str:n { bw: } }
+        \use:c { tc_theme_if_#3 :VF } \l_@@_command_tl
+          { \@@_command_fail:nnn { unknown-#3 } {##1} { } }
+      }
+  }
+\cs_generate_variant:Nn \tl_remove_once:Nn { Ne }
+\prg_generate_conditional_variant:Nnn \tc_theme_if_role:n { V } { F , TF }
+\prg_generate_conditional_variant:Nnn \tc_theme_if_token:n { V } { F }
+\tc_command_new:nnn { TCTheme } { name , for , mode , on-error }
+  {
+    \tc_command_get:nNT { mode } \l_@@_command_tl
+      { \exp_args:NV \tc_theme_mode:n \l_@@_command_tl }
+    \tc_command_get:nNT { name } \l_@@_command_id_tl
+      { \@@_command_select_theme: }
+  }
+\cs_new_protected:Npn \@@_command_select_theme:
+  {
+    \tc_command_get:nNF { for } \l_@@_command_field_tl
+      { \tl_clear:N \l_@@_command_field_tl }
+    \exp_args:NV \tc_theme_load:n \l_@@_command_id_tl
+    \exp_args:NV \tc_theme_if_exist:nTF \l_@@_command_id_tl
+      {
+        \exp_args:NVV \tc_theme_set:nn \l_@@_command_id_tl
+          \l_@@_command_field_tl
+      }
+      {
+        \exp_args:NnV \tc_msg_report:nnn { unknown-theme }
+          \l_@@_command_id_tl { }
+      }
+  }
+\tc_command_new:nnn { TCStyle } { role! , style! , on-error }
+  {
+    \tc_command_get:nN { role } \l_@@_command_id_tl
+    \tc_command_get:nN { style } \l_@@_command_field_tl
+    \tc_theme_if_role:VTF \l_@@_command_id_tl
+      {
+        \exp_args:NVV \tc_theme_style:nn \l_@@_command_id_tl
+          \l_@@_command_field_tl
+      }
+      {
+        \exp_args:NnV \tc_msg_report:nnn { unknown-role }
+          \l_@@_command_id_tl { }
+      }
+  }
+\tc_command_new:nnn { TCSetRenderer } { role! , code! , on-error }
+  {
+    \tc_command_get:nN { role } \l_@@_command_id_tl
+    \tc_command_get:nN { code } \l_@@_command_field_tl
+    \tc_theme_if_role:VTF \l_@@_command_id_tl
+      {
+        \exp_args:NVV \tc_theme_renderer_set:nn \l_@@_command_id_tl
+          \l_@@_command_field_tl
+      }
+      {
+        \exp_args:NnV \tc_msg_report:nnn { unknown-role }
+          \l_@@_command_id_tl { }
+      }
+  }
+\NewExpandableDocumentCommand \TCToken { m } { \tc_theme_token:n {#1} }
 %</code>
 %    \end{macrocode}
 %

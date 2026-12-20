@@ -14,6 +14,13 @@
 \DocInput{tccore-surd.dtx}
 \DocInput{tccore-parse.dtx}
 \DocInput{tccore-setup.dtx}
+\DocInput{tccore-theme.dtx}
+\DocInput{tctheme-default.dtx}
+\DocInput{tctheme-sgk-vietnam.dtx}
+\DocInput{tctheme-cornell-pastel.dtx}
+\DocInput{tctheme-handwriting-sketch.dtx}
+\DocInput{tctheme-chalkboard-edu.dtx}
+\DocInput{tctheme-class-sync.dtx}
 \DocInput{tccore-command.dtx}
 \end{document}
 %</driver>
@@ -27,7 +34,7 @@
 % \begin{documentation}
 %
 % The shared core of the library. Its document commands are
-% \cs{TCDefinePreset} and \cs{TCShow}.
+% \cs{TCDefinePreset}, \cs{TCShow} and the theme commands.
 % The options |draw| and |explain| are accepted and do nothing: the
 % core has no driver.
 %
@@ -57,7 +64,9 @@
 \file_input:n { tccore-surd.code.tex }
 \file_input:n { tccore-parse.code.tex }
 \file_input:n { tccore-setup.code.tex }
+\file_input:n { tccore-theme.code.tex }
 \file_input:n { tccore-command.code.tex }
+\tc_theme_load:n { default }
 %</package>
 %    \end{macrocode}
 %

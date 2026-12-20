@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \subsection{Theme \texttt{cornell-pastel}}
+%
+%   Soft colours on cream paper, for note pages.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \subsection{Theme \texttt{cornell-pastel}}
+%
+%    \begin{macrocode}
+%<*code>
+\TCDefineTheme{
+  name   = cornell-pastel,
+  tokens = {
+    color.canvas     = {HTML}{FFFDF7},
+    color.ink        = {HTML}{2F3640},
+    color.primary    = {HTML}{35648F},
+    color.secondary  = {HTML}{9B4F6E},
+    color.accent     = {HTML}{3F7560},
+    color.highlight  = {HTML}{FCE9C6},
+    color.muted      = {HTML}{636973},
+    color.axis       = {HTML}{4A505A},
+    color.grid       = {HTML}{E3DDD0},
+  },
+  roles = { area = {fill opacity=0.7}, line = {line join=round} },
+}
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

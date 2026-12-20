@@ -1,5 +1,7 @@
 name     = "tccore"
 prefixes = ["TC"]
+themes   = ["default", "sgk-vietnam", "cornell-pastel", "handwriting-sketch",
+            "chalkboard-edu", "class-sync"]
 
 [modules]            # tên = các module được phép phụ thuộc
 msg   = []
@@ -10,7 +12,8 @@ number = ["msg", "bigint", "rat"]
 surd   = ["msg", "bigint", "rat", "number"]
 parse  = ["msg"]
 setup  = []
-command = ["msg", "number", "parse", "store", "setup"]
+theme  = ["msg"]
+command = ["msg", "number", "parse", "store", "setup", "theme"]
 
 [keys.name]
 type = "text"
@@ -24,6 +27,34 @@ meaning = "Tên lệnh cần xem"
 type = "bool"
 meaning = "Áp dụng cho mọi đối tượng"
 
+[keys.parent]
+type = "text"
+meaning = "Theme cha"
+
+[keys.tokens]
+type = "keyval"
+meaning = "Token của theme"
+
+[keys.roles]
+type = "keyval"
+meaning = "Vai trò của theme"
+
+[keys.for]
+type = "text"
+meaning = "Gói được áp dụng"
+
+[keys.mode]
+type = "choice"
+meaning = "In màu hay đen trắng"
+
+[keys.role]
+type = "text"
+meaning = "Vai trò cần đổi"
+
+[keys.code]
+type = "text"
+meaning = "Bộ vẽ thay thế"
+
 [commands.TCDefinePreset]
 group  = "N1"
 level  = "basic"
@@ -34,4 +65,28 @@ keys   = ["name", "decimals", "number", "locale", "on-error"]
 group  = "N7"
 level  = "basic"
 status = "experimental"
-keys   = ["command", "id"]
+keys   = ["command", "id", "theme"]
+
+[commands.TCDefineTheme]
+group  = "N6"
+level  = "basic"
+status = "experimental"
+keys   = ["name", "parent", "tokens", "roles", "on-error"]
+
+[commands.TCTheme]
+group  = "N6"
+level  = "basic"
+status = "experimental"
+keys   = ["name", "for", "mode", "on-error"]
+
+[commands.TCStyle]
+group  = "N6"
+level  = "basic"
+status = "experimental"
+keys   = ["role", "style", "on-error"]
+
+[commands.TCSetRenderer]
+group  = "N6"
+level  = "advanced"
+status = "experimental"
+keys   = ["role", "code", "on-error"]

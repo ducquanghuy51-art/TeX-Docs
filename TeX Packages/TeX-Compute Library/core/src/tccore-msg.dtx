@@ -70,6 +70,7 @@
         { on-error } { error,~warning~or~silent }
         { into }     { a~macro }
         { all }      { true~or~false }
+        { mode }     { color~or~bw }
       }
   }
 \cs_new:Npn \@@_msg_expected_vi:n #1
@@ -91,6 +92,7 @@
         { on-error } { error,~warning~hoặc~silent }
         { into }     { một~macro }
         { all }      { true~hoặc~false }
+        { mode }     { color~hoặc~bw }
       }
   }
 \msg_new:nnn { tccore } { unknown-id }
@@ -161,6 +163,24 @@
         { silent }  { }
       }
       { \msg_error:nnnn { tccore } {#1} {#2} {#3} }
+  }
+\msg_new:nnn { tccore } { unknown-theme }
+  {
+    \@@_msg_text:nn
+      { There~is~no~theme~'#1'. }
+      { Không~có~theme~'#1'. }
+  }
+\msg_new:nnn { tccore } { unknown-role }
+  {
+    \@@_msg_text:nn
+      { There~is~no~role~'#1'. }
+      { Không~có~vai~trò~'#1'. }
+  }
+\msg_new:nnn { tccore } { unknown-token }
+  {
+    \@@_msg_text:nn
+      { There~is~no~token~'#1'. }
+      { Không~có~token~'#1'. }
   }
 %</code>
 %    \end{macrocode}

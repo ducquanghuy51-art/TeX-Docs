@@ -1,0 +1,39 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \subsection{Theme \texttt{chalkboard-edu}}
+%
+%   Light chalk on a dark green board.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \subsection{Theme \texttt{chalkboard-edu}}
+%
+%    \begin{macrocode}
+%<*code>
+\TCDefineTheme{
+  name   = chalkboard-edu,
+  tokens = {
+    color.canvas     = {HTML}{1F3A33},
+    color.ink        = {HTML}{F2F2EA},
+    color.primary    = {HTML}{FFE08A},
+    color.secondary  = {HTML}{9FD3FF},
+    color.accent     = {HTML}{FFB3B3},
+    color.highlight  = {HTML}{3D5C52},
+    color.muted      = {HTML}{B8C4BE},
+    color.axis       = {HTML}{E0E0D8},
+    color.grid       = {HTML}{3F5A52},
+    line.normal      = 0.8pt,
+    line.thick       = 1.4pt,
+  },
+  roles = { line = {line cap=round} },
+}
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
