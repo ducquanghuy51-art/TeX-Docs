@@ -90,7 +90,7 @@ explain = ["access"]
 | S1 | PHẢI viết nguồn bằng `.dtx`: mã và đặc tả `l3doc` cùng tệp |
 | S2 | `.sty`, `.code.tex` do `l3build unpack` sinh, CẤM đưa vào Git |
 | S3 | Một điểm vào `<name>.sty`: chỉ khai báo tùy chọn và nạp module bằng `\file_input:n` |
-| S4 | Tên module: `msg`, `parse`, `store`, `solve-<chủ-đề>`, `access`, `export` |
+| S4 | Tên module: `msg`, `parse`, `store`, `solve-<chủ-đề>`, `access`, `export`. Driver: `draw`, `explain`, tách tệp thì thêm `-<chủ-đề>` |
 | S5 | CẤM tên theo đợt phát triển: `batch`, `phase`, `m1`, `v2`, `extra`, `misc` |
 | S6 | Mỗi tệp ≤ 600 dòng mã, mỗi hàm ≤ 60 dòng; ngoại lệ ghi lý do trong `package.toml` |
 

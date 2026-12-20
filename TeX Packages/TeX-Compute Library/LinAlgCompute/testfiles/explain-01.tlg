@@ -1,0 +1,101 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: matrix-and-vertices
+============================================================
+\ensuremath {\begin {pmatrix}\frac {1}{2}&2\\3&-\frac {4}{5}\end {pmatrix}}
+\ensuremath {\begin {vmatrix}\frac {1}{2}&2\\3&-\frac {4}{5}\end {vmatrix}}
+\begin {tabular}{|c|c|c|}\hline \__fastlinalg_element:nn {table.header}{Vertex}&\__fastlinalg_element:nn {table.header}{$(x;y)$}&\__fastlinalg_element:nn {table.header}{In the region}\\\hline \ensuremath {O}&\ensuremath {(0;0)}&no\\\hline \ensuremath {A}&\ensuremath {(4;0)}&no\\\hline \ensuremath {B}&\ensuremath {(2;4)}&yes\\\hline \ensuremath {C}&\ensuremath {(0;5)}&yes\\\hline \end {tabular}
+\begin {tabular}{|c|c|c|}\hline \__fastlinalg_element:nn {table.header}{Vertex}&\__fastlinalg_element:nn {table.header}{$(x;y)$}&\__fastlinalg_element:nn {table.header}{$F(x;y)$}\\\hline \ensuremath {O}&\ensuremath {(0;0)}&\colorbox {tcHighlight}{\__fastlinalg_element:nn {table.highlight}{\ensuremath {0}}}\\\hline \ensuremath {A}&\ensuremath {(4;0)}&\ensuremath {160}\\\hline \ensuremath {B}&\ensuremath {(2;4)}&\colorbox {tcHighlight}{\__fastlinalg_element:nn {table.highlight}{\ensuremath {200}}}\\\hline \ensuremath {C}&\ensuremath {(0;5)}&\ensuremath {150}\\\hline \end {tabular}
+============================================================
+============================================================
+TEST 2: systems
+============================================================
+Solving the system
+\ensuremath {\left \{\begin {aligned}2y&=4\\x-y&=-1\end {aligned}\right .}
+\ensuremath {\left (\begin {array}{cc|c}0&2&4\\1&-1&-1\end {array}\right )}
+\ensuremath {\xrightarrow {h\sb {1}\leftrightarrow h\sb {2}}\left (\begin {array}{cc|c}1&-1&-1\\0&2&4\end {array}\right )}
+\ensuremath {\xrightarrow {h\sb {2}\leftarrow \frac {1}{2}h\sb {2}}\left (\begin {array}{cc|c}1&-1&-1\\0&1&2\end {array}\right )}
+\ensuremath {\xrightarrow {h\sb {1}\leftarrow h\sb {1}+h\sb {2}}\left (\begin {array}{cc|c}1&0&1\\0&1&2\end {array}\right )}
+The only solution: \ensuremath {x=1,\quad y=2}
+Solving the system
+\ensuremath {\left \{\begin {aligned}2y&=4\\x-y&=-1\end {aligned}\right .}
+\ensuremath {D=-2}
+\ensuremath {D\sb {x}=-2,\hskip 1em\relax x=\frac {D\sb {x}}{D}}
+\ensuremath {D\sb {y}=-4,\hskip 1em\relax y=\frac {D\sb {y}}{D}}
+The only solution: \ensuremath {x=1,\quad y=2}
+Solving the system
+\ensuremath {\left \{\begin {aligned}2y&=4\\x-y&=-1\end {aligned}\right .}
+\ensuremath {A^{-1}=\begin {pmatrix}\frac {1}{2}&1\\\frac {1}{2}&0\end {pmatrix},\quad X=A^{-1}B}
+The only solution: \ensuremath {x=1,\quad y=2}
+\texttt {[MENU]} \texttt {[9]} \texttt {[1]} \texttt {[2]} 
+Row 1: \ensuremath {0} \texttt {[=]} \ensuremath {2} \texttt {[=]} \ensuremath {4} \texttt {[=]} 
+Row 2: \ensuremath {1} \texttt {[=]} \ensuremath {-1} \texttt {[=]} \ensuremath {-1} \texttt {[=]} 
+\texttt {[HOME]} \texttt {[Equation]} \texttt {[Simul Equation]} \texttt {[2 Unknowns]} 
+Row 1: \ensuremath {0} \texttt {[EXE]} \ensuremath {2} \texttt {[EXE]} \ensuremath {4} \texttt {[EXE]} 
+Row 2: \ensuremath {1} \texttt {[EXE]} \ensuremath {-1} \texttt {[EXE]} \ensuremath {-1} \texttt {[EXE]} 
+Solving the system
+\ensuremath {\left \{\begin {aligned}x+y-z&=1\\2x+2y&=3\end {aligned}\right .}
+\ensuremath {\left (\begin {array}{ccc|c}1&1&-1&1\\2&2&0&3\end {array}\right )}
+\ensuremath {\xrightarrow {h\sb {2}\leftarrow h\sb {2}-2h\sb {1}}\left (\begin {array}{ccc|c}1&1&-1&1\\0&0&2&1\end {array}\right )}
+\ensuremath {\xrightarrow {h\sb {2}\leftarrow \frac {1}{2}h\sb {2}}\left (\begin {array}{ccc|c}1&1&-1&1\\0&0&1&\frac {1}{2}\end {array}\right )}
+\ensuremath {\xrightarrow {h\sb {1}\leftarrow h\sb {1}+h\sb {2}}\left (\begin {array}{ccc|c}1&1&0&\frac {3}{2}\\0&0&1&\frac {1}{2}\end {array}\right )}
+Infinitely many solutions: \ensuremath {x=\frac {3}{2}-y,\quad y\in \mathbb {R},\quad z=\frac {1}{2}}
+Solving the system
+\ensuremath {\left \{\begin {aligned}x+y&=1\\x+y&=2\end {aligned}\right .}
+\ensuremath {\left (\begin {array}{cc|c}1&1&1\\1&1&2\end {array}\right )}
+\ensuremath {\xrightarrow {h\sb {2}\leftarrow h\sb {2}-h\sb {1}}\left (\begin {array}{cc|c}1&1&1\\0&0&1\end {array}\right )}
+No solution.
+============================================================
+============================================================
+TEST 3: discussion-and-regions
+============================================================
+Discussion on $m$
+\ensuremath {\left \{\begin {aligned}mx+y&=1+m\\x+my&=2\end {aligned}\right .}
+\ensuremath {D=m^{2}-1}
+\ensuremath {D\sb {x}=m^{2}+m-2}
+\ensuremath {D\sb {y}=m-1}
+Except below: exactly one solution, \ensuremath {x=\frac {D\sb {x}}{D},\quad y=\frac {D\sb {y}}{D}}
+\ensuremath {m=-1}: no solution
+\ensuremath {m=1}: infinitely many solutions
+Discussion on $m$
+\ensuremath {\left \{\begin {aligned}mx+2y&=1\\x+my&=1\end {aligned}\right .}
+\ensuremath {D=m^{2}-2}
+\ensuremath {D\sb {x}=m-2}
+\ensuremath {D\sb {y}=m-1}
+Except below: exactly one solution, \ensuremath {x=\frac {D\sb {x}}{D},\quad y=\frac {D\sb {y}}{D}}
+\ensuremath {m=-\sqrt {2}}: no solution
+\ensuremath {m=\sqrt {2}}: no solution
+The solution region
+\ensuremath {d\sb {1}:x+2y=10}
+\ensuremath {x+2y\le 10}: the half-plane containing \ensuremath {O}, with \ensuremath {d\sb {1}}.
+\ensuremath {d\sb {2}:2x+y=8}
+\ensuremath {2x+y\le 8}: the half-plane containing \ensuremath {O}, with \ensuremath {d\sb {2}}.
+\ensuremath {d\sb {3}:-x=0}
+\ensuremath {-x\le 0}: the half-plane containing \ensuremath {(1;0)}, with \ensuremath {d\sb {3}}.
+\ensuremath {d\sb {4}:-y=0}
+\ensuremath {-y<0}: the half-plane containing \ensuremath {(0;1)}, without \ensuremath {d\sb {4}}.
+The region is bounded, vertices: \ensuremath {O(0;0)}, \ensuremath {A(4;0)}, \ensuremath {B(2;4)}, \ensuremath {C(0;5)}.
+The solution region
+\ensuremath {d\sb {1}:-x=0}
+\ensuremath {-x<0}: the half-plane containing \ensuremath {(1;0)}, without \ensuremath {d\sb {1}}.
+\ensuremath {d\sb {2}:x=0}
+\ensuremath {x\le 0}: the half-plane not containing \ensuremath {(1;0)}, with \ensuremath {d\sb {2}}.
+The region is empty.
+============================================================
+============================================================
+TEST 4: errors-typeset-nothing
+============================================================
+--- not-solved
+Package fastlinalg Info: 'U' has no result yet: solve it first.
+Package fastlinalg Info: 'F' has no result yet: solve it first.
+Package fastlinalg Info: 'F' has no result yet: solve it first.
+--- casio-size
+Package fastlinalg Info: 'U' is not a system of 2 to 4 equations in as many unknowns.
+Package fastlinalg Info: 'P' is not a system of 2 to 4 equations in as many unknowns.
+--- other
+Package fastlinalg Info: 'R' is not of type 'matrix'.
+Package tccore Info: There is no object 'nothing'. Create it before reading it.
+Package tccore Info: Invalid value 'round'. Expected another value of this key.
+Package tccore Info: Invalid value '991'. Expected another value of this key.
+============================================================

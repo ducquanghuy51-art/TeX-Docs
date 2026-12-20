@@ -12,6 +12,7 @@ solve-reaction = ["msg", "solve-system"]
 solve-plane    = ["msg"]
 solve-region   = ["msg", "solve-plane", "parse", "store", "solve-system"]
 solve-optimize = ["msg", "parse", "solve-region"]
+access         = ["msg", "solve-system", "solve-plane"]
 
 [keys.eq]
 type = "list"
@@ -148,3 +149,47 @@ group  = "N3"
 level  = "basic"
 status = "experimental"
 keys   = ["id", "region", "objective", "expr", "goal", "domain", "locale", "on-error"]
+
+[drivers]
+explain        = ["msg", "access"]
+explain-system = ["msg", "access", "explain"]
+
+[keys.brackets]
+type = "choice"
+choices = ["pmatrix", "bmatrix", "vmatrix", "Vmatrix"]
+meaning = "Kiểu ngoặc của ma trận"
+
+[keys.model]
+type = "choice"
+choices = ["580", "880"]
+meaning = "Đời máy tính bỏ túi"
+
+[commands.LPTableMatrix]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "brackets", "locale", "on-error"]
+
+[commands.LPTableVertices]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]
+
+[commands.LPExplainSystem]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]
+
+[commands.LPExplainRegion]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]
+
+[commands.LPExplainCasio]
+group  = "N5"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "model", "locale", "on-error"]

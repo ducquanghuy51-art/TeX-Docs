@@ -1,0 +1,442 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Tables and explanations}
+%
+% Loaded by the option |explain|. The commands typeset stored results and
+% write no object. Their words follow |locale|; Vietnamese needs a font
+% encoding such as T5.
+%
+% Every element has a theme role:
+% \begin{itemize}
+%   \item |table|, |table.header|, |table.highlight|;
+%   \item |explain.title|, |explain.step|, |explain.result|.
+% \end{itemize}
+% Colours come from the tokens of the theme; |\TCSetRenderer| replaces the
+% typesetting of a role (its code takes the content as one argument) and
+% the hooks |tc/draw/|\meta{role}|/before| and |after| surround it.
+%
+% \begin{function}{\LPTableMatrix}
+%   \begin{syntax}
+%     \cs{LPTableMatrix}|{id=, brackets=pmatrix}|
+%   \end{syntax}
+%   The matrix |id|; |brackets| is an |amsmath| matrix environment.
+% \end{function}
+%
+% \begin{function}{\LPTableVertices}
+%   \begin{syntax}
+%     \cs{LPTableVertices}|{id=}|
+%   \end{syntax}
+%   The vertices of a solved region. With the |id| of an optimum, also the
+%   values of the objective, the extreme ones highlighted.
+% \end{function}
+%
+% \begin{function}{\LPExplainSystem, \LPExplainRegion}
+%   \begin{syntax}
+%     \cs{LPExplainSystem}|{id=}|
+%     \cs{LPExplainRegion}|{id=}|
+%   \end{syntax}
+%   A worked solution of a solved system (the elimination steps, the
+%   determinants, the inverse matrix or the discussion, whichever was used),
+%   or of a solved region.
+% \end{function}
+%
+% \begin{function}{\LPExplainCasio}
+%   \begin{syntax}
+%     \cs{LPExplainCasio}|{id=, model=580}|
+%   \end{syntax}
+%   The calculator keys that enter a system of 2 to 4 equations.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Tables and explanations}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\RequirePackage { amsmath , xcolor }
+\tc_theme_new_role:nn { table.header } { table }
+\tc_theme_new_role:nn { table.highlight } { table }
+\tc_theme_new_role:nn { explain.title } { explain }
+\tc_theme_new_role:nn { explain.step } { explain }
+\tc_theme_new_role:nn { explain.result } { explain }
+\tl_new:N \l_@@_body_tl
+\tl_new:N \l_@@_show_tl
+\tl_new:N \l_@@_part_tl
+\tl_new:N \l_@@_brackets_tl
+\tl_new:N \l_@@_model_tl
+\tl_new:N \l_@@_renderer_tl
+\seq_new:N \l_@@_parts_seq
+%    \end{macrocode}
+%
+% \subsection{Elements}
+%
+%    \begin{macrocode}
+\cs_new:Npn \@@_say:nn #1#2
+  { \str_if_eq:VnTF \l_tc_locale_tl { en } {#2} {#1} }
+\cs_new:Npn \@@_colour_of:n #1
+  {
+    \str_case:nnF {#1}
+      {
+        { explain.title }  { tcPrimary }
+        { explain.result } { tcAccent }
+        { table.header }   { tcPrimary }
+      }
+      { tcInk }
+  }
+\cs_new_protected:Npn \@@_define_colour:nnn #1#2#3
+  { \definecolor {#1} {#2} {#3} }
+\cs_new_protected:Npn \@@_style:
+  {
+    \tc_theme_use:n { fastlinalg }
+    \tc_theme_map_colors:N \@@_define_colour:nnn
+  }
+\cs_new_protected:Npn \@@_element:nn #1#2
+  {
+    \tc_theme_hook:nn {#1} { before }
+    \tc_theme_renderer:nNTF {#1} \l_@@_renderer_tl
+      { \l_@@_renderer_tl {#2} }
+      {
+        \group_begin:
+        \color { \@@_colour_of:n {#1} }
+        #2
+        \group_end:
+      }
+    \tc_theme_hook:nn {#1} { after }
+  }
+\cs_generate_variant:Nn \@@_element:nn { ne , nV }
+\cs_new_protected:Npn \@@_line:nn #1#2
+  { \par \noindent \@@_element:nn {#1} {#2} \par }
+\cs_generate_variant:Nn \@@_line:nn { ne , nV }
+\cs_new_protected:Npn \@@_math_line:nn #1#2
+  { \@@_line:nn {#1} { \ensuremath {#2} } }
+\cs_generate_variant:Nn \@@_math_line:nn { ne , nV }
+%    \end{macrocode}
+%
+% \subsection{Matrices and vertices}
+%
+% Rows of braced numbers, |{{..}{..}}{{..}{..}}|, as the body of an array.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_grid_body:n #1
+  {
+    \seq_clear:N \l_@@_parts_seq
+    \tl_map_inline:nn {#1}
+      {
+        \seq_clear:N \l_tmpa_seq
+        \tl_map_inline:nn {##1}
+          { \seq_put_right:Ne \l_tmpa_seq { \@@_tex:n {####1}
+            } }
+        \seq_put_right:Ne \l_@@_parts_seq
+          { \seq_use:Nn \l_tmpa_seq { & } }
+      }
+    \tl_set:Ne \l_@@_body_tl { \seq_use:Nn
+      \l_@@_parts_seq { \\ } }
+  }
+\cs_generate_variant:Nn \@@_grid_body:n { V }
+\cs_new_protected:Npn \@@_table_matrix:
+  {
+    \tc_command_get:nNF { brackets } \l_@@_brackets_tl
+      { \tl_set:Nn \l_@@_brackets_tl { pmatrix } }
+    \tl_clear:N \l_@@_show_tl
+    \int_step_inline:nn { \@@_item:n { rows } }
+      {
+        \tl_clear:N \l_tmpb_tl
+        \int_step_inline:nn { \@@_item:n { cols } }
+          {
+            \tl_put_right:Ne \l_tmpb_tl
+              { { \@@_item:n { cell.##1.####1 } } }
+          }
+        \tl_put_right:Ne \l_@@_show_tl { { \exp_not:V
+          \l_tmpb_tl } }
+      }
+    \@@_grid_body:V \l_@@_show_tl
+    \int_set:Nn \c@MaxMatrixCols
+      { \int_max:nn { \c@MaxMatrixCols } { \@@_item:n { cols }
+        } }
+    \@@_style:
+    \@@_element:ne { table }
+      {
+        \exp_not:N \ensuremath
+          {
+            \exp_not:N \begin { \l_@@_brackets_tl }
+            \exp_not:V \l_@@_body_tl
+            \exp_not:N \end { \l_@@_brackets_tl }
+          }
+      }
+  }
+%    \end{macrocode}
+% The region of the table is the object itself, or the field |region| of an
+% optimum.
+%    \begin{macrocode}
+\tl_new:N \l_@@_optimum_tl
+\cs_new_protected:Npn \@@_table_vertices:
+  {
+    \tl_set_eq:NN \l_@@_optimum_tl \l_@@_id_tl
+    \tl_set:Ne \l_@@_region_tl { \@@_item:n { region
+      } }
+    \tl_if_empty:NT \l_@@_region_tl
+      {
+        \tl_clear:N \l_@@_optimum_tl
+        \tl_set_eq:NN \l_@@_region_tl \l_@@_id_tl
+      }
+    \@@_has:VnTF \l_@@_region_tl { vertices }
+      { \@@_vertex_rows: }
+      { \@@_fail:nVn { not-solved } \l_@@_region_tl
+        { } }
+  }
+\cs_new_protected:Npn \@@_vertex_rows:
+  {
+    \@@_style:
+    \tl_clear:N \l_@@_body_tl
+    \int_step_inline:nn
+      { \exp_args:NV \tc_store_item:nn \l_@@_region_tl {
+        vertices } }
+      { \@@_vertex_row:n {##1} }
+    \tl_set:Ne \l_@@_part_tl
+      {
+        \exp_not:N \@@_element:nn { table.header }
+          { \@@_say:nn { Đỉnh } { Vertex } }
+        &
+        \exp_not:N \@@_element:nn { table.header } { $ (x ; y)
+          $ }
+        &
+        \exp_not:N \@@_element:nn { table.header }
+          {
+            \tl_if_empty:NTF \l_@@_optimum_tl
+              { \@@_say:nn { Thuộc~miền } { In~the~region } }
+              { $ F(x ; y) $ }
+          }
+      }
+    \@@_element:ne { table }
+      {
+        \exp_not:n { \begin { tabular } { | c | c | c | } \hline }
+        \exp_not:V \l_@@_part_tl
+        \exp_not:n { \\ \hline }
+        \exp_not:V \l_@@_body_tl
+        \exp_not:n { \end { tabular } }
+      }
+  }
+\cs_new_protected:Npn \@@_vertex_field:nN #1#2
+  {
+    \tl_set:Ne #2
+      { \exp_args:NV \tc_store_item:nn \l_@@_region_tl {#1} }
+  }
+\cs_new_protected:Npn \@@_vertex_row:n #1
+  {
+    \@@_vertex_field:nN { vertex.#1.name }
+      \l_@@_name_tl
+    \@@_vertex_field:nN { vertex.#1.x } \l_@@_x_tl
+    \@@_vertex_field:nN { vertex.#1.y } \l_@@_y_tl
+    \tl_set:Ne \l_@@_part_tl
+      {
+        \exp_not:N \ensuremath
+          { ( \@@_tex:V \l_@@_x_tl ;
+            \@@_tex:V \l_@@_y_tl ) }
+      }
+    \tl_put_right:Ne \l_@@_body_tl
+      {
+        \exp_not:N \ensuremath { \l_@@_name_tl }
+        & \exp_not:V \l_@@_part_tl &
+      }
+    \tl_if_empty:NTF \l_@@_optimum_tl
+      {
+        \@@_vertex_field:nN { vertex.#1.in }
+          \l_@@_cell_tl
+        \tl_put_right:Ne \l_@@_body_tl
+          {
+            \str_if_eq:VnTF \l_@@_cell_tl { true }
+              { \@@_say:nn { có } { yes } }
+              { \@@_say:nn { không } { no } }
+          }
+      }
+      { \@@_value_cell:n {#1} }
+    \tl_put_right:Nn \l_@@_body_tl { \\ \hline }
+  }
+\cs_new_protected:Npn \@@_value_cell:n #1
+  {
+    \@@_read:VnN \l_@@_optimum_tl { value.#1 }
+      \l_@@_cell_tl
+    \bool_set_false:N \l_tmpa_bool
+    \clist_map_inline:nn { max , min }
+      {
+        \@@_read:VnN \l_@@_optimum_tl { ##1 }
+          \l_@@_other_tl
+        \str_if_eq:VVT \l_@@_cell_tl \l_@@_other_tl
+          { \bool_set_true:N \l_tmpa_bool }
+      }
+    \tl_set:Ne \l_@@_part_tl
+      { \exp_not:N \ensuremath { \@@_tex:V
+        \l_@@_cell_tl } }
+    \bool_if:NT \l_tmpa_bool
+      {
+        \tl_set:Ne \l_@@_part_tl
+          {
+            \exp_not:n { \colorbox { tcHighlight } }
+              { \exp_not:N \@@_element:nn { table.highlight }
+                { \exp_not:V \l_@@_part_tl } }
+          }
+      }
+    \tl_put_right:NV \l_@@_body_tl \l_@@_part_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Regions}
+%
+% Each half-plane is found with a point that is not on its line: $O$, else
+% $(1;0)$ or $(0;1)$.
+%    \begin{macrocode}
+\tl_new:N \l_@@_a_tl
+\tl_new:N \l_@@_b_tl
+\tl_new:N \l_@@_c_tl
+\cs_new_protected:Npn \@@_half_plane:n #1
+  {
+    \@@_read:VnN \l_@@_id_tl
+      { row.#1. \seq_item:Nn \l_@@_names_seq { 1 } }
+        \l_@@_a_tl
+    \@@_read:VnN \l_@@_id_tl
+      { row.#1. \seq_item:Nn \l_@@_names_seq { 2 } }
+        \l_@@_b_tl
+    \@@_read:VnN \l_@@_id_tl { row.#1.const }
+      \l_@@_c_tl
+    \@@_read:VnN \l_@@_id_tl { row.#1.rel }
+      \l_@@_other_tl
+    \@@_row_left:nN {#1} \l_@@_part_tl
+    \@@_row_right:nN {#1} \l_@@_body_tl
+    \@@_test:
+    \@@_math_line:ne { explain.step }
+      {
+        d\sb{#1} : \exp_not:V \l_@@_part_tl = \exp_not:V
+          \l_@@_body_tl
+      }
+    \@@_line:ne { explain.step }
+      {
+        \exp_not:N \ensuremath
+          {
+            \exp_not:V \l_@@_part_tl
+            \str_if_eq:VnTF \l_@@_other_tl { < }
+              { < } { \exp_not:N \le }
+            \exp_not:V \l_@@_body_tl
+          } : ~
+        \@@_say:nn { nửa~mặt~phẳng~ } { the~half-plane~ }
+        \bool_if:NTF \l_tmpa_bool
+          { \@@_say:nn { chứa~điểm~ } { containing~ } }
+          { \@@_say:nn { không~chứa~điểm~ } { not~containing~
+            } }
+        \exp_not:N \ensuremath { \exp_not:V \l_@@_show_tl } , ~
+        \str_if_eq:VnTF \l_@@_other_tl { < }
+          { \@@_say:nn { không~kể~ } { without~ } }
+          { \@@_say:nn { kể~cả~ } { with~ } }
+        \exp_not:N \ensuremath { d\sb{#1} } .
+      }
+  }
+\cs_new_protected:Npn \@@_test:
+  {
+    \tl_set:Nn \l_@@_show_tl { O }
+    \tl_set_eq:NN \l_@@_cell_tl \l_@@_c_tl
+    \int_compare:nNnT
+      { \exp_args:NV \tc_rat_cmp:nn \l_@@_c_tl { { 0 } { 1 } }
+        } = 0
+      {
+        \int_compare:nNnTF
+          { \exp_args:NV \tc_rat_cmp:nn \l_@@_a_tl { { 0 } { 1
+            } } } = 0
+          {
+            \tl_set:Nn \l_@@_show_tl { (0 ; 1) }
+            \tl_set_eq:NN \l_@@_cell_tl \l_@@_b_tl
+          }
+          {
+            \tl_set:Nn \l_@@_show_tl { (1 ; 0) }
+            \tl_set_eq:NN \l_@@_cell_tl \l_@@_a_tl
+          }
+      }
+    \int_compare:nNnTF
+      { \exp_args:NV \tc_rat_cmp:nn \l_@@_cell_tl { { 0 } { 1
+        } } } < 0
+      { \bool_set_true:N \l_tmpa_bool }
+      { \bool_set_false:N \l_tmpa_bool }
+  }
+\cs_new_protected:Npn \@@_explain_region:
+  {
+    \@@_style:
+    \exp_args:NNe \seq_set_from_clist:Nn \l_@@_names_seq
+      { \@@_item:n { vars } }
+    \@@_line:ne { explain.title }
+      { \@@_say:nn { Biểu~diễn~miền~nghiệm } {
+        The~solution~region } }
+    \int_step_inline:nn { \@@_item:n { rows } } {
+      \@@_half_plane:n {##1} }
+    \str_if_eq:eeTF { \@@_item:n { status } } { empty }
+      {
+        \@@_line:ne { explain.result }
+          { \@@_say:nn { Miền~nghiệm~rỗng. } {
+            The~region~is~empty. } }
+      }
+      { \@@_region_result: }
+  }
+\cs_new_protected:Npn \@@_region_result:
+  {
+    \seq_clear:N \l_@@_parts_seq
+    \int_step_inline:nn { \@@_item:n { vertices } }
+      {
+        \tl_set:Ne \l_@@_x_tl { \@@_item:n {
+          vertex.##1.x } }
+        \tl_set:Ne \l_@@_y_tl { \@@_item:n {
+          vertex.##1.y } }
+        \seq_put_right:Ne \l_@@_parts_seq
+          {
+            \exp_not:N \ensuremath
+              {
+                \@@_item:n { vertex.##1.name }
+                ( \@@_tex:V \l_@@_x_tl ;
+                  \@@_tex:V \l_@@_y_tl )
+              }
+          }
+      }
+    \@@_line:ne { explain.result }
+      {
+        \str_if_eq:eeTF { \@@_item:n { status } } { bounded }
+          { \@@_say:nn { Miền~nghiệm~bị~chặn } {
+            The~region~is~bounded } }
+          {
+            \@@_say:nn { Miền~nghiệm~không~bị~chặn }
+              { The~region~is~unbounded }
+          }
+        \seq_if_empty:NF \l_@@_parts_seq
+          {
+            , ~ \@@_say:nn { các~đỉnh:~ } { vertices:~ }
+            \seq_use:Nn \l_@@_parts_seq { , ~ }
+          }
+        .
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The commands}
+%
+%    \begin{macrocode}
+\tc_command_new:nnn { LPTableMatrix } { id! , brackets , locale ,
+  on-error }
+  { \@@_show:nnnn { matrix } { matrix } { rows } {
+    \@@_table_matrix: } }
+\tc_command_new:nnn { LPTableVertices } { id! , locale , on-error }
+  {
+    \bool_set_true:N \l_@@_ok_bool
+    \tc_command_get:nN { id } \l_@@_id_tl
+    \@@_has:VnTF \l_@@_id_tl { type }
+      { \@@_table_vertices: }
+      { \exp_args:NnV \tc_msg_report:nnn { unknown-id }
+        \l_@@_id_tl { } }
+  }
+\tc_command_new:nnn { LPExplainRegion } { id! , locale , on-error }
+  { \@@_show:nnnn { region } { region } { status } {
+    \@@_explain_region: } }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

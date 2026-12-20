@@ -21,7 +21,7 @@ PACKAGE_REQUIRED = {"package.toml", "build.lua", "README.md", "CHANGELOG.md", "s
 PACKAGE_ALLOWED = PACKAGE_REQUIRED | {"drivers", "build"}
 MODULE_NAME = re.compile(r"^(msg|parse|store|solve-[a-z0-9]+(-[a-z0-9]+)*|access|export)$")
 CORE_MODULES = {"bigint", "rat", "surd", "number", "parse", "store", "setup", "command", "msg", "theme", "lua"}
-DRIVERS = {"draw", "explain"}
+DRIVER_NAME = re.compile(r"^(draw|explain)(-[a-z0-9]+)*$")
 BANNED_NAME = re.compile(r"(^|-)(batch|phase|m\d+|v\d+|extra|misc)($|-|\d)")
 KEY_TYPES = {"int", "number", "rational", "point", "list", "id", "ref", "macro", "choice", "bool", "text", "keyval"}
 KEBAB = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
@@ -103,12 +103,13 @@ def check_modules(report, root, manifest):
         if not (module in CORE_MODULES if is_core else MODULE_NAME.match(module)):
             report.add("S4", where, f"tên module không đúng chuẩn: `{module}`")
     for driver in drivers:
-        if driver not in DRIVERS:
+        if not DRIVER_NAME.match(driver):
             report.add("S4", where, f"driver chỉ được là draw, explain: `{driver}`")
     declared = {**modules, **drivers}
     for module, deps in declared.items():
         for dep in deps:
-            if dep not in modules:
+            # tệp driver được dựa vào tệp driver khác
+            if dep not in modules and not (module in drivers and dep in drivers):
                 report.add("2", where, f"`{module}` phụ thuộc module không tồn tại `{dep}`")
 
     def cyclic(module, seen):
@@ -204,7 +205,7 @@ def check_registry(report, root, manifest, shared_keys):
             if key not in shared_keys and key not in own:
                 report.add("K6", where, f"`{command}` dùng khóa chưa khai báo `{key}`")
     in_code = set()
-    for path in (root / "src").glob("*.dtx"):
+    for path in [*(root / "src").glob("*.dtx"), *(root / "drivers").glob("*.dtx")]:
         for _number, code in macrocode(path):
             in_code.update(re.findall(r"\\tc_command_new:nnn\s*\{\s*\\?([A-Za-z]+)", code))
     for command in sorted(in_code - set(commands)):

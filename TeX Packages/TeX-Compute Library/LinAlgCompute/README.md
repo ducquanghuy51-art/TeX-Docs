@@ -8,7 +8,9 @@ Hiện có: khai báo đối tượng (`\LPDefineSystem`, `\LPDefineRegion`,
 `\LPGet`, `\LPPrint`, `\LPClear`, `LPScope`. Giải hệ tuyến tính bằng `\LPSolveSystem` (Gauss, Cramer, ma trận nghịch đảo, biện luận hệ
 2×2 theo tham số). Ma trận: `\LPSolveMatrix`; phương trình
 hóa học: `\LPSolveReaction`. Miền nghiệm: `\LPSolveRegion`, `\LPSolvePoint`; cực trị:
-`\LPSolveOptimum`; chưa có bảng, hình.
+`\LPSolveOptimum`; bảng và lời
+giải (tùy chọn `explain`): `\LPTableMatrix`, `\LPTableVertices`,
+`\LPExplainSystem`, `\LPExplainRegion`, `\LPExplainCasio`. Chưa có hình vẽ.
 
 ```latex
 \usepackage{fastlinalg}

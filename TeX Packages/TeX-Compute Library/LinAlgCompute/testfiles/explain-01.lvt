@@ -1,0 +1,99 @@
+% Tables and worked solutions.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage[explain]{fastlinalg}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% the results only, without the data of the system
+\cs_new_protected:Npn \RESULTS #1
+  {
+    \tc_store_fields:nN {#1} \l_test_seq
+    \seq_map_inline:Nn \l_test_seq
+      {
+        \str_if_in:nnF {##1} { row. }
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\ExplSyntaxOn
+\cs_new_protected:Npn \LOGGED #1 { \iow_log:e { \tl_to_str:n {#1} } }
+\ExplSyntaxOff
+\TCSetRenderer{role=explain, code=\LOGGED}
+\TCSetRenderer{role=table, code=\LOGGED}
+\begin{document}
+\START
+\LPSetup{locale=en}
+\TEST{matrix-and-vertices}{
+  \LPDefineMatrix{id=A, entries={1/2,2;3,-4/5}}
+  \LPTableMatrix{id=A}
+  \LPTableMatrix{id=A, brackets=vmatrix}
+  \LPDefineRegion{id=R, ineq={x+2y<=10, 2x+y<=8, x>=0, y>0}}
+  \LPSolveRegion{id=R}
+  \LPTableVertices{id=R}
+  \LPSolveOptimum{id=Q, region=R, expr=40x+30y}
+  \LPTableVertices{id=Q, locale=en}
+}
+\TEST{systems}{
+  \LPDefineSystem{id=S, eq={2y=4, x-y=-1}}
+  \LPSolveSystem{id=S}
+  \LPExplainSystem{id=S}
+  \LPSolveSystem{id=S, method=cramer}
+  \LPExplainSystem{id=S}
+  \LPSolveSystem{id=S, method=inverse}
+  \LPExplainSystem{id=S, locale=en}
+  \LPExplainCasio{id=S}
+  \LPExplainCasio{id=S, model=880}
+  \LPDefineSystem{id=I, eq={x+y-z=1, 2x+2y=3}}
+  \LPSolveSystem{id=I}
+  \LPExplainSystem{id=I}
+  \LPDefineSystem{id=N, eq={x+y=1, x+y=2}}
+  \LPSolveSystem{id=N}
+  \LPExplainSystem{id=N}
+}
+\TEST{discussion-and-regions}{
+  \LPDefineSystem{id=P, eq={m x + y = m+1, x + m y = 2}, param=m}
+  \LPSolveSystem{id=P}
+  \LPExplainSystem{id=P}
+  \LPDefineSystem{id=V, eq={m x + 2y = 1, x + m y = 1}, param=m}
+  \LPSolveSystem{id=V}
+  \LPExplainSystem{id=V, locale=en}
+  \LPExplainRegion{id=R}
+  \LPDefineRegion{id=E, ineq={x>0, x<=0}}
+  \LPSolveRegion{id=E}
+  \LPExplainRegion{id=E}
+}
+\TEST{errors-typeset-nothing}{
+  \LPSetup{on-error=warning}
+  \LPDefineSystem{id=U, eq={x+y=1}}
+  \TYPE{--- not-solved}
+  \LPExplainSystem{id=U}
+  \LPDefineRegion{id=F, ineq={x>0}}
+  \LPExplainRegion{id=F}
+  \LPTableVertices{id=F}
+  \TYPE{--- casio-size}
+  \LPExplainCasio{id=U}
+  \LPExplainCasio{id=P}
+  \TYPE{--- other}
+  \LPTableMatrix{id=R}
+  \LPTableVertices{id=nothing}
+  \LPTableMatrix{id=A, brackets=round}
+  \LPExplainCasio{id=S, model=991}
+}
+\END

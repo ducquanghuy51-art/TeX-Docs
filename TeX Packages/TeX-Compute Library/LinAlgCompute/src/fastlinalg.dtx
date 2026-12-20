@@ -16,6 +16,9 @@
 \DocInput{fastlinalg-solve-plane.dtx}
 \DocInput{fastlinalg-solve-region.dtx}
 \DocInput{fastlinalg-solve-optimize.dtx}
+\DocInput{fastlinalg-access.dtx}
+\DocInput{fastlinalg-explain.dtx}
+\DocInput{fastlinalg-explain-system.dtx}
 \end{document}
 %</driver>
 % \fi
@@ -31,8 +34,8 @@
 % The package is being moved from the earlier \pkg{fastlinalg}: it can
 % define objects, solve linear systems, compute with matrices, balance
 % chemical equations, and analyse and optimise over regions of the plane,
-% but cannot draw yet. The options |draw|
-% and |explain| are accepted and do nothing for now.
+% but cannot draw yet. The option |explain| (off by default) loads tables
+% and worked solutions; |draw| is accepted and does nothing for now.
 %
 % Every command takes one list of |key = value| pairs. The commands
 % \cs{LPSetup}, \cs{LPVal}, \cs{LPGet}, \cs{LPPrint}, \cs{LPClear} and
@@ -54,7 +57,7 @@
 \keys_define:nn { fastlinalg }
   {
     draw    .code:n = { } ,
-    explain .code:n = { }
+    explain .bool_gset:N = \g_@@_explain_bool
   }
 \ProcessKeyOptions [ fastlinalg ]
 \tc_command_prefix:n { LP }
@@ -68,6 +71,27 @@
 \file_input:n { fastlinalg-solve-plane.code.tex }
 \file_input:n { fastlinalg-solve-region.code.tex }
 \file_input:n { fastlinalg-solve-optimize.code.tex }
+\file_input:n { fastlinalg-access.code.tex }
+\bool_if:NTF \g_@@_explain_bool
+  {
+    \file_input:n { fastlinalg-explain.code.tex }
+    \file_input:n { fastlinalg-explain-system.code.tex }
+  }
+  {
+    \clist_map_inline:nn
+      {
+        LPTableMatrix , LPTableVertices , LPExplainSystem ,
+        LPExplainRegion , LPExplainCasio
+      }
+      {
+        \tc_command_new:nnn {#1}
+          { id , brackets , model , locale , on-error }
+          {
+            \tc_msg_report:nnnn { fastlinalg } { driver-missing }
+              {#1} { explain }
+          }
+      }
+  }
 %</package>
 %    \end{macrocode}
 %

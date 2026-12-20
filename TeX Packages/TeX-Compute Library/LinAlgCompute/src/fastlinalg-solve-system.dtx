@@ -78,6 +78,43 @@
 % first $n$ columns. |det| is the determinant of those columns when
 % $m=n$.
 %    \begin{macrocode}
+\bool_new:N \l_@@_trace_bool
+\int_new:N \l_@@_step_int
+\tl_new:N \l_@@_grid_tl
+%    \end{macrocode}
+% While |trace| is true, each row operation and the matrix it gives are
+% added to the result: |{swap}{i}{j}|, |{scale}{i}{f}| or |{add}{i}{f}{j}|,
+% the last one meaning row $i$ plus $f$ times row $j$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_step:n #1
+  {
+    \bool_if:NT \l_@@_trace_bool
+      {
+        \int_incr:N \l_@@_step_int
+        \@@_result:en { step. \int_use:N
+          \l_@@_step_int .op } {#1}
+        \@@_step_matrix:
+      }
+  }
+\cs_generate_variant:Nn \@@_step:n { e }
+\cs_new_protected:Npn \@@_step_matrix:
+  {
+    \tl_clear:N \l_@@_grid_tl
+    \int_step_inline:nn { \l_@@_m_int }
+      {
+        \tl_clear:N \l_tmpb_tl
+        \int_step_inline:nn { \l_@@_w_int }
+          {
+            \@@_cell_get:nnN {##1} {####1} \l_tmpa_tl
+            \tl_put_right:Ne \l_tmpb_tl { { \exp_not:V \l_tmpa_tl } }
+          }
+        \tl_put_right:Ne \l_@@_grid_tl { { \exp_not:V
+          \l_tmpb_tl } }
+      }
+    \@@_result:eV { step. \int_use:N \l_@@_step_int
+      .matrix }
+      \l_@@_grid_tl
+  }
 \cs_new_protected:Npn \@@_reduce:
   {
     \int_zero:N \l_@@_rank_int
@@ -120,7 +157,15 @@
       { \exp_args:NVV \tc_rat_mul:nn \l_@@_det_tl
         \l_@@_pivot_tl }
     \int_compare:nNnF \l_@@_found_int =
-      \l_@@_rank_int { \@@_swap: }
+      \l_@@_rank_int
+      {
+        \@@_swap:
+        \@@_step:e
+          {
+            { swap } { \int_use:N \l_@@_rank_int }
+            { \int_use:N \l_@@_found_int }
+          }
+      }
     \int_step_inline:nn { \l_@@_w_int }
       {
         \@@_cell_get:nnN \l_@@_rank_int {##1}
@@ -128,6 +173,15 @@
         \@@_cell_put:nne \l_@@_rank_int {##1}
           { \exp_args:NVV \tc_rat_div:nn \l_@@_cell_tl
             \l_@@_pivot_tl }
+      }
+    \str_if_eq:VVF \l_@@_pivot_tl \c_@@_one_tl
+      {
+        \@@_step:e
+          {
+            { scale } { \int_use:N \l_@@_rank_int }
+            { \exp_args:NVV \tc_rat_div:nn \c_@@_one_tl
+              \l_@@_pivot_tl }
+          }
       }
     \int_step_inline:nn { \l_@@_m_int }
       {
@@ -171,6 +225,13 @@
             \@@_cell_put:nne {#1} {##1}
               { \exp_args:NVV \tc_rat_sub:nn \l_@@_cell_tl
                 \l_@@_other_tl }
+          }
+        \@@_step:e
+          {
+            { add } {#1}
+            { \exp_args:NVV \tc_rat_sub:nn \c_@@_zero_tl
+              \l_@@_factor_tl }
+            { \int_use:N \l_@@_rank_int }
           }
       }
   }
@@ -346,7 +407,19 @@
 \cs_new_protected:Npn \@@_solve_numeric:
   {
     \@@_fill_system:
+    \int_zero:N \l_@@_step_int
+    \bool_lazy_or:nnT
+      { \tl_if_empty_p:N \l_@@_method_tl }
+      { \str_if_eq_p:Vn \l_@@_method_tl { gauss } }
+      {
+        \bool_set_true:N \l_@@_trace_bool
+        \@@_step_matrix:
+      }
     \@@_reduce:
+    \bool_if:NT \l_@@_trace_bool
+      { \@@_result:ne { steps } { \int_use:N
+        \l_@@_step_int } }
+    \bool_set_false:N \l_@@_trace_bool
     \@@_classify:
     \bool_lazy_and:nnTF
       {
@@ -364,7 +437,7 @@
   }
 \cs_new_protected:Npn \@@_result:nn #1#2
   { \prop_put:Nnn \l_@@_result_prop {#1} {#2} }
-\cs_generate_variant:Nn \@@_result:nn { nV , ne , en }
+\cs_generate_variant:Nn \@@_result:nn { nV , ne , en , eV }
 \cs_new_protected:Npn \@@_publish_numeric:
   {
     \@@_result:nV { status } \l_@@_status_str
