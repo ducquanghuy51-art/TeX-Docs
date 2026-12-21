@@ -13,7 +13,7 @@ Số liệu đếm trên mã gói cũ (`TeX Packages/TeX-Compute Packages/`). "L
 | `SetCompute` | `Set`, `Logic` | 7.900 | 29 | 10 | Venn, Karnaugh; phân tích cú pháp riêng |
 | `SeqCompute` | `Seq`, `Fin` | 7.100 | 29 | 10 | Gói cũ có driver `exam`, bảng, TikZ (sẽ gộp vào `explain` và `draw`) |
 | `TrigCompute` | `Trig` | 6.800 | 28 | 10 | Gói cũ có driver `exam` (gộp vào `explain`); cần số thực |
-| `StatCompute` | `Stat` | 9.900 | 102 | 12 | Nhiều lệnh nhất; nạp `fastplots` |
+| `StatCompute` | `Stat` | 9.900 | 102 | 12 | Nhiều lệnh nhất; gói cũ có driver vẽ biểu đồ `fastplots` (nguyên mẫu, 4 tệp, chỉ có trong `StatCompute/drivers/`), sẽ gộp vào `draw` |
 | `GraphCompute` | `Graph` | 16.600 | 32 | 33 | Thuật toán đồ thị (luồng, ghép cặp, tô màu); gói cũ có driver bảng, TikZ, `exam` (gộp vào `explain` và `draw`) |
 | `FuncCompute` | `Calc` | 14.600 | 69 | 32 | Hai tệp Lua; đạo hàm, tích phân; kích thước lớn nhất trong bảy |
 
@@ -61,7 +61,7 @@ Bước 4 chỉ dùng số hữu tỉ và căn bậc hai. Bảy gói còn lại 
 | Rà tên hàm dùng chung trong bảy gói (nhân số lớn, số hữu tỉ, số thực, phân tích cú pháp, kho đối tượng) | Mỗi gói cũ có `kernel`, `parser`, `store` riêng; cái nào dùng lại được `tccore` | Bảng đối chiếu trong plan-007 |
 | Quyết định chỗ đặt số thực (sin, cos, log, căn): module mới `tccore-real` hay trong từng gói | `TrigCompute`, `FuncCompute`, `StatCompute` đều cần | Đo hai cách như bước 2, chọn bằng số |
 | Quyết định chỗ đặt biểu thức đại số (phân tích và tính một biến) | `FuncCompute`, `TrigCompute`, `SeqCompute` cần | Cùng cách trên |
-| Thêm vai trò theme cho thứ chưa có: bảng thống kê, sơ đồ cây, đồ thị, biểu đồ Venn, bảng Karnaugh | Driver mới phải dùng vai trò, không viết cứng | `check.py` H1; test theme |
+| Thêm vai trò theme cho thứ chưa có: bảng thống kê, sơ đồ cây, đồ thị, biểu đồ Venn, bảng Karnaugh; bảng màu tuần hoàn cho nhiều chuỗi số liệu (`fastplots-themes` cũ có, `tccore` chưa): token hoặc vai trò `chart.series.<k>` | Driver mới phải dùng vai trò, không viết cứng | `check.py` H1; test theme |
 | Mở rộng `compare_legacy.py` thành công cụ chạy được cho mọi gói | Mỗi gói cần bộ so riêng | Test công cụ |
 | Mẫu một công thức đo G2–G4 cho gói mới | Tránh mỗi gói tự đo một kiểu | `bench.py check` |
 
