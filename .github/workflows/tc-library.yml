@@ -43,16 +43,6 @@ jobs:
       - id: list
         run: echo "packages=$(python "$LIBRARY/tools/check.py" list)" >> "$GITHUB_OUTPUT"
 
-  tools:
-    needs: fast
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python "$LIBRARY/tools/check.py" tools
-
   full:
     needs: plan
     runs-on: ubuntu-latest
@@ -96,6 +86,21 @@ jobs:
       - name: Cài pdftoppm cho phép so ảnh
         run: sudo apt-get install -y --no-install-recommends poppler-utils
       - run: python "$LIBRARY/tools/check.py" full --no-tools --package "${{ matrix.package }}"
+
+  tools:
+    needs: fast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: *packages
+      - name: Cài pdftoppm cho phép so ảnh
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - run: python "$LIBRARY/tools/check.py" tools
 
   perf:
     # G4: so với commit gốc của pull request, hoặc với commit trước khi push.
