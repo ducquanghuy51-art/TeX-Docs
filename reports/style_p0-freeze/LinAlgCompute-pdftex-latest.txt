@@ -1,0 +1,8 @@
+status: failure
+sha: b1979e8561fa95fc81cbe9330a32bd331debfe9d
+job: LinAlgCompute-pdftex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build check
+[G6] LinAlgCompute: compat-vietnamese-01.log: Package babel Warning: No input encoding specified for Vietnamese on input line 146.
+HỎNG: 1 lỗi
