@@ -1,0 +1,23 @@
+status: failure
+sha: 074d73bab56e187455636225e123860970ca1845
+job: StatCompute-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  StatCompute: l3build check
+[check] StatCompute: `l3build check -e luatex` trả mã 1
+Running checks on
+  contract-load-01 (1/4)
+          --> failed
+
+  contract-load-02 (2/4)
+          --> failed
+
+  define-01 (3/4)
+  solve-describe-01 (4/4)
+
+  Check failed with difference files
+  - ./build/test/contract-load-01.luatex.diff
+  - ./build/test/contract-load-02.luatex.diff
+
+
+HỎNG: 1 lỗi
