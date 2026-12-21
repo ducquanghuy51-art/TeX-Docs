@@ -1,0 +1,9 @@
+status: failure
+sha: ade931c6211ead18eb9c778e9d48a5fa3595f81b
+job: LinAlgCompute-pdftex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build check
+[G6] LinAlgCompute: compat-vietnamese-01.log: Package babel Warning: No hyphenation patterns were preloaded for
+[G6] LinAlgCompute: compat-vietnamese-01.log: Package babel Warning: No input encoding specified for Vietnamese on input line 146.
+HỎNG: 2 lỗi
