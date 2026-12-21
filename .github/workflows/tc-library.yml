@@ -34,25 +34,34 @@ jobs:
     needs: fast
     runs-on: ubuntu-latest
     outputs:
-      packages: ${{ steps.list.outputs.packages }}
+      matrix: ${{ steps.list.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - id: list
-        run: echo "packages=$(python "$LIBRARY/tools/check.py" list)" >> "$GITHUB_OUTPUT"
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=""
+          if [ "$GITHUB_REF_NAME" != "style/p0-freeze" ]; then
+            git fetch -q origin style/p0-freeze || true
+            base=$(git merge-base HEAD origin/style/p0-freeze 2>/dev/null || true)
+          fi
+          echo "matrix=$(python "$LIBRARY/tools/check.py" matrix --ref "$GITHUB_REF_NAME" ${base:+--base $base})" >> "$GITHUB_OUTPUT"
 
   full:
     needs: plan
     runs-on: ubuntu-latest
-    name: full (${{ matrix.package }}, ${{ matrix.texlive }})
+    name: full (${{ matrix.package }}, ${{ matrix.part }}, ${{ matrix.texlive }})
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
-      matrix:
-        # TeX Live hiện hành và năm trước; mỗi gói một job chạy song song.
-        texlive: ["latest", "2025"]
-        package: ${{ fromJson(needs.plan.outputs.packages) }}
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -84,8 +93,38 @@ jobs:
             beamer
             hyperref
       - name: Cài pdftoppm cho phép so ảnh
+        if: matrix.part == 'rest'
         run: sudo apt-get install -y --no-install-recommends poppler-utils
-      - run: python "$LIBRARY/tools/check.py" full --no-tools --package "${{ matrix.package }}"
+      - name: Kiểm
+        run: |
+          set -o pipefail
+          python "$LIBRARY/tools/check.py" full --no-tools --package "${{ matrix.package }}" --part "${{ matrix.part }}" 2>&1 | tee "$RUNNER_TEMP/out.txt"
+      - name: Báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/report.sh "${{ matrix.package }}-${{ matrix.part }}-${{ matrix.texlive }}" "$RUNNER_TEMP/out.txt" "${{ job.status }}"
+
+  bless:
+    needs: fast
+    if: contains(github.event.head_commit.message, '[bless ')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: *packages
+      - name: Sinh .tlg
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: .github/scripts/bless.sh
+      - name: Báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/report.sh bless /dev/null "${{ job.status }}"
 
   tools:
     needs: fast

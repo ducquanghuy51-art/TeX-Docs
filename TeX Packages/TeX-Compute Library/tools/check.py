@@ -337,11 +337,46 @@ def clean_install(root, name, work):
             raise RuntimeError("; ".join(found))
 
 
-def full(packages):
+ENGINES = ("pdftex", "xetex", "luatex")
+PARTS = (*ENGINES, "rest")
+MAINLINE = "style/p0-freeze"
+
+
+def changed_packages(library, base):
+    """Gói có tệp đổi so với `base`; đổi lõi, công cụ hay workflow thì mọi gói."""
+    done = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=library,
+                          capture_output=True, text=True)
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=library,
+                         capture_output=True, text=True).stdout.strip()
+    prefix = library.resolve().relative_to(Path(top).resolve()).as_posix() + "/"
+    files = [line for line in done.stdout.splitlines()]
+    everything = any(not f.startswith(prefix) or f[len(prefix):].split("/")[0] in ("core", "tools", "keys.toml", "build-common.lua")
+                     for f in files)
+    names = [p.name for p in discover(library)]
+    if everything:
+        return names
+    return [n for n in names if any(f.startswith(prefix + n + "/") for f in files)]
+
+
+def matrix(library, ref, base):
+    """Ma trận job cho Actions: gói x phần x bản TeX Live."""
+    names = [p.name for p in discover(library)]
+    if ref != MAINLINE and base:
+        names = changed_packages(library, base)
+    texlive = ["latest", "2025"] if ref == MAINLINE else ["latest"]
+    return {"include": [{"package": n, "part": part, "texlive": tl}
+                        for n in names for part in PARTS for tl in texlive]}
+
+
+def full(packages, part=None):
     errors = []
     for root in packages:
         name = tomllib.loads((root / "package.toml").read_text(encoding="utf-8"))["name"]
         steps = [("check", ["l3build", "check"]), ("doc", ["l3build", "doc"]), ("ctan", ["l3build", "ctan"])]
+        if part in ENGINES:
+            steps = [("check", ["l3build", "check", "-e", part])]
+        elif part == "rest":
+            steps = steps[1:]
         for step, command in steps:
             print(f"  {root.name}: l3build {step}", flush=True)
             try:
@@ -353,6 +388,8 @@ def full(packages):
             folders = {"check": build.glob("test*"), "doc": [build / "doc"], "ctan": []}[step]
             for folder in folders:
                 errors += [f"[G6] {root.name}: {w}" for w in warnings_in(folder)]
+        if part in ENGINES:
+            continue
         print(f"  {root.name}: cài sạch", flush=True)
         try:
             with tempfile.TemporaryDirectory() as tmp:
@@ -379,9 +416,12 @@ def generate(packages):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("tier", nargs="?", default="full", choices=["fast", "full", "perf", "tools", "list"])
+    parser.add_argument("tier", nargs="?", default="full", choices=["fast", "full", "perf", "tools", "list", "matrix"])
     parser.add_argument("--package", help="chỉ một gói, theo tên thư mục")
     parser.add_argument("--generate", action="store_true")
+    parser.add_argument("--part", choices=PARTS, help="full: một engine, hoặc `rest` (tài liệu, ctan, cài sạch, oracle)")
+    parser.add_argument("--ref", default=MAINLINE, help="matrix: tên nhánh")
+    parser.add_argument("--base", help="matrix: commit gốc để chọn gói đổi")
     parser.add_argument("--no-tools", action="store_true", help="full: bỏ test công cụ (chạy ở job riêng)")
     parser.add_argument("--baseline", type=Path, default=LIBRARY / "bench" / "baseline.json")
     args = parser.parse_args()
@@ -390,6 +430,9 @@ def main():
         sys.exit(f"không có gói `{args.package}`")
     if args.generate:
         generate(packages)
+        return
+    if args.tier == "matrix":
+        print(json.dumps(matrix(LIBRARY, args.ref, args.base)))
         return
     if args.tier == "list":
         print(json.dumps([p.name for p in packages]))
@@ -406,15 +449,16 @@ def main():
     errors = fast(LIBRARY, packages)
     print(f"tầng nhanh: {len(errors)} lỗi, {len(packages)} gói")
     if args.tier == "full" and not errors:
-        for label, command in ((("test công cụ", [sys.executable, "-m", "unittest", "discover", "-s", "tools", "-q"]),) if not args.no_tools else ()):
+        for label, command in ((("test công cụ", [sys.executable, "-m", "unittest", "discover", "-s", "tools", "-q"]),) if not (args.no_tools or args.part) else ()):
             print(f"  {label}", flush=True)
             try:
                 run(command, LIBRARY)
             except RuntimeError as problem:
                 errors.append(f"[tools] {problem}")
-        errors += full(packages)
-        print("  oracle", flush=True)
-        errors += oracle.check(packages)
+        errors += full(packages, args.part)
+        if args.part in (None, "rest"):
+            print("  oracle", flush=True)
+            errors += oracle.check(packages)
     for error in errors:
         print(error)
     print("ĐẠT" if not errors else f"HỎNG: {len(errors)} lỗi")
