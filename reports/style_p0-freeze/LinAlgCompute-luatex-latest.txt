@@ -1,0 +1,7 @@
+status: success
+sha: b1979e8561fa95fc81cbe9330a32bd331debfe9d
+job: LinAlgCompute-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build check
+ĐẠT
