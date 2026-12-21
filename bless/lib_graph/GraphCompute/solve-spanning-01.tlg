@@ -1,0 +1,160 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: kruskal-and-prim
+============================================================
+ka.type=spanning
+ka.source_id=g
+ka.edge.1.from=B
+ka.edge.1.to=C
+ka.edge.1.w=1
+ka.edge.2.from=A
+ka.edge.2.to=C
+ka.edge.2.w=2
+ka.edge.3.from=D
+ka.edge.3.to=E
+ka.edge.3.w=2
+ka.edge.4.from=E
+ka.edge.4.to=F
+ka.edge.4.w=3
+ka.edge.5.from=B
+ka.edge.5.to=D
+ka.edge.5.w=5
+ka.algorithm=kruskal
+ka.goal=min
+ka.weight=13
+ka.count=5
+ka.components=1
+ka.status=tree
+ka.edges=B-C,A-C,D-E,E-F,B-D
+kb.type=spanning
+kb.source_id=g
+kb.edge.1.from=A
+kb.edge.1.to=C
+kb.edge.1.w=2
+kb.edge.2.from=C
+kb.edge.2.to=B
+kb.edge.2.w=1
+kb.edge.3.from=B
+kb.edge.3.to=D
+kb.edge.3.w=5
+kb.edge.4.from=D
+kb.edge.4.to=E
+kb.edge.4.w=2
+kb.edge.5.from=E
+kb.edge.5.to=F
+kb.edge.5.w=3
+kb.algorithm=prim
+kb.goal=min
+kb.weight=13
+kb.count=5
+kb.components=1
+kb.status=tree
+kb.edges=A-C,C-B,B-D,D-E,E-F
+kc.type=spanning
+kc.source_id=g
+kc.edge.1.from=C
+kc.edge.1.to=E
+kc.edge.1.w=10
+kc.edge.2.from=C
+kc.edge.2.to=D
+kc.edge.2.w=8
+kc.edge.3.from=D
+kc.edge.3.to=F
+kc.edge.3.w=6
+kc.edge.4.from=B
+kc.edge.4.to=D
+kc.edge.4.w=5
+kc.edge.5.from=A
+kc.edge.5.to=B
+kc.edge.5.w=4
+kc.algorithm=kruskal
+kc.goal=max
+kc.weight=33
+kc.count=5
+kc.components=1
+kc.status=tree
+kc.edges=C-E,C-D,D-F,B-D,A-B
+kd.type=spanning
+kd.source_id=g
+kd.edge.1.from=C
+kd.edge.1.to=E
+kd.edge.1.w=10
+kd.edge.2.from=C
+kd.edge.2.to=D
+kd.edge.2.w=8
+kd.edge.3.from=D
+kd.edge.3.to=F
+kd.edge.3.w=6
+kd.edge.4.from=D
+kd.edge.4.to=B
+kd.edge.4.w=5
+kd.edge.5.from=B
+kd.edge.5.to=A
+kd.edge.5.w=4
+kd.algorithm=prim
+kd.goal=max
+kd.weight=33
+kd.count=5
+kd.components=1
+kd.status=tree
+kd.edges=C-E,C-D,D-F,D-B,B-A
+============================================================
+============================================================
+TEST 2: forest-and-parallel-edges
+============================================================
+fa.type=spanning
+fa.source_id=f
+fa.edge.1.from=A
+fa.edge.1.to=B
+fa.edge.1.w=1
+fa.edge.2.from=C
+fa.edge.2.to=D
+fa.edge.2.w=2
+fa.algorithm=kruskal
+fa.goal=min
+fa.weight=3
+fa.count=2
+fa.components=3
+fa.status=forest
+fa.edges=A-B,C-D
+fb.type=spanning
+fb.source_id=f
+fb.edge.1.from=A
+fb.edge.1.to=B
+fb.edge.1.w=1
+fb.edge.2.from=C
+fb.edge.2.to=D
+fb.edge.2.w=2
+fb.algorithm=prim
+fb.goal=min
+fb.weight=3
+fb.count=2
+fb.components=3
+fb.status=forest
+fb.edges=A-B,C-D
+fc.type=spanning
+fc.source_id=one
+fc.algorithm=kruskal
+fc.goal=min
+fc.weight=0
+fc.count=0
+fc.components=1
+fc.status=tree
+fc.edges=
+============================================================
+============================================================
+TEST 3: errors-write-nothing
+============================================================
+Package fastgraph Info: 'GraphSolveSpanning' works on an undirected graph.
+Package fastgraph Info: 'none' is not a graph defined with 'GraphDefineGraph'.
+Package fastgraph Info: 'boruvka' is not a valid value for 'algorithm'.
+Package fastgraph Info: 'big' is not a valid value for 'goal'.
+Package fastgraph Info: 'Z' is not a vertex of the graph.
+Package fastgraph Info: 'GraphSolveSpanning' needs the key 'into'.
+ea is not defined
+eb is not defined
+ec is not defined
+ed is not defined
+ee is not defined
+============================================================
