@@ -48,7 +48,7 @@ Có năm "ngôn ngữ" khác nhau: biểu thức một biến f(x) (Func), f(n) 
 
 ## 2. Quyết định đề xuất
 
-### D1. Không tạo `tccore-real`
+### D1. Không tạo `tccore-real`; vòng lặp nặng có hai nhánh (đã đo, sửa ở mục 3.2)
 
 Số thực dùng thẳng `\fp_*` của expl3. Lõi chỉ thêm các hàm trợ giúp mà ba gói đều cần: so sánh có dung sai, làm tròn và định dạng số thực (`tc_number_round` đã có cho phân số), đánh dấu "chính xác" và "gần đúng" trong kho. Kiểm: một bài đo tích phân bằng `\fp_*` so với Lua (mục 3, 5.0b); nếu Lua nhanh hơn trên 3 lần thì dùng Lua cho vòng lặp nặng của Func.
 
@@ -89,11 +89,32 @@ Mỗi đợt kết thúc bằng push và Actions xanh.
 
 `tools/compare_legacy.py` nay là khung chung; phần riêng của mỗi gói nằm trong `tools/legacy/<gói>.py` (đầu vào, cách đọc trường, đường dẫn, lệnh dump). Chạy: `python tools/compare_legacy.py <gói> [hạng-mục]`, mặc định `linalg`. Bước so với gói cũ trên Actions vẫn thành công (606 ca, không chênh lệch), và 606 ca sinh ra giống hệt bản trước (so băm). Thêm test `test_legacy.py`. Trạng thái: D1–D3 đã duyệt.
 
+## 3.2 Kết quả đợt 5.0b (commit `b93ae46`, lượt đo 50709475589)
+
+Cùng một máy Actions, trung vị 5 lượt, đã trừ tài liệu rỗng (pdfLaTeX 0,07 s, LuaLaTeX 0,36 s). Mỗi bài 10.000 bước (bài bảng: 2.000 giá trị).
+
+| Bài | `\fp_*` pdfLaTeX | `\fp_*` LuaLaTeX | Lua | Lua nhanh hơn |
+| :--- | ---: | ---: | ---: | ---: |
+| Tích phân `sin(x)e^(-x/3)+√x`, 10.000 điểm | 9,33 s | 10,21 s | 0,001 s | trên 9.000 lần |
+| Tổng `1/k²`, 10.000 số hạng | 0,93 s | 1,03 s | 0,005 s | 200 lần |
+| Bảng 2.000 giá trị `sin` làm tròn 6 chữ số | 0,78 s | 0,79 s | 0,011 s | 70 lần |
+
+Giá trị khớp (tích phân 22,0146149799; tổng 1,6448340718). Bảng chênh một ký tự độ dài (18.796 so với 18.797) do cách in số, không do giá trị.
+
+Nhận xét: ngưỡng 3 lần ở D1 bị vượt rất xa, nên D1 sửa lại:
+
+- Phép tính lẻ (một vài hàm sin, cos, ln) vẫn dùng `\fp_*`, không cần Lua.
+- Vòng lặp nặng (tích phân, tổng dãy, bảng giá trị, thống kê trên nhiều số liệu) phải có nhánh Lua khi chạy LuaTeX. Khi chạy pdfTeX hoặc XeTeX chỉ còn nhánh `\fp_*` chậm, nên kích thước vòng lặp được giới hạn và có cảnh báo khi vượt (ví dụ trên 2.000 bước).
+- Lõi đã có `tccore-lua` và test hai nhánh (T5); các hàm số thực nặng đặt ở đó, cùng giao diện cho cả hai nhánh. `tccore-real` vẫn không tạo.
+- Việc đặt hàm vào `tccore-lua` làm ở đợt 5.0c cùng `tccore-expr`: bộ phân tích biểu thức đưa cây cú pháp, nhánh Lua tính cả vòng lặp trong một lần gọi.
+
+Hạn chế của phép đo: một bộ ba bài, một máy Actions, chỉ đo thời gian (không đo bộ nhớ). Lua dùng số thực 64 bit (`double`), còn `\fp_*` có 16 chữ số có nghĩa; hai nhánh khớp đến 10 chữ số ở các bài trên.
+
 ## 4. Cần bạn duyệt
 
 | Quyết định | Đề xuất |
 | :--- | :--- |
-| D1: không tạo `tccore-real`, dùng `\fp_*` | Duyệt; đổi nếu bài đo 5.0b cho thấy Lua nhanh hơn trên 3 lần |
+| D1: không tạo `tccore-real`; `\fp_*` cho phép tính lẻ, Lua cho vòng lặp nặng (đã duyệt, sửa theo số đo 5.0b) | Duyệt phần sửa ở mục 3.2 |
 | D2: thêm `tccore-expr` dùng chung cho Func, Seq, Trig, Stat | Duyệt; logic của Set, đồ thị của Graph, góc của Trig ở lại gói |
 | D3: danh sách vai trò theme | Duyệt; thêm dần theo từng gói |
 
