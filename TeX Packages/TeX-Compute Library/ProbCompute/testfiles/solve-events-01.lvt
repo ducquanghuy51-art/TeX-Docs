@@ -1,0 +1,116 @@
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{fastprob}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+% messages raised here: not-events events-underdetermined events-inconsistent need-prob bad-query zero-given
+\START
+\TEST{table-two-events}{
+  \ProbDefineEvents{id=e1, p-a=.6, p-b=.5, p-ab=.3}
+  \ProbSolveEvents{id=e1}
+  \SHOW{e1}
+  \ProbDefineEvents{id=e2, p-a=.5, p-b=.4, independent=true}
+  \ProbSolveEvents{id=e2}
+  \SHOW{e2}
+  \ProbDefineEvents{id=e3, p-a=.3, p-b=.2, mutually-exclusive=true}
+  \ProbSolveEvents{id=e3}
+  \SHOW{e3}
+}
+\TEST{table-bayes-union}{
+  \ProbDefineEvents{id=b1, p-a=.3, p-b-given-a=.5, p-b=.4}
+  \ProbSolveEvents{id=b1}
+  \SHOW{b1}
+  \ProbDefineEvents{id=b2, p-a=1/4, p-b=1/3, p-union=1/2}
+  \ProbSolveEvents{id=b2}
+  \SHOW{b2}
+  \ProbDefineEvents{id=b3, p-b=.5, p-a-given-b=.6, p-union=.7}
+  \ProbSolveEvents{id=b3}
+  \SHOW{b3}
+}
+\TEST{table-three-events}{
+  \ProbDefineEvents{id=t1, count=3, p-a=.5, p-b=.4, p-c=.3, p-ab=.2,
+    p-ac=.1, p-bc=.1, p-abc=.05}
+  \ProbSolveEvents{id=t1}
+  \SHOW{t1}
+  \ProbDefineEvents{id=t2, count=3, p-a=.5, p-b=.4, p-c=.2,
+    independent=true}
+  \ProbSolveEvents{id=t2}
+  \SHOW{t2}
+}
+\TEST{queries}{
+  \ProbDefineEvents{id=q0, p-a=.6, p-b=.5, p-ab=.3}
+  \ProbSolveEvents{id=q0, query={A and not B}, given={A or B}, into=\qone}
+  \SHOW{qone}
+  \ProbSolveEvents{id=q0, query={not (A or B)}, into=\qtwo}
+  \SHOW{qtwo}
+  \ProbSolveEvents{id=q0, query={A and B}, given={B}}
+  \SHOW{q0}
+  \ProbDefineEvents{id=q3, count=3, p-a=.5, p-b=.4, p-c=.2,
+    independent=true}
+  \ProbSolveEvents{id=q3, query={A and (B or not C)}, given={not A or C},
+    into=\qfour}
+  \SHOW{qfour}
+  \ProbSolveEvents{id=q3, query={C}, into=\qfive}
+  \SHOW{qfive}
+  \ProbSolveEvents{id=q3, query={A or B and C}, into=\qsix}
+  \SHOW{qsix}
+  \ProbSolveEvents{id=q3, query={not A and B or C}, into=\qseven}
+  \SHOW{qseven}
+}
+\TEST{errors-write-nothing}{
+  \ProbSolveEvents{id=nothing, on-error=warning}
+  \SHOW{nothing}
+  \ProbDefineCount{id=k1, op=fact, n=3}
+  \ProbSolveEvents{id=k1, on-error=warning}
+  \ProbDefineEvents{id=u1, p-a=.3, p-b=.5}
+  \ProbSolveEvents{id=u1, on-error=warning}
+  \SHOW{u1}
+  \ProbDefineEvents{id=i1, p-a=.3, p-b=.5, p-ab=.4}
+  \ProbSolveEvents{id=i1, on-error=warning}
+  \SHOW{i1}
+  \ProbDefineEvents{id=i2, p-a=.3, p-b=.5, p-ab=.1, p-union=.9}
+  \ProbSolveEvents{id=i2, on-error=warning}
+  \ProbDefineEvents{id=n1, p-a=.3, independent=true}
+  \ProbSolveEvents{id=n1, on-error=warning}
+  \SHOW{n1}
+}
+\TEST{bad-queries}{
+  \ProbDefineEvents{id=w1, p-a=.6, p-b=.5, p-ab=.3}
+  \ProbSolveEvents{id=w1, query={A and}, into=\wtwo, on-error=warning}
+  \ProbSolveEvents{id=w1, query={(A or B}, into=\wtwo, on-error=warning}
+  \ProbSolveEvents{id=w1, query={A B}, into=\wtwo, on-error=warning}
+  \ProbSolveEvents{id=w1, query={C}, into=\wtwo, on-error=warning}
+  \ProbSolveEvents{id=w1, query={A+B}, into=\wtwo, on-error=warning}
+  \ProbSolveEvents{id=w1, query={A}, given={}, into=\wtwo,
+    on-error=warning}
+  \SHOW{wtwo}
+  \ProbDefineEvents{id=w3, p-a=1, p-b=.5, p-ab=.5}
+  \ProbSolveEvents{id=w3, query={B}, given={not A}, into=\wthree,
+    on-error=warning}
+  \SHOW{wthree}
+  \ProbDefineEvents{id=w5, p-a=.5, p-b=.5, p-ab=.5}
+  \ProbSolveEvents{id=w5, query={A}, given={not A and not B},
+    into=\wfour}
+  \SHOW{wfour}
+}
+\END
+\end{document}

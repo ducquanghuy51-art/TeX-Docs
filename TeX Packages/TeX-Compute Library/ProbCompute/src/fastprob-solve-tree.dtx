@@ -20,6 +20,36 @@
 %   |child.|$j$|.name|, |child.|$j$|.p|, |root-label|.
 % \end{function}
 %
+% \section{Solving trees}
+%
+% \begin{function}{\ProbSolveTree}
+%   \begin{syntax}
+%     \cs{ProbSolveTree}|{id=, ask=total, event=, into=}|\\
+%     \cs{ProbSolveTree}|{id=, ask=bayes, hypothesis=, evidence=, into=}|
+%   \end{syntax}
+%   Reads the tree |id| and writes a new object (required, not the
+%   tree itself); the tree is not changed. The core types |into| as a
+%   macro: |into=\res| creates the object |res|. A command that fails writes
+%   nothing. |ask=total| gives $P(E)=\sum_i P(A_i)P(E\mid A_i)$ for the
+%   |event| $E$, the name of a child; a branch without that child counts
+%   as probability 0. Fields: |type| (|total-prob|), |source_id|,
+%   |event|, |branches|, then for each branch $i$ the term:
+%   |term.|$i$|.branch|, |term.|$i$|.p| ($P(A_i)$), |term.|$i$|.cond|
+%   ($P(E\mid A_i)$) and |term.|$i$ (the product); |prob| ($P(E)$) and
+%   |complement| ($1-P(E)$). |ask=bayes| gives
+%   $P(H\mid E)=P(H)P(E\mid H)/P(E)$ for the branch |hypothesis| and the
+%   child |evidence|. Fields: |type| (|bayes|), |source_id|,
+%   |hypothesis|, |evidence|, |branches|, the same terms of $P(E)$,
+%   |denominator| ($P(E)$), |numerator| ($P(H)P(E\mid H)$), |posterior|
+%   and |prob| (both $P(H\mid E)$), and for every branch of name $A$:
+%   |numerator.|$A$ and |posterior.|$A$. All values are fractions written
+%   |{p}{q}|. Errors: |not-tree| (|id| is not a tree), |missing-key|
+%   (|ask|, |into|, |event|, |hypothesis| or |evidence| absent),
+%   |bad-value| (|ask| is neither |total| nor |bayes|, or |into| is not a
+%   name or is the tree itself), |unknown-name| (a name that is no branch, or no child) and
+%   |zero-evidence| ($P(E)=0$, checked before any division).
+% \end{function}
+%
 % \end{documentation}
 %
 % \begin{implementation}
@@ -157,6 +187,271 @@
   }
 \cs_generate_variant:Nn \prop_put:Nnn { NVV }
 \cs_generate_variant:Nn \prop_get:NnNTF { NVN }
+%    \end{macrocode}
+%
+% \section{Solving trees}
+%
+% The tree is copied into a property list, so a branch is read by its
+% number; the result is built in the object being written.
+%
+%    \begin{macrocode}
+\prop_new:N \l_@@_tr_prop
+\tl_new:N \l_@@_tr_src_tl
+\tl_new:N \l_@@_tr_ev_tl
+\tl_new:N \l_@@_tr_hyp_tl
+\tl_new:N \l_@@_tr_den_tl
+\tl_new:N \l_@@_tr_cond_tl
+\tl_new:N \l_@@_tr_term_tl
+\tl_new:N \l_@@_tr_p_tl
+\tl_new:N \l_@@_tr_name_tl
+\bool_new:N \l_@@_tr_found_bool
+\cs_new:Npn \@@_tr_count:n #1
+  { \int_eval:n { \prop_item:Nn \l_@@_tr_prop {#1} + 0 } }
+\tc_command_new:nnn { ProbSolveTree }
+  { id! , ask , event , hypothesis , evidence , into , locale , on-error }
+  {
+    \@@_start:nn { total-prob } { ProbSolveTree }
+    \tl_set_eq:NN \l_@@_tr_src_tl \l_@@_id_tl
+    \@@_tr_load:
+    \bool_if:NT \l_@@_ok_bool { \@@_tr_into: }
+    \bool_if:NT \l_@@_ok_bool { \@@_tr_ask: }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_tr_load:
+  {
+    \prop_clear:N \l_@@_tr_prop
+    \exp_args:NV \tc_store_if_exist:nTF \l_@@_id_tl
+      {
+        \tl_set:Ne \l_tmpa_tl
+          {
+            \exp_args:Nee \tc_store_item:nn
+              { \l_@@_id_tl } { type }
+          }
+        \str_if_eq:VnTF \l_tmpa_tl { tree }
+          { \@@_tr_read: } { \@@_tr_not: }
+      }
+      { \@@_tr_not: }
+  }
+\cs_new_protected:Npn \@@_tr_not:
+  { \@@_fail:nVn { not-tree } \l_@@_id_tl { } }
+\cs_new_protected:Npn \@@_tr_read:
+  {
+    \exp_args:NV \tc_store_fields:nN \l_@@_id_tl
+      \l_@@_names_seq
+    \seq_map_inline:Nn \l_@@_names_seq
+      {
+        \prop_put:Nee \l_@@_tr_prop {##1}
+          {
+            \exp_args:Nee \tc_store_item:nn
+              { \l_@@_id_tl } {##1}
+          }
+      }
+  }
+%    \end{macrocode}
+% The result goes to |into|. The core types this key as a macro, so it is
+% written |into=\name| and the new object is called |name|, a name that
+% differs from the tree.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tr_into:
+  {
+    \@@_has:nTF { into }
+      {
+        \str_set:Ne \l_@@_text_str
+          { \exp_last_unbraced:NV \cs_to_str:N \l_@@_raw_tl }
+        \regex_match:nVTF { \A [A-Za-z][-A-Za-z0-9_]* \Z }
+          \l_@@_text_str
+          { \@@_tr_into_set: }
+          { \@@_bad_value:nV { into } \l_@@_text_str }
+      }
+      { \@@_missing:n { into } }
+  }
+\cs_new_protected:Npn \@@_tr_into_set:
+  {
+    \str_if_eq:eeTF { \l_@@_text_str } { \l_@@_tr_src_tl }
+      { \@@_bad_value:nV { into } \l_@@_text_str }
+      { \tl_set:NV \l_@@_id_tl \l_@@_text_str }
+  }
+\cs_new_protected:Npn \@@_tr_ask:
+  {
+    \@@_has:nTF { ask }
+      {
+        \@@_choice:nVnN { ask } \l_@@_raw_tl
+          { total , bayes } \l_@@_choice_tl
+        \bool_if:NT \l_@@_ok_bool
+          {
+            \str_if_eq:VnTF \l_@@_choice_tl { total }
+              { \@@_tr_total: } { \@@_tr_bayes: }
+          }
+      }
+      { \@@_missing:n { ask } }
+  }
+%    \end{macrocode}
+% A name given as a key, which must be a branch or a child of the tree.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tr_name:nN #1#2
+  {
+    \tl_clear:N #2
+    \@@_has:nTF {#1}
+      {
+        \exp_args:NV \@@_text:nN \l_@@_raw_tl
+          \l_@@_text_str
+        \tl_set:NV #2 \l_@@_text_str
+      }
+      { \@@_missing:n {#1} }
+  }
+\cs_new_protected:Npn \@@_tr_known:nnNn #1#2#3#4
+  {
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \bool_set_false:N \l_@@_tr_found_bool
+        \int_step_inline:nn { \@@_tr_count:n {#2} }
+          {
+            \str_if_eq:eeT
+              { \prop_item:Nn \l_@@_tr_prop { #1 . ##1 . name } }
+              {#3}
+              { \bool_set_true:N \l_@@_tr_found_bool }
+          }
+        \bool_if:NF \l_@@_tr_found_bool
+          { \@@_fail:nne { unknown-name } {#4} {#3} }
+      }
+  }
+%    \end{macrocode}
+% The terms of $P(E)$: for each branch $P(A_i)P(E\mid A_i)$, summed.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tr_cond:n #1
+  {
+    \tl_set:Nn \l_@@_tr_cond_tl { { 0 } { 1 } }
+    \int_step_inline:nn { \@@_tr_count:n { children } }
+      {
+        \bool_lazy_and:nnT
+          {
+            \str_if_eq_p:ee
+              { \prop_item:Nn \l_@@_tr_prop
+                { child . ##1 . parent } }
+              {#1}
+          }
+          {
+            \str_if_eq_p:ee
+              { \prop_item:Nn \l_@@_tr_prop
+                { child . ##1 . name } }
+              { \l_@@_tr_ev_tl }
+          }
+          {
+            \tl_set:Ne \l_@@_tr_cond_tl
+              { \prop_item:Nn \l_@@_tr_prop { child . ##1 . p } }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_tr_cond:n { V }
+\cs_new_protected:Npn \@@_tr_terms:
+  {
+    \tl_set:Nn \l_@@_tr_den_tl { { 0 } { 1 } }
+    \@@_put:ne { branches } { \@@_tr_count:n { branches } }
+    \int_step_inline:nn { \@@_tr_count:n { branches } }
+      { \@@_tr_term:n {##1} }
+  }
+\cs_new_protected:Npn \@@_tr_term:n #1
+  {
+    \tl_set:Ne \l_@@_tr_name_tl
+      { \prop_item:Nn \l_@@_tr_prop { branch . #1 . name } }
+    \tl_set:Ne \l_@@_tr_p_tl
+      { \prop_item:Nn \l_@@_tr_prop { branch . #1 . p } }
+    \@@_tr_cond:V \l_@@_tr_name_tl
+    \tl_set:Ne \l_@@_tr_term_tl
+      {
+        \exp_args:NVV \tc_rat_mul:nn \l_@@_tr_p_tl
+          \l_@@_tr_cond_tl
+      }
+    \tl_set:Ne \l_@@_tr_den_tl
+      {
+        \exp_args:NVV \tc_rat_add:nn \l_@@_tr_den_tl
+          \l_@@_tr_term_tl
+      }
+    \@@_put:nV { term . #1 . branch } \l_@@_tr_name_tl
+    \@@_put:nV { term . #1 . p } \l_@@_tr_p_tl
+    \@@_put:nV { term . #1 . cond } \l_@@_tr_cond_tl
+    \@@_put:nV { term . #1 } \l_@@_tr_term_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Total probability}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tr_total:
+  {
+    \@@_tr_name:nN { event } \l_@@_tr_ev_tl
+    \@@_tr_known:nnNn { child } { children } \l_@@_tr_ev_tl
+      { event }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_put:nV { source_id } \l_@@_tr_src_tl
+        \@@_put:nV { event } \l_@@_tr_ev_tl
+        \@@_tr_terms:
+        \@@_put:nV { prob } \l_@@_tr_den_tl
+        \@@_put:ne { complement }
+          {
+            \exp_args:NnV \tc_rat_sub:nn { { 1 } { 1 } }
+              \l_@@_tr_den_tl
+          }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Bayes' rule}
+%
+% $P(E)$ is tested against zero before any division.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tr_bayes:
+  {
+    \@@_tr_name:nN { hypothesis } \l_@@_tr_hyp_tl
+    \@@_tr_name:nN { evidence } \l_@@_tr_ev_tl
+    \@@_tr_known:nnNn { branch } { branches }
+      \l_@@_tr_hyp_tl { hypothesis }
+    \@@_tr_known:nnNn { child } { children } \l_@@_tr_ev_tl
+      { evidence }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_put:nn { type } { bayes }
+        \@@_tr_terms:
+        \str_if_eq:VnTF \l_@@_tr_den_tl { { 0 } { 1 } }
+          {
+            \@@_fail:nVn { zero-evidence }
+              \l_@@_tr_ev_tl { }
+          }
+          { \@@_tr_posts: }
+      }
+  }
+\cs_new_protected:Npn \@@_tr_posts:
+  {
+    \@@_put:nV { source_id } \l_@@_tr_src_tl
+    \@@_put:nV { hypothesis } \l_@@_tr_hyp_tl
+    \@@_put:nV { evidence } \l_@@_tr_ev_tl
+    \@@_put:nV { denominator } \l_@@_tr_den_tl
+    \int_step_inline:nn { \@@_tr_count:n { branches } }
+      { \@@_tr_post:n {##1} }
+  }
+\cs_new_protected:Npn \@@_tr_post:n #1
+  {
+    \tl_set:Ne \l_@@_tr_name_tl
+      { \prop_item:Nn \l_@@_tr_prop { branch . #1 . name } }
+    \tl_set:Ne \l_@@_tr_term_tl
+      { \prop_item:Nn \l_@@_object_prop { term . #1 } }
+    \tl_set:Ne \l_@@_tr_p_tl
+      {
+        \exp_args:NVV \tc_rat_div:nn \l_@@_tr_term_tl
+          \l_@@_tr_den_tl
+      }
+    \@@_put:nV { numerator . \l_@@_tr_name_tl }
+      \l_@@_tr_term_tl
+    \@@_put:nV { posterior . \l_@@_tr_name_tl }
+      \l_@@_tr_p_tl
+    \str_if_eq:eeT { \l_@@_tr_name_tl } { \l_@@_tr_hyp_tl }
+      {
+        \@@_put:nV { numerator } \l_@@_tr_term_tl
+        \@@_put:nV { posterior } \l_@@_tr_p_tl
+        \@@_put:nV { prob } \l_@@_tr_p_tl
+      }
+  }
 %</code>
 %    \end{macrocode}
 %

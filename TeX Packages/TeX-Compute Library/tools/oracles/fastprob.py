@@ -32,7 +32,8 @@ def split(total, rng, parts):
     return [total * Fraction(b - a, 60) for a, b in zip(marks, marks[1:])]
 
 
-PARTS = ("comb", "newton", "classical", "urn")
+PARTS = ("comb", "newton", "classical", "urn", "incexc", "events", "tree",
+         "contingency")
 
 
 def part_cases(rng, count):

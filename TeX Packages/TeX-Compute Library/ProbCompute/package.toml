@@ -9,6 +9,7 @@ solve-comb        = ["msg", "parse", "store"]
 solve-newton      = ["msg", "parse", "store"]
 solve-classical   = ["msg", "parse", "store", "solve-comb"]
 solve-urn         = ["msg", "parse", "store", "solve-comb"]
+solve-incexc     = ["msg", "parse", "store"]
 solve-events      = ["msg", "parse", "store"]
 solve-tree        = ["msg", "parse", "store"]
 solve-contingency = ["msg", "parse", "store"]
@@ -83,7 +84,7 @@ meaning = "Lấy có thứ tự"
 
 [keys.event]
 type = "text"
-meaning = "Điều kiện của biến cố"
+meaning = "Biến cố hoặc điều kiện của biến cố"
 
 [keys.count]
 type = "int"
@@ -210,6 +211,40 @@ meaning = "Số chữ số thập phân của kết quả thực"
 type = "list"
 meaning = "Phân bố, dạng giá trị/xác suất hoặc giá trị/auto"
 
+[keys.query]
+type = "text"
+meaning = "Biến cố cần tính, viết bằng tên và and, or, not"
+
+[keys.given]
+type = "text"
+meaning = "Biến cố đã xảy ra (điều kiện)"
+
+[keys.sets]
+type = "list"
+meaning = "Các tập và số phần tử, dạng A:40, A&B:12"
+
+[keys.universe]
+type = "int"
+meaning = "Số phần tử của tập nền"
+
+[keys.ask]
+type = "choice"
+choices = ["total", "bayes"]
+meaning = "Câu hỏi của cây"
+
+[keys.hypothesis]
+type = "text"
+meaning = "Giả thuyết trong công thức Bayes"
+
+[keys.evidence]
+type = "text"
+meaning = "Bằng chứng trong công thức Bayes"
+
+[keys.first]
+type = "choice"
+choices = ["row", "col"]
+meaning = "Mức đầu của cây dựng từ bảng"
+
 [commands.ProbDefineCount]
 group  = "N2"
 level  = "basic"
@@ -287,6 +322,30 @@ group  = "N3"
 level  = "basic"
 status = "experimental"
 keys   = ["id", "locale", "on-error"]
+
+[commands.ProbSolveEvents]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "query", "given", "into", "locale", "on-error"]
+
+[commands.ProbSolveIncExc]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "sets", "universe", "locale", "on-error"]
+
+[commands.ProbSolveTree]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "ask", "event", "hypothesis", "evidence", "into", "locale", "on-error"]
+
+[commands.ProbSolveTable]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "first", "into", "locale", "on-error"]
 
 [drivers]
 draw    = ["msg"]

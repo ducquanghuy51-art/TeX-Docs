@@ -164,3 +164,16 @@ Khác gói cũ (cần ánh xạ ở 8g): Newton đổi `coeff.k` thành `coeff.i
 Giới hạn: `solve-newton` nhận đúng hai số hạng, n từ 1 đến 200, không số thập phân, không ngoặc lồng (ca nặng như `(-6/5*x^4-3*x)^170` với `find-max-coeff` mất khoảng 18 giây); `solve-urn` đếm theo từng tổ hợp số quả mỗi loại nên chậm với lượt lấy rất dài có hoàn lại trên 5 loại; tên loại không được là `and`, `or`, `not`; đối số của `C`, `A`, `P`, `!` từ 0 đến 200, số mũ từ 0 đến 1000.
 
 Bài học thêm: mỗi tên thông báo phải xuất hiện trong test (ghi một dòng chú thích đầu tệp); thông báo không được chứa tên lệnh người dùng (luật A4).
+
+### 8c. Biến cố, bao hàm loại trừ, cây, bảng (2026-12-21)
+
+Đã làm: bốn lệnh giải `\ProbSolveEvents`, `\ProbSolveIncExc`, `\ProbSolveTree`, `\ProbSolveTable` (module `solve-events`, `solve-incexc` mới, `solve-tree`, `solve-contingency`); mỗi module có test `solve-*-01` đạt trên ba engine và oracle riêng; tài liệu sạch. Viết bằng bốn subagent song song như 8b.
+
+Quyết định: dựng cây từ bảng bằng `\ProbSolveTable{into=...}` thay cho `from=` ở plan; `p-a-union-b` vẫn bỏ (dùng `p-union`).
+
+Điểm cần nhớ:
+- Khóa `into` của lõi có kiểu macro, nên viết `into=\res` và đối tượng mới có id `res` (chỉ chữ cái). Muốn viết `into=res` phải đổi kiểu khóa trong `core/src/tccore-setup.dtx` (ảnh hưởng mọi gói); chưa làm.
+- Events: giải hệ tuyến tính trên 4 hoặc 8 vùng bằng Gauss–Jordan chính xác; dữ liệu không xác định hết các vùng thì báo `events-underdetermined` và không ghi gì (gói cũ ghi phần tính được). Trường dùng gạch nối: `p-union`, `p-only-a`, `p-neither`, `p-not-a`, `is-independent`, `region.xy`; truy vấn ghi `prob`, `regions`.
+- IncExc: 2 đến 4 tập, phải nêu đủ giao; trường `union`, `exactly.k`, `at_least.k`, và với `universe` thêm `neither`, `prob_neither`, `prob_union`; tên tập chỉ chữ, số, gạch ngang.
+- Tree: `ask=total` ghi `term.i`, `prob`, `complement`; `ask=bayes` ghi `denominator`, `numerator`, `posterior`, `prob`, `numerator.<A>`, `posterior.<A>`; cây hai mức.
+- Table: ghi `total`, `row.i.sum`, `col.j.sum`, `row.i.p`, `col.j.p`, `joint.i.j`, `cond_row.i.j`, `cond_col.i.j`, `independent`; cây từ bảng theo `first=row|col`.

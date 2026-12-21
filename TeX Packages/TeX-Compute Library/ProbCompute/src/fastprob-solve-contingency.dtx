@@ -21,6 +21,36 @@
 %   |row.|$i$|.label|, |col.|$j$|.label|.
 % \end{function}
 %
+% \section{Solving tables}
+%
+% \begin{function}{\ProbSolveTable}
+%   \begin{syntax}
+%     \cs{ProbSolveTable}|{id=, first=row, into=}|
+%   \end{syntax}
+%   Computes the totals of the table made by \cs{ProbDefineTable} and
+%   adds them to the same object. Fields: |total|, the sum of the cells;
+%   |row.|$i$|.sum| and |col.|$j$|.sum|; |joint.|$i$|.|$j$, the cell over
+%   the total; |row.|$i$|.p| and |col.|$j$|.p|, the marginal
+%   probabilities; |cond_row.|$i$|.|$j$, the cell over the sum of its
+%   row, and |cond_col.|$i$|.|$j$, the cell over the sum of its column
+%   (a row or column that adds up to 0 has no conditional);
+%   |independent|, |true| when every joint probability is the product of
+%   its marginals, and |false| otherwise. With |into|, which like every |into| of the
+%   library is one control sequence, a tree of the same layout as
+%   \cs{ProbDefineTree} is also made, its |id| being the name of that
+%   control sequence without the backslash: the first
+%   level is made of the rows (|first=row|, the default) or of the
+%   columns (|first=col|), with the marginal probabilities, and the second
+%   level of the conditional probabilities, a probability of 0 being kept.
+%   A branch that adds up to 0 has probability 0 and no children. The
+%   names are the |row.|$i$|.name| and |col.|$j$|.name| when given, and
+%   |R1|, |R2|, \ldots{} or |C1|, |C2|, \ldots{} otherwise. A table whose
+%   cells add up to 0 raises |zero-total|, an |id| that is not defined, or
+%   not a table, raises |not-table|, |first| other than |row| or |col|, and
+%   |into| equal to |id|, raise |bad-value|; the command then writes
+%   nothing.
+% \end{function}
+%
 % \end{documentation}
 %
 % \begin{implementation}
@@ -143,6 +173,274 @@
         \str_if_eq:nnTF {#1} { col.label }
           { \@@_put:ne { col. #2 .label } {#3} }
           { \@@_put:ne { #1 . #2 .name } {#3} }
+      }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \section{Solving tables}
+%
+% The object is read into the property list of the command, the sums are
+% added there, and the object is written back. |x| and |y| are the first
+% and the second way of the tree, |row| or |col|.
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\tl_new:N \l_@@_ct_a_tl
+\tl_new:N \l_@@_ct_b_tl
+\tl_new:N \l_@@_ct_t_tl
+\tl_new:N \l_@@_ct_x_tl
+\tl_new:N \l_@@_ct_y_tl
+\tl_new:N \l_@@_ct_into_tl
+\int_new:N \l_@@_ct_k_int
+\bool_new:N \l_@@_ct_ind_bool
+\prop_new:N \l_@@_ct_tab_prop
+\cs_new:Npn \@@_ct_item:n #1
+  { \prop_item:Nn \l_@@_object_prop {#1} }
+\cs_new:Npn \@@_ct_titem:n #1
+  { \prop_item:Nn \l_@@_ct_tab_prop {#1} }
+\cs_generate_variant:Nn \@@_ct_titem:n { e }
+\cs_new:Npn \@@_ct_name:nn #1#2
+  {
+    \prop_if_in:NnTF \l_@@_ct_tab_prop { #1 . #2 .name }
+      { \@@_ct_titem:n { #1 . #2 .name } }
+      { \str_if_eq:nnTF {#1} { row } { R } { C } #2 }
+  }
+\cs_generate_variant:Nn \@@_ct_name:nn { Vn }
+\cs_new_protected:Npn \@@_ct_get:nN #1#2
+  { \tl_set:Ne #2 { \@@_ct_item:n {#1} } }
+\cs_new_protected:Npn \@@_ct_grid:N #1
+  {
+    \int_step_inline:nn { \@@_ct_item:n { nrows } }
+      { \@@_ct_grid_row:Nn #1 {##1} }
+  }
+\cs_new_protected:Npn \@@_ct_grid_row:Nn #1#2
+  {
+    \int_step_inline:nn { \@@_ct_item:n { ncols } }
+      { #1 {#2} {##1} }
+  }
+%    \end{macrocode}
+%
+% \subsection{Reading, the keys}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ct_no:
+  { \@@_fail:nVn { not-table } \l_@@_id_tl { } }
+\cs_new_protected:Npn \@@_ct_load:
+  {
+    \exp_args:NV \tc_store_if_exist:nTF \l_@@_id_tl
+      {
+        \tl_set:Ne \l_tmpa_tl
+          {
+            \exp_args:Nee \tc_store_item:nn
+              { \l_@@_id_tl } { type }
+          }
+        \str_if_eq:VnTF \l_tmpa_tl { table }
+          { \@@_ct_read: }
+          { \@@_ct_no: }
+      }
+      { \@@_ct_no: }
+  }
+\cs_new_protected:Npn \@@_ct_read:
+  {
+    \exp_args:NV \tc_store_fields:nN \l_@@_id_tl
+      \l_@@_names_seq
+    \seq_map_inline:Nn \l_@@_names_seq
+      {
+        \@@_put:nn {##1}
+          {
+            \exp_args:Nee \tc_store_item:nn
+              { \l_@@_id_tl } {##1}
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_ct_keys:
+  {
+    \tl_set:Nn \l_@@_ct_x_tl { row }
+    \tl_set:Nn \l_@@_ct_y_tl { col }
+    \@@_has:nT { first }
+      {
+        \str_case:VnF \l_@@_raw_tl
+          {
+            { row } { }
+            { col }
+              {
+                \tl_set:Nn \l_@@_ct_x_tl { col }
+                \tl_set:Nn \l_@@_ct_y_tl { row }
+              }
+          }
+          { \@@_bad_value:nV { first } \l_@@_raw_tl }
+      }
+    \tl_clear:N \l_@@_ct_into_tl
+    \@@_has:nT { into }
+      {
+        \tl_set:Ne \l_@@_ct_into_tl
+          { \exp_after:wN \cs_to_str:N \l_@@_raw_tl }
+        \str_if_eq:VVT \l_@@_ct_into_tl \l_@@_id_tl
+          { \@@_bad_value:nV { into } \l_@@_id_tl }
+      }
+  }
+\cs_generate_variant:Nn \@@_bad_value:nn { nV }
+%    \end{macrocode}
+%
+% \subsection{The sums and the probabilities}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ct_acc:nN #1#2
+  {
+    \@@_ct_get:nN {#1} \l_@@_ct_b_tl
+    \@@_put:ne {#1}
+      { \exp_args:NVV \tc_rat_add:nn \l_@@_ct_b_tl #2 }
+  }
+\cs_new_protected:Npn \@@_ct_cell:nn #1#2
+  {
+    \@@_ct_get:nN { cell . #1 . #2 } \l_@@_ct_a_tl
+    \@@_ct_acc:nN { row . #1 .sum } \l_@@_ct_a_tl
+    \@@_ct_acc:nN { col . #2 .sum } \l_@@_ct_a_tl
+    \tl_set:Ne \l_@@_ct_t_tl
+      {
+        \exp_args:NVV \tc_rat_add:nn
+          \l_@@_ct_t_tl \l_@@_ct_a_tl
+      }
+  }
+\cs_new_protected:Npn \@@_ct_sums:
+  {
+    \tl_set:Nn \l_@@_ct_t_tl { { 0 } { 1 } }
+    \int_step_inline:nn { \@@_ct_item:n { nrows } }
+      { \@@_put:ne { row . ##1 .sum } { { 0 } { 1 } } }
+    \int_step_inline:nn { \@@_ct_item:n { ncols } }
+      { \@@_put:ne { col . ##1 .sum } { { 0 } { 1 } } }
+    \@@_ct_grid:N \@@_ct_cell:nn
+    \str_if_eq:VnTF \l_@@_ct_t_tl { { 0 } { 1 } }
+      { \@@_fail:nVn { zero-total } \l_@@_id_tl { } }
+      { \@@_put:nV { total } \l_@@_ct_t_tl }
+  }
+%    \end{macrocode}
+% Field |#3| is the field |#1| divided by the pair |#2|, unless that is 0.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ct_quot:nNn #1#2#3
+  {
+    \str_if_eq:VnF #2 { { 0 } { 1 } }
+      {
+        \@@_ct_get:nN {#1} \l_@@_ct_b_tl
+        \@@_put:ne {#3}
+          { \exp_args:NVV \tc_rat_div:nn \l_@@_ct_b_tl #2 }
+      }
+  }
+\cs_new_protected:Npn \@@_ct_marg:nn #1#2
+  {
+    \@@_ct_quot:nNn { #1 . #2 .sum } \l_@@_ct_t_tl
+      { #1 . #2 .p }
+  }
+\cs_new_protected:Npn \@@_ct_indep:nn #1#2
+  {
+    \@@_ct_get:nN { row . #1 .p } \l_@@_ct_a_tl
+    \@@_ct_get:nN { col . #2 .p } \l_@@_ct_b_tl
+    \tl_set:Ne \l_@@_ct_a_tl
+      {
+        \exp_args:NVV \tc_rat_mul:nn
+          \l_@@_ct_a_tl \l_@@_ct_b_tl
+      }
+    \@@_ct_get:nN { joint . #1 . #2 } \l_@@_ct_b_tl
+    \str_if_eq:VVF \l_@@_ct_a_tl \l_@@_ct_b_tl
+      { \bool_set_false:N \l_@@_ct_ind_bool }
+  }
+\cs_new_protected:Npn \@@_ct_cond:nn #1#2
+  {
+    \@@_ct_quot:nNn { cell . #1 . #2 } \l_@@_ct_t_tl
+      { joint . #1 . #2 }
+    \@@_ct_get:nN { row . #1 .sum } \l_@@_ct_a_tl
+    \@@_ct_quot:nNn { cell . #1 . #2 } \l_@@_ct_a_tl
+      { cond_row . #1 . #2 }
+    \@@_ct_get:nN { col . #2 .sum } \l_@@_ct_a_tl
+    \@@_ct_quot:nNn { cell . #1 . #2 } \l_@@_ct_a_tl
+      { cond_col . #1 . #2 }
+  }
+\cs_new_protected:Npn \@@_ct_run:
+  {
+    \@@_ct_sums:
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \int_step_inline:nn { \@@_ct_item:n { nrows } }
+          { \@@_ct_marg:nn { row } {##1} }
+        \int_step_inline:nn { \@@_ct_item:n { ncols } }
+          { \@@_ct_marg:nn { col } {##1} }
+        \@@_ct_grid:N \@@_ct_cond:nn
+        \bool_set_true:N \l_@@_ct_ind_bool
+        \@@_ct_grid:N \@@_ct_indep:nn
+        \@@_put:ne { independent }
+          { \bool_if:NTF \l_@@_ct_ind_bool { true } { false } }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The tree}
+%
+% The conditional field of the branch |#1| and the child |#2|.
+%    \begin{macrocode}
+\cs_new:Npn \@@_ct_ckey:nn #1#2
+  {
+    \str_if_eq:VnTF \l_@@_ct_x_tl { row }
+      { cond_row . #1 . #2 } { cond_col . #2 . #1 }
+  }
+\cs_new_protected:Npn \@@_ct_child:nn #1#2
+  {
+    \int_incr:N \l_@@_ct_k_int
+    \@@_put:ne { child . \int_use:N \l_@@_ct_k_int .parent }
+      { \@@_ct_name:Vn \l_@@_ct_x_tl {#1} }
+    \@@_put:ne { child . \int_use:N \l_@@_ct_k_int .name }
+      { \@@_ct_name:Vn \l_@@_ct_y_tl {#2} }
+    \@@_put:ne { child . \int_use:N \l_@@_ct_k_int .p }
+      { \@@_ct_titem:e { \@@_ct_ckey:nn {#1} {#2} } }
+  }
+\cs_new_protected:Npn \@@_ct_branch:n #1
+  {
+    \@@_put:ne { branch . #1 .name }
+      { \@@_ct_name:Vn \l_@@_ct_x_tl {#1} }
+    \tl_set:Ne \l_@@_ct_a_tl
+      { \@@_ct_titem:e { \l_@@_ct_x_tl . #1 .p } }
+    \@@_put:nV { branch . #1 .p } \l_@@_ct_a_tl
+    \str_if_eq:VnF \l_@@_ct_a_tl { { 0 } { 1 } }
+      {
+        \int_step_inline:nn
+          { \@@_ct_num:N \l_@@_ct_y_tl }
+          { \@@_ct_child:nn {#1} {##1} }
+      }
+  }
+%    \end{macrocode}
+% The number of rows or columns of the tree.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ct_into:
+  {
+    \prop_set_eq:NN \l_@@_ct_tab_prop \l_@@_object_prop
+    \@@_start:nn { tree } { ProbSolveTable }
+    \tl_set_eq:NN \l_@@_id_tl \l_@@_ct_into_tl
+    \int_zero:N \l_@@_ct_k_int
+    \@@_put:ne { branches }
+      { \@@_ct_num:N \l_@@_ct_x_tl }
+    \int_step_inline:nn
+      { \@@_ct_num:N \l_@@_ct_x_tl }
+      { \@@_ct_branch:n {##1} }
+    \@@_put:ne { children } { \int_use:N \l_@@_ct_k_int }
+    \@@_commit:
+  }
+\cs_new:Npn \@@_ct_count:N #1
+  { \str_if_eq:VnTF #1 { row } { nrows } { ncols } }
+\cs_new:Npn \@@_ct_num:N #1
+  { \@@_ct_titem:e { \@@_ct_count:N #1 } }
+\tc_command_new:nnn { ProbSolveTable }
+  { id! , first , into , locale , on-error }
+  {
+    \@@_start:nn { table } { ProbSolveTable }
+    \@@_ct_load:
+    \bool_if:NT \l_@@_ok_bool { \@@_ct_keys: }
+    \bool_if:NT \l_@@_ok_bool { \@@_ct_run: }
+    \@@_commit:
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \tl_if_empty:NF \l_@@_ct_into_tl
+          { \@@_ct_into: }
       }
   }
 %</code>

@@ -1,0 +1,313 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: table-two-events
+============================================================
+e1.type=events
+e1.count=2
+e1.p-a={3}{5}
+e1.p-b={1}{2}
+e1.p-ab={3}{10}
+e1.independent=false
+e1.mutually-exclusive=false
+e1.region.00={1}{5}
+e1.region.10={3}{10}
+e1.region.01={1}{5}
+e1.region.11={3}{10}
+e1.p-union={4}{5}
+e1.p-neither={1}{5}
+e1.p-only-a={3}{10}
+e1.p-not-a={2}{5}
+e1.p-only-b={1}{5}
+e1.p-not-b={1}{2}
+e1.p-a-given-b={3}{5}
+e1.p-b-given-a={1}{2}
+e1.is-independent=true
+e1.is-exclusive=false
+e2.type=events
+e2.count=2
+e2.p-a={1}{2}
+e2.p-b={2}{5}
+e2.independent=true
+e2.mutually-exclusive=false
+e2.region.00={3}{10}
+e2.region.10={3}{10}
+e2.region.01={1}{5}
+e2.region.11={1}{5}
+e2.p-ab={1}{5}
+e2.p-union={7}{10}
+e2.p-neither={3}{10}
+e2.p-only-a={3}{10}
+e2.p-not-a={1}{2}
+e2.p-only-b={1}{5}
+e2.p-not-b={3}{5}
+e2.p-a-given-b={1}{2}
+e2.p-b-given-a={2}{5}
+e2.is-independent=true
+e2.is-exclusive=false
+e3.type=events
+e3.count=2
+e3.p-a={3}{10}
+e3.p-b={1}{5}
+e3.independent=false
+e3.mutually-exclusive=true
+e3.region.00={1}{2}
+e3.region.10={3}{10}
+e3.region.01={1}{5}
+e3.region.11={0}{1}
+e3.p-ab={0}{1}
+e3.p-union={1}{2}
+e3.p-neither={1}{2}
+e3.p-only-a={3}{10}
+e3.p-not-a={7}{10}
+e3.p-only-b={1}{5}
+e3.p-not-b={4}{5}
+e3.p-a-given-b={0}{1}
+e3.p-b-given-a={0}{1}
+e3.is-independent=false
+e3.is-exclusive=true
+============================================================
+============================================================
+TEST 2: table-bayes-union
+============================================================
+b1.type=events
+b1.count=2
+b1.p-a={3}{10}
+b1.p-b={2}{5}
+b1.p-b-given-a={1}{2}
+b1.independent=false
+b1.mutually-exclusive=false
+b1.region.00={9}{20}
+b1.region.10={3}{20}
+b1.region.01={1}{4}
+b1.region.11={3}{20}
+b1.p-ab={3}{20}
+b1.p-union={11}{20}
+b1.p-neither={9}{20}
+b1.p-only-a={3}{20}
+b1.p-not-a={7}{10}
+b1.p-only-b={1}{4}
+b1.p-not-b={3}{5}
+b1.p-a-given-b={3}{8}
+b1.is-independent=false
+b1.is-exclusive=false
+b2.type=events
+b2.count=2
+b2.p-a={1}{4}
+b2.p-b={1}{3}
+b2.p-union={1}{2}
+b2.independent=false
+b2.mutually-exclusive=false
+b2.region.00={1}{2}
+b2.region.10={1}{6}
+b2.region.01={1}{4}
+b2.region.11={1}{12}
+b2.p-ab={1}{12}
+b2.p-neither={1}{2}
+b2.p-only-a={1}{6}
+b2.p-not-a={3}{4}
+b2.p-only-b={1}{4}
+b2.p-not-b={2}{3}
+b2.p-a-given-b={1}{4}
+b2.p-b-given-a={1}{3}
+b2.is-independent=true
+b2.is-exclusive=false
+b3.type=events
+b3.count=2
+b3.p-b={1}{2}
+b3.p-union={7}{10}
+b3.p-a-given-b={3}{5}
+b3.independent=false
+b3.mutually-exclusive=false
+b3.region.00={3}{10}
+b3.region.10={1}{5}
+b3.region.01={1}{5}
+b3.region.11={3}{10}
+b3.p-a={1}{2}
+b3.p-ab={3}{10}
+b3.p-neither={3}{10}
+b3.p-only-a={1}{5}
+b3.p-not-a={1}{2}
+b3.p-only-b={1}{5}
+b3.p-not-b={1}{2}
+b3.p-b-given-a={3}{5}
+b3.is-independent=false
+b3.is-exclusive=false
+============================================================
+============================================================
+TEST 3: table-three-events
+============================================================
+t1.type=events
+t1.count=3
+t1.p-a={1}{2}
+t1.p-b={2}{5}
+t1.p-ab={1}{5}
+t1.p-c={3}{10}
+t1.p-ac={1}{10}
+t1.p-bc={1}{10}
+t1.p-abc={1}{20}
+t1.independent=false
+t1.mutually-exclusive=false
+t1.region.000={3}{20}
+t1.region.100={1}{4}
+t1.region.010={3}{20}
+t1.region.110={3}{20}
+t1.region.001={3}{20}
+t1.region.101={1}{20}
+t1.region.011={1}{20}
+t1.region.111={1}{20}
+t1.p-union={17}{20}
+t1.p-neither={3}{20}
+t1.p-only-a={1}{4}
+t1.p-not-a={1}{2}
+t1.p-only-b={3}{20}
+t1.p-not-b={3}{5}
+t1.p-only-c={3}{20}
+t1.p-not-c={7}{10}
+t1.p-a-given-b={1}{2}
+t1.p-b-given-a={2}{5}
+t1.is-independent=false
+t1.is-exclusive=false
+t2.type=events
+t2.count=3
+t2.p-a={1}{2}
+t2.p-b={2}{5}
+t2.p-c={1}{5}
+t2.independent=true
+t2.mutually-exclusive=false
+t2.region.000={6}{25}
+t2.region.100={6}{25}
+t2.region.010={4}{25}
+t2.region.110={4}{25}
+t2.region.001={3}{50}
+t2.region.101={3}{50}
+t2.region.011={1}{25}
+t2.region.111={1}{25}
+t2.p-ab={1}{5}
+t2.p-ac={1}{10}
+t2.p-bc={2}{25}
+t2.p-abc={1}{25}
+t2.p-union={19}{25}
+t2.p-neither={6}{25}
+t2.p-only-a={6}{25}
+t2.p-not-a={1}{2}
+t2.p-only-b={4}{25}
+t2.p-not-b={3}{5}
+t2.p-only-c={3}{50}
+t2.p-not-c={4}{5}
+t2.p-a-given-b={1}{2}
+t2.p-b-given-a={2}{5}
+t2.is-independent=true
+t2.is-exclusive=false
+============================================================
+============================================================
+TEST 4: queries
+============================================================
+qone.type=event-query
+qone.source=q0
+qone.query=A and not B
+qone.given=A or B
+qone.prob={3}{8}
+qone.regions=10
+qtwo.type=event-query
+qtwo.source=q0
+qtwo.query=not (A or B)
+qtwo.given=
+qtwo.prob={1}{5}
+qtwo.regions=00
+q0.type=events
+q0.count=2
+q0.p-a={3}{5}
+q0.p-b={1}{2}
+q0.p-ab={3}{10}
+q0.independent=false
+q0.mutually-exclusive=false
+q0.region.00={1}{5}
+q0.region.10={3}{10}
+q0.region.01={1}{5}
+q0.region.11={3}{10}
+q0.p-union={4}{5}
+q0.p-neither={1}{5}
+q0.p-only-a={3}{10}
+q0.p-not-a={2}{5}
+q0.p-only-b={1}{5}
+q0.p-not-b={1}{2}
+q0.p-a-given-b={3}{5}
+q0.p-b-given-a={1}{2}
+q0.is-independent=true
+q0.is-exclusive=false
+q0.query_prob={3}{5}
+q0.query_regions=11
+qfour.type=event-query
+qfour.source=q3
+qfour.query=A and (B or not C)
+qfour.given=not A or C
+qfour.prob={1}{15}
+qfour.regions=111
+qfive.type=event-query
+qfive.source=q3
+qfive.query=C
+qfive.given=
+qfive.prob={1}{5}
+qfive.regions=001,101,011,111
+qsix.type=event-query
+qsix.source=q3
+qsix.query=A or B and C
+qsix.given=
+qsix.prob={27}{50}
+qsix.regions=100,110,101,011,111
+qseven.type=event-query
+qseven.source=q3
+qseven.query=not A and B or C
+qseven.given=
+qseven.prob={9}{25}
+qseven.regions=010,001,101,011,111
+============================================================
+============================================================
+TEST 5: errors-write-nothing
+============================================================
+Package fastprob Info: 'nothing' is not events defined with 'ProbDefineEvents'.
+nothing is not defined
+Package fastprob Info: 'k1' is not events defined with 'ProbDefineEvents'.
+Package fastprob Info: The data of 'u1' do not fix every region of the events.
+u1.type=events
+u1.count=2
+u1.p-a={3}{10}
+u1.p-b={1}{2}
+u1.independent=false
+u1.mutually-exclusive=false
+Package fastprob Info: The data of 'i1' contradict each other or give a region a probability outside 0 to 1.
+i1.type=events
+i1.count=2
+i1.p-a={3}{10}
+i1.p-b={1}{2}
+i1.p-ab={2}{5}
+i1.independent=false
+i1.mutually-exclusive=false
+Package fastprob Info: The data of 'i2' contradict each other or give a region a probability outside 0 to 1.
+Package fastprob Info: Independence needs the probability 'p-b'.
+n1.type=events
+n1.count=2
+n1.p-a={3}{10}
+n1.independent=true
+n1.mutually-exclusive=false
+============================================================
+============================================================
+TEST 6: bad-queries
+============================================================
+Package fastprob Info: 'A and' is not a condition on A, B, C (only those of the events) made with 'and', 'or', 'not' and brackets.
+Package fastprob Info: '(A or B' is not a condition on A, B, C (only those of the events) made with 'and', 'or', 'not' and brackets.
+Package fastprob Info: 'A B' is not a condition on A, B, C (only those of the events) made with 'and', 'or', 'not' and brackets.
+Package fastprob Info: 'C' is not a condition on A, B, C (only those of the events) made with 'and', 'or', 'not' and brackets.
+Package fastprob Info: 'A+B' is not a condition on A, B, C (only those of the events) made with 'and', 'or', 'not' and brackets.
+Package fastprob Info: '' is not a condition on A, B, C (only those of the events) made with 'and', 'or', 'not' and brackets.
+wtwo is not defined
+Package fastprob Info: The condition 'not A' has probability 0.
+wthree is not defined
+wfour.type=event-query
+wfour.source=w5
+wfour.query=A
+wfour.given=not A and not B
+wfour.prob={0}{1}
+wfour.regions=
+============================================================

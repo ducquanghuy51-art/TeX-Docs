@@ -1,0 +1,169 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: define
+============================================================
+============================================================
+============================================================
+TEST 2: total
+============================================================
+ra.type=total-prob
+ra.source_id=tr
+ra.event=B
+ra.branches=2
+ra.term.1.branch=A1
+ra.term.1.p={3}{5}
+ra.term.1.cond={1}{5}
+ra.term.1={3}{25}
+ra.term.2.branch=A2
+ra.term.2.p={2}{5}
+ra.term.2.cond={1}{2}
+ra.term.2={1}{5}
+ra.prob={8}{25}
+ra.complement={17}{25}
+rb.type=total-prob
+rb.source_id=tg
+rb.event=E
+rb.branches=3
+rb.term.1.branch=A
+rb.term.1.p={1}{2}
+rb.term.1.cond={1}{1}
+rb.term.1={1}{2}
+rb.term.2.branch=B
+rb.term.2.p={3}{10}
+rb.term.2.cond={1}{2}
+rb.term.2={3}{20}
+rb.term.3.branch=C
+rb.term.3.p={1}{5}
+rb.term.3.cond={0}{1}
+rb.term.3={0}{1}
+rb.prob={13}{20}
+rb.complement={7}{20}
+============================================================
+============================================================
+TEST 3: bayes
+============================================================
+rc.type=bayes
+rc.branches=2
+rc.term.1.branch=A1
+rc.term.1.p={3}{5}
+rc.term.1.cond={1}{5}
+rc.term.1={3}{25}
+rc.term.2.branch=A2
+rc.term.2.p={2}{5}
+rc.term.2.cond={1}{2}
+rc.term.2={1}{5}
+rc.source_id=tr
+rc.hypothesis=A1
+rc.evidence=B
+rc.denominator={8}{25}
+rc.numerator.A1={3}{25}
+rc.posterior.A1={3}{8}
+rc.numerator={3}{25}
+rc.posterior={3}{8}
+rc.prob={3}{8}
+rc.numerator.A2={1}{5}
+rc.posterior.A2={5}{8}
+rd.type=bayes
+rd.branches=3
+rd.term.1.branch=A
+rd.term.1.p={1}{2}
+rd.term.1.cond={0}{1}
+rd.term.1={0}{1}
+rd.term.2.branch=B
+rd.term.2.p={3}{10}
+rd.term.2.cond={1}{2}
+rd.term.2={3}{20}
+rd.term.3.branch=C
+rd.term.3.p={1}{5}
+rd.term.3.cond={0}{1}
+rd.term.3={0}{1}
+rd.source_id=tg
+rd.hypothesis=B
+rd.evidence=F
+rd.denominator={3}{20}
+rd.numerator.A={0}{1}
+rd.posterior.A={0}{1}
+rd.numerator.B={3}{20}
+rd.posterior.B={1}{1}
+rd.numerator={3}{20}
+rd.posterior={1}{1}
+rd.prob={1}{1}
+rd.numerator.C={0}{1}
+rd.posterior.C={0}{1}
+re.type=bayes
+re.branches=3
+re.term.1.branch=A
+re.term.1.p={1}{2}
+re.term.1.cond={1}{1}
+re.term.1={1}{2}
+re.term.2.branch=B
+re.term.2.p={3}{10}
+re.term.2.cond={1}{2}
+re.term.2={3}{20}
+re.term.3.branch=C
+re.term.3.p={1}{5}
+re.term.3.cond={0}{1}
+re.term.3={0}{1}
+re.source_id=tg
+re.hypothesis=C
+re.evidence=E
+re.denominator={13}{20}
+re.numerator.A={1}{2}
+re.posterior.A={10}{13}
+re.numerator.B={3}{20}
+re.posterior.B={3}{13}
+re.numerator.C={0}{1}
+re.posterior.C={0}{1}
+re.numerator={0}{1}
+re.posterior={0}{1}
+re.prob={0}{1}
+============================================================
+============================================================
+TEST 4: errors-write-nothing
+============================================================
+Package fastprob Info: 'nope' is not a tree defined with 'ProbDefineTree'.
+Package fastprob Info: 'ProbSolveTree' needs the key 'into'.
+Package fastprob Info: 'ProbSolveTree' needs the key 'ask'.
+Package fastprob Info: 'sum' is not a valid value for 'ask'.
+Package fastprob Info: 'ProbSolveTree' needs the key 'event'.
+Package fastprob Info: 'ProbSolveTree' needs the key 'hypothesis'.
+Package fastprob Info: 'ProbSolveTree' needs the key 'evidence'.
+Package fastprob Info: 'Z' given for 'event' is not a name in the tree.
+Package fastprob Info: 'Z' given for 'hypothesis' is not a name in the tree.
+Package fastprob Info: 'A2' given for 'evidence' is not a name in the tree.
+Package fastprob Info: 'tr' is not a valid value for 'into'.
+Package fastprob Info: '#' is not a valid value for 'into'.
+Package fastprob Info: 'B' given for 'event' is not a name in the tree.
+Package fastprob Info: The evidence 'E' has probability 0, so Bayes' rule gives no answer.
+ea is not defined
+eb is not defined
+ec is not defined
+ed is not defined
+ee is not defined
+ef is not defined
+eg is not defined
+eh is not defined
+ei is not defined
+ej is not defined
+ek is not defined
+tr.type=tree
+tr.branch.1.name=A1
+tr.branch.1.p={3}{5}
+tr.branch.2.name=A2
+tr.branch.2.p={2}{5}
+tr.branches=2
+tr.child.1.parent=A1
+tr.child.1.name=B
+tr.child.1.p={1}{5}
+tr.child.2.parent=A1
+tr.child.2.name=nB
+tr.child.2.p={4}{5}
+tr.child.3.parent=A2
+tr.child.3.name=B
+tr.child.3.p={1}{2}
+tr.child.4.parent=A2
+tr.child.4.name=nB
+tr.child.4.p={1}{2}
+tr.children=4
+============================================================

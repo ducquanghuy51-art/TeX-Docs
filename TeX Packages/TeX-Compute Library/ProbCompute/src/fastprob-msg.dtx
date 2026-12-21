@@ -127,6 +127,83 @@
 \tc_msg_new:nnnn { fastprob } { newton-zero }
   { '#1'~has~a~zero~term~or~divides~by~zero. }
   { '#1'~có~số~hạng~bằng~không~hoặc~chia~cho~không. }
+\tc_msg_new:nnnn { fastprob } { not-tree }
+  { '#1'~is~not~a~tree~defined~with~'ProbDefineTree'. }
+  { '#1'~không~phải~cây~đã~định~nghĩa~bằng~'ProbDefineTree'. }
+\tc_msg_new:nnnn { fastprob } { unknown-name }
+  { '#2'~given~for~'#1'~is~not~a~name~in~the~tree. }
+  { '#2'~cho~'#1'~không~phải~tên~trong~cây. }
+\tc_msg_new:nnnn { fastprob } { zero-evidence }
+  {
+    The~evidence~'#1'~has~probability~0,~so~Bayes'~rule~gives~no~
+    answer.
+  }
+  {
+    Chứng~cứ~'#1'~có~xác~suất~0,~nên~công~thức~Bayes~không~cho~kết~quả.
+  }
+\tc_msg_new:nnnn { fastprob } { bad-sets }
+  {
+    '#1'~is~not~a~list~of~'name:size'~for~two~to~four~sets~and~for~their~
+    intersections,~each~given~once.
+  }
+  {
+    '#1'~không~phải~danh~sách~'tên:số'~của~hai~đến~bốn~tập~và~của~các~
+    giao~của~chúng,~mỗi~mục~một~lần.
+  }
+\tc_msg_new:nnnn { fastprob } { unknown-set }
+  { '#1'~names~a~set~that~is~not~in~the~list. }
+  { '#1'~gọi~tên~một~tập~không~có~trong~danh~sách. }
+\tc_msg_new:nnnn { fastprob } { missing-intersection }
+  { The~size~of~the~intersection~'#1'~is~missing. }
+  { Thiếu~số~phần~tử~của~giao~'#1'. }
+\tc_msg_new:nnnn { fastprob } { inconsistent-sets }
+  {
+    The~sizes~in~'#1'~cannot~all~hold:~a~part~of~the~sets~would~have~a~
+    negative~number~of~elements.
+  }
+  {
+    Các~số~trong~'#1'~không~thể~cùng~đúng:~một~phần~của~các~tập~sẽ~có~
+    số~phần~tử~âm.
+  }
+\tc_msg_new:nnnn { fastprob } { universe-small }
+  { The~universe~'#1'~is~smaller~than~the~union~'#2'. }
+  { Tập~toàn~thể~'#1'~nhỏ~hơn~hợp~'#2'. }
+\tc_msg_new:nnnn { fastprob } { not-table }
+  { '#1'~is~not~a~table~defined~with~'ProbDefineTable'. }
+  { '#1'~không~phải~bảng~đã~định~nghĩa~bằng~'ProbDefineTable'. }
+\tc_msg_new:nnnn { fastprob } { zero-total }
+  { The~cells~of~the~table~'#1'~add~up~to~0. }
+  { Các~ô~của~bảng~'#1'~có~tổng~bằng~0. }
+\tc_msg_new:nnnn { fastprob } { not-events }
+  { '#1'~is~not~events~defined~with~'ProbDefineEvents'. }
+  { '#1'~không~phải~biến~cố~đã~định~nghĩa~bằng~'ProbDefineEvents'. }
+\tc_msg_new:nnnn { fastprob } { events-underdetermined }
+  { The~data~of~'#1'~do~not~fix~every~region~of~the~events. }
+  { Dữ~liệu~của~'#1'~chưa~xác~định~hết~các~miền~của~biến~cố. }
+\tc_msg_new:nnnn { fastprob } { events-inconsistent }
+  {
+    The~data~of~'#1'~contradict~each~other~or~give~a~region~a~
+    probability~outside~0~to~1.
+  }
+  {
+    Dữ~liệu~của~'#1'~mâu~thuẫn~hoặc~cho~một~miền~xác~suất~ngoài~
+    đoạn~từ~0~đến~1.
+  }
+\tc_msg_new:nnnn { fastprob } { need-prob }
+  { Independence~needs~the~probability~'#1'. }
+  { Tính~độc~lập~cần~xác~suất~'#1'. }
+\tc_msg_new:nnnn { fastprob } { bad-query }
+  {
+    '#1'~is~not~a~condition~on~A,~B,~C~(only~those~of~the~events)~
+    made~with~'and',~'or',~'not'~and~brackets.
+  }
+  {
+    '#1'~không~phải~điều~kiện~trên~A,~B,~C~(chỉ~các~biến~cố~đã~có)~
+    nối~bằng~'and',~'or',~'not'~và~dấu~ngoặc.
+  }
+\tc_msg_new:nnnn { fastprob } { zero-given }
+  { The~condition~'#1'~has~probability~0. }
+  { Điều~kiện~'#1'~có~xác~suất~bằng~0. }
 %</code>
 %    \end{macrocode}
 %
