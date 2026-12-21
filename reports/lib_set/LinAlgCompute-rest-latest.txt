@@ -1,0 +1,11 @@
+status: success
+sha: 21ca23ec3f845e4f840e5e47b426c3c383da3297
+job: LinAlgCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build doc
+  LinAlgCompute: l3build ctan
+  LinAlgCompute: cài sạch
+  ảnh: 255x330, trắng 0.98, nền tối 0.06
+  oracle
+ĐẠT
