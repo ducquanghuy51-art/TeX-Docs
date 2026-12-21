@@ -1,0 +1,7 @@
+status: success
+sha: b1979e8561fa95fc81cbe9330a32bd331debfe9d
+job: core-xetex-2025
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+ĐẠT
