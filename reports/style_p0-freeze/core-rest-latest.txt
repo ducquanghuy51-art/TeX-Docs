@@ -1,0 +1,10 @@
+status: success
+sha: b1979e8561fa95fc81cbe9330a32bd331debfe9d
+job: core-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build doc
+  core: l3build ctan
+  core: cài sạch
+  oracle
+ĐẠT
