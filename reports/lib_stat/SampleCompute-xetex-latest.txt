@@ -1,0 +1,7 @@
+status: success
+sha: 074d73bab56e187455636225e123860970ca1845
+job: SampleCompute-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build check
+ĐẠT
