@@ -127,3 +127,21 @@ Gói cũ có thể dừng giữa chừng khi một tài liệu chứa quá nhi�
 | Vẽ cây và Venn là phần lớn nhất (2.363 dòng cũ) | Ảnh chuẩn so trên Actions, như LinAlg (`images.py`) |
 | Poisson và hàm phân phối lặp nhiều bước trên pdfTeX | Dùng `tccore-eval` (Lua trên LuaTeX, cảnh báo `slow-loop` ở nơi khác); đo ở 8d |
 | Ba tệp driver cũ (`exam`, `table-driver`, `tikz-theme`) vẫn cần cho gói cũ tới bước 7 | Không xóa; chỉ gói mới không dùng |
+
+## 8. Kết quả
+
+### 8a. Khung gói, đọc giá trị, các lệnh Define (2026-12-21)
+
+Đã làm: gói `fastprob` trong `TeX Packages/TeX-Compute Library/ProbCompute` với module `msg`, `parse`, `store` và chín lệnh `\ProbDefine…` (`Count`, `Classical`, `Newton`, `Urn`, `Events`, `Tree`, `Table`, `Distribution`, `RV`); oracle `tools/oracles/fastprob.py` (200 ca: xác suất, tổng phần đa thức, cây, biến ngẫu nhiên); 6 tệp test, đạt trên pdfTeX, XeTeX, LuaTeX; tài liệu dựng không còn Overfull hay Warning.
+
+Khác với kế hoạch:
+
+- Luật tên module (S4) chỉ cho `msg`, `parse`, `store`, `solve-*`, `access`, `export`. Mỗi lệnh Define nằm trong module của bài giải sau này: `solve-events`, `solve-tree`, `solve-contingency`, `solve-distribution`, `solve-rv`; `Count`, `Classical`, `Newton`, `Urn` nằm trong `store`. Lệnh `\ProbSolve…` sẽ thêm vào cùng các module đó.
+- Tên khóa đổi để mỗi tên có một nghĩa: nhãn của biến cố là `names`, nhánh sau của cây là `children`. Khóa `p-a-union-b` của gói cũ bỏ, dùng `p-union`; cần đối chiếu ở đợt 8c.
+- `\ProbDefineTree{from=…}` (dựng cây từ bảng) hoãn tới 8c, vì cần bảng đã giải.
+- Biểu thức đếm và biểu thức Newton mới kiểm hình dạng (ký tự, ngoặc, toán tử đầu/cuối); tính giá trị ở 8b.
+- Bình: 2 đến 5 loại; `ordered` mặc định `true` khi lấy có hoàn lại, `false` khi không hoàn lại (như gói cũ).
+- `solve.tex` hiện chỉ gọi các lệnh Define; mốc G4 lấy sau khi có lệnh giải (8d).
+- Test `define-01` mang tên cũ của module đã tách; để nguyên, đổi tên khi thêm test của từng `solve-*`.
+
+Bài học expl3 thêm: `\str_set:Nn` không khai triển biến tl (dùng `\str_set:Ne`); `\int_compare:nNn` không nhận `<=` (dùng `\int_compare:n`); `\regex_match_p:nV` không tồn tại (đặt kết quả vào biến bool); `\seq_if_in:Nn` so từng ký tự kể cả mã loại, nên tên từ chuỗi phải cùng loại; dòng mã dài hơn khoảng 74 ký tự sau khi `@@` mở rộng gây Overfull trong tài liệu.
