@@ -1,6 +1,6 @@
 # Plan 007: Bước 5.0, phần dùng chung trước khi chuyển bảy gói
 
-> Ngày: 2026-12-21. Trạng thái: **chờ duyệt các quyết định D1–D3**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
+> Ngày: 2026-12-21. Trạng thái: **D1–D3 đã duyệt; 5.0a xong**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
 
 ## 1. Kết quả rà soát (số liệu từ mã gói cũ)
 
@@ -84,6 +84,10 @@ Mỗi đợt kết thúc bằng push và Actions xanh.
 | 5.0c | `tccore-expr`: bộ phân tích, tính số thực và phân số, định dạng; so với 1.000 biểu thức ngẫu nhiên qua Python (oracle) và với bộ phân tích của Func | `l3build check` ba engine; oracle khớp |
 | 5.0d | Vai trò theme của D3 và test theme | Test theme xanh; `check.py` H1 |
 | 5.0e | Khung đo G2–G4 cho gói mới: mỗi gói có `bench/load.tex`, `load-drivers.tex`, `solve.tex` | `perf` đo được gói mẫu |
+
+## 3.1 Kết quả đợt 5.0a (commit `b9ab0d0`, lượt đo 50705858696)
+
+`tools/compare_legacy.py` nay là khung chung; phần riêng của mỗi gói nằm trong `tools/legacy/<gói>.py` (đầu vào, cách đọc trường, đường dẫn, lệnh dump). Chạy: `python tools/compare_legacy.py <gói> [hạng-mục]`, mặc định `linalg`. Bước so với gói cũ trên Actions vẫn thành công (606 ca, không chênh lệch), và 606 ca sinh ra giống hệt bản trước (so băm). Thêm test `test_legacy.py`. Trạng thái: D1–D3 đã duyệt.
 
 ## 4. Cần bạn duyệt
 
