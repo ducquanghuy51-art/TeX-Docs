@@ -1,6 +1,6 @@
 # Plan 007: Bước 5.0, phần dùng chung trước khi chuyển bảy gói
 
-> Ngày: 2026-12-21. Trạng thái: **D1–D3 đã duyệt; 5.0a, 5.0b, 5.0c, 5.0d xong**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
+> Ngày: 2026-12-21. Trạng thái: **D1–D3 đã duyệt; 5.0a–5.0e xong (bước 5.0 hoàn tất)**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
 
 ## 1. Kết quả rà soát (số liệu từ mã gói cũ)
 
@@ -149,6 +149,21 @@ Thêm 27 vai trò vào `tccore-theme.dtx`, mỗi vai trò có cha và kiểu m�
 | Hàm số | `plot.function`, `plot.tangent`, `plot.asymptote`, `plot.region` |
 
 Test `theme-01` thêm `roles-of-the-library` (22 vai trò, kiểm cách cha truyền xuống), tệp `.tlg` cập nhật; test cũ tự khai `tree.edge` nên bỏ dòng đó. Gói vẽ chọn màu chuỗi thứ k bằng `chart.series.<(k-1) mod 6 + 1>`; quy tắc này thuộc driver `draw` của từng gói, lõi chỉ cung cấp sáu vai trò. `table.stat`, `table.variation`, `explain.exam` chưa có kiểu riêng (kế thừa cha), sẽ thêm khi gói cần. CI bắt thêm một lỗi Overfull ở hai dòng theme quá dài, đã rút gọn.
+
+## 3.5 Kết quả đợt 5.0e (commit `3874c1c`, lượt CI 50721599567 xanh)
+
+Job `perf` đã tự đo mọi gói có thư mục `bench/` (`bench.py` duyệt `discover()`), nên phần còn thiếu là bắt buộc và sinh sẵn công thức chung. Nay:
+
+- `tools/templates/bench-load.tex` là mẫu; `check.py --generate` sinh `bench/load.tex` (nạp gói) và `bench/load-drivers.tex` (nạp với `draw,explain` khi gói có các driver đó) cho mọi gói. Quy tắc mới G2 báo lỗi nếu hai tệp lệch mẫu.
+- Quy tắc G4: gói không phải `tccore` có lệnh trong `package.toml` phải có `bench/solve.tex` nạp chính gói đó (bài giải cố định, mỗi loại bài một lần, lặp 5 vòng, như mẫu của `LinAlgCompute`). Bài này viết tay vì phụ thuộc lệnh của gói.
+- Ngưỡng G2 (nạp không quá 0,5 s) áp cho cả `load` và `load-drivers`; trước đó chỉ `load`.
+- Gói mẫu có thêm `load-drivers.tex`; `LinAlgCompute` không đổi tệp nào. Test `test_bench_recipe` thêm vào `test_check.py`.
+
+Mỗi gói mới, ở đợt đầu, tạo `solve.tex` rồi chạy `python tools/bench.py update` trên Actions để ghi mốc (bài đo chưa có mốc chỉ được in "không có mốc" và chưa bị G4 chặn).
+
+## 3.6 Tổng kết bước 5.0
+
+Cả năm đợt 5.0a–5.0e xong, CI xanh. Lõi nay có `expr`, `eval`, 27 vai trò theme; công cụ so gói cũ và công thức đo dùng chung cho mọi gói. Việc còn lại của plan-006: chuyển từng gói, theo thứ tự Prob, Set, Seq, Trig, Stat, Graph, Func, mỗi gói một plan riêng.
 
 ## 4. Cần bạn duyệt
 
