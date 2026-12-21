@@ -177,3 +177,17 @@ Quyết định: dựng cây từ bảng bằng `\ProbSolveTable{into=...}` thay
 - IncExc: 2 đến 4 tập, phải nêu đủ giao; trường `union`, `exactly.k`, `at_least.k`, và với `universe` thêm `neither`, `prob_neither`, `prob_union`; tên tập chỉ chữ, số, gạch ngang.
 - Tree: `ask=total` ghi `term.i`, `prob`, `complement`; `ask=bayes` ghi `denominator`, `numerator`, `posterior`, `prob`, `numerator.<A>`, `posterior.<A>`; cây hai mức.
 - Table: ghi `total`, `row.i.sum`, `col.j.sum`, `row.i.p`, `col.j.p`, `joint.i.j`, `cond_row.i.j`, `cond_col.i.j`, `independent`; cây từ bảng theo `first=row|col`.
+
+### 8d. Phân phối và biến ngẫu nhiên (2026-12-21)
+
+Đã làm: `\ProbSolveDistribution{id,at}` và `\ProbSolveRV{id,linear,sum,markov-a,chebyshev-k,into}`; test `solve-distribution-01` và `solve-rv-01` đạt trên ba engine, oracle riêng, tài liệu sạch; `bench/solve.tex` nay gọi các lệnh Solve (mỗi loại một lệnh, lặp 5 lần): biên dịch được, 5 giây trên pdfTeX và 8 giây trên LuaTeX ở máy này. Mốc G4 do job `perf` trên Actions tự dựng lại từ nhánh gốc (không cần ghi vào `baseline.json`). Viết bằng hai subagent song song.
+
+Phân phối: nhị thức, siêu bội, hình học giữ phân số chính xác; Poisson là số thực 8 chữ số, `λ` và `e^-λ` tính bằng `\tc_expr_fp:nnN`, phần còn lại bằng truy hồi `\fp_eval:n` (`tc_expr_sum` không dùng được vì biểu thức lõi không có giai thừa). Trường: `pmf.k`, `cdf.k`, `support`, `mass`, `median`, `mode`, `mean`, `variance`, `tail` (hình học và Poisson), với `at` thêm `pmf_at`, `cdf_at`, `sf_at`; `precision` của Poisson bị bỏ qua. `var` cũ (phương sai) đổi thành `variance` vì `var` là tên biến.
+
+Tốc độ (LuaTeX, trừ khi ghi khác): Poisson λ=50, max-k=200: 4,5 s (pdfTeX 2,5 s); hình học max-k=200: 6,2 s (pdfTeX 16,6 s); nhị thức n=40: 4,8 s, n=80: 9,2 s (pdfTeX hơn 100 s), n=200 hơn 100 s; siêu bội pop=60, draw=20: 4,3 s (pdfTeX 10,2 s), pop=500 không xong sau 3 phút. Chi phí nằm ở ước chung lớn của số nguyên 60 đến 100 chữ số trong lõi, không ở vòng lặp của gói: bảng chính xác cỡ lớn không dùng được trên pdfTeX và XeTeX.
+
+Biến ngẫu nhiên: không có phép biến đổi thì ghi `mean`, `mean_square`, `variance`, `sd`, `median`, `modes`, `mode.j`, `cdf.i`; `linear=a,b` ghi `linear_mean`, `linear_variance`; `sum=m` (1..50) ghi `sum_m`, `sum_mean`, `sum_variance`; `markov-a`, `chebyshev-k` ghi `markov_*`, `chebyshev_*` (`bound`, `actual`, `prob`, `method`, `holds`); `into=\res` cần đúng một phép biến đổi và tạo đối tượng mới. Chưa có: bảng của tổng m bản sao, dạng `sum=id1,id2` của gói cũ. `\ProbDefineRV` không gộp giá trị lặp nên mode và median sai nếu có giá trị lặp.
+
+Lỗi nhỏ còn lại: `\@@_positive:nnN` báo `bad-value` hai lần khi chữ không phải số (ví dụ `chebyshev-k=a`); sửa sẽ đổi mọi `.tlg` có dùng nó, để dành.
+
+Phụ thuộc: `solve-distribution` dùng `\@@_choose:nnN` của `solve-comb`, đã khai báo trong `package.toml`.

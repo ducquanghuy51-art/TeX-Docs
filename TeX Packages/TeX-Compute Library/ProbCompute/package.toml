@@ -13,7 +13,7 @@ solve-incexc     = ["msg", "parse", "store"]
 solve-events      = ["msg", "parse", "store"]
 solve-tree        = ["msg", "parse", "store"]
 solve-contingency = ["msg", "parse", "store"]
-solve-distribution= ["msg", "parse", "store"]
+solve-distribution= ["msg", "parse", "store", "solve-comb"]
 solve-rv          = ["msg", "parse", "store"]
 
 [keys.op]
@@ -245,6 +245,26 @@ type = "choice"
 choices = ["row", "col"]
 meaning = "Mức đầu của cây dựng từ bảng"
 
+[keys.at]
+type = "int"
+meaning = "Giá trị k cần tính xác suất và hàm phân phối"
+
+[keys.linear]
+type = "text"
+meaning = "Biến đổi tuyến tính aX+b, viết a, b"
+
+[keys.sum]
+type = "int"
+meaning = "Tổng của m bản độc lập cùng phân phối"
+
+[keys.markov-a]
+type = "text"
+meaning = "Ngưỡng a trong bất đẳng thức Markov"
+
+[keys.chebyshev-k]
+type = "text"
+meaning = "Số k trong bất đẳng thức Chebyshev"
+
 [commands.ProbDefineCount]
 group  = "N2"
 level  = "basic"
@@ -346,6 +366,18 @@ group  = "N3"
 level  = "basic"
 status = "experimental"
 keys   = ["id", "first", "into", "locale", "on-error"]
+
+[commands.ProbSolveDistribution]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "at", "locale", "on-error"]
+
+[commands.ProbSolveRV]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "linear", "sum", "markov-a", "chebyshev-k", "into", "locale", "on-error"]
 
 [drivers]
 draw    = ["msg"]

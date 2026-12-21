@@ -204,6 +204,33 @@
 \tc_msg_new:nnnn { fastprob } { zero-given }
   { The~condition~'#1'~has~probability~0. }
   { Điều~kiện~'#1'~có~xác~suất~bằng~0. }
+\tc_msg_new:nnnn { fastprob } { not-distribution }
+  {
+    '#1'~is~not~a~distribution~defined~with~
+    'ProbDefineDistribution'.
+  }
+  {
+    '#1'~không~phải~phân~phối~đã~định~nghĩa~bằng~
+    'ProbDefineDistribution'.
+  }
+\tc_msg_new:nnnn { fastprob } { not-rv }
+  { '#1'~is~not~a~random~variable~defined~with~'ProbDefineRV'. }
+  { '#1'~không~phải~biến~ngẫu~nhiên~đã~định~nghĩa~bằng~'ProbDefineRV'. }
+\tc_msg_new:nnnn { fastprob } { one-operation }
+  {
+    With~'into',~'#1'~needs~exactly~one~of~'linear',~'sum',~'markov-a'~
+    and~'chebyshev-k'.
+  }
+  {
+    Với~'into',~'#1'~cần~đúng~một~trong~'linear',~'sum',~'markov-a'~và~
+    'chebyshev-k'.
+  }
+\tc_msg_new:nnnn { fastprob } { negative-support }
+  { '#1'~takes~a~negative~value,~so~Markov's~bound~does~not~apply. }
+  { '#1'~nhận~giá~trị~âm,~nên~bất~đẳng~thức~Markov~không~áp~dụng~được. }
+\tc_msg_new:nnnn { fastprob } { zero-variance }
+  { The~variance~of~'#1'~is~0,~so~Chebyshev's~bound~says~nothing. }
+  { Phương~sai~của~'#1'~bằng~0,~nên~bất~đẳng~thức~Chebyshev~vô~nghĩa. }
 %</code>
 %    \end{macrocode}
 %

@@ -33,7 +33,7 @@ def split(total, rng, parts):
 
 
 PARTS = ("comb", "newton", "classical", "urn", "incexc", "events", "tree",
-         "contingency")
+         "contingency", "distribution", "rv")
 
 
 def part_cases(rng, count):
