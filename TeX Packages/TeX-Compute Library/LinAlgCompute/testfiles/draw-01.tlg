@@ -1,7 +1,7 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: region
+TEST 1: open-dots-and-test-points
 ============================================================
 area: (0,0) -- (3,0) -- (0,3) -- cycle
 line: (-1,0) -- (4,0)
@@ -17,15 +17,43 @@ label: (3,0) node[anchor=90]{$3$}
 label: (0,1) node[anchor=360]{$1$}
 label: (0,2) node[anchor=360]{$2$}
 label: (0,3) node[anchor=360]{$3$}
-point: (0,0) circle[radius=1.5pt]
+open: (0,0) circle[radius=1.5pt]
 label: (0,0) node[anchor=45]{$O$}
-point: (3,0) circle[radius=1.5pt]
+open: (3,0) circle[radius=1.5pt]
+label: (3,0) node[anchor=225]{$A$}
+point: (0,3) circle[radius=1.5pt]
+label: (0,3) node[anchor=225]{$B$}
+test: (1,1) circle[radius=1.5pt]
+label: (1,1) node[anchor=225]{$P$}
+test: (5,5) circle[radius=1.5pt]
+label: (5,5) node[anchor=225]{$Q$}
+============================================================
+============================================================
+TEST 2: region
+============================================================
+area: (0,0) -- (3,0) -- (0,3) -- cycle
+line: (-1,0) -- (4,0)
+line: (0,-1) -- (0,4)
+line: (-1,4) -- (4,-1)
+line: (0,-1) -- (0,4)
+strict: (-1,0) -- (4,0)
+label: (4,0) node[anchor=90]{$x$}
+label: (0,4) node[anchor=360]{$y$}
+label: (1,0) node[anchor=90]{$1$}
+label: (2,0) node[anchor=90]{$2$}
+label: (3,0) node[anchor=90]{$3$}
+label: (0,1) node[anchor=360]{$1$}
+label: (0,2) node[anchor=360]{$2$}
+label: (0,3) node[anchor=360]{$3$}
+open: (0,0) circle[radius=1.5pt]
+label: (0,0) node[anchor=45]{$O$}
+open: (3,0) circle[radius=1.5pt]
 label: (3,0) node[anchor=225]{$A$}
 point: (0,3) circle[radius=1.5pt]
 label: (0,3) node[anchor=225]{$B$}
 ============================================================
 ============================================================
-TEST 2: step-lattice-objective
+TEST 3: step-lattice-objective
 ============================================================
 area: (-1,-1) -- (4,-1) -- (-1,4) -- cycle
 line: (-1,0) -- (4,0)
@@ -59,9 +87,9 @@ point: (0,3) circle[radius=1.5pt]
 point: (1,1) circle[radius=1.5pt]
 point: (1,2) circle[radius=1.5pt]
 point: (2,1) circle[radius=1.5pt]
-point: (0,0) circle[radius=1.5pt]
+open: (0,0) circle[radius=1.5pt]
 label: (0,0) node[anchor=45]{$O$}
-point: (3,0) circle[radius=1.5pt]
+open: (3,0) circle[radius=1.5pt]
 label: (3,0) node[anchor=225]{$A$}
 point: (0,3) circle[radius=1.5pt]
 label: (0,3) node[anchor=225]{$B$}
@@ -81,15 +109,15 @@ label: (3,0) node[anchor=90]{$3$}
 label: (0,1) node[anchor=360]{$1$}
 label: (0,2) node[anchor=360]{$2$}
 label: (0,3) node[anchor=360]{$3$}
-point: (0,0) circle[radius=1.5pt]
+open: (0,0) circle[radius=1.5pt]
 label: (0,0) node[anchor=45]{$O$}
-point: (3,0) circle[radius=1.5pt]
+open: (3,0) circle[radius=1.5pt]
 label: (3,0) node[anchor=225]{$A$}
 point: (0,3) circle[radius=1.5pt]
 label: (0,3) node[anchor=225]{$B$}
 ============================================================
 ============================================================
-TEST 3: systems
+TEST 4: systems
 ============================================================
 line: (-2,0) -- (2,0)
 line: (0,-1) -- (0,3)
@@ -115,12 +143,12 @@ label: (-1,0) node[anchor=90]{$-1$}
 label: (0,1) node[anchor=360]{$1$}
 ============================================================
 ============================================================
-TEST 4: coordinates
+TEST 5: coordinates
 ============================================================
 B: defined
 ============================================================
 ============================================================
-TEST 5: errors-draw-nothing
+TEST 6: errors-draw-nothing
 ============================================================
 --- not-solved
 Package fastlinalg Info: 'U' has no result yet: solve it first.

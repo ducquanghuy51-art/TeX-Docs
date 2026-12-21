@@ -125,6 +125,7 @@ theme default (colour)
  edge: draw=tcInk, line width=\TCToken {line.normal}
  point: fill=tcInk, mark=*, mark size=\TCToken {mark.size}
  vertex: fill=tcInk, mark=*, mark size=\TCToken {mark.size},circle, draw=tcInk, fill=tcCanvas
+ point.test: fill=tcInk, mark=*, mark size=\TCToken {mark.size},fill=tcSecondary
  text: text=tcInk, font=\TCToken {font.label}
  label: text=tcInk, font=\TCToken {font.label},inner sep=\TCToken {layout.label-sep}
  title: text=tcInk, font=\TCToken {font.label},font=\TCToken {font.title}
