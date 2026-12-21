@@ -1,0 +1,73 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: numbers-in-order-without-repeats
+============================================================
+f1.type=finite
+f1.count=6
+f1.elem.1=-2
+f1.elem.2=0
+f1.elem.3=3
+f1.elem.4=5
+f1.elem.5=7
+f1.elem.6=10
+f1.list=-2, 0, 3, 5, 7, 10
+f1.tex=\{-2;\,0;\,3;\,5;\,7;\,10\}
+f1.numeric=true
+f1.sum=23
+f1.min=-2
+f1.max=10
+============================================================
+============================================================
+TEST 2: names-and-numbers
+============================================================
+f2.type=finite
+f2.count=5
+f2.elem.1=2
+f2.elem.2=10
+f2.elem.3=a
+f2.elem.4=a1
+f2.elem.5=b
+f2.list=2, 10, a, a1, b
+f2.tex=\{2;\,10;\,a;\,a1;\,b\}
+f2.numeric=false
+============================================================
+============================================================
+TEST 3: empty-and-single-and-keys-in-any-order
+============================================================
+f3.type=finite
+f3.count=0
+f3.list=
+f3.tex=\emptyset 
+f3.numeric=true
+f4.type=finite
+f4.count=1
+f4.elem.1=9
+f4.list=9
+f4.tex=\{9\}
+f4.numeric=true
+f4.sum=9
+f4.min=9
+f4.max=9
+============================================================
+============================================================
+TEST 4: errors-write-nothing
+============================================================
+Package fastset Info: 'x y' is not an element: use a whole number or a name made of letters and digits.
+Package fastset Info: '2.5' is not an element: use a whole number or a name made of letters and digits.
+Package fastset Info: '1234567890123456789' is not an element: use a whole number or a name made of letters and digits.
+Package fastset Info: A set may have at most 400 elements, not 401.
+Package fastset Info: '2bad' is not a valid value for 'id'.
+Package tccore Info: The key 'elements' is required.
+e1.type=finite
+e1.count=2
+e1.elem.1=1
+e1.elem.2=2
+e1.list=1, 2
+e1.tex=\{1;\,2\}
+e1.numeric=true
+e1.sum=3
+e1.min=1
+e1.max=2
+2bad is not defined
+============================================================

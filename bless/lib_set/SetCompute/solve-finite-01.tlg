@@ -1,0 +1,146 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: operations
+============================================================
+u.type=finite
+u.count=6
+u.elem.1=1
+u.elem.2=2
+u.elem.3=3
+u.elem.4=4
+u.elem.5=5
+u.elem.6=6
+u.list=1, 2, 3, 4, 5, 6
+u.tex=\{1;\,2;\,3;\,4;\,5;\,6\}
+u.numeric=true
+u.sum=21
+u.min=1
+u.max=6
+i.type=finite
+i.count=2
+i.elem.1=2
+i.elem.2=5
+i.list=2, 5
+i.tex=\{2;\,5\}
+i.numeric=true
+i.sum=7
+i.min=2
+i.max=5
+d.type=finite
+d.count=2
+d.elem.1=1
+d.elem.2=3
+d.list=1, 3
+d.tex=\{1;\,3\}
+d.numeric=true
+d.sum=4
+d.min=1
+d.max=3
+s.type=finite
+s.count=4
+s.elem.1=1
+s.elem.2=3
+s.elem.3=4
+s.elem.4=6
+s.list=1, 3, 4, 6
+s.tex=\{1;\,3;\,4;\,6\}
+s.numeric=true
+s.sum=14
+s.min=1
+s.max=6
+============================================================
+============================================================
+TEST 2: names-and-empty-results
+============================================================
+r1.type=finite
+r1.count=3
+r1.elem.1=1
+r1.elem.2=x
+r1.elem.3=y
+r1.list=1, x, y
+r1.tex=\{1;\,x;\,y\}
+r1.numeric=false
+r2.type=finite
+r2.count=0
+r2.list=
+r2.tex=\emptyset 
+r2.numeric=true
+============================================================
+============================================================
+TEST 3: relations
+============================================================
+r1.type=relation
+r1.relation=subset
+r1.result=true
+r1.missing=0
+r1.common=2
+r1.witness=
+r2.type=relation
+r2.relation=subset
+r2.result=false
+r2.missing=1
+r2.common=2
+r2.witness=3
+r3.type=relation
+r3.relation=proper
+r3.result=true
+r3.missing=0
+r3.common=2
+r3.witness=
+r4.type=relation
+r4.relation=proper
+r4.result=false
+r4.missing=0
+r4.common=2
+r4.witness=
+r5.type=relation
+r5.relation=equal
+r5.result=true
+r5.missing=0
+r5.common=2
+r5.witness=
+r6.type=relation
+r6.relation=equal
+r6.result=false
+r6.missing=0
+r6.common=2
+r6.witness=
+r7.type=relation
+r7.relation=disjoint
+r7.result=true
+r7.missing=2
+r7.common=0
+r7.witness=
+r8.type=relation
+r8.relation=disjoint
+r8.result=false
+r8.missing=0
+r8.common=2
+r8.witness=1
+r9.type=relation
+r9.relation=member
+r9.result=true
+r9.missing=0
+r9.common=1
+r9.witness=
+r10.type=relation
+r10.relation=member
+r10.result=false
+r10.missing=1
+r10.common=0
+r10.witness=9
+============================================================
+============================================================
+TEST 4: errors-write-nothing
+============================================================
+Package fastset Info: 'nothing' is not a finite set defined with 'SetDefineFinite'.
+Package fastset Info: 'cross' is not a valid value for 'operation'.
+Package tccore Info: The key 'right' is required.
+Package tccore Info: The key 'right' is required.
+Package fastset Info: 'SetSolveRelation' needs the key 'left'.
+Package fastset Info: 'SetSolveRelation' needs the key 'element'.
+Package fastset Info: 'a b' is not an element: use a whole number or a name made of letters and digits.
+e1 is not defined
+e2 is not defined
+============================================================
