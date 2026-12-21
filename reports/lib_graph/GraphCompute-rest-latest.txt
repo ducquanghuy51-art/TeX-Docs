@@ -1,5 +1,5 @@
 status: failure
-sha: 08d0f2a8397697d42829ab13e6b4d61db6b29566
+sha: 8474c8e9476a77b8c96d3270bb605387975bbb43
 job: GraphCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -71,21 +71,38 @@ tầng nhanh: 0 lỗi, 1 gói
 [G6] GraphCompute: fastgraph.log: Overfull \hbox (30.53766pt too wide) in paragraph at lines 437--437
 [G6] GraphCompute: fastgraph.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 437--437
 [G6] GraphCompute: fastgraph.log: Overfull \hbox (30.53766pt too wide) in paragraph at lines 437--437
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (44.71263pt too wide) in paragraph at lines 49--49
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (44.71263pt too wide) in paragraph at lines 49--49
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 49--49
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (49.43762pt too wide) in paragraph at lines 125--125
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 125--125
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (44.71263pt too wide) in paragraph at lines 125--125
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (35.26265pt too wide) in paragraph at lines 194--194
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 194--194
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (125.03748pt too wide) in paragraph at lines 194--194
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (35.26265pt too wide) in paragraph at lines 194--194
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (44.71263pt too wide) in paragraph at lines 194--194
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 241--241
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (96.68753pt too wide) in paragraph at lines 241--241
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (6.9127pt too wide) in paragraph at lines 241--241
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (30.53766pt too wide) in paragraph at lines 241--241
+[G6] GraphCompute: fastgraph.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 241--241
 [ctan] GraphCompute: `l3build ctan` trả mã 1
 Running l3build with target "check" for module "."
 Installing dependency: ../core
 Running checks on
-  contract-load-01 (1/4)
-  contract-load-02 (2/4)
-  define-01 (3/4)
-  solve-paths-01 (4/4)
+  contract-load-01 (1/5)
+  contract-load-02 (2/5)
+  define-01 (3/5)
+  solve-paths-01 (4/5)
+  solve-spanning-01 (5/5)
           --> failed
 
 
   Check failed with difference files
-  - ./build/test/solve-paths-01.luatex.diff
-  - ./build/test/solve-paths-01.pdftex.diff
-  - ./build/test/solve-paths-01.xetex.diff
+  - ./build/test/solve-spanning-01.luatex.diff
+  - ./build/test/solve-spanning-01.pdftex.diff
+  - ./build/test/solve-spanning-01.xetex.diff
 
 
 ====================
@@ -94,4 +111,4 @@ Tests failed, zip stage skipped!
 
 
 [T4] GraphCompute: có module solve-* nhưng thiếu tools/oracles/fastgraph.py
-HỎNG: 66 lỗi
+HỎNG: 82 lỗi
