@@ -4,20 +4,377 @@
 %
 % \begin{documentation}
 %
-% \section{solve-urn}
+% \section{Solving urns}
 %
-% Not written yet.
+% \begin{function}{\ProbSolveUrn}
+%   \begin{syntax}
+%     \cs{ProbSolveUrn}|{id=}|
+%   \end{syntax}
+%   Computes the probability defined by \cs{ProbDefineUrn} and adds
+%   fields to the same object. Every outcome of the draw is counted:
+%   |n_omega| is $C(N,r)$ without replacement, $A(N,r)$ if the draw is
+%   ordered, $N^r$ with replacement. |n_a| is the number of the outcomes
+%   where the |event| holds (all of them without |event|), |prob| the
+%   exact fraction \Arg{p}\Arg{q} of the two, and |complement_count| and
+%   |complement_prob| those of the opposite event. A command that fails
+%   writes nothing; an |id| that is not defined, or not an urn, raises
+%   |not-urn|.
+% \end{function}
+%
+% The numbers of items of each kind in the draw are enumerated (at most
+% five kinds), so a very long draw with replacement is slow. The names
+% |and|, |or| and |not| cannot be kinds of an urn used in an |event|.
 %
 % \end{documentation}
 %
 % \begin{implementation}
 %
-% \section{solve-urn}
+% \section{Solving urns}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\prg_do_nothing:
+\prop_new:N \l_@@_um_prop
+\seq_new:N \l_@@_um_seq
+\str_new:N \l_@@_um_src_str
+\tl_new:N \l_@@_um_ev_tl
+\tl_new:N \l_@@_um_acc_tl
+\tl_new:N \l_@@_um_num_tl
+\tl_new:N \l_@@_um_den_tl
+\tl_new:N \l_@@_um_w_tl
+\tl_new:N \l_@@_um_t_tl
+\tl_new:N \l_@@_um_p_tl
+\int_new:N \l_@@_um_m_int
+\int_new:N \l_@@_um_d_int
+\int_new:N \l_@@_um_c_int
+\int_new:N \l_@@_um_s_int
+\bool_new:N \l_@@_um_rep_bool
+\bool_new:N \l_@@_um_ord_bool
+\regex_const:Nn \c_@@_um_token_regex
+  { [A-Za-z][A-Za-z0-9\-]* | >= | <= | != | = | > | < | \d+ | \( | \) }
+\regex_const:Nn \c_@@_um_rel_regex
+  { \A (?: >= | <= | != | = | > | < ) \Z }
+\regex_const:Nn \c_@@_um_num_regex { \A \d+ \Z }
+%    \end{macrocode}
+%
+% \subsection{The command}
+%
+%    \begin{macrocode}
+\tc_command_new:nnn { ProbSolveUrn }
+  { id! , locale , on-error }
+  {
+    \@@_start:nn { urn } { ProbSolveUrn }
+    \@@_um_load:
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_um_run:
+        \@@_commit:
+      }
+  }
+\cs_new_protected:Npn \@@_um_load:
+  {
+    \exp_args:NV \tc_store_if_exist:nTF \l_@@_id_tl
+      {
+        \tl_set:Ne \l_tmpa_tl
+          {
+            \exp_args:Nee \tc_store_item:nn
+              { \l_@@_id_tl } { type }
+          }
+        \str_if_eq:VnTF \l_tmpa_tl { urn }
+          { \@@_um_read: }
+          { \@@_fail:nVn { not-urn } \l_@@_id_tl { } }
+      }
+      { \@@_fail:nVn { not-urn } \l_@@_id_tl { } }
+  }
+\cs_new_protected:Npn \@@_um_read:
+  {
+    \exp_args:NV \tc_store_fields:nN \l_@@_id_tl
+      \l_@@_um_seq
+    \seq_map_inline:Nn \l_@@_um_seq
+      {
+        \@@_put:nn {##1}
+          {
+            \exp_args:Nee \tc_store_item:nn
+              { \l_@@_id_tl } {##1}
+          }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{The sizes}
+%
+% The table of the kinds: the name of each starts at 0, and |suf.|$i$ is
+% the number of items of the kinds after the $i$th.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_um_setup:
+  {
+    \int_set:Nn \l_@@_um_m_int
+      { \prop_item:Nn \l_@@_object_prop { kinds } }
+    \int_set:Nn \l_@@_um_d_int
+      { \prop_item:Nn \l_@@_object_prop { draw } }
+    \bool_set:Nn \l_@@_um_rep_bool
+      {
+        \str_if_eq_p:ee
+          { \prop_item:Nn \l_@@_object_prop { replace } } { true }
+      }
+    \bool_set:Nn \l_@@_um_ord_bool
+      {
+        \str_if_eq_p:ee
+          { \prop_item:Nn \l_@@_object_prop { ordered } } { true }
+      }
+    \prop_clear:N \l_@@_um_prop
+    \int_zero:N \l_@@_um_s_int
+    \int_step_inline:nnnn { \l_@@_um_m_int } { -1 } { 1 }
+      {
+        \prop_put:Nee \l_@@_um_prop { suf. ##1 }
+          { \int_use:N \l_@@_um_s_int }
+        \prop_put:Nee \l_@@_um_prop
+          { \prop_item:Nn \l_@@_object_prop { item. ##1 .name } }
+          { 0 }
+        \int_add:Nn \l_@@_um_s_int
+          { \prop_item:Nn \l_@@_object_prop { item. ##1 .count } }
+      }
+  }
+\cs_new_protected:Npn \@@_um_pow:nn #1#2
+  {
+    \tl_set:Nn \l_@@_um_p_tl { 1 }
+    \prg_replicate:nn {#2}
+      {
+        \tl_set:Ne \l_@@_um_p_tl
+          { \tc_bigint_mul:nn { \l_@@_um_p_tl } {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_um_den:
+  {
+    \bool_if:NTF \l_@@_um_rep_bool
+      {
+        \@@_um_pow:nn
+          { \prop_item:Nn \l_@@_object_prop { total } }
+          { \l_@@_um_d_int }
+        \tl_set_eq:NN \l_@@_um_den_tl \l_@@_um_p_tl
+      }
+      {
+        \int_set:Nn \l_@@_um_c_int
+          { \prop_item:Nn \l_@@_object_prop { total } }
+        \bool_if:NTF \l_@@_um_ord_bool
+          {
+            \@@_arrange:nnN { \l_@@_um_c_int }
+              { \l_@@_um_d_int } \l_@@_um_den_tl
+          }
+          {
+            \@@_choose:nnN { \l_@@_um_c_int }
+              { \l_@@_um_d_int } \l_@@_um_den_tl
+          }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Running}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_um_run:
+  {
+    \@@_um_setup:
+    \@@_um_den:
+    \prop_if_in:NnTF \l_@@_object_prop { event }
+      {
+        \str_set:Ne \l_@@_um_src_str
+          { \prop_item:Nn \l_@@_object_prop { event } }
+        \@@_um_event:
+        \bool_if:NT \l_@@_ok_bool { \@@_um_count: }
+      }
+      { \tl_set_eq:NN \l_@@_um_num_tl \l_@@_um_den_tl }
+    \bool_if:NT \l_@@_ok_bool { \@@_um_store: }
+  }
+\cs_new_protected:Npn \@@_um_store:
+  {
+    \@@_put:nV { n_a } \l_@@_um_num_tl
+    \@@_put:nV { n_omega } \l_@@_um_den_tl
+    \@@_um_put_prob:nVV { prob }
+      \l_@@_um_num_tl \l_@@_um_den_tl
+    \tl_set:Ne \l_@@_um_t_tl
+      {
+        \tc_bigint_sub:nn
+          { \l_@@_um_den_tl } { \l_@@_um_num_tl }
+      }
+    \@@_put:nV { complement_count } \l_@@_um_t_tl
+    \@@_um_put_prob:nVV { complement_prob }
+      \l_@@_um_t_tl \l_@@_um_den_tl
+  }
+\cs_new_protected:Npn \@@_um_put_prob:nnn #1#2#3
+  { \@@_put:ne {#1} { \tc_rat_norm:nn {#2} {#3} } }
+\cs_generate_variant:Nn \@@_um_put_prob:nnn { nVV }
+%    \end{macrocode}
+%
+% \subsection{The event}
+%
+% The condition becomes a boolean expression: |red>=2| a comparison
+% with the number of the red items in the draw, held in the table of
+% the kinds; |and|, |or| and |not| become the operators of expl3. A
+% name is a kind if a relation follows it.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_um_item:nN #1#2
+  {
+    \int_compare:nTF { #1 <= \seq_count:N \l_@@_um_seq }
+      { \tl_set:Ne #2 { \seq_item:Nn \l_@@_um_seq {#1} } }
+      { \tl_clear:N #2 }
+  }
+\cs_new_protected:Npn \@@_um_event:
+  {
+    \tl_clear:N \l_@@_um_ev_tl
+    \regex_extract_all:NVN \c_@@_um_token_regex
+      \l_@@_um_src_str \l_@@_um_seq
+    \seq_map_indexed_inline:Nn \l_@@_um_seq
+      { \@@_um_token:nn {##1} {##2} }
+  }
+\cs_new_protected:Npn \@@_um_token:nn #1#2
+  {
+    \@@_um_item:nN { #1 + 1 } \l_tmpa_tl
+    \regex_match:NVTF \c_@@_um_rel_regex \l_tmpa_tl
+      { \@@_um_cond:nn {#1} {#2} }
+      {
+        \str_case:nnF {#2}
+          {
+            { and } { \tl_put_right:Nn \l_@@_um_ev_tl { && } }
+            { or } { \tl_put_right:Nn \l_@@_um_ev_tl { || } }
+            { not } { \tl_put_right:Nn \l_@@_um_ev_tl { ! } }
+            { ( } { \tl_put_right:Nn \l_@@_um_ev_tl { ( } }
+            { ) } { \tl_put_right:Nn \l_@@_um_ev_tl { ) } }
+          }
+          { \@@_um_other:n {#2} }
+      }
+  }
+\cs_new_protected:Npn \@@_um_other:n #1
+  {
+    \regex_match:NnF \c_@@_um_rel_regex {#1}
+      {
+        \regex_match:NnF \c_@@_um_num_regex {#1}
+          { \@@_um_fail: }
+      }
+  }
+\cs_new_protected:Npn \@@_um_fail:
+  { \@@_fail:nVn { bad-event } \l_@@_um_src_str { } }
+\cs_new_protected:Npn \@@_um_cond:nn #1#2
+  {
+    \@@_um_item:nN { #1 + 1 } \l_tmpa_tl
+    \@@_um_item:nN { #1 + 2 } \l_tmpb_tl
+    \bool_set_false:N \l_tmpa_bool
+    \prop_if_in:NnT \l_@@_um_prop {#2}
+      {
+        \regex_match:NVT \c_@@_um_num_regex \l_tmpb_tl
+          {
+            \@@_um_put_cond:nVV {#2} \l_tmpa_tl \l_tmpb_tl
+            \bool_set_true:N \l_tmpa_bool
+          }
+      }
+    \bool_if:NF \l_tmpa_bool
+      { \@@_um_fail: }
+  }
+\cs_new_protected:Npn \@@_um_put_cond:nnn #1#2#3
+  {
+    \tl_put_right:Nn \l_@@_um_ev_tl
+      {
+        \int_compare_p:n
+          { \prop_item:Nn \l_@@_um_prop {#1} #2 #3 }
+      }
+  }
+\cs_generate_variant:Nn \@@_um_put_cond:nnn { nVV }
+%    \end{macrocode}
+%
+% \subsection{Counting the outcomes}
+%
+% Walking over the kinds: |#1| is the kind, |#2| the items still to
+% draw and |#3| the number of the outcomes built so far.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_um_count:
+  {
+    \tl_set:Nn \l_@@_um_acc_tl { 0 }
+    \exp_args:Nnee \@@_um_walk:nnn { 1 }
+      { \int_use:N \l_@@_um_d_int } { 1 }
+    \tl_set_eq:NN \l_@@_um_num_tl \l_@@_um_acc_tl
+    \bool_lazy_and:nnT
+      { \bool_if_p:N \l_@@_um_ord_bool }
+      { ! \bool_if_p:N \l_@@_um_rep_bool }
+      {
+        \@@_fact:nN { \l_@@_um_d_int }
+          \l_@@_um_t_tl
+        \tl_set:Ne \l_@@_um_num_tl
+          {
+            \tc_bigint_mul:nn
+              { \l_@@_um_num_tl } { \l_@@_um_t_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_um_walk:nnn #1#2#3
+  {
+    \int_compare:nTF { #1 > \l_@@_um_m_int }
+      { \int_compare:nT { #2 = 0 } { \@@_um_leaf:n {#3} } }
+      { \@@_um_kind:nnn {#1} {#2} {#3} }
+  }
+\cs_new_protected:Npn \@@_um_leaf:n #1
+  {
+    \exp_args:NV \bool_if:nT \l_@@_um_ev_tl
+      {
+        \tl_set:Ne \l_@@_um_acc_tl
+          { \tc_bigint_add:nn { \l_@@_um_acc_tl } {#1} }
+      }
+  }
+\cs_new:Npn \@@_um_hi:nn #1#2
+  {
+    \bool_if:NTF \l_@@_um_rep_bool {#2}
+      {
+        \int_min:nn {#2}
+          { \prop_item:Nn \l_@@_object_prop { item. #1 .count } }
+      }
+  }
+\cs_new:Npn \@@_um_lo:nn #1#2
+  {
+    \bool_if:NTF \l_@@_um_rep_bool
+      { \int_compare:nTF { #1 = \l_@@_um_m_int } {#2} { 0 } }
+      {
+        \int_max:nn { 0 }
+          { #2 - \prop_item:Nn \l_@@_um_prop { suf. #1 } }
+      }
+  }
+\cs_new_protected:Npn \@@_um_kind:nnn #1#2#3
+  {
+    \int_step_inline:nnn
+      { \@@_um_lo:nn {#1} {#2} }
+      { \@@_um_hi:nn {#1} {#2} }
+      {
+        \prop_put:Nee \l_@@_um_prop
+          { \prop_item:Nn \l_@@_object_prop { item. #1 .name } }
+          { ##1 }
+        \@@_um_weight:nnnn {#1} {##1} {#2} {#3}
+        \exp_args:Neee \@@_um_walk:nnn { \int_eval:n { #1 + 1 } }
+          { \int_eval:n { #2 - ##1 } } { \l_@@_um_w_tl }
+      }
+  }
+%    \end{macrocode}
+% The weight of |#2| items of the kind |#1|, with |#3| items left, times
+% |#4|: $C(c,k)$ without replacement, $C(r,k)c^k$ with.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_um_weight:nnnn #1#2#3#4
+  {
+    \int_set:Nn \l_@@_um_c_int
+      { \prop_item:Nn \l_@@_object_prop { item. #1 .count } }
+    \bool_if:NTF \l_@@_um_rep_bool
+      {
+        \@@_choose:nnN {#3} {#2} \l_@@_um_t_tl
+        \@@_um_pow:nn { \int_use:N \l_@@_um_c_int } {#2}
+        \tl_set:Ne \l_@@_um_t_tl
+          {
+            \tc_bigint_mul:nn
+              { \l_@@_um_t_tl } { \l_@@_um_p_tl }
+          }
+      }
+      {
+        \@@_choose:nnN { \l_@@_um_c_int } {#2}
+          \l_@@_um_t_tl
+      }
+    \tl_set:Ne \l_@@_um_w_tl
+      { \tc_bigint_mul:nn {#4} { \l_@@_um_t_tl } }
+  }
 %</code>
 %    \end{macrocode}
 %

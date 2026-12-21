@@ -1,0 +1,183 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: each-operation
+============================================================
+c1.type=count
+c1.op=comb
+c1.n=52
+c1.k=5
+c1.value=2598960
+c1.formula=C_{52}^{5}
+c2.type=count
+c2.op=fact
+c2.n=30
+c2.value=265252859812191058636308480000000
+c2.formula=30!
+c3.type=count
+c3.op=perm
+c3.n=20
+c3.k=6
+c3.value=27907200
+c3.formula=A_{20}^{6}
+c4.type=count
+c4.op=comb-rep
+c4.n=10
+c4.k=4
+c4.value=715
+c4.formula=\overline {C}_{10}^{4}
+c5.type=count
+c5.op=stirling2
+c5.n=12
+c5.k=4
+c5.value=611501
+c5.formula=S_{12}^{4}
+c6.type=count
+c6.op=derangement
+c6.n=10
+c6.value=1334961
+c6.formula=D_{10}
+c7.type=count
+c7.op=catalan
+c7.n=15
+c7.value=9694845
+c7.formula=C_{15}
+c8.type=count
+c8.op=multinomial
+c8.part.1=3
+c8.part.2=2
+c8.part.3=2
+c8.parts=3
+c8.n=7
+c8.value=210
+c8.formula=\binom {7}{3,2,2}
+============================================================
+============================================================
+TEST 2: big-numbers
+============================================================
+b1.type=count
+b1.op=fact
+b1.n=60
+b1.value=8320987112741390144276341183223364380754172606361245952449277696409600000000000000
+b1.formula=60!
+b2.type=count
+b2.op=comb
+b2.n=100
+b2.k=50
+b2.value=100891344545564193334812497256
+b2.formula=C_{100}^{50}
+b3.type=count
+b3.op=multinomial
+b3.part.1=20
+b3.part.2=15
+b3.part.3=10
+b3.part.4=5
+b3.parts=4
+b3.n=50
+b3.value=21953631268078640668137600
+b3.formula=\binom {50}{20,15,10,5}
+b4.type=count
+b4.op=stirling2
+b4.n=40
+b4.k=10
+b4.value=2364684125291482936353925428946680
+b4.formula=S_{40}^{10}
+============================================================
+============================================================
+TEST 3: edges
+============================================================
+d1.type=count
+d1.op=fact
+d1.n=0
+d1.value=1
+d1.formula=0!
+d2.type=count
+d2.op=comb
+d2.n=7
+d2.k=0
+d2.value=1
+d2.formula=C_{7}^{0}
+d3.type=count
+d3.op=comb
+d3.n=7
+d3.k=7
+d3.value=1
+d3.formula=C_{7}^{7}
+d4.type=count
+d4.op=derangement
+d4.n=0
+d4.value=1
+d4.formula=D_{0}
+d5.type=count
+d5.op=derangement
+d5.n=1
+d5.value=0
+d5.formula=D_{1}
+d6.type=count
+d6.op=catalan
+d6.n=0
+d6.value=1
+d6.formula=C_{0}
+d7.type=count
+d7.op=stirling2
+d7.n=0
+d7.k=0
+d7.value=1
+d7.formula=S_{0}^{0}
+d8.type=count
+d8.op=stirling2
+d8.n=5
+d8.k=0
+d8.value=0
+d8.formula=S_{5}^{0}
+d9.type=count
+d9.op=stirling2
+d9.n=6
+d9.k=6
+d9.value=1
+d9.formula=S_{6}^{6}
+d10.type=count
+d10.op=comb-rep
+d10.n=0
+d10.k=0
+d10.value=1
+d10.formula=\overline {C}_{0}^{0}
+d11.type=count
+d11.op=comb-rep
+d11.n=0
+d11.k=3
+d11.value=0
+d11.formula=\overline {C}_{0}^{3}
+d12.type=count
+d12.op=perm
+d12.n=5
+d12.k=0
+d12.value=1
+d12.formula=A_{5}^{0}
+============================================================
+============================================================
+TEST 4: not-defined
+============================================================
+Package fastprob Info: 'nothing' is not a count defined with 'ProbDefineCount'.
+nothing is not defined
+Package fastprob Info: 'u1' is not a count defined with 'ProbDefineCount'.
+u1.type=urn
+u1.item.1.name=red
+u1.item.1.count=6
+u1.item.2.name=blue
+u1.item.2.count=4
+u1.kinds=2
+u1.total=10
+u1.draw=3
+u1.replace=false
+u1.ordered=false
+============================================================
+============================================================
+TEST 5: internal-functions
+============================================================
+fact = 15511210043330985984000000
+choose = 137846528820
+choose-out = 0
+arrange = 235989936000
+choose-rep = 31824
+============================================================

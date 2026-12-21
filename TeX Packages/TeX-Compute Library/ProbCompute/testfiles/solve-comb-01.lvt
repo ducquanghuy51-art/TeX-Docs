@@ -1,0 +1,128 @@
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{fastprob}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\cs_new_protected:Npn \INTERNAL
+  {
+    \__fastprob_fact:nN { 25 } \l_tmpa_tl
+    \iow_log:e { fact~=~\l_tmpa_tl }
+    \__fastprob_choose:nnN { 40 } { 20 } \l_tmpa_tl
+    \iow_log:e { choose~=~\l_tmpa_tl }
+    \__fastprob_choose:nnN { 5 } { 9 } \l_tmpa_tl
+    \iow_log:e { choose-out~=~\l_tmpa_tl }
+    \__fastprob_arrange:nnN { 30 } { 8 } \l_tmpa_tl
+    \iow_log:e { arrange~=~\l_tmpa_tl }
+    \__fastprob_choose_rep:nnN { 12 } { 7 } \l_tmpa_tl
+    \iow_log:e { choose-rep~=~\l_tmpa_tl }
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{each-operation}{
+  \ProbDefineCount{id=c1, op=comb, n=52, k=5}
+  \ProbSolveCount{id=c1}
+  \SHOW{c1}
+  \ProbDefineCount{id=c2, op=fact, n=30}
+  \ProbSolveCount{id=c2}
+  \SHOW{c2}
+  \ProbDefineCount{id=c3, op=perm, n=20, k=6}
+  \ProbSolveCount{id=c3}
+  \SHOW{c3}
+  \ProbDefineCount{id=c4, op=comb-rep, n=10, k=4}
+  \ProbSolveCount{id=c4}
+  \SHOW{c4}
+  \ProbDefineCount{id=c5, op=stirling2, n=12, k=4}
+  \ProbSolveCount{id=c5}
+  \SHOW{c5}
+  \ProbDefineCount{id=c6, op=derangement, n=10}
+  \ProbSolveCount{id=c6}
+  \SHOW{c6}
+  \ProbDefineCount{id=c7, op=catalan, n=15}
+  \ProbSolveCount{id=c7}
+  \SHOW{c7}
+  \ProbDefineCount{id=c8, op=multinomial, parts={3, 2, 2}}
+  \ProbSolveCount{id=c8}
+  \SHOW{c8}
+}
+\TEST{big-numbers}{
+  \ProbDefineCount{id=b1, op=fact, n=60}
+  \ProbSolveCount{id=b1}
+  \SHOW{b1}
+  \ProbDefineCount{id=b2, op=comb, n=100, k=50}
+  \ProbSolveCount{id=b2}
+  \SHOW{b2}
+  \ProbDefineCount{id=b3, op=multinomial, parts={20, 15, 10, 5}}
+  \ProbSolveCount{id=b3}
+  \SHOW{b3}
+  \ProbDefineCount{id=b4, op=stirling2, n=40, k=10}
+  \ProbSolveCount{id=b4}
+  \SHOW{b4}
+}
+\TEST{edges}{
+  \ProbDefineCount{id=d1, op=fact, n=0}
+  \ProbSolveCount{id=d1}
+  \SHOW{d1}
+  \ProbDefineCount{id=d2, op=comb, n=7, k=0}
+  \ProbSolveCount{id=d2}
+  \SHOW{d2}
+  \ProbDefineCount{id=d3, op=comb, n=7, k=7}
+  \ProbSolveCount{id=d3}
+  \SHOW{d3}
+  \ProbDefineCount{id=d4, op=derangement, n=0}
+  \ProbSolveCount{id=d4}
+  \SHOW{d4}
+  \ProbDefineCount{id=d5, op=derangement, n=1}
+  \ProbSolveCount{id=d5}
+  \SHOW{d5}
+  \ProbDefineCount{id=d6, op=catalan, n=0}
+  \ProbSolveCount{id=d6}
+  \SHOW{d6}
+  \ProbDefineCount{id=d7, op=stirling2, n=0, k=0}
+  \ProbSolveCount{id=d7}
+  \SHOW{d7}
+  \ProbDefineCount{id=d8, op=stirling2, n=5, k=0}
+  \ProbSolveCount{id=d8}
+  \SHOW{d8}
+  \ProbDefineCount{id=d9, op=stirling2, n=6, k=6}
+  \ProbSolveCount{id=d9}
+  \SHOW{d9}
+  \ProbDefineCount{id=d10, op=comb-rep, n=0, k=0}
+  \ProbSolveCount{id=d10}
+  \SHOW{d10}
+  \ProbDefineCount{id=d11, op=comb-rep, n=0, k=3}
+  \ProbSolveCount{id=d11}
+  \SHOW{d11}
+  \ProbDefineCount{id=d12, op=perm, n=5, k=0}
+  \ProbSolveCount{id=d12}
+  \SHOW{d12}
+}
+\TEST{not-defined}{
+  \ProbSolveCount{id=nothing, on-error=warning}
+  \SHOW{nothing}
+  \ProbDefineUrn{id=u1, items={red:6, blue:4}, draw=3}
+  \ProbSolveCount{id=u1, on-error=warning}
+  \SHOW{u1}
+}
+\TEST{internal-functions}{
+  \INTERNAL
+}
+\END
+\end{document}

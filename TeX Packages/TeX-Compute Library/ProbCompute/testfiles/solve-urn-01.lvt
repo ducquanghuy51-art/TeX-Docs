@@ -1,0 +1,86 @@
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{fastprob}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+% messages raised here: not-urn
+\START
+\TEST{no-replacement}{
+  \ProbDefineUrn{id=u1, items={red:6, blue:4}, draw=3, event={red>=2}}
+  \ProbSolveUrn{id=u1}
+  \SHOW{u1}
+  \ProbDefineUrn{id=u2, items={red:6, blue:4}, draw=3}
+  \ProbSolveUrn{id=u2}
+  \SHOW{u2}
+  \ProbDefineUrn{id=u3, items={a:3, b:4, c:5}, draw=4,
+    event={a=1 and (b>=2 or not c<1)}}
+  \ProbSolveUrn{id=u3}
+  \SHOW{u3}
+}
+\TEST{ordered}{
+  \ProbDefineUrn{id=o1, items={red:6, blue:4}, draw=3, ordered=true,
+    event={red>=2}}
+  \ProbSolveUrn{id=o1}
+  \SHOW{o1}
+  \ProbDefineUrn{id=o2, items={red:5, blue:2, green:3}, draw=4,
+    ordered=true, event={green!=0 and blue<=1}}
+  \ProbSolveUrn{id=o2}
+  \SHOW{o2}
+}
+\TEST{replacement}{
+  \ProbDefineUrn{id=r1, items={red:6, blue:4}, draw=3, replace=true,
+    event={red>=2}}
+  \ProbSolveUrn{id=r1}
+  \SHOW{r1}
+  \ProbDefineUrn{id=r2, items={x:1, y:2, z:3}, draw=5, replace=true,
+    event={x>0 and y>0 and z>0}}
+  \ProbSolveUrn{id=r2}
+  \SHOW{r2}
+  \ProbDefineUrn{id=r3, items={x:1, y:2}, draw=6, replace=true,
+    ordered=false, event={x>3}}
+  \ProbSolveUrn{id=r3}
+  \SHOW{r3}
+}
+\TEST{edges}{
+  \ProbDefineUrn{id=e1, items={a:2, b:1}, draw=3, event={a=3}}
+  \ProbSolveUrn{id=e1}
+  \SHOW{e1}
+  \ProbDefineUrn{id=e2, items={a:2, b:1}, draw=3, event={a=2 and b=1}}
+  \ProbSolveUrn{id=e2}
+  \SHOW{e2}
+  \ProbDefineUrn{id=e3, items={p:1, q:1}, draw=1, event={not p=1}}
+  \ProbSolveUrn{id=e3}
+  \SHOW{e3}
+  \ProbDefineUrn{id=e4, items={aa-1:3, b:2, c:2, d:2, e:2}, draw=5,
+    event={aa-1>=1 and (b=0 or c=0) and not (d>=2 and e>=2)}}
+  \ProbSolveUrn{id=e4}
+  \SHOW{e4}
+}
+\TEST{not-defined}{
+  \ProbSolveUrn{id=nothing, on-error=warning}
+  \SHOW{nothing}
+  \ProbDefineCount{id=k1, op=fact, n=3}
+  \ProbSolveUrn{id=k1, on-error=warning}
+  \SHOW{k1}
+}
+\END
+\end{document}

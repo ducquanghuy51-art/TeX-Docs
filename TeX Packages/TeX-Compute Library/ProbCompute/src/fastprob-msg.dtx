@@ -71,6 +71,62 @@
 \tc_msg_new:nnnn { fastprob } { bad-dist }
   { '#1'~is~not~a~distribution~such~as~'1/1/4,2/1/2,3/auto'. }
   { '#1'~không~phải~phân~bố~như~'1/1/4,2/1/2,3/auto'. }
+\tc_msg_new:nnnn { fastprob } { not-defined }
+  { '#1'~is~not~a~count~defined~with~'ProbDefineCount'. }
+  { '#1'~không~phải~phép~đếm~đã~định~nghĩa~bằng~'ProbDefineCount'. }
+\tc_msg_new:nnnn { fastprob } { not-classical }
+  {
+    '#1'~is~not~a~classical~probability~defined~with~
+    'ProbDefineClassical'.
+  }
+  {
+    '#1'~không~phải~xác~suất~cổ~điển~đã~định~nghĩa~bằng~
+    'ProbDefineClassical'.
+  }
+\tc_msg_new:nnnn { fastprob } { bad-count-value }
+  {
+    In~'#1',~C,~A,~P~and~!~need~whole~numbers~from~0~to~200~and~
+    '^'~a~whole~exponent~from~0~to~1000.
+  }
+  {
+    Trong~'#1',~C,~A,~P~và~!~cần~số~nguyên~từ~0~đến~200~và~'^'~cần~
+    số~mũ~nguyên~từ~0~đến~1000.
+  }
+\tc_msg_new:nnnn { fastprob } { zero-divisor }
+  { '#1'~divides~by~zero. }
+  { '#1'~chia~cho~0. }
+\tc_msg_new:nnnn { fastprob } { non-integer-count }
+  {
+    'favorable=#1'~and~'omega=#2'~must~count~whole~numbers~of~cases.
+  }
+  {
+    'favorable=#1'~và~'omega=#2'~phải~đếm~số~trường~hợp~nguyên.
+  }
+\tc_msg_new:nnnn { fastprob } { bad-omega }
+  { The~number~of~cases~'omega=#2'~must~be~above~0. }
+  { Số~trường~hợp~'omega=#2'~phải~lớn~hơn~0. }
+\tc_msg_new:nnnn { fastprob } { favorable-range }
+  {
+    The~favorable~cases~'#1'~must~be~from~0~to~the~cases~'#2'.
+  }
+  {
+    Số~trường~hợp~thuận~lợi~'#1'~phải~từ~0~đến~số~trường~hợp~'#2'.
+  }
+\tc_msg_new:nnnn { fastprob } { not-urn }
+  { '#1'~is~not~an~urn~defined~with~'ProbDefineUrn'. }
+  { '#1'~không~phải~bình~đã~định~nghĩa~bằng~'ProbDefineUrn'. }
+\tc_msg_new:nnnn { fastprob } { not-newton }
+  { '#2'~was~not~made~by~'ProbDefineNewton',~#1~cannot~use~it. }
+  { '#2'~không~do~'ProbDefineNewton'~tạo~ra,~#1~không~dùng~được. }
+\tc_msg_new:nnnn { fastprob } { newton-power }
+  { The~power~in~'#1'~must~be~a~whole~number~from~1~to~200. }
+  { Số~mũ~trong~'#1'~phải~là~số~nguyên~từ~1~đến~200. }
+\tc_msg_new:nnnn { fastprob } { newton-letters }
+  { '#1'~has~more~than~one~letter~besides~the~variable. }
+  { '#1'~có~hơn~một~chữ~cái~ngoài~biến. }
+\tc_msg_new:nnnn { fastprob } { newton-zero }
+  { '#1'~has~a~zero~term~or~divides~by~zero. }
+  { '#1'~có~số~hạng~bằng~không~hoặc~chia~cho~không. }
 %</code>
 %    \end{macrocode}
 %

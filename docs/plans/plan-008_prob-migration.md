@@ -145,3 +145,22 @@ Khác với kế hoạch:
 - Test `define-01` mang tên cũ của module đã tách; để nguyên, đổi tên khi thêm test của từng `solve-*`.
 
 Bài học expl3 thêm: `\str_set:Nn` không khai triển biến tl (dùng `\str_set:Ne`); `\int_compare:nNn` không nhận `<=` (dùng `\int_compare:n`); `\regex_match_p:nV` không tồn tại (đặt kết quả vào biến bool); `\seq_if_in:Nn` so từng ký tự kể cả mã loại, nên tên từ chuỗi phải cùng loại; dòng mã dài hơn khoảng 74 ký tự sau khi `@@` mở rộng gây Overfull trong tài liệu.
+
+### 8b. Đếm, Newton, xác suất cổ điển, bình (2026-12-21)
+
+Đã làm: bốn module `solve-comb`, `solve-newton`, `solve-classical`, `solve-urn` với các lệnh `\ProbSolveCount`, `\ProbSolveNewton`, `\ProbSolveClassical`, `\ProbSolveUrn`; bốn test `solve-*-01` đạt trên ba engine; oracle mỗi module (so với `math`, `Fraction`, vét cạn bằng `itertools`); tài liệu sạch Overfull và Warning. Viết song song bằng subagent (model sonnet), mỗi agent trong một bản sao riêng của thư viện (worktree không dùng được trên Windows vì đường dẫn quá dài trong `TeX-Style Packages/Book`); `solve-classical` và `solve-urn` chờ `solve-comb`.
+
+Trường kết quả (ghi thêm vào đối tượng, lệnh lỗi không ghi gì):
+
+| Lệnh | Trường |
+| :--- | :--- |
+| Count | `value`, `formula` |
+| Classical | `n_a`, `n_omega`, `prob`; thêm `complement_count`, `complement_prob` nếu `complement=true` (`prob` vẫn là thuận lợi/mẫu, như gói cũ) |
+| Newton | `n`, `term_count`, `coeff.i`, `power.i`; `other`, `power2.i` nếu có chữ thứ hai; `found`, `found_index`, `found_coeff`; `max_coeff`, `max_coeff_index`, `max_coeff_power` |
+| Urn | `n_a`, `n_omega`, `prob`, `complement_count`, `complement_prob` |
+
+Khác gói cũ (cần ánh xạ ở 8g): Newton đổi `coeff.k` thành `coeff.i`, `found_k` thành `found_index`, `max_coeff_k` thành `max_coeff_index` (đếm theo thứ tự in ra) và bỏ các trường chữ `general_term`, `power_eq`, `term.k`, `expansion`, `found_ks`, `found_term`; Classical và Urn bỏ `formula_a`, `formula_omega`.
+
+Giới hạn: `solve-newton` nhận đúng hai số hạng, n từ 1 đến 200, không số thập phân, không ngoặc lồng (ca nặng như `(-6/5*x^4-3*x)^170` với `find-max-coeff` mất khoảng 18 giây); `solve-urn` đếm theo từng tổ hợp số quả mỗi loại nên chậm với lượt lấy rất dài có hoàn lại trên 5 loại; tên loại không được là `and`, `or`, `not`; đối số của `C`, `A`, `P`, `!` từ 0 đến 200, số mũ từ 0 đến 1000.
+
+Bài học thêm: mỗi tên thông báo phải xuất hiện trong test (ghi một dòng chú thích đầu tệp); thông báo không được chứa tên lệnh người dùng (luật A4).

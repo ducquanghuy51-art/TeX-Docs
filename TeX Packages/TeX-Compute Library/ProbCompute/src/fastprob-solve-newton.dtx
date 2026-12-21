@@ -6,7 +6,34 @@
 %
 % \section{solve-newton}
 %
-% Not written yet.
+% \begin{function}{\ProbSolveNewton}
+%   \begin{syntax}
+%     \cs{ProbSolveNewton}|{id=}|
+%   \end{syntax}
+%   Expands the power of a binomial made by \cs{ProbDefineNewton}, such
+%   as |(2*x-3/x^2)^6|, and keeps the result in the same object. The
+%   power is a whole number from 1 to 200. Each of the two terms is a
+%   product or quotient of whole numbers and of the variable |var|, with
+%   an integer power (|3/x^2|, |2*x|, |5|). One other letter may occur
+%   (|(a+b)^5| with |var=a|). A zero term, a division by zero or a third
+%   letter is an error and nothing is written.
+%
+%   The binomial coefficients are exact, and so are those of the
+%   expansion. The terms are listed from the highest power of |var| to
+%   the lowest, or the other way round with |order=asc|; when both
+%   terms have the same power of |var| the power of the other letter
+%   decides. Equal monomials are merged: |(x+x)^3| has one term.
+%
+%   The fields written, besides those of \cs{ProbDefineNewton}:
+%   |n|, the power; |term_count|; for $i=1,\dots,|term_count|$,
+%   |coeff.|$i$ (a pair \Arg{p}\Arg{q}) and |power.|$i$ (the power of
+%   |var|); |other| and |power2.|$i$ if another letter occurs. With
+%   |find-power=m|: |found| (|true| or |false|), |found_coeff| (the pair
+%   of the first term whose power is $m$, \Arg{0}\Arg{1} if none) and
+%   |found_index|. With |find-max-coeff=true|: |max_coeff| (the greatest
+%   coefficient, the first one if several), |max_coeff_index| and
+%   |max_coeff_power|.
+% \end{function}
 %
 % \end{documentation}
 %
@@ -17,7 +44,625 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\prg_do_nothing:
+\str_new:N \l_@@_nw_expr_str
+\str_new:N \l_@@_nw_var_str
+\str_new:N \l_@@_nw_other_str
+\str_new:N \l_@@_nw_part_str
+\seq_new:N \l_@@_nw_seq
+\seq_new:N \l_@@_nw_parts_seq
+\seq_new:N \l_@@_nw_items_seq
+\tl_new:N \l_@@_nw_tmp_tl
+\tl_new:N \l_@@_nw_coef_tl
+\tl_new:N \l_@@_nw_ca_tl
+\tl_new:N \l_@@_nw_cb_tl
+\tl_new:N \l_@@_nw_best_tl
+\tl_new:N \l_@@_nw_find_tl
+\tl_new:N \l_@@_nw_u_tl
+\tl_new:N \l_@@_nw_ratio_tl
+\tl_new:N \l_@@_nw_w_tl
+\tl_new:N \l_@@_nw_g_tl
+\tl_new:N \l_@@_nw_h_tl
+\tl_new:N \l_@@_nw_c_tl
+\tl_new:N \l_@@_nw_m_tl
+\tl_new:N \l_@@_nw_rho_tl
+\tl_new:N \l_@@_nw_x_tl
+\tl_new:N \l_@@_nw_y_tl
+\tl_new:N \l_@@_nw_v_tl
+\int_new:N \l_@@_nw_n_int
+\int_new:N \l_@@_nw_k_int
+\int_new:N \l_@@_nw_e_int
+\int_new:N \l_@@_nw_f_int
+\int_new:N \l_@@_nw_ea_int
+\int_new:N \l_@@_nw_fa_int
+\int_new:N \l_@@_nw_eb_int
+\int_new:N \l_@@_nw_fb_int
+\int_new:N \l_@@_nw_sign_int
+\int_new:N \l_@@_nw_best_int
+\int_new:N \l_@@_nw_bsign_int
+\int_new:N \l_@@_nw_g_int
+\int_new:N \l_@@_nw_h_int
+\bool_new:N \l_@@_nw_found_bool
+\bool_new:N \l_@@_nw_max_bool
+\bool_new:N \l_@@_nw_rev_bool
+\bool_new:N \l_@@_nw_better_bool
+\seq_new:N \l_@@_nw_coef_seq
+\seq_new:N \l_@@_nw_pa_seq
+\seq_new:N \l_@@_nw_qa_seq
+\cs_generate_variant:Nn \seq_put_right:Nn { NV }
+\cs_generate_variant:Nn \tc_rat_mul:nn { Vn }
+\cs_generate_variant:Nn \tc_bigint_mul:nn { Vn }
+\cs_generate_variant:Nn \tc_rat_div:nn { VV }
+%    \end{macrocode}
+%
+% \subsection{The command}
+%
+% The object keeps its own fields; the results of an earlier run are
+% dropped.
+%    \begin{macrocode}
+\tc_command_new:nnn { ProbSolveNewton }
+  { id! , locale , on-error }
+  {
+    \@@_start:nn { newton } { ProbSolveNewton }
+    \@@_nw_load:
+    \bool_if:NT \l_@@_ok_bool { \@@_nw_parse: }
+    \bool_if:NT \l_@@_ok_bool { \@@_nw_terms: }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_nw_bad_object:
+  {
+    \@@_fail:nVV { not-newton }
+      \l_@@_command_tl \l_@@_id_tl
+  }
+\cs_new_protected:Npn \@@_nw_field:n #1
+  {
+    \tl_set:Ne \l_@@_nw_tmp_tl
+      { \exp_args:NV \tc_store_item:nn \l_@@_id_tl {#1} }
+    \tl_if_empty:NF \l_@@_nw_tmp_tl
+      { \@@_put:nV {#1} \l_@@_nw_tmp_tl }
+  }
+\cs_new_protected:Npn \@@_nw_load:
+  {
+    \exp_args:NV \tc_store_if_exist:nTF \l_@@_id_tl
+      {
+        \tl_set:Ne \l_@@_nw_tmp_tl
+          { \exp_args:NV \tc_store_item:nn \l_@@_id_tl { type } }
+        \str_if_eq:VnTF \l_@@_nw_tmp_tl { newton }
+          {
+            \clist_map_function:nN
+              { expr , var , find-power , find-max-coeff , order }
+              \@@_nw_field:n
+          }
+          { \@@_nw_bad_object: }
+      }
+      { \@@_nw_bad_object: }
+  }
+\cs_new_protected:Npn \@@_nw_zero:
+  { \@@_fail:nVn { newton-zero } \l_@@_nw_expr_str { } }
+\cs_new_protected:Npn \@@_nw_letters:
+  { \@@_fail:nVn { newton-letters } \l_@@_nw_expr_str {} }
+\cs_new_protected:Npn \@@_nw_bad:
+  {
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_fail:nVn { bad-expression }
+          \l_@@_nw_expr_str { }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Reading the expression}
+%
+% The shape |(T1+T2)^n|, then the two terms.
+%    \begin{macrocode}
+\regex_const:Nn \c_@@_nw_shape_regex
+  { \A \( ( [^\(\)]* ) \) \^ ( \d{1,3} ) \Z }
+\regex_const:Nn \c_@@_nw_split_regex
+  {
+    \A ( [+\-]? (?: \^[+\-] | [^+\-] )+ )
+    ( [+\-] (?: \^[+\-] | [^+\-] )+ ) \Z
+  }
+\cs_new_protected:Npn \@@_nw_parse:
+  {
+    \str_set:Ne \l_@@_nw_expr_str
+      { \prop_item:Nn \l_@@_object_prop { expr } }
+    \str_set:Ne \l_@@_nw_var_str
+      { \prop_item:Nn \l_@@_object_prop { var } }
+    \str_clear:N \l_@@_nw_other_str
+    \regex_replace_all:nnN { \s } { } \l_@@_nw_expr_str
+    \regex_extract_once:NVNTF \c_@@_nw_shape_regex
+      \l_@@_nw_expr_str \l_@@_nw_seq
+      { \@@_nw_power: }
+      { \@@_nw_bad: }
+  }
+\cs_new_protected:Npn \@@_nw_power:
+  {
+    \int_set:Nn \l_@@_nw_n_int
+      { \seq_item:Nn \l_@@_nw_seq { 3 } }
+    \bool_lazy_and:nnTF
+      { \int_compare_p:n { \l_@@_nw_n_int >= 1 } }
+      { \int_compare_p:n { \l_@@_nw_n_int <= 200 } }
+      {
+        \@@_nw_split:e { \seq_item:Nn \l_@@_nw_seq { 2 } }
+      }
+      {
+        \@@_fail:nVn { newton-power } \l_@@_nw_expr_str {}
+      }
+  }
+\cs_new_protected:Npn \@@_nw_split:n #1
+  {
+    \regex_extract_once:NnNTF \c_@@_nw_split_regex {#1}
+      \l_@@_nw_parts_seq
+      {
+        \@@_nw_term:e
+          { \seq_item:Nn \l_@@_nw_parts_seq { 2 } }
+        \@@_nw_keep:
+        \@@_nw_term:e
+          { \seq_item:Nn \l_@@_nw_parts_seq { 3 } }
+      }
+      { \@@_nw_bad: }
+  }
+\cs_generate_variant:Nn \@@_nw_split:n { e }
+\cs_new_protected:Npn \@@_nw_keep:
+  {
+    \tl_set_eq:NN \l_@@_nw_ca_tl \l_@@_nw_coef_tl
+    \int_set_eq:NN \l_@@_nw_ea_int \l_@@_nw_e_int
+    \int_set_eq:NN \l_@@_nw_fa_int \l_@@_nw_f_int
+  }
+%    \end{macrocode}
+%
+% \subsection{One term}
+%
+% A sign, then factors joined by |*| and |/|, from left to right.
+% The result is a coefficient and the powers of the two letters.
+%    \begin{macrocode}
+\regex_const:Nn \c_@@_nw_sign_regex { \A ( [+\-]? ) ( .+ ) \Z }
+\regex_const:Nn \c_@@_nw_chain_regex
+  { \A [\*/] [^\*/]+ (?: [\*/] [^\*/]+ )* \Z }
+\regex_const:Nn \c_@@_nw_atom_regex
+  { \A ( [A-Za-z] ) (?: \^ ( [+\-]? \d{1,3} ) )? \Z }
+\cs_new_protected:Npn \@@_nw_term:n #1
+  {
+    \tl_set:Nn \l_@@_nw_coef_tl { {1} {1} }
+    \int_zero:N \l_@@_nw_e_int
+    \int_zero:N \l_@@_nw_f_int
+    \regex_extract_once:NnNTF \c_@@_nw_sign_regex {#1}
+      \l_@@_nw_seq
+      {
+        \str_set:Ne \l_@@_nw_part_str
+          { * \seq_item:Nn \l_@@_nw_seq { 3 } }
+        \@@_nw_chain:e { \seq_item:Nn \l_@@_nw_seq { 2 } }
+      }
+      { \@@_nw_bad: }
+    \bool_if:NT \l_@@_ok_bool { \@@_nw_nonzero: }
+  }
+\cs_generate_variant:Nn \@@_nw_term:n { e }
+\cs_new_protected:Npn \@@_nw_chain:n #1
+  {
+    \str_if_eq:nnT {#1} { - }
+      { \@@_nw_scale:n { {-1} {1} } }
+    \regex_match:NVTF \c_@@_nw_chain_regex
+      \l_@@_nw_part_str
+      {
+        \regex_extract_all:nVN { [\*/] [^\*/]+ }
+          \l_@@_nw_part_str \l_@@_nw_items_seq
+        \seq_map_function:NN \l_@@_nw_items_seq
+          \@@_nw_factor:n
+      }
+      { \@@_nw_bad: }
+  }
+\cs_generate_variant:Nn \@@_nw_chain:n { e }
+\cs_new_protected:Npn \@@_nw_scale:n #1
+  {
+    \tl_set:Ne \l_@@_nw_coef_tl
+      {
+        \tc_rat_mul:Vn \l_@@_nw_coef_tl {#1}
+      }
+  }
+\cs_new_protected:Npn \@@_nw_nonzero:
+  {
+    \str_if_eq:VnT \l_@@_nw_coef_tl { {0} {1} }
+      { \@@_nw_zero: }
+  }
+\cs_new_protected:Npn \@@_nw_factor:n #1
+  {
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \exp_args:Nee \@@_nw_atom:nn
+          { \str_head:n {#1} } { \str_tail:n {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_atom:nn #1#2
+  {
+    \regex_match:nnTF { \A \d+ \Z } {#2}
+      { \@@_nw_num:nn {#1} {#2} }
+      {
+        \regex_extract_once:NnNTF \c_@@_nw_atom_regex {#2}
+          \l_@@_nw_seq
+          {
+            \@@_nw_letter:nee {#1}
+              { \seq_item:Nn \l_@@_nw_seq { 2 } }
+              { \seq_item:Nn \l_@@_nw_seq { 3 } }
+          }
+          { \@@_nw_bad: }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_num:nn #1#2
+  {
+    \tl_set:Ne \l_@@_nw_tmp_tl { \tc_rat_norm:nn {#2} { 1 } }
+    \str_if_eq:nnTF {#1} { * }
+      { \exp_args:NV \@@_nw_scale:n \l_@@_nw_tmp_tl }
+      {
+        \str_if_eq:VnTF \l_@@_nw_tmp_tl { {0} {1} }
+          { \@@_nw_zero: }
+          {
+            \tl_set:Ne \l_@@_nw_coef_tl
+              {
+                \exp_args:NVV \tc_rat_div:nn \l_@@_nw_coef_tl
+                  \l_@@_nw_tmp_tl
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% A letter with its power (1 if none): the variable, or the one other
+% letter allowed.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_letter:nnn #1#2#3
+  {
+    \int_set:Nn \l_@@_nw_sign_int
+      { \str_if_eq:nnTF {#1} { * } { 1 } { -1 } }
+    \tl_set:Ne \l_@@_nw_tmp_tl
+      {
+        \int_eval:n
+          { \l_@@_nw_sign_int * \tl_if_empty:nTF {#3} { 1 } {#3} }
+      }
+    \str_if_eq:VnTF \l_@@_nw_var_str {#2}
+      {
+        \int_add:Nn \l_@@_nw_e_int
+          { \l_@@_nw_tmp_tl }
+      }
+      { \@@_nw_other:n {#2} }
+  }
+\cs_generate_variant:Nn \@@_nw_letter:nnn { nee }
+\cs_new_protected:Npn \@@_nw_other:n #1
+  {
+    \str_if_empty:NT \l_@@_nw_other_str
+      { \str_set:Nn \l_@@_nw_other_str {#1} }
+    \str_if_eq:VnTF \l_@@_nw_other_str {#1}
+      {
+        \int_add:Nn \l_@@_nw_f_int
+          { \l_@@_nw_tmp_tl }
+      }
+      { \@@_nw_letters: }
+  }
+%    \end{macrocode}
+%
+% \subsection{The expansion}
+%
+% Lists of the powers $0,\dots,n$ of a numerator and of a denominator,
+% and the binomial coefficients, all as big integers.
+%    \begin{macrocode}
+\cs_new:Npn \@@_nw_last:N #1
+  { \seq_item:Nn #1 { \l_@@_nw_n_int + 1 } }
+\cs_new_protected:Npn \@@_nw_pow:nN #1#2
+  {
+    \seq_clear:N #2
+    \tl_set:Nn \l_@@_nw_u_tl { 1 }
+    \seq_put_right:NV #2 \l_@@_nw_u_tl
+    \int_step_inline:nn { \l_@@_nw_n_int }
+      {
+        \tl_set:Ne \l_@@_nw_u_tl
+          { \tc_bigint_mul:Vn \l_@@_nw_u_tl {#1} }
+        \seq_put_right:NV #2 \l_@@_nw_u_tl
+      }
+  }
+\cs_new_protected:Npn \@@_nw_pow:nnNN #1#2#3#4
+  {
+    \@@_nw_pow:nN {#1} #3
+    \@@_nw_pow:nN {#2} #4
+  }
+%    \end{macrocode}
+% Fields kept while the terms are written: |find-power| and the
+% greatest coefficient.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_terms:
+  {
+    \tl_set:Ne \l_@@_nw_find_tl
+      { \prop_item:Nn \l_@@_object_prop { find-power } }
+    \bool_set_false:N \l_@@_nw_found_bool
+    \tl_clear:N \l_@@_nw_best_tl
+    \bool_set:Nn \l_@@_nw_max_bool
+      {
+        \str_if_eq_p:ee
+          { \prop_item:Nn \l_@@_object_prop { find-max-coeff } }
+          { true }
+      }
+    \@@_put:ne { n } { \int_use:N \l_@@_nw_n_int }
+    \str_if_empty:NF \l_@@_nw_other_str
+      { \@@_put:nV { other } \l_@@_nw_other_str }
+    \bool_lazy_and:nnTF
+      { \int_compare_p:nNn \l_@@_nw_ea_int
+          = \l_@@_nw_e_int }
+      { \int_compare_p:nNn \l_@@_nw_fa_int
+          = \l_@@_nw_f_int }
+      { \@@_nw_single: }
+      { \@@_nw_many: }
+    \@@_nw_finish:
+  }
+\cs_new_protected:Npn \@@_nw_finish:
+  {
+    \tl_if_empty:NF \l_@@_nw_find_tl
+      {
+        \@@_put:ne { found }
+          { \bool_if:NTF \l_@@_nw_found_bool { true } { false } }
+        \bool_if:NF \l_@@_nw_found_bool
+          { \@@_put:nn { found_coeff } { {0} {1} } }
+      }
+  }
+%    \end{macrocode}
+% Both terms are the same monomial: one term, $(a+b)^n$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_single:
+  {
+    \@@_put:nn { term_count } { 1 }
+    \tl_set:Ne \l_@@_nw_tmp_tl
+      {
+        \exp_args:NVV \tc_rat_add:nn
+          \l_@@_nw_ca_tl \l_@@_nw_coef_tl
+      }
+    \exp_last_unbraced:NV \@@_nw_pow:nnNN \l_@@_nw_tmp_tl
+      \l_@@_nw_pa_seq \l_@@_nw_qa_seq
+    \tl_set:Ne \l_@@_nw_u_tl
+      {
+        { \@@_nw_last:N \l_@@_nw_pa_seq }
+        { \@@_nw_last:N \l_@@_nw_qa_seq }
+      }
+    \@@_nw_emit:nVee { 1 } \l_@@_nw_u_tl
+      { \int_eval:n { \l_@@_nw_n_int * \l_@@_nw_ea_int } }
+      { \int_eval:n { \l_@@_nw_n_int * \l_@@_nw_fa_int } }
+    \bool_if:NT \l_@@_nw_max_bool
+      {
+        \@@_put:nV { max_coeff } \l_@@_nw_u_tl
+        \@@_put:nn { max_coeff_index } { 1 }
+        \@@_put:ne { max_coeff_power }
+          {
+            \int_eval:n
+              { \l_@@_nw_ea_int * \l_@@_nw_n_int }
+          }
+      }
+  }
+%    \end{macrocode}
+% Two monomials: $n+1$ terms, with powers that are different, and
+% increase or decrease with $k$.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_many:
+  {
+    \tl_set_eq:NN \l_@@_nw_cb_tl \l_@@_nw_coef_tl
+    \int_set_eq:NN \l_@@_nw_eb_int \l_@@_nw_e_int
+    \int_set_eq:NN \l_@@_nw_fb_int \l_@@_nw_f_int
+    \@@_put:ne { term_count }
+      { \int_eval:n { \l_@@_nw_n_int + 1 } }
+    \@@_nw_order:
+    \@@_nw_series:
+    \int_step_inline:nnnn { 1 } { 1 } { \l_@@_nw_n_int + 1 }
+      {
+        \int_set:Nn \l_@@_nw_k_int
+          {
+            \bool_if:NTF \l_@@_nw_rev_bool
+              { \l_@@_nw_n_int + 1 - ##1 } { ##1 - 1 }
+          }
+        \@@_nw_one:n { ##1 }
+      }
+    \bool_if:NT \l_@@_nw_max_bool { \@@_nw_max_fields: }
+  }
+%    \end{macrocode}
+% The powers rise with $k$ if the power of the variable does, or if
+% it does not change and the power of the other letter does.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_order:
+  {
+    \int_set:Nn \l_@@_nw_sign_int
+      {
+        \int_compare:nTF
+          { \l_@@_nw_eb_int = \l_@@_nw_ea_int }
+          { \l_@@_nw_fb_int - \l_@@_nw_fa_int }
+          { \l_@@_nw_eb_int - \l_@@_nw_ea_int }
+      }
+    \bool_set:Nn \l_@@_nw_rev_bool
+      {
+        ! \bool_xor_p:nn
+          { \int_compare_p:n { \l_@@_nw_sign_int > 0 } }
+          {
+            \str_if_eq_p:ee
+              { \prop_item:Nn \l_@@_object_prop { order } }
+              { desc }
+          }
+      }
+  }
+%    \end{macrocode}
+% The term for $k$: $\binom nk a^{n-k}b^k$ as a reduced fraction.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_one:n #1
+  {
+    \tl_set:Ne \l_@@_nw_u_tl
+      {
+        \seq_item:Nn \l_@@_nw_coef_seq
+          { \l_@@_nw_k_int + 1 }
+      }
+    \@@_nw_emit:nVee {#1} \l_@@_nw_u_tl
+      { \int_eval:n { \@@_nw_mix:nn \l_@@_nw_ea_int
+          \l_@@_nw_eb_int } }
+      { \int_eval:n { \@@_nw_mix:nn \l_@@_nw_fa_int
+          \l_@@_nw_fb_int } }
+  }
+\cs_new:Npn \@@_nw_mix:nn #1#2
+  { ( \l_@@_nw_n_int - \l_@@_nw_k_int ) * #1 +
+    \l_@@_nw_k_int * #2 }
+%    \end{macrocode}
+% The coefficients, from $k=0$: the first is $a^n$, and each is the
+% one before times $\frac{n-k}{k+1}\cdot\frac ba$. The products are
+% reduced across, so that no long greatest common divisor is needed.
+% For the greatest coefficient the ratio $\rho$ of the current one to
+% the best so far is kept in the same way, and compared with 1.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_series:
+  {
+    \exp_last_unbraced:NV \@@_nw_pow:nnNN \l_@@_nw_ca_tl
+      \l_@@_nw_pa_seq \l_@@_nw_qa_seq
+    \tl_set:Ne \l_@@_nw_c_tl
+      {
+        { \@@_nw_last:N \l_@@_nw_pa_seq }
+        { \@@_nw_last:N \l_@@_nw_qa_seq }
+      }
+    \tl_set:Ne \l_@@_nw_ratio_tl
+      { \tc_rat_div:VV \l_@@_nw_cb_tl \l_@@_nw_ca_tl }
+    \seq_clear:N \l_@@_nw_coef_seq
+    \seq_put_right:NV \l_@@_nw_coef_seq \l_@@_nw_c_tl
+    \int_zero:N \l_@@_nw_best_int
+    \tl_set:Nn \l_@@_nw_rho_tl { {1} {1} }
+    \@@_nw_sign:
+    \int_step_inline:nnnn { 0 } { 1 } { \l_@@_nw_n_int - 1 }
+      { \@@_nw_next:n {##1} }
+  }
+\cs_new_protected:Npn \@@_nw_sign:
+  {
+    \tl_set:Ne \l_@@_nw_x_tl
+      { \tl_item:Nn \l_@@_nw_c_tl { 1 } }
+    \int_set:Nn \l_@@_nw_bsign_int
+      { \exp_args:NV \tc_bigint_sign:n \l_@@_nw_x_tl }
+  }
+\cs_new:Npn \@@_nw_mult:nnnn #1#2#3#4
+  {
+    \exp_args:Nee \tc_rat_norm:nn
+      { \tc_bigint_mul:nn {#1} {#3} } { \tc_bigint_mul:nn {#2} {#4} }
+  }
+\cs_new_protected:Npn \@@_nw_mulby:NN #1#2
+  {
+    \tl_set:Ne \l_@@_nw_w_tl { \exp_not:V #1 \exp_not:V #2 }
+    \exp_last_unbraced:NV \@@_nw_apply:nnnn \l_@@_nw_w_tl
+    \tl_set_eq:NN #1 \l_@@_nw_u_tl
+  }
+\cs_new_protected:Npn \@@_nw_next:n #1
+  {
+    \tl_set:Ne \l_@@_nw_m_tl
+      {
+        \exp_last_unbraced:NV \@@_nw_mult:nnnn
+          \l_@@_nw_ratio_tl
+          { \int_eval:n { \l_@@_nw_n_int - #1 } }
+          { \int_eval:n { #1 + 1 } }
+      }
+    \bool_if:NT \l_@@_nw_max_bool
+      {
+        \@@_nw_mulby:NN
+          \l_@@_nw_rho_tl \l_@@_nw_m_tl
+      }
+    \@@_nw_mulby:NN \l_@@_nw_c_tl \l_@@_nw_m_tl
+    \seq_put_right:NV \l_@@_nw_coef_seq \l_@@_nw_c_tl
+    \bool_if:NT \l_@@_nw_max_bool
+      {
+        \exp_last_unbraced:NV \@@_nw_better:nn
+          \l_@@_nw_rho_tl
+      }
+    \bool_if:NT \l_@@_nw_better_bool
+      { \@@_nw_best:n { #1 + 1 } }
+  }
+\cs_new_protected:Npn \@@_nw_better:nn #1#2
+  {
+    \int_set:Nn \l_@@_nw_g_int
+      {
+        \int_compare:nTF { \tc_bigint_sign:n {#1} < 0 }
+          { -1 } { \tc_bigint_cmp:nn {#1} {#2} }
+      }
+    \int_set:Nn \l_@@_nw_h_int
+      { \bool_if:NTF \l_@@_nw_rev_bool { 0 } { 1 } }
+    \bool_set:Nn \l_@@_nw_better_bool
+      {
+        \int_compare_p:n { \l_@@_nw_bsign_int > 0 } &&
+        \int_compare_p:n
+          { \l_@@_nw_g_int >= \l_@@_nw_h_int }
+        ||
+        \int_compare_p:n { \l_@@_nw_bsign_int < 0 } &&
+        \int_compare_p:n
+          { \l_@@_nw_g_int <= - \l_@@_nw_h_int }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_best:n #1
+  {
+    \int_set:Nn \l_@@_nw_best_int {#1}
+    \tl_set:Nn \l_@@_nw_rho_tl { {1} {1} }
+    \@@_nw_sign:
+  }
+\cs_new_protected:Npn \@@_nw_apply:nnnn #1#2#3#4
+  {
+    \tl_set:Ne \l_@@_nw_g_tl { \tc_bigint_gcd:nn {#1} {#4} }
+    \tl_set:Ne \l_@@_nw_h_tl { \tc_bigint_gcd:nn {#3} {#2} }
+    \tl_set:Ne \l_@@_nw_x_tl
+      {
+        \exp_args:Nee \tc_bigint_mul:nn
+          { \exp_args:NnV \tc_bigint_udiv:nn {#1} \l_@@_nw_g_tl }
+          { \exp_args:NnV \tc_bigint_udiv:nn {#3} \l_@@_nw_h_tl }
+      }
+    \tl_set:Ne \l_@@_nw_y_tl
+      {
+        \exp_args:Nee \tc_bigint_mul:nn
+          { \exp_args:NnV \tc_bigint_udiv:nn {#2} \l_@@_nw_h_tl }
+          { \exp_args:NnV \tc_bigint_udiv:nn {#4} \l_@@_nw_g_tl }
+      }
+    \int_compare:nT
+      { \tc_bigint_sign:n {#1} * \tc_bigint_sign:n {#3} < 0 }
+      {
+        \tl_set:Ne \l_@@_nw_x_tl
+          { \exp_args:NV \tc_bigint_neg:n \l_@@_nw_x_tl }
+      }
+    \tl_set:Ne \l_@@_nw_u_tl
+      { { \l_@@_nw_x_tl } { \l_@@_nw_y_tl } }
+  }
+%    \end{macrocode}
+% Writing the term |#1| with coefficient |#2| and powers |#3|, |#4|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_emit:nnnn #1#2#3#4
+  {
+    \@@_put:nn { coeff.#1 } {#2}
+    \@@_put:nn { power.#1 } {#3}
+    \str_if_empty:NF \l_@@_nw_other_str
+      { \@@_put:nn { power2.#1 } {#4} }
+    \@@_nw_find:nnn {#1} {#2} {#3}
+  }
+\cs_generate_variant:Nn \@@_nw_emit:nnnn { nVee }
+\cs_new_protected:Npn \@@_nw_find:nnn #1#2#3
+  {
+    \tl_if_empty:NF \l_@@_nw_find_tl
+      {
+        \bool_if:NF \l_@@_nw_found_bool
+          {
+            \int_compare:nT { \l_@@_nw_find_tl = #3 }
+              {
+                \bool_set_true:N \l_@@_nw_found_bool
+                \@@_put:nn { found_index } {#1}
+                \@@_put:nn { found_coeff } {#2}
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_max_fields:
+  {
+    \int_set_eq:NN \l_@@_nw_k_int \l_@@_nw_best_int
+    \@@_put:nn { max_coeff }
+      { \seq_item:Nn \l_@@_nw_coef_seq
+          { \l_@@_nw_best_int + 1 } }
+    \@@_put:ne { max_coeff_index }
+      {
+        \bool_if:NTF \l_@@_nw_rev_bool
+          {
+            \int_eval:n
+              { \l_@@_nw_n_int + 1 - \l_@@_nw_best_int }
+          }
+          { \int_eval:n { \l_@@_nw_best_int + 1 } }
+      }
+    \@@_put:ne { max_coeff_power }
+      { \int_eval:n { \@@_nw_mix:nn \l_@@_nw_ea_int
+          \l_@@_nw_eb_int } }
+  }
 %</code>
 %    \end{macrocode}
 %
