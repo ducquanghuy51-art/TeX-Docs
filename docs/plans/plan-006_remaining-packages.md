@@ -11,10 +11,10 @@ Số liệu đếm trên mã gói cũ (`TeX Packages/TeX-Compute Packages/`). "L
 | `LinAlgCompute` | `LP` | 2.540 | | 9 | Đã xong (bước 4), làm mẫu |
 | `ProbCompute` | `Prob` | 3.600 | 24 | 10 | Có nhân `bigint`, `rat` riêng; một tệp Lua; vẽ bằng TikZ |
 | `SetCompute` | `Set`, `Logic` | 7.900 | 29 | 10 | Venn, Karnaugh; phân tích cú pháp riêng |
-| `SeqCompute` | `Seq`, `Fin` | 7.100 | 29 | 10 | Có driver `exam`, bảng, TikZ |
-| `TrigCompute` | `Trig` | 6.800 | 28 | 10 | Có driver `exam`; cần số thực |
+| `SeqCompute` | `Seq`, `Fin` | 7.100 | 29 | 10 | Gói cũ có driver `exam`, bảng, TikZ (sẽ gộp vào `explain` và `draw`) |
+| `TrigCompute` | `Trig` | 6.800 | 28 | 10 | Gói cũ có driver `exam` (gộp vào `explain`); cần số thực |
 | `StatCompute` | `Stat` | 9.900 | 102 | 12 | Nhiều lệnh nhất; nạp `fastplots` |
-| `GraphCompute` | `Graph` | 16.600 | 32 | 33 | Thuật toán đồ thị (luồng, ghép cặp, tô màu); driver bảng, TikZ, `exam` |
+| `GraphCompute` | `Graph` | 16.600 | 32 | 33 | Thuật toán đồ thị (luồng, ghép cặp, tô màu); gói cũ có driver bảng, TikZ, `exam` (gộp vào `explain` và `draw`) |
 | `FuncCompute` | `Calc` | 14.600 | 69 | 32 | Hai tệp Lua; đạo hàm, tích phân; kích thước lớn nhất trong bảy |
 
 `GeoCompute` (47.000 dòng, khoảng 256 lệnh) thuộc bước 6, ngoài kế hoạch này (cũng chỉ có `draw` và `explain`).
@@ -73,7 +73,7 @@ Kết quả là một kế hoạch ngắn (`plan-007`) và các thay đổi lõi
 | :---: | :--- | :--- |
 | 1 | `ProbCompute` | Nhỏ nhất, gần với bước 4 nhất (số hữu tỉ, số lớn); thử lại khuôn |
 | 2 | `SetCompute` | Chỉ logic và danh sách, không cần số thực |
-| 3 | `SeqCompute` | Dùng số hữu tỉ; thêm driver `exam` đầu tiên |
+| 3 | `SeqCompute` | Dùng số hữu tỉ; thử cách đưa đề thi (`exam` cũ) vào `explain` đầu tiên |
 | 4 | `TrigCompute` | Số thực xuất hiện đầu tiên; thử quyết định ở 5.0 |
 | 5 | `StatCompute` | Nhiều lệnh, dùng lại Prob và số thực |
 | 6 | `GraphCompute` | Lớn, thuật toán riêng, ít dùng lõi số |
