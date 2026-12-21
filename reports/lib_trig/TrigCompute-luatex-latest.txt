@@ -1,23 +1,24 @@
 status: failure
-sha: 46e013b218d33d92f671f5b1b90dfb7ca2e3e7f4
+sha: ade931c6211ead18eb9c778e9d48a5fa3595f81b
 job: TrigCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   TrigCompute: l3build check
 [check] TrigCompute: `l3build check -e luatex` trả mã 1
+Installing dependency: ../core
 Running checks on
   contract-load-01 (1/4)
-          --> failed
-
   contract-load-02 (2/4)
+  parse-01 (3/4)
           --> failed
 
-  parse-01 (3/4)
   solve-angle-01 (4/4)
+          --> failed
+
 
   Check failed with difference files
-  - ./build/test/contract-load-01.luatex.diff
-  - ./build/test/contract-load-02.luatex.diff
+  - ./build/test/parse-01.luatex.diff
+  - ./build/test/solve-angle-01.luatex.diff
 
 
 HỎNG: 1 lỗi
