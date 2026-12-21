@@ -1,0 +1,103 @@
+# Plan 007: Bước 5.0, phần dùng chung trước khi chuyển bảy gói
+
+> Ngày: 2026-12-21. Trạng thái: **chờ duyệt các quyết định D1–D3**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
+
+## 1. Kết quả rà soát (số liệu từ mã gói cũ)
+
+### 1.1 Mỗi gói cũ tự có hạ tầng riêng
+
+| Gói | `kernel` | `parser` | Cái gì lặp lại |
+| :--- | ---: | ---: | :--- |
+| `ProbCompute` | 528 (`bigint`, `rat`, Lua) | 464 | nhân số lớn và phân số riêng |
+| `StatCompute` | 1.744 (`kernel` 427 + `math` 1.317) | | nhân số riêng |
+| `SetCompute` | 1.167 | 943 | bộ phân tích khóa có 2 cách gọi, kiểm tên id |
+| `SeqCompute` | 1.711 | 812 | như trên; số lớn và phân số riêng |
+| `TrigCompute` | 1.706 | 513 | như trên; góc dạng `p/q·π` |
+| `GraphCompute` | 1.444 | 739 | như trên; số lớn riêng |
+| `FuncCompute` | 398 (369 + 29 Lua) | 749 | như trên |
+| **Cộng** | **8.698** | **4.220** | |
+
+Khoảng 12.900 dòng thuộc loại "hạ tầng" mà `tccore` đã có hoặc sẽ có: số lớn (`tc_bigint_*`), phân số (`tc_rat_*`), căn thức (`tc_surd_*`), đọc và làm tròn số (`tc_number_*`), bộ phân tích khóa, kiểm id và kho đối tượng (`tc_command_*`, `tc_parse_*`, `tc_store_*`). Ba chữ "Dual-Entry l3keys dispatcher" và "ID validation" xuất hiện ở đầu `parser` của Seq, Trig, Set: chính là `tc_command_new` đã làm xong ở bước 3.
+
+### 1.2 Số học cần gì
+
+| Gói | Dùng `\fp_*` (số thực của expl3) | Dùng số lớn | Dùng phân số | Lua |
+| :--- | ---: | ---: | ---: | :--- |
+| `StatCompute` | 881 | 0 | 2 | không |
+| `FuncCompute` | 798 | 0 | 262 | 1 tệp, 29 dòng |
+| `TrigCompute` | 437 | 15 | 104 | không |
+| `SeqCompute` | 308 | 197 | 701 | không |
+| `GraphCompute` | 145 | 291 | 248 | không |
+| `ProbCompute` | 11 | 4 | 200 | 1 tệp |
+| `SetCompute` | 1 | 124 | 288 | không |
+
+Hai điều rút ra:
+
+- Bốn gói (Stat, Func, Trig, Seq) đã dùng số thực của expl3 (`\fp_eval:n`), vốn có sẵn sin, cos, tan, ln, exp, sqrt. Chưa có gói nào cần một bộ số thực riêng.
+- Hai gói (Func, Prob) có Lua, nhưng rất nhỏ. Lua không phải điều kiện bắt buộc.
+
+### 1.3 Bộ phân tích biểu thức
+
+Có năm "ngôn ngữ" khác nhau: biểu thức một biến f(x) (Func), f(n) và hồi quy (Seq), góc và biểu thức lượng giác (Trig), tập hợp và logic (Set), đồ thị (Graph). Hàm được hỗ trợ trùng nhau nhiều ở ba gói đầu:
+
+| Gói | Hàm trong bộ phân tích |
+| :--- | :--- |
+| `FuncCompute` | `sin cos tan cot ln log exp sqrt abs` |
+| `SeqCompute` | `sin cos ln exp sqrt abs` |
+| `TrigCompute` | `sin cos` và hằng `pi` |
+
+## 2. Quyết định đề xuất
+
+### D1. Không tạo `tccore-real`
+
+Số thực dùng thẳng `\fp_*` của expl3. Lõi chỉ thêm các hàm trợ giúp mà ba gói đều cần: so sánh có dung sai, làm tròn và định dạng số thực (`tc_number_round` đã có cho phân số), đánh dấu "chính xác" và "gần đúng" trong kho. Kiểm: một bài đo tích phân bằng `\fp_*` so với Lua (mục 3, 5.0b); nếu Lua nhanh hơn trên 3 lần thì dùng Lua cho vòng lặp nặng của Func.
+
+### D2. Thêm `tccore-expr`: biểu thức số học một hoặc nhiều biến
+
+Một bộ phân tích dùng chung cho Func, Seq, Trig (phần số học) và Stat: toán tử `+ - * / ^`, ngoặc, nhân ngầm (`2x`), các hàm ở bảng mục 1.3, hằng `pi` và `e`. Đầu ra là cây cú pháp; có hai cách tính: số thực (`\fp_*`) và phân số chính xác (cho đa thức). Đạo hàm và tích phân ký hiệu của Func ở lại trong gói Func, dùng cây này.
+
+Không đưa vào lõi: logic và tập hợp của Set, đồ thị của Graph, góc `p/q·π` của Trig. Ba thứ đó ở lại trong gói của mình, dùng lõi cho số.
+
+Rủi ro: `2m x` đã không được chấp nhận ở LinAlg; bộ mới phải quyết nhân ngầm một lần ở lõi và áp cho mọi gói.
+
+### D3. Vai trò theme mới (thêm vào lõi, kèm test theme)
+
+| Vai trò | Dùng cho |
+| :--- | :--- |
+| `chart.bar`, `chart.line`, `chart.axis`, `chart.series.<k>` (bảng màu tuần hoàn) | Stat, Prob (biểu đồ) |
+| `tree.node`, `tree.edge`, `tree.label` | Prob (cây xác suất) |
+| `venn.set`, `venn.universe`, `karnaugh.cell` | Set |
+| `graph.node`, `graph.edge`, `graph.edge.highlight`, `graph.label` | Graph |
+| `explain.exam`, `table.stat`, `table.variation` | Seq, Trig, Stat, Func (đề thi, bảng thống kê, bảng biến thiên) |
+| `plot.function`, `plot.tangent`, `plot.asymptote`, `plot.region` | Func, Trig |
+
+Mỗi vai trò thêm một lần, với style mặc định và test trong `core/testfiles/theme-01`. Gói nào cần thêm vai trò thì thêm ở đợt đầu của gói đó.
+
+## 3. Các đợt
+
+Mỗi đợt kết thúc bằng push và Actions xanh.
+
+| Đợt | Việc | Xong khi |
+| :--- | :--- | :--- |
+| 5.0a | Công cụ so gói cũ dùng chung: tách `compare_legacy.py` thành khung chung và một tệp cấu hình cho mỗi gói (bộ sinh ca, lệnh cũ, lệnh mới, cách chuẩn hóa kết quả) | `compare_legacy.py linalg` cho đúng 606 ca như trước |
+| 5.0b | Bài đo số thực: tích phân và tổng 10.000 bước bằng `\fp_*` và bằng Lua, trên Actions | Số đo ghi vào mục D1; chốt D1 |
+| 5.0c | `tccore-expr`: bộ phân tích, tính số thực và phân số, định dạng; so với 1.000 biểu thức ngẫu nhiên qua Python (oracle) và với bộ phân tích của Func | `l3build check` ba engine; oracle khớp |
+| 5.0d | Vai trò theme của D3 và test theme | Test theme xanh; `check.py` H1 |
+| 5.0e | Khung đo G2–G4 cho gói mới: mỗi gói có `bench/load.tex`, `load-drivers.tex`, `solve.tex` | `perf` đo được gói mẫu |
+
+## 4. Cần bạn duyệt
+
+| Quyết định | Đề xuất |
+| :--- | :--- |
+| D1: không tạo `tccore-real`, dùng `\fp_*` | Duyệt; đổi nếu bài đo 5.0b cho thấy Lua nhanh hơn trên 3 lần |
+| D2: thêm `tccore-expr` dùng chung cho Func, Seq, Trig, Stat | Duyệt; logic của Set, đồ thị của Graph, góc của Trig ở lại gói |
+| D3: danh sách vai trò theme | Duyệt; thêm dần theo từng gói |
+
+## 5. Rủi ro
+
+| Rủi ro | Giảm thiểu |
+| :--- | :--- |
+| `tccore-expr` không bao hết cách viết của cả bốn gói | Thu thập biểu thức từ test của gói cũ làm bộ thử (T8) trước khi viết |
+| Làm tròn số thực khác gói cũ | So tới số chữ số có nghĩa đã công bố; ghi dung sai |
+| Sửa lõi ảnh hưởng `LinAlgCompute` đã xong | Mỗi đợt chạy `full` cho mọi gói; `perf` bắt chậm đi |
+| Bảng vai trò D3 quá nhiều, ít người dùng | Chỉ thêm khi gói cần, không thêm trước |
