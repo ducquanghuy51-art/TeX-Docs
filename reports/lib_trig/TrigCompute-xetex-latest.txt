@@ -1,4 +1,24 @@
-status: cancelled
-sha: ade931c6211ead18eb9c778e9d48a5fa3595f81b
+status: failure
+sha: 7a504b5a50126d8b6c7bf5778f27963ff2854208
 job: TrigCompute-xetex-latest
 
+tầng nhanh: 0 lỗi, 1 gói
+  TrigCompute: l3build check
+[check] TrigCompute: `l3build check -e xetex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-load-01 (1/4)
+  contract-load-02 (2/4)
+  parse-01 (3/4)
+          --> failed
+
+  solve-angle-01 (4/4)
+          --> failed
+
+
+  Check failed with difference files
+  - ./build/test/parse-01.xetex.diff
+  - ./build/test/solve-angle-01.xetex.diff
+
+
+HỎNG: 1 lỗi
