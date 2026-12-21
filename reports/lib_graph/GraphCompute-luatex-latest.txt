@@ -1,0 +1,20 @@
+status: failure
+sha: e3ede0ed061b9fa62131f53f32a9ac6729e83eb7
+job: GraphCompute-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  GraphCompute: l3build check
+[check] GraphCompute: `l3build check -e luatex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-load-01 (1/3)
+  contract-load-02 (2/3)
+  define-01 (3/3)
+          --> failed
+
+
+  Check failed with difference files
+  - ./build/test/define-01.luatex.diff
+
+
+HỎNG: 1 lỗi
