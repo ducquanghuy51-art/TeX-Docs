@@ -13,7 +13,7 @@
   \setmainlanguage{vietnamese}
 \fi
 \usepackage{hyperref}
-\usepackage[draw,explain]{fastlinalg}
+\usepackage[draw]{fastlinalg}
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { vi }
 \msg_redirect_class:nn { warning } { info }
@@ -25,11 +25,9 @@
   \LPDefineSystem{id=A, eq={2x + y = 4, x - y = -1}}
   \LPSolveSystem{id=A}
   \TYPE{x = \LPVal{A.x}, y = \LPVal{A.y}}
-  \LPExplainSystem{id=A}
   \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
   \LPSolveRegion{id=R}
   \LPDrawRegion{id=R}
-  \LPExplainRegion{id=R}
   \TYPE{done}
 }
 \END

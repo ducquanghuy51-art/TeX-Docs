@@ -1,6 +1,8 @@
 # Plan 004: Chuyển `LinAlgCompute` sang `TeX-Compute Library` (bước 4 của plan-003)
 
 > Ngày: 2026-12-20. Trạng thái: **đã duyệt**; đợt 4a–4g đã viết.
+>
+> **Cập nhật 2026-12-21: thư viện chỉ còn driver `draw`.** Driver `explain` (bảng, lời giải, đề thi) và mọi nội dung liên quan đã bị gỡ theo quyết định của người dùng; các chỗ nhắc `explain` bên dưới là lịch sử hoặc đã được đính chính tại chỗ.
 
 ## 1. Gói cũ
 

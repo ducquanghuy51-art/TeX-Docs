@@ -4,16 +4,14 @@
 \ExplSyntaxOn
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
-\usepackage[draw,explain]{fastlinalg}
+\usepackage[draw]{fastlinalg}
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { en }
 \cs_new_protected:Npn \LOGGED #1#2 { \iow_log:e { #1 : ~ \tl_to_str:n {#2} } }
 \cs_new_protected:Npn \TOKENS
   {
     \clist_map_inline:nn
-      { mark.radius , layout.figure , layout.explain-fill , palette.text , palette.title ,
-        palette.result , palette.table-header , palette.highlight ,
-        palette.canvas }
+      { mark.radius , layout.figure }
       { \iow_log:e { ##1 = \tc_theme_token:n {##1} } }
   }
 \msg_redirect_class:nn { warning } { info }
@@ -23,9 +21,7 @@
 \TCDefineTheme{
   name   = probe,
   tokens = {
-    mark.radius = 4pt, layout.figure = 5cm, palette.text = muted,
-    palette.title = secondary, palette.result = primary,
-    palette.table-header = accent, palette.highlight = grid,
+    mark.radius = 4pt, layout.figure = 5cm,
   },
 }
 \begin{document}
@@ -42,12 +38,12 @@
   \LPSolveRegion{id=R}
   \LPDrawRegion{id=R}
 }
-\TEST{dark-explanation}{
+\TEST{dark-figure}{
   \TCTheme{name=chalkboard-edu}
   \TOKENS
   \LPDefineSystem{id=A, eq={2x + y = 4, x - y = -1}}
   \LPSolveSystem{id=A}
-  \LPExplainSystem{id=A}
-  \TYPE{explained}
+  \LPDrawSystem{id=A}
+  \TYPE{drawn}
 }
 \END

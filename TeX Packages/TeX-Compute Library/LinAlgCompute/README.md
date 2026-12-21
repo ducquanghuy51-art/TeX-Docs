@@ -8,9 +8,7 @@ Hiện có: khai báo đối tượng (`\LPDefineSystem`, `\LPDefineRegion`,
 `\LPGet`, `\LPPrint`, `\LPClear`, `LPScope`. Giải hệ tuyến tính bằng `\LPSolveSystem` (Gauss, Cramer, ma trận nghịch đảo, biện luận hệ
 2×2 theo tham số). Ma trận: `\LPSolveMatrix`; phương trình
 hóa học: `\LPSolveReaction`. Miền nghiệm: `\LPSolveRegion`, `\LPSolvePoint`; cực trị:
-`\LPSolveOptimum`; bảng và lời
-giải (tùy chọn `explain`): `\LPTableMatrix`, `\LPTableVertices`,
-`\LPExplainSystem`, `\LPExplainRegion`, `\LPExplainCasio`. Hình TikZ (tùy chọn `draw`):
+`\LPSolveOptimum`. Hình TikZ (tùy chọn `draw`):
 `\LPDrawRegion`, `\LPDrawStep`, `\LPDrawLattice`, `\LPDrawObjective`,
 `\LPDrawSystem`, `\LPDrawParamLine`, `\LPDrawCoords`.
 

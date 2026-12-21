@@ -6,7 +6,7 @@
 \ExplSyntaxOff
 \usepackage[english]{babel}
 \usepackage{hyperref}
-\usepackage[draw,explain]{fastlinalg}
+\usepackage[draw]{fastlinalg}
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { en }
 \msg_redirect_class:nn { warning } { info }
@@ -28,11 +28,10 @@
   \begin{tabular}{cc} \LPVal{M.rows} & \LPVal{M.cols} \ \end{tabular}
   \TYPE{cell done}
 }
-\TEST{figure-and-explanation}{
+\TEST{figure}{
   \LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}
   \LPSolveRegion{id=R}
   \LPDrawRegion{id=R}
-  \LPExplainRegion{id=R}
   \TYPE{figure done}
 }
 \END

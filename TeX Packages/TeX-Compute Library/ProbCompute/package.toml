@@ -380,5 +380,4 @@ status = "experimental"
 keys   = ["id", "linear", "sum", "markov-a", "chebyshev-k", "into", "locale", "on-error"]
 
 [drivers]
-draw    = ["msg"]
-explain = ["msg"]
+draw = ["msg"]

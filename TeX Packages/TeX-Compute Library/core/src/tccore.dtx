@@ -38,7 +38,7 @@
 %
 % The shared core of the library. Its document commands are
 % \cs{TCDefinePreset}, \cs{TCShow} and the theme commands.
-% The options |draw| and |explain| are accepted and do nothing: the
+% The option |draw| is accepted and does nothing: the
 % core has no driver.
 %
 % \subsection{Status and cost}
@@ -106,8 +106,7 @@
   {TeX-Compute core}
 \keys_define:nn { tccore }
   {
-    draw    .code:n = { } ,
-    explain .code:n = { }
+    draw .code:n = { }
   }
 \ProcessKeyOptions [ tccore ]
 \file_input:n { tccore-msg.code.tex }

@@ -7,7 +7,7 @@ Hiện có (đợt 8a): khai báo và kiểm tra đối tượng `\ProbDefineCou
 `\ProbDefineClassical`, `\ProbDefineNewton`, `\ProbDefineUrn`, `\ProbDefineEvents`,
 `\ProbDefineTree`, `\ProbDefineTable`, `\ProbDefineDistribution`, `\ProbDefineRV`, cùng
 các lệnh chung `\ProbSetup`, `\ProbVal`, `\ProbGet`, `\ProbPrint`, `\ProbClear`, `ProbScope`.
-Lệnh giải (`\ProbSolve...`), tùy chọn `explain` và `draw` chưa có.
+Tùy chọn `draw` chưa có. Thư viện chỉ có driver `draw`.
 
 Xác suất được giữ ở dạng phân số `{p}{q}`; số nguyên giữ nguyên.
 

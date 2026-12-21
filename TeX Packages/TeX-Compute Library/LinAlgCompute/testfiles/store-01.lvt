@@ -43,4 +43,9 @@
   \LPClear{id=M}
   \SHOW{M}
 }
+\TEST{driver-needs-its-option}{
+  % message driver-missing
+  \LPSetup{on-error=warning}
+  \LPDrawRegion{id=R}
+}
 \END

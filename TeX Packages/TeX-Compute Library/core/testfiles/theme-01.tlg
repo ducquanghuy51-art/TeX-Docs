@@ -18,9 +18,6 @@ graph.node: fill=tcInk, mark=*, mark size=\TCToken {mark.size},circle, draw=tcIn
 graph.edge: draw=tcInk, line width=\TCToken {line.normal}
 graph.edge.highlight: draw=tcInk, line width=\TCToken {line.normal},draw=tcSecondary, line width=\TCToken {line.thick}
 graph.label: text=tcInk, font=\TCToken {font.label},inner sep=\TCToken {layout.label-sep}
-explain.exam: text=tcInk, font=\TCToken {font.label}
-table.stat: 
-table.variation: 
 plot.function: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
 plot.tangent: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick},draw=tcSecondary,draw=tcAccent
 plot.asymptote: draw=tcInk, line width=\TCToken {line.normal},draw=tcMuted, dashed
@@ -133,14 +130,7 @@ theme default (colour)
  layout.label-sep = 2pt (from default)
  layout.sep = 6pt (from default)
  layout.figure = 7cm (from default)
- layout.explain-fill = false (from default)
  mark.radius = 1.5pt (from default)
- palette.highlight = highlight (from default)
- palette.canvas = canvas (from default)
- palette.text = ink (from default)
- palette.title = primary (from default)
- palette.result = accent (from default)
- palette.table-header = primary (from default)
  line: draw=tcInk, line width=\TCToken {line.normal}
  axis: draw=tcInk, line width=\TCToken {line.normal},draw=tcAxis, ->
  grid: draw=tcInk, line width=\TCToken {line.normal},draw=tcGrid, line width=\TCToken {line.thin}
@@ -157,8 +147,6 @@ theme default (colour)
  title: text=tcInk, font=\TCToken {font.label},font=\TCToken {font.title}
  area: fill=tcHighlight, fill opacity=0.5
  background: fill=tcCanvas, draw=none
- table: 
- explain: text=tcInk, font=\TCToken {font.label}
  chart.bar: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcInk
  chart.line: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
  chart.axis: draw=tcInk, line width=\TCToken {line.normal},draw=tcAxis, ->
@@ -179,9 +167,6 @@ theme default (colour)
  graph.edge: draw=tcInk, line width=\TCToken {line.normal}
  graph.edge.highlight: draw=tcInk, line width=\TCToken {line.normal},draw=tcSecondary, line width=\TCToken {line.thick}
  graph.label: text=tcInk, font=\TCToken {font.label},inner sep=\TCToken {layout.label-sep}
- explain.exam: text=tcInk, font=\TCToken {font.label}
- table.stat: 
- table.variation: 
  plot.function: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
  plot.tangent: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick},draw=tcSecondary,draw=tcAccent
  plot.asymptote: draw=tcInk, line width=\TCToken {line.normal},draw=tcMuted, dashed

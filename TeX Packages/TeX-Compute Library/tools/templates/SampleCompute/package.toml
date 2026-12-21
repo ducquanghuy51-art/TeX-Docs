@@ -5,5 +5,4 @@ prefixes = ["Sample"]
 msg = []
 
 [drivers]
-draw    = ["msg"]
-explain = ["msg"]
+draw = ["msg"]

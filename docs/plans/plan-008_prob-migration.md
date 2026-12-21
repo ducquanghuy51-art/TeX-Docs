@@ -11,14 +11,14 @@
 | Hạ tầng: `kernel-bigint` 246, `kernel-rat` 191, `fastprob-bigint.lua` 91, `parser` 464, `store` 118, `msg` 93 | 1.203 | Bỏ: dùng `tccore` (`bigint`, `rat`, `lua`, `number`, `parse`, `store`, `msg`). Chỉ giữ phần phân tích đặc thù (mục 2, `parse`) |
 | Tính toán: `comb` 166, `newton` 153, `urn` 144, `incexc` 112, `events` 305, `tree` 309, `contingency` 268, `distributions` 202, `rv` 163, `rv-transform` 170, `solver` 162 | 2.154 | Chuyển thuật toán sang các module `solve-*` |
 | `access` 306 (`Get`, `Print`, `Val`, lệnh chung) | 306 | Bỏ phần lõi đã sinh; giữ phần riêng của gói |
-| Driver: `exam` 202, `table-driver` 442 | 644 | Gộp vào driver `explain` |
+| Driver: `exam` 202, `table-driver` 442 | 644 | Bỏ (thư viện không còn driver `explain`, 2026-12-21) |
 | Driver: `tikz-driver` 888, `tikz-tree` 617, `tikz-chart` 291, `tikz-layouts` 190, `tikz-theme` 306, `tikz-cornell` 71 | 2.363 | Viết lại thành driver `draw` theo vai trò theme (mục 2.1); `tikz-theme` bỏ vì theme ở lõi |
 | `testfiles/` | 10 tệp `.lvt` | Làm chuẩn so sánh (T8) |
 
 Điểm cần biết:
 
 - Lệnh cũ có dạng `\ProbX{id}[khóa=giá trị]`: một lệnh vừa định nghĩa vừa giải. Mã định nghĩa 45 lệnh `\NewDocumentCommand` (kế hoạch ban đầu ghi 24 lệnh tính, in và vẽ; phần còn lại là cấu hình, `Get`, `Print`).
-- Gói cũ nạp driver theo tùy chọn (`draw`, `nodraw`, `table`, `all`); gói mới chỉ có `draw` và `explain`.
+- Gói cũ nạp driver theo tùy chọn (`draw`, `nodraw`, `table`, `all`); gói mới chỉ có `draw`.
 - Gói cũ giữ nguyên tới bước 7 (quyết định ngày 2026-12-21). Cấm đồng bộ gói mới vào `~/.fasttex/packages/`.
 
 ## 2. Gói mới
@@ -36,14 +36,13 @@
 | `solve-contingency` | Bảng hai chiều (đếm, tần suất, kỳ vọng) | `rat` |
 | `solve-distribution` | Nhị thức, siêu bội, hình học, Poisson: P(X=k), P(X≤k), kỳ vọng, phương sai | `rat`, `eval` (cho Poisson và tổng) |
 | `solve-rv` | Biến ngẫu nhiên rời rạc, bảng phân bố, kỳ vọng, phương sai, biến đổi `aX+b` | `rat` |
-| driver `explain` | Lời giải từng bước, bảng, định dạng đề thi (gộp `exam`, `table-driver`) | theme |
 | driver `draw` | Cây, Venn, biểu đồ phân bố, hàm phân phối, không gian mẫu, tam giác Pascal | theme, vai trò `tree.*`, `venn.*`, `chart.*` |
 
 ### 2.1 Chuyển driver cũ sang hai driver
 
 | Tệp cũ | Về đâu | Ghi chú |
 | :--- | :--- | :--- |
-| `exam`, `table-driver` | `explain` | Bảng và định dạng đề thành một phần của lời giải |
+| `exam`, `table-driver` | Bỏ | Không còn driver `explain` |
 | `tikz-tree`, `tikz-driver` (cây, Venn, không gian mẫu, Pascal) | `draw` | Vai trò `tree.node`, `tree.edge`, `tree.label`, `venn.set`, `venn.universe` |
 | `tikz-chart` | `draw` | `chart.bar`, `chart.series.k` (bảng màu tuần hoàn) |
 | `tikz-layouts` | `draw` | Bố cục hình (kích thước, nhãn) theo token `layout.*` |
@@ -66,9 +65,9 @@ Theo plan-003, 6.1 và 6.5: một đối số `khóa = giá trị`, tên `\Prob<
 | `\ProbTable` | `\ProbDefineTable`, `\ProbSolveTable` | N2, N3 |
 | `\ProbBinomial`, `\ProbHypergeom`, `\ProbGeometric`, `\ProbPoisson` | `\ProbDefineDistribution{kind=...}`, `\ProbSolveDistribution` | N2, N3 |
 | `\ProbRV`, `\ProbRVTransform` | `\ProbDefineRV`, `\ProbSolveRV` (khóa `transform=`) | N2, N3 |
-| `\ProbBuildTrueFalse`, `\ProbPrintTrueFalseItems`, `\ProbFormatShortAnswer` | `\ProbExplainTrueFalse`, `\ProbExplainAnswer` | N5 |
-| `\ProbPrintNewton`, `\ProbPrintTreeTable`, `\ProbPrintTable`, `\ProbPrintRVTable` | `\ProbTableNewton`, `\ProbTableTree`, `\ProbTableContingency`, `\ProbTableRV` | N5 |
-| `\ProbExplainBayes` | `\ProbExplainTree` | N5 |
+| `\ProbBuildTrueFalse`, `\ProbPrintTrueFalseItems`, `\ProbFormatShortAnswer` | Bỏ (đề thi không còn nơi trong thư viện) | |
+| `\ProbPrintNewton`, `\ProbPrintTreeTable`, `\ProbPrintTable`, `\ProbPrintRVTable` | Bỏ (bảng thuộc driver `explain` đã gỡ) | |
+| `\ProbExplainBayes` | Bỏ | |
 | `\ProbDrawTree`, `\ProbDrawVenn`, `\ProbDrawDistribution`, `\ProbDrawCDF`, `\ProbDrawSampleSpace`, `\ProbDrawPascal` | giữ tên | N5 |
 | `\ProbExportCoords` | `\ProbDrawCoords` | N5 |
 | `\ProbVal`, `\ProbGet`, `\ProbPrint`, `\ProbSetup`, `\ProbScope`, `\ProbClear` | lệnh chung do lõi sinh | |
@@ -87,7 +86,7 @@ Mỗi đợt kết thúc bằng test `.lvt`, push và Actions xanh. Pha A–E c�
 | 8b | `solve-comb`, `solve-newton`, `solve-classical`, `solve-urn`, oracle Python (`math.comb`, `Fraction`) | G1 |
 | 8c | `solve-events`, `solve-tree`, `solve-contingency` | G1 |
 | 8d | `solve-distribution`, `solve-rv`; vòng lặp nặng (tổng, hàm phân phối) qua `tccore-eval` | G1, G3 |
-| 8e | `access` (phần riêng), driver `explain` | G5, G7 |
+| 8e | ~~`access`, driver `explain`~~: hủy (2026-12-21). Đợt 8e nay là phần của 8f | |
 | 8f | Driver `draw` (có thể tách hai đợt: cây và Venn; biểu đồ và còn lại), thêm vai trò theme còn thiếu nếu cần | G7, T7, T9, so ảnh |
 | 8g | So với gói cũ (T8), đo G2 và G3, `solve.tex` và mốc G4, tài liệu, sửa plan theo vấp váp | G1–G7 |
 
@@ -192,59 +191,12 @@ Lỗi nhỏ còn lại: `\@@_positive:nnN` báo `bad-value` hai lần khi chữ 
 
 Phụ thuộc: `solve-distribution` dùng `\@@_choose:nnN` của `solve-comb`, đã khai báo trong `package.toml`.
 
-## 9. Kế hoạch đợt 8e (lập 2026-12-21, chờ duyệt)
+## 9. Đợt 8e: hủy (2026-12-21)
 
-### 9.1 Phạm vi
+Kế hoạch 8e ban đầu (driver `explain` với bảng, lời giải cây và đề đúng sai) đã bị hủy. Lý do và quyết định:
 
-Driver `explain` của gói mới gộp hai tệp cũ: `exam` (202 dòng: `\ProbBuildTrueFalse`, `\ProbFormatShortAnswer`) và `table-driver` (442 dòng: `\ProbPrintNewton`, `\ProbPrintTreeTable`, `\ProbExplainBayes`, `\ProbPrintTable`, `\ProbPrintRVTable`, `\ProbPrintTrueFalseItems`). Cộng với phần riêng của module `access`. Mẫu: driver `explain` của LinAlg (`fastlinalg-explain.dtx`, `fastlinalg-explain-system.dtx`): các lệnh chỉ in kết quả đã giải, không ghi đối tượng; vai trò theme `table`, `table.header`, `table.highlight`, `explain.title`, `explain.step`, `explain.result` (các vai trò này LinAlg đã khai báo; bên Prob khai báo lại bằng `\tc_theme_new_role:nn` hay dùng chung thì kiểm lúc viết); lời giải theo `locale`; màu lấy từ token theme, có `\TCSetRenderer` và hook `tc/draw/<role>/before|after`.
-
-Hiện trạng cần biết: các trường chữ mà driver cũ đọc (`general_term`, `power_eq`, `term.k`, `expansion`, `found_ks`, `found_term`) không còn trong đối tượng mới (đợt 8b bỏ có chủ ý). Driver mới tự dựng chuỗi từ `coeff.i`, `power.i`, `power2.i`, `n`, `found_*`, `max_coeff_*`.
-
-### 9.2 Lệnh (nhóm N5, theo bảng mục 3)
-
-| Lệnh mới | Cũ | Đọc từ đối tượng | Nội dung |
-| :--- | :--- | :--- | :--- |
-| `\ProbTableNewton{id,mode}` | `\ProbPrintNewton` | Newton đã giải | khai triển, số hạng cần tìm, hệ số lớn nhất |
-| `\ProbTableTree{id}` | `\ProbPrintTreeTable` | cây (và kết quả toàn phần nếu có) | bảng nhánh và xác suất |
-| `\ProbTableContingency{id,fmt}` | `\ProbPrintTable` | bảng hai chiều đã giải | tần số, tổng, tần suất, `highlight` |
-| `\ProbTableRV{id}` | `\ProbPrintRVTable` | biến ngẫu nhiên hay phân phối đã giải | bảng phân bố, cdf, kỳ vọng, phương sai |
-| `\ProbExplainTree{id,ask}` | `\ProbExplainBayes` | kết quả của `\ProbSolveTree` | lời giải toàn phần hay Bayes từng bước |
-| `\ProbExplainTrueFalse{id,seed}` | `\ProbBuildTrueFalse` cộng `\ProbPrintTrueFalseItems` | đối tượng đã giải bất kỳ | bốn mệnh đề đúng sai theo mức NB, TH, VD, VDC |
-| `\ProbExplainAnswer{id,...}` | `\ProbFormatShortAnswer` | đối tượng đã giải | đáp số ngắn theo định dạng thi |
-
-Khóa chung: `id`, `locale`, `on-error`; thêm khóa của từng lệnh khai trong `package.toml` (đa số giữ tên cũ: `mode`, `style`, `fmt`, `highlight`, `orientation`, `show-*`, `seed`). Lệnh mới thêm vào `[commands]` ở bước 1.
-
-### 9.3 Các bước
-
-| Bước | Việc | Làm bởi | Kiểm tra |
-| :--- | :--- | :--- | :--- |
-| 8e-1 | Module `access` của Prob: đọc trường theo kiểu (`has`, `show`, `item`), định dạng phân số, số thực 8 chữ số, danh sách; vai trò theme; khung `explain` (nạp `amsmath`, `xcolor`, hộp bảng chung); khai khóa và lệnh N5 trong `package.toml` | tôi, trong cây chính | `access-01`, fast, 3 engine |
-| 8e-2 | `explain-tables`: `ProbTableNewton`, `ProbTableTree`, `ProbTableContingency`, `ProbTableRV` | subagent 1 | `explain-tables-01`, so với bản in của gói cũ cùng đầu vào |
-| 8e-3 | `explain-tree`: `ProbExplainTree` (toàn phần, Bayes), kèm lời giải Newton nếu còn chỗ | subagent 2 | `explain-tree-01` |
-| 8e-4 | `explain-exam`: `ProbExplainTrueFalse`, `ProbExplainAnswer` | subagent 3 | `explain-exam-01` |
-| 8e-5 | Gộp, kiểm lại toàn bộ (3 engine, tài liệu, oracle), cập nhật `bench/load-drivers.tex`, đo G2, commit, push, Actions | tôi | G5, G7 |
-
-Ba agent chạy song song sau 8e-1 (mỗi agent một bản sao thư viện riêng, như 8b–8d); mỗi driver là một tệp `drivers/fastprob-explain-<tên>.dtx` khai trong `[drivers]` với phụ thuộc `msg`, `access`, `explain`.
-
-### 9.4 Kiểm tra
-
-- Mỗi lệnh có test `.lvt` với `\tc_...` chạy được trong l3build: đặt một tài liệu nhỏ, in vào hộp rồi so token (như `explain-01` của LinAlg), không so PDF; đầu vào biên (đối tượng không tồn tại hay sai loại, trường thiếu, `locale=en` và `vi`).
-- Mọi khóa và thông báo xuất hiện trong test (T2); không giá trị hình thức viết cứng ngoài token theme (G7), thêm test theme như `draw-theme-01`.
-- So với gói cũ: nội dung chữ khác chủ ý (đã dựng lại từ trường mới); so các số trong bảng, không so từng ký tự.
-
-### 9.5 Rủi ro
-
-| Rủi ro | Giảm thiểu |
-| :--- | :--- |
-| Gói cũ sinh chữ tiếng Việt cứng; gói mới phải theo `locale` | Mọi câu qua thông báo hay bảng dịch của `msg`, như LinAlg |
-| `\ProbExplainTrueFalse` cũ nhiều dòng (exam 202) và lệch giữa các loại đối tượng | Giữ bốn mức NB/TH/VD/VDC và tập loại đối tượng cũ (events, table, urn, rv, binomial, hypergeom, tree); loại nào khó tách ra bước sau |
-| Dòng `.dtx` giới hạn 600 | Mỗi driver một tệp, tách thêm `explain-<tên>-2` nếu cần |
-| Trường cũ không còn (Newton) | Dựng từ `coeff.i`, `power.i`; ghi vào test |
-
-### 9.6 Cần bạn duyệt
-
-| # | Quyết định | Đề xuất |
-| :--- | :--- | :--- |
-| Q5 | Gộp `\ProbBuildTrueFalse` và `\ProbPrintTrueFalseItems` thành một lệnh `\ProbExplainTrueFalse` (không còn đối tượng trung gian `into`) | Duyệt: LinAlg cũng bỏ đối tượng trung gian, driver chỉ in |
-| Q6 | Lời giải Newton từng bước (`\ProbExplainNewton`, không có ở gói cũ ngoài `find-term`) | Không thêm ở 8e; chỉ giữ `\ProbTableNewton{mode=find-term}` như cũ |
-| Q7 | Chia 3 agent song song sau khi tôi viết `access` và khung | Duyệt |
+- Người dùng chỉ ra rằng LinAlg không có lệnh đề thi, và plan-006 nói đề thi phải dùng chung một cài đặt ở lõi, thử ở `SeqCompute` trước. Kế hoạch 8e đã bỏ qua điều đó và bảng lệnh 8a (viết từ tên lệnh gói cũ) đã được chép sang mà không đối chiếu.
+- Quyết định cuối: **thư viện chỉ giữ driver `draw`**. Driver `explain` bị gỡ khỏi `LinAlgCompute` (lệnh `\LPTable...`, `\LPExplain...`, tùy chọn, tệp driver, test, khóa `brackets`, `model`, thông báo `casio-size`), khỏi lõi (vai trò `table*`, `explain*`, token `layout.explain-fill` và nhóm `palette.*`, tùy chọn `explain`), khỏi công cụ kiểm (`check.py`, `images.py`, mẫu `SampleCompute`) và khỏi các plan.
+- Việc đã làm cho 8e (module `access`, khung `explain`, ba tệp driver, ba agent) bị bỏ, không chép về cây chính.
+- Các lệnh bảng, lời giải và đề thi của `ProbCompute` không còn kế hoạch. Nếu cần lại, đề xuất bằng văn bản và chờ duyệt (plan-006, mục 2.1).
+- Đợt kế tiếp là 8f: driver `draw` (cây, Venn, biểu đồ, hàm phân phối, không gian mẫu, tam giác Pascal).

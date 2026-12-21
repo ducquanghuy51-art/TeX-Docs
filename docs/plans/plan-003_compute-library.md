@@ -3,6 +3,8 @@
 > Ngày: 2026-12-19. Trạng thái: **bản nháp, chờ duyệt**. Chưa tạo thư mục mã.
 > Căn cứ: [review-010](../reviews/review-010_tex-compute-packages-followup.md), `design-018` và `tools/numcheck.py` trong `TeX-Compute Packages`.
 > Từ khóa **PHẢI**, **CẤM** là quy tắc có máy kiểm tra, không đạt thì không được gộp mã.
+>
+> **Cập nhật 2026-12-21: thư viện chỉ còn driver `draw`.** Driver `explain` (bảng, lời giải, đề thi) và mọi nội dung liên quan đã bị gỡ theo quyết định của người dùng; các chỗ nhắc `explain` bên dưới là lịch sử hoặc đã được đính chính tại chỗ.
 
 ## 0. Mục tiêu đo được
 
@@ -58,7 +60,7 @@ Mỗi gói, kể cả `core`, **chỉ có đúng**:
 <Pkg>/
 ├── package.toml  build.lua  README.md  CHANGELOG.md
 ├── src/          # <name>.dtx, <name>-<module>.dtx: tính toán
-├── drivers/      # <name>-draw.dtx, <name>-explain.dtx (nếu có)
+├── drivers/      # <name>-draw.dtx (nếu có)
 ├── testfiles/    # .lvt, .tlg
 └── bench/        # .tex đo tốc độ
 ```
@@ -77,8 +79,7 @@ solve-urn = ["parse", "store"]
 access    = ["store"]
 
 [drivers]
-draw    = ["access"]
-explain = ["access"]
+draw = ["access"]
 ```
 
 ## 3. Mã nguồn
@@ -90,7 +91,7 @@ explain = ["access"]
 | S1 | PHẢI viết nguồn bằng `.dtx`: mã và đặc tả `l3doc` cùng tệp |
 | S2 | `.sty`, `.code.tex` do `l3build unpack` sinh, CẤM đưa vào Git |
 | S3 | Một điểm vào `<name>.sty`: chỉ khai báo tùy chọn và nạp module bằng `\file_input:n` |
-| S4 | Tên module: `msg`, `parse`, `store`, `solve-<chủ-đề>`, `access`, `export`. Driver: `draw`, `explain`, tách tệp thì thêm `-<chủ-đề>` |
+| S4 | Tên module: `msg`, `parse`, `store`, `solve-<chủ-đề>`, `access`, `export`. Driver: chỉ `draw`, tách tệp thì thêm `-<chủ-đề>` |
 | S5 | CẤM tên theo đợt phát triển: `batch`, `phase`, `m1`, `v2`, `extra`, `misc` |
 | S6 | Mỗi tệp ≤ 600 dòng mã, mỗi hàm ≤ 60 dòng; ngoại lệ ghi lý do trong `package.toml` |
 
@@ -153,10 +154,10 @@ Nạp trễ (P6) phải thử trong nhóm TeX, `beamer` và ô bảng; module n�
 
 ```latex
 \usepackage{fastprob}                 % chỉ tính toán
-\usepackage[draw,explain]{fastprob}   % thêm hình vẽ, bảng và lời giải
+\usepackage[draw]{fastprob}           % thêm hình vẽ
 ```
 
-Hai tùy chọn, mặc định đều tắt. `explain` thay cho `table` cũ vì gồm cả bảng lẫn lời giải.
+Một tùy chọn `draw`, mặc định tắt. Bảng và lời giải (tùy chọn `explain`, `table` cũ) không còn trong thư viện.
 
 ### 6.1 Một dạng lệnh duy nhất
 
@@ -246,7 +247,7 @@ Tiêu chí phân nhóm là **lệnh tác động vào đâu**: cấu hình, kho 
 | N2 Khai báo | `Define...` | Không | Có | Không | Không |
 | N3 Tính toán | `Solve...` | Không | Có | Không | Không |
 | N4 Truy xuất | `Val`, `Get`, `Print` | Không | Không | Chỉ `Print`, một giá trị | Không |
-| N5 Trình bày | `Draw...`, `Table...`, `Explain...` | Không | Không | Có | `draw`, `explain` |
+| N5 Trình bày | `Draw...` | Không | Không | Có | `draw` |
 | N6 Hình thức | `\TCTheme`, `\TCDefineTheme`, `\TCStyle`, `\TCSetRenderer` | Có (hình thức) | Không | Không | Không |
 | N7 Quản lý | `Clear`, `\TCShow` | Không | Chỉ `Clear` (xóa) | Chỉ `\TCShow`, vào log | Không |
 | N8 Trao đổi | `Export...` | Không | Không | Ra tệp | Không |
@@ -358,7 +359,6 @@ Khóa của vai trò nhận **nguyên mọi khóa TikZ**, nên theme không bị
 | Hook | Chèn thêm trước hoặc sau một phần tử, một hình | `\AddToHook{tc/draw/axis/after}` |
 | Bộ vẽ thay thế | Tự vẽ hoàn toàn một loại phần tử | `\TCSetRenderer{ role = geo.point, code = \mypoint }` |
 | Bố cục | Vị trí nhãn, chú giải, tiêu đề, khoảng cách | token `layout.*` |
-| Mẫu lời giải | Khung, tiêu đề, thứ tự khối của `Explain` | vai trò `explain.*`, `table.*` và bộ vẽ thay thế |
 
 Bộ vẽ thay thế nhận tham số **theo tên** (tọa độ, nhãn, giá trị, vai trò) theo hợp đồng được ghi trong tài liệu và giữ ổn định theo SemVer.
 

@@ -22,7 +22,7 @@ PACKAGE_REQUIRED = {"package.toml", "build.lua", "README.md", "CHANGELOG.md", "s
 PACKAGE_ALLOWED = PACKAGE_REQUIRED | {"drivers", "build"}
 MODULE_NAME = re.compile(r"^(msg|parse|store|solve-[a-z0-9]+(-[a-z0-9]+)*|access|export)$")
 CORE_MODULES = {"bigint", "rat", "surd", "number", "parse", "store", "setup", "command", "msg", "theme", "lua", "expr", "eval"}
-DRIVER_NAME = re.compile(r"^(draw|explain)(-[a-z0-9]+)*$")
+DRIVER_NAME = re.compile(r"^draw(-[a-z0-9]+)*$")
 BANNED_NAME = re.compile(r"(^|-)(batch|phase|m\d+|v\d+|extra|misc)($|-|\d)")
 KEY_TYPES = {"int", "number", "rational", "point", "list", "id", "ref", "macro", "choice", "bool", "text", "keyval"}
 KEBAB = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
@@ -106,7 +106,7 @@ def check_modules(report, root, manifest):
             report.add("S4", where, f"tên module không đúng chuẩn: `{module}`")
     for driver in drivers:
         if not DRIVER_NAME.match(driver):
-            report.add("S4", where, f"driver chỉ được là draw, explain: `{driver}`")
+            report.add("S4", where, f"driver chỉ được là draw: `{driver}`")
     declared = {**modules, **drivers}
     for module, deps in declared.items():
         for dep in deps:
@@ -226,7 +226,7 @@ def bench_files(name, manifest):
     """Tệp đo G2 sinh từ mẫu: nạp gói, và nạp cùng các driver."""
     template = (TEMPLATES / "bench-load.tex").read_text(encoding="utf-8")
     files = {"load.tex": template.replace("@OPTIONS@", "").replace("@NAME@", name)}
-    drivers = ",".join(d for d in ("draw", "explain") if d in manifest.get("drivers", {}))
+    drivers = ",".join(d for d in ("draw",) if d in manifest.get("drivers", {}))
     if drivers:
         files["load-drivers.tex"] = template.replace("@OPTIONS@", f"[{drivers}]").replace("@NAME@", name)
     return files
@@ -321,7 +321,7 @@ def clean_install(root, name, work):
     env = tex_env(TEXMFHOME=home.as_posix())
     # Mọi engine: test l3build đổi bảng catcode nên không bắt được lỗi lúc nạp.
     for engine, options in [(e, o) for e in ("pdflatex", "xelatex", "lualatex")
-                            for o in ("", "[draw,explain]")]:
+                            for o in ("", "[draw]")]:
         source = ("\\documentclass{article}\n\\usepackage" + options + "{" + name + "}\n"
                   "\\begin{document}\nx\n\\end{document}\n")
         compile_tex(work, source, env, engine=engine, recorder=True)

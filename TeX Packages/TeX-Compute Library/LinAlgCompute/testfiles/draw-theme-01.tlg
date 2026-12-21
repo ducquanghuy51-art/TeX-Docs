@@ -5,47 +5,34 @@ TEST 1: defaults
 ============================================================
 mark.radius=1.5pt
 layout.figure=7cm
-layout.explain-fill=false
-palette.text=ink
-palette.title=primary
-palette.result=accent
-palette.table-header=primary
-palette.highlight=highlight
-palette.canvas=canvas
 ============================================================
 ============================================================
 TEST 2: probe-tokens
 ============================================================
 mark.radius=4pt
 layout.figure=5cm
-layout.explain-fill=false
-palette.text=muted
-palette.title=secondary
-palette.result=primary
-palette.table-header=accent
-palette.highlight=grid
-palette.canvas=canvas
 ============================================================
 ============================================================
 TEST 3: probe-figure
 ============================================================
 background: (-1,-1) rectangle (4,4)
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
 point: (0,0) circle[radius=4pt]
 point: (3,0) circle[radius=4pt]
 point: (0,3) circle[radius=4pt]
 ============================================================
 ============================================================
-TEST 4: dark-explanation
+TEST 4: dark-figure
 ============================================================
 (tctheme-chalkboard-edu.code.tex)
 mark.radius=1.5pt
 layout.figure=7cm
-layout.explain-fill=true
-palette.text=ink
-palette.title=primary
-palette.result=accent
-palette.table-header=primary
-palette.highlight=highlight
-palette.canvas=canvas
-explained
+background: (-2,-1) rectangle (3,5)
+point: (1,2) circle[radius=1.5pt]
+drawn
 ============================================================

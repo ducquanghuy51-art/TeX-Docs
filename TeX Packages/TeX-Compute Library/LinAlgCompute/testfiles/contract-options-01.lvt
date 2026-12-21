@@ -4,7 +4,7 @@
 \ExplSyntaxOn
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
-\usepackage[draw,explain]{fastlinalg}
+\usepackage[draw]{fastlinalg}
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { en }
 \seq_new:N \l_test_seq
@@ -37,7 +37,7 @@
 \TEST{both-drivers}{
   \LPDefineSystem{id=S, eq={x=1, x-y=-1}}
   \LPSolveSystem{id=S}
-  \setbox0=\vbox{\LPDrawSystem{id=S}\LPExplainSystem{id=S}}
-  \TYPE{figure and explanation typeset}
+  \setbox0=\vbox{\LPDrawSystem{id=S}}
+  \TYPE{figure typeset}
 }
 \END

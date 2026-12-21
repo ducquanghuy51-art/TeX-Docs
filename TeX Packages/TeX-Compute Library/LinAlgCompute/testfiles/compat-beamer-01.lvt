@@ -4,7 +4,7 @@
 \ExplSyntaxOn
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
-\usepackage[draw,explain]{fastlinalg}
+\usepackage[draw]{fastlinalg}
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { en }
 \msg_redirect_class:nn { warning } { info }
@@ -17,9 +17,6 @@
   \OMIT
   \begin{frame}
     \LPDrawRegion{id=R}
-  \end{frame}
-  \begin{frame}
-    \LPExplainRegion{id=R}
   \end{frame}
   \TIMO
   \TYPE{frame done}

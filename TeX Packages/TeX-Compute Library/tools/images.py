@@ -1,4 +1,4 @@
-"""T7 và T9: kiểm tra ảnh của hình vẽ và lời giải."""
+"""T7 và T9: kiểm tra ảnh của hình vẽ."""
 import os
 import shutil
 import subprocess
@@ -6,7 +6,7 @@ from pathlib import Path
 
 BODY = (
     "\\LPDefineRegion{id=R, ineq={x+y<=3, x>=0, y>0}}\\LPSolveRegion{id=R}\n"
-    "\\LPDrawRegion{id=R}\n\\LPExplainRegion{id=R}\n"
+    "\\LPDrawRegion{id=R}\n"
 )
 
 
@@ -38,7 +38,7 @@ def share(pixels, colour, tolerance=4):
 
 def render(work, name, theme, engine, env, compile_tex, tag):
     select = f"\\TCTheme{{name={theme}}}\n" if theme else ""
-    source = ("\\documentclass{article}\n\\usepackage[draw,explain]{" + name + "}\n"
+    source = ("\\documentclass{article}\n\\usepackage[draw]{" + name + "}\n"
               "\\ExplSyntaxOn\\tl_set:Nn\\l_tc_locale_tl{en}\\ExplSyntaxOff\n"
               "\\pagestyle{empty}\n\\begin{document}\n" + select + BODY + "\\end{document}\n")
     compile_tex(work, source, env, engine=engine, recorder=False)
@@ -70,6 +70,6 @@ def check(work, name, env, compile_tex, engine="pdflatex"):
     if dark == first:
         errors.append("[T9] đổi theme không làm đổi ảnh")
     if share(dark[2], (0x1F, 0x3A, 0x33)) < 0.01:
-        errors.append("[T9] theme nền tối không tô màu nền của hình và lời giải")
+        errors.append("[T9] theme nền tối không tô màu nền của hình vẽ")
     print(f"  ảnh: {first[0]}x{first[1]}, trắng {white:.2f}, nền tối {share(dark[2], (0x1F, 0x3A, 0x33)):.2f}", flush=True)
     return errors

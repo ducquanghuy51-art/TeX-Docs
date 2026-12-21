@@ -471,9 +471,7 @@
     color.accent , color.highlight , color.muted , color.axis ,
     color.grid , color.source , line.thin , line.normal , line.thick ,
     font.label , font.title , mark.size , layout.label-sep ,
-    layout.sep , layout.figure , layout.explain-fill , mark.radius ,
-    palette.highlight , palette.canvas , palette.text , palette.title ,
-    palette.result , palette.table-header
+    layout.sep , layout.figure , mark.radius
   }
   { \tc_theme_new_token:n {#1} }
 \tc_theme_new_role:nn { line } { }
@@ -492,8 +490,6 @@
 \tc_theme_new_role:nn { title } { text }
 \tc_theme_new_role:nn { area } { }
 \tc_theme_new_role:nn { background } { }
-\tc_theme_new_role:nn { table } { }
-\tc_theme_new_role:nn { explain } { text }
 \tc_theme_new_role:nn { chart.bar } { area }
 \tc_theme_new_role:nn { chart.line } { curve }
 \tc_theme_new_role:nn { chart.axis } { axis }
@@ -514,9 +510,6 @@
 \tc_theme_new_role:nn { graph.edge } { edge }
 \tc_theme_new_role:nn { graph.edge.highlight } { graph.edge }
 \tc_theme_new_role:nn { graph.label } { label }
-\tc_theme_new_role:nn { explain.exam } { explain }
-\tc_theme_new_role:nn { table.stat } { table }
-\tc_theme_new_role:nn { table.variation } { table }
 \tc_theme_new_role:nn { plot.function } { curve }
 \tc_theme_new_role:nn { plot.tangent } { curve.secondary }
 \tc_theme_new_role:nn { plot.asymptote } { line }

@@ -11,13 +11,13 @@ Số liệu đếm trên mã gói cũ (`TeX Packages/TeX-Compute Packages/`). "L
 | `LinAlgCompute` | `LP` | 2.540 | | 9 | Đã xong (bước 4), làm mẫu |
 | `ProbCompute` | `Prob` | 3.600 | 24 | 10 | Có nhân `bigint`, `rat` riêng; một tệp Lua; vẽ bằng TikZ |
 | `SetCompute` | `Set`, `Logic` | 7.900 | 29 | 10 | Venn, Karnaugh; phân tích cú pháp riêng |
-| `SeqCompute` | `Seq`, `Fin` | 7.100 | 29 | 10 | Gói cũ có driver `exam`, bảng, TikZ (sẽ gộp vào `explain` và `draw`) |
-| `TrigCompute` | `Trig` | 6.800 | 28 | 10 | Gói cũ có driver `exam` (gộp vào `explain`); cần số thực |
+| `SeqCompute` | `Seq`, `Fin` | 7.100 | 29 | 10 | Gói cũ có driver `exam`, bảng, TikZ (`exam` và bảng bị bỏ; TikZ vào `draw`) |
+| `TrigCompute` | `Trig` | 6.800 | 28 | 10 | Gói cũ có driver `exam` (bỏ); cần số thực |
 | `StatCompute` | `Stat` | 9.900 | 102 | 12 | Nhiều lệnh nhất; gói cũ có driver vẽ biểu đồ `fastplots` (nguyên mẫu, 4 tệp, chỉ có trong `StatCompute/drivers/`), sẽ gộp vào `draw` |
-| `GraphCompute` | `Graph` | 16.600 | 32 | 33 | Thuật toán đồ thị (luồng, ghép cặp, tô màu); gói cũ có driver bảng, TikZ, `exam` (gộp vào `explain` và `draw`) |
+| `GraphCompute` | `Graph` | 16.600 | 32 | 33 | Thuật toán đồ thị (luồng, ghép cặp, tô màu); gói cũ có driver bảng, TikZ, `exam` (bỏ; phần vẽ vào `draw`) |
 | `FuncCompute` | `Calc` | 14.600 | 69 | 32 | Hai tệp Lua; đạo hàm, tích phân; kích thước lớn nhất trong bảy |
 
-`GeoCompute` (47.000 dòng, khoảng 256 lệnh) thuộc bước 6, ngoài kế hoạch này (cũng chỉ có `draw` và `explain`).
+`GeoCompute` (47.000 dòng, khoảng 256 lệnh) thuộc bước 6, ngoài kế hoạch này (cũng chỉ có `draw`).
 
 ## 2. Cách làm mỗi gói
 
@@ -27,28 +27,28 @@ Mỗi gói đi đúng khuôn của `LinAlgCompute` (plan-004, plan-005) và có 
 | :--- | :--- | :--- |
 | A. Kiểm kê | Liệt kê lệnh, khóa, thông báo, tính năng, giới hạn đã biết của gói cũ; khai vào `package.toml` | `check.py fast` |
 | B. Lõi | Mô-đun `msg`, `parse`, `store`, thuật toán; dùng `tccore` thay nhân riêng | `l3build check` ba engine |
-| C. Driver | Chỉ `draw` và `explain` (mục 2.1); mọi thứ qua vai trò của theme, không viết cứng (H1) | test theme, so ảnh |
+| C. Driver | Chỉ `draw` (mục 2.1); mọi thứ qua vai trò của theme, không viết cứng (H1) | test theme, so ảnh |
 | D. So với gói cũ | Mở rộng `compare_legacy.py` cho gói: ít nhất 100 ca mỗi loại bài, mọi sai khác phải giải thích (T8) | Actions |
 | E. Cổng | G1–G7, tương thích (T6), đầu vào biên, tốc độ (G2–G4) | Actions xanh, ghi số đo vào plan |
 
 Làm mỗi pha trong từng đợt, mỗi đợt kết thúc bằng push và Actions xanh. Máy này chỉ chạy test nhắm đích; mọi kiểm tra nặng chạy trên Actions.
 
-## 2.1. Quy tắc driver: chỉ có `draw` và `explain` (quyết định 2026-12-21)
+## 2.1. Quy tắc driver: chỉ có `draw` (quyết định 2026-12-21, sửa cùng ngày)
 
-Mỗi gói mới chỉ có hai driver, như `LinAlgCompute`. Một driver có thể gồm nhiều tệp (`draw`, `draw-figures`), nhưng người dùng chỉ thấy hai tùy chọn `[draw]` và `[explain]`.
+Mỗi gói mới chỉ có một driver `draw`. Lúc đầu quyết định này giữ cả `explain`; người dùng đã bỏ `explain` khi làm đợt 8e (xem plan-008, mục 9) và gỡ nó khỏi `LinAlgCompute`, lõi và công cụ kiểm. Một driver có thể gồm nhiều tệp (`draw`, `draw-figures`), nhưng người dùng chỉ thấy tùy chọn `[draw]`.
 
 | Driver cũ | Đi về | Cách làm |
 | :--- | :--- | :--- |
 | `*-tikz-themes`, `fastplots-themes`, `fastcalc-themes` | Bỏ | `tccore` đã có theme chuẩn; driver chỉ dùng vai trò |
-| `*-exam` | `explain` | Đề thi là một kiểu lời giải: vai trò `explain.exam`, dùng chung một cài đặt ở lõi |
-| `*-table-driver` | `explain` | Bảng là phần tử của lời giải (như `\LPTableMatrix`) |
+| `*-exam` | Bỏ | Đề thi, lời giải và bảng không còn nơi trong thư viện (đã bỏ `explain`) |
+| `*-table-driver` | Bỏ | Như trên; chỉ đề xuất lại bằng văn bản nếu thật cần |
 | `*-tikz-driver`, `tikz-tree`, `tikz-chart`, `tikz-layouts`, `tikz-cornell` | `draw` | Mỗi loại hình là một vai trò |
 | `fastplots` (Stat), `venn`, `karnaugh` (Set) | `draw` | Biểu đồ và sơ đồ cũng là hình |
 | `projection`, `viewport` (Func), 7 tệp `geodraw-*` (Geo) | `draw` | Cửa sổ nhìn và chiếu thuộc phần vẽ |
-| `tkztab` (Func) | `explain` | Bảng biến thiên |
+| `tkztab` (Func) | Bỏ, hoặc `draw` nếu vẽ được | Bảng biến thiên: quyết định khi tới gói Func |
 | `json`, `exporter`, `irexport` | Không phải driver | Xuất dữ liệu là hàm của `store`; chỉ đề xuất driver thứ ba nếu không đặt được ở đó |
 
-Driver thứ ba chỉ được đề xuất bằng văn bản, kèm lý do không nhét được vào hai driver trên, và chờ duyệt. `check.py` sẽ từ chối tên driver khác `draw*` và `explain*` (đã đúng với quy tắc `DRIVER_NAME` hiện có).
+Driver thứ hai chỉ được đề xuất bằng văn bản, kèm lý do không nhét được vào `draw`, và chờ duyệt. `check.py` từ chối tên driver khác `draw*` (quy tắc `DRIVER_NAME`).
 
 Với gói cũ: xóa `*-themes`, `*-exam`, `*-table-driver` làm hỏng gói cũ, vì `*-tikz-driver` nạp thẳng tệp theme và tùy chọn `[table]` nạp `exam` và `table-driver`. Gói cũ giữ nguyên tới bước 7 (plan-003, mục 11); ở bước 7 các tệp này đi cùng gói cũ.
 
@@ -73,7 +73,7 @@ Kết quả là một kế hoạch ngắn (`plan-007`) và các thay đổi lõi
 | :---: | :--- | :--- |
 | 1 | `ProbCompute` | Nhỏ nhất, gần với bước 4 nhất (số hữu tỉ, số lớn); thử lại khuôn |
 | 2 | `SetCompute` | Chỉ logic và danh sách, không cần số thực |
-| 3 | `SeqCompute` | Dùng số hữu tỉ; thử cách đưa đề thi (`exam` cũ) vào `explain` đầu tiên |
+| 3 | `SeqCompute` | Dùng số hữu tỉ; `exam` cũ bỏ |
 | 4 | `TrigCompute` | Số thực xuất hiện đầu tiên; thử quyết định ở 5.0 |
 | 5 | `StatCompute` | Nhiều lệnh, dùng lại Prob và số thực |
 | 6 | `GraphCompute` | Lớn, thuật toán riêng, ít dùng lõi số |

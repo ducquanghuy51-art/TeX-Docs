@@ -68,7 +68,7 @@ Rủi ro: `2m x` đã không được chấp nhận ở LinAlg; bộ mới phả
 | `tree.node`, `tree.edge`, `tree.label` | Prob (cây xác suất) |
 | `venn.set`, `venn.universe`, `karnaugh.cell` | Set |
 | `graph.node`, `graph.edge`, `graph.edge.highlight`, `graph.label` | Graph |
-| `explain.exam`, `table.stat`, `table.variation` | Seq, Trig, Stat, Func (đề thi, bảng thống kê, bảng biến thiên) |
+| ~~`explain.exam`, `table.stat`, `table.variation`~~ | Đã gỡ khỏi lõi (2026-12-21) cùng driver `explain` |
 | `plot.function`, `plot.tangent`, `plot.asymptote`, `plot.region` | Func, Trig |
 
 Mỗi vai trò thêm một lần, với style mặc định và test trong `core/testfiles/theme-01`. Gói nào cần thêm vai trò thì thêm ở đợt đầu của gói đó.
@@ -145,7 +145,7 @@ Thêm 27 vai trò vào `tccore-theme.dtx`, mỗi vai trò có cha và kiểu m�
 | Cây | `tree.node`, `tree.edge`, `tree.label` |
 | Venn, Karnaugh | `venn.set`, `venn.universe`, `karnaugh.cell`, `karnaugh.group` |
 | Đồ thị | `graph.node`, `graph.edge`, `graph.edge.highlight`, `graph.label` |
-| Bảng, đề | `explain.exam`, `table.stat`, `table.variation` |
+| Bảng, đề | (đã gỡ, 2026-12-21) |
 | Hàm số | `plot.function`, `plot.tangent`, `plot.asymptote`, `plot.region` |
 
 Test `theme-01` thêm `roles-of-the-library` (22 vai trò, kiểm cách cha truyền xuống), tệp `.tlg` cập nhật; test cũ tự khai `tree.edge` nên bỏ dòng đó. Gói vẽ chọn màu chuỗi thứ k bằng `chart.series.<(k-1) mod 6 + 1>`; quy tắc này thuộc driver `draw` của từng gói, lõi chỉ cung cấp sáu vai trò. `table.stat`, `table.variation`, `explain.exam` chưa có kiểu riêng (kế thừa cha), sẽ thêm khi gói cần. CI bắt thêm một lỗi Overfull ở hai dòng theme quá dài, đã rút gọn.
@@ -154,7 +154,7 @@ Test `theme-01` thêm `roles-of-the-library` (22 vai trò, kiểm cách cha truy
 
 Job `perf` đã tự đo mọi gói có thư mục `bench/` (`bench.py` duyệt `discover()`), nên phần còn thiếu là bắt buộc và sinh sẵn công thức chung. Nay:
 
-- `tools/templates/bench-load.tex` là mẫu; `check.py --generate` sinh `bench/load.tex` (nạp gói) và `bench/load-drivers.tex` (nạp với `draw,explain` khi gói có các driver đó) cho mọi gói. Quy tắc mới G2 báo lỗi nếu hai tệp lệch mẫu.
+- `tools/templates/bench-load.tex` là mẫu; `check.py --generate` sinh `bench/load.tex` (nạp gói) và `bench/load-drivers.tex` (nạp với `draw` khi gói có driver đó) cho mọi gói. Quy tắc mới G2 báo lỗi nếu hai tệp lệch mẫu.
 - Quy tắc G4: gói không phải `tccore` có lệnh trong `package.toml` phải có `bench/solve.tex` nạp chính gói đó (bài giải cố định, mỗi loại bài một lần, lặp 5 vòng, như mẫu của `LinAlgCompute`). Bài này viết tay vì phụ thuộc lệnh của gói.
 - Ngưỡng G2 (nạp không quá 0,5 s) áp cho cả `load` và `load-drivers`; trước đó chỉ `load`.
 - Gói mẫu có thêm `load-drivers.tex`; `LinAlgCompute` không đổi tệp nào. Test `test_bench_recipe` thêm vào `test_check.py`.

@@ -35,7 +35,6 @@
   \Role{tree.node} \Role{tree.edge} \Role{tree.label}
   \Role{venn.set} \Role{venn.universe} \Role{karnaugh.cell} \Role{karnaugh.group}
   \Role{graph.node} \Role{graph.edge} \Role{graph.edge.highlight} \Role{graph.label}
-  \Role{explain.exam} \Role{table.stat} \Role{table.variation}
   \Role{plot.function} \Role{plot.tangent} \Role{plot.asymptote} \Role{plot.region}
 }
 \TEST{default-inheritance}{

@@ -5,7 +5,7 @@
 \ExplSyntaxOn
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
-\usepackage[draw,explain]{fastlinalg}
+\usepackage[draw]{fastlinalg}
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { en }
 \msg_redirect_class:nn { warning } { info }
@@ -45,13 +45,8 @@
   \LPSolveOptimum{id=Q}
   \LPSolveOptimum{id=Q, region=None, expr=x}
 }
-\TEST{explaining-and-drawing-unknown-objects}{
+\TEST{drawing-unknown-objects}{
   \LPSetup{on-error=warning}
-  \LPTableMatrix{id=None}
-  \LPTableVertices{id=None}
-  \LPExplainSystem{id=None}
-  \LPExplainRegion{id=None}
-  \LPExplainCasio{id=None}
   \LPDrawRegion{id=None}
   \LPDrawStep{id=None}
   \LPDrawLattice{id=None}
@@ -67,8 +62,6 @@
   \LPSolveSystem{id=M}
   \LPSolveMatrix{id=S}
   \LPSolveRegion{id=S}
-  \LPExplainRegion{id=S}
-  \LPTableMatrix{id=S}
   \LPDrawRegion{id=M}
   \LPDrawSystem{id=M}
 }
@@ -79,7 +72,6 @@
   \LPSolveRegion{id=R}
   \LPDrawRegion{id=R, window={a,b,c}}
   \LPDrawRegion{id=R, theme=nothing}
-  \LPExplainCasio{id=R, model=none}
   \LPSolveSystem{id=S, method=none}
 }
 \END

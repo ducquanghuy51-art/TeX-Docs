@@ -4,7 +4,7 @@
 \ExplSyntaxOn
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
-\usepackage[draw,explain]{fastsample}
+\usepackage[draw]{fastsample}
 \begin{document}
 \START
 \TEST{loads-with-drivers}{

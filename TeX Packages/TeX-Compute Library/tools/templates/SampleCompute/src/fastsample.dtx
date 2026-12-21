@@ -6,7 +6,6 @@
 \DocInput{fastsample.dtx}
 \DocInput{fastsample-msg.dtx}
 \DocInput{fastsample-draw.dtx}
-\DocInput{fastsample-explain.dtx}
 \end{document}
 %</driver>
 % \fi
@@ -19,7 +18,7 @@
 % \begin{documentation}
 %
 % The empty template package of the library. It defines no document commands.
-% Options |draw| and |explain| (both off by default) load the drivers.
+% The option |draw| (off by default) loads the driver.
 %
 % \end{documentation}
 %
@@ -34,15 +33,12 @@
 \ProvidesExplPackage{fastsample}{@DATE@}{@VERSION@}{Template package}
 \keys_define:nn { fastsample }
   {
-    draw    .bool_gset:N = \g_@@_draw_bool ,
-    explain .bool_gset:N = \g_@@_explain_bool
+    draw .bool_gset:N = \g_@@_draw_bool
   }
 \ProcessKeyOptions [ fastsample ]
 \file_input:n { fastsample-msg.code.tex }
 \bool_if:NT \g_@@_draw_bool
   { \file_input:n { fastsample-draw.code.tex } }
-\bool_if:NT \g_@@_explain_bool
-  { \file_input:n { fastsample-explain.code.tex } }
 %</package>
 %    \end{macrocode}
 %

@@ -5,7 +5,7 @@
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
 \usepackage[T5]{fontenc}
-\usepackage[draw,explain]{fastlinalg}
+\usepackage[draw]{fastlinalg}
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { vi }
 \msg_redirect_class:nn { warning } { info }
@@ -19,10 +19,5 @@
   \LPDefineSystem{id=S, eq={x+y=1, x+y=2}}
   \LPSolveSystem{id=S}
   \LPDrawRegion{id=S}
-}
-\TEST{vietnamese-words}{
-  \LPDefineSystem{id=A, eq={x+y=1, x-y=1}}
-  \LPSolveSystem{id=A}
-  \LPExplainSystem{id=A}
 }
 \END

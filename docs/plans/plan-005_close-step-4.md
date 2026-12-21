@@ -1,6 +1,8 @@
 # Plan 005: Chốt bước 4 của plan-003 (`LinAlgCompute` qua đủ G1–G7)
 
 > Ngày: 2026-12-20. Trạng thái: **đã hoàn thành (2026-12-21)**. Nhánh `style/p0-freeze`, sau plan-004 (đợt 4a–4g).
+>
+> **Cập nhật 2026-12-21: thư viện chỉ còn driver `draw`.** Driver `explain` (bảng, lời giải, đề thi) và mọi nội dung liên quan đã bị gỡ theo quyết định của người dùng; các chỗ nhắc `explain` bên dưới là lịch sử hoặc đã được đính chính tại chỗ.
 
 ## 1. Hiện trạng
 

@@ -4,7 +4,7 @@
 \ExplSyntaxOn
 \debug_on:n { check-declarations, deprecation }
 \ExplSyntaxOff
-\usepackage[draw,explain]{fastlinalg}
+\usepackage[draw]{fastlinalg}
 \begin{document}
 \START
 \TEST{loads-with-drivers}{
