@@ -1,5 +1,5 @@
-status: failure
-sha: 21ca23ec3f845e4f840e5e47b426c3c383da3297
+status: success
+sha: a3346d6f669847ffd3ebfe826c766cbf57ec8e7f
 job: SetCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -7,37 +7,4 @@ tầng nhanh: 0 lỗi, 1 gói
   SetCompute: l3build ctan
   SetCompute: cài sạch
   oracle
-[G6] SetCompute: fastset.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 149--149
-[G6] SetCompute: fastset.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 122--122
-[G6] SetCompute: fastset.log: Overfull \hbox (26.55167pt too wide) in paragraph at lines 158--158
-[G6] SetCompute: fastset.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 117--117
-[G6] SetCompute: fastset.log: Overfull \hbox (106.87651pt too wide) in paragraph at lines 198--198
-[G6] SetCompute: fastset.log: Overfull \hbox (102.15152pt too wide) in paragraph at lines 198--198
-[ctan] SetCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  contract-load-01 (1/4)
-  contract-load-02 (2/4)
-  solve-finite-01 (3/4)
-          --> failed
-
-  store-01 (4/4)
-          --> failed
-
-
-  Check failed with difference files
-  - ./build/test/solve-finite-01.luatex.diff
-  - ./build/test/solve-finite-01.pdftex.diff
-  - ./build/test/solve-finite-01.xetex.diff
-  - ./build/test/store-01.luatex.diff
-  - ./build/test/store-01.pdftex.diff
-  - ./build/test/store-01.xetex.diff
-
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 7 lỗi
+ĐẠT
