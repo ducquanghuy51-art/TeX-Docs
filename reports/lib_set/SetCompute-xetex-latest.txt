@@ -1,0 +1,24 @@
+status: failure
+sha: 21ca23ec3f845e4f840e5e47b426c3c383da3297
+job: SetCompute-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SetCompute: l3build check
+[check] SetCompute: `l3build check -e xetex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-load-01 (1/4)
+  contract-load-02 (2/4)
+  solve-finite-01 (3/4)
+          --> failed
+
+  store-01 (4/4)
+          --> failed
+
+
+  Check failed with difference files
+  - ./build/test/solve-finite-01.xetex.diff
+  - ./build/test/store-01.xetex.diff
+
+
+HỎNG: 1 lỗi
