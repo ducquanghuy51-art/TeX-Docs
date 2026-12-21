@@ -1,7 +1,33 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: default-inheritance
+TEST 1: roles-of-the-library
+============================================================
+chart.bar: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcInk, line width=\TCToken {line.thin}
+chart.line: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
+chart.series.2: fill=tcHighlight, fill opacity=0.5,fill=tcSecondary, draw=tcSecondary
+chart.series.6: fill=tcHighlight, fill opacity=0.5,fill=tcAxis, draw=tcAxis
+tree.node: fill=tcInk, mark=*, mark size=\TCToken {mark.size},circle, draw=tcInk, fill=tcCanvas,fill=tcCanvas
+tree.edge: draw=tcInk, line width=\TCToken {line.normal}
+tree.label: text=tcInk, font=\TCToken {font.label},inner sep=\TCToken {layout.label-sep}
+venn.set: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcPrimary, fill opacity=0.25
+venn.universe: draw=tcInk, line width=\TCToken {line.normal},draw=tcMuted
+karnaugh.cell: draw=tcInk, line width=\TCToken {line.normal}
+karnaugh.group: draw=tcInk, line width=\TCToken {line.normal},draw=tcSecondary, line width=\TCToken {line.thick}
+graph.node: fill=tcInk, mark=*, mark size=\TCToken {mark.size},circle, draw=tcInk, fill=tcCanvas
+graph.edge: draw=tcInk, line width=\TCToken {line.normal}
+graph.edge.highlight: draw=tcInk, line width=\TCToken {line.normal},draw=tcSecondary, line width=\TCToken {line.thick}
+graph.label: text=tcInk, font=\TCToken {font.label},inner sep=\TCToken {layout.label-sep}
+explain.exam: text=tcInk, font=\TCToken {font.label}
+table.stat: 
+table.variation: 
+plot.function: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
+plot.tangent: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick},draw=tcSecondary,draw=tcAccent
+plot.asymptote: draw=tcInk, line width=\TCToken {line.normal},draw=tcMuted, dashed
+plot.region: fill=tcHighlight, fill opacity=0.5
+============================================================
+============================================================
+TEST 2: default-inheritance
 ============================================================
 line: draw=tcInk, line width=\TCToken {line.normal}
 prob.tree.edge: draw=tcInk, line width=\TCToken {line.normal}
@@ -17,14 +43,14 @@ tcAxis HTML 333333
 tcGrid HTML CCCCCC
 ============================================================
 ============================================================
-TEST 2: style-is-local
+TEST 3: style-is-local
 ============================================================
 prob.tree.edge: draw=tcInk, line width=\TCToken {line.normal},red
 prob.tree.edge: draw=tcInk, line width=\TCToken {line.normal},red,blue
 prob.tree.edge: draw=tcInk, line width=\TCToken {line.normal}
 ============================================================
 ============================================================
-TEST 3: select-theme
+TEST 4: select-theme
 ============================================================
 (tctheme-sgk-vietnam.code.tex)
 axis: draw=tcInk, line width=\TCToken {line.normal},draw=tcAxis, ->,->, >=stealth
@@ -35,7 +61,7 @@ color.canvas={HTML}{FFFFFF}
 color.canvas={HTML}{FFFFFF}
 ============================================================
 ============================================================
-TEST 4: every-theme-loads
+TEST 5: every-theme-loads
 ============================================================
 (tctheme-cornell-pastel.code.tex)
 color.ink={HTML}{2F3640}
@@ -43,14 +69,14 @@ color.ink={HTML}{2F3640}
 line: draw=tcInk, line width=\TCToken {line.normal},line cap=round, line join=round
 ============================================================
 ============================================================
-TEST 5: define-theme
+TEST 6: define-theme
 ============================================================
 color.primary={HTML}{1B365D}
 line.thick=2pt
 vertex: fill=tcInk, mark=*, mark size=\TCToken {mark.size},circle, draw=tcInk, fill=tcCanvas,mark=square, mark size=2pt
 ============================================================
 ============================================================
-TEST 6: bw-mode
+TEST 7: bw-mode
 ============================================================
 curve.secondary: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick},draw=tcSecondary,dashed
 tcCanvas gray 1
@@ -65,7 +91,7 @@ tcGrid gray 0.8
 curve.secondary: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick},draw=tcSecondary
 ============================================================
 ============================================================
-TEST 7: class-sync-keeps-class-colours
+TEST 8: class-sync-keeps-class-colours
 ============================================================
 (tctheme-class-sync.code.tex)
 tcCanvas HTML FFFFFF
@@ -78,14 +104,14 @@ tcAxis HTML 333333
 tcGrid HTML CCCCCC
 ============================================================
 ============================================================
-TEST 8: renderer-and-hook
+TEST 9: renderer-and-hook
 ============================================================
 geo.point uses the default
 geo.point uses \mypoint 
 hook ran
 ============================================================
 ============================================================
-TEST 9: show-theme
+TEST 10: show-theme
 ============================================================
 theme default (colour)
  color.canvas = {HTML}{FFFFFF} (from default)
@@ -133,10 +159,36 @@ theme default (colour)
  background: fill=tcCanvas, draw=none
  table: 
  explain: text=tcInk, font=\TCToken {font.label}
+ chart.bar: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcInk, line width=\TCToken {line.thin}
+ chart.line: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
+ chart.axis: draw=tcInk, line width=\TCToken {line.normal},draw=tcAxis, ->
+ chart.series.1: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcPrimary
+ chart.series.2: fill=tcHighlight, fill opacity=0.5,fill=tcSecondary, draw=tcSecondary
+ chart.series.3: fill=tcHighlight, fill opacity=0.5,fill=tcAccent, draw=tcAccent
+ chart.series.4: fill=tcHighlight, fill opacity=0.5,fill=tcMuted, draw=tcMuted
+ chart.series.5: fill=tcHighlight, fill opacity=0.5,fill=tcHighlight, draw=tcInk
+ chart.series.6: fill=tcHighlight, fill opacity=0.5,fill=tcAxis, draw=tcAxis
+ tree.node: fill=tcInk, mark=*, mark size=\TCToken {mark.size},circle, draw=tcInk, fill=tcCanvas,fill=tcCanvas
  tree.edge: draw=tcInk, line width=\TCToken {line.normal}
+ tree.label: text=tcInk, font=\TCToken {font.label},inner sep=\TCToken {layout.label-sep}
+ venn.set: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcPrimary, fill opacity=0.25
+ venn.universe: draw=tcInk, line width=\TCToken {line.normal},draw=tcMuted
+ karnaugh.cell: draw=tcInk, line width=\TCToken {line.normal}
+ karnaugh.group: draw=tcInk, line width=\TCToken {line.normal},draw=tcSecondary, line width=\TCToken {line.thick}
+ graph.node: fill=tcInk, mark=*, mark size=\TCToken {mark.size},circle, draw=tcInk, fill=tcCanvas
+ graph.edge: draw=tcInk, line width=\TCToken {line.normal}
+ graph.edge.highlight: draw=tcInk, line width=\TCToken {line.normal},draw=tcSecondary, line width=\TCToken {line.thick}
+ graph.label: text=tcInk, font=\TCToken {font.label},inner sep=\TCToken {layout.label-sep}
+ explain.exam: text=tcInk, font=\TCToken {font.label}
+ table.stat: 
+ table.variation: 
+ plot.function: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
+ plot.tangent: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick},draw=tcSecondary,draw=tcAccent
+ plot.asymptote: draw=tcInk, line width=\TCToken {line.normal},draw=tcMuted, dashed
+ plot.region: fill=tcHighlight, fill opacity=0.5
 ============================================================
 ============================================================
-TEST 10: errors-unknown-theme-unknown-role-unknown-token
+TEST 11: errors-unknown-theme-unknown-role-unknown-token
 ============================================================
 ! Package tccore Error: There is no theme 'nothing'.
 Type <return> to continue.
@@ -206,12 +258,12 @@ followed by the required stuff, so I'm ignoring it.
 nope.token=
 ============================================================
 ============================================================
-TEST 11: no-tikz
+TEST 12: no-tikz
 ============================================================
 tikz not loaded
 ============================================================
 ============================================================
-TEST 12: token-command
+TEST 13: token-command
 ============================================================
 thick = macro:->1.1pt
 canvas = macro:->{HTML}{1F3A33}

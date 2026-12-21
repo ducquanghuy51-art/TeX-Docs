@@ -8,7 +8,6 @@
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { en }
 \tl_new:N \l_test_tl
-\tc_theme_new_role:nn { tree.edge } { edge }
 \cs_new_protected:Npn \Role #1
   {
     \tc_theme_role:nN {#1} \l_test_tl
@@ -31,6 +30,14 @@
 \ExplSyntaxOff
 \begin{document}
 \START
+\TEST{roles-of-the-library}{
+  \Role{chart.bar} \Role{chart.line} \Role{chart.series.2} \Role{chart.series.6}
+  \Role{tree.node} \Role{tree.edge} \Role{tree.label}
+  \Role{venn.set} \Role{venn.universe} \Role{karnaugh.cell} \Role{karnaugh.group}
+  \Role{graph.node} \Role{graph.edge} \Role{graph.edge.highlight} \Role{graph.label}
+  \Role{explain.exam} \Role{table.stat} \Role{table.variation}
+  \Role{plot.function} \Role{plot.tangent} \Role{plot.asymptote} \Role{plot.region}
+}
 \TEST{default-inheritance}{
   \Role{line}
   \Role{prob.tree.edge}

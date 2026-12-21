@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Vai trò theme cho các gói tính toán: `chart.*` (cột, đường, trục, bảng màu `chart.series.1..6`), `tree.*`, `venn.*`, `karnaugh.*`, `graph.*`, `explain.exam`, `table.stat`, `table.variation`, `plot.*` (plan-007, đợt 5.0d).
 - Module `expr`: đọc biểu thức (nhân ngầm, hàm, hằng), chuẩn hóa, giá trị chính xác bằng phân số (plan-007, đợt 5.0c).
 - Module `eval`: giá trị `\fp_*`, tổng và tích phân điểm giữa; chạy bằng Lua trên LuaTeX (nhanh hơn 70 đến hơn 9.000 lần), cảnh báo `slow-loop` khi không có Lua.
 - Thông báo `undefined-value`, `slow-loop`.
