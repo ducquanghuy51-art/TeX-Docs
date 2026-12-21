@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Module `expr`: đọc biểu thức (nhân ngầm, hàm, hằng), chuẩn hóa, giá trị chính xác bằng phân số (plan-007, đợt 5.0c).
+- Module `eval`: giá trị `\fp_*`, tổng và tích phân điểm giữa; chạy bằng Lua trên LuaTeX (nhanh hơn 70 đến hơn 9.000 lần), cảnh báo `slow-loop` khi không có Lua.
+- Thông báo `undefined-value`, `slow-loop`.
 - Sửa: `<P>Val`, `<P>Get`, `<P>Print` đọc được phân số mà bộ giải lưu dạng `{p}{q}`; trước đó `200` in thành `2001`.
 - Vai trò theme `curve.strict`.
 - Module `msg`: thông báo `bad-input`, `unknown-id`, `unknown-field` (en, vi).

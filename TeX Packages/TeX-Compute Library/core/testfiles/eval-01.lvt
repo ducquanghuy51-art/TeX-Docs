@@ -1,0 +1,84 @@
+% Evaluation: floating point, loops with Lua and without.
+% Messages: undefined-value (1/0, ln(0), a pole in a loop) and slow-loop.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_new:N \l_test_a_tl
+\tl_new:N \l_test_b_tl
+\cs_new_protected:Npn \Fp #1#2
+  {
+    \tc_expr_fp:nnN {#1} {#2} \l_test_a_tl
+    \iow_log:e { #1 ~ [ #2 ] ~ = ~ \fp_to_decimal:n { round ( \l_test_a_tl , 8 ) + 0 } }
+  }
+% The loop runs with Lua allowed, then with TeX only.
+\cs_new_protected:Npn \Both #1#2
+  {
+    \tc_lua_enable:
+    #1 \l_test_a_tl
+    \tc_lua_disable:
+    #1 \l_test_b_tl
+    \tc_lua_enable:
+    \str_if_eq:VVTF \l_test_a_tl \l_test_b_tl
+      { \iow_log:e { #2 ~ same: ~ \l_test_a_tl } }
+      { \iow_log:e { #2 ~ DIFFERENT: ~ \l_test_a_tl \c_space_tl \l_test_b_tl } }
+  }
+\cs_new_protected:Npn \TestFp
+  {
+    \Fp { -2^2 } { }
+    \Fp { 2^-1 } { }
+    \Fp { 2x+3sin(x) } { x=1 }
+    \Fp { log(1000)+ln(e) } { }
+    \Fp { sqrt(2)^2 } { }
+    \Fp { cot(x)+tan(x) } { x=pi/4 }
+    \Fp { exp(1)-e } { }
+    \Fp { 2pi } { }
+    \Fp { x(x+1)(x+2) } { x=1.5 }
+    \Fp { abs(-3)*x } { x=-2 }
+  }
+\cs_new_protected:Npn \TestFpErrors
+  {
+    \tl_set:Nn \l_tc_msg_on_error_tl { warning }
+    \Fp { 1/0 } { }
+    \Fp { ln(0) } { }
+    \Fp { x+y } { x=1 }
+    \tl_set:Nn \l_tc_msg_on_error_tl { error }
+  }
+\cs_new_protected:Npn \TestLoops
+  {
+    \Both { \tc_expr_sum:nnnnN { 1/(k^2) } { k } { 1 } { 1000 } } { sum1 }
+    \Both { \tc_expr_sum:nnnnN { k^2+k } { k } { -3 } { 12 } } { sum2 }
+    \Both { \tc_expr_sum:nnnnN { sin(k)/k } { k } { 1 } { 500 } } { sum3 }
+    \Both { \tc_expr_sum:nnnnN { k } { k } { 5 } { 4 } } { empty }
+    \Both { \tc_expr_integral:nnnnnN { sin(x)*exp(-x/3)+sqrt(x) } { x } { 0 } { 10 } { 400 } } { int1 }
+    \Both { \tc_expr_integral:nnnnnN { x^2 } { x } { 0 } { 3 } { 100 } } { int2 }
+    \Both { \tc_expr_integral:nnnnnN { cos(t) } { t } { 0 } { pi } { 200 } } { int3 }
+    \tl_set:Nn \l_tc_msg_on_error_tl { warning }
+    \Both { \tc_expr_sum:nnnnN { 1/(k-3) } { k } { 1 } { 5 } } { pole }
+    \tl_set:Nn \l_tc_msg_on_error_tl { error }
+  }
+\cs_new_protected:Npn \TestSlow
+  {
+    \tl_set:Nn \l_tc_msg_on_error_tl { warning }
+    \tc_lua_disable:
+    \int_set:Nn \l_tc_expr_limit_int { 20 }
+    \tc_expr_sum:nnnnN { k } { k } { 1 } { 20 } \l_test_a_tl
+    \iow_log:e { 20: ~ \l_test_a_tl }
+    \tc_expr_sum:nnnnN { k } { k } { 1 } { 21 } \l_test_a_tl
+    \iow_log:e { 21: ~ \l_test_a_tl }
+    \int_set:Nn \l_tc_expr_limit_int { 2000 }
+    \tc_lua_enable:
+    \tl_set:Nn \l_tc_msg_on_error_tl { error }
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{float}{\TestFp}
+\TEST{float-errors}{\TestFpErrors}
+\TEST{loops}{\TestLoops}
+\TEST{slow-loop}{\TestSlow}
+\END

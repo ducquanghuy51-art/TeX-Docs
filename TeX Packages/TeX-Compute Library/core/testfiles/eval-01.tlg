@@ -1,0 +1,47 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: float
+============================================================
+-2^2 [] = -4
+2^-1 [] = 0.5
+2x+3sin(x) [x=1] = 4.52441295
+log(1000)+ln(e) [] = 4
+sqrt(2)^2 [] = 2
+cot(x)+tan(x) [x=pi/4] = 2
+exp(1)-e [] = 0
+2pi [] = 6.28318531
+x(x+1)(x+2) [x=1.5] = 13.125
+abs(-3)*x [x=-2] = -6
+============================================================
+============================================================
+TEST 2: float-errors
+============================================================
+Package tccore Warning: The expression has no finite value here.
+1/0 [] = 0
+Package tccore Warning: The expression has no finite value here.
+ln(0) [] = 0
+Package tccore Warning: Invalid value 'y'. Expected a variable with a value in the bindings.
+x+y [x=1] = 0
+============================================================
+============================================================
+TEST 3: loops
+============================================================
+sum1 same: 1.64393457
+sum2 same: 736
+sum3 same: 1.07194845
+empty same: 0
+int1 same: 22.01487624
+int2 same: 8.999775
+int3 same: 0
+Package tccore Warning: The expression has no finite value here.
+Package tccore Warning: The expression has no finite value here.
+pole same: 0
+============================================================
+============================================================
+TEST 4: slow-loop
+============================================================
+20: 210
+Package tccore Warning: A loop of 21 steps is slow without LuaTeX (limit 20).
+21: 231
+============================================================

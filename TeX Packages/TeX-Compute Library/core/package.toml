@@ -14,6 +14,8 @@ parse  = ["msg"]
 setup  = []
 theme  = ["msg"]
 lua    = ["bigint"]
+expr   = ["msg", "bigint", "rat", "number"]
+eval   = ["msg", "expr", "lua"]
 command = ["msg", "number", "parse", "store", "setup", "theme"]
 
 [keys.name]

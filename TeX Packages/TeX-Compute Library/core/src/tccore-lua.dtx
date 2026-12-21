@@ -185,6 +185,43 @@ function M.gcd(x, y)
   tex.sprint(decimal(a))
 end
 
+-- Expressions (tccore-expr). The source is the normalised text of the
+-- expression: its names are those of the table below.
+local function compile(source, name)
+  local env = {
+    sin = math.sin, cos = math.cos, tan = math.tan,
+    cot = function(x) return 1 / math.tan(x) end,
+    ln = math.log, log = function(x) return math.log(x, 10) end,
+    exp = math.exp, sqrt = math.sqrt, abs = math.abs,
+    pi = math.pi, e = math.exp(1),
+  }
+  return load("local " .. name .. " = ... return " .. source, "tc_expr", "t", env)
+end
+
+local function shown(x)
+  if x ~= x or x == math.huge or x == -math.huge then return "nan" end
+  return string.format("%.15g", x)
+end
+
+function M.sum(source, name, from, to)
+  local f = compile(source, name)
+  local s = 0
+  local ok = f and pcall(function()
+    for k = from, to do s = s + f(k) end
+  end)
+  tex.sprint(ok and shown(s) or "nan")
+end
+
+-- Midpoint rule with n steps.
+function M.integral(source, name, a, b, n)
+  local f = compile(source, name)
+  local h, s = (b - a) / n, 0
+  local ok = f and pcall(function()
+    for k = 1, n do s = s + f(a + (k - 0.5) * h) end
+  end)
+  tex.sprint(ok and shown(s * h) or "nan")
+end
+
 return M
 %</lua>
 %    \end{macrocode}

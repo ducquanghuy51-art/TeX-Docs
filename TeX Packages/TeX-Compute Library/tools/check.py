@@ -21,7 +21,7 @@ from texrun import LIBRARY, TEMPLATES, compile_tex, discover, run, tex_env
 PACKAGE_REQUIRED = {"package.toml", "build.lua", "README.md", "CHANGELOG.md", "src", "testfiles", "bench"}
 PACKAGE_ALLOWED = PACKAGE_REQUIRED | {"drivers", "build"}
 MODULE_NAME = re.compile(r"^(msg|parse|store|solve-[a-z0-9]+(-[a-z0-9]+)*|access|export)$")
-CORE_MODULES = {"bigint", "rat", "surd", "number", "parse", "store", "setup", "command", "msg", "theme", "lua"}
+CORE_MODULES = {"bigint", "rat", "surd", "number", "parse", "store", "setup", "command", "msg", "theme", "lua", "expr", "eval"}
 DRIVER_NAME = re.compile(r"^(draw|explain)(-[a-z0-9]+)*$")
 BANNED_NAME = re.compile(r"(^|-)(batch|phase|m\d+|v\d+|extra|misc)($|-|\d)")
 KEY_TYPES = {"int", "number", "rational", "point", "list", "id", "ref", "macro", "choice", "bool", "text", "keyval"}
