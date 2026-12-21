@@ -103,7 +103,7 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: .github/scripts/report.sh "${{ matrix.package }}-${{ matrix.part }}-${{ matrix.texlive }}" "$RUNNER_TEMP/out.txt" "${{ job.status }}"
+        run: bash .github/scripts/report.sh "${{ matrix.package }}-${{ matrix.part }}-${{ matrix.texlive }}" "$RUNNER_TEMP/out.txt" "${{ job.status }}"
 
   bless:
     needs: fast
@@ -119,12 +119,12 @@ jobs:
       - name: Sinh .tlg
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
-        run: .github/scripts/bless.sh
+        run: bash .github/scripts/bless.sh
       - name: Báo cáo
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: .github/scripts/report.sh bless /dev/null "${{ job.status }}"
+        run: bash .github/scripts/report.sh bless /dev/null "${{ job.status }}"
 
   tools:
     needs: fast
