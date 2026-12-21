@@ -1,0 +1,200 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: dijkstra
+============================================================
+pa.type=paths
+pa.source_id=g
+pa.source=A
+pa.status=ok
+pa.dist.A=0
+pa.dist.B=3
+pa.prev.B=C
+pa.dist.C=2
+pa.prev.C=A
+pa.dist.D=8
+pa.prev.D=B
+pa.dist.E=10
+pa.prev.E=D
+pa.dist.F=13
+pa.prev.F=E
+pa.target=F
+pa.distance=13
+pa.reachable=true
+pa.path=A,C,B,D,E,F
+pa.hops=5
+pa.order=A,C,B,D,E,F
+pb.type=paths
+pb.source_id=g
+pb.source=A
+pb.status=ok
+pb.dist.A=0
+pb.dist.B=3
+pb.prev.B=C
+pb.dist.C=2
+pb.prev.C=A
+pb.dist.D=8
+pb.prev.D=B
+pb.dist.E=10
+pb.prev.E=D
+pb.dist.F=13
+pb.prev.F=E
+pb.order=A,C,B,D,E,F
+============================================================
+============================================================
+TEST 2: directed-and-unreachable
+============================================================
+qa.type=paths
+qa.source_id=d
+qa.source=s
+qa.status=ok
+qa.dist.s=0
+qa.dist.a=2
+qa.prev.a=s
+qa.dist.b=5
+qa.prev.b=a
+qa.dist.c=inf
+qa.target=b
+qa.distance=5
+qa.reachable=true
+qa.path=s,a,b
+qa.hops=2
+qa.order=s,a,b
+qb.type=paths
+qb.source_id=d
+qb.source=s
+qb.status=ok
+qb.dist.s=0
+qb.dist.a=2
+qb.prev.a=s
+qb.dist.b=5
+qb.prev.b=a
+qb.dist.c=inf
+qb.target=c
+qb.distance=inf
+qb.reachable=false
+qb.order=s,a,b
+qc.type=paths
+qc.source_id=d
+qc.source=c
+qc.status=ok
+qc.dist.s=1
+qc.prev.s=c
+qc.dist.a=3
+qc.prev.a=s
+qc.dist.b=6
+qc.prev.b=a
+qc.dist.c=0
+qc.target=b
+qc.distance=6
+qc.reachable=true
+qc.path=c,s,a,b
+qc.hops=3
+============================================================
+============================================================
+TEST 3: bellman-ford
+============================================================
+ra.type=paths
+ra.source_id=n
+ra.source=A
+ra.status=ok
+ra.dist.A=0
+ra.dist.B=4
+ra.prev.B=A
+ra.dist.C=1
+ra.prev.C=B
+ra.dist.D=3
+ra.prev.D=C
+ra.target=D
+ra.distance=3
+ra.reachable=true
+ra.path=A,B,C,D
+ra.hops=3
+rb.type=paths
+rb.source_id=c
+rb.source=A
+rb.status=negative-cycle
+============================================================
+============================================================
+TEST 4: all-pairs
+============================================================
+apa.type=all-pairs
+apa.source_id=g
+apa.status=ok
+apa.dist.A.A=0
+apa.dist.A.B=3
+apa.dist.A.C=2
+apa.dist.A.D=8
+apa.dist.A.E=10
+apa.dist.A.F=13
+apa.dist.B.A=3
+apa.dist.B.B=0
+apa.dist.B.C=1
+apa.dist.B.D=5
+apa.dist.B.E=7
+apa.dist.B.F=10
+apa.dist.C.A=2
+apa.dist.C.B=1
+apa.dist.C.C=0
+apa.dist.C.D=6
+apa.dist.C.E=8
+apa.dist.C.F=11
+apa.dist.D.A=8
+apa.dist.D.B=5
+apa.dist.D.C=6
+apa.dist.D.D=0
+apa.dist.D.E=2
+apa.dist.D.F=5
+apa.dist.E.A=10
+apa.dist.E.B=7
+apa.dist.E.C=8
+apa.dist.E.D=2
+apa.dist.E.E=0
+apa.dist.E.F=3
+apa.dist.F.A=13
+apa.dist.F.B=10
+apa.dist.F.C=11
+apa.dist.F.D=5
+apa.dist.F.E=3
+apa.dist.F.F=0
+apa.connected=true
+apa.diameter=13
+apa.radius=8
+apa.centers=D
+apb.type=all-pairs
+apb.source_id=d
+apb.status=negative-cycle
+apc.type=all-pairs
+apc.source_id=u
+apc.status=ok
+apc.dist.A.A=0
+apc.dist.A.B=1
+apc.dist.A.C=inf
+apc.dist.B.A=1
+apc.dist.B.B=0
+apc.dist.B.C=inf
+apc.dist.C.A=inf
+apc.dist.C.B=inf
+apc.dist.C.C=0
+apc.connected=false
+============================================================
+============================================================
+TEST 5: errors-write-nothing
+============================================================
+Package fastgraph Info: 'none' is not a graph defined with 'GraphDefineGraph'.
+Package fastgraph Info: 'Z' is not a vertex of the graph.
+Package fastgraph Info: 'GraphSolvePath' needs the key 'source'.
+Package fastgraph Info: 'GraphSolvePath' needs the key 'into'.
+Package fastgraph Info: 'Z' is not a vertex of the graph.
+Package fastgraph Info: 'magic' is not a valid value for 'algorithm'.
+Package fastgraph Info: The graph has a negative weight, so Dijkstra's method does not apply; use 'algorithm=bellman-ford'.
+Package fastgraph Info: 'g' is not a valid value for 'into'.
+Package fastgraph Info: 'none' is not a graph defined with 'GraphDefineGraph'.
+ea is not defined
+eb is not defined
+ec is not defined
+ed is not defined
+ee is not defined
+ef is not defined
+eg is not defined
+============================================================
