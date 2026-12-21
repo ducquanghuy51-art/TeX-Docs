@@ -1,0 +1,129 @@
+# Plan 008: Chuyển `ProbCompute` sang `TeX-Compute Library` (bước 5, gói thứ nhất)
+
+> Ngày: 2026-12-21. Trạng thái: **chờ duyệt** (mục 6). Theo plan-006 (năm pha A–E, cổng G1–G7) và plan-007 (lõi dùng chung đã xong: `expr`, `eval`, vai trò theme, công thức đo). Mẫu: plan-004.
+
+## 1. Gói cũ (đã khảo sát)
+
+`TeX Packages/TeX-Compute Packages/ProbCompute/`, gói `fastprob` 2.1.0, tiền tố `Prob`.
+
+| Phần | Cỡ (dòng) | Số phận |
+| :--- | ---: | :--- |
+| Hạ tầng: `kernel-bigint` 246, `kernel-rat` 191, `fastprob-bigint.lua` 91, `parser` 464, `store` 118, `msg` 93 | 1.203 | Bỏ: dùng `tccore` (`bigint`, `rat`, `lua`, `number`, `parse`, `store`, `msg`). Chỉ giữ phần phân tích đặc thù (mục 2, `parse`) |
+| Tính toán: `comb` 166, `newton` 153, `urn` 144, `incexc` 112, `events` 305, `tree` 309, `contingency` 268, `distributions` 202, `rv` 163, `rv-transform` 170, `solver` 162 | 2.154 | Chuyển thuật toán sang các module `solve-*` |
+| `access` 306 (`Get`, `Print`, `Val`, lệnh chung) | 306 | Bỏ phần lõi đã sinh; giữ phần riêng của gói |
+| Driver: `exam` 202, `table-driver` 442 | 644 | Gộp vào driver `explain` |
+| Driver: `tikz-driver` 888, `tikz-tree` 617, `tikz-chart` 291, `tikz-layouts` 190, `tikz-theme` 306, `tikz-cornell` 71 | 2.363 | Viết lại thành driver `draw` theo vai trò theme (mục 2.1); `tikz-theme` bỏ vì theme ở lõi |
+| `testfiles/` | 10 tệp `.lvt` | Làm chuẩn so sánh (T8) |
+
+Điểm cần biết:
+
+- Lệnh cũ có dạng `\ProbX{id}[khóa=giá trị]`: một lệnh vừa định nghĩa vừa giải. Mã định nghĩa 45 lệnh `\NewDocumentCommand` (kế hoạch ban đầu ghi 24 lệnh tính, in và vẽ; phần còn lại là cấu hình, `Get`, `Print`).
+- Gói cũ nạp driver theo tùy chọn (`draw`, `nodraw`, `table`, `all`); gói mới chỉ có `draw` và `explain`.
+- Gói cũ giữ nguyên tới bước 7 (quyết định ngày 2026-12-21). Cấm đồng bộ gói mới vào `~/.fasttex/packages/`.
+
+## 2. Gói mới
+
+`TeX Packages/TeX-Compute Library/ProbCompute/`, gói `fastprob`, tiền tố `Prob`.
+
+| Module | Nội dung | Dùng từ lõi |
+| :--- | :--- | :--- |
+| `msg`, `parse`, `store` | Thông báo riêng của gói; đọc `C(6,2)*C(4,1)`, danh sách `red:6,blue:4`, điều kiện sự kiện `red>=2`; đối tượng | `msg`, `parse`, `store`, `command` |
+| `solve-comb` | Hoán vị, chỉnh hợp, tổ hợp (kể cả lặp), phân bố hộp | `bigint` |
+| `solve-newton` | Khai triển nhị thức và `(2x-3/x^2)^6`: số hạng, hệ số lớn nhất, số hạng chứa lũy thừa | `rat`, `expr` (đọc), `bigint` |
+| `solve-urn`, `solve-classical` | Xác suất cổ điển, bình hộp (có và không hoàn lại) | `rat` |
+| `solve-events` | Sự kiện, xác suất điều kiện, độc lập, bao hàm loại trừ | `rat` |
+| `solve-tree` | Cây xác suất, xác suất toàn phần, Bayes | `rat` |
+| `solve-contingency` | Bảng hai chiều (đếm, tần suất, kỳ vọng) | `rat` |
+| `solve-distribution` | Nhị thức, siêu bội, hình học, Poisson: P(X=k), P(X≤k), kỳ vọng, phương sai | `rat`, `eval` (cho Poisson và tổng) |
+| `solve-rv` | Biến ngẫu nhiên rời rạc, bảng phân bố, kỳ vọng, phương sai, biến đổi `aX+b` | `rat` |
+| driver `explain` | Lời giải từng bước, bảng, định dạng đề thi (gộp `exam`, `table-driver`) | theme |
+| driver `draw` | Cây, Venn, biểu đồ phân bố, hàm phân phối, không gian mẫu, tam giác Pascal | theme, vai trò `tree.*`, `venn.*`, `chart.*` |
+
+### 2.1 Chuyển driver cũ sang hai driver
+
+| Tệp cũ | Về đâu | Ghi chú |
+| :--- | :--- | :--- |
+| `exam`, `table-driver` | `explain` | Bảng và định dạng đề thành một phần của lời giải |
+| `tikz-tree`, `tikz-driver` (cây, Venn, không gian mẫu, Pascal) | `draw` | Vai trò `tree.node`, `tree.edge`, `tree.label`, `venn.set`, `venn.universe` |
+| `tikz-chart` | `draw` | `chart.bar`, `chart.series.k` (bảng màu tuần hoàn) |
+| `tikz-layouts` | `draw` | Bố cục hình (kích thước, nhãn) theo token `layout.*` |
+| `tikz-theme` | bỏ | Theme ở lõi |
+| `tikz-cornell` | **cần quyết định** (mục 6, Q2) | Bố cục vở Cornell 71 dòng |
+
+## 3. Tên lệnh
+
+Theo plan-003, 6.1 và 6.5: một đối số `khóa = giá trị`, tên `\Prob<Động từ><Đối tượng>`. Lệnh cũ vừa định nghĩa vừa giải nên tách như `LinAlg`.
+
+| Lệnh cũ | Lệnh mới | Nhóm |
+| :--- | :--- | :--- |
+| `\ProbCount` | `\ProbDefineCount`, `\ProbSolveCount` | N2, N3 |
+| `\ProbClassical` | `\ProbDefineClassical`, `\ProbSolveClassical` | N2, N3 |
+| `\ProbNewton` | `\ProbDefineNewton`, `\ProbSolveNewton` | N2, N3 |
+| `\ProbUrn` | `\ProbDefineUrn`, `\ProbSolveUrn` | N2, N3 |
+| `\ProbEvents`, `\ProbEventQuery` | `\ProbDefineEvents`, `\ProbSolveEvents` (truy vấn là khóa `query`) | N2, N3 |
+| `\ProbIncExc` | `\ProbSolveIncExc` (khóa `events=`) | N3 |
+| `\ProbTree`, `\ProbTotalProb`, `\ProbBayes`, `\ProbTableToTree` | `\ProbDefineTree`, `\ProbSolveTree` (khóa `ask=total` hoặc `bayes`), `\ProbDefineTree{from=table}` | N2, N3 |
+| `\ProbTable` | `\ProbDefineTable`, `\ProbSolveTable` | N2, N3 |
+| `\ProbBinomial`, `\ProbHypergeom`, `\ProbGeometric`, `\ProbPoisson` | `\ProbDefineDistribution{kind=...}`, `\ProbSolveDistribution` | N2, N3 |
+| `\ProbRV`, `\ProbRVTransform` | `\ProbDefineRV`, `\ProbSolveRV` (khóa `transform=`) | N2, N3 |
+| `\ProbBuildTrueFalse`, `\ProbPrintTrueFalseItems`, `\ProbFormatShortAnswer` | `\ProbExplainTrueFalse`, `\ProbExplainAnswer` | N5 |
+| `\ProbPrintNewton`, `\ProbPrintTreeTable`, `\ProbPrintTable`, `\ProbPrintRVTable` | `\ProbTableNewton`, `\ProbTableTree`, `\ProbTableContingency`, `\ProbTableRV` | N5 |
+| `\ProbExplainBayes` | `\ProbExplainTree` | N5 |
+| `\ProbDrawTree`, `\ProbDrawVenn`, `\ProbDrawDistribution`, `\ProbDrawCDF`, `\ProbDrawSampleSpace`, `\ProbDrawPascal` | giữ tên | N5 |
+| `\ProbExportCoords` | `\ProbDrawCoords` | N5 |
+| `\ProbVal`, `\ProbGet`, `\ProbPrint`, `\ProbSetup`, `\ProbScope`, `\ProbClear` | lệnh chung do lõi sinh | |
+| `\ProbTheme`, `\ProbDefineTheme` | `\TCTheme`, `\TCDefineTheme` | N6 |
+| `\ProbValStrict`, `\ProbRequireVersion`, `\ProbScopeBegin/End`, `\ProbSetupPush/Pop`, `\ProbClearWorkspace` | bỏ | |
+
+Không giữ tương thích ngược (plan-003, nguyên tắc 1). Bảng này gộp các lệnh tính (`Count`, `Classical`, `Newton`, `Urn`, `Events`, `Tree`, `Table`, `Distribution`, `RV`) thành 9 cặp Define/Solve; chi tiết khóa chốt ở đợt đầu của từng module.
+
+## 4. Các đợt
+
+Mỗi đợt kết thúc bằng test `.lvt`, push và Actions xanh. Pha A–E của plan-006 ứng với: A là mục 1–3 này, B đợt 8a–8d, C đợt 8e–8f, D–E đợt 8g.
+
+| Đợt | Việc | Cổng |
+| :--- | :--- | :--- |
+| 8a | Khung gói, `msg`, `parse`, `store`; lệnh `\ProbDefine...`; `bench/load.tex`, `load-drivers.tex` sinh sẵn | G5, G2 phần đã có |
+| 8b | `solve-comb`, `solve-newton`, `solve-classical`, `solve-urn`, oracle Python (`math.comb`, `Fraction`) | G1 |
+| 8c | `solve-events`, `solve-tree`, `solve-contingency` | G1 |
+| 8d | `solve-distribution`, `solve-rv`; vòng lặp nặng (tổng, hàm phân phối) qua `tccore-eval` | G1, G3 |
+| 8e | `access` (phần riêng), driver `explain` | G5, G7 |
+| 8f | Driver `draw` (có thể tách hai đợt: cây và Venn; biểu đồ và còn lại), thêm vai trò theme còn thiếu nếu cần | G7, T7, T9, so ảnh |
+| 8g | So với gói cũ (T8), đo G2 và G3, `solve.tex` và mốc G4, tài liệu, sửa plan theo vấp váp | G1–G7 |
+
+## 5. Đối chiếu với gói cũ (T8)
+
+Công cụ: `tools/legacy/prob.py` (hồ sơ mới, theo khung của 5.0a). Mỗi loại bài từ 100 ca ngẫu nhiên, cùng đầu vào cho hai gói, so từng trường.
+
+| Hạng mục | Trường được so |
+| :--- | :--- |
+| Tổ hợp (hoán vị, chỉnh hợp, tổ hợp) | giá trị (số lớn) |
+| Xác suất cổ điển | `prob` (phân số) |
+| Nhị thức Newton | số số hạng, hệ số, số hạng chứa lũy thừa, hệ số lớn nhất |
+| Bình hộp | `prob` |
+| Sự kiện, bao hàm loại trừ | xác suất từng sự kiện, điều kiện, độc lập |
+| Cây, toàn phần, Bayes | các xác suất nhánh, toàn phần, hậu nghiệm |
+| Bảng hai chiều | tần suất, kỳ vọng |
+| Phân phối (4 loại) | P(X=k), P(X≤k) (phân số hoặc 8 chữ số với Poisson), kỳ vọng, phương sai |
+| Biến ngẫu nhiên | bảng phân bố, kỳ vọng, phương sai, biến đổi |
+
+Gói cũ có thể dừng giữa chừng khi một tài liệu chứa quá nhiều ca (gặp ở LinAlg), nên giữ chạy theo lô.
+
+## 6. Cần bạn duyệt
+
+| # | Quyết định | Đề xuất |
+| :--- | :--- | :--- |
+| Q1 | Tách lệnh cũ thành cặp `Define`/`Solve` như LinAlg, gộp các lệnh tính thành 9 cặp (mục 3) | Duyệt; chi tiết khóa chốt khi viết từng module |
+| Q2 | `tikz-cornell` (bố cục vở Cornell 71 dòng) | Bỏ khỏi `draw`: không liên quan tới xác suất, và bố cục trang không thuộc hai driver. Nếu cần, đưa vào theme `cornell-pastel` đã có ở lõi |
+| Q3 | Poisson dùng `e^(-λ)`: kết quả là số thực, không là phân số | Giữ số thực 8 chữ số thập phân, so với gói cũ ở mức đó; các phân bố còn lại giữ phân số chính xác |
+| Q4 | Thứ tự đợt: tính toán (8b–8d) trước, driver sau (8e–8f) | Duyệt |
+
+## 7. Rủi ro
+
+| Rủi ro | Giảm thiểu |
+| :--- | :--- |
+| Gói cũ có ngữ nghĩa ngầm trong `events` (305 dòng) và `tree` (309 dòng), khó thấy qua tên lệnh | Pha A kiểm kê từng lệnh và khóa trước khi viết (đợt 8a), đối chiếu bằng test cũ |
+| Hệ số nhị thức và tổ hợp rất lớn: gói cũ có Lua, gói mới dùng `bigint` của lõi | Oracle Python với số tới 60 chữ số; đo G3 so với gói cũ có Lua |
+| Vẽ cây và Venn là phần lớn nhất (2.363 dòng cũ) | Ảnh chuẩn so trên Actions, như LinAlg (`images.py`) |
+| Poisson và hàm phân phối lặp nhiều bước trên pdfTeX | Dùng `tccore-eval` (Lua trên LuaTeX, cảnh báo `slow-loop` ở nơi khác); đo ở 8d |
+| Ba tệp driver cũ (`exam`, `table-driver`, `tikz-theme`) vẫn cần cho gói cũ tới bước 7 | Không xóa; chỉ gói mới không dùng |
