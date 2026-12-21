@@ -213,7 +213,61 @@ a8.cot=\mathrm {undefined}
 a8.cot_fp=na
 ============================================================
 ============================================================
-TEST 4: not-a-multiple-of-pi-over-12
+TEST 4: minutes-and-seconds
+============================================================
+b1.type=angle
+b1.rad_pi={121}{720}
+b1.rad=\frac {121\pi }{720}
+b1.turns=0
+b1.positive_pi={121}{720}
+b1.positive=\frac {121\pi }{720}
+b1.principal_pi={121}{720}
+b1.principal=\frac {121\pi }{720}
+b1.deg_pi={121}{4}
+b1.deg=\frac {121}{4}^\circ 
+b1.dms=30^\circ  15'
+b1.quadrant=I
+b1.exact=false
+b1.sin=0.503773977
+b1.sin_q12=na
+b1.sin_fp=0.503773977
+b1.cos=0.8638355052
+b1.cos_q12=na
+b1.cos_fp=0.8638355052
+b1.tan=0.5831827634
+b1.tan_q12=na
+b1.tan_fp=0.5831827634
+b1.cot=1.7147283198
+b1.cot_q12=na
+b1.cot_fp=1.7147283198
+b2.type=angle
+b2.rad_pi={-7}{120}
+b2.rad=-\frac {7\pi }{120}
+b2.turns=-1
+b2.positive_pi={233}{120}
+b2.positive=\frac {233\pi }{120}
+b2.principal_pi={-7}{120}
+b2.principal=-\frac {7\pi }{120}
+b2.deg_pi={-21}{2}
+b2.deg=-\frac {21}{2}^\circ 
+b2.dms=-10^\circ  30'
+b2.quadrant=IV
+b2.exact=false
+b2.sin=-0.1822355255
+b2.sin_q12=na
+b2.sin_fp=-0.1822355255
+b2.cos=0.9832549076
+b2.cos_q12=na
+b2.cos_fp=0.9832549076
+b2.tan=-0.1853390449
+b2.tan_q12=na
+b2.tan_fp=-0.1853390449
+b2.cot=-5.3955171743
+b2.cot_q12=na
+b2.cot_fp=-5.3955171743
+============================================================
+============================================================
+TEST 5: not-a-multiple-of-pi-over-12
 ============================================================
 a9.type=angle
 a9.rad_pi={1}{5}
