@@ -52,6 +52,12 @@ class FastRules(unittest.TestCase):
         self.add_code("drivers/fastsample-draw.dtx", "\\tl_new:N \\c_red_tl red")
         self.assertIn("[H1]", self.errors())
 
+    def test_bench_recipe(self):
+        (self.root / "bench" / "load.tex").write_text("x", encoding="utf-8")
+        self.assertIn("[G2]", self.errors())
+        self.root.joinpath("bench", "load.tex").unlink()
+        self.assertIn("[G2]", self.errors())
+
     def test_extra_entry(self):
         (self.root / "attic").mkdir()
         self.assertIn("`attic`", self.errors())

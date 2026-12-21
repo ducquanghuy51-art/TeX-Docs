@@ -222,6 +222,31 @@ def contract_tests(name):
         yield template.name, text
 
 
+def bench_files(name, manifest):
+    """Tệp đo G2 sinh từ mẫu: nạp gói, và nạp cùng các driver."""
+    template = (TEMPLATES / "bench-load.tex").read_text(encoding="utf-8")
+    files = {"load.tex": template.replace("@OPTIONS@", "").replace("@NAME@", name)}
+    drivers = ",".join(d for d in ("draw", "explain") if d in manifest.get("drivers", {}))
+    if drivers:
+        files["load-drivers.tex"] = template.replace("@OPTIONS@", f"[{drivers}]").replace("@NAME@", name)
+    return files
+
+
+def check_bench(report, root, manifest):
+    """Công thức đo chung (plan-007, 5.0e): load, load-drivers (G2) và solve (G4)."""
+    where, name = root.name, manifest.get("name", "")
+    for filename, expected in bench_files(name, manifest).items():
+        path = root / "bench" / filename
+        if not path.exists() or path.read_text(encoding="utf-8").replace("\r\n", "\n") != expected:
+            report.add("G2", f"{where}/bench/{filename}", "khác mẫu; chạy check.py --generate")
+    if name != "tccore" and manifest.get("commands"):
+        solve = root / "bench" / "solve.tex"
+        if not solve.exists():
+            report.add("G4", where, "thiếu bench/solve.tex (bài giải cố định của gói)")
+        elif not re.search(rf"\\usepackage(\[[^\]]*\])?\{{{name}\}}", solve.read_text(encoding="utf-8")):
+            report.add("G4", f"{where}/bench/solve.tex", f"không nạp gói `{name}`")
+
+
 def check_coverage(report, root, manifest):
     where, name = root.name, manifest.get("name", "")
     tests = ""
@@ -273,6 +298,7 @@ def fast(library=LIBRARY, packages=None):
         check_code(report, root, manifest)
         check_registry(report, root, manifest, keys)
         check_coverage(report, root, manifest)
+        check_bench(report, root, manifest)
     return report.errors
 
 
@@ -344,6 +370,9 @@ def generate(packages):
         name = tomllib.loads((root / "package.toml").read_text(encoding="utf-8"))["name"]
         for filename, text in contract_tests(name):
             (root / "testfiles" / filename).write_text(text, encoding="utf-8", newline="\n")
+        manifest = tomllib.loads((root / "package.toml").read_text(encoding="utf-8"))
+        for filename, text in bench_files(name, manifest).items():
+            (root / "bench" / filename).write_text(text, encoding="utf-8", newline="\n")
 
 
 def main():

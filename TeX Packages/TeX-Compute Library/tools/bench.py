@@ -183,7 +183,7 @@ def regressions(base, current):
     """G2: nạp <= 0,5 s. G4: chậm hơn mốc quá 10% và quá 0,05 s."""
     found = []
     for name, job in current["jobs"].items():
-        if name.endswith("/load") and job["seconds"] > LOAD_LIMIT_S:
+        if name.endswith(("/load", "/load-drivers")) and job["seconds"] > LOAD_LIMIT_S:
             found.append(f"[G2] {name}: nạp {job['seconds']} s, ngưỡng {LOAD_LIMIT_S} s")
         old = base.get("jobs", {}).get(name)
         # bài đo đã đổi nội dung thì hai số không so được
