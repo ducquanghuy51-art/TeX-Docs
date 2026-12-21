@@ -195,7 +195,8 @@ local function compile(source, name)
     exp = math.exp, sqrt = math.sqrt, abs = math.abs,
     pi = math.pi, e = math.exp(1),
   }
-  return load("local " .. name .. " = ... return " .. source, "tc_expr", "t", env)
+  local text = "local " .. name .. " = ... return " .. source
+  return load(text, "tc_expr", "t", env)
 end
 
 local function shown(x)

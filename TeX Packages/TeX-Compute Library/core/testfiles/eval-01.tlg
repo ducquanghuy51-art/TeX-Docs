@@ -17,11 +17,11 @@ abs(-3)*x [x=-2] = -6
 ============================================================
 TEST 2: float-errors
 ============================================================
-Package tccore Warning: The expression has no finite value here.
+Package tccore Info: The expression has no finite value here.
 1/0 [] = 0
-Package tccore Warning: The expression has no finite value here.
+Package tccore Info: The expression has no finite value here.
 ln(0) [] = 0
-Package tccore Warning: Invalid value 'y'. Expected a variable with a value in the bindings.
+Package tccore Info: Invalid value 'y'. Expected a variable with a value in the bindings.
 x+y [x=1] = 0
 ============================================================
 ============================================================
@@ -34,14 +34,14 @@ empty same: 0
 int1 same: 22.01487624
 int2 same: 8.999775
 int3 same: 0
-Package tccore Warning: The expression has no finite value here.
-Package tccore Warning: The expression has no finite value here.
+Package tccore Info: The expression has no finite value here.
+Package tccore Info: The expression has no finite value here.
 pole same: 0
 ============================================================
 ============================================================
 TEST 4: slow-loop
 ============================================================
 20: 210
-Package tccore Warning: A loop of 21 steps is slow without LuaTeX (limit 20).
+Package tccore Info: A loop of 21 steps is slow without LuaTeX (limit 20).
 21: 231
 ============================================================

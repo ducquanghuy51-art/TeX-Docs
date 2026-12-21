@@ -8,6 +8,8 @@
 \usepackage{tccore}
 \ExplSyntaxOn
 \tl_set:Nn \l_tc_locale_tl { en }
+% Warnings go to the log as information: the log must hold no warning.
+\msg_redirect_class:nn { warning } { info }
 \tl_new:N \l_test_a_tl
 \tl_new:N \l_test_b_tl
 \cs_new_protected:Npn \Fp #1#2

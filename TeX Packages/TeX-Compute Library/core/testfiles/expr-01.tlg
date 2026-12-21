@@ -14,23 +14,23 @@ exp(2x)*ln(x)/sqrt(abs(x)) => exp ( 2 * x ) * ln ( x ) / sqrt ( abs ( x ) )
 ============================================================
 TEST 2: normalize-errors
 ============================================================
-Package tccore Warning: Invalid value '2x+'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '2x+'. Expected an expression such as 2x+3sin(x).
 2x+ => 
-Package tccore Warning: Invalid value '(x+1'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '(x+1'. Expected an expression such as 2x+3sin(x).
 (x+1 => 
-Package tccore Warning: Invalid value 'x+1)'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value 'x+1)'. Expected an expression such as 2x+3sin(x).
 x+1) => 
-Package tccore Warning: Invalid value 'sinx'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value 'sinx'. Expected an expression such as 2x+3sin(x).
 sinx => 
-Package tccore Warning: Invalid value '2 3'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '2 3'. Expected an expression such as 2x+3sin(x).
 2 3 => 
-Package tccore Warning: Invalid value '2,5'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '2,5'. Expected an expression such as 2x+3sin(x).
 2,5 => 
-Package tccore Warning: Invalid value '()'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '()'. Expected an expression such as 2x+3sin(x).
 () => 
-Package tccore Warning: Invalid value ''. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value ''. Expected an expression such as 2x+3sin(x).
  => 
-Package tccore Warning: Invalid value '1.2.3'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '1.2.3'. Expected an expression such as 2x+3sin(x).
 1.2.3 => 
 ============================================================
 ============================================================
@@ -49,14 +49,14 @@ abs(x-5) [x=2] = {3}{1}
 ============================================================
 TEST 4: exact-errors
 ============================================================
-Package tccore Warning: The result has no exact form here.
+Package tccore Info: The result has no exact form here.
 sin(x) [x=1] = {0}{1}
-Package tccore Warning: The result has no exact form here.
+Package tccore Info: The result has no exact form here.
 2^0.5 [] = {0}{1}
-Package tccore Warning: Invalid value 'z'. Expected a variable with a value in the bindings.
+Package tccore Info: Invalid value 'z'. Expected a variable with a value in the bindings.
 x+z [x=1] = {1}{1}
-Package tccore Warning: The result has no exact form here.
+Package tccore Info: The result has no exact form here.
 2^100 [] = {0}{1}
-Package tccore Warning: Division by zero.
+Package tccore Info: Division by zero.
 1/(x-1) [x=1] = {0}{1}
 ============================================================

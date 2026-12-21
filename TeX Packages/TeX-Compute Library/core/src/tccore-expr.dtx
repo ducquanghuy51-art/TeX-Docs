@@ -111,7 +111,8 @@
             \exp_args:Ne \@@_expr_word:n
               {
                 \str_range:nnn {#1}
-                  { \int_eval:n { \str_count:N \l_@@_expr_name_tl + 1 } } { -1 }
+                  { \int_eval:n { \str_count:N \l_@@_expr_name_tl + 1 } }
+                  { -1 }
               }
           }
       }
@@ -157,7 +158,8 @@
       }
   }
 \cs_generate_variant:Nn \@@_expr_classify:nN { V }
-\cs_new_protected:Npn \@@_expr_bad: { \bool_gset_true:N \g_@@_expr_bad_bool }
+\cs_new_protected:Npn \@@_expr_bad:
+  { \bool_gset_true:N \g_@@_expr_bad_bool }
 \cs_new_protected:Npn \@@_expr_check:n #1
   {
     \bool_gset_false:N \g_@@_expr_bad_bool
@@ -284,7 +286,8 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_expr_peek:
   {
-    \int_compare:nNnTF \g_@@_expr_pos_int > { \seq_count:N \g_@@_expr_items_seq }
+    \int_compare:nNnTF
+      \g_@@_expr_pos_int > { \seq_count:N \g_@@_expr_items_seq }
       { \tl_clear:N \l_@@_expr_tok_tl }
       {
         \tl_set:Ne \l_@@_expr_tok_tl
@@ -292,9 +295,15 @@
       }
   }
 \cs_new_protected:Npn \@@_expr_apply:Nnn #1#2#3
-  { \tl_gset:Ne \g_@@_expr_val_tl { \exp_args:NnV #1 { {#2} {#3} } \g_@@_expr_val_tl } }
+  {
+    \tl_gset:Ne \g_@@_expr_val_tl
+      { \exp_args:NnV #1 { {#2} {#3} } \g_@@_expr_val_tl }
+  }
 \cs_new_protected:Npn \@@_expr_divide:nn #1#2
-  { \exp_last_unbraced:NV \@@_expr_divide:nnnn \g_@@_expr_val_tl {#1} {#2} }
+  {
+    \exp_last_unbraced:NV \@@_expr_divide:nnnn
+      \g_@@_expr_val_tl {#1} {#2}
+  }
 \cs_new_protected:Npn \@@_expr_divide:nnnn #1#2#3#4
   {
     \str_if_eq:nnTF {#1} { 0 }
@@ -369,7 +378,10 @@
             \int_gincr:N \g_@@_expr_pos_int
             \@@_expr_unary:
             \tl_gset:Ne \g_@@_expr_val_tl
-              { \exp_args:NnV \tc_rat_sub:nn { { 0 } { 1 } } \g_@@_expr_val_tl }
+              {
+                \exp_args:NnV \tc_rat_sub:nn { { 0 } { 1 } }
+                  \g_@@_expr_val_tl
+              }
           }
         { + }
           {

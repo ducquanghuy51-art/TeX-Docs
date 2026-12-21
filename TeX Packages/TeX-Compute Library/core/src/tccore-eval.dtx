@@ -246,7 +246,10 @@
     \@@_expr_loop_start:nn {#1} {#2}
     \int_set:Nn \l_@@_expr_steps_int {#5}
     \bool_if:nTF
-      { \g_@@_expr_bad_bool || \int_compare_p:nNn \l_@@_expr_steps_int < { 1 } }
+      {
+        \g_@@_expr_bad_bool ||
+        \int_compare_p:nNn \l_@@_expr_steps_int < { 1 }
+      }
       {
         \bool_if:NF \g_@@_expr_bad_bool
           { \tc_msg_report:nnn { bad-input } {#5} { positive~integer } }
