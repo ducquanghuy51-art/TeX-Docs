@@ -1,0 +1,10 @@
+status: failure
+sha: 074d73bab56e187455636225e123860970ca1845
+job: LinAlgCompute-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build check
+[G6] LinAlgCompute: compat-article-01.log: Package hyperref Warning: Rerun to get /PageLabels entry.
+[G6] LinAlgCompute: compat-beamer-01.log: Package hyperref Warning: Rerun to get /PageLabels entry.
+[G6] LinAlgCompute: compat-vietnamese-01.log: Package hyperref Warning: Rerun to get /PageLabels entry.
+HỎNG: 3 lỗi
