@@ -7,6 +7,7 @@
     python tools/check.py --generate # sinh lại test hợp đồng từ tools/templates/
 """
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -378,9 +379,10 @@ def generate(packages):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("tier", nargs="?", default="full", choices=["fast", "full", "perf"])
+    parser.add_argument("tier", nargs="?", default="full", choices=["fast", "full", "perf", "tools", "list"])
     parser.add_argument("--package", help="chỉ một gói, theo tên thư mục")
     parser.add_argument("--generate", action="store_true")
+    parser.add_argument("--no-tools", action="store_true", help="full: bỏ test công cụ (chạy ở job riêng)")
     parser.add_argument("--baseline", type=Path, default=LIBRARY / "bench" / "baseline.json")
     args = parser.parse_args()
     packages = [p for p in discover(LIBRARY) if not args.package or p.name == args.package]
@@ -389,13 +391,22 @@ def main():
     if args.generate:
         generate(packages)
         return
+    if args.tier == "list":
+        print(json.dumps([p.name for p in packages]))
+        return
+    if args.tier == "tools":
+        try:
+            run([sys.executable, "-m", "unittest", "discover", "-s", "tools", "-q"], LIBRARY)
+        except RuntimeError as problem:
+            sys.exit(f"[tools] {problem}")
+        return
     if args.tier == "perf":
         sys.exit(subprocess.run([sys.executable, str(Path(__file__).with_name("bench.py")),
                                  "check", "--baseline", str(args.baseline)]).returncode)
     errors = fast(LIBRARY, packages)
     print(f"tầng nhanh: {len(errors)} lỗi, {len(packages)} gói")
     if args.tier == "full" and not errors:
-        for label, command in (("test công cụ", [sys.executable, "-m", "unittest", "discover", "-s", "tools", "-q"]),):
+        for label, command in ((("test công cụ", [sys.executable, "-m", "unittest", "discover", "-s", "tools", "-q"]),) if not args.no_tools else ()):
             print(f"  {label}", flush=True)
             try:
                 run(command, LIBRARY)
