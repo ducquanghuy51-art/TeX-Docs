@@ -1,6 +1,6 @@
 # Plan 007: Bước 5.0, phần dùng chung trước khi chuyển bảy gói
 
-> Ngày: 2026-12-21. Trạng thái: **D1–D3 đã duyệt; 5.0a, 5.0b, 5.0c xong**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
+> Ngày: 2026-12-21. Trạng thái: **D1–D3 đã duyệt; 5.0a, 5.0b, 5.0c, 5.0d xong**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
 
 ## 1. Kết quả rà soát (số liệu từ mã gói cũ)
 
@@ -134,6 +134,21 @@ Kiểm:
 - Không hỗ trợ `log(b,x)` hai tham số (Func cũ có) và hàm không có ngoặc (`sin x`); đề xuất quyết khi chuyển Func.
 - Chưa đo tốc độ của chính `tccore-eval` trong `perf`; số đo Lua so với `\fp_*` là của đợt 5.0b.
 - Bộ phân tích biến chỉ nhận một chữ cái; tên nhiều chữ (như `t1`) chưa có.
+
+## 3.4 Kết quả đợt 5.0d (commit `e6a3627`, lượt CI 50719875773 xanh)
+
+Thêm 27 vai trò vào `tccore-theme.dtx`, mỗi vai trò có cha và kiểu mặc định trong `tctheme-default.dtx` (cùng chế độ đen trắng cho `chart.bar` và `venn.set`):
+
+| Nhóm | Vai trò |
+| :--- | :--- |
+| Biểu đồ | `chart.bar`, `chart.line`, `chart.axis`, `chart.series.1` đến `chart.series.6` (bảng màu tuần hoàn: primary, secondary, accent, muted, highlight, axis) |
+| Cây | `tree.node`, `tree.edge`, `tree.label` |
+| Venn, Karnaugh | `venn.set`, `venn.universe`, `karnaugh.cell`, `karnaugh.group` |
+| Đồ thị | `graph.node`, `graph.edge`, `graph.edge.highlight`, `graph.label` |
+| Bảng, đề | `explain.exam`, `table.stat`, `table.variation` |
+| Hàm số | `plot.function`, `plot.tangent`, `plot.asymptote`, `plot.region` |
+
+Test `theme-01` thêm `roles-of-the-library` (22 vai trò, kiểm cách cha truyền xuống), tệp `.tlg` cập nhật; test cũ tự khai `tree.edge` nên bỏ dòng đó. Gói vẽ chọn màu chuỗi thứ k bằng `chart.series.<(k-1) mod 6 + 1>`; quy tắc này thuộc driver `draw` của từng gói, lõi chỉ cung cấp sáu vai trò. `table.stat`, `table.variation`, `explain.exam` chưa có kiểu riêng (kế thừa cha), sẽ thêm khi gói cần. CI bắt thêm một lỗi Overfull ở hai dòng theme quá dài, đã rút gọn.
 
 ## 4. Cần bạn duyệt
 
