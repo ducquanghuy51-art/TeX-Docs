@@ -32,6 +32,25 @@ def split(total, rng, parts):
     return [total * Fraction(b - a, 60) for a, b in zip(marks, marks[1:])]
 
 
+PARTS = ("comb", "newton", "classical", "urn")
+
+
+def part_cases(rng, count):
+    """Cases of each solving module, from tools/oracles/prob_<module>.py (each
+    defines cases(rng, count), the same form as here)."""
+    import importlib.util
+    from pathlib import Path
+    result = []
+    for part in PARTS:
+        path = Path(__file__).with_name(f"prob_{part}.py")
+        if path.exists():
+            spec = importlib.util.spec_from_file_location(f"prob_{part}", path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            result += module.cases(rng, count)
+    return result
+
+
 def cases(rng, count):
     result = []
     for i in range(count // 4):
@@ -58,4 +77,4 @@ def cases(rng, count):
         values = ", ".join(f"{j}/{s.numerator}/{s.denominator}" for j, s in enumerate(known))
         result.append((f"\\ProbDefineRV{{id=r{i}, dist={{{values}, 9/auto}}}}",
                        f"\\tc_store_item:nn {{r{i}}} {{p.{len(known) + 1}}}", pair(rest)))
-    return result
+    return result + part_cases(rng, count)

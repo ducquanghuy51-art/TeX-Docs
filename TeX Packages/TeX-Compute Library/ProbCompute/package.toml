@@ -5,6 +5,10 @@ prefixes = ["Prob"]
 msg    = []
 parse  = ["msg"]
 store  = ["msg", "parse"]
+solve-comb        = ["msg", "parse", "store"]
+solve-newton      = ["msg", "parse", "store"]
+solve-classical   = ["msg", "parse", "store", "solve-comb"]
+solve-urn         = ["msg", "parse", "store", "solve-comb"]
 solve-events      = ["msg", "parse", "store"]
 solve-tree        = ["msg", "parse", "store"]
 solve-contingency = ["msg", "parse", "store"]
@@ -259,6 +263,30 @@ group  = "N2"
 level  = "basic"
 status = "experimental"
 keys   = ["id", "dist", "var", "locale", "on-error"]
+
+[commands.ProbSolveCount]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]
+
+[commands.ProbSolveClassical]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]
+
+[commands.ProbSolveNewton]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]
+
+[commands.ProbSolveUrn]
+group  = "N3"
+level  = "basic"
+status = "experimental"
+keys   = ["id", "locale", "on-error"]
 
 [drivers]
 draw    = ["msg"]
