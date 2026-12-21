@@ -1,0 +1,7 @@
+status: success
+sha: 21ca23ec3f845e4f840e5e47b426c3c383da3297
+job: ProbCompute-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  ProbCompute: l3build check
+ĐẠT
