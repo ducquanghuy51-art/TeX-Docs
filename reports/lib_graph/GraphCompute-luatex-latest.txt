@@ -1,5 +1,5 @@
 status: failure
-sha: 08d0f2a8397697d42829ab13e6b4d61db6b29566
+sha: 8474c8e9476a77b8c96d3270bb605387975bbb43
 job: GraphCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -7,15 +7,16 @@ tầng nhanh: 0 lỗi, 1 gói
 [check] GraphCompute: `l3build check -e luatex` trả mã 1
 Installing dependency: ../core
 Running checks on
-  contract-load-01 (1/4)
-  contract-load-02 (2/4)
-  define-01 (3/4)
-  solve-paths-01 (4/4)
+  contract-load-01 (1/5)
+  contract-load-02 (2/5)
+  define-01 (3/5)
+  solve-paths-01 (4/5)
+  solve-spanning-01 (5/5)
           --> failed
 
 
   Check failed with difference files
-  - ./build/test/solve-paths-01.luatex.diff
+  - ./build/test/solve-spanning-01.luatex.diff
 
 
 HỎNG: 1 lỗi
