@@ -424,6 +424,8 @@ CI dùng GitHub Actions trên TeX Live hiện hành và năm trước.
 
 Tên tệp trùng gói cũ, nên **CẤM đồng bộ gói mới** vào `~/.fasttex/packages/` khi đang phát triển. Mỗi gói chuyển nguồn một lần trong `sync-packages.mjs`.
 
+Trước khi xóa gói cũ còn ba tính năng của `LinAlgCompute` cũ chưa có ở bản mới: vẽ từng bước trong `beamer`, chiếu đỉnh lên trục, hướng của miền không bị chặn (plan-005, mục 3).
+
 Xóa gói cũ khi gói mới đạt G1–G7, T8 không còn sai khác chưa giải thích, và `sync-packages.mjs`, `test-clean-install.mjs`, `dev.ps1`, `TeXAtlas`, TeX Editor đã trỏ sang. Gắn tag `compute-legacy` rồi xóa.
 
 ## 12. Thứ tự thực hiện
@@ -434,7 +436,7 @@ Xóa gói cũ khi gói mới đạt G1–G7, T8 không còn sai khác chưa gi�
 | 1 | `tools/`, `build-common.lua`, gói mẫu rỗng, CI | Gói mẫu đạt mọi kiểm tra |
 | 2 | Thử hai thiết kế `rat` và hai cách lưu `store`, đo | Chọn bằng số đo |
 | 3 | `tccore`, gồm theme và 5 theme có sẵn | G1, G3, G5, H1–H6 |
-| 4 | Gói thử `LinAlgCompute` | G1–G7; sửa đặc tả theo vấp váp |
+| 4 | Gói thử `LinAlgCompute` | G1–G7; sửa đặc tả theo vấp váp. **Xong 2026-12-21**, xem plan-004, plan-005 |
 | 5 | Prob, Stat, Set, Seq, Trig, Graph, Func | Từng gói đạt G1–G7 |
 | 6 | `GeoCompute` | G1–G7 |
 | 7 | Xóa gói cũ | Chỉ còn thư viện mới |
@@ -446,6 +448,10 @@ Xóa gói cũ khi gói mới đạt G1–G7, T8 không còn sai khác chưa gi�
 - Phải có test nạp mọi driver cùng lúc: hai driver có thể định nghĩa trùng một lệnh.
 - Test chỉ ghi nội dung; hình và lời giải phải dựng PDF và xem bằng mắt.
 - Trường lưu phân số dạng `{p}{q}`: kiểm cả `<P>Val`, `<P>Print`, không chỉ đọc bằng `\tc_store_item:nn`.
+- Ký tự hoạt động (`;` của `babel` tiếng Pháp) phá việc tách chuỗi: đọc đầu vào người dùng bằng `\tl_to_str:N`; `\tl_replace_all` không thay được ký tự hoạt động qua mở rộng `e`.
+- Màu, cỡ, nền viết trong driver thì theme không đổi được: mọi giá trị qua token và vai trò, `check.py` bắt (H1).
+- Kiểm tra ảnh phải bắt buộc trên CI; bản đầu bị bỏ qua âm thầm vì thiếu `pdftoppm`. Công cụ tùy chọn mà CI cần thì CI phải báo lỗi khi thiếu.
+- Log chứa ký tự không phải ASCII khác nhau giữa pdfTeX và XeTeX/LuaTeX: tạo `.tlg` riêng từng engine.
 - Driver vượt 600 dòng thì tách thành `<driver>-<chủ-đề>` ngay từ đầu.
 
 ## 13. Rủi ro và điểm chưa biết

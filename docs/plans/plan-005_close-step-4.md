@@ -1,6 +1,6 @@
 # Plan 005: Chốt bước 4 của plan-003 (`LinAlgCompute` qua đủ G1–G7)
 
-> Ngày: 2026-12-20. Trạng thái: **đã duyệt**. Nhánh `style/p0-freeze`, sau plan-004 (đợt 4a–4g).
+> Ngày: 2026-12-20. Trạng thái: **đã hoàn thành (2026-12-21)**. Nhánh `style/p0-freeze`, sau plan-004 (đợt 4a–4g).
 
 ## 1. Hiện trạng
 
@@ -86,6 +86,22 @@ Giới hạn: chỉ bài trên 0,2 giây mới đủ lớn để bắt hồi quy
 1. Làm các tính năng được chọn ở mục 3.
 2. Chạy lại `compare_legacy.py`, đo G2–G4.
 3. Ghi kết quả từng cổng vào plan-003; ghi các vấp váp mới vào mục 12.1.
+
+**Kết quả** (commit `bd4cfaa`; lượt chạy kiểm tra 50700032982 và lượt đo 50700818998): bước 4 đóng.
+
+| Cổng | Kết quả |
+| :--- | :--- |
+| G1 | 606 ca khớp gói cũ, không sai khác (chạy lại trên Actions sau mọi thay đổi) |
+| G2 | nạp 0,035 giây (cũ 0,048); kèm `explain` 0,069, kèm `draw` 0,181 |
+| G3 | giải nhanh hơn gói cũ 5,0 đến 26,7 lần (hệ 5,0; tham số 8,2; ma trận 7,3; miền 5,7; tối ưu 5,5 trở lên) |
+| G4 | job `perf` chạy mỗi lần push, tự kiểm biết báo đỏ |
+| G5 | 22 lệnh, đầu vào biên, đảo khóa, `beamer`, `babel`, `polyglossia`, `hyperref`, ô bảng, tiếng Việt |
+| G6 | 0 cảnh báo, 2 bản TeX Live, 3 engine |
+| G7 | mọi giá trị hình thức qua token và vai trò; test theme và so ảnh |
+
+Tính năng thêm ở 4k: đỉnh không thuộc miền vẽ chấm rỗng (vai trò `vertex`); điểm thử của `\LPSolvePoint` được vẽ cùng hình (vai trò `point.test`, có tên). Ba tính năng còn lại để trước bước 7, đã ghi vào plan-003 mục 11.
+
+Sửa lại ghi chú ở 4j: `\LPSolveReaction{reaction={Xx -> Yy}}` không phải lỗi im lặng, vì ký hiệu nguyên tố không được kiểm tra và phương trình chỉ không cân bằng được.
 
 ## 3. Cần quyết định: tính năng gói cũ có, gói mới chưa có
 
