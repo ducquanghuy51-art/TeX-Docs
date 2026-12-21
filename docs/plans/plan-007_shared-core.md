@@ -1,6 +1,6 @@
 # Plan 007: Bước 5.0, phần dùng chung trước khi chuyển bảy gói
 
-> Ngày: 2026-12-21. Trạng thái: **D1–D3 đã duyệt; 5.0a xong**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
+> Ngày: 2026-12-21. Trạng thái: **D1–D3 đã duyệt; 5.0a, 5.0b, 5.0c xong**. Nhánh `style/p0-freeze`. Tiếp theo plan-006, mục 3.
 
 ## 1. Kết quả rà soát (số liệu từ mã gói cũ)
 
@@ -109,6 +109,31 @@ Nhận xét: ngưỡng 3 lần ở D1 bị vượt rất xa, nên D1 sửa lại
 - Việc đặt hàm vào `tccore-lua` làm ở đợt 5.0c cùng `tccore-expr`: bộ phân tích biểu thức đưa cây cú pháp, nhánh Lua tính cả vòng lặp trong một lần gọi.
 
 Hạn chế của phép đo: một bộ ba bài, một máy Actions, chỉ đo thời gian (không đo bộ nhớ). Lua dùng số thực 64 bit (`double`), còn `\fp_*` có 16 chữ số có nghĩa; hai nhánh khớp đến 10 chữ số ở các bài trên.
+
+## 3.3 Kết quả đợt 5.0c (commit `eced9d4`, lượt CI 50717355717 xanh: fast, full latest và 2025, perf)
+
+Hai module mới của `tccore`:
+
+- `expr` (`tccore-expr.dtx`, 500 dòng mã): đọc biểu thức (số, biến một chữ, `pi`, `e`, `+ - * / ^`, ngoặc, hàm `sqrt sin cos tan cot exp abs ln log`, nhân ngầm `2x`, `3(x+1)`, `(x+1)(x-1)`, `2pi`), chuẩn hóa, kiểm cú pháp, giá trị chính xác bằng phân số (`\tc_expr_rat:nnN`: `+ - * /`, lũy thừa nguyên đến 64, `abs`).
+- `eval` (`tccore-eval.dtx`, 290 dòng): giá trị `\fp_*` (`\tc_expr_fp:nnN`), tổng (`\tc_expr_sum:nnnnN`) và tích phân điểm giữa (`\tc_expr_integral:nnnnnN`); trên LuaTeX hai vòng lặp chạy trong Lua, nhánh khác dùng `\fp_*` và cảnh báo `slow-loop` khi vượt `\l_tc_expr_limit_int` (mặc định 2000) bước. Tách làm hai module vì quy tắc S6 giới hạn 600 dòng mã mỗi tệp.
+- Thông báo mới: `undefined-value`, `slow-loop`; thêm lời "Cần …" cho `expression`, `variable`, `positive integer` trong `bad-input`.
+
+Kiểm:
+
+| Cổng | Kết quả |
+| :--- | :--- |
+| Test `expr-01` (chuẩn hóa, lỗi cú pháp, giá trị chính xác, lỗi) và `eval-01` (fp, lỗi, vòng lặp, `slow-loop`) | đạt trên pdfTeX, XeTeX, LuaTeX, cùng một tệp `.tlg` |
+| Nhánh Lua so với nhánh TeX trong `eval-01` (3 tổng, 3 tích phân, tổng rỗng, điểm kỳ dị) | giống nhau đến 8 chữ số thập phân |
+| Oracle Python | thêm 1.000 biểu thức ngẫu nhiên (500 chính xác bằng `Fraction`, 500 số thực bằng `math`, tới 4 tầng lồng, nhân ngầm trộn lẫn), đạt hết |
+| `check.py fast`, tài liệu không Overfull, không cảnh báo trong log (G6) | đạt (sau hai lần sửa: log test đổi cảnh báo thành thông tin, bọc lại dòng mã dài) |
+
+Điều chưa làm, ghi lại để không bị bỏ sót:
+
+- Chưa so với bộ phân tích biểu thức của `FuncCompute` cũ (mục 3 dự kiến "và với bộ phân tích của Func"); phần đó làm ở đợt chuyển Func, khi biết rõ Func dùng cú pháp nào.
+- Chưa thu thập biểu thức từ test của gói cũ làm bộ thử T8 (mục 5); làm ở đợt đầu của từng gói cần biểu thức.
+- Không hỗ trợ `log(b,x)` hai tham số (Func cũ có) và hàm không có ngoặc (`sin x`); đề xuất quyết khi chuyển Func.
+- Chưa đo tốc độ của chính `tccore-eval` trong `perf`; số đo Lua so với `\fp_*` là của đợt 5.0b.
+- Bộ phân tích biến chỉ nhận một chữ cái; tên nhiều chữ (như `t1`) chưa có.
 
 ## 4. Cần bạn duyệt
 
