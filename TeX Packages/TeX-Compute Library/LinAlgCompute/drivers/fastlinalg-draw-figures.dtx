@@ -128,26 +128,36 @@
 \seq_new:N \l_@@_match_seq
 \cs_new_protected:Npn \@@_test_marks:
   {
-    \exp_args:NV \tc_store_fields:nN \l_@@_region_tl \l_@@_testfields_seq
+    \exp_args:NV \tc_store_fields:nN
+      \l_@@_region_tl \l_@@_testfields_seq
     \seq_map_inline:Nn \l_@@_testfields_seq
       {
-        \regex_extract_once:nnNT { \A point \. (.+) \. x \Z } {##1}
-          \l_@@_match_seq
-          { \@@_test_mark:e { \seq_item:Nn \l_@@_match_seq { 2 } } }
+        \regex_extract_once:nnNT
+          { \A point \. (.+) \. x \Z } {##1} \l_@@_match_seq
+          {
+            \@@_test_mark:e
+              { \seq_item:Nn \l_@@_match_seq { 2 } }
+          }
       }
+  }
+\cs_new:Npn \@@_test_item:nn #1#2
+  {
+    \exp_args:NV \tc_store_item:nn
+      \l_@@_region_tl { point.#1.#2 }
   }
 \cs_new_protected:Npn \@@_test_mark:n #1
   {
-    \tl_set:Ne \l_@@_x_tl
-      { \exp_args:NV \tc_store_item:nn \l_@@_region_tl { point.#1.x } }
-    \tl_set:Ne \l_@@_y_tl
-      { \exp_args:NV \tc_store_item:nn \l_@@_region_tl { point.#1.y } }
+    \tl_set:Ne \l_@@_x_tl { \@@_test_item:nn {#1} { x } }
+    \tl_set:Ne \l_@@_y_tl { \@@_test_item:nn {#1} { y } }
     \@@_draw:ne { point.test }
-      { \@@_point_at:nn { \l_@@_x_tl } { \l_@@_y_tl } ~ circle
-          [ radius = \TCToken { mark.radius } ]
-        }
+      {
+        \@@_point_at:nn
+          { \l_@@_x_tl } { \l_@@_y_tl } ~
+        circle [ radius = \TCToken { mark.radius } ]
+      }
     \@@_label:eee
-      { \@@_point_at:nn { \l_@@_x_tl } { \l_@@_y_tl } }
+      { \@@_point_at:nn
+          { \l_@@_x_tl } { \l_@@_y_tl } }
       { \@@_name_side: }
       { $ \exp_not:n {#1} $ }
   }
@@ -156,7 +166,8 @@
   {
     \@@_region_data:V \l_@@_id_tl
     \tl_clear:N \l_@@_drawn_tl
-    \@@_picture:n { \@@_vertex_marks: \@@_test_marks: }
+    \@@_picture:n
+      { \@@_vertex_marks: \@@_test_marks: }
   }
 \cs_new_protected:Npn \@@_draw_step:
   {
