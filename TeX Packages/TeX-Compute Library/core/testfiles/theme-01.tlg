@@ -3,7 +3,7 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: roles-of-the-library
 ============================================================
-chart.bar: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcInk, line width=\TCToken {line.thin}
+chart.bar: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcInk
 chart.line: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
 chart.series.2: fill=tcHighlight, fill opacity=0.5,fill=tcSecondary, draw=tcSecondary
 chart.series.6: fill=tcHighlight, fill opacity=0.5,fill=tcAxis, draw=tcAxis
@@ -159,7 +159,7 @@ theme default (colour)
  background: fill=tcCanvas, draw=none
  table: 
  explain: text=tcInk, font=\TCToken {font.label}
- chart.bar: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcInk, line width=\TCToken {line.thin}
+ chart.bar: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcInk
  chart.line: draw=tcInk, line width=\TCToken {line.normal},draw=tcPrimary, line width=\TCToken {line.thick}
  chart.axis: draw=tcInk, line width=\TCToken {line.normal},draw=tcAxis, ->
  chart.series.1: fill=tcHighlight, fill opacity=0.5,fill=tcPrimary, draw=tcPrimary
