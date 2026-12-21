@@ -1,0 +1,57 @@
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{fastprob}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{probability-formats}{
+  \ProbDefineEvents{id=a, p-a=.25, p-b=0.25, p-ab=1/4, p-union=1}
+  \SHOW{a}
+}
+\TEST{every-event-key}{
+  \ProbDefineEvents{id=b, count=3, p-ac=1/5, p-bc=2/5,
+    p-a-given-b=1/2, p-b-given-a=1/3, mutually-exclusive=true,
+    independent=false}
+  \SHOW{b}
+}
+\TEST{order-of-a-urn-and-precision}{
+  \ProbDefineUrn{id=c, items={a:2, b:3}, draw=2, replace=true,
+    ordered=false}
+  \SHOW{c}
+  \ProbDefineDistribution{id=d, kind=poisson, lambda=1.5, precision=4,
+    locale=en}
+  \SHOW{d}
+}
+\TEST{whole-numbers}{
+  \ProbDefineCount{id=e, op=comb, n=007, k=+3}
+  \SHOW{e}
+  \ProbDefineNewton{id=f, expr={(x+1)^4}, find-power=-2}
+  \SHOW{f}
+}
+\TEST{lists-with-spaces}{
+  \ProbDefineUrn{id=g, items={ red : 2 ,  blue :3 }, draw=1}
+  \SHOW{g}
+  \ProbDefineTable{id=h, counts={ 1 , 2 ; 3 , 4 }}
+  \SHOW{h}
+}
+\END
+\end{document}

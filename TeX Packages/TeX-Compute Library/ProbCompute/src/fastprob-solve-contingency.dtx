@@ -1,0 +1,151 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Defining tables}
+%
+% A command that fails writes nothing, and every probability is kept as
+% an exact fraction.
+%
+% \begin{function}{\ProbDefineTable}
+%   \begin{syntax}
+%     \cs{ProbDefineTable}|{id=, counts={38, 2; 12, 148},|
+%       |rows={A, nA}, cols={B, nB}}|
+%   \end{syntax}
+%   A table of two ways: |counts| or |probs| (which add up to 1), rows
+%   separated by |;|. |rows|, |cols|, |row-labels| and |col-labels| are
+%   optional lists that fit the table. Fields: |type|, |kind|, |nrows|,
+%   |ncols|, |cell.|$i$|.|$j$, |row.|$i$|.name|, |col.|$j$|.name|,
+%   |row.|$i$|.label|, |col.|$j$|.label|.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Defining tables}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\tc_command_new:nnn { ProbDefineTable }
+  {
+    id! , counts , probs , rows , cols , row-labels , col-labels ,
+    locale , on-error
+  }
+  {
+    \@@_start:nn { table } { ProbDefineTable }
+    \@@_has:nTF { counts }
+      {
+        \@@_has:nTF { probs }
+          { \@@_bad_value:nn { probs } { counts } }
+          {
+            \@@_put:nn { kind } { counts }
+            \@@_table_cells:n { counts }
+          }
+      }
+      {
+        \@@_has:nTF { probs }
+          {
+            \@@_put:nn { kind } { probs }
+            \@@_table_cells:n { probs }
+          }
+          { \@@_missing:n { counts } }
+      }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_table_names:nnn { rows } { row } { nrows }
+        \@@_table_names:nnn { cols } { col } { ncols }
+        \@@_table_names:nnn { row-labels } { row.label } { nrows }
+        \@@_table_names:nnn { col-labels } { col.label } { ncols }
+      }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_table_cells:n #1
+  {
+    \@@_has:nT {#1}
+      {
+        \@@_text:nN { \l_@@_raw_tl }
+          \l_@@_text_str
+        \seq_set_split:NnV \l_@@_rows_seq { ; }
+          \l_@@_text_str
+        \tl_set:Nn \l_@@_sum_tl { { 0 } { 1 } }
+        \int_zero:N \l_@@_cols_int
+        \seq_map_indexed_function:NN \l_@@_rows_seq
+          \@@_table_row:nn
+        \@@_put:ne { nrows } { \seq_count:N \l_@@_rows_seq
+          }
+        \@@_put:ne { ncols } { \int_use:N \l_@@_cols_int }
+        \str_if_eq:nnT {#1} { probs } { \@@_sum_check:n { probs }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_table_row:nn #1#2
+  {
+    \seq_set_split:Nnn \l_@@_cells_seq { , } {#2}
+    \int_compare:nNnTF \l_@@_cols_int = { 0 }
+      { \int_set:Nn \l_@@_cols_int { \seq_count:N
+        \l_@@_cells_seq } }
+      {
+        \int_compare:nNnF { \seq_count:N \l_@@_cells_seq } =
+          \l_@@_cols_int
+          { \@@_table_bad: }
+      }
+    \seq_map_indexed_inline:Nn \l_@@_cells_seq
+      {
+        \str_if_eq:eeTF { \prop_item:Nn \l_@@_object_prop { kind }
+          }
+          { probs }
+          { \@@_prob:nnN { probs } {##2} \l_@@_value_tl }
+          { \@@_table_count:n {##2} }
+        \@@_put:ne { cell. #1 . ##1 } { \l_@@_value_tl }
+        \@@_sum_add:N \l_@@_value_tl
+      }
+  }
+\cs_new_protected:Npn \@@_table_count:n #1
+  {
+    \@@_number:nnN { counts } {#1} \l_@@_value_tl
+    \int_compare:nNnT { \tl_head:N \l_@@_value_tl } < { 0 }
+      {
+        \@@_bad_value:nn { counts } {#1}
+        \tl_set:Nn \l_@@_value_tl { { 0 } { 1 } }
+      }
+  }
+\cs_new_protected:Npn \@@_table_bad:
+  {
+    \bool_if:NT \l_@@_ok_bool
+      { \@@_fail:nVn { bad-table } \l_@@_raw_tl { } }
+  }
+%    \end{macrocode}
+% Names and labels: one for each row or column.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_table_names:nnn #1#2#3
+  {
+    \@@_has:nT {#1}
+      {
+        \tc_parse_list:VN \l_@@_raw_tl \l_@@_item_seq
+        \int_compare:nNnTF { \seq_count:N \l_@@_item_seq } =
+          { \prop_item:Nn \l_@@_object_prop {#3} }
+          {
+            \seq_map_indexed_inline:Nn \l_@@_item_seq
+              { \@@_table_put:nnn {#2} {##1} {##2} }
+          }
+          { \@@_fail:nVn { bad-table } \l_@@_raw_tl { } }
+      }
+  }
+\cs_new_protected:Npn \@@_table_put:nnn #1#2#3
+  {
+    \str_if_eq:nnTF {#1} { row.label }
+      { \@@_put:ne { row. #2 .label } {#3} }
+      {
+        \str_if_eq:nnTF {#1} { col.label }
+          { \@@_put:ne { col. #2 .label } {#3} }
+          { \@@_put:ne { #1 . #2 .name } {#3} }
+      }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

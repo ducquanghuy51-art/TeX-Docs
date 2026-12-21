@@ -1,0 +1,111 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Defining random variables}
+%
+% A command that fails writes nothing, and every probability is kept as
+% an exact fraction.
+%
+% \begin{function}{\ProbDefineRV}
+%   \begin{syntax}
+%     \cs{ProbDefineRV}|{id=, dist={1/1/4, 2/1/2, 3/auto}}|
+%   \end{syntax}
+%   A discrete variable: each item is a value (a number without a
+%   fraction), a |/| and its probability, which may be |auto| once to
+%   take what is left. Fields: |type|, |var|, |n|, |x.|$i$, |p.|$i$.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Defining random variables}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\tc_command_new:nnn { ProbDefineRV }
+  { id! , dist! , var , locale , on-error }
+  {
+    \@@_start:nn { rv } { ProbDefineRV }
+    \@@_has:nTF { dist }
+      { \@@_rv_dist: }
+      { \@@_missing:n { dist } }
+    \@@_field_text:nn { var } { X }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_rv_dist:
+  {
+    \tc_parse_list:VN \l_@@_raw_tl \l_@@_item_seq
+    \int_zero:N \l_@@_index_int
+    \int_zero:N \l_@@_row_int
+    \tl_set:Nn \l_@@_sum_tl { { 0 } { 1 } }
+    \seq_map_inline:Nn \l_@@_item_seq { \@@_rv_item:n
+      {##1} }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \int_compare:nNnTF \l_@@_index_int > { 0 }
+          { \@@_rv_rest: }
+          { \@@_fail:nVn { bad-dist } \l_@@_raw_tl { } }
+      }
+    \@@_put:ne { n } { \int_use:N \l_@@_index_int }
+  }
+\cs_new_protected:Npn \@@_rv_item:n #1
+  {
+    \regex_extract_once:nnNTF { \A ([^/]+?) \s* / \s* (.+) \Z } {#1}
+      \l_@@_match_seq
+      {
+        \int_incr:N \l_@@_index_int
+        \@@_number:nnN { dist } { \seq_item:Nn
+          \l_@@_match_seq { 2 } }
+          \l_@@_value_tl
+        \@@_put:ne { x. \int_use:N \l_@@_index_int }
+          { \l_@@_value_tl }
+        \@@_text:nN { \seq_item:Nn \l_@@_match_seq { 3 } }
+          \l_@@_text_str
+        \str_if_eq:VnTF \l_@@_text_str { auto }
+          { \@@_rv_auto: }
+          {
+            \@@_prob:nnN { dist }
+              { \seq_item:Nn \l_@@_match_seq { 3 } }
+                \l_@@_value_tl
+            \@@_put:ne { p. \int_use:N \l_@@_index_int }
+              { \l_@@_value_tl }
+            \@@_sum_add:N \l_@@_value_tl
+          }
+      }
+      { \@@_fail:nnn { bad-dist } {#1} { } }
+  }
+\cs_new_protected:Npn \@@_rv_auto:
+  {
+    \int_compare:nNnTF \l_@@_row_int > { 0 }
+      { \@@_fail:nVn { bad-dist } \l_@@_raw_tl { } }
+      { \int_set_eq:NN \l_@@_row_int \l_@@_index_int }
+  }
+%    \end{macrocode}
+% With |auto|, the sum may be less than 1 and the item takes the rest;
+% without it, the sum is 1.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_rv_rest:
+  {
+    \int_compare:nNnTF \l_@@_row_int > { 0 }
+      {
+        \int_compare:nNnTF
+          { \exp_args:NVV \tc_rat_cmp:nn \l_@@_sum_tl
+            \c_@@_one_tl } > { 0 }
+          { \@@_sum_check:n { dist } }
+          {
+            \@@_put:ne { p. \int_use:N \l_@@_row_int }
+              { \exp_args:NVV \tc_rat_sub:nn \c_@@_one_tl
+                \l_@@_sum_tl }
+          }
+      }
+      { \@@_sum_check:n { dist } }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

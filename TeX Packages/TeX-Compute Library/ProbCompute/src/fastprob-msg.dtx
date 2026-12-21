@@ -1,0 +1,77 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Messages}
+%
+% Messages of the package, in English and Vietnamese. They follow the
+% keys |locale| and |on-error| of the command that raises them.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Messages}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\tc_msg_new:nnnn { fastprob } { bad-count-expr }
+  { '#1'~is~not~a~counting~expression~such~as~'C(6,2)*C(4,1)'. }
+  { '#1'~không~phải~biểu~thức~đếm~như~'C(6,2)*C(4,1)'. }
+\tc_msg_new:nnnn { fastprob } { bad-expression }
+  { '#1'~is~not~an~expression~in~one~variable. }
+  { '#1'~không~phải~biểu~thức~của~một~biến. }
+\tc_msg_new:nnnn { fastprob } { bad-value }
+  { '#2'~is~not~a~valid~value~for~'#1'. }
+  { '#2'~không~hợp~lệ~cho~'#1'. }
+\tc_msg_new:nnnn { fastprob } { missing-key }
+  { '#1'~needs~the~key~'#2'. }
+  { '#1'~cần~khóa~'#2'. }
+\tc_msg_new:nnnn { fastprob } { bad-probability }
+  { '#1'~is~not~a~probability:~a~number~from~0~to~1. }
+  { '#1'~không~phải~xác~suất:~cần~số~từ~0~đến~1. }
+\tc_msg_new:nnnn { fastprob } { bad-items }
+  { '#1'~is~not~a~list~such~as~'red:6,blue:4'. }
+  { '#1'~không~phải~danh~sách~như~'red:6,blue:4'. }
+\tc_msg_new:nnnn { fastprob } { bad-event }
+  {
+    '#1'~is~not~a~condition~such~as~'red>=2'~on~the~items~of~the~urn;~
+    join~them~with~'and',~'or',~'not'~and~brackets.
+  }
+  {
+    '#1'~không~phải~điều~kiện~như~'red>=2'~trên~các~loại~của~bình;~
+    nối~bằng~'and',~'or',~'not'~và~dấu~ngoặc.
+  }
+\tc_msg_new:nnnn { fastprob } { bad-branches }
+  { '#1'~is~not~a~list~such~as~'A1/.6,A2/.4'. }
+  { '#1'~không~phải~danh~sách~như~'A1/.6,A2/.4'. }
+\tc_msg_new:nnnn { fastprob } { bad-children }
+  {
+    '#1'~is~not~a~list~such~as~'A1/B/.2,A1/nB/.8'~whose~first~names~are~
+    branches.
+  }
+  {
+    '#1'~không~phải~danh~sách~như~'A1/B/.2,A1/nB/.8'~có~tên~đầu~là~nhánh.
+  }
+\tc_msg_new:nnnn { fastprob } { sum-not-one }
+  { The~probabilities~of~'#1'~add~up~to~#2,~not~1. }
+  { Các~xác~suất~của~'#1'~cộng~lại~là~#2,~không~phải~1. }
+\tc_msg_new:nnnn { fastprob } { bad-table }
+  {
+    '#1'~is~not~a~table:~separate~rows~with~';'~and~cells~with~',';~every~
+    row~has~the~same~number~of~cells~and~names~fit~them.
+  }
+  {
+    '#1'~không~phải~bảng:~các~hàng~cách~nhau~bởi~';',~các~ô~bởi~',';~mọi~
+    hàng~có~cùng~số~ô~và~tên~khớp~với~chúng.
+  }
+\tc_msg_new:nnnn { fastprob } { bad-dist }
+  { '#1'~is~not~a~distribution~such~as~'1/1/4,2/1/2,3/auto'. }
+  { '#1'~không~phải~phân~bố~như~'1/1/4,2/1/2,3/auto'. }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

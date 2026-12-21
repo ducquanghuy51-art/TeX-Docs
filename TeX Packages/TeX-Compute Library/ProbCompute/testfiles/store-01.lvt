@@ -1,0 +1,87 @@
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{fastprob}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\seq_new:N \l_test_seq
+% every field of an object, in the order written
+\cs_new_protected:Npn \SHOW #1
+  {
+    \tc_store_if_exist:nTF {#1}
+      {
+        \tc_store_fields:nN {#1} \l_test_seq
+        \seq_map_inline:Nn \l_test_seq
+          { \iow_log:e { #1 . ##1 = \tc_store_item:nn {#1} {##1} } }
+      }
+      { \iow_log:n { #1~is~not~defined } }
+  }
+% warnings raised on purpose are logged as info, the gate G6 rejects warnings
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{count}{
+  \ProbDefineCount{id=c1, op=comb, n=52, k=5}
+  \SHOW{c1}
+  \ProbDefineCount{id=c2, op=fact, n=10}
+  \SHOW{c2}
+  \ProbDefineCount{id=c3, op=multinomial, parts={3, 2, 2}}
+  \SHOW{c3}
+  \ProbDefineCount{id=c4, op=comb-rep, n=5, k=7}
+  \SHOW{c4}
+}
+\TEST{count-errors-write-nothing}{
+  \ProbDefineCount{id=e1, op=comb, n=5, k=7, on-error=warning}
+  \ProbDefineCount{id=e2, op=comb, n=500, k=2, on-error=warning}
+  \ProbDefineCount{id=e3, op=comb, n=5, on-error=warning}
+  \ProbDefineCount{id=e4, op=multinomial, parts={7}, on-error=warning}
+  \ProbDefineCount{id=e5, op=cube, n=5, on-error=warning}
+  \SHOW{e1} \SHOW{e2} \SHOW{e3} \SHOW{e4} \SHOW{e5}
+}
+\TEST{classical}{
+  \ProbDefineClassical{id=cl,
+    favorable={C(6,2)*C(4,1) + C(6,3)}, omega={C(10,3)}}
+  \SHOW{cl}
+  \ProbDefineClassical{id=cl2, favorable={5!}, omega={A(10,3)}, complement=true}
+  \SHOW{cl2}
+  \ProbDefineClassical{id=bad, favorable={C(6,2}, omega={C(10,3)},
+    on-error=warning}
+  \ProbDefineClassical{id=bad, favorable={x}, omega={C(10,3)},
+    on-error=warning}
+  \SHOW{bad}
+}
+\TEST{newton}{
+  \ProbDefineNewton{id=nw, expr={(2*x-3/x^2)^6}, find-power=0,
+    find-max-coeff=true}
+  \SHOW{nw}
+  \ProbDefineNewton{id=nw2, expr={(a+b)^5}, var=a, order=asc}
+  \SHOW{nw2}
+  \ProbDefineNewton{id=nw3, expr={(x+1)^3}, var=xy, on-error=warning}
+  \ProbDefineNewton{id=nw3, expr={(x+1)^3}, order=up, on-error=warning}
+  \ProbDefineNewton{id=nw3, expr={x $ 1}, on-error=warning}
+  \SHOW{nw3}
+}
+\TEST{urn}{
+  \ProbDefineUrn{id=u1, items={red:6, blue:4}, draw=3, event={red>=2}}
+  \SHOW{u1}
+  \ProbDefineUrn{id=u2, items={a:2, b:3, c:5}, draw=2, replace=true,
+    event={(a>=1 or b=0) and not c>1}}
+  \SHOW{u2}
+}
+\TEST{urn-errors-write-nothing}{
+  \ProbDefineUrn{id=u3, items={red:6}, draw=3, on-error=warning}
+  \ProbDefineUrn{id=u3, items={red:6, red:2}, draw=3, on-error=warning}
+  \ProbDefineUrn{id=u3, items={red:6, blue}, draw=3, on-error=warning}
+  \ProbDefineUrn{id=u3, items={red:6, blue:4}, draw=11, on-error=warning}
+  \ProbDefineUrn{id=u3, items={red:6, blue:4}, draw=2,
+    event={green>=1}, on-error=warning}
+  \ProbDefineUrn{id=u3, items={red:6, blue:4}, draw=2,
+    event={red>=}, on-error=warning}
+  \ProbDefineUrn{id=u3, items={red:6, blue:4}, on-error=warning}
+  \SHOW{u3}
+}
+\END
+\end{document}

@@ -1,0 +1,117 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Defining distributions}
+%
+% A command that fails writes nothing, and every probability is kept as
+% an exact fraction.
+%
+% \begin{function}{\ProbDefineDistribution}
+%   \begin{syntax}
+%     \cs{ProbDefineDistribution}|{id=, kind=binomial, n=4, p=1/2}|
+%   \end{syntax}
+%   |kind| is |binomial| (|n|, |p|), |hypergeom| (|pop|, |success|,
+%   |draw|), |geometric| (|p|, |max-k|=10) or |poisson| (|lambda|,
+%   |max-k|=12, |precision|=6). |var| names the variable, |X| by default.
+%   The fields have the names of the keys.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Defining distributions}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\tc_command_new:nnn { ProbDefineDistribution }
+  {
+    id! , kind! , n , p , pop , success , draw , lambda , max-k ,
+    precision , var , locale , on-error
+  }
+  {
+    \@@_start:nn { distribution } { ProbDefineDistribution }
+    \@@_field_choice:nnn { kind }
+      { binomial , hypergeom , geometric , poisson } { }
+    \str_case:Vn \l_@@_choice_tl
+      {
+        { binomial } { \@@_dist_binomial: }
+        { hypergeom } { \@@_dist_hypergeom: }
+        { geometric } { \@@_dist_geometric: }
+        { poisson } { \@@_dist_poisson: }
+      }
+    \@@_field_text:nn { var } { X }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_field_text:nn #1#2
+  {
+    \@@_has:nTF {#1}
+      {
+        \@@_text:nN { \l_@@_raw_tl }
+          \l_@@_text_str
+        \@@_put:nV {#1} \l_@@_text_str
+      }
+      { \@@_put:nn {#1} {#2} }
+  }
+\cs_new_protected:Npn \@@_field_prob_required:n #1
+  {
+    \@@_has:nTF {#1} { \@@_field_prob:n {#1} } {
+      \@@_missing:n {#1} }
+  }
+\cs_new_protected:Npn \@@_dist_binomial:
+  {
+    \@@_field_int:nnnn { n } { 1 } { 200 } { }
+    \@@_field_prob_required:n { p }
+  }
+\cs_new_protected:Npn \@@_dist_hypergeom:
+  {
+    \@@_field_int:nnnn { pop } { 1 } { 99999 } { }
+    \@@_field_int:nnnn { success } { 0 } { 99999 } { }
+    \@@_field_int:nnnn { draw } { 0 } { 99999 } { }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \clist_map_inline:nn { success , draw }
+          {
+            \int_compare:nF
+              {
+                \prop_item:Nn \l_@@_object_prop {##1} <=
+                \prop_item:Nn \l_@@_object_prop { pop }
+              }
+              {
+                \@@_bad_value:ne {##1}
+                  { \prop_item:Nn \l_@@_object_prop {##1} }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_dist_geometric:
+  {
+    \@@_field_prob_required:n { p }
+    \@@_field_int:nnnn { max-k } { 1 } { 200 } { 10 }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \int_compare:nNnF
+          { \tl_head:N \l_@@_value_tl } > { 0 }
+          { \@@_bad_value:nV { p } \l_@@_raw_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_dist_poisson:
+  {
+    \@@_has:nTF { lambda }
+      {
+        \@@_positive:nVN { lambda } \l_@@_raw_tl
+          \l_@@_value_tl
+        \@@_put:nV { lambda } \l_@@_value_tl
+      }
+      { \@@_missing:n { lambda } }
+    \@@_field_int:nnnn { max-k } { 1 } { 200 } { 12 }
+    \@@_field_int:nnnn { precision } { 1 } { 16 } { 6 }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

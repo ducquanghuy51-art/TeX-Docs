@@ -1,0 +1,451 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Defining counting problems and urns}
+%
+% A command that fails writes nothing, so an object already defined under
+% the same id is kept. Every key given is kept as a field of the object,
+% in the form read (whole numbers, fractions $p/q$, |true| or |false|).
+%
+% \begin{function}{\ProbDefineCount}
+%   \begin{syntax}
+%     \cs{ProbDefineCount}|{id=, op=comb, n=, k=, parts=}|
+%   \end{syntax}
+%   A count. |op| is |fact|, |perm|, |comb|, |comb-rep|, |stirling2|,
+%   |derangement|, |catalan| or |multinomial|. |n| and |k| are from 0 to
+%   200, |k| at most |n| except for |comb-rep|; |parts| is the list of the
+%   parts of a multinomial and gives |n| as their sum. Fields: |type|,
+%   |op|, |n|, |k|, and |parts|, |part.|$i$.
+% \end{function}
+% \begin{function}{\ProbDefineClassical}
+%   \begin{syntax}
+%     \cs{ProbDefineClassical}|{id=, favorable=, omega=, complement=false}|
+%   \end{syntax}
+%   A classical probability: two counting expressions made of numbers,
+%   |C(n,k)|, |A(n,k)|, |P(n)|, |n!| and the operations. Fields:
+%   |type|, |favorable|, |omega|, |complement|.
+% \end{function}
+% \begin{function}{\ProbDefineNewton}
+%   \begin{syntax}
+%     \cs{ProbDefineNewton}|{id=, expr=, var=x, find-power=, |
+%       |find-max-coeff=false, order=desc}|
+%   \end{syntax}
+%   The expansion of a power of a binomial in one variable. Fields:
+%   |type|, |expr|, |var|, |find-power| if given, |find-max-coeff|,
+%   |order|.
+% \end{function}
+% \begin{function}{\ProbDefineUrn}
+%   \begin{syntax}
+%     \cs{ProbDefineUrn}|{id=, items={red:6, blue:4}, draw=3, replace=false,|
+%       |ordered=, event={red>=2}}|
+%   \end{syntax}
+%   An urn of two to five kinds, from which |draw| items are taken. |ordered|
+%   is |true| with replacement, |false| without unless said. |event| joins
+%   conditions such as |red>=2| with |and|, |or|, |not| and brackets.
+%   Fields: |type|, |kinds|, |item.|$i$|.name|, |item.|$i$|.count|,
+%   |total|, |draw|, |replace|, |ordered|, |event| if given.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Defining counting problems and urns}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\seq_new:N \l_@@_names_seq
+\prop_new:N \l_@@_object_prop
+\tl_new:N \l_@@_id_tl
+\tl_new:N \l_@@_command_tl
+\tl_new:N \l_@@_raw_tl
+\tl_new:N \l_@@_choice_tl
+\tl_new:N \l_@@_n_tl
+\tl_new:N \l_@@_k_tl
+\int_new:N \l_@@_index_int
+\cs_generate_variant:Nn \prop_put:Nnn { Nee }
+%    \end{macrocode}
+%
+% \subsection{Starting, reading the keys, committing}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_start:nn #1#2
+  {
+    \bool_set_true:N \l_@@_ok_bool
+    \prop_clear:N \l_@@_object_prop
+    \tl_set:Nn \l_@@_command_tl {#2}
+    \@@_put:nn { type } {#1}
+    \tc_command_get:nN { id } \l_@@_id_tl
+  }
+\cs_new_protected:Npn \@@_put:nn #1#2
+  { \prop_put:Nee \l_@@_object_prop {#1} {#2} }
+\cs_generate_variant:Nn \@@_put:nn { nV }
+\cs_new_protected:Npn \@@_commit:
+  {
+    \bool_if:NT \l_@@_ok_bool
+      { \exp_args:NV \tc_store_set:nN \l_@@_id_tl
+        \l_@@_object_prop }
+  }
+\prg_new_protected_conditional:Npnn \@@_has:n #1 { T , F , TF }
+  {
+    \tc_command_get:nNTF {#1} \l_@@_raw_tl
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_missing:n #1
+  { \@@_fail:nVn { missing-key } \l_@@_command_tl {#1} }
+%    \end{macrocode}
+% A key whose absence is an error when |#2| is empty, and otherwise takes
+% the default |#2|.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_field_int:nnnn #1#2#3#4
+  {
+    \@@_has:nTF {#1}
+      {
+        \@@_int:nVnnN {#1} \l_@@_raw_tl {#2} {#3}
+          \l_@@_value_tl
+        \@@_put:nV {#1} \l_@@_value_tl
+      }
+      {
+        \tl_if_empty:nTF {#4}
+          { \@@_missing:n {#1} } { \@@_put:nn {#1} {#4} }
+      }
+  }
+\cs_new_protected:Npn \@@_field_bool:nn #1#2
+  {
+    \@@_has:nTF {#1}
+      {
+        \@@_bool:nVN {#1} \l_@@_raw_tl
+          \l_@@_value_tl
+        \@@_put:nV {#1} \l_@@_value_tl
+      }
+      { \@@_put:nn {#1} {#2} }
+  }
+\cs_new_protected:Npn \@@_field_choice:nnn #1#2#3
+  {
+    \tl_clear:N \l_@@_choice_tl
+    \@@_has:nTF {#1}
+      {
+        \@@_choice:nVnN {#1} \l_@@_raw_tl {#2}
+          \l_@@_choice_tl
+        \@@_put:nV {#1} \l_@@_choice_tl
+      }
+      {
+        \tl_if_empty:nTF {#3}
+          { \@@_missing:n {#1} \tl_clear:N \l_@@_choice_tl
+            }
+          { \@@_put:nn {#1} {#3} \tl_set:Nn
+            \l_@@_choice_tl {#3} }
+      }
+  }
+\cs_new_protected:Npn \@@_field_letter:nn #1#2
+  {
+    \@@_has:nTF {#1}
+      {
+        \@@_choice:nVnN {#1} \l_@@_raw_tl
+          { a , b , c , d , e , f , g , h , i , j , k , l , m , n , o , p
+            ,
+            q , r , s , t , u , v , w , x , y , z }
+          \l_@@_choice_tl
+        \@@_put:nV {#1} \l_@@_choice_tl
+      }
+      { \@@_put:nn {#1} {#2} }
+  }
+%    \end{macrocode}
+%
+% \subsection{Counts}
+%
+%    \begin{macrocode}
+\tc_command_new:nnn { ProbDefineCount }
+  { id! , op! , n , k , parts , locale , on-error }
+  {
+    \@@_start:nn { count } { ProbDefineCount }
+    \@@_field_choice:nnn { op }
+      { fact , perm , comb , comb-rep , stirling2 , derangement , catalan
+        ,
+        multinomial } { }
+    \str_case:VnF \l_@@_choice_tl
+      {
+        { } { }
+        { multinomial } { \@@_count_parts: }
+        { fact } { \@@_field_int:nnnn { n } { 0 } { 200 } { } }
+        { derangement } { \@@_field_int:nnnn { n } { 0 } { 200 } {
+          } }
+        { catalan } { \@@_field_int:nnnn { n } { 0 } { 200 } { } }
+      }
+      { \@@_count_pair: }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_count_pair:
+  {
+    \@@_field_int:nnnn { n } { 0 } { 200 } { }
+    \@@_field_int:nnnn { k } { 0 } { 200 } { }
+    \bool_lazy_and:nnT
+      { \bool_if_p:N \l_@@_ok_bool }
+      { ! \str_if_eq_p:Vn \l_@@_choice_tl { comb-rep } }
+      { \@@_count_bound: }
+  }
+\cs_new_protected:Npn \@@_count_bound:
+  {
+    \int_compare:nF
+      {
+        \prop_item:Nn \l_@@_object_prop { k } <=
+        \prop_item:Nn \l_@@_object_prop { n }
+      }
+      {
+        \@@_bad_value:ne { k }
+          { \prop_item:Nn \l_@@_object_prop { k } }
+      }
+  }
+\cs_generate_variant:Nn \@@_bad_value:nn { ne }
+%    \end{macrocode}
+% The parts of a multinomial: whole numbers, at least two, and at most 200
+% together.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_count_parts:
+  {
+    \@@_has:nTF { parts }
+      {
+        \tc_parse_list:VN \l_@@_raw_tl \l_@@_item_seq
+        \int_zero:N \l_@@_index_int
+        \int_zero:N \l_tmpb_int
+        \seq_map_inline:Nn \l_@@_item_seq
+          {
+            \int_incr:N \l_@@_index_int
+            \@@_int:nnnnN { parts } {##1} { 1 } { 200 }
+              \l_@@_value_tl
+            \@@_put:ne { part. \int_use:N \l_@@_index_int
+              }
+              { \l_@@_value_tl }
+            \int_add:Nn \l_tmpb_int { \l_@@_value_tl }
+          }
+        \@@_put:ne { parts } { \int_use:N \l_@@_index_int
+          }
+        \@@_put:ne { n } { \int_use:N \l_tmpb_int }
+        \int_compare:nNnT \l_@@_index_int < { 2 }
+          { \@@_bad_value:nV { parts } \l_@@_raw_tl }
+        \int_compare:nNnT \l_tmpb_int > { 200 }
+          { \@@_bad_value:nV { parts } \l_@@_raw_tl }
+      }
+      { \@@_missing:n { parts } }
+  }
+\cs_generate_variant:Nn \@@_put:nn { ne }
+\cs_generate_variant:Nn \@@_bad_value:nn { nV }
+%    \end{macrocode}
+%
+% \subsection{Classical probability and Newton's binomial}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_field_count_expr:n #1
+  {
+    \@@_has:nTF {#1}
+      {
+        \@@_count_expr:V \l_@@_raw_tl
+        \@@_put:nV {#1} \l_@@_text_str
+      }
+      { \@@_missing:n {#1} }
+  }
+\tc_command_new:nnn { ProbDefineClassical }
+  { id! , favorable! , omega! , complement , locale , on-error }
+  {
+    \@@_start:nn { classical } { ProbDefineClassical }
+    \@@_field_count_expr:n { favorable }
+    \@@_field_count_expr:n { omega }
+    \@@_field_bool:nn { complement } { false }
+    \@@_commit:
+  }
+\tc_command_new:nnn { ProbDefineNewton }
+  {
+    id! , expr! , var , find-power , find-max-coeff , order , locale ,
+    on-error
+  }
+  {
+    \@@_start:nn { newton } { ProbDefineNewton }
+    \@@_has:nTF { expr }
+      {
+        \@@_expression:V \l_@@_raw_tl
+        \@@_put:nV { expr } \l_@@_text_str
+      }
+      { \@@_missing:n { expr } }
+    \@@_field_letter:nn { var } { x }
+    \@@_has:nT { find-power }
+      { \@@_field_int:nnnn { find-power } { -999 } { 999 } { } }
+    \@@_field_bool:nn { find-max-coeff } { false }
+    \@@_field_choice:nnn { order } { asc , desc } { desc }
+    \@@_commit:
+  }
+%    \end{macrocode}
+%
+% \subsection{Urns}
+%
+% Two to five kinds, each with a name and a number of items.
+%    \begin{macrocode}
+\tc_command_new:nnn { ProbDefineUrn }
+  {
+    id! , items! , draw! , replace , ordered , event , locale , on-error
+  }
+  {
+    \@@_start:nn { urn } { ProbDefineUrn }
+    \@@_urn_items:
+    \@@_field_int:nnnn { draw } { 1 } { 200 } { }
+    \@@_field_bool:nn { replace } { false }
+    \@@_field_bool:nn { ordered }
+      { \prop_item:Nn \l_@@_object_prop { replace } }
+    \bool_lazy_and:nnT
+      { \bool_if_p:N \l_@@_ok_bool }
+      {
+        \str_if_eq_p:ee { \prop_item:Nn \l_@@_object_prop {
+          replace } }
+          { false }
+      }
+      { \@@_urn_draw: }
+    \@@_has:nT { event } { \@@_urn_event: }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_urn_draw:
+  {
+    \int_compare:nF
+      {
+        \prop_item:Nn \l_@@_object_prop { draw } <=
+        \prop_item:Nn \l_@@_object_prop { total }
+      }
+      {
+        \@@_bad_value:ne { draw }
+          { \prop_item:Nn \l_@@_object_prop { draw } }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_items:
+  {
+    \seq_clear:N \l_@@_names_seq
+    \int_zero:N \l_@@_index_int
+    \int_zero:N \l_tmpb_int
+    \@@_has:nTF { items }
+      {
+        \tc_parse_list:VN \l_@@_raw_tl \l_@@_item_seq
+        \seq_map_inline:Nn \l_@@_item_seq { \@@_urn_item:n
+          {##1} }
+        \bool_if:NT \l_@@_ok_bool
+          {
+            \bool_lazy_or:nnT
+              { \int_compare_p:nNn \l_@@_index_int < { 2 } }
+              { \int_compare_p:nNn \l_@@_index_int > { 5 } }
+              { \@@_fail:nVn { bad-items } \l_@@_raw_tl {
+                } }
+          }
+        \@@_put:ne { kinds } { \int_use:N \l_@@_index_int
+          }
+        \@@_put:ne { total } { \int_use:N \l_tmpb_int }
+      }
+      { \@@_missing:n { items } }
+  }
+\cs_new_protected:Npn \@@_urn_item:n #1
+  {
+    \regex_extract_once:nnNTF
+      { \A ([A-Za-z][A-Za-z0-9\-]*) \s* : \s* ([1-9]\d{0,3}) \Z }
+      {#1} \l_@@_match_seq
+      {
+        \tl_set:Ne \l_@@_value_tl
+          { \tl_to_str:e { \seq_item:Nn \l_@@_match_seq { 2 } } }
+        \seq_if_in:NVTF \l_@@_names_seq \l_@@_value_tl
+          { \@@_fail:nnn { bad-items } {#1} { } }
+          {
+            \int_incr:N \l_@@_index_int
+            \seq_put_right:NV \l_@@_names_seq
+              \l_@@_value_tl
+            \@@_put:ne { item. \int_use:N \l_@@_index_int
+              .name }
+              { \l_@@_value_tl }
+            \@@_put:ne { item. \int_use:N \l_@@_index_int
+              .count }
+              { \seq_item:Nn \l_@@_match_seq { 3 } }
+            \int_add:Nn \l_tmpb_int { \seq_item:Nn \l_@@_match_seq
+              { 3 } }
+          }
+      }
+      { \@@_fail:nnn { bad-items } {#1} { } }
+  }
+%    \end{macrocode}
+% The condition: only names of the urn and the words |and|, |or| and
+% |not|, balanced brackets, and at least one comparison with a number.
+%    \begin{macrocode}
+\regex_const:Nn \c_@@_event_regex { \A [\dA-Za-z\-\s<>=!\(\)]+ \Z
+  }
+\regex_const:Nn \c_@@_compare_regex
+  { [A-Za-z0-9] \s* (?: >= | <= | != | = | > | < ) \s* \d }
+\cs_new_protected:Npn \@@_urn_event:
+  {
+    \@@_text:nN { \l_@@_raw_tl } \l_@@_text_str
+    \@@_balance:N \l_@@_text_str
+    \@@_match:NVN \c_@@_event_regex \l_@@_text_str
+      \l_@@_shape_bool
+    \@@_match:NVN \c_@@_compare_regex
+      \l_@@_text_str \l_@@_digit_bool
+    \regex_extract_all:nVN { [A-Za-z][A-Za-z0-9\-]* }
+      \l_@@_text_str
+      \l_@@_match_seq
+    \bool_set_true:N \l_tmpa_bool
+    \seq_map_inline:Nn \l_@@_match_seq
+      {
+        \seq_if_in:NnF \l_@@_names_seq {##1}
+          {
+            \str_case:nnF {##1} { { and } { } { or } { } { not } { } }
+              { \bool_set_false:N \l_tmpa_bool }
+          }
+      }
+    \bool_lazy_all:nF
+      {
+        { \bool_if_p:N \l_tmpa_bool }
+        { \bool_if_p:N \l_@@_shape_bool }
+        { \bool_if_p:N \l_@@_digit_bool }
+        { \int_compare_p:nNn \l_@@_open_int =
+          \l_@@_close_int }
+      }
+      { \@@_fail:nVn { bad-event } \l_@@_raw_tl { } }
+    \@@_put:nV { event } \l_@@_text_str
+  }
+%    \end{macrocode}
+%
+% \subsection{Probabilities and sums}
+%
+%    \begin{macrocode}
+\seq_new:N \l_@@_rows_seq
+\seq_new:N \l_@@_cells_seq
+\prop_new:N \l_@@_sum_prop
+\tl_new:N \l_@@_sum_tl
+\tl_new:N \l_@@_parent_tl
+\int_new:N \l_@@_row_int
+\int_new:N \l_@@_col_int
+\int_new:N \l_@@_cols_int
+\cs_new_protected:Npn \@@_field_prob:n #1
+  {
+    \@@_has:nT {#1}
+      {
+        \@@_prob:nVN {#1} \l_@@_raw_tl
+          \l_@@_value_tl
+        \@@_put:nV {#1} \l_@@_value_tl
+      }
+  }
+\cs_new_protected:Npn \@@_sum_add:N #1
+  {
+    \tl_set:Ne \l_@@_sum_tl
+      { \exp_args:NVV \tc_rat_add:nn \l_@@_sum_tl #1 }
+  }
+\cs_new_protected:Npn \@@_sum_check:n #1
+  {
+    \int_compare:nNnF
+      { \exp_args:NVV \tc_rat_cmp:nn \l_@@_sum_tl
+        \c_@@_one_tl } = { 0 }
+      {
+        \@@_fail:nne { sum-not-one } {#1}
+          { \exp_after:wN \@@_pair_text:nn \l_@@_sum_tl }
+      }
+  }
+\cs_new:Npn \@@_pair_text:nn #1#2
+  { #1 \str_if_eq:nnF {#2} { 1 } { / #2 } }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

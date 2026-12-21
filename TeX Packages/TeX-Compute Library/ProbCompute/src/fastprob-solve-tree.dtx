@@ -1,0 +1,163 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Defining trees}
+%
+% A command that fails writes nothing, and every probability is kept as
+% an exact fraction.
+%
+% \begin{function}{\ProbDefineTree}
+%   \begin{syntax}
+%     \cs{ProbDefineTree}|{id=, branches={A1/.6, A2/.4},|
+%       |children={A1/B/.2, A1/nB/.8}, root-label=}|
+%   \end{syntax}
+%   A tree of two levels. The probabilities of the |branches|, and of the
+%   |children| of each branch, add up to 1. Fields: |type|, |branches|,
+%   |branch.|$i$|.name|, |branch.|$i$|.p|, |children|, |child.|$j$|.parent|,
+%   |child.|$j$|.name|, |child.|$j$|.p|, |root-label|.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Defining trees}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\tc_command_new:nnn { ProbDefineTree }
+  { id! , branches! , children , root-label , locale , on-error }
+  {
+    \@@_start:nn { tree } { ProbDefineTree }
+    \prop_clear:N \l_@@_sum_prop
+    \seq_clear:N \l_@@_names_seq
+    \@@_tree_branches:
+    \@@_has:nT { children } { \@@_tree_children: }
+    \@@_has:nT { root-label }
+      { \@@_put:nV { root-label } \l_@@_raw_tl }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_tree_branches:
+  {
+    \@@_has:nTF { branches }
+      {
+        \tc_parse_list:VN \l_@@_raw_tl \l_@@_item_seq
+        \int_zero:N \l_@@_index_int
+        \tl_set:Nn \l_@@_sum_tl { { 0 } { 1 } }
+        \seq_map_inline:Nn \l_@@_item_seq {
+          \@@_tree_branch:n {##1} }
+        \bool_if:NT \l_@@_ok_bool
+          {
+            \int_compare:nNnTF \l_@@_index_int > { 0 }
+              { \@@_sum_check:n { branches } }
+              { \@@_fail:nVn { bad-branches } \l_@@_raw_tl
+                { } }
+          }
+        \@@_put:ne { branches } { \int_use:N
+          \l_@@_index_int }
+      }
+      { \@@_missing:n { branches } }
+  }
+\cs_new_protected:Npn \@@_tree_branch:n #1
+  {
+    \regex_extract_once:nnNTF
+      { \A ([A-Za-z][A-Za-z0-9]*) \s* / \s* (.+) \Z } {#1}
+      \l_@@_match_seq
+      {
+        \tl_set:Ne \l_@@_value_tl { \seq_item:Nn
+          \l_@@_match_seq { 2 } }
+        \@@_prob:nnN { branches }
+          { \seq_item:Nn \l_@@_match_seq { 3 } }
+            \l_@@_parent_tl
+        \seq_if_in:NVTF \l_@@_names_seq \l_@@_value_tl
+          { \@@_fail:nnn { bad-branches } {#1} { } }
+          {
+            \int_incr:N \l_@@_index_int
+            \seq_put_right:NV \l_@@_names_seq
+              \l_@@_value_tl
+            \@@_put:ne { branch. \int_use:N
+              \l_@@_index_int .name }
+              { \l_@@_value_tl }
+            \@@_put:ne { branch. \int_use:N
+              \l_@@_index_int .p }
+              { \l_@@_parent_tl }
+            \@@_sum_add:N \l_@@_parent_tl
+          }
+      }
+      { \@@_fail:nnn { bad-branches } {#1} { } }
+  }
+%    \end{macrocode}
+% The children: each parent is a branch, a name occurs once under a
+% parent, and the probabilities under a parent add up to 1.
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tree_children:
+  {
+    \tc_parse_list:VN \l_@@_raw_tl \l_@@_item_seq
+    \seq_clear:N \l_@@_cells_seq
+    \int_zero:N \l_@@_row_int
+    \seq_map_inline:Nn \l_@@_item_seq { \@@_tree_child:n
+      {##1} }
+    \@@_put:ne { children } { \int_use:N \l_@@_row_int }
+    \prop_map_inline:Nn \l_@@_sum_prop
+      {
+        \tl_set:Nn \l_@@_sum_tl {##2}
+        \@@_sum_check:n {##1}
+      }
+  }
+\cs_new_protected:Npn \@@_tree_child:n #1
+  {
+    \regex_extract_once:nnNTF
+      {
+        \A ([A-Za-z][A-Za-z0-9]*) \s* / \s* ([A-Za-z][A-Za-z0-9]*) \s* /
+        \s* (.+) \Z
+      }
+      {#1} \l_@@_match_seq
+      {
+        \tl_set:Ne \l_@@_parent_tl { \seq_item:Nn
+          \l_@@_match_seq { 2 } }
+        \tl_set:Ne \l_@@_value_tl
+          { \l_@@_parent_tl / \seq_item:Nn \l_@@_match_seq
+            { 3 } }
+        \seq_if_in:NVTF \l_@@_names_seq \l_@@_parent_tl
+          {
+            \seq_if_in:NVTF \l_@@_cells_seq \l_@@_value_tl
+              { \@@_fail:nnn { bad-children } {#1} { } }
+              { \@@_tree_child_add:n {#1} }
+          }
+          { \@@_fail:nnn { bad-children } {#1} { } }
+      }
+      { \@@_fail:nnn { bad-children } {#1} { } }
+  }
+\cs_new_protected:Npn \@@_tree_child_add:n #1
+  {
+    \seq_put_right:NV \l_@@_cells_seq \l_@@_value_tl
+    \int_incr:N \l_@@_row_int
+    \@@_prob:nnN { children }
+      { \seq_item:Nn \l_@@_match_seq { 4 } } \l_@@_sum_tl
+    \@@_put:ne { child. \int_use:N \l_@@_row_int .parent }
+      { \l_@@_parent_tl }
+    \@@_put:ne { child. \int_use:N \l_@@_row_int .name }
+      { \seq_item:Nn \l_@@_match_seq { 3 } }
+    \@@_put:ne { child. \int_use:N \l_@@_row_int .p } {
+      \l_@@_sum_tl }
+    \prop_get:NVNTF \l_@@_sum_prop \l_@@_parent_tl
+      \l_@@_value_tl
+      {
+        \tl_set:Ne \l_@@_value_tl
+          { \exp_args:NVV \tc_rat_add:nn \l_@@_value_tl
+            \l_@@_sum_tl }
+      }
+      { \tl_set_eq:NN \l_@@_value_tl \l_@@_sum_tl }
+    \prop_put:NVV \l_@@_sum_prop \l_@@_parent_tl
+      \l_@@_value_tl
+  }
+\cs_generate_variant:Nn \prop_put:Nnn { NVV }
+\cs_generate_variant:Nn \prop_get:NnNTF { NVN }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

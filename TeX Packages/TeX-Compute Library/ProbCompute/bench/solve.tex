@@ -1,0 +1,21 @@
+% G4: a fixed set of problems of each kind, defined five times.
+\documentclass{article}
+\usepackage{fastprob}
+\begin{document}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ROUNDS { \int_step_inline:nn { 5 } }
+\ExplSyntaxOff
+\ROUNDS{%
+  \ProbDefineCount{id=c1,op=comb,n=52,k=5}%
+  \ProbDefineCount{id=c2,op=multinomial,parts={3,2,2}}%
+  \ProbDefineClassical{id=cl,favorable={C(6,2)*C(4,1)+C(6,3)},omega={C(10,3)}}%
+  \ProbDefineNewton{id=nw,expr={(2*x-3/x^2)^6},find-power=0}%
+  \ProbDefineUrn{id=u,items={red:6,blue:4},draw=3,event={red>=2}}%
+  \ProbDefineEvents{id=ev,p-a=.6,p-b=.5,p-ab=.3}%
+  \ProbDefineTree{id=tr,branches={A1/.6,A2/.4},children={A1/B/.2,A1/nB/.8,A2/B/.5,A2/nB/.5}}%
+  \ProbDefineTable{id=tb,counts={38,2;12,148},rows={A,nA},cols={B,nB}}%
+  \ProbDefineDistribution{id=bi,kind=binomial,n=4,p=1/2}%
+  \ProbDefineRV{id=rv,dist={1/1/4,2/1/2,3/auto}}%
+}
+x
+\end{document}

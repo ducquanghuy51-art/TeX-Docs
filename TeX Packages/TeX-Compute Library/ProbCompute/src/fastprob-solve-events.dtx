@@ -1,0 +1,76 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Defining events}
+%
+% A command that fails writes nothing, and every probability is kept as
+% an exact fraction.
+%
+% \begin{function}{\ProbDefineEvents}
+%   \begin{syntax}
+%     \cs{ProbDefineEvents}|{id=, count=2, p-a=, p-b=, p-ab=, ...}|
+%   \end{syntax}
+%   Two or three events. Probabilities: |p-a|, |p-b|, |p-c|, |p-ab|,
+%   |p-ac|, |p-bc|, |p-abc|, |p-union|, |p-a-given-b|, |p-b-given-a|;
+%   |independent| and |mutually-exclusive| default to |false|; |names|
+%   lists a name for each event. The fields have the names of the keys,
+%   and |name.|$i$.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Defining events}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\clist_const:Nn \c_@@_event_keys_clist
+  { p-a , p-b , p-ab , p-union , p-a-given-b , p-b-given-a }
+\clist_const:Nn \c_@@_event_three_clist { p-c , p-ac , p-bc ,
+  p-abc }
+\tc_command_new:nnn { ProbDefineEvents }
+  {
+    id! , count , p-a , p-b , p-c , p-ab , p-ac , p-bc , p-abc , p-union ,
+    p-a-given-b , p-b-given-a , independent , mutually-exclusive , names ,
+    locale , on-error
+  }
+  {
+    \@@_start:nn { events } { ProbDefineEvents }
+    \@@_field_int:nnnn { count } { 2 } { 3 } { 2 }
+    \clist_map_inline:Nn \c_@@_event_keys_clist {
+      \@@_field_prob:n {##1} }
+    \clist_map_inline:Nn \c_@@_event_three_clist
+      { \@@_event_three:n {##1} }
+    \@@_field_bool:nn { independent } { false }
+    \@@_field_bool:nn { mutually-exclusive } { false }
+    \@@_has:nT { names } { \@@_event_names: }
+    \@@_commit:
+  }
+\cs_new_protected:Npn \@@_event_three:n #1
+  {
+    \@@_has:nT {#1}
+      {
+        \int_compare:nNnT { \prop_item:Nn \l_@@_object_prop {
+          count } } < { 3 }
+          { \@@_bad_value:nV { count } \l_@@_raw_tl }
+        \@@_field_prob:n {#1}
+      }
+  }
+\cs_new_protected:Npn \@@_event_names:
+  {
+    \tc_parse_list:VN \l_@@_raw_tl \l_@@_item_seq
+    \int_compare:nNnF { \seq_count:N \l_@@_item_seq } =
+      { \prop_item:Nn \l_@@_object_prop { count } }
+      { \@@_bad_value:nV { names } \l_@@_raw_tl }
+    \seq_map_indexed_inline:Nn \l_@@_item_seq
+      { \@@_put:ne { name.##1 } {##2} }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
