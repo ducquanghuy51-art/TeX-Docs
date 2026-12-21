@@ -1,5 +1,5 @@
 status: failure
-sha: 46e013b218d33d92f671f5b1b90dfb7ca2e3e7f4
+sha: ade931c6211ead18eb9c778e9d48a5fa3595f81b
 job: TrigCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -7,71 +7,22 @@ tầng nhanh: 0 lỗi, 1 gói
   TrigCompute: l3build ctan
   TrigCompute: cài sạch
   oracle
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 174--174
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (26.55167pt too wide) in paragraph at lines 174--174
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 174--174
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 61--61
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (111.6015pt too wide) in paragraph at lines 137--137
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (106.87651pt too wide) in paragraph at lines 137--137
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (87.97655pt too wide) in paragraph at lines 137--137
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (87.97655pt too wide) in paragraph at lines 137--137
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (87.97655pt too wide) in paragraph at lines 137--137
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (97.42653pt too wide) in paragraph at lines 137--137
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (37.24971pt too wide) in paragraph at lines 138--140
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (97.42653pt too wide) in paragraph at lines 170--170
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (97.42653pt too wide) in paragraph at lines 170--170
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (97.42653pt too wide) in paragraph at lines 170--170
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (97.42653pt too wide) in paragraph at lines 170--170
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 304--304
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 76--76
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (149.40143pt too wide) in paragraph at lines 118--118
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (36.00165pt too wide) in paragraph at lines 118--118
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 118--118
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 118--118
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (158.85141pt too wide) in paragraph at lines 159--159
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (158.85141pt too wide) in paragraph at lines 159--159
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (135.22646pt too wide) in paragraph at lines 159--159
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (59.6266pt too wide) in paragraph at lines 159--159
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (59.6266pt too wide) in paragraph at lines 159--159
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (116.32649pt too wide) in paragraph at lines 159--159
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (83.25156pt too wide) in paragraph at lines 215--215
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 215--215
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 215--215
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (130.50146pt too wide) in paragraph at lines 215--215
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (73.80157pt too wide) in paragraph at lines 215--215
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (73.80157pt too wide) in paragraph at lines 215--215
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 269--269
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (64.3516pt too wide) in paragraph at lines 269--269
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 269--269
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 269--269
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 269--269
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 269--269
-[G6] TrigCompute: fasttrig.log: Overfull \hbox (111.6015pt too wide) in paragraph at lines 269--269
-[ctan] TrigCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Running checks on
-  contract-load-01 (1/4)
-          --> failed
-
-  contract-load-02 (2/4)
-          --> failed
-
-  parse-01 (3/4)
-  solve-angle-01 (4/4)
-
-  Check failed with difference files
-  - ./build/test/contract-load-01.luatex.diff
-  - ./build/test/contract-load-01.pdftex.diff
-  - ./build/test/contract-load-01.xetex.diff
-  - ./build/test/contract-load-02.luatex.diff
-  - ./build/test/contract-load-02.pdftex.diff
-  - ./build/test/contract-load-02.xetex.diff
-
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-[T4] TrigCompute: có module solve-* nhưng thiếu tools/oracles/fasttrig.py
-HỎNG: 42 lỗi
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 469, in <module>
+    main()
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 461, in main
+    errors += oracle.check(packages)
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 60, in check
+    cases = module.cases(random.Random(SEED), COUNT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracles/fasttrig.py", line 32, in cases
+    return part_cases(rng, count)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracles/fasttrig.py", line 26, in part_cases
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracles/trig_angle.py", line 5, in <module>
+    from trig_algebra import cos_k, cot_k, sin_k, tan_k, text
+ModuleNotFoundError: No module named 'trig_algebra'
