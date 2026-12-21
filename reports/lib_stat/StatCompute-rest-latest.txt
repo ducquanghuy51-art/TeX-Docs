@@ -1,0 +1,116 @@
+status: failure
+sha: 074d73bab56e187455636225e123860970ca1845
+job: StatCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  StatCompute: l3build doc
+  StatCompute: l3build ctan
+  StatCompute: cài sạch
+  oracle
+[G6] StatCompute: faststats.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 137--137
+[G6] StatCompute: faststats.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 137--137
+[G6] StatCompute: faststats.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 137--137
+[G6] StatCompute: faststats.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 137--137
+[G6] StatCompute: faststats.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 146--146
+[G6] StatCompute: faststats.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 146--146
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 99--99
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 124--124
+[G6] StatCompute: faststats.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 143--143
+[G6] StatCompute: faststats.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 217--217
+[G6] StatCompute: faststats.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 217--217
+[G6] StatCompute: faststats.log: Overfull \hbox (69.07658pt too wide) in paragraph at lines 217--217
+[G6] StatCompute: faststats.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 259--259
+[G6] StatCompute: faststats.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 259--259
+[G6] StatCompute: faststats.log: Overfull \hbox (36.00165pt too wide) in paragraph at lines 259--259
+[G6] StatCompute: faststats.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 259--259
+[G6] StatCompute: faststats.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 259--259
+[G6] StatCompute: faststats.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 259--259
+[G6] StatCompute: faststats.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 285--285
+[G6] StatCompute: faststats.log: Overfull \hbox (50.17662pt too wide) in paragraph at lines 285--285
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 355--355
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 355--355
+[G6] StatCompute: faststats.log: Overfull \hbox (59.6266pt too wide) in paragraph at lines 355--355
+[G6] StatCompute: faststats.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 355--355
+[G6] StatCompute: faststats.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 391--391
+[G6] StatCompute: faststats.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 391--391
+[G6] StatCompute: faststats.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 391--391
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 92--92
+[G6] StatCompute: faststats.log: Overfull \hbox (36.00165pt too wide) in paragraph at lines 92--92
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 92--92
+[G6] StatCompute: faststats.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 92--92
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 92--92
+[G6] StatCompute: faststats.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 92--92
+[G6] StatCompute: faststats.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 92--92
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (73.80157pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (64.3516pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (87.97655pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (50.17662pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 171--171
+[G6] StatCompute: faststats.log: Overfull \hbox (121.05148pt too wide) in paragraph at lines 193--193
+[G6] StatCompute: faststats.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (92.70154pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (59.6266pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (26.55167pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (50.17662pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (59.6266pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (78.52657pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (125.77647pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 261--261
+[G6] StatCompute: faststats.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 261--261
+[ctan] StatCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Running checks on
+  contract-load-01 (1/4)
+          --> failed
+
+  contract-load-02 (2/4)
+          --> failed
+
+  define-01 (3/4)
+  solve-describe-01 (4/4)
+
+  Check failed with difference files
+  - ./build/test/contract-load-01.luatex.diff
+  - ./build/test/contract-load-01.pdftex.diff
+  - ./build/test/contract-load-01.xetex.diff
+  - ./build/test/contract-load-02.luatex.diff
+  - ./build/test/contract-load-02.pdftex.diff
+  - ./build/test/contract-load-02.xetex.diff
+
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[T4] StatCompute: có module solve-* nhưng thiếu tools/oracles/faststats.py
+HỎNG: 81 lỗi
