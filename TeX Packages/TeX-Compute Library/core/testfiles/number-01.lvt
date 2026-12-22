@@ -4,7 +4,6 @@
 \ExplSyntaxOn
 \debug_on:n { check-declarations, deprecation }
 \msg_redirect_class:nn { warning } { info }
-\msg_redirect_name:nnn { tccore } { zero-division } { info }
 \ExplSyntaxOff
 \usepackage{tccore}
 \ExplSyntaxOn

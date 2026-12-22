@@ -60,7 +60,7 @@
       {#1} \l_@@_number_parts_seq
       { \@@_number_build:N #2 }
       {
-        \msg_error:nnnn { tccore } { bad-input } {#1} { numeral }
+        \tc_msg_report:nnn { bad-input } {#1} { numeral }
         \tl_set:Nn #2 { { 0 } { 1 } }
       }
   }
@@ -84,11 +84,18 @@
               { 0 }
           }
       }
-    \tl_set:Ne #1
+    \str_if_eq:enTF { \tc_bigint_norm:n { \l_@@_number_den_tl } } { 0 }
       {
-        \exp_args:Nee \tc_rat_norm:nn
-          { \tc_bigint_norm:n { \l_@@_number_num_tl } }
-          { \tc_bigint_norm:n { \l_@@_number_den_tl } }
+        \tc_msg_report:nnn { zero-division } { } { }
+        \tl_set:Nn #1 { { 0 } { 1 } }
+      }
+      {
+        \tl_set:Ne #1
+          {
+            \exp_args:Nee \tc_rat_norm:nn
+              { \tc_bigint_norm:n { \l_@@_number_num_tl } }
+              { \tc_bigint_norm:n { \l_@@_number_den_tl } }
+          }
       }
   }
 \cs_generate_variant:Nn \str_count:n { e }
