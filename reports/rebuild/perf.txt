@@ -1,10 +1,10 @@
-status: failure
-sha: 39031ac905e935bb9ca9e6051c3f2c4a50d984de
+status: success
+sha: a79fdeacb96170ead68a80c666fe5da2f6408a08
 job: perf
 
 {
-  "date": "2026-12-22T02:59:54",
-  "commit": "efe553a2d8aaacccd4e4ad831e539f96755a7cfc",
+  "date": "2026-12-22T03:03:42",
+  "commit": "39031ac905e935bb9ca9e6051c3f2c4a50d984de",
   "tex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
   "machine": {
     "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
@@ -12,21 +12,22 @@ job: perf
     "cores": 4
   },
   "runs": 5,
-  "reference_s": 0.364,
+  "reference_s": 0.341,
   "jobs": {
     "core/load-draw": {
       "seconds": 0.002,
-      "ratio": 0.005,
+      "ratio": 0.006,
       "source": "80f428f49345"
     },
     "core/load": {
-      "seconds": 0.001,
-      "ratio": 0.004,
+      "seconds": 0.002,
+      "ratio": 0.005,
       "source": "d741bf7249dc"
     }
   }
 }
-  core/load-draw: 0.011 s, tỉ số 0.028, mốc 0.005
-  core/load: 0.009 s, tỉ số 0.023, mốc 0.004
+  core/load-draw: 0.009 s, tỉ số 0.027, mốc 0.006
+  core/load: -0.0 s, tỉ số -0.0, mốc 0.005
 tự kiểm: 0 bài, mốc hạ một nửa
-[G4] cổng không báo đỏ khi mốc hạ một nửa: không có bài nào để so
+tự kiểm: bỏ qua (chưa có bài đo nào > 0,2 s)
+hiệu năng đạt
