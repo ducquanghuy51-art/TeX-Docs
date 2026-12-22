@@ -1,6 +1,7 @@
-"""Tiện ích dùng chung cho check.py, oracle.py và bench.py."""
+"""Tiện ích dùng chung cho check.py, tcgen.py, oracle.py và bench.py."""
 import os
 import subprocess
+import tomllib
 from pathlib import Path
 
 LIBRARY = Path(__file__).resolve().parents[1]
@@ -8,9 +9,27 @@ TEMPLATES = LIBRARY / "tools" / "templates"
 
 
 def discover(library=LIBRARY):
-    """Mọi gói: core, *Compute và gói mẫu."""
-    roots = [library / "core", *library.glob("*Compute"), *(library / "tools" / "templates").glob("*Compute")]
-    return sorted((r for r in roots if (r / "package.toml").is_file()), key=lambda r: r.name)
+    """Mọi thư mục có package.toml; core đứng đầu."""
+    candidates = [
+        library / "core",
+        *library.glob("*Compute"),
+        *(library / "tools" / "templates").glob("*Compute"),
+    ]
+    found = {r.resolve(): r for r in candidates if (r / "package.toml").is_file()}
+    return sorted(found.values(), key=lambda r: (r.name != "core", r.name))
+
+
+def load_package(root):
+    """Đọc package.toml của gói tại `root`."""
+    return tomllib.loads((Path(root) / "package.toml").read_text(encoding="utf-8"))
+
+
+def load_keys(library=LIBRARY):
+    """Đọc từ điển khóa từ keys.toml (hỗ trợ cả `[keys.<tên>]` và cấp gốc)."""
+    data = tomllib.loads((Path(library) / "keys.toml").read_text(encoding="utf-8"))
+    if isinstance(data.get("keys"), dict) and "type" not in data["keys"]:
+        return data["keys"]
+    return data
 
 
 def tex_env(**extra):
