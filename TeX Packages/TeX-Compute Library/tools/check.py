@@ -778,6 +778,37 @@ def full(packages, part=None):
     return errors
 
 
+def run_rest_checks(packages):
+    """C9: --self-test oracle -> oracle.py -> images.py -> legacy.py."""
+    errors = []
+    for root in packages:
+        manifest = load_package(root)
+        oracle_dir = root / "oracle"
+        if oracle_dir.is_dir():
+            for path in sorted(oracle_dir.glob("*.py")):
+                if path.name == "legacy.py" or path.name.startswith("_"):
+                    continue
+                print(f"  {root.name}: oracle {path.stem} --self-test", flush=True)
+                try:
+                    run([sys.executable, str(path), "--self-test"], LIBRARY)
+                except RuntimeError as problem:
+                    errors.append(f"[oracle-self-test] {root.name}/{path.stem}: {problem}")
+        print(f"  {root.name}: oracle.py", flush=True)
+        errors += oracle.check([root])
+        if manifest.get("draw"):
+            print(f"  {root.name}: images.py", flush=True)
+            errors += images.check_package(root)
+        if (oracle_dir / "legacy.py").is_file():
+            legacy_tool = LIBRARY / "tools" / "legacy.py"
+            if legacy_tool.is_file():
+                print(f"  {root.name}: legacy.py", flush=True)
+                try:
+                    run([sys.executable, str(legacy_tool), root.name], LIBRARY)
+                except RuntimeError as problem:
+                    errors.append(f"[legacy] {root.name}: {problem}")
+    return errors
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
@@ -821,8 +852,7 @@ def main():
                 errors.append(f"[tools] {problem}")
         errors += full(packages, args.part)
         if args.part in (None, "rest"):
-            print("  oracle", flush=True)
-            errors += oracle.check(packages)
+            errors += run_rest_checks(packages)
     for error in errors:
         print(error)
     print("ĐẠT" if not errors else f"HỎNG: {len(errors)} lỗi")
