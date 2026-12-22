@@ -131,6 +131,8 @@ jobs:
   tools:
     needs: fast
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -141,7 +143,15 @@ jobs:
           packages: *packages
       - name: Cài pdftoppm cho phép so ảnh
         run: sudo apt-get install -y --no-install-recommends poppler-utils
-      - run: python "$LIBRARY/tools/check.py" tools
+      - name: Chạy test công cụ
+        run: |
+          set -o pipefail
+          python "$LIBRARY/tools/check.py" tools 2>&1 | tee "$RUNNER_TEMP/tools.txt"
+      - name: Báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh tools "$RUNNER_TEMP/tools.txt" "${{ job.status }}"
 
   perf:
     # G4: so với commit gốc của pull request, hoặc với commit trước khi push.
