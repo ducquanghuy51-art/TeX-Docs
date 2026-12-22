@@ -10,7 +10,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | Thẻ | Phụ thuộc | Mức | Trạng thái | Nhánh | Sha xong | Ghi chú |
 | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
 | R0-01 | — |  | xong | style/p0-freeze | ed38136 | Tag `compute-ref-2026-12-22` đã push |
-| R0-02 | R0-01 |  | đang làm | rebuild | | Chờ CI `fast` và `tools` cho `b425f89` |
+| R0-02 | R0-01 |  | xong | rebuild | 6476256 | CI xanh toàn bộ (#77) |
 | R0-03 | R0-02 |  | xong | rebuild | 890654c | Đánh dấu plan-006, 008, 009 thay bởi plan-010 |
 | R0-04 | — |  | xong | rebuild | | Đã xóa 17 thư mục cũ ở `D:/w/` và 4 nhánh `lib/*` |
 | R1-01 | R0-02 |  | chưa làm | | |  |
