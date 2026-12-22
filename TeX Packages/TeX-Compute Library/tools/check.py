@@ -795,7 +795,7 @@ def run_rest_checks(packages):
                     errors.append(f"[oracle-self-test] {root.name}/{path.stem}: {problem}")
         print(f"  {root.name}: oracle.py", flush=True)
         errors += oracle.check([root])
-        if manifest.get("draw"):
+        if manifest.get("draw") and (root / "bench" / "figures.tex").is_file():
             print(f"  {root.name}: images.py", flush=True)
             errors += images.check_package(root)
         if (oracle_dir / "legacy.py").is_file():

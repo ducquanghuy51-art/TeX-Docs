@@ -61,9 +61,19 @@ def render_entry_dtx(root, manifest, keys):
     has_common = (root / "src" / f"{name}-common.dtx").is_file()
     is_core = name == "tccore"
 
-    doc_inputs = [f"{name}.dtx", f"{name}-msg.dtx"]
+    doc_inputs = [f"{name}.dtx"]
+    if (root / "src" / f"{name}-msg.dtx").is_file() or not is_core:
+        doc_inputs.append(f"{name}-msg.dtx")
     if is_core:
         doc_inputs.append(f"{name}-keys.dtx")
+        for mod in manifest.get("modules", []):
+            if mod in ("msg", "keys"):
+                continue
+            if (root / "src" / f"{name}-{mod}.dtx").is_file():
+                doc_inputs.append(f"{name}-{mod}.dtx")
+        for theme in manifest.get("themes", []):
+            if (root / "src" / f"tctheme-{theme}.dtx").is_file():
+                doc_inputs.append(f"tctheme-{theme}.dtx")
     if has_common:
         doc_inputs.append(f"{name}-common.dtx")
     for spec in objects.values():
@@ -130,7 +140,7 @@ def render_entry_dtx(root, manifest, keys):
     used_keys.update(["id", "theme", "style", "limit", *COMMON_KEYS])
     lines += [
         r"% \section{Keys}",
-        r"% \begin{tabular}{llll}",
+        r"% \begin{tabular}{lllp{4.5cm}}",
         r"% Key & Type & Default & Meaning \\",
     ]
     for key in sorted(used_keys):
@@ -186,25 +196,38 @@ def render_entry_dtx(root, manifest, keys):
         "%<*package>",
         f"%<@@={name}>",
         r"\NeedsTeXFormat{LaTeX2e}",
-        rf"\ProvidesExplPackage{{{name}}}{{@DATE@}}{{@VERSION@}}{{{meaning}}}",
+        rf"\ProvidesExplPackage{{{name}}}{{@DATE@}}{{@VERSION@}}",
+        rf"  {{{meaning}}}",
     ]
     if not is_core:
         lines.append(r"\RequirePackage { tccore }")
     lines += [
-        rf"\keys_define:nn {{ {name} }} {{ draw .bool_gset:N = \g_@@_draw_bool }}",
+        rf"\keys_define:nn {{ {name} }}",
+        r"  { draw .bool_gset:N = \g_@@_draw_bool }",
         rf"\ProcessKeyOptions [ {name} ]",
-        rf"\tc_command_prefix:n {{ {prefix} }}",
-        rf"\file_input:n {{ {name}-msg.code.tex }}",
     ]
-    if is_core:
-        lines.append(rf"\file_input:n {{ {name}-keys.code.tex }}")
+    if not is_core:
+        lines.append(rf"\tc_command_prefix:n {{ {prefix} }}")
+        lines.append(rf"\file_input:n {{ {name}-msg.code.tex }}")
+    else:
+        for mod in manifest.get("modules", []):
+            if (root / "src" / f"{name}-{mod}.dtx").is_file():
+                lines.append(rf"\file_input:n {{ {name}-{mod}.code.tex }}")
+        if (root / "src" / f"{name}-setup.dtx").is_file():
+            lines.append(rf"\file_input:n {{ {name}-keys.code.tex }}")
+        for theme in manifest.get("themes", []):
+            if (root / "src" / f"tctheme-{theme}.dtx").is_file():
+                lines.append(rf"\file_input:n {{ tctheme-{theme}.code.tex }}")
     if has_common:
         lines.append(rf"\file_input:n {{ {name}-common.code.tex }}")
     for spec in objects.values():
         lines.append(rf"\file_input:n {{ {name}-{spec['module']}.code.tex }}")
     lines.append(rf"\file_input:n {{ {name}-api.code.tex }}")
     if has_draw:
-        lines.append(rf"\bool_if:NT \g_@@_draw_bool {{ \file_input:n {{ {name}-draw.code.tex }} }}")
+        lines += [
+            rf"\bool_if:NT \g_@@_draw_bool",
+            rf"  {{ \file_input:n {{ {name}-draw.code.tex }} }}",
+        ]
     lines += [
         "%</package>",
         r"%    \end{macrocode}",
@@ -360,7 +383,7 @@ def render_keys_dtx(keys):
     return _clean_text("\n".join(lines))
 
 
-def render_draw_dtx(manifest):
+def render_draw_dtx(manifest, root=None):
     """C2.4: drivers/<name>-draw.dtx."""
     name = manifest["name"]
     objects = manifest.get("objects", {})
@@ -376,8 +399,11 @@ def render_draw_dtx(manifest):
         r"%    \begin{macrocode}",
         "%<*code>",
         f"%<@@={name}>",
-        r"\tc_draw_load:",
     ]
+    if name == "tccore" and root is not None and not (root / "src" / "tccore-draw.dtx").is_file():
+        lines.append("% Draw module added in R2-14.")
+    else:
+        lines.append(r"\tc_draw_load:")
     for spec in objects.values():
         if spec.get("draw"):
             lines.append(rf"\file_input:n {{ {name}-draw-{spec['module']}.code.tex }}")
@@ -482,6 +508,9 @@ def render_contract_tests(manifest, keys):
         ]
         out["testfiles/contract-load-02.lvt"] = _clean_text("\n".join(lines))
 
+    if name == "tccore" and not objects:
+        return out
+
     # contract-keys-01.lvt
     lines = _contract_header(name, note="T3: keys; messages raised here: unknown-key, bad-input, missing-key")
     lines.append(rf"\{prefix}Setup{{ locale = en, on-error = warning }}")
@@ -579,19 +608,21 @@ def generate_files(root, manifest, keys):
     files = {
         f"src/{name}.dtx": render_entry_dtx(root, manifest, keys),
         f"src/{name}-api.dtx": render_api_dtx(manifest),
-        f"src/{name}-msg.dtx": render_msg_dtx(manifest),
         "bench/load.tex": _clean_text(
             TEX_HEADER + rf"\documentclass{{article}}\usepackage{{{name}}}\begin{{document}}x\end{{document}}"
         ),
     }
+    if name != "tccore":
+        files[f"src/{name}-msg.dtx"] = render_msg_dtx(manifest)
     if name == "tccore":
         files["src/tccore-keys.dtx"] = render_keys_dtx(keys)
     if has_draw:
-        files[f"drivers/{name}-draw.dtx"] = render_draw_dtx(manifest)
+        files[f"drivers/{name}-draw.dtx"] = render_draw_dtx(manifest, root)
         files["bench/load-draw.tex"] = _clean_text(
             TEX_HEADER + rf"\documentclass{{article}}\usepackage[draw]{{{name}}}\begin{{document}}x\end{{document}}"
         )
-        files["bench/figures.tex"] = render_figures_tex(root, manifest, keys)
+        if manifest.get("objects"):
+            files["bench/figures.tex"] = render_figures_tex(root, manifest, keys)
     files.update(render_contract_tests(manifest, keys))
     return files
 
