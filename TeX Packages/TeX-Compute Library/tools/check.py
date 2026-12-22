@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Một lệnh kiểm tra cho TeX-Compute Library (plan-003, mục 10).
+"""Một lệnh kiểm tra cho TeX-Compute Library (Phụ lục C3).
 
-    python tools/check.py            # đầy đủ (gồm tầng nhanh)
-    python tools/check.py fast       # cấu trúc, tên, quy tắc mã, khóa, độ phủ
-    python tools/check.py perf       # so bench với bench/baseline.json
-    python tools/check.py --generate # sinh lại test hợp đồng từ tools/templates/
+    python tools/check.py fast | full | perf | tools | list | matrix
+        [--package P] [--part E] [--ref R] [--base B]
 """
 import argparse
 import json
@@ -12,47 +10,70 @@ import re
 import subprocess
 import sys
 import tempfile
-import tomllib
 from pathlib import Path
 
 import images
 import oracle
-from texrun import LIBRARY, TEMPLATES, compile_tex, discover, run, tex_env
+import tcgen
+from texrun import LIBRARY, TEMPLATES, compile_tex, discover, load_keys, load_package, run, tex_env
 
-PACKAGE_REQUIRED = {"package.toml", "build.lua", "README.md", "CHANGELOG.md", "src", "testfiles", "bench"}
-PACKAGE_ALLOWED = PACKAGE_REQUIRED | {"drivers", "build"}
-MODULE_NAME = re.compile(r"^(msg|parse|store|solve-[a-z0-9]+(-[a-z0-9]+)*|access|export)$")
-CORE_MODULES = {"bigint", "rat", "surd", "number", "parse", "store", "setup", "command", "msg", "theme", "lua", "expr", "eval"}
-DRIVER_NAME = re.compile(r"^draw(-[a-z0-9]+)*$")
-BANNED_NAME = re.compile(r"(^|-)(batch|phase|m\d+|v\d+|extra|misc)($|-|\d)")
-KEY_TYPES = {"int", "number", "rational", "rat", "real", "point", "list", "id", "ref", "macro", "choice", "bool", "text", "expr", "keyval", "map<text>"}
+ENGINES = ("pdftex", "xetex", "luatex")
+PARTS = (*ENGINES, "rest")
+MAINLINE = "rebuild"
+
+KEY_TYPES = {
+    "int", "rat", "real", "bool", "choice", "id", "ref", "macro", "expr", "text", "point",
+    "list<int>", "list<rat>", "list<real>", "list<text>", "list<point>", "list<expr>",
+    "map<int>", "map<rat>", "map<real>", "map<text>",
+}
 KEBAB = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
-GROUPS = {f"N{i}" for i in range(1, 9)}
-MAX_FILE_LINES, MAX_FUNCTION_LINES = 600, 60
+BANNED_NAME = re.compile(r"(^|-)(batch|phase|m1|v2|new|old|extra|misc|tmp)($|-)")
+FORBIDDEN_EXT = (".sty", ".code.tex", ".ins", ".pdf", ".zip")
+MAX_FILE_LINES, MAX_FUNCTION_LINES, MAX_LINE_LEN = 600, 60, 80
+COMMON_KEYS = {"id", "from", "into", "decimals", "form", "locale", "on-error", "preset", "theme", "style", "method", "limit"}
+CORE_ROLES = {
+    "axis", "grid", "point", "line", "segment", "vector", "curve", "region", "label",
+    "node", "edge", "bar", "tree.node", "tree.edge", "text", "frame", "highlight", "accent",
+}
 
 FORBIDDEN_PRIMITIVES = re.compile(
-    r"\\(def|edef|gdef|xdef|newcommand|renewcommand|providecommand|makeatletter|"
-    r"NewDocumentCommand|NewExpandableDocumentCommand)(?![A-Za-z_:])"
+    r"\\(def|edef|gdef|xdef|newcommand|renewcommand|providecommand|makeatletter)(?![A-Za-z_:])"
 )
 DOCUMENT_COMMAND = re.compile(r"\\New(Expandable)?DocumentCommand(?![A-Za-z_:])")
-PRESENTATION = re.compile(
-    r"\\(draw|node|fill|path|textbf|textit|color|textcolor|definecolor|usetikzlibrary)(?![A-Za-z_:])"
-    r"|\{\s*(tikz|xcolor|color|booktabs)\s*\}"
-)
-HARDCODED_STYLE = re.compile(
-    r"(?<![A-Za-z])(red|blue|green|black|gray|orange|cyan|magenta|yellow)(?![A-Za-z])"
-    r"|(?<![A-Za-z_])tc[A-Z][a-z]+(?![A-Za-z_])|radius\s*=\s*[\d.]+|[\d.](pt|cm|mm)(?![A-Za-z_])"
-    r"|line\s*width\s*=\s*[\d.]+|\\(bfseries|itshape|sffamily|small|footnotesize|large)(?![A-Za-z_:])"
-)
+TIKZ_IN_DRIVER = re.compile(r"\\(draw|path|node|fill)(?![A-Za-z_:])|tikzpicture")
+COLORS = re.compile(r"(?<![A-Za-z_])(red|blue|green|black|white|gray|orange|cyan|magenta|yellow|purple|brown)(?![A-Za-z_])")
+UNITS = re.compile(r"\d(?:\.\d+)?(?:pt|cm|mm|em|ex)(?![A-Za-z_])")
+PRESENTATION_IN_SRC = re.compile(r"\\(draw|path|node|fill|color|textcolor|definecolor|textbf|textit|usetikzlibrary)(?![A-Za-z_:])|tikzpicture")
+CUSTOM_MATH = re.compile(r"\\cs_new[a-z_]*:Npn\s+\\[a-z_]*(bigint|gcd|round|rat_)[a-z_:]*")
+VAR_DECL = re.compile(r"\\[a-z]+_new:N\s+(\\[lcg]_[A-Za-z0-9_@]+)")
+WARNING = re.compile(r"^(LaTeX.*Warning|Package \S+ Warning|Class \S+ Warning|Overfull|Underfull|pdfTeX warning).*", re.M)
+
+PKG_ALLOWED_TOP = {
+    "package.toml", "build.lua", "README.md", "CHANGELOG.md", "catalog.md",
+    "src", "drivers", "oracle", "testfiles", "bench", "build",
+}
+CORE_ALLOWED_TOP = PKG_ALLOWED_TOP
 
 
-def macrocode(path, guards=("code", "package")):
-    """Các dòng mã (số dòng, nội dung) trong macrocode, bỏ chú thích và guard."""
+class Report:
+    def __init__(self):
+        self.errors = []
+        self.reminders = []
+
+    def add(self, rule, where, message):
+        self.errors.append(f"[{rule}] {where}: {message}")
+
+    def remind(self, rule, where, message):
+        self.reminders.append(f"[{rule}] {where}: {message}")
+
+
+def macrocode(path):
+    """Các dòng (số dòng, nội dung) trong macrocode, bỏ chú thích."""
     inside = False
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if re.match(r"^%    \\begin\{macrocode\}", line):
+        if re.match(r"^%\s*\\begin\{macrocode\}", line):
             inside = True
-        elif re.match(r"^%    \\end\{macrocode\}", line):
+        elif re.match(r"^%\s*\\end\{macrocode\}", line):
             inside = False
         elif inside and not line.startswith("%"):
             code = re.sub(r"(?<!\\)%.*", "", line)
@@ -60,252 +81,610 @@ def macrocode(path, guards=("code", "package")):
                 yield number, code
 
 
-class Report:
-    def __init__(self):
-        self.errors = []
-
-    def add(self, rule, where, message):
-        self.errors.append(f"[{rule}] {where}: {message}")
-
-
-def check_keys(report, keys, source):
-    if "keys" in keys and isinstance(keys["keys"], dict) and "type" not in keys["keys"]:
-        keys = keys["keys"]
-    for name, spec in keys.items():
-        if not KEBAB.match(name):
-            report.add("K7", source, f"khóa `{name}` không phải kebab-case")
-        if spec.get("type") not in KEY_TYPES:
-            report.add("K3", source, f"khóa `{name}` có kiểu không hợp lệ: {spec.get('type')!r}")
-        if not spec.get("meaning"):
-            report.add("K6", source, f"khóa `{name}` thiếu `meaning`")
+def is_generated(path):
+    try:
+        first = path.read_text(encoding="utf-8").splitlines()[0]
+        return first.startswith(("% Generated by tools/tcgen.py", "# Generated by tools/tcgen.py"))
+    except (IndexError, OSError):
+        return False
 
 
-def check_structure(report, root, manifest):
-    where = root.name
-    entries = {p.name for p in root.iterdir()}
-    for name in sorted(PACKAGE_REQUIRED - entries):
-        report.add("2", where, f"thiếu `{name}`")
-    for name in sorted(entries - PACKAGE_ALLOWED):
-        report.add("2", where, f"`{name}` nằm ngoài cấu trúc gói")
-    for folder, patterns in (("src", [".dtx"]), ("drivers", [".dtx"]),
-                             ("testfiles", [".lvt", ".tlg"]), ("bench", [".tex"])):
-        for path in sorted((root / folder).glob("*")):
-            if path.suffix not in patterns:
-                report.add("S1" if folder in ("src", "drivers") else "2", where,
-                           f"`{folder}/{path.name}` sai loại tệp")
-    for field in ("name", "prefixes", "modules"):
-        if field not in manifest:
-            report.add("2", where, f"package.toml thiếu `{field}`")
+def _strip_bang(k):
+    return k[:-1] if k.endswith("!") else k
 
 
-def check_modules(report, root, manifest):
-    where, name = root.name, manifest.get("name", "")
-    modules, drivers = manifest.get("modules", {}), manifest.get("drivers", {})
-    is_core = name == "tccore"
-    for module in modules:
-        if BANNED_NAME.search(module):
-            report.add("S5", where, f"tên module theo đợt phát triển: `{module}`")
-        if not (module in CORE_MODULES if is_core else MODULE_NAME.match(module)):
-            report.add("S4", where, f"tên module không đúng chuẩn: `{module}`")
-    for driver in drivers:
-        if not DRIVER_NAME.match(driver):
-            report.add("S4", where, f"driver chỉ được là draw: `{driver}`")
-    declared = {**modules, **drivers}
-    for module, deps in declared.items():
-        for dep in deps:
-            # tệp driver được dựa vào tệp driver khác
-            if dep not in modules and not (module in drivers and dep in drivers):
-                report.add("2", where, f"`{module}` phụ thuộc module không tồn tại `{dep}`")
+def _dtx_files(root, subdir):
+    folder = root / subdir
+    return sorted(folder.glob("*.dtx")) if folder.is_dir() else []
 
-    def cyclic(module, seen):
-        return module in seen or any(cyclic(d, seen | {module}) for d in modules.get(module, []))
 
-    for module in modules:
-        if cyclic(module, set()):
-            report.add("2", where, f"phụ thuộc vòng qua `{module}`")
-    for folder, expected in (("src", modules), ("drivers", drivers)):
-        found = {p.stem for p in (root / folder).glob("*.dtx")}
-        wanted = {f"{name}-{m}" for m in expected}
-        if folder == "src":
-            wanted |= {name} | {f"tctheme-{t}" for t in manifest.get("themes", [])}
-        for stem in sorted(found - wanted):
-            report.add("2", where, f"`{folder}/{stem}.dtx` không khai báo trong package.toml")
-        for stem in sorted(wanted - found):
-            report.add("2", where, f"thiếu `{folder}/{stem}.dtx`")
-    for module, deps in declared.items():
-        folder = "src" if module in modules else "drivers"
-        path = root / folder / f"{name}-{module}.dtx"
-        if not path.exists():
+def _test_text(root):
+    folder = root / "testfiles"
+    if not folder.is_dir():
+        return ""
+    return "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in sorted(folder.glob("*.lvt")))
+
+
+def _package_commands(manifest):
+    prefix = manifest.get("prefix", "")
+    cmds = []
+    for obj, spec in manifest.get("objects", {}).items():
+        cmds.append(f"{prefix}Define{obj}")
+        if "solve" in spec:
+            cmds.append(f"{prefix}Solve{obj}")
+        if "draw" in spec:
+            cmds.append(f"{prefix}Draw{obj}")
+    return cmds
+
+
+def _is_v2_manifest(manifest):
+    return "prefix" in manifest and isinstance(manifest.get("objects"), dict)
+
+
+def _check_not_implemented(report, root, path, text):
+    if "not-implemented" in text and not (root / "catalog.md").exists():
+        report.add("T2", f"{root.name}/{path.relative_to(root).as_posix()}", "còn `not-implemented` sau khi xóa catalog.md")
+
+
+# ---------------------------------------------------------------------------
+# Luật cấu trúc tệp (S1–S7)
+# ---------------------------------------------------------------------------
+
+def rule_S1(report, root, manifest, keys):
+    allowed = CORE_ALLOWED_TOP if root.name == "core" else PKG_ALLOWED_TOP
+    for entry in sorted(root.iterdir()):
+        if entry.name not in allowed:
+            report.add("S1", root.name, f"mục không nằm trong bố cục chuẩn: `{entry.name}`")
+
+
+def rule_S2(report, root, manifest, keys):
+    if not _is_v2_manifest(manifest):
+        return
+    for rel, expected in tcgen.generate_files(root, manifest, keys).items():
+        path = root / rel
+        if not path.is_file() or path.read_text(encoding="utf-8").replace("\r\n", "\n") != expected:
+            report.add("S2", f"{root.name}/{rel}", "tệp sinh lệch; chạy tools/tcgen.py")
+
+
+def rule_S3(report, root, manifest, keys):
+    done = subprocess.run(["git", "ls-files", "--", "."], cwd=root, capture_output=True, text=True)
+    if done.returncode != 0:
+        return
+    for line in done.stdout.splitlines():
+        if line.endswith(FORBIDDEN_EXT):
+            report.add("S3", f"{root.name}/{line}", "tệp sinh/nhị phân đang được Git theo dõi")
+
+
+def rule_S4(report, root, manifest, keys):
+    for obj, spec in manifest.get("objects", {}).items():
+        mod = spec.get("module", "")
+        if not KEBAB.match(mod):
+            report.add("S4", root.name, f"module `{mod}` của `{obj}` không phải kebab-case thường")
+
+
+def rule_S5(report, root, manifest, keys):
+    for sub in ("src", "drivers", "oracle", "testfiles", "bench"):
+        folder = root / sub
+        if not folder.is_dir():
+            continue
+        for entry in sorted(folder.iterdir()):
+            stem = entry.stem
+            if BANNED_NAME.search(stem):
+                report.add("S5", f"{root.name}/{sub}/{entry.name}", "tên tệp chứa từ đợt bị cấm")
+
+
+def rule_S6(report, root, manifest, keys):
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            if is_generated(path):
+                continue
+            code_lines = list(macrocode(path))
+            if len(code_lines) > MAX_FILE_LINES:
+                report.add("S6", f"{root.name}/{sub}/{path.name}", f"{len(code_lines)} dòng mã > {MAX_FILE_LINES}")
+            # Đếm độ dài hàm từ \cs_new... đến } đóng cùng cấp
+            depth = 0
+            start = None
+            for number, code in code_lines:
+                if start is None and re.search(r"\\cs_new[a-z_]*:Npn", code):
+                    start = number
+                    depth = code.count("{") - code.count("}")
+                    continue
+                if start is not None:
+                    depth += code.count("{") - code.count("}")
+                    if depth <= 0:
+                        if number - start + 1 > MAX_FUNCTION_LINES:
+                            report.add("S6", f"{root.name}/{sub}/{path.name}:{start}", f"hàm dài {number - start + 1} dòng > {MAX_FUNCTION_LINES}")
+                        start = None
+
+
+def rule_S7(report, root, manifest, keys):
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            if is_generated(path):
+                continue
+            for number, code in macrocode(path):
+                if len(code) > MAX_LINE_LEN:
+                    report.add("S7", f"{root.name}/{sub}/{path.name}:{number}", f"dòng dài {len(code)} > {MAX_LINE_LEN}")
+
+
+# ---------------------------------------------------------------------------
+# Luật kiến trúc (A1–A5)
+# ---------------------------------------------------------------------------
+
+def rule_A1(report, root, manifest, keys):
+    cmds = _package_commands(manifest)
+    if not cmds:
+        return
+    pattern = re.compile(r"\\(" + "|".join(re.escape(c) for c in cmds) + r")(?![A-Za-z])")
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            if is_generated(path):
+                continue
+            for number, code in macrocode(path):
+                if m := pattern.search(code):
+                    report.add("A1", f"{root.name}/{sub}/{path.name}:{number}", f"T2 gọi lệnh người dùng `{m.group(0)}`")
+
+
+def rule_A2(report, root, manifest, keys):
+    if manifest.get("name") == "tccore":
+        return
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            for number, code in macrocode(path):
+                for pkg in re.findall(r"\\RequirePackage(?:\[[^\]]*\])?\{([^}]+)\}", code):
+                    for item in pkg.split(","):
+                        if item.strip() != "tccore":
+                            report.add("A2", f"{root.name}/{sub}/{path.name}:{number}", f"chỉ được nạp `tccore`, thấy `{item.strip()}`")
+
+
+def rule_A3(report, root, manifest, keys):
+    name = manifest.get("name", "")
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            for number, code in macrocode(path):
+                for other in re.findall(r"\\__([a-z]+)_", code):
+                    if other != name:
+                        report.add("A3", f"{root.name}/{sub}/{path.name}:{number}", f"gọi hàm riêng của `{other}`")
+
+
+def rule_A4(report, root, manifest, keys):
+    name = manifest.get("name", "")
+    if not name or not _is_v2_manifest(manifest):
+        return
+    call_re = re.compile(rf"\\{re.escape(name)}_([a-z0-9-]+)_[a-z_]+:")
+    for obj, spec in manifest.get("objects", {}).items():
+        mod = spec.get("module", "")
+        allowed = {mod, "common", "msg", *spec.get("uses", [])}
+        path = root / "src" / f"{name}-{mod}.dtx"
+        if not path.is_file():
             continue
         for number, code in macrocode(path):
-            for used in re.findall(rf"\\file_input:n\s*\{{\s*{name}-([a-z0-9-]+)\.code\.tex", code):
-                if used not in deps:
-                    report.add("2", f"{where}/{path.name}:{number}", f"nạp `{used}` mà không khai báo")
+            for target in call_re.findall(code):
+                if target not in allowed:
+                    report.add("A4", f"{root.name}/src/{path.name}:{number}", f"gọi module `{target}` không có trong `uses`")
 
 
-def check_code(report, root, manifest):
+def rule_A5(report, root, manifest, keys):
     name = manifest.get("name", "")
-    short = "tc" if name == "tccore" else name
-    limits = manifest.get("exceptions", {})
-    commands = manifest.get("commands", {})
-    user_command = None
-    if commands:
-        user_command = re.compile(r"\\(" + "|".join(map(re.escape, commands)) + r")(?![A-Za-z_:])")
-    for path in sorted([*(root / "src").glob("*.dtx"), *(root / "drivers").glob("*.dtx")]):
-        lines = list(macrocode(path))
-        is_driver = path.parent.name == "drivers"
-        where = f"{root.name}/{path.parent.name}/{path.name}"
-        if len(lines) > MAX_FILE_LINES and path.name not in limits:
-            report.add("S6", where, f"{len(lines)} dòng mã, tối đa {MAX_FILE_LINES}")
-        start, function = None, ""
-        for number, code in lines:
-            here = f"{where}:{number}"
-            match = re.match(r"\\cs_(?:new|set|gset)\w*:[A-Za-z]+\s+(\\[A-Za-z_:]+)", code)
-            if match:
-                start, function = number, match.group(1)
-            # Hàm kết thúc ở dấu } đóng thân, thụt đúng hai khoảng trắng.
-            if start and re.match(r"^  \}\s*$", code):
-                if number - start + 1 > MAX_FUNCTION_LINES and function not in limits:
-                    report.add("S6", here, f"hàm `{function}` dài hơn {MAX_FUNCTION_LINES} dòng")
-                start = None
-            # Chỉ module sinh lệnh của lõi được định nghĩa lệnh tài liệu (6.7).
-            allowed = path.name == "tccore-command.dtx"
-            searched = DOCUMENT_COMMAND.sub("", code) if allowed else code
-            if found := FORBIDDEN_PRIMITIVES.search(searched):
-                report.add("L1", here, f"dùng `{found.group(0)}`")
-            for owner in re.findall(r"\\(?:[lgc]_)?__([a-z]+)_", code):
-                if owner != short:
-                    report.add("A5", here, f"gọi tên nội bộ `__{owner}_` của mô-đun khác")
-            for used in re.findall(r"\\(?:RequirePackage|usepackage)\s*(?:\[[^]]*\])?\{([^}]*)\}", code):
-                for package in used.split(","):
-                    if package.strip().startswith("fast") and package.strip() != name:
-                        report.add("L7", here, f"nạp gói tính toán khác `{package.strip()}`")
-            if not is_driver and (found := PRESENTATION.search(code)):
-                report.add("L6", here, f"mã trình bày trong src/: `{found.group(0)}`")
-            if is_driver and (found := HARDCODED_STYLE.search(code)):
-                report.add("H1", here, f"viết cứng hình thức: `{found.group(0)}`")
-            theme_file = path.name.startswith("tctheme-")  # viết bằng API công khai (7.5)
-            if user_command and not theme_file and (found := user_command.search(code)):
-                report.add("A4", here, f"gọi lệnh người dùng `{found.group(0)}`")
+    if not _is_v2_manifest(manifest):
+        return
+    for obj, spec in manifest.get("objects", {}).items():
+        mod = spec.get("module", "")
+        src = root / "src" / f"{name}-{mod}.dtx"
+        if src.is_file():
+            text = src.read_text(encoding="utf-8")
+            if f"\\{name}_{mod}_define:" not in text:
+                report.add("A5", f"{root.name}/src/{src.name}", f"thiếu hàm `\\{name}_{mod}_define:`")
+            if "solve" in spec and f"\\{name}_{mod}_solve:" not in text:
+                report.add("A5", f"{root.name}/src/{src.name}", f"thiếu hàm `\\{name}_{mod}_solve:`")
+        if spec.get("draw"):
+            drv = root / "drivers" / f"{name}-draw-{mod}.dtx"
+            if drv.is_file() and f"\\{name}_{mod}_draw:" not in drv.read_text(encoding="utf-8"):
+                report.add("A5", f"{root.name}/drivers/{drv.name}", f"thiếu hàm `\\{name}_{mod}_draw:`")
 
 
-def check_registry(report, root, manifest, shared_keys):
-    where = f"{root.name}/package.toml"
-    own = manifest.get("keys", {})
-    check_keys(report, own, where)
-    for key, spec in own.items():
-        base = shared_keys.get(key)
-        if base and (spec.get("type"), spec.get("meaning")) != (base.get("type"), base.get("meaning")):
-            report.add("K6", where, f"khóa `{key}` khác nghĩa hoặc kiểu so với keys.toml")
-    commands = manifest.get("commands", {})
-    prefixes = manifest.get("prefixes", [])
-    for command, spec in commands.items():
-        if not any(command.startswith(p) for p in prefixes):
-            report.add("6.5", where, f"`{command}` sai tiền tố")
-        for field, allowed in (("group", GROUPS), ("level", {"basic", "advanced"}),
-                               ("status", {"experimental", "stable", "deprecated"})):
-            if spec.get(field) not in allowed:
-                report.add("6.7", where, f"`{command}`: `{field}` không hợp lệ")
-        for key in spec.get("keys", []):
-            if key not in shared_keys and key not in own:
-                report.add("K6", where, f"`{command}` dùng khóa chưa khai báo `{key}`")
-    in_code = set()
-    for path in [*(root / "src").glob("*.dtx"), *(root / "drivers").glob("*.dtx")]:
-        for _number, code in macrocode(path):
-            in_code.update(re.findall(r"\\tc_command_new:nnn\s*\{\s*\\?([A-Za-z]+)", code))
-    for command in sorted(in_code - set(commands)):
-        report.add("6.7", where, f"`{command}` có trong mã nhưng không có trong sổ")
-    for command in sorted(set(commands) - in_code):
-        report.add("6.7", where, f"`{command}` có trong sổ nhưng không có trong mã")
+# ---------------------------------------------------------------------------
+# Luật khóa và lệnh (K1–K8)
+# ---------------------------------------------------------------------------
+
+def rule_K1(report, root, manifest, keys):
+    if manifest.get("name") == "tccore":
+        return
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            for number, code in macrocode(path):
+                if DOCUMENT_COMMAND.search(code):
+                    report.add("K1", f"{root.name}/{sub}/{path.name}:{number}", "cấm \\NewDocumentCommand ngoài core")
 
 
-def contract_tests(name):
-    for template in sorted(TEMPLATES.glob("contract-*.lvt")):
-        text = template.read_text(encoding="utf-8").replace("@NAME@", name)
-        yield template.name, text
+def rule_K2(report, root, manifest, keys):
+    report.remind("K2", root.name, "thứ tự khóa do lõi và test contract-order kiểm")
 
 
-def bench_files(name, manifest):
-    """Tệp đo G2 sinh từ mẫu: nạp gói, và nạp cùng các driver."""
-    template = (TEMPLATES / "bench-load.tex").read_text(encoding="utf-8")
-    files = {"load.tex": template.replace("@OPTIONS@", "").replace("@NAME@", name)}
-    drivers = ",".join(d for d in ("draw",) if d in manifest.get("drivers", {}))
-    if drivers:
-        files["load-drivers.tex"] = template.replace("@OPTIONS@", f"[{drivers}]").replace("@NAME@", name)
-    return files
+def rule_K3(report, root, manifest, keys):
+    report.remind("K3", root.name, "kiểu khóa do lõi và test contract-keys kiểm")
 
 
-def check_bench(report, root, manifest):
-    """Công thức đo chung (plan-007, 5.0e): load, load-drivers (G2) và solve (G4)."""
-    where, name = root.name, manifest.get("name", "")
-    for filename, expected in bench_files(name, manifest).items():
-        path = root / "bench" / filename
-        if not path.exists() or path.read_text(encoding="utf-8").replace("\r\n", "\n") != expected:
-            report.add("G2", f"{where}/bench/{filename}", "khác mẫu; chạy check.py --generate")
-    if name != "tccore" and manifest.get("commands"):
-        solve = root / "bench" / "solve.tex"
-        if not solve.exists():
-            report.add("G4", where, "thiếu bench/solve.tex (bài giải cố định của gói)")
-        elif not re.search(rf"\\usepackage(\[[^\]]*\])?\{{{name}\}}", solve.read_text(encoding="utf-8")):
-            report.add("G4", f"{where}/bench/solve.tex", f"không nạp gói `{name}`")
+def rule_K4(report, root, manifest, keys):
+    report.remind("K4", root.name, "khóa lạ/lặp/thiếu do lõi và test contract-keys kiểm")
 
 
-def check_coverage(report, root, manifest):
-    where, name = root.name, manifest.get("name", "")
-    tests = ""
-    for path in sorted((root / "testfiles").glob("*.lvt")):
-        text = path.read_text(encoding="utf-8")
-        tests += text
-        if not text.isascii():
-            report.add("T1", f"{where}/testfiles/{path.name}", "không thuần ASCII")
+def rule_K5(report, root, manifest, keys):
+    for kname, spec in keys.items():
+        if spec.get("type") not in KEY_TYPES:
+            report.add("K5", "keys.toml", f"khóa `{kname}` có kiểu không hợp lệ: {spec.get('type')!r}")
+    for obj, spec in manifest.get("objects", {}).items():
+        used = {_strip_bang(k) for k in spec.get("input", [])}
+        used.update(spec.get("solve", {}).get("keys", []))
+        used.update(spec.get("draw", {}).get("keys", []))
+        for k in sorted(used):
+            if k not in keys:
+                report.add("K5", root.name, f"khóa `{k}` của `{obj}` chưa khai trong keys.toml")
+
+
+def rule_K6(report, root, manifest, keys):
+    for kname, spec in keys.items():
+        if not KEBAB.match(kname):
+            report.add("K6", "keys.toml", f"khóa `{kname}` không phải kebab-case")
+        if not spec.get("meaning"):
+            report.add("K6", "keys.toml", f"khóa `{kname}` thiếu `meaning`")
+        if "example" not in spec:
+            report.add("K6", "keys.toml", f"khóa `{kname}` thiếu `example`")
+
+
+def rule_K7(report, root, manifest, keys):
+    for obj, spec in manifest.get("objects", {}).items():
+        count = 1 + (1 if "solve" in spec else 0) + (1 if "draw" in spec else 0)
+        if count > 3:
+            report.add("K7", root.name, f"đối tượng `{obj}` có {count} lệnh > 3")
+
+
+def rule_K8(report, root, manifest, keys):
+    report.remind("K8", root.name, "thứ tự ưu tiên khóa do lõi kiểm")
+
+
+# ---------------------------------------------------------------------------
+# Luật đối tượng (O1–O8)
+# ---------------------------------------------------------------------------
+
+def rule_O1(report, root, manifest, keys):
+    name = manifest.get("name", "")
+    if not _is_v2_manifest(manifest):
+        return
+    for obj, spec in manifest.get("objects", {}).items():
+        mod = spec.get("module", "")
+        if not (root / "src" / f"{name}-{mod}.dtx").is_file():
+            report.add("O1", root.name, f"thiếu src/{name}-{mod}.dtx cho `{obj}`")
+        if not (root / "oracle" / f"{mod}.py").is_file():
+            report.add("O1", root.name, f"thiếu oracle/{mod}.py cho `{obj}`")
+        if not list((root / "testfiles").glob(f"{mod}-*.lvt")):
+            report.add("O1", root.name, f"thiếu testfiles/{mod}-NN.lvt cho `{obj}`")
+        if spec.get("draw"):
+            if not (root / "drivers" / f"{name}-draw-{mod}.dtx").is_file():
+                report.add("O1", root.name, f"thiếu drivers/{name}-draw-{mod}.dtx cho `{obj}`")
+            if not list((root / "testfiles").glob(f"{mod}-draw-*.lvt")):
+                report.add("O1", root.name, f"thiếu testfiles/{mod}-draw-NN.lvt cho `{obj}`")
+
+
+def rule_O2(report, root, manifest, keys):
+    name = manifest.get("name", "")
+    for obj, spec in manifest.get("objects", {}).items():
+        mod = spec.get("module", "")
+        inputs = {_strip_bang(k) for k in spec.get("input", [])}
+        fields = set(spec.get("solve", {}).get("fields", {}).keys())
+        reads = set(spec.get("draw", {}).get("reads", []))
+        src = root / "src" / f"{name}-{mod}.dtx"
+        if src.is_file():
+            for number, code in macrocode(src):
+                for f in re.findall(r"\\tc_object_put:[a-zA-Z]+\s*\{\s*([a-z0-9-]+)\s*\}", code):
+                    if f not in inputs and f not in fields:
+                        report.add("O2", f"{root.name}/src/{src.name}:{number}", f"ghi trường chưa khai `{f}`")
+        drv = root / "drivers" / f"{name}-draw-{mod}.dtx"
+        if drv.is_file():
+            for number, code in macrocode(drv):
+                for f in re.findall(r"\\tc_object_get:[a-zA-Z]+\s*\{\s*([a-z0-9-]+)\s*\}", code):
+                    if f not in inputs and f not in reads:
+                        report.add("O2", f"{root.name}/drivers/{drv.name}:{number}", f"đọc trường chưa khai `{f}`")
+
+
+def rule_O3(report, root, manifest, keys):
+    for path in _dtx_files(root, "drivers"):
+        for number, code in macrocode(path):
+            if "\\tc_object_put" in code:
+                report.add("O3", f"{root.name}/drivers/{path.name}:{number}", "driver không được ghi kho (\\tc_object_put)")
+            if re.search(r"_[a-z0-9-]+_solve:", code):
+                report.add("O3", f"{root.name}/drivers/{path.name}:{number}", "driver không được gọi hàm solve")
+
+
+def rule_O4(report, root, manifest, keys):
+    tests = _test_text(root)
+    for obj, spec in manifest.get("objects", {}).items():
+        for f in spec.get("solve", {}).get("fields", {}):
+            if f not in tests:
+                report.add("O4", root.name, f"trường `{f}` của `{obj}` chưa có trong test")
+
+
+def rule_O5(report, root, manifest, keys):
+    tests = _test_text(root)
+    for obj, spec in manifest.get("objects", {}).items():
+        for lk in spec.get("limits", {}):
+            if lk not in tests:
+                report.add("O5", root.name, f"giới hạn `{lk}` của `{obj}` chưa có trong test")
+
+
+def rule_O6(report, root, manifest, keys):
+    if manifest.get("name") == "tccore":
+        return
+    for path in _dtx_files(root, "src"):
+        for number, code in macrocode(path):
+            if "\\tc_store_set" in code:
+                report.add("O6", f"{root.name}/src/{path.name}:{number}", "cấm gọi \\tc_store_set trực tiếp")
+
+
+def rule_O7(report, root, manifest, keys):
+    report.remind("O7", root.name, "giao dịch nguyên tử do test contract-atomic kiểm")
+
+
+def rule_O8(report, root, manifest, keys):
+    report.remind("O8", root.name, "trạng thái đối tượng do lõi kiểm")
+
+
+# ---------------------------------------------------------------------------
+# Luật tính toán & hiệu năng (E1–E4, P1–P9)
+# ---------------------------------------------------------------------------
+
+def rule_E1(report, root, manifest, keys):
+    if manifest.get("name") == "tccore":
+        return
+    for path in _dtx_files(root, "src"):
+        for number, code in macrocode(path):
+            if m := CUSTOM_MATH.search(code):
+                report.add("E1", f"{root.name}/src/{path.name}:{number}", f"cấm tự định nghĩa hàm số học `{m.group(1)}`")
+
+
+def rule_E2(report, root, manifest, keys):
+    if manifest.get("name") == "tccore":
+        return
+    name = manifest.get("name", "")
+    for obj, spec in manifest.get("objects", {}).items():
+        fields = spec.get("solve", {}).get("fields", {})
+        has_real = any(t in ("real", "list<real>", "map<real>") for t in fields.values())
+        if has_real:
+            continue
+        path = root / "src" / f"{name}-{spec.get('module', '')}.dtx"
+        if not path.is_file():
+            continue
+        for number, code in macrocode(path):
+            if "\\fp_" in code:
+                report.add("E2", f"{root.name}/src/{path.name}:{number}", f"đối tượng `{obj}` không có trường `real` nhưng dùng `\\fp_`")
+
+
+def rule_E3(report, root, manifest, keys):
+    report.remind("E3", root.name, "giới hạn chính xác người duyệt kiểm")
+
+
+def rule_E4(report, root, manifest, keys):
+    report.remind("E4", root.name, "báo not-exact người duyệt kiểm")
+
+
+def rule_P2(report, root, manifest, keys):
+    if manifest.get("name") == "tccore":
+        return
+    for path in _dtx_files(root, "src"):
+        depth = 0
+        for number, code in macrocode(path):
+            if "\\int_step_" in code:
+                depth = code.count("{") - code.count("}")
+                if depth <= 0 and "\\fp_" in code:
+                    report.add("P2", f"{root.name}/src/{path.name}:{number}", "dùng `\\fp_` trong `\\int_step_`")
+                continue
+            if depth > 0:
+                if "\\fp_" in code:
+                    report.add("P2", f"{root.name}/src/{path.name}:{number}", "dùng `\\fp_` trong thân `\\int_step_`")
+                depth += code.count("{") - code.count("}")
+
+
+def _make_reminder(code, text):
+    def fn(report, root, manifest, keys):
+        report.remind(code, root.name, text)
+    fn.__name__ = f"rule_{code}"
+    return fn
+
+
+rule_P1 = _make_reminder("P1", "không tính lặp lại trong vòng lặp (người duyệt)")
+rule_P3 = _make_reminder("P3", "truy cập kho O(1) do lõi bảo đảm")
+rule_P4 = _make_reminder("P4", "nhánh Lua khớp nhánh TeX (test T5)")
+rule_P5 = _make_reminder("P5", "tốc độ nạp kiểm bởi job perf")
+rule_P6 = _make_reminder("P6", "biên dịch lại tối thiểu (người duyệt)")
+rule_P7 = _make_reminder("P7", "đo thời gian trước khi tối ưu")
+rule_P8 = _make_reminder("P8", "giới hạn vòng lặp (người duyệt)")
+rule_P9 = _make_reminder("P9", "không cấp phát trong vòng nóng (người duyệt)")
+
+
+# ---------------------------------------------------------------------------
+# Luật vẽ (H1–H7)
+# ---------------------------------------------------------------------------
+
+def rule_H1(report, root, manifest, keys):
+    for path in _dtx_files(root, "drivers"):
+        if is_generated(path):
+            continue
+        for number, code in macrocode(path):
+            if m := TIKZ_IN_DRIVER.search(code):
+                report.add("H1", f"{root.name}/drivers/{path.name}:{number}", f"cấm TikZ trực tiếp `{m.group(0)}`")
+            elif m := COLORS.search(code):
+                report.add("H1", f"{root.name}/drivers/{path.name}:{number}", f"cấm viết cứng màu `{m.group(0)}`")
+            elif m := UNITS.search(code):
+                report.add("H1", f"{root.name}/drivers/{path.name}:{number}", f"cấm viết cứng đơn vị `{m.group(0)}`")
+
+
+def rule_H2(report, root, manifest, keys):
+    allowed = CORE_ROLES | set(manifest.get("roles", {}).keys())
+    for path in _dtx_files(root, "drivers"):
+        if is_generated(path):
+            continue
+        for number, code in macrocode(path):
+            for role in re.findall(r"\\tc_draw_[a-z_]+:[a-zA-Z]+\s*\{\s*([a-z][a-z0-9.-]*)\s*\}", code):
+                if role not in allowed:
+                    report.add("H2", f"{root.name}/drivers/{path.name}:{number}", f"vai trò `{role}` chưa khai báo")
+
+
+rule_H3 = _make_reminder("H3", "dùng token theme thay vì số cứng")
+rule_H4 = _make_reminder("H4", "chú thích bằng ngôn ngữ locale")
+rule_H5 = _make_reminder("H5", "tách lớp vẽ (tccore-draw)")
+rule_H6 = _make_reminder("H6", "nạp không [draw] không nạp TikZ (contract-load-01)")
+rule_H7 = _make_reminder("H7", "đổi được bằng theme (images.py)")
+
+
+# ---------------------------------------------------------------------------
+# Luật mã nguồn (L1–L8)
+# ---------------------------------------------------------------------------
+
+def rule_L1(report, root, manifest, keys):
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            for number, code in macrocode(path):
+                if m := FORBIDDEN_PRIMITIVES.search(code):
+                    report.add("L1", f"{root.name}/{sub}/{path.name}:{number}", f"cấm lệnh gốc `{m.group(0)}`")
+
+
+def rule_L2(report, root, manifest, keys):
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            if is_generated(path):
+                continue
+            for number, code in macrocode(path):
+                for var in VAR_DECL.findall(code):
+                    if re.search(r"\d", var):
+                        report.add("L2", f"{root.name}/{sub}/{path.name}:{number}", f"tên biến `{var}` không được chứa chữ số")
+
+
+rule_L3 = _make_reminder("L3", "quy ước kiểu biến expl3 (người duyệt)")
+
+
+def rule_L4(report, root, manifest, keys):
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            text = path.read_text(encoding="utf-8")
+            for marker in (r"\begin{documentation}", r"\begin{implementation}", "%<@@="):
+                if marker not in text:
+                    report.add("L4", f"{root.name}/{sub}/{path.name}", f"thiếu `{marker}`")
+            if "%<*code>" not in text and "%<*package>" not in text:
+                report.add("L4", f"{root.name}/{sub}/{path.name}", "thiếu guard `%<*code>` hoặc `%<*package>`")
+
+
+rule_L5 = _make_reminder("L5", "không ghi đè lệnh hệ thống (người duyệt)")
+
+
+def rule_L6(report, root, manifest, keys):
+    for path in _dtx_files(root, "src"):
+        if is_generated(path):
+            continue
+        _check_not_implemented(report, root, path, path.read_text(encoding="utf-8"))
+        for number, code in macrocode(path):
+            if m := PRESENTATION_IN_SRC.search(code):
+                report.add("L6", f"{root.name}/src/{path.name}:{number}", f"cấm trình bày `{m.group(0)}` trong src/")
+
+
+rule_L7 = _make_reminder("L7", "catcode an toàn khi nạp (contract-load-01)")
+
+
+def rule_L8(report, root, manifest, keys):
+    block_re = re.compile(r"\\begin\{function\}.*?\\end\{function\}", re.S)
+    for sub in ("src", "drivers"):
+        for path in _dtx_files(root, sub):
+            if is_generated(path):
+                continue
+            text = path.read_text(encoding="utf-8")
+            for idx, block in enumerate(block_re.findall(text), 1):
+                if "expandable" not in block.lower():
+                    report.add("L8", f"{root.name}/{sub}/{path.name}:function#{idx}", "thiếu ghi chú expandable/Not expandable")
+
+
+# ---------------------------------------------------------------------------
+# Luật kiểm thử & mục tiêu (T1–T11, G1–G7)
+# ---------------------------------------------------------------------------
+
+def rule_T1(report, root, manifest, keys):
+    folder = root / "testfiles"
+    if not folder.is_dir():
+        return
+    for path in sorted(folder.glob("*.lvt")):
         if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*-\d\d\.lvt$", path.name):
-            report.add("T1", f"{where}/testfiles/{path.name}", "tên phải là <module>-NN.lvt")
-        if not path.with_suffix(".tlg").exists():
-            report.add("T1", f"{where}/testfiles/{path.name}", "thiếu .tlg")
-    for filename, expected in contract_tests(name):
-        path = root / "testfiles" / filename
-        if not path.exists() or path.read_text(encoding="utf-8") != expected:
-            report.add("T3", f"{where}/testfiles/{filename}", "khác mẫu; chạy check.py --generate")
-    used = {k for spec in manifest.get("commands", {}).values() for k in spec.get("keys", [])}
-    for key in sorted(used):
-        if not re.search(rf"(?<![A-Za-z_-]){key}\s*[=,}}]", tests):
-            report.add("T2", where, f"khóa `{key}` chưa có test")
-    for command in manifest.get("commands", {}):
-        if not re.search(rf"\\{command}(?![A-Za-z])", tests):
-            report.add("T2", where, f"lệnh `{command}` chưa có test")
-    for path in (root / "src").glob("*.dtx"):
-        for _number, code in macrocode(path):
-            for message in re.findall(r"\\(?:msg_new:nn(?:nn|n)|tc_msg_new:nnnn)\s*\{[^}]*\}\s*\{\s*([a-z-]+)", code):
-                if message not in tests:
-                    report.add("T2", where, f"thông báo `{message}` chưa có test")
+            report.add("T1", f"{root.name}/testfiles/{path.name}", "tên phải là <object>-NN.lvt")
+        if not path.read_text(encoding="utf-8", errors="replace").isascii():
+            report.add("T1", f"{root.name}/testfiles/{path.name}", "tệp test không thuần ASCII")
 
 
-def check_tracked(report, library):
-    done = subprocess.run(["git", "ls-files", "--", "."], cwd=library, capture_output=True, text=True)
-    for line in done.stdout.splitlines():
-        if line.endswith((".sty", ".code.tex", ".ins")):
-            report.add("S2", line, "tệp sinh tự động đang được Git theo dõi")
+def rule_T2(report, root, manifest, keys):
+    tests = _test_text(root)
+    for cmd in _package_commands(manifest):
+        if not re.search(rf"\\{cmd}(?![A-Za-z])", tests):
+            report.add("T2", root.name, f"lệnh `{cmd}` chưa có trong test")
+    for msg in manifest.get("messages", {}):
+        if msg not in tests:
+            report.add("T2", root.name, f"thông báo `{msg}` chưa có trong test")
+
+
+rule_T3 = _make_reminder("T3", "test hợp đồng sinh bởi tcgen.py")
+rule_T4 = _make_reminder("T4", "oracle chạy bởi oracle.py")
+rule_T5 = _make_reminder("T5", "test nhánh Lua (nếu có)")
+rule_T6 = _make_reminder("T6", "test tương thích")
+rule_T7 = _make_reminder("T7", "so ảnh chạy bởi images.py")
+rule_T8 = _make_reminder("T8", "so gói cũ chạy bởi legacy.py")
+rule_T9 = _make_reminder("T9", "theme thử chạy bởi images.py")
+
+
+def rule_T10(report, root, manifest, keys):
+    folder = root / "testfiles"
+    if not folder.is_dir():
+        return
+    for path in sorted(folder.glob("*.tlg")):
+        for lineno, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if line.startswith("!"):
+                report.add("T10", f"{root.name}/testfiles/{path.name}:{lineno}", "dòng .tlg bắt đầu bằng `!`")
+
+
+rule_T11 = _make_reminder("T11", "oracle viết độc lập từ định nghĩa toán (người duyệt)")
+
+rule_G1 = _make_reminder("G1", "100% khớp oracle và gói cũ")
+rule_G2 = _make_reminder("G2", "nạp <= 0.5s (job perf)")
+rule_G3 = _make_reminder("G3", "không chậm hơn gói cũ (legacy.py --time)")
+rule_G4 = _make_reminder("G4", "hồi quy <= 10% và 0.05s (job perf)")
+rule_G5 = _make_reminder("G5", "độ phủ 100% (T2)")
+rule_G6 = _make_reminder("G6", "0 cảnh báo trên 3 engine (check.py full)")
+rule_G7 = _make_reminder("G7", "100% phần tử đổi được bằng theme (H1, images.py)")
+
+RULES = {
+    "G1": rule_G1, "G2": rule_G2, "G3": rule_G3, "G4": rule_G4, "G5": rule_G5, "G6": rule_G6, "G7": rule_G7,
+    "A1": rule_A1, "A2": rule_A2, "A3": rule_A3, "A4": rule_A4, "A5": rule_A5,
+    "S1": rule_S1, "S2": rule_S2, "S3": rule_S3, "S4": rule_S4, "S5": rule_S5, "S6": rule_S6, "S7": rule_S7,
+    "K1": rule_K1, "K2": rule_K2, "K3": rule_K3, "K4": rule_K4, "K5": rule_K5, "K6": rule_K6, "K7": rule_K7, "K8": rule_K8,
+    "O1": rule_O1, "O2": rule_O2, "O3": rule_O3, "O4": rule_O4, "O5": rule_O5, "O6": rule_O6, "O7": rule_O7, "O8": rule_O8,
+    "E1": rule_E1, "E2": rule_E2, "E3": rule_E3, "E4": rule_E4,
+    "P1": rule_P1, "P2": rule_P2, "P3": rule_P3, "P4": rule_P4, "P5": rule_P5, "P6": rule_P6, "P7": rule_P7, "P8": rule_P8, "P9": rule_P9,
+    "H1": rule_H1, "H2": rule_H2, "H3": rule_H3, "H4": rule_H4, "H5": rule_H5, "H6": rule_H6, "H7": rule_H7,
+    "L1": rule_L1, "L2": rule_L2, "L3": rule_L3, "L4": rule_L4, "L5": rule_L5, "L6": rule_L6, "L7": rule_L7, "L8": rule_L8,
+    "T1": rule_T1, "T2": rule_T2, "T3": rule_T3, "T4": rule_T4, "T5": rule_T5, "T6": rule_T6, "T7": rule_T7, "T8": rule_T8, "T9": rule_T9, "T10": rule_T10, "T11": rule_T11,
+}
 
 
 def fast(library=LIBRARY, packages=None):
     report = Report()
-    keys = tomllib.loads((library / "keys.toml").read_text(encoding="utf-8"))
-    check_keys(report, keys, "keys.toml")
-    if not re.match(r"^\d+\.\d+\.\d+(-[\w.]+)? \d{4}-\d\d-\d\d\s*$", (library / "VERSION").read_text()):
-        report.add("9", "VERSION", "phải có dạng `<SemVer> <YYYY-MM-DD>`")
-    check_tracked(report, library)
-    for root in packages if packages is not None else discover(library):
-        manifest = tomllib.loads((root / "package.toml").read_text(encoding="utf-8"))
-        check_structure(report, root, manifest)
-        check_modules(report, root, manifest)
-        check_code(report, root, manifest)
-        check_registry(report, root, manifest, keys)
-        check_coverage(report, root, manifest)
-        check_bench(report, root, manifest)
+    keys = load_keys(library) if (Path(library) / "keys.toml").is_file() else {}
+    version_file = Path(library) / "VERSION"
+    if version_file.is_file() and not re.match(r"^\d+\.\d+\.\d+(-[\w.]+)? \d{4}-\d\d-\d\d\s*$", version_file.read_text(encoding="utf-8")):
+        report.add("S1", "VERSION", "phải có dạng `<SemVer> <YYYY-MM-DD>`")
+    pkgs = packages if packages is not None else [p for p in discover(library) if TEMPLATES not in p.parents]
+    if not pkgs:
+        rule_K5(report, Path(library), {}, keys)
+        rule_K6(report, Path(library), {}, keys)
+        return report.errors
+    for root in pkgs:
+        manifest = load_package(root)
+        for fn in RULES.values():
+            fn(report, root, manifest, keys)
     return report.errors
-
-
-WARNING = re.compile(r"^(LaTeX.*Warning|Package \S+ Warning|Class \S+ Warning|Overfull|Underfull|pdfTeX warning).*", re.M)
 
 
 def warnings_in(folder):
@@ -317,7 +696,6 @@ def warnings_in(folder):
 
 
 def clean_install(root, name, work):
-    """Cài vào một TEXMFHOME trống rồi biên dịch từ đó."""
     home = work / "texmf"
     packages_to_install = [root]
     if (LIBRARY / "core").is_dir():
@@ -325,11 +703,11 @@ def clean_install(root, name, work):
     for package in dict.fromkeys(packages_to_install):
         run(["l3build", "install", "--texmfhome", str(home)], package)
     env = tex_env(TEXMFHOME=home.as_posix())
-    # Mọi engine: test l3build đổi bảng catcode nên không bắt được lỗi lúc nạp.
-    for engine, options in [(e, o) for e in ("pdflatex", "xelatex", "lualatex")
-                            for o in ("", "[draw]")]:
-        source = ("\\documentclass{article}\n\\usepackage" + options + "{" + name + "}\n"
-                  "\\begin{document}\nx\n\\end{document}\n")
+    for engine, options in [(e, o) for e in ("pdflatex", "xelatex", "lualatex") for o in ("", "[draw]")]:
+        source = (
+            "\\documentclass{article}\n\\usepackage" + options + "{" + name + "}\n"
+            "\\begin{document}\nx\n\\end{document}\n"
+        )
         compile_tex(work, source, env, engine=engine, recorder=True)
         loaded = [line for line in (work / "job.fls").read_text(errors="replace").splitlines()
                   if line.startswith("INPUT ") and line.endswith(f"/{name}.sty")]
@@ -342,30 +720,23 @@ def clean_install(root, name, work):
             raise RuntimeError("; ".join(found))
 
 
-ENGINES = ("pdftex", "xetex", "luatex")
-PARTS = (*ENGINES, "rest")
-MAINLINE = "rebuild"
-
-
 def changed_packages(library, base):
-    """Gói có tệp đổi so với `base`; đổi lõi, công cụ hay workflow thì mọi gói."""
-    done = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=library,
-                          capture_output=True, text=True)
-    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=library,
-                         capture_output=True, text=True).stdout.strip()
+    done = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=library, capture_output=True, text=True)
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=library, capture_output=True, text=True).stdout.strip()
     prefix = library.resolve().relative_to(Path(top).resolve()).as_posix() + "/"
-    files = [line for line in done.stdout.splitlines()]
-    everything = any(not f.startswith(prefix) or f[len(prefix):].split("/")[0] in ("core", "tools", "keys.toml", "build-common.lua")
-                     for f in files)
-    names = [p.name for p in discover(library)]
+    files = done.stdout.splitlines()
+    everything = any(
+        not f.startswith(prefix) or f[len(prefix):].split("/")[0] in ("core", "tools", "keys.toml", "build-common.lua")
+        for f in files
+    )
+    names = [p.name for p in discover(library) if TEMPLATES not in p.parents]
     if everything:
         return names
     return [n for n in names if any(f.startswith(prefix + n + "/") for f in files)]
 
 
 def matrix(library, ref, base):
-    """Ma trận job cho Actions: gói x phần x bản TeX Live."""
-    names = [p.name for p in discover(library)]
+    names = [p.name for p in discover(library) if TEMPLATES not in p.parents]
     if ref != MAINLINE and base:
         names = changed_packages(library, base)
     texlive = ["latest", "2025"] if ref == MAINLINE else ["latest"]
@@ -376,7 +747,7 @@ def matrix(library, ref, base):
 def full(packages, part=None):
     errors = []
     for root in packages:
-        name = tomllib.loads((root / "package.toml").read_text(encoding="utf-8"))["name"]
+        name = load_package(root)["name"]
         steps = [("check", ["l3build", "check"]), ("doc", ["l3build", "doc"]), ("ctan", ["l3build", "ctan"])]
         if part in ENGINES:
             steps = [("check", ["l3build", "check", "-e", part])]
@@ -402,20 +773,9 @@ def full(packages, part=None):
         except RuntimeError as problem:
             errors.append(f"[install] {root.name}: {problem}")
         finally:
-            # `l3build doc` và `l3build ctan` để lại PDF, zip ở gốc gói.
             for leftover in [*root.glob("*.pdf"), *root.glob("*.zip")]:
                 leftover.unlink()
     return errors
-
-
-def generate(packages):
-    for root in packages:
-        name = tomllib.loads((root / "package.toml").read_text(encoding="utf-8"))["name"]
-        for filename, text in contract_tests(name):
-            (root / "testfiles" / filename).write_text(text, encoding="utf-8", newline="\n")
-        manifest = tomllib.loads((root / "package.toml").read_text(encoding="utf-8"))
-        for filename, text in bench_files(name, manifest).items():
-            (root / "bench" / filename).write_text(text, encoding="utf-8", newline="\n")
 
 
 def main():
@@ -423,19 +783,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("tier", nargs="?", default="full", choices=["fast", "full", "perf", "tools", "list", "matrix"])
     parser.add_argument("--package", help="chỉ một gói, theo tên thư mục")
-    parser.add_argument("--generate", action="store_true")
-    parser.add_argument("--part", choices=PARTS, help="full: một engine, hoặc `rest` (tài liệu, ctan, cài sạch, oracle)")
+    parser.add_argument("--part", choices=PARTS, help="full: một engine, hoặc `rest`")
     parser.add_argument("--ref", default=MAINLINE, help="matrix: tên nhánh")
     parser.add_argument("--base", help="matrix: commit gốc để chọn gói đổi")
-    parser.add_argument("--no-tools", action="store_true", help="full: bỏ test công cụ (chạy ở job riêng)")
+    parser.add_argument("--no-tools", action="store_true", help="full: bỏ test công cụ")
     parser.add_argument("--baseline", type=Path, default=LIBRARY / "bench" / "baseline.json")
     args = parser.parse_args()
-    packages = [p for p in discover(LIBRARY) if not args.package or p.name == args.package]
-    if not packages:
+
+    all_pkgs = [p for p in discover(LIBRARY) if TEMPLATES not in p.parents]
+    packages = [p for p in all_pkgs if not args.package or p.name == args.package]
+    if args.package and not packages:
         sys.exit(f"không có gói `{args.package}`")
-    if args.generate:
-        generate(packages)
-        return
+
     if args.tier == "matrix":
         print(json.dumps(matrix(LIBRARY, args.ref, args.base)))
         return
@@ -444,20 +803,20 @@ def main():
         return
     if args.tier == "tools":
         try:
-            run([sys.executable, "-m", "unittest", "discover", "-s", "tools", "-q"], LIBRARY)
+            run([sys.executable, "-m", "unittest", "discover", "-s", "tools/tests", "-q"], LIBRARY)
         except RuntimeError as problem:
             sys.exit(f"[tools] {problem}")
         return
     if args.tier == "perf":
         sys.exit(subprocess.run([sys.executable, str(Path(__file__).with_name("bench.py")),
                                  "check", "--baseline", str(args.baseline)]).returncode)
+
     errors = fast(LIBRARY, packages)
     print(f"tầng nhanh: {len(errors)} lỗi, {len(packages)} gói")
-    if args.tier == "full" and not errors:
-        for label, command in ((("test công cụ", [sys.executable, "-m", "unittest", "discover", "-s", "tools", "-q"]),) if not (args.no_tools or args.part) else ()):
-            print(f"  {label}", flush=True)
+    if args.tier == "full" and not errors and packages:
+        if not (args.no_tools or args.part):
             try:
-                run(command, LIBRARY)
+                run([sys.executable, "-m", "unittest", "discover", "-s", "tools/tests", "-q"], LIBRARY)
             except RuntimeError as problem:
                 errors.append(f"[tools] {problem}")
         errors += full(packages, args.part)
