@@ -1,12 +1,7 @@
-status: failure
-sha: 414550001f0034563adbf4cc6399c7535fe92050
+status: success
+sha: 01daf4d42b3688835bd93b07ecdc555463a107d1
 job: core-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[check] core: `l3build check -e pdftex` trả mã 1
-Running checks on
-  contract-load-01 (1/2)
-Error: failed to find any reference or expectation file for contract-load-01!
-
-HỎNG: 1 lỗi
+ĐẠT
