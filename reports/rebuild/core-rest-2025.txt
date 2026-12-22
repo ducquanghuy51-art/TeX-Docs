@@ -1,5 +1,5 @@
 status: success
-sha: 565fac9d1bcf628f0d05f6aaff1a35e9ef585b3d
+sha: 166edaaba41e7a99764c41bb4ba3e927f6148a12
 job: core-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -7,5 +7,6 @@ tầng nhanh: 0 lỗi, 1 gói
   core: l3build ctan
   core: cài sạch
   core: oracle bigint --self-test
+  core: oracle rat --self-test
   core: oracle.py
 ĐẠT
