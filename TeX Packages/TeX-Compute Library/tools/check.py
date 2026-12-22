@@ -45,7 +45,7 @@ COLORS = re.compile(r"(?<![A-Za-z_])(red|blue|green|black|white|gray|orange|cyan
 UNITS = re.compile(r"\d(?:\.\d+)?(?:pt|cm|mm|em|ex)(?![A-Za-z_])")
 PRESENTATION_IN_SRC = re.compile(r"\\(draw|path|node|fill|color|textcolor|definecolor|textbf|textit|usetikzlibrary)(?![A-Za-z_:])|tikzpicture")
 CUSTOM_MATH = re.compile(r"\\cs_new[a-z_]*:Npn\s+\\[a-z_]*(bigint|gcd|round|rat_)[a-z_:]*")
-VAR_DECL = re.compile(r"\\[a-z]+_new:N\s+(\\[lcg]_[A-Za-z_@]+)")
+VAR_DECL = re.compile(r"\\[a-z]+_new:N\s+(\\[lcg]_[A-Za-z0-9_@]+)")
 WARNING = re.compile(r"^(LaTeX.*Warning|Package \S+ Warning|Class \S+ Warning|Overfull|Underfull|pdfTeX warning).*", re.M)
 
 PKG_ALLOWED_TOP = {
