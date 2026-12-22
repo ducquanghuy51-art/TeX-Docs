@@ -1,0 +1,4 @@
+status: cancelled
+sha: 94c9707bebfb2f6203e0ae74de510a777c670ce4
+job: core-rest-latest
+
