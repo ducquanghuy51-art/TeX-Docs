@@ -1,0 +1,4 @@
+status: cancelled
+sha: fe0a5fadd8bf16adece406350801ebf6190df28b
+job: SampleCompute-xetex-latest
+
