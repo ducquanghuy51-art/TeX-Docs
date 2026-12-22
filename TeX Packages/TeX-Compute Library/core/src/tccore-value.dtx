@@ -63,7 +63,8 @@
 % \subsection{Reading}
 %
 %    \begin{macrocode}
-\prg_new_protected_conditional:Npnn \tc_value_read:nnN #1#2#3 { T, F, TF }
+\prg_new_protected_conditional:Npnn \tc_value_read:nnN #1#2#3
+  { T, F, TF }
   {
     \str_if_eq:enTF { \str_range:nnn {#1} { 1 } { 5 } } { list< }
       {
@@ -80,7 +81,8 @@
         { rat }   { \@@_val_read_rat:nN {#2} #3 }
         { real }  { \@@_val_read_real:nN {#2} #3 }
         { bool }  { \@@_val_read_bool:nN {#2} #3 }
-        { text }  { \tl_set:Ne #3 { \tl_to_str:n {#2} } \prg_return_true: }
+        { text }
+          { \tl_set:Ne #3 { \tl_to_str:n {#2} } \prg_return_true: }
         { point } { \@@_val_read_point:nN {#2} #3 }
         { surd }  { \@@_val_read_surd:nN {#2} #3 }
         { expr }  { \@@_val_read_expr:nN {#2} #3 }
@@ -119,7 +121,10 @@
               {
                 1
                 \prg_replicate:nn
-                  { \str_count:e { \seq_item:Nn \l_@@_val_parts_seq { 4 } } }
+                  {
+                    \str_count:e
+                      { \seq_item:Nn \l_@@_val_parts_seq { 4 } }
+                  }
                   { 0 }
               }
           }
@@ -139,17 +144,18 @@
   }
 \cs_new_protected:Npn \@@_val_read_real:nN #1#2
   {
-    \tl_set:Ne \l_@@_val_tmp_tl { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
+    \tl_set:Ne \l_@@_val_tmp_tl
+      { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
     \tl_replace_all:Nnn \l_@@_val_tmp_tl { , } { . }
     \regex_match:NVTF
-      \l_@@_val_real_regex \l_@@_val_tmp_tl
+      \c_@@_val_real_regex \l_@@_val_tmp_tl
       {
         \tl_set:Ne #2 { \fp_to_tl:n { \l_@@_val_tmp_tl } }
         \prg_return_true:
       }
       { \prg_return_false: }
   }
-\regex_const:Nn \l_@@_val_real_regex
+\regex_const:Nn \c_@@_val_real_regex
   { \A [\+\-]? \d+ (?:\.\d+)? (?:[eE][\+\-]?\d+)? \Z }
 \cs_new_protected:Npn \@@_val_read_bool:nN #1#2
   {
@@ -185,7 +191,8 @@
   }
 \cs_new_protected:Npn \@@_val_read_point:nN #1#2
   {
-    \tl_set:Ne \l_@@_val_tmp_tl { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
+    \tl_set:Ne \l_@@_val_tmp_tl
+      { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
     \regex_extract_once:nVNTF
       { \A \( (.*) \) \Z } \l_@@_val_tmp_tl \l_@@_val_parts_seq
       {
@@ -409,7 +416,10 @@
           {
             \exp_args:Ne \tc_number_format_decimal:nn
               { \tc_rat_mul:nn {#1} { {100}{1} } }
-              { \tl_if_empty:NTF \l_@@_val_dec_tl { 2 } { \l_@@_val_dec_tl } }
+              {
+                \tl_if_empty:NTF \l_@@_val_dec_tl
+                  { 2 } { \l_@@_val_dec_tl }
+              }
             \%
           }
         { mixed } { \@@_val_print_mixed:nn #1 }
