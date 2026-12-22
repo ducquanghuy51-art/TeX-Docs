@@ -16,7 +16,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R1-01 | R0-02 |  | xong | rebuild-r1-01 | ed460d5 | CI xanh toàn bộ (#79) |
 | R1-02 | R1-01 | M | xong | rebuild-r1-02 | b57d906 | CI xanh toàn bộ (#81) |
 | R1-03 | R1-01 | M | xong | rebuild-r1-03 | 08f2eff | CI xanh toàn bộ (#84) |
-| R1-04 | R1-01 |  | đang làm | rebuild-r1-04 | |  |
+| R1-04 | R1-01 |  | xong | rebuild-r1-04 | df36512 | CI xanh toàn bộ (#86) |
 | R1-05 | R1-01 |  | chưa làm | | |  |
 | R1-06 | R1-01 |  | chưa làm | | |  |
 | R1-07 | R1-01 |  | chưa làm | | |  |
