@@ -24,7 +24,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R2-01 | R1-02, R1-03 |  | xong | rebuild-r2-01 | 01daf4d | `tools` + 4 job `core` xanh (ci-report) |
 | R2-02 | R2-01 |  | xong | rebuild-r2-02 | 1216ef0 | 6/6 job xanh (ci-report) |
 | R2-03 | R2-05 |  | chưa làm | | | Đợi bigint + rat |
-| R2-04 | R2-02 | M | đang làm | rebuild-r2-04 | | Chạy trước R2-03 |
+| R2-04 | R2-02 | M | xong | rebuild-r2-04 | 1d4477c | 6/6 job xanh (ci-report) |
 | R2-05 | R2-04 |  | chưa làm | | |  |
 | R2-06 | R2-03 |  | chưa làm | | |  |
 | R2-07 | R2-06 | M | chưa làm | | |  |
