@@ -452,3 +452,5 @@ Xong plan-010 khi:
 | Ngày | Thẻ | Câu hỏi | Quyết định |
 | :--- | :--- | :--- | :--- |
 | 2026-12-22 | R0-01 | Gắn mốc bản tham khảo trên `style/p0-freeze` | Đã tạo và push tag `compute-ref-2026-12-22` tại `ed38136973242d5b65ae180008c92ac028bc4051` |
+| 2026-12-22 | R0-02 | `keys.toml` theo khuôn A1 (`[keys.<tên>]`, `map<text>`) không qua `check.py` cũ của tag | Chỉnh tối thiểu `KEY_TYPES` và `check_keys` trong `tools/check.py` để `check.py fast` đạt (bản tạm trước R1-03) |
+| 2026-12-22 | R0-04 | Dọn bản sao cũ trong `D:/w/` và nhánh `lib/*` trên GitHub | Người dùng đồng ý: đã xóa 17 thư mục cũ trong `D:/w/` và 4 nhánh `lib/graph`, `lib/set`, `lib/stat`, `lib/trig` trên GitHub |
