@@ -1,4 +1,10 @@
-status: cancelled
-sha: 34d03a57c1d09d89194778ab92a7853d2af6e9a9
+status: success
+sha: 64762566c51f0e4e96f507f442b4b6aa81de14c2
 job: SampleCompute-rest-2025
 
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build doc
+  SampleCompute: l3build ctan
+  SampleCompute: cài sạch
+  oracle
+ĐẠT
