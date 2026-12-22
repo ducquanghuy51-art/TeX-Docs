@@ -1,0 +1,12 @@
+status: failure
+sha: 8ebe530d3e9fc46d185c072972efc888d835bcf5
+job: core-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e luatex` trả mã 1
+Running checks on
+  contract-load-01 (1/2)
+Error: failed to find any reference or expectation file for contract-load-01!
+
+HỎNG: 1 lỗi
