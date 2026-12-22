@@ -1,0 +1,69 @@
+% B7: typed values - all types, forms, list<rat> count/item, invalid read F.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_new:N \l_test_tl
+\cs_new_protected:Npn \Show #1 { \iow_log:e {#1} }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST { read-and-val }
+  {
+    \tc_value_read:nnNTF { int } { -0042 } \l_test_tl
+      { \Show { int=\tc_value_val:nV { int } \l_test_tl } }
+      { \Show { int=FAIL } }
+    \tc_value_read:nnNTF { rat } { -6/8 } \l_test_tl
+      { \Show { rat=\tc_value_val:nV { rat } \l_test_tl } }
+      { \Show { rat=FAIL } }
+    \tc_value_read:nnNTF { real } { 1.25 } \l_test_tl
+      { \Show { real=\tc_value_val:nV { real } \l_test_tl } }
+      { \Show { real=FAIL } }
+    \tc_value_read:nnNTF { bool } { true } \l_test_tl
+      { \Show { bool=\tc_value_val:nV { bool } \l_test_tl } }
+      { \Show { bool=FAIL } }
+    \tc_value_read:nnNTF { text } { hello } \l_test_tl
+      { \Show { text=\tc_value_val:nV { text } \l_test_tl } }
+      { \Show { text=FAIL } }
+    \tc_value_read:nnNTF { point } { (1, -3/2) } \l_test_tl
+      { \Show { point=\tc_value_val:nV { point } \l_test_tl } }
+      { \Show { point=FAIL } }
+    \tc_value_read:nnNTF { surd } { {1}{2}{3} } \l_test_tl
+      { \Show { surd=\tc_value_val:nV { surd } \l_test_tl } }
+      { \Show { surd=FAIL } }
+  }
+\TEST { invalid-read-returns-false }
+  {
+    \tc_value_read:nnNTF { int } { 1.5 } \l_test_tl
+      { \Show { BAD } } { \Show { int-F } }
+    \tc_value_read:nnNTF { rat } { 1/0 } \l_test_tl
+      { \Show { BAD } } { \Show { rat-F } }
+    \tc_value_read:nnNTF { bool } { maybe } \l_test_tl
+      { \Show { BAD } } { \Show { bool-F } }
+    \tc_value_read:nnNTF { point } { (1) } \l_test_tl
+      { \Show { BAD } } { \Show { point-F } }
+  }
+\TEST { decimal-and-fp }
+  {
+    \Show { \tc_value_decimal:nnn { rat } { {1}{3} } { 3 } }
+    \Show { \tc_value_decimal:nnn { real } { 2.34567 } { 2 } }
+    \Show { \tc_value_fp:nn { rat } { {-3}{4} } }
+    \Show { \tc_value_decimal:nnn { surd } { {1}{1}{2} } { 4 } }
+  }
+\TEST { list-rat }
+  {
+    \tc_value_read:nnNTF { list<rat> } { 1/2, -3, 0.25 } \l_test_tl
+      {
+        \Show { count=\tc_value_count:nV { list<rat> } \l_test_tl }
+        \Show { item2=\tc_value_item:nVn { list<rat> } \l_test_tl { 2 } }
+        \Show { val=\tc_value_val:nV { list<rat> } \l_test_tl }
+      }
+      { \Show { LIST-FAIL } }
+  }
+\ExplSyntaxOff
+\END
