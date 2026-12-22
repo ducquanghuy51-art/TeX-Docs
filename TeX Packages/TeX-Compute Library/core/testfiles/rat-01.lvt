@@ -1,0 +1,69 @@
+% Exact rationals: reduction, operations, pow, floor, predicates, V variants.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_name:nnn { tccore } { zero-division } { info }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_new:N \l_test_a_tl
+\tl_new:N \l_test_b_tl
+\cs_new_protected:Npn \Show #1 { \iow_log:e {#1} }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST { reduction }
+  {
+    \Show { \tc_rat_norm:nn { 6 } { -8 } }
+    \Show { \tc_rat_norm:nn { 0 } { -8 } }
+    \Show { \tc_rat_norm:nn { -20000000000 } { -30000000000 } }
+    \Show { \tc_rat_norm:nn { 0 } { 30000000000 } }
+  }
+\TEST { operations }
+  {
+    \Show { \tc_rat_add:nn { {1}{6} } { {1}{3} } }
+    \Show { \tc_rat_add:nn { {1}{99991} } { {1}{99989} } }
+    \Show { \tc_rat_sub:nn { {1}{6} } { {1}{3} } }
+    \Show { \tc_rat_mul:nn { {14}{15} } { {25}{21} } }
+    \Show { \tc_rat_div:nn { {1}{2} } { {-3}{4} } }
+  }
+\TEST { comparison-and-unary }
+  {
+    \Show { \tc_rat_cmp:nn { {1}{3} } { {1}{2} } }
+    \Show { \tc_rat_cmp:nn { {2}{4} } { {1}{2} } }
+    \Show { \tc_rat_cmp:nn { {-1}{3} } { {-1}{2} } }
+    \Show { \tc_rat_neg:n { {-3}{4} } ; \tc_rat_abs:n { {-3}{4} } }
+    \Show { \tc_rat_sign:n { {-3}{4} } ; \tc_rat_sign:n { {0}{1} } ; \tc_rat_sign:n { {5}{2} } }
+  }
+\TEST { pow-floor-predicates }
+  {
+    \Show { \tc_rat_pow:nn { {-2}{3} } { 3 } }
+    \Show { \tc_rat_pow:nn { {-2}{3} } { -2 } }
+    \Show { \tc_rat_pow:nn { {5}{7} } { 0 } }
+    \Show { \tc_rat_floor:n { {7}{3} } ; \tc_rat_floor:n { {-7}{3} } }
+    \Show { \tc_rat_floor:n { {-6}{3} } ; \tc_rat_floor:n { {0}{1} } }
+    \Show { \tc_rat_if_zero:nTF { {0}{1} } { Z } { NZ } }
+    \Show { \tc_rat_if_zero:nTF { {1}{5} } { Z } { NZ } }
+    \Show { \tc_rat_if_integer:nTF { {-4}{1} } { I } { NI } }
+    \Show { \tc_rat_if_integer:nTF { {-4}{3} } { I } { NI } }
+  }
+\TEST { v-variants }
+  {
+    \tl_set:Nn \l_test_a_tl { {-3}{2} }
+    \tl_set:Nn \l_test_b_tl { {1}{4} }
+    \Show { \tc_rat_add:VV \l_test_a_tl \l_test_b_tl }
+    \Show { \tc_rat_sub:VV \l_test_a_tl \l_test_b_tl }
+    \Show { \tc_rat_mul:VV \l_test_a_tl \l_test_b_tl }
+    \Show { \tc_rat_div:VV \l_test_a_tl \l_test_b_tl }
+    \Show { \tc_rat_cmp:VV \l_test_a_tl \l_test_b_tl }
+    \Show { \tc_rat_pow:Vn \l_test_a_tl { 2 } }
+    \Show { \tc_rat_neg:V \l_test_a_tl ; \tc_rat_abs:V \l_test_a_tl }
+    \Show { \tc_rat_sign:V \l_test_a_tl ; \tc_rat_floor:V \l_test_a_tl }
+    \Show { \tc_rat_if_zero:VTF \l_test_a_tl { Z } { NZ } }
+    \Show { \tc_rat_if_integer:VTF \l_test_a_tl { I } { NI } }
+  }
+\ExplSyntaxOff
+\END
