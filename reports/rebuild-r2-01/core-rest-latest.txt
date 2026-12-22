@@ -1,0 +1,24 @@
+status: failure
+sha: 8ebe530d3e9fc46d185c072972efc888d835bcf5
+job: core-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build doc
+  core: l3build ctan
+  core: cài sạch
+  core: oracle.py
+  core: images.py
+[G6] core: tccore.log: Overfull \hbox (13.11569pt too wide) in paragraph at lines 73--73
+[ctan] core: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Running checks on
+  contract-load-01 (1/2)
+Error: failed to find any reference or expectation file for contract-load-01!
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[T7] core: thiếu bench/figures.tex
+HỎNG: 3 lỗi
