@@ -1,4 +1,7 @@
-status: cancelled
-sha: fe0a5fadd8bf16adece406350801ebf6190df28b
+status: success
+sha: ed460d518adf481b938a59cb740d68c708668527
 job: SampleCompute-xetex-latest
 
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build check
+ĐẠT
