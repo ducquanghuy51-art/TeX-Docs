@@ -1,0 +1,10 @@
+status: success
+sha: efe553a2d8aaacccd4e4ad831e539f96755a7cfc
+job: core-rest-2025
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build doc
+  core: l3build ctan
+  core: cài sạch
+  core: oracle.py
+ĐẠT
