@@ -1,4 +1,19 @@
 status: failure
-sha: bfc831588d2475fa71e315e82769e984da5c5e4e
+sha: faaa88fb2dcebd9078032f0d651876d6b8b77b3e
 job: core-luatex-latest
 
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e luatex` trả mã 1
+Running checks on
+  contract-load-01 (1/3)
+  contract-load-02 (2/3)
+  msg-01 (3/3)
+          --> failed
+
+
+  Check failed with difference files
+  - ./build/test/msg-01.luatex.diff
+
+
+HỎNG: 1 lỗi
