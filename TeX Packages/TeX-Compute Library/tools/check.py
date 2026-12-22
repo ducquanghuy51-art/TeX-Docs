@@ -319,7 +319,10 @@ def warnings_in(folder):
 def clean_install(root, name, work):
     """Cài vào một TEXMFHOME trống rồi biên dịch từ đó."""
     home = work / "texmf"
-    for package in dict.fromkeys([LIBRARY / "core", root]):
+    packages_to_install = [root]
+    if (LIBRARY / "core").is_dir():
+        packages_to_install.insert(0, LIBRARY / "core")
+    for package in dict.fromkeys(packages_to_install):
         run(["l3build", "install", "--texmfhome", str(home)], package)
     env = tex_env(TEXMFHOME=home.as_posix())
     # Mọi engine: test l3build đổi bảng catcode nên không bắt được lỗi lúc nạp.
