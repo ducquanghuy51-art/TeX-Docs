@@ -122,6 +122,8 @@ def _is_v2_manifest(manifest):
 
 
 def _check_not_implemented(report, root, path, text):
+    if path.name == "tccore-msg.dtx":
+        return
     if "not-implemented" in text and not (root / "catalog.md").exists():
         report.add("T2", f"{root.name}/{path.relative_to(root).as_posix()}", "còn `not-implemented` sau khi xóa catalog.md")
 

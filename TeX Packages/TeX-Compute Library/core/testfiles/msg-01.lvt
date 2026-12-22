@@ -1,0 +1,55 @@
+% B2: standard messages in vi and en, warning and silent modes.
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{tccore}
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST { standard-messages-en }
+  {
+    \tl_set:Nn \l_tc_msg_on_error_tl { warning }
+    \tl_set:Nn \l_tc_locale_tl { en }
+    \tc_msg_report:nnn { unknown-key } { foo } { bar }
+    \tc_msg_report:nnn { missing-key } { id } { }
+    \tc_msg_report:nnn { bad-input } { abc } { int }
+    \tc_msg_report:nnn { unknown-id } { p1 } { }
+    \tc_msg_report:nnn { unknown-field } { p1 } { sum }
+    \tc_msg_report:nnnnn { tccore } { wrong-type } { p1 } { Pair } { Urn }
+    \tc_msg_report:nnn { not-solved } { p1 } { }
+    \tc_msg_report:nnn { no-solution } { b=0 } { }
+    \tc_msg_report:nnn { not-exact } { } { }
+    \tc_msg_report:nnn { limit-exceeded } { n=99 } { }
+    \tc_msg_report:nnn { driver-missing } { SampleDrawPair } { }
+    \tc_msg_report:nnn { slow-loop } { n=5000 } { }
+    \tc_msg_report:nnn { not-implemented } { SampleSolvePair } { }
+  }
+\TEST { standard-messages-vi }
+  {
+    \tl_set:Nn \l_tc_msg_on_error_tl { warning }
+    \tl_set:Nn \l_tc_locale_tl { vi }
+    \tc_msg_report:nnn { unknown-key } { foo } { bar }
+    \tc_msg_report:nnn { missing-key } { id } { }
+    \tc_msg_report:nnn { bad-input } { abc } { int }
+    \tc_msg_report:nnn { unknown-id } { p1 } { }
+    \tc_msg_report:nnn { unknown-field } { p1 } { sum }
+    \tc_msg_report:nnnnn { tccore } { wrong-type } { p1 } { Pair } { Urn }
+    \tc_msg_report:nnn { not-solved } { p1 } { }
+    \tc_msg_report:nnn { no-solution } { b=0 } { }
+    \tc_msg_report:nnn { not-exact } { } { }
+    \tc_msg_report:nnn { limit-exceeded } { n=99 } { }
+    \tc_msg_report:nnn { driver-missing } { SampleDrawPair } { }
+    \tc_msg_report:nnn { slow-loop } { n=5000 } { }
+    \tc_msg_report:nnn { not-implemented } { SampleSolvePair } { }
+  }
+\TEST { silent-mode }
+  {
+    \tl_set:Nn \l_tc_msg_on_error_tl { silent }
+    \tc_msg_report:nnn { unknown-id } { p1 } { }
+    \TYPE{SILENT-OK}
+  }
+\ExplSyntaxOff
+\END

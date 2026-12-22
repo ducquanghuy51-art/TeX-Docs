@@ -1,0 +1,41 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: standard-messages-en
+============================================================
+Package tccore Info: Unknown key 'foo'. Did you mean 'bar'?
+Package tccore Info: The key 'id' is required.
+Package tccore Info: Invalid value 'abc'. Expected an integer.
+Package tccore Info: There is no object 'p1'. Create it before reading it.
+Package tccore Info: Object 'p1' has no field 'sum'.
+Package tccore Info: Object 'p1' has type 'Pair', expected 'Urn'.
+Package tccore Info: Object 'p1' is not solved yet. Run Solve first.
+Package tccore Info: No solution: b=0.
+Package tccore Info: The result has no exact form here.
+Package tccore Info: 'n=99' is too large for an exact calculation.
+Package tccore Info: Command 'SampleDrawPair' requires package option [draw].
+Package tccore Info: Slow floating-point loop: n=5000.
+Package tccore Info: Command 'SampleSolvePair' is not implemented yet.
+============================================================
+============================================================
+TEST 2: standard-messages-vi
+============================================================
+Package tccore Info: Kh^^c3^^b4ng c^^c3^^b3 kh^^c3^^b3a 'foo'. C^^c3^^b3 ph^^e1^^ba^^a3i b^^e1^^ba^^a1n mu^^e1^^bb^^91n vi^^e1^^ba^^bft 'bar'?
+Package tccore Info: Thi^^e1^^ba^^bfu kh^^c3^^b3a b^^e1^^ba^^aft bu^^e1^^bb^^99c 'id'.
+Package tccore Info: Gi^^c3^^a1 tr^^e1^^bb^^8b 'abc' kh^^c3^^b4ng h^^e1^^bb^^a3p l^^e1^^bb^^87. C^^e1^^ba^^a7n s^^e1^^bb^^91 nguy^^c3^^aan.
+Package tccore Info: Kh^^c3^^b4ng c^^c3^^b3 ^^c4^^91^^e1^^bb^^91i t^^c6^^b0^^e1^^bb^^a3ng 'p1'. H^^c3^^a3y t^^e1^^ba^^a1o n^^c3^^b3 tr^^c6^^b0^^e1^^bb^^9bc khi ^^c4^^91^^e1^^bb^^8dc.
+Package tccore Info: ^^c4^^90^^e1^^bb^^91i t^^c6^^b0^^e1^^bb^^a3ng 'p1' kh^^c3^^b4ng c^^c3^^b3 tr^^c6^^b0^^e1^^bb^^9dng 'sum'.
+Package tccore Info: ^^c4^^90^^e1^^bb^^91i t^^c6^^b0^^e1^^bb^^a3ng 'p1' c^^c3^^b3 ki^^e1^^bb^^83u 'Pair', c^^e1^^ba^^a7n 'Urn'.
+Package tccore Info: ^^c4^^90^^e1^^bb^^91i t^^c6^^b0^^e1^^bb^^a3ng 'p1' ch^^c6^^b0a ^^c4^^91^^c6^^b0^^e1^^bb^^a3c gi^^e1^^ba^^a3i. H^^c3^^a3y ch^^e1^^ba^^a1y Solve tr^^c6^^b0^^e1^^bb^^9bc.
+Package tccore Info: B^^c3^^a0i to^^c3^^a1n v^^c3^^b4 nghi^^e1^^bb^^87m: b=0.
+Package tccore Info: K^^e1^^ba^^bft qu^^e1^^ba^^a3 kh^^c3^^b4ng vi^^e1^^ba^^bft ^^c4^^91^^c6^^b0^^e1^^bb^^a3c ^^e1^^bb^^9f d^^e1^^ba^^a1ng ch^^c3^^adnh x^^c3^^a1c t^^e1^^ba^^a1i ^^c4^^91^^c3^^a2y.
+Package tccore Info: 'n=99' qu^^c3^^a1 l^^e1^^bb^^9bn ^^c4^^91^^e1^^bb^^83 t^^c3^^adnh ch^^c3^^adnh x^^c3^^a1c.
+Package tccore Info: L^^e1^^bb^^87nh 'SampleDrawPair' c^^e1^^ba^^a7n t^^c3^^b9y ch^^e1^^bb^^8dn g^^c3^^b3i [draw].
+Package tccore Info: V^^c3^^b2ng l^^e1^^ba^^b7p s^^e1^^bb^^91 th^^e1^^bb^^b1c ch^^e1^^ba^^adm: n=5000.
+Package tccore Info: L^^e1^^bb^^87nh 'SampleSolvePair' ch^^c6^^b0a ^^c4^^91^^c6^^b0^^e1^^bb^^a3c c^^c3^^a0i ^^c4^^91^^e1^^ba^^b7t.
+============================================================
+============================================================
+TEST 3: silent-mode
+============================================================
+SILENT-OK
+============================================================
