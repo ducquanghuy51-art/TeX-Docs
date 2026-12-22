@@ -1,0 +1,41 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: standard-messages-en
+============================================================
+Package tccore Info: Unknown key 'foo'. Did you mean 'bar'?
+Package tccore Info: The key 'id' is required.
+Package tccore Info: Invalid value 'abc'. Expected an integer.
+Package tccore Info: There is no object 'p1'. Create it before reading it.
+Package tccore Info: Object 'p1' has no field 'sum'.
+Package tccore Info: Object 'p1' has type 'Pair', expected 'Urn'.
+Package tccore Info: Object 'p1' is not solved yet. Run Solve first.
+Package tccore Info: No solution: b=0.
+Package tccore Info: The result has no exact form here.
+Package tccore Info: 'n=99' is too large for an exact calculation.
+Package tccore Info: Command 'SampleDrawPair' requires package option [draw].
+Package tccore Info: Slow floating-point loop: n=5000.
+Package tccore Info: Command 'SampleSolvePair' is not implemented yet.
+============================================================
+============================================================
+TEST 2: standard-messages-vi
+============================================================
+Package tccore Info: Kh^^f4ng c^^f3 kh^^f3a 'foo'. C^^f3 phải bạn muốn viết 'bar'?
+Package tccore Info: Thiếu kh^^f3a bắt buộc 'id'.
+Package tccore Info: Gi^^e1 trị 'abc' kh^^f4ng hợp lệ. Cần số nguy^^ean.
+Package tccore Info: Kh^^f4ng c^^f3 đối tượng 'p1'. H^^e3y tạo n^^f3 trước khi đọc.
+Package tccore Info: Đối tượng 'p1' kh^^f4ng c^^f3 trường 'sum'.
+Package tccore Info: Đối tượng 'p1' c^^f3 kiểu 'Pair', cần 'Urn'.
+Package tccore Info: Đối tượng 'p1' chưa được giải. H^^e3y chạy Solve trước.
+Package tccore Info: B^^e0i to^^e1n v^^f4 nghiệm: b=0.
+Package tccore Info: Kết quả kh^^f4ng viết được ở dạng ch^^ednh x^^e1c tại đ^^e2y.
+Package tccore Info: 'n=99' qu^^e1 lớn để t^^ednh ch^^ednh x^^e1c.
+Package tccore Info: Lệnh 'SampleDrawPair' cần t^^f9y chọn g^^f3i [draw].
+Package tccore Info: V^^f2ng lặp số thực chậm: n=5000.
+Package tccore Info: Lệnh 'SampleSolvePair' chưa được c^^e0i đặt.
+============================================================
+============================================================
+TEST 3: silent-mode
+============================================================
+SILENT-OK
+============================================================
