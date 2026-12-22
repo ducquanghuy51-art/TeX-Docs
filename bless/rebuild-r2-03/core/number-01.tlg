@@ -14,38 +14,13 @@ TEST 1: read
 ============================================================
 TEST 2: read-errors
 ============================================================
-! Package tccore Error: Invalid value 'abc'. Expected an integer, a decimal or a fraction.
-Type <return> to continue.
- ...                                              
-l. ...  }
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+Package tccore Info: Invalid value 'abc'. Expected an integer, a decimal or a fraction.
 {0}{1}
-! Package tccore Error: Invalid value '1.2/3'. Expected an integer, a decimal or a fraction.
-Type <return> to continue.
- ...                                              
-l. ...  }
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+Package tccore Info: Invalid value '1.2/3'. Expected an integer, a decimal or a fraction.
 {0}{1}
-! Package tccore Error: Invalid value ''. Expected an integer, a decimal or a fraction.
-Type <return> to continue.
- ...                                              
-l. ...  }
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+Package tccore Info: Invalid value ''. Expected an integer, a decimal or a fraction.
 {0}{1}
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Division by zero.
-l. ...  }
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+Package tccore Info: Division by zero.
 {0}{1}
 ============================================================
 ============================================================

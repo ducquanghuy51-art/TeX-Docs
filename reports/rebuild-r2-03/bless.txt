@@ -1,5 +1,5 @@
 status: success
-sha: 0240ad145f86e3c6f28cecf53783b7be660f41a0
+sha: 4431b8dfd0d3f07662ee93f7a18e7b30d6e931d5
 job: bless
 
 Creating and copying number-01.tlg
@@ -30,35 +30,6 @@ TEST 1: read
 ============================================================
 TEST 2: read-errors
 ============================================================
-
-! Package tccore Error: Invalid value 'abc'. Expected an integer, a decimal or a fraction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.29   }
-        
-
-! Package tccore Error: Invalid value '1.2/3'. Expected an integer, a decimal or a fraction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.29   }
-        
-
-! Package tccore Error: Invalid value ''. Expected an integer, a decimal or a fraction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.29   }
-        
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Division by zero.
-l.29   }
-        
 ============================================================
 
 ============================================================
@@ -75,6 +46,5 @@ TEST 4: format
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on number-01.log.
