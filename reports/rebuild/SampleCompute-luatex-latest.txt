@@ -1,0 +1,7 @@
+status: success
+sha: 34d03a57c1d09d89194778ab92a7853d2af6e9a9
+job: SampleCompute-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build check
+ĐẠT
