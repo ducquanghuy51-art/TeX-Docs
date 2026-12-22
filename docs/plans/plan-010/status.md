@@ -1,0 +1,80 @@
+# Plan 010 · Tiến độ
+
+Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). Đọc và sửa theo mục 0.0 và 0.7 của plan.
+
+- Trạng thái: `chưa làm`, `đang làm`, `kẹt`, `xong`.
+- Mỗi lần đổi trạng thái là một commit riêng: `status: <mã thẻ> <trạng thái>`.
+- Cột *Mức*: `M` nên giao model lớn; để trống là `H`.
+- `xong` phải có sha của commit cuối mà CI xanh.
+
+| Thẻ | Phụ thuộc | Mức | Trạng thái | Nhánh | Sha xong | Ghi chú |
+| :--- | :--- | :---: | :--- | :--- | :--- | :--- |
+| R0-01 | — |  | chưa làm | | |  |
+| R0-02 | R0-01 |  | chưa làm | | |  |
+| R0-03 | R0-02 |  | chưa làm | | |  |
+| R0-04 | — |  | chưa làm | | | Hỏi người dùng trước khi xóa |
+| R1-01 | R0-02 |  | chưa làm | | |  |
+| R1-02 | R1-01 | M | chưa làm | | |  |
+| R1-03 | R1-01 | M | chưa làm | | |  |
+| R1-04 | R1-01 |  | chưa làm | | |  |
+| R1-05 | R1-01 |  | chưa làm | | |  |
+| R1-06 | R1-01 |  | chưa làm | | |  |
+| R1-07 | R1-01 |  | chưa làm | | |  |
+| R1-08 | R1-03 |  | chưa làm | | |  |
+| R2-01 | R1-02, R1-03 |  | chưa làm | | |  |
+| R2-02 | R2-01 |  | chưa làm | | |  |
+| R2-03 | R2-02 |  | chưa làm | | |  |
+| R2-04 | R2-03 | M | chưa làm | | |  |
+| R2-05 | R2-04 |  | chưa làm | | |  |
+| R2-06 | R2-05 |  | chưa làm | | |  |
+| R2-07 | R2-06 | M | chưa làm | | |  |
+| R2-08 | R2-07 |  | chưa làm | | |  |
+| R2-09 | R2-08 |  | chưa làm | | |  |
+| R2-10 | R2-09 | M | chưa làm | | |  |
+| R2-11 | R2-07 |  | chưa làm | | |  |
+| R2-12 | R2-11 |  | chưa làm | | |  |
+| R2-13 | R2-09 |  | chưa làm | | |  |
+| R2-14 | R2-10, R2-13 | M | chưa làm | | |  |
+| R2-15 | R2-14 |  | chưa làm | | | Một thợ một theme được |
+| R2-16 | R2-01 đến R2-15 |  | chưa làm | | |  |
+| R3-01 | R1-08, R2-16 |  | chưa làm | | |  |
+| R3-02 | R3-01 |  | chưa làm | | |  |
+| P-LinAlg-A | R3-02 | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-LinAlg-B | P-LinAlg-A |  | chưa làm | | |  |
+| P-LinAlg-C | P-LinAlg-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
+| P-Prob-A | R3-02 | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Prob-B | P-Prob-A |  | chưa làm | | |  |
+| P-Prob-C | P-Prob-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Prob-D | P-Prob-C |  | chưa làm | | |  |
+| P-Set-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Set-B | P-Set-A |  | chưa làm | | |  |
+| P-Set-C | P-Set-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Set-D | P-Set-C |  | chưa làm | | |  |
+| P-Seq-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Seq-B | P-Seq-A |  | chưa làm | | |  |
+| P-Seq-C | P-Seq-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Seq-D | P-Seq-C |  | chưa làm | | |  |
+| P-Trig-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Trig-B | P-Trig-A |  | chưa làm | | |  |
+| P-Trig-C | P-Trig-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Trig-D | P-Trig-C |  | chưa làm | | |  |
+| P-Stat-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Stat-B | P-Stat-A |  | chưa làm | | |  |
+| P-Stat-C | P-Stat-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Stat-D | P-Stat-C |  | chưa làm | | |  |
+| P-Graph-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Graph-B | P-Graph-A |  | chưa làm | | |  |
+| P-Graph-C | P-Graph-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Graph-D | P-Graph-C |  | chưa làm | | |  |
+| P-Func-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Func-B | P-Func-A |  | chưa làm | | |  |
+| P-Func-C | P-Func-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Func-D | P-Func-C |  | chưa làm | | |  |
+| P-Geo-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Geo-B | P-Geo-A |  | chưa làm | | |  |
+| P-Geo-C | P-Geo-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Geo-D | P-Geo-C |  | chưa làm | | |  |
+| R5-01 | mọi P-*-D |  | chưa làm | | |  |
+| R5-02 | R5-01 |  | chưa làm | | |  |
+| R5-03 | R5-02 |  | chưa làm | | | Hỏi người dùng trước khi gộp vào main |

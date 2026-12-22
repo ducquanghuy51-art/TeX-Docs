@@ -4,6 +4,12 @@ Tài liệu này quy định nguyên tắc phối hợp ở cấp workspace gố
 - Trình soạn thảo: [`TeX Editor/AGENTS.md`](TeX%20Editor/AGENTS.md)
 - Nhóm gói tính toán: [`TeX Packages/TeX-Compute Packages/AGENTS.md`](TeX%20Packages/TeX-Compute%20Packages/AGENTS.md)
 
+> **Đang xây lại `TeX-Compute Library` (mọi agent, mọi công cụ).**
+> - Mọi việc về thư viện tính toán, và mọi yêu cầu kiểu "làm tiếp plan-010", "xây lại các gói compute": đọc mục 0 của [`docs/plans/plan-010_rebuild.md`](docs/plans/plan-010_rebuild.md), rồi làm theo mục 0.0.
+> - Tiến độ nằm ở [`docs/plans/plan-010/status.md`](docs/plans/plan-010/status.md).
+> - Không chạy test ở máy này: mọi test chạy trên GitHub Actions (plan-010, luật 5).
+> - Trả lời người dùng bằng tiếng Việt.
+
 ---
 
 ## 1. Cấu trúc Git Monorepo `TeX Docs`

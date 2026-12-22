@@ -1,7 +1,9 @@
 """Chặn lệnh test và đo nặng chạy trên máy này; chúng phải chạy trên GitHub Actions.
 
-Được phép: `l3build save` (sinh .tlg), `check.py fast`, `check.py --generate`, git, curl.
-Bị chặn: `l3build check`, `l3build doc`, `oracle.py`, `check.py full|perf`, `bench.py`.
+Khớp luật 5 của docs/plans/plan-010_rebuild.md.
+Được phép: `check.py fast`, `check.py --generate`, `tcgen.py`, `oracle/<o>.py --show`, git, curl.
+Bị chặn: mọi `l3build`, `oracle.py`, `bench.py`, `legacy.py`, `compare_legacy.py`, `images.py`,
+`check.py full|perf|tools`, `python -m unittest`, `--self-test`.
 Mã thoát 2 làm công cụ bị từ chối, thông báo ở stderr hiện cho Claude.
 """
 import json
@@ -10,14 +12,15 @@ import sys
 
 START = r"(?:^|[;&|(]|\bdo\b|\bthen\b)\s*(?:timeout\s+\d+\s+)?"
 PATTERNS = [
-    START + r"l3build\s+(?:-\S+\s+(?:\S+\s+)?)*(?:check|doc)\b",
-    START + r"(?:python3?\s+)\S*oracle\.py\b",
-    START + r"(?:python3?\s+)\S*check\.py\s+(?:full|perf)\b",
-    START + r"(?:python3?\s+)\S*bench\.py\b",
+    START + r"l3build\b",
+    START + r"(?:python3?\s+)\S*(?:oracle|bench|legacy|compare_legacy|images)\.py\b",
+    START + r"(?:python3?\s+)\S*check\.py\s+(?:full|perf|tools)\b",
+    START + r"(?:python3?\s+)-m\s+unittest\b",
+    START + r"(?:python3?\s+)\S+\.py\b.*--self-test\b",
 ]
 RULE = ("BLOCKED: tests and heavy measurements do not run on this PC. Commit, push and let "
-        "GitHub Actions run them (workflow tc-library.yml). Locally only check.py fast and "
-        "l3build save (to write a .tlg) are allowed.")
+        "GitHub Actions run them (workflow tc-library.yml). New .tlg files come from the CI "
+        "bless job. Locally only check.py fast, tcgen.py and oracle --show are allowed.")
 
 
 def blocked(command):

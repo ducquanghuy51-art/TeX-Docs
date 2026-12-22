@@ -1,6 +1,6 @@
 # Plan 010: Xây lại `TeX-Compute Library` từ đầu
 
-> Ngày: 2026-12-22. Trạng thái: **chờ duyệt**. Thay cho plan-006, plan-008, plan-009 (giữ lại làm lịch sử).
+> Ngày: 2026-12-22. Tiến độ từng thẻ: [`plan-010/status.md`](plan-010/status.md) (nguồn duy nhất). Thay cho plan-006, plan-008, plan-009 (giữ lại làm lịch sử).
 > Thiết kế: [design-001 bản 2](../design/design-001_tex-compute-library.md). Mọi mã luật (`K5`, `O2`, ...) trong plan này là của design-001.
 > Phụ lục (cùng thư mục `plan-010/`):
 > [A. Khuôn tệp](plan-010/A-templates.md) ·
@@ -10,7 +10,7 @@
 > [E. Thủ tục kiểm kê gói cũ](plan-010/E-catalog.md) ·
 > `legacy-<gói>.md` (danh sách lệnh cũ, sinh bởi `inventory.py`)
 
-Plan này viết để **một agent nhỏ** (mức Haiku) làm được từng thẻ mà không phải tự quyết định thiết kế. Mọi quyết định đã nằm trong design-001 và các phụ lục. Khi thẻ không nói, thợ không tự sáng tạo: thợ dừng và báo (mục 0.5).
+Plan này viết để **một agent nhỏ** (ví dụ Claude Haiku, Gemini Flash) làm được từng thẻ mà không phải tự quyết định thiết kế. Plan **không phụ thuộc công cụ**: mọi bước chỉ dùng `git`, `python` và trình soạn tệp, nên Claude Code, Antigravity, Gemini CLI hay một người đều làm theo được như nhau. Mọi trạng thái nằm trong repo (`status.md`, nhánh, nhánh `ci-report`), không nằm trong trí nhớ của agent nào. Mọi quyết định đã nằm trong design-001 và các phụ lục. Khi thẻ không nói, thợ không tự sáng tạo: thợ dừng và báo (mục 0.5).
 
 Nói thẳng về giới hạn: không có kế hoạch nào làm cho model nhỏ *nghĩ* như model lớn. Kế hoạch này làm cho **kết quả** giống nhau, theo ba cách: (1) mọi quyết định đã có sẵn; (2) mỗi thẻ đủ nhỏ để đọc hết trong một lần; (3) mọi kết quả phải qua cùng một bộ máy kiểm (oracle, `check.py`, test ba engine, so gói cũ). Model nhỏ có thể cần nhiều vòng CI hơn, nhưng không thể qua cổng với kết quả sai. Các thẻ cần suy luận nhiều được đánh dấu **M**; nếu giao cho model nhỏ thì phải chấp nhận nhiều vòng hơn.
 
@@ -18,12 +18,40 @@ Nói thẳng về giới hạn: không có kế hoạch nào làm cho model nh�
 
 ## 0. Đọc trước: luật làm việc cho mọi agent
 
+### 0.0 Bắt đầu mỗi phiên
+
+Người dùng chỉ cần nói một câu, ví dụ "làm tiếp plan-010". Agent, dù là công cụ nào, làm đúng các bước sau, không hỏi lại:
+
+1. Đọc hết mục 0 này và `plan-010/status.md`. Nói với người dùng bằng **tiếng Việt**, câu ngắn, dễ hiểu, tránh thuật ngữ khi không cần.
+2. `git fetch origin`, rồi `git status`. Cây làm việc không sạch, tức là có thay đổi chưa commit mà không phải của thẻ đang làm: dừng, báo người dùng, không tự xóa.
+3. Chọn thẻ theo `status.md`:
+   - Có thẻ `đang làm` → làm tiếp thẻ đó trên nhánh ghi ở cột *Nhánh*. Đọc `git log` của nhánh để biết bước nào đã xong.
+   - Không có → chọn thẻ `chưa làm` **đầu tiên** trong bảng mà mọi thẻ ở cột *Phụ thuộc* đều `xong`.
+   - Chỉ còn thẻ `kẹt`, hoặc thẻ chờ thẻ `kẹt` → báo người dùng và dừng.
+   - Thẻ có ghi chú "Hỏi người dùng" vẫn làm bình thường; tới bước đó thì hỏi, và chờ trả lời.
+4. Đổi trạng thái thẻ thành `đang làm`, ghi nhánh, commit `status: <mã thẻ> đang làm` (mục 0.7 nói commit ở nhánh nào).
+5. Làm thẻ theo 0.2–0.6.
+6. Xong thẻ (đủ điều kiện "Xong khi"):
+   - Gộp nhánh thẻ vào `rebuild`: `git switch rebuild`, `git merge --no-ff rebuild-<mã>`, rồi push.
+   - Đổi trạng thái thành `xong`, ghi sha.
+   - Báo người dùng theo mẫu 0.6.
+7. Người dùng đã nói "làm hết" hoặc "làm tiếp nhiều thẻ" thì quay lại bước 3. Không thì dừng sau một thẻ.
+
 ### 0.1 Vai trò
 
 | Vai trò | Ai | Làm gì |
 | :--- | :--- | :--- |
-| **Điều phối** | Một agent (model vừa trở lên) hoặc người | Giao thẻ, gộp nhánh, sửa xung đột ở tệp chung (`keys.toml`), quyết định khi thợ báo "kẹt" |
+| **Điều phối** | Một agent (model vừa trở lên) hoặc người | Giao thẻ, gộp nhánh, sửa `status.md`, sửa xung đột ở tệp chung (`keys.toml`), quyết định khi thợ báo "kẹt" |
 | **Thợ** | Agent nhỏ | Làm đúng một thẻ, trên nhánh của thẻ, rồi báo cáo theo mẫu 0.6 |
+
+Hai cách chạy, chọn theo công cụ:
+
+- **Một agent** (một cuộc trò chuyện Antigravity, Gemini CLI hay Claude Code): agent vừa là điều phối vừa là thợ. Mỗi lần làm một thẻ, theo 0.0.
+- **Nhiều agent song song** (Agent Manager của Antigravity, subagent của Claude Code, nhiều cửa sổ):
+  - Chỉ một agent làm điều phối. Chỉ điều phối sửa `status.md` và gộp nhánh.
+  - Mỗi thợ làm trong một thư mục riêng, tạo bằng `git worktree add "D:/w/<mã thẻ>" -b rebuild-<mã thẻ> rebuild`.
+  - Hai thợ không bao giờ sửa cùng một tệp. `keys.toml` chỉ điều phối sửa; thợ cần khóa mới thì ghi vào báo cáo.
+  - Máy yếu: chạy song song tối đa **bốn** thợ. Việc nặng nằm trên Actions, nên mỗi thợ ở máy chỉ soạn tệp và chạy `git`.
 
 ### 0.2 Mười hai luật của thợ
 
@@ -31,9 +59,12 @@ Nói thẳng về giới hạn: không có kế hoạch nào làm cho model nh�
 2. Chỉ tạo và sửa các tệp ghi ở mục "Ra". Muốn sửa tệp khác thì dừng và báo.
 3. Bắt đầu từ khuôn ở Phụ lục A. Chép khuôn, rồi chỉ thay các chỗ `«...»`. Không đổi thứ tự các phần, không đổi tên mục.
 4. Không tự đặt tên: tên lệnh, khóa, trường, vai trò, tệp đều lấy từ `package.toml`, `keys.toml` hoặc thẻ.
-5. Máy cục bộ yếu: **chỉ** được chạy `python tools/check.py fast`, `python tools/tcgen.py`, và biên dịch **một** tệp `.tex` nhỏ để bắt lỗi cú pháp. CẤM chạy `l3build check`, `l3build doc`, `l3build ctan`, `oracle.py`, `bench.py`, `legacy.py`, `check.py full` ở máy. Chúng chạy trên Actions (mục 0.4).
-6. `check.py fast` phải đạt trước **mỗi** commit.
-7. Commit nhỏ, thường xuyên: ít nhất sau mỗi bước "Làm" có tệp mới. Thông điệp commit: `<mã thẻ>: <việc>`, ví dụ `P-Prob-O-urn: oracle`.
+5. Máy cục bộ yếu (Celeron, 8 GB RAM). Mọi việc **test** chạy trên Actions (mục 0.4), không chạy ở máy.
+   - Ở máy **chỉ** được chạy: `python tools/check.py fast`, `python tools/tcgen.py ...`, `python <Gói>/oracle/<o>.py --show "..."` (tính một giá trị để đối chiếu), `git`, và biên dịch **một** tệp `.tex` nhỏ để bắt lỗi cú pháp.
+   - CẤM chạy ở máy: `l3build` (mọi lệnh), `oracle.py`, `bench.py`, `legacy.py`, `images.py`, `check.py full|perf|tools`, `python -m unittest`, `--self-test`.
+   - Claude Code có hook chặn các lệnh này (`.claude/hooks/block-local-tests.py`). Công cụ khác không có hook, nên agent phải tự giữ luật này.
+6. `check.py fast` phải đạt trước **mỗi** commit (trước R1-03, `check.py fast` là bản chép từ tag, xem R0-02).
+7. Commit nhỏ, thường xuyên: ít nhất sau mỗi bước "Làm" có tệp mới. Thông điệp commit: `<mã thẻ>: <việc>`, ví dụ `P-Prob-O-urn: oracle`. Dòng ghi công cuối thông điệp (nếu công cụ tự thêm) là của chính công cụ đang dùng; không chép dòng ghi công của model khác.
 8. Oracle viết **trước** mã TeX, từ định nghĩa toán (T11), không nhìn mã TeX.
 9. Không bao giờ sửa `.tlg` cho khớp khi chưa hiểu vì sao khác. `.tlg` chỉ đến từ job `bless` (mục 0.4), và phải đọc từng dòng trước khi nhận.
 10. Một lỗi CI sửa tối đa ba lần. Lần thứ ba vẫn hỏng: dừng, báo "kẹt" (0.5).
@@ -57,13 +88,16 @@ Không được: <điều dễ làm sai>
 
 Đã có sẵn trong repo (workflow `tc-library.yml`, `.github/scripts/report.sh`, `bless.sh`); R1-08 đưa chúng sang thư viện mới.
 
-1. `check.py fast` đạt → commit → `git push -u origin <nhánh>`.
+1. `check.py fast` đạt → commit → push (lệnh ở 0.7).
 2. Actions chạy `full (<Gói>, pdftex|xetex|luatex|rest, latest)`. Mỗi job ghi báo cáo vào nhánh `ci-report`:
    ```
    git fetch -q origin ci-report
    git show origin/ci-report:reports/<nhánh, "/" thay bằng "_">/<Gói>-<phần>-latest.txt
    ```
-   Chỉ tin báo cáo có dòng `sha:` bằng `git rev-parse HEAD`. Chưa có thì đợi 90 giây rồi `fetch` lại. Mỗi vòng mất 4–8 phút.
+   - Chỉ tin báo cáo có dòng `sha:` bằng `git rev-parse HEAD`.
+   - Chưa có thì đợi 90 giây (PowerShell `Start-Sleep -Seconds 90`, bash `sleep 90`) rồi `fetch` lại. Mỗi vòng mất 4–8 phút.
+   - Không cần trình duyệt. Người dùng muốn xem thì đưa đường dẫn `https://github.com/ducquanghuy51-art/TeX-Docs/actions`. Có `gh` thì `gh run list --branch <nhánh> --limit 5` cũng được.
+   - Job `fast` hoặc `tools` không ghi vào `ci-report`. Hai job này đỏ thì xem bằng `gh run view <id> --log-failed`, hoặc nhờ người dùng chép lỗi.
 3. Test mới cần `.tlg`: commit có dòng `[bless pdftex <Gói> <test1> <test2>]` (hoặc `all`). Lấy kết quả ở `origin/ci-report:bless/<nhánh>/<Gói>/`. Đọc từng tệp theo bảng kiểm 0.4.1, rồi chép vào `testfiles/` và commit (không có dòng `bless`).
 4. Lặp tới khi bốn job `success` cho sha cuối.
 
@@ -95,7 +129,52 @@ CI: pdftex <success|failure> · xetex ... · luatex ... · rest ...
 Chưa làm: <hoặc "không">
 Lệnh cũ bỏ hay hoãn: <hoặc "không">
 Câu hỏi cho điều phối: <hoặc "không">
+Thời gian: <phút từ lúc nhận thẻ tới CI xanh; số vòng CI>
 ```
+
+Ở chế độ một agent, báo cáo này gửi thẳng cho người dùng, bằng tiếng Việt, kèm một câu nói thẻ tiếp theo là gì.
+
+### 0.7 Luật chung của dự án (mọi công cụ)
+
+Các luật này trước đây chỉ nằm trong trí nhớ của một agent. Từ nay chúng nằm ở đây, và có hiệu lực với mọi agent.
+
+**Git**
+- Nhánh: thẻ R0 làm trên `style/p0-freeze`. Từ R0-02 trở đi, mọi thẻ làm trên `rebuild-<mã thẻ viết thường>`, tách từ `rebuild`.
+- `status.md` và mục 9 (Nhật ký) chỉ sửa trên `style/p0-freeze` trước R0-02, và chỉ trên `rebuild` từ R0-02 trở đi.
+- Push không hỏi mật khẩu:
+  - bash: `GIT_TERMINAL_PROMPT=0 git push -u origin <nhánh>`
+  - PowerShell: `$env:GIT_TERMINAL_PROMPT = '0'; git push -u origin <nhánh>`
+  - Push đòi đăng nhập hoặc mật khẩu: dừng, nhờ người dùng. Không bao giờ gõ mật khẩu hay mã thay người dùng.
+- Đường dẫn có dấu cách (`TeX Packages/...`) luôn đặt trong nháy kép.
+- Không commit tệp bí mật (`.env`, khóa, mã truy cập).
+
+**Phải hỏi người dùng trước** (một câu hỏi riêng một đoạn, nói rõ việc gì, trên cái gì, không dùng đường dẫn):
+- Xóa nhánh, tag, thư mục hay tệp ngoài mục "Ra" của thẻ.
+- Push lên `main`, push `--force`, tạo pull request, gộp vào `main`.
+- `git reset --hard`, `git clean`, `git checkout -- <tệp>` trên thay đổi không phải của mình.
+- Mọi việc gửi ra ngoài repo (đăng bài, gửi thư, tải tệp lạ về).
+
+Ví dụ câu hỏi: "Tôi xóa bảy thư mục bản sao cũ trong D:/w (prob, set, seq, trig, stat, graph, func) nhé?"
+
+**Không được làm**
+- Không chạy `scripts/sync-packages.*` và không chép gói mới vào `~/.fasttex/packages/` hay `TeX Editor/builtin_packages/` trước R5-02.
+- Không sửa gì trong `TeX Packages/TeX-Compute Packages/` (gói cũ). Chỉ đọc, cho tới R5-03.
+- Không thêm driver nào ngoài `draw`. Không có driver `explain`, lời giải từng bước, bảng in hay đề thi (design-001 mục 19).
+- Chỉ dừng chương trình do chính mình khởi động, theo mã tiến trình của nó.
+- Không tự đổi design-001 hay khuôn. Cần đổi thì báo "kẹt"; điều phối ghi quyết định vào mục 9 rồi mới sửa.
+
+**Báo cáo với người dùng**
+- Tiếng Việt, ngắn, nói thẳng: cái gì xong, cái gì chưa, cái gì chưa kiểm được.
+- Mọi khẳng định "nhanh hơn", "đúng" phải kèm số đo hay tên job CI xanh và sha.
+- Không nói "xong" khi CI chưa xanh cho sha cuối.
+
+### 0.8 Khi phiên bị ngắt
+
+Phiên có thể bị ngắt giữa chừng: hết hạn mức, mất mạng, đóng cửa sổ. Vì vậy:
+
+- Commit và push **sau mỗi bước** có tệp mới. Việc chưa commit coi như mất.
+- Không giữ trạng thái trong trí nhớ của agent. Mọi thứ cần để làm tiếp phải đọc được từ `status.md`, `git log` của nhánh và nhánh `ci-report`.
+- Phiên mới chỉ cần làm lại 0.0; bước 3 sẽ thấy thẻ `đang làm`.
 
 ---
 
@@ -109,13 +188,17 @@ R0 Chuẩn bị ──► R1 Công cụ ──► R2 Lõi ──► R3 Gói mẫ
 | Giai đoạn | Song song được | Ghi chú |
 | :--- | :--- | :--- |
 | R0 | Không | Một người điều phối làm |
-| R1 | R1-01 trước; R1-02 đến R1-07 song song; R1-08 cuối | |
+| R1 | R1-01 trước; R1-02 đến R1-07 song song; R1-08 sau R1-03 | |
 | R2 | Theo đồ thị ở mục 4 | Mỗi thẻ một module |
 | R3 | Không | Chứng minh cả dây chuyền chạy |
 | R4 | **Có**: mỗi gói một nhánh; trong một gói, các thẻ đối tượng song song | Tối đa số thợ = số đối tượng |
 | R5 | Không | |
 
 Nhánh: `rebuild` là nhánh chính của việc xây lại (tách từ `style/p0-freeze`). Mỗi thẻ một nhánh `rebuild-<mã thẻ viết thường>`, gộp vào `rebuild` khi xanh. CI coi `rebuild` là nhánh chính (kiểm mọi gói, hai bản TeX Live).
+
+Giao thẻ theo mức:
+- Thẻ **H**: model nhỏ làm được (Claude Haiku, Gemini Flash).
+- Thẻ **M**: nên giao model lớn (Claude Opus, Gemini Pro). Giao model nhỏ vẫn được, nhưng sẽ tốn nhiều vòng CI hơn.
 
 ---
 
@@ -137,16 +220,38 @@ Ra: toàn bộ `TeX Packages/TeX-Compute Library/` mới (khung rỗng)
 Làm:
 1. `git switch -c rebuild style/p0-freeze`.
 2. `git rm -r -q "TeX Packages/TeX-Compute Library"`.
-3. Tạo đúng cây của design-001 mục 4, chỉ gồm: `AGENTS.md`, `README.md`, `LICENSE` (chép từ tag), `VERSION` (`0.1.0 2026-12-22`), `keys.toml` (chỉ các khóa chung của design-001 mục 6, theo khuôn A1), `build-common.lua` (chép từ tag, rồi sửa theo C8), `tools/` rỗng (chỉ `README.md` một dòng), `bench/baseline.json` (`{}`).
+3. Tạo đúng cây của design-001 mục 4, chỉ gồm:
+   - `AGENTS.md`, `README.md`, `LICENSE` (chép từ tag), `VERSION` (`0.1.0 2026-12-22`).
+   - `keys.toml`: chỉ các khóa chung của design-001 mục 6, theo khuôn A1.
+   - `build-common.lua`: chép từ tag, rồi sửa theo C8.
+   - `bench/baseline.json` (`{}`).
+   - `tools/`: **chép nguyên** thư mục `tools/` của tag. Đây là bản tạm để CI chạy được; mỗi thẻ R1 thay một công cụ.
 4. `AGENTS.md` của thư viện: đúng ba dòng, trỏ tới design-001, plan-010 và luật 0.2.
+5. CI tạm (R1-08 làm nốt phần còn lại):
+   - Trong `.github/workflows/tc-library.yml`, thay mọi chữ `style/p0-freeze` bằng `rebuild`. Trong `tools/check.py`, đặt `MAINLINE = "rebuild"`.
+   - Job `full` thêm `if: needs.plan.outputs.matrix != '{"include": []}'`, để không đỏ khi chưa có gói.
+6. Commit, push `rebuild`. Xem job `fast` và `tools` (mục 0.4).
+   - `tools` đỏ chỉ vì một test của tag cần gói đã xóa: xóa đúng test đó và ghi tên vào mục 9. Đây là ngoại lệ duy nhất của luật 11, chỉ cho thẻ này.
+   - Đỏ vì lý do khác: báo "kẹt".
 
 Kiểm: `git status` chỉ có các tệp trên.
-Xong khi: commit và push nhánh `rebuild`.
+Xong khi: nhánh `rebuild` đã push; job `fast` và `tools` xanh.
 Không được: giữ lại tệp cũ "cho chắc". Bản cũ nằm ở tag.
 
 ### R0-03 · Ghi trạng thái
 Mức: H · Phụ thuộc: R0-02
 Làm: đánh dấu plan-006, plan-008, plan-009 là "thay bởi plan-010" ở dòng trạng thái (một dòng mỗi tệp).
+
+### R0-04 · Dọn việc dở của lần trước
+Mức: H · Phụ thuộc: không · **Hỏi người dùng**
+Lần trước có bảy agent làm dở trên các bản sao `D:/w/<gói>` (nhánh `lib/<gói>`). Việc đó bị thay bởi plan-010 và không ai duyệt.
+Làm:
+1. Liệt kê các thư mục trong `D:/w/`. Với mỗi thư mục là repo git: in nhánh, commit cuối, và có thay đổi chưa commit không (`git -C <thư mục> status --short`).
+2. Đưa danh sách cho người dùng, hỏi có xóa không (mẫu câu hỏi ở 0.7). Chỉ xóa thư mục người dùng đồng ý.
+3. Kiểm `git ls-remote origin "lib/*"`. Có nhánh `lib/*` trên GitHub thì hỏi riêng trước khi xóa.
+
+Xong khi: người dùng đã trả lời, và việc người dùng đồng ý đã làm. Ghi kết quả vào mục 9.
+Không được: xóa khi chưa hỏi; xóa thư mục `D:/w/<mã thẻ>` do worktree của plan-010 tạo.
 
 ---
 
@@ -163,13 +268,14 @@ Làm: đánh dấu plan-006, plan-008, plan-009 là "thay bởi plan-010" ở d�
 | R1-05 | `tools/images.py` | H | `tools/images.py` | Theo C5: so ảnh mọi hàm vẽ, theme thử |
 | R1-06 | `tools/bench.py` | H | `tools/bench.py` | Theo C6: giữ nguyên cách đo; đổi tên bài `load-draw` |
 | R1-07 | `tools/legacy.py` | H | `tools/compare_legacy.py` | Theo C7: đọc hồ sơ `<Gói>/oracle/legacy.py` |
-| R1-08 | `.github/workflows/tc-library.yml`, `.github/scripts/*` | H | bản hiện tại | Đổi `MAINLINE` thành `rebuild`; thêm job `images` vào phần `rest` |
+| R1-08 | `.github/workflows/tc-library.yml`, `.github/scripts/*` | H | bản hiện tại | Phần còn lại của C9 (R0-02 đã đổi `MAINLINE`): thứ tự bước `rest`, `images`, `--self-test` của oracle, dạng `[bless images ...]` |
 
 Mỗi thẻ R1:
-- Đọc: Phụ lục C (mục của thẻ), tệp tham khảo trong tag.
-- Ra: tệp công cụ và `tools/tests/test_<tên>.py`.
-- Kiểm: `python -m unittest discover -s tools/tests -q` → `OK` (chạy được ở máy, nhẹ).
+- Đọc: Phụ lục C (mục của thẻ), tệp tham khảo trong tag (cũng là tệp đang có trong `tools/` từ R0-02).
+- Ra: tệp công cụ (thay bản tạm) và `tools/tests/test_<tên>.py`.
+- Kiểm: push; job `tools` của CI chạy `python -m unittest discover -s tools/tests -q`. Không chạy ở máy (luật 5).
 - Xong khi: job `tools` xanh.
+- Thứ tự: R1-01 trước; R1-02 đến R1-07 song song; R1-08 sau R1-03.
 
 ---
 
@@ -261,7 +367,7 @@ Mỗi gói đi qua đúng các thẻ sau. `<G>` là tên gói, `<o>` là tên đ
 Đọc: Phụ lục E, `plan-010/legacy-<gói>.md`, tệp nguồn gói cũ mà E chỉ.
 Ra: `<G>Compute/catalog.md` (tạm thời, xóa ở thẻ D sau khi chép vào CHANGELOG).
 Làm: đúng các bước của Phụ lục E. Mỗi lệnh cũ có một dòng kết luận: thuộc đối tượng nào, thành khóa hay trường nào, hay bị bỏ (kèm lý do của E).
-Xong khi: mọi dòng của `legacy-<gói>.md` có kết luận; điều phối duyệt danh sách đối tượng.
+Xong khi: mọi dòng của `legacy-<gói>.md` có kết luận; điều phối duyệt danh sách đối tượng. Ở chế độ một agent: agent tự duyệt theo bảng kiểm Phụ lục E2 bước 6, rồi ghi danh sách đối tượng (tên, nghĩa) vào báo cáo cho người dùng.
 
 #### Thẻ `P-<G>-B` · Khai báo
 Đọc: `catalog.md`, khuôn A1, A2, design-001 mục 5.3, 6, 7.3.
@@ -271,6 +377,7 @@ Làm:
 2. Mỗi khóa mới: kiểm `keys.toml` đã có tên đó chưa. Có và cùng nghĩa: dùng lại. Có mà khác nghĩa: đổi tên (thêm danh từ, ví dụ `step` → `time-step`). Chưa có: thêm với `owner`.
 3. `python tools/tcgen.py --package <G>Compute`.
 4. Tạo tệp viết tay rỗng cho mỗi đối tượng bằng `python tools/tcgen.py --package <G>Compute --stubs`. Lệnh này chép khuôn A4–A7, đã thay tên.
+5. Điều phối thêm vào `status.md`, ngay dưới dòng `P-<G>-B`, một dòng `P-<G>-O-<o>` cho mỗi đối tượng (phụ thuộc: `P-<G>-B`). Dòng `P-<G>-C` đổi phụ thuộc thành mọi thẻ O của gói.
 
 Kiểm: `check.py fast` đạt. Stub chưa có thuật toán chỉ gây nhắc việc, không gây lỗi, khi gói còn `catalog.md` (Phụ lục C2.5).
 Xong khi: bốn job xanh. Test hợp đồng chạy được trên stub.
@@ -279,7 +386,7 @@ Xong khi: bốn job xanh. Test hợp đồng chạy được trên stub.
 Đọc: `package.toml` (bảng của đối tượng), dòng catalog của đối tượng, khuôn A4–A7, Phụ lục D, mã cũ mà catalog chỉ (nhiều nhất ba tệp).
 Ra: `oracle/<o>.py`, `src/<name>-<o>.dtx`, `testfiles/<o>-01.lvt` (+ `.tlg`), và nếu `draw = true`: `drivers/<name>-draw-<o>.dtx`, `testfiles/<o>-draw-01.lvt`.
 Làm, đúng thứ tự:
-1. **Oracle** (khuôn A6): hàm `solve(inputs) -> dict` từ định nghĩa toán; hàm `cases(rng, count)` sinh ≥ 200 ca, có ca biên (nhỏ nhất, lớn nhất theo `limits`, giá trị 0, âm, bằng nhau). Chạy `python <G>Compute/oracle/<o>.py --self-test` (chạy được ở máy, nhẹ) → `OK`.
+1. **Oracle** (khuôn A6): hàm `solve(inputs) -> dict` từ định nghĩa toán; hàm `cases(rng, count)` sinh ≥ 200 ca, có ca biên (nhỏ nhất, lớn nhất theo `limits`, giá trị 0, âm, bằng nhau). Commit, push: job `rest` chạy `python <G>Compute/oracle/<o>.py --self-test`, phải ra `OK` (không chạy ở máy, luật 5).
 2. **Module** (khuôn A4): `\<name>_<o>_define:` kiểm và chuẩn hóa đầu vào; `\<name>_<o>_solve:` tính và ghi mọi trường của `solve.fields`. Đọc thuật toán trong mã cũ, viết lại bằng hàm lõi (Phụ lục B). Hàm dài quá 60 dòng thì tách hàm `\@@_<o>_<bước>:`.
 3. **Test** (khuôn A5): một `TEST` cho mỗi nhóm: ca thường, mỗi giới hạn (đúng và vượt), mỗi lỗi có thể xảy ra, mỗi `method`. Dùng `\SHOW{id}` để in mọi trường.
 4. Push với `[bless pdftex <G>Compute <o>-01]`, nhận `.tlg` theo bảng kiểm 0.4.1.

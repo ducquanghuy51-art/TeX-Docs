@@ -273,6 +273,6 @@ Chép từ tag. Thay đổi:
 Chép `.github/workflows/tc-library.yml`, `.github/scripts/report.sh`, `.github/scripts/bless.sh` từ nhánh hiện tại. Thay đổi:
 
 - `MAINLINE = "rebuild"` trong `check.py` (thay `style/p0-freeze`), và trong bước `plan` của workflow.
-- Phần `rest` chạy theo thứ tự: `l3build doc`, `l3build ctan`, cài sạch, `oracle.py --package`, `images.py --package` (khi `draw = true`), `legacy.py` (khi có `oracle/legacy.py`).
+- Phần `rest` chạy theo thứ tự: `l3build doc`, `l3build ctan`, cài sạch, `--self-test` của mỗi `oracle/<o>.py`, `oracle.py --package`, `images.py --package` (khi `draw = true`), `legacy.py` (khi có `oracle/legacy.py`).
 - `bless.sh` nhận thêm dạng `[bless images <Gói>]`: chạy `images.py --update`, đưa `figures.md5` và các PNG vào thư mục `bless/` của nhánh `ci-report`.
 - Job `tools` chạy `python -m unittest discover -s tools/tests -q`.

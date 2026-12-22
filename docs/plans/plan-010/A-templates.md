@@ -282,7 +282,7 @@ if __name__ == "__main__":
 
 - Trường `real`: `solve` trả `float`; `oracle.py` so với dung sai `tolerance` của `package.toml`.
 - Trường `list<T>`: trả `list` các chuỗi dạng Val.
-- `--self-test` chạy `EXAMPLES` và gọi `solve` trên 1.000 ca để chắc không có ngoại lệ lạ. `--show "<khóa>"` in kết quả của một đầu vào.
+- `--self-test` (chỉ chạy trên CI, job `rest`) chạy `EXAMPLES` và gọi `solve` trên 1.000 ca để chắc không có ngoại lệ lạ. `--show "<khóa>"` in kết quả của một đầu vào.
 
 ---
 
