@@ -126,12 +126,14 @@ jobs:
       - name: Sinh .tlg hoặc figures.md5
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
-        run: bash .github/scripts/bless.sh
+        run: |
+          set -o pipefail
+          bash .github/scripts/bless.sh 2>&1 | tee "$RUNNER_TEMP/bless.txt"
       - name: Báo cáo
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/report.sh bless /dev/null "${{ job.status }}"
+        run: bash .github/scripts/report.sh bless "$RUNNER_TEMP/bless.txt" "${{ job.status }}"
 
   tools:
     needs: fast

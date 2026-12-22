@@ -140,7 +140,7 @@ def render_entry_dtx(root, manifest, keys):
     used_keys.update(["id", "theme", "style", "limit", *COMMON_KEYS])
     lines += [
         r"% \section{Keys}",
-        r"% \begin{tabular}{llll}",
+        r"% \begin{tabular}{lllp{4.5cm}}",
         r"% Key & Type & Default & Meaning \\",
     ]
     for key in sorted(used_keys):
@@ -196,12 +196,14 @@ def render_entry_dtx(root, manifest, keys):
         "%<*package>",
         f"%<@@={name}>",
         r"\NeedsTeXFormat{LaTeX2e}",
-        rf"\ProvidesExplPackage{{{name}}}{{@DATE@}}{{@VERSION@}}{{{meaning}}}",
+        rf"\ProvidesExplPackage{{{name}}}{{@DATE@}}{{@VERSION@}}",
+        rf"  {{{meaning}}}",
     ]
     if not is_core:
         lines.append(r"\RequirePackage { tccore }")
     lines += [
-        rf"\keys_define:nn {{ {name} }} {{ draw .bool_gset:N = \g_@@_draw_bool }}",
+        rf"\keys_define:nn {{ {name} }}",
+        r"  { draw .bool_gset:N = \g_@@_draw_bool }",
         rf"\ProcessKeyOptions [ {name} ]",
     ]
     if not is_core:
@@ -222,7 +224,10 @@ def render_entry_dtx(root, manifest, keys):
         lines.append(rf"\file_input:n {{ {name}-{spec['module']}.code.tex }}")
     lines.append(rf"\file_input:n {{ {name}-api.code.tex }}")
     if has_draw:
-        lines.append(rf"\bool_if:NT \g_@@_draw_bool {{ \file_input:n {{ {name}-draw.code.tex }} }}")
+        lines += [
+            rf"\bool_if:NT \g_@@_draw_bool",
+            rf"  {{ \file_input:n {{ {name}-draw.code.tex }} }}",
+        ]
     lines += [
         "%</package>",
         r"%    \end{macrocode}",
