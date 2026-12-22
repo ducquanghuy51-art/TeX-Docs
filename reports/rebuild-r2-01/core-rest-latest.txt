@@ -1,5 +1,5 @@
-status: failure
-sha: 414550001f0034563adbf4cc6399c7535fe92050
+status: success
+sha: 01daf4d42b3688835bd93b07ecdc555463a107d1
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -7,15 +7,4 @@ tầng nhanh: 0 lỗi, 1 gói
   core: l3build ctan
   core: cài sạch
   core: oracle.py
-[ctan] core: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Running checks on
-  contract-load-01 (1/2)
-Error: failed to find any reference or expectation file for contract-load-01!
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 1 lỗi
+ĐẠT
