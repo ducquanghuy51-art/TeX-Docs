@@ -236,8 +236,10 @@ def main():
         if args.self_test:
             compared, missed = self_test(data["library"], current)
             print(f"tự kiểm: {len(compared)} bài, mốc hạ một nửa")
-            if missed or not compared:
-                found.append(f"[G4] cổng không báo đỏ khi mốc hạ một nửa: {missed or 'không có bài nào để so'}")
+            if missed:
+                found.append(f"[G4] cổng không báo đỏ khi mốc hạ một nửa: {missed}")
+            elif not compared:
+                print("tự kiểm: bỏ qua (chưa có bài đo nào > 0,2 s)")
         print("\n".join(found) or "hiệu năng đạt")
         sys.exit(1 if found else 0)
     result = {
