@@ -1,18 +1,7 @@
-status: failure
-sha: 94c9707bebfb2f6203e0ae74de510a777c670ce4
+status: success
+sha: 01d94d065ddcd4743edd5fe50d4a20f4a1f08b3d
 job: core-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[check] core: `l3build check -e luatex` trả mã 1
-Running checks on
-  bigint-01 (1/7)
-  contract-load-01 (2/7)
-  contract-load-02 (3/7)
-  msg-01 (4/7)
-  number-01 (5/7)
-  rat-01 (6/7)
-  surd-01 (7/7)
-Error: failed to find any reference or expectation file for surd-01!
-
-HỎNG: 1 lỗi
+ĐẠT
