@@ -451,4 +451,4 @@ Xong plan-010 khi:
 
 | Ngày | Thẻ | Câu hỏi | Quyết định |
 | :--- | :--- | :--- | :--- |
-| | | | |
+| 2026-12-22 | R0-01 | Gắn mốc bản tham khảo trên `style/p0-freeze` | Đã tạo và push tag `compute-ref-2026-12-22` tại `ed38136973242d5b65ae180008c92ac028bc4051` |
