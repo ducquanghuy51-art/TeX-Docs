@@ -1,0 +1,10 @@
+status: success
+sha: b57d906972be4f3cc4f42a784c8a899a5639b2dc
+job: SampleCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build doc
+  SampleCompute: l3build ctan
+  SampleCompute: cài sạch
+  oracle
+ĐẠT
