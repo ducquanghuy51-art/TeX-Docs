@@ -1,0 +1,27 @@
+status: failure
+sha: 0240ad145f86e3c6f28cecf53783b7be660f41a0
+job: core-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build doc
+  core: l3build ctan
+  core: cài sạch
+  core: oracle bigint --self-test
+  core: oracle rat --self-test
+  core: oracle.py
+[ctan] core: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Running checks on
+  bigint-01 (1/6)
+  contract-load-01 (2/6)
+  contract-load-02 (3/6)
+  msg-01 (4/6)
+  number-01 (5/6)
+Error: failed to find any reference or expectation file for number-01!
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+HỎNG: 1 lỗi
