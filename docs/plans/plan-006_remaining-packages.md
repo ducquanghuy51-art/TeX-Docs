@@ -1,6 +1,6 @@
 # Plan 006: Bước 5 của plan-003, chuyển bảy gói còn lại
 
-> Ngày: 2026-12-21. Trạng thái: **chờ duyệt**. Nhánh `style/p0-freeze`, sau plan-005 (bước 4 đã đóng).
+> Ngày: 2026-12-21. Trạng thái: **thay bởi [plan-010](plan-010_rebuild.md)**. Nhánh `style/p0-freeze`, sau plan-005 (bước 4 đã đóng).
 
 ## 1. Cái cần chuyển
 

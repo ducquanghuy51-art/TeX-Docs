@@ -1,6 +1,6 @@
 # Plan 008: Chuyển `ProbCompute` sang `TeX-Compute Library` (bước 5, gói thứ nhất)
 
-> Ngày: 2026-12-21. Trạng thái: **chờ duyệt** (mục 6). Theo plan-006 (năm pha A–E, cổng G1–G7) và plan-007 (lõi dùng chung đã xong: `expr`, `eval`, vai trò theme, công thức đo). Mẫu: plan-004.
+> Ngày: 2026-12-21. Trạng thái: **thay bởi [plan-010](plan-010_rebuild.md)**. Theo plan-006 (năm pha A–E, cổng G1–G7) và plan-007 (lõi dùng chung đã xong: `expr`, `eval`, vai trò theme, công thức đo). Mẫu: plan-004.
 
 ## 1. Gói cũ (đã khảo sát)
 

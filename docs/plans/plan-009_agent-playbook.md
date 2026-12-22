@@ -1,6 +1,6 @@
 # Plan 009: Quy trình làm một gói song song (dành cho người và subagent)
 
-> Ngày: 2026-12-21. Mục đích: chuyển Set, Seq, Trig, Stat, Graph, Func và hoàn tất Prob càng nhanh càng tốt mà vẫn đúng. Mọi gói chạy song song, mỗi gói một nhánh, mỗi nhánh một bản clone riêng. Máy cục bộ yếu nên **kiểm tra nặng chỉ chạy trên GitHub Actions**.
+> Ngày: 2026-12-21. Trạng thái: **thay bởi [plan-010](plan-010_rebuild.md)**. Mục đích: chuyển Set, Seq, Trig, Stat, Graph, Func và hoàn tất Prob càng nhanh càng tốt mà vẫn đúng. Mọi gói chạy song song, mỗi gói một nhánh, mỗi nhánh một bản clone riêng. Máy cục bộ yếu nên **kiểm tra nặng chỉ chạy trên GitHub Actions**.
 
 Đọc trước: `TeX Packages/TeX-Compute Library/AGENTS.md`, `docs/plans/plan-003_compute-library.md` (các quy tắc N1–N8, A4, H1, S6, G1–G7, T1–T9), `plan-006` (mục 2, 2.1), `plan-007` (lõi dùng chung `tccore`). Mẫu để bắt chước: `LinAlgCompute` và `ProbCompute` (bố cục thư mục, `package.toml`, mô-đun `msg`, `parse`, `store`, `solve-*`, driver `draw`, test, oracle, bench).
 
