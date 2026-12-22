@@ -1,70 +1,269 @@
 #!/usr/bin/env python3
-"""Đối chiếu kết quả TeX với Python, hạt giống cố định (plan-003, T4).
+"""Đối chiếu kết quả TeX với oracle Python độc lập (Phụ lục C4).
 
-Mỗi gói có giải toán đặt `tools/oracles/<name>.py` với:
-
-    OPTIONS = ""                 # tùy chọn gói
-    def cases(rng, count):       # trả list (mã TeX mở rộng được, chuỗi mong đợi)
-                                 # hoặc (lệnh chạy trước, mã, chuỗi mong đợi)
-
-Ghi kết quả bằng \\iow_term, mỗi ca một dòng, rồi so từng ký tự.
+    python tools/oracle.py [--package P] [--count N]
 """
+import argparse
 import importlib.util
 import os
 import random
 import re
 import sys
 import tempfile
-import tomllib
+from fractions import Fraction
 from pathlib import Path
 
-from texrun import LIBRARY, compile_tex, discover, tex_env
+from texrun import LIBRARY, TEMPLATES, compile_tex, discover, load_package, tex_env
 
-SEED, COUNT = 20261219, 200
-
-
-def compare(cases, preamble="", env=None):
-    """Trả danh sách (mã, mong đợi, nhận được) cho các ca sai."""
-    cases = [case if len(case) == 3 else ("", *case) for case in cases]
-    body = "".join(f"{setup}\n\\iow_term:x {{ ORACLE~{i}~=~{code} }}\n"
-                   for i, (setup, code, _) in enumerate(cases))
-    source = ("\\documentclass{article}\n" + preamble + "\n\\begin{document}\n"
-              "\\ExplSyntaxOn\n" + body + "\\ExplSyntaxOff\nx\n\\end{document}\n")
-    with tempfile.TemporaryDirectory() as tmp:
-        # max_print_line lớn để log không ngắt dòng giữa một kết quả.
-        log = compile_tex(Path(tmp), source, env or tex_env(max_print_line="10000"))
-    found = dict(re.findall(r"^ORACLE (\d+) = (.*)$", log, re.M))
-    return [(setup + code, want, found.get(str(i))) for i, (setup, code, want) in enumerate(cases)
-            if found.get(str(i)) != want]
+SEED = 20261222
+COUNT = 200
+BATCH_SIZE = 50
+MAX_REPORT_PER_OBJECT = 20
 
 
-def check(packages):
-    errors = []
-    for root in packages:
-        name = tomllib.loads((root / "package.toml").read_text(encoding="utf-8"))["name"]
-        source = LIBRARY / "tools" / "oracles" / f"{name}.py"
-        solvers = list((root / "src").glob(f"{name}-solve-*.dtx"))
-        if not source.exists():
-            if solvers:
-                errors.append(f"[T4] {root.name}: có module solve-* nhưng thiếu tools/oracles/{name}.py")
+class Fail(Exception):
+    """Bài toán không có kết quả, kèm tên thông báo lỗi chuẩn."""
+
+
+def rat_val(value):
+    """Dạng Val của số hữu tỉ: '-3/4', '5'."""
+    frac = Fraction(value)
+    return str(frac.numerator) if frac.denominator == 1 else f"{frac.numerator}/{frac.denominator}"
+
+
+def rat_text(value):
+    """Chữ để viết vào khóa nhập: như rat_val."""
+    return rat_val(value)
+
+
+def point_val(*coords):
+    """Dạng Val của điểm: '(1, -3/2)'."""
+    return "(" + ", ".join(rat_val(c) for c in coords) + ")"
+
+
+def list_val(items):
+    """Dạng Val của danh sách: nối bằng ', '."""
+    return ", ".join(str(item) for item in items)
+
+
+def parse_kv(text):
+    """Đọc chuỗi khóa 'k = v, ...' có hỗ trợ ngoặc nhọn {...}."""
+    pairs = {}
+    items = []
+    buf = []
+    depth = 0
+    for ch in text:
+        if ch == "{":
+            depth += 1
+            buf.append(ch)
+        elif ch == "}":
+            depth = max(0, depth - 1)
+            buf.append(ch)
+        elif ch == "," and depth == 0:
+            items.append("".join(buf).strip())
+            buf = []
+        else:
+            buf.append(ch)
+    if buf:
+        items.append("".join(buf).strip())
+    for item in items:
+        if not item:
             continue
-        spec = importlib.util.spec_from_file_location(name, source)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        unpacked = (root / "build" / "unpacked").as_posix()
-        # Phần tử rỗng cuối giữ lại đường dẫn mặc định của TeX.
-        core = (LIBRARY / "core" / "build" / "unpacked").as_posix()
-        paths = os.pathsep.join([".", unpacked, core, ""])
-        env = tex_env(max_print_line="10000", TEXINPUTS=paths)
-        options = f"[{module.OPTIONS}]" if module.OPTIONS else ""
-        cases = module.cases(random.Random(SEED), COUNT)
-        for code, want, got in compare(cases, f"\\usepackage{options}{{{name}}}", env):
-            errors.append(f"[G1] {name}: `{code}` mong đợi {want!r}, nhận {got!r}")
+        if "=" in item:
+            k, v = item.split("=", 1)
+            pairs[k.strip()] = v.strip()
+        else:
+            pairs[item.strip()] = "true"
+    return pairs
+
+
+def _coerce_value(raw):
+    """Chuyển chuỗi đơn giản thành Fraction/int nếu có thể."""
+    if raw.startswith("{") and raw.endswith("}"):
+        return raw[1:-1].strip()
+    if re.fullmatch(r"-?\d+/-?\d+", raw):
+        return Fraction(raw)
+    if re.fullmatch(r"-?\d+\.\d+", raw):
+        return Fraction(raw)
+    if re.fullmatch(r"-?\d+", raw):
+        return Fraction(int(raw))
+    return raw
+
+
+def _self_test(module):
+    """Chạy EXAMPLES và 1.000 ca từ cases() để kiểm không có ngoại lệ lạ."""
+    for idx, (inp, expected) in enumerate(getattr(module, "EXAMPLES", [])):
+        try:
+            got = module.solve(**inp)
+        except Fail as exc:
+            if expected != exc.args[0]:
+                raise AssertionError(f"EXAMPLE[{idx}]: mong đợi {expected!r}, gặp Fail({exc!r})")
+            continue
+        if got != expected:
+            raise AssertionError(f"EXAMPLE[{idx}]: mong đợi {expected!r}, nhận {got!r}")
+    if callable(getattr(module, "cases", None)):
+        for ca in module.cases(random.Random(SEED), 1000):
+            try:
+                module.solve(**ca)
+            except Fail:
+                pass
+    print("OK")
+
+
+def cli(module):
+    """Giao diện dòng lệnh cho từng tệp oracle/<o>.py."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--show", help="chuỗi khóa đầu vào để tính và in kết quả")
+    args = parser.parse_args()
+    if args.self_test:
+        _self_test(module)
+        return
+    if args.show is not None:
+        raw_inputs = parse_kv(args.show)
+        kwargs = {k: _coerce_value(v) for k, v in raw_inputs.items()}
+        try:
+            print(module.solve(**kwargs))
+        except Fail as exc:
+            print(f"FAIL: {exc}")
+        return
+    parser.print_help()
+
+
+def _load_oracle(path):
+    spec = importlib.util.spec_from_file_location(f"tc_oracle_{path.stem}", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _values_match(expected, got, field_type, tolerance):
+    if got is None:
+        return False
+    if field_type == "real":
+        try:
+            a, b = float(got), float(expected)
+            return abs(a - b) <= tolerance * max(1.0, abs(b))
+        except ValueError:
+            return False
+    return str(got).strip() == str(expected).strip()
+
+
+def compare_batch(batch_tex, env, engine="pdflatex"):
+    """Biên dịch một tệp TeX chứa các ca oracle, trả dict các dòng ORACLE."""
+    source = (
+        "\\documentclass{article}\n"
+        + batch_tex["preamble"]
+        + "\n\\begin{document}\n\\ExplSyntaxOn\n"
+        + batch_tex["body"]
+        + "\\ExplSyntaxOff\nx\n\\end{document}\n"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        log = compile_tex(Path(tmp), source, env, engine=engine)
+    found = {}
+    for key, val in re.findall(r"^ORACLE (c\d+(?:\.[a-z0-9-]+| exists)) = (.*)$", log, re.M):
+        found[key] = val.strip()
+    return found
+
+
+def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
+    """Kiểm một tệp oracle/<o>.py trên gói `root`, trả danh sách lỗi."""
+    name = manifest["name"]
+    prefix = manifest["prefix"]
+    tolerance = float(manifest.get("tolerance", 1e-9))
+    mod = _load_oracle(oracle_path)
+    obj = mod.OBJECT
+    fields = list(mod.FIELDS)
+    obj_fields = manifest.get("objects", {}).get(obj, {}).get("solve", {}).get("fields", {})
+
+    unpacked = (root / "build" / "unpacked").as_posix()
+    core = (LIBRARY / "core" / "build" / "unpacked").as_posix()
+    paths = os.pathsep.join([".", unpacked, core, ""])
+    env = tex_env(max_print_line="10000", TEXINPUTS=paths)
+    preamble = f"\\usepackage{{{name}}}\n\\{prefix}Setup{{on-error = silent}}\n"
+
+    all_cases = mod.cases(random.Random(seed), count)
+    engines = ["pdflatex"]
+    if (root / "src" / f"{name}-lua.dtx").is_file():
+        engines.append("lualatex")
+
+    errors = []
+    for engine in engines:
+        for start in range(0, len(all_cases), BATCH_SIZE):
+            chunk = all_cases[start : start + BATCH_SIZE]
+            expectations = []
+            lines = []
+            for offset, ca in enumerate(chunk):
+                idx = start + offset
+                cid = f"c{idx}"
+                key_str = mod.keys(ca)
+                lines.append(f"\\{prefix}Solve{obj}{{id = {cid}, {key_str}}}")
+                try:
+                    expected = mod.solve(**ca)
+                    expectations.append((cid, False, expected))
+                    for field in fields:
+                        lines.append(
+                            f"\\iow_log:e {{ ORACLE~{cid}.{field}~=~\\{prefix}Val{{{cid}.{field}}} }}"
+                        )
+                except Fail as exc:
+                    expectations.append((cid, True, exc.args[0] if exc.args else "fail"))
+                    lines.append(
+                        f"\\iow_log:e {{ ORACLE~{cid}~exists~=~\\tc_store_if_exist:nTF {{{cid}}} {{yes}} {{no}} }}"
+                    )
+            found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
+            for cid, is_fail, expected in expectations:
+                if is_fail:
+                    got = found.get(f"{cid} exists")
+                    if got != "no":
+                        errors.append(f"[G1] {root.name}/{obj} ({engine}) {cid}: mong đợi Fail({expected}), exists={got!r}")
+                else:
+                    for field in fields:
+                        got = found.get(f"{cid}.{field}")
+                        want = expected[field]
+                        ftype = obj_fields.get(field, "rat")
+                        if not _values_match(want, got, ftype, tolerance):
+                            errors.append(f"[G1] {root.name}/{obj} ({engine}) {cid}.{field}: mong đợi {want!r}, nhận {got!r}")
     return errors
 
 
-if __name__ == "__main__":
+def check(packages, count=COUNT):
+    """Kiểm mọi oracle/<o>.py của các gói trong `packages`."""
+    errors = []
+    for root in packages:
+        manifest = load_package(root)
+        oracle_dir = root / "oracle"
+        if not oracle_dir.is_dir():
+            continue
+        for path in sorted(oracle_dir.glob("*.py")):
+            if path.name == "legacy.py" or path.name.startswith("_"):
+                continue
+            obj_errors = check_object(root, manifest, path, count=count)
+            errors.extend(obj_errors[:MAX_REPORT_PER_OBJECT])
+            if len(obj_errors) > MAX_REPORT_PER_OBJECT:
+                errors.append(f"[G1] {root.name}/{path.stem}: còn {len(obj_errors) - MAX_REPORT_PER_OBJECT} sai khác nữa")
+    return errors
+
+
+def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    problems = check(discover())
-    print("\n".join(problems) or "oracle đạt")
-    sys.exit(1 if problems else 0)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    parser.add_argument("--package", help="chỉ kiểm một gói theo tên thư mục")
+    parser.add_argument("--count", type=int, default=COUNT, help="số ca mỗi đối tượng (mặc định 200)")
+    args = parser.parse_args()
+
+    pkgs = [p for p in discover(LIBRARY) if TEMPLATES not in p.parents]
+    if args.package:
+        pkgs = [p for p in pkgs if p.name == args.package]
+        if not pkgs:
+            sys.exit(f"không có gói `{args.package}`")
+    problems = check(pkgs, count=args.count)
+    if problems:
+        for line in problems:
+            print(line)
+        print(f"Tổng sai khác: {len(problems)}")
+        sys.exit(1)
+    print("oracle đạt")
+
+
+if __name__ == "__main__":
+    main()
