@@ -14,7 +14,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R0-03 | R0-02 |  | xong | rebuild | 890654c | Đánh dấu plan-006, 008, 009 thay bởi plan-010 |
 | R0-04 | — |  | xong | rebuild | | Đã xóa 17 thư mục cũ ở `D:/w/` và 4 nhánh `lib/*` |
 | R1-01 | R0-02 |  | xong | rebuild-r1-01 | ed460d5 | CI xanh toàn bộ (#79) |
-| R1-02 | R1-01 | M | chưa làm | | |  |
+| R1-02 | R1-01 | M | đang làm | rebuild-r1-02 | |  |
 | R1-03 | R1-01 | M | chưa làm | | |  |
 | R1-04 | R1-01 |  | chưa làm | | |  |
 | R1-05 | R1-01 |  | chưa làm | | |  |
