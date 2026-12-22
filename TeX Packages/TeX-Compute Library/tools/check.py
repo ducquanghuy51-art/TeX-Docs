@@ -25,7 +25,7 @@ MODULE_NAME = re.compile(r"^(msg|parse|store|solve-[a-z0-9]+(-[a-z0-9]+)*|access
 CORE_MODULES = {"bigint", "rat", "surd", "number", "parse", "store", "setup", "command", "msg", "theme", "lua", "expr", "eval"}
 DRIVER_NAME = re.compile(r"^draw(-[a-z0-9]+)*$")
 BANNED_NAME = re.compile(r"(^|-)(batch|phase|m\d+|v\d+|extra|misc)($|-|\d)")
-KEY_TYPES = {"int", "number", "rational", "point", "list", "id", "ref", "macro", "choice", "bool", "text", "keyval"}
+KEY_TYPES = {"int", "number", "rational", "rat", "real", "point", "list", "id", "ref", "macro", "choice", "bool", "text", "expr", "keyval", "map<text>"}
 KEBAB = re.compile(r"^[a-z][a-z0-9]*(-[a-z0-9]+)*$")
 GROUPS = {f"N{i}" for i in range(1, 9)}
 MAX_FILE_LINES, MAX_FUNCTION_LINES = 600, 60
@@ -69,6 +69,8 @@ class Report:
 
 
 def check_keys(report, keys, source):
+    if "keys" in keys and isinstance(keys["keys"], dict) and "type" not in keys["keys"]:
+        keys = keys["keys"]
     for name, spec in keys.items():
         if not KEBAB.match(name):
             report.add("K7", source, f"khóa `{name}` không phải kebab-case")
@@ -339,7 +341,7 @@ def clean_install(root, name, work):
 
 ENGINES = ("pdftex", "xetex", "luatex")
 PARTS = (*ENGINES, "rest")
-MAINLINE = "style/p0-freeze"
+MAINLINE = "rebuild"
 
 
 def changed_packages(library, base):

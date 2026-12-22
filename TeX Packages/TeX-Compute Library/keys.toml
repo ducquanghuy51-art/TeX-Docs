@@ -1,48 +1,80 @@
-# Từ điển khóa chung (plan-003, mục 6.2). Một tên chỉ có một nghĩa và một kiểu.
-# Kiểu: int, number, rational, point, list, id, ref, macro, choice, bool, text, keyval.
+# Từ điển khóa chung của TeX-Compute Library (design-001 mục 6, khuôn A1).
 
-[id]
-type = "id"
-meaning = "Đối tượng được tạo hoặc dùng"
+[keys.id]
+type    = "id"
+meaning = "Tên đối tượng"
+owner   = "tccore"
+example = "u1"
 
-[from]
-type = "ref"
-meaning = "Giá trị nguồn, dạng id.trường"
+[keys.from]
+type    = "ref"
+meaning = "Đường trường nguồn (id.trường[.chỉ-số])"
+owner   = "tccore"
+example = "u1.probability"
 
-[into]
-type = "macro"
-meaning = "Macro nhận kết quả"
+[keys.into]
+type    = "macro"
+meaning = "Macro nhận giá trị dạng Val"
+owner   = "tccore"
+example = "\\res"
 
-[preset]
-type = "text"
-meaning = "Nhóm khóa đã đặt tên"
+[keys.decimals]
+type    = "int"
+meaning = "Số chữ số thập phân khi in hoặc vẽ (không có: in chính xác)"
+owner   = "tccore"
+example = "2"
 
-[theme]
-type = "text"
-meaning = "Theme đang dùng"
+[keys.form]
+type    = "choice"
+meaning = "Dạng trình bày khi in"
+owner   = "tccore"
+default = "auto"
+choices = ["auto", "fraction", "mixed", "decimal", "percent"]
+example = "auto"
 
-[style]
-type = "keyval"
-meaning = "Ghi đè hình thức tại chỗ"
-
-[number]
-type = "choice"
-choices = ["exact", "float"]
-default = "exact"
-meaning = "Kiểu số"
-
-[decimals]
-type = "int"
-meaning = "Số chữ số thập phân, không âm"
-
-[locale]
-type = "choice"
-choices = ["vi", "en"]
+[keys.locale]
+type    = "choice"
+meaning = "Ngôn ngữ hiển thị và thông báo"
+owner   = "tccore"
 default = "vi"
-meaning = "Ngôn ngữ định dạng và thông báo"
+choices = ["vi", "en"]
+example = "vi"
 
-[on-error]
-type = "choice"
-choices = ["error", "warning", "silent"]
+[keys.on-error]
+type    = "choice"
+meaning = "Cách xử lý khi gặp lỗi"
+owner   = "tccore"
 default = "error"
-meaning = "Cách xử lý khi có lỗi"
+choices = ["error", "warning", "silent"]
+example = "error"
+
+[keys.preset]
+type    = "text"
+meaning = "Tên bộ thiết lập khóa đặt trước"
+owner   = "tccore"
+example = "default"
+
+[keys.theme]
+type    = "text"
+meaning = "Tên theme dùng khi vẽ"
+owner   = "tccore"
+example = "default"
+
+[keys.style]
+type    = "map<text>"
+meaning = "Ghi đè kiểu theo vai trò: {vai-trò = {khóa TikZ}}"
+owner   = "tccore"
+example = "{axis = {thick}}"
+
+[keys.method]
+type    = "choice"
+meaning = "Phương pháp giải (theo đối tượng)"
+owner   = "tccore"
+choices = ["auto"]
+example = "auto"
+
+[keys.limit]
+type    = "int"
+meaning = "Nâng giới hạn đầu vào có chủ ý (theo đối tượng)"
+owner   = "tccore"
+example = "12"

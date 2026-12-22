@@ -1,9 +1,0 @@
-This is a generated file for the l3build validation system.
-Don't change this file in any respect.
-============================================================
-TEST 1: vietnamese-messages
-============================================================
-Package fastlinalg Info: '1,2;3' kh^^c3^^b4ng ph^^e1^^ba^^a3i ma tr^^e1^^ba^^adn: c^^c3^^a1c h^^c3^^a0ng c^^c3^^a1ch nhau b^^e1^^bb^^9fi ';', c^^c3^^a1c ^^c3^^b4 b^^e1^^bb^^9fi ','; m^^e1^^bb^^8di h^^c3^^a0ng c^^c3^^b3 c^^c3^^b9ng s^^e1^^bb^^91 l^^c6^^b0^^e1^^bb^^a3ng s^^e1^^bb^^91.
-Package tccore Info: Kh^^c3^^b4ng c^^c3^^b3 ^^c4^^91^^e1^^bb^^91i t^^c6^^b0^^e1^^bb^^a3ng 'Nothing'. H^^c3^^a3y t^^e1^^ba^^a1o n^^c3^^b3 tr^^c6^^b0^^e1^^bb^^9bc khi ^^c4^^91^^e1^^bb^^8dc.
-Package fastlinalg Info: 'S' kh^^c3^^b4ng ph^^e1^^ba^^a3i region.
-============================================================

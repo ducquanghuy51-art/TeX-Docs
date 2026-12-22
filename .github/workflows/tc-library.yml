@@ -47,14 +47,15 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           base=""
-          if [ "$GITHUB_REF_NAME" != "style/p0-freeze" ]; then
-            git fetch -q origin style/p0-freeze || true
-            base=$(git merge-base HEAD origin/style/p0-freeze 2>/dev/null || true)
+          if [ "$GITHUB_REF_NAME" != "rebuild" ]; then
+            git fetch -q origin rebuild || true
+            base=$(git merge-base HEAD origin/rebuild 2>/dev/null || true)
           fi
           echo "matrix=$(python "$LIBRARY/tools/check.py" matrix --ref "$GITHUB_REF_NAME" ${base:+--base $base})" >> "$GITHUB_OUTPUT"
 
   full:
     needs: plan
+    if: needs.plan.outputs.matrix != '{"include": []}'
     runs-on: ubuntu-latest
     name: full (${{ matrix.package }}, ${{ matrix.part }}, ${{ matrix.texlive }})
     permissions:
