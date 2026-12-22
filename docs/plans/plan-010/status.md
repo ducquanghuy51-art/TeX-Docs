@@ -27,7 +27,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R2-04 | R2-02 | M | xong | rebuild-r2-04 | 1d4477c | 6/6 job xanh (ci-report) |
 | R2-05 | R2-04 |  | xong | rebuild-r2-05 | 96e17fa | 6/6 job xanh (ci-report) |
 | R2-06 | R2-03 |  | xong | rebuild-r2-06 | 01d94d0 | 6/6 job xanh (ci-report) |
-| R2-07 | R2-06 | M | chưa làm | | |  |
+| R2-07 | R2-06 | M | đang làm | rebuild-r2-07 | |  |
 | R2-08 | R2-07 |  | chưa làm | | |  |
 | R2-09 | R2-08 |  | chưa làm | | |  |
 | R2-10 | R2-09 | M | chưa làm | | |  |
