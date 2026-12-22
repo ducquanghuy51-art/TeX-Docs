@@ -1,0 +1,462 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Typed values}
+%
+% Single source for reading, converting, and printing all value types:
+% |int|, |rat|, |surd|, |real|, |bool|, |text|, |point|, |expr|, and
+% |list<T>|.
+%
+% \begin{function}{\tc_value_read:nnNTF}
+%   \begin{syntax}
+%     \cs{tc_value_read:nnNTF} \Arg{type} \Arg{text} \meta{tl var}
+%   \end{syntax}
+%   Parses \Arg{text} into canonical storage form without raising
+%   errors. Returns false on invalid input. Not expandable.
+% \end{function}
+%
+% \begin{function}[EXP]
+%   {
+%     \tc_value_val:nn, \tc_value_decimal:nnn, \tc_value_fp:nn,
+%     \tc_value_count:nn, \tc_value_item:nnn
+%   }
+%   \begin{syntax}
+%     \cs{tc_value_val:nn} \Arg{type} \Arg{stored}
+%   \end{syntax}
+%   Returns Val form, rounded decimal, floating-point string, list count,
+%   or 1-based list element. Expandable.
+% \end{function}
+%
+% \begin{function}{\tc_value_print:nnn}
+%   \begin{syntax}
+%     \cs{tc_value_print:nnn} \Arg{type} \Arg{stored} \Arg{keys}
+%   \end{syntax}
+%   Typesets the value using keys |decimals|, |form|, and |locale|.
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Typed values}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=tc>
+\tl_new:N \l_@@_val_tmp_tl
+\tl_new:N \l_@@_val_num_tl
+\tl_new:N \l_@@_val_den_tl
+\tl_new:N \l_@@_val_acc_tl
+\tl_new:N \l_@@_val_item_tl
+\tl_new:N \l_@@_val_dec_tl
+\tl_new:N \l_@@_val_form_tl
+\tl_new:N \l_@@_val_loc_tl
+\bool_new:N \l_@@_val_ok_bool
+\seq_new:N \l_@@_val_seq
+\seq_new:N \l_@@_val_parts_seq
+%    \end{macrocode}
+%
+% \subsection{Reading}
+%
+%    \begin{macrocode}
+\prg_new_protected_conditional:Npnn \tc_value_read:nnN #1#2#3
+  { T, F, TF }
+  {
+    \str_if_eq:enTF { \str_range:nnn {#1} { 1 } { 5 } } { list< }
+      {
+        \exp_args:Ne \@@_val_read_list:nnN
+          { \str_range:nnn {#1} { 6 } { -2 } } {#2} #3
+      }
+      { \@@_val_read_scalar:nnN {#1} {#2} #3 }
+  }
+\cs_new_protected:Npn \@@_val_read_scalar:nnN #1#2#3
+  {
+    \str_case:nnF {#1}
+      {
+        { int }   { \@@_val_read_int:nN {#2} #3 }
+        { rat }   { \@@_val_read_rat:nN {#2} #3 }
+        { real }  { \@@_val_read_real:nN {#2} #3 }
+        { bool }  { \@@_val_read_bool:nN {#2} #3 }
+        { text }
+          { \tl_set:Ne #3 { \tl_to_str:n {#2} } \prg_return_true: }
+        { point } { \@@_val_read_point:nN {#2} #3 }
+        { surd }  { \@@_val_read_surd:nN {#2} #3 }
+        { expr }  { \@@_val_read_expr:nN {#2} #3 }
+      }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_val_read_int:nN #1#2
+  {
+    \regex_match:nnTF { \A \s* [\+\-]? \s* \d+ \s* \Z } {#1}
+      {
+        \tl_set:Ne #2 { \tc_bigint_norm:n {#1} }
+        \prg_return_true:
+      }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_val_read_rat:nN #1#2
+  {
+    \regex_extract_once:nnNTF
+      {
+        \A \s* ([\+\-]?) \s* (\d+)
+        (?: [\.\,] (\d+) | \s* / \s* ([\+\-]?\d+) )? \s* \Z
+      }
+      {#1} \l_@@_val_parts_seq
+      {
+        \tl_set:Ne \l_@@_val_num_tl
+          {
+            \seq_item:Nn \l_@@_val_parts_seq { 2 }
+            \seq_item:Nn \l_@@_val_parts_seq { 3 }
+            \seq_item:Nn \l_@@_val_parts_seq { 4 }
+          }
+        \tl_set:Ne \l_@@_val_den_tl
+          { \seq_item:Nn \l_@@_val_parts_seq { 5 } }
+        \tl_if_empty:NT \l_@@_val_den_tl
+          {
+            \tl_set:Ne \l_@@_val_den_tl
+              {
+                1
+                \prg_replicate:nn
+                  {
+                    \str_count:e
+                      { \seq_item:Nn \l_@@_val_parts_seq { 4 } }
+                  }
+                  { 0 }
+              }
+          }
+        \str_if_eq:enTF { \tc_bigint_norm:n { \l_@@_val_den_tl } } { 0 }
+          { \prg_return_false: }
+          {
+            \tl_set:Ne #2
+              {
+                \exp_args:Nee \tc_rat_norm:nn
+                  { \tc_bigint_norm:n { \l_@@_val_num_tl } }
+                  { \tc_bigint_norm:n { \l_@@_val_den_tl } }
+              }
+            \prg_return_true:
+          }
+      }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_val_read_real:nN #1#2
+  {
+    \tl_set:Ne \l_@@_val_tmp_tl
+      { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
+    \tl_replace_all:Nnn \l_@@_val_tmp_tl { , } { . }
+    \regex_match:NVTF
+      \c_@@_val_real_regex \l_@@_val_tmp_tl
+      {
+        \tl_set:Ne #2 { \fp_to_tl:n { \l_@@_val_tmp_tl } }
+        \prg_return_true:
+      }
+      { \prg_return_false: }
+  }
+\regex_const:Nn \c_@@_val_real_regex
+  { \A [\+\-]? \d+ (?:\.\d+)? (?:[eE][\+\-]?\d+)? \Z }
+\cs_new_protected:Npn \@@_val_read_bool:nN #1#2
+  {
+    \str_case:enF { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
+      {
+        { true }  { \tl_set:Nn #2 { 1 } \prg_return_true: }
+        { 1 }     { \tl_set:Nn #2 { 1 } \prg_return_true: }
+        { false } { \tl_set:Nn #2 { 0 } \prg_return_true: }
+        { 0 }     { \tl_set:Nn #2 { 0 } \prg_return_true: }
+      }
+      { \prg_return_false: }
+  }
+\cs_generate_variant:Nn \str_case:nnF { e }
+\cs_generate_variant:Nn \tl_trim_spaces:n { e }
+\cs_new_protected:Npn \@@_val_read_surd:nN #1#2
+  {
+    \int_compare:nNnTF { \tl_count:n {#1} } = { 3 }
+      { \tl_set:Nn #2 {#1} \prg_return_true: }
+      {
+        \tc_value_read:nnNTF { rat } {#1} \l_@@_val_tmp_tl
+          {
+            \tl_set:Ne #2 { \l_@@_val_tmp_tl { 1 } }
+            \prg_return_true:
+          }
+          { \prg_return_false: }
+      }
+  }
+\cs_new_protected:Npn \@@_val_read_expr:nN #1#2
+  {
+    \cs_if_exist:NTF \tc_expr_normalize:nN
+      { \tc_expr_normalize:nN {#1} #2 \prg_return_true: }
+      { \tl_set:Ne #2 { \tl_to_str:n {#1} } \prg_return_true: }
+  }
+\cs_new_protected:Npn \@@_val_read_point:nN #1#2
+  {
+    \tl_set:Ne \l_@@_val_tmp_tl
+      { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
+    \regex_extract_once:nVNTF
+      { \A \( (.*) \) \Z } \l_@@_val_tmp_tl \l_@@_val_parts_seq
+      {
+        \seq_set_split:Nne \l_@@_val_seq { , }
+          { \seq_item:Nn \l_@@_val_parts_seq { 2 } }
+        \bool_if:nTF
+          {
+            \int_compare_p:nNn { \seq_count:N \l_@@_val_seq } = { 2 }
+            || \int_compare_p:nNn { \seq_count:N \l_@@_val_seq } = { 3 }
+          }
+          { \@@_val_read_coords:N #2 }
+          { \prg_return_false: }
+      }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_val_read_coords:N #1
+  {
+    \tl_clear:N \l_@@_val_acc_tl
+    \bool_set_true:N \l_@@_val_ok_bool
+    \seq_map_inline:Nn \l_@@_val_seq
+      {
+        \bool_if:NT \l_@@_val_ok_bool
+          {
+            \tc_value_read:nnNTF { rat } {##1} \l_@@_val_item_tl
+              {
+                \tl_put_right:Ne \l_@@_val_acc_tl
+                  { { \exp_not:V \l_@@_val_item_tl } }
+              }
+              { \bool_set_false:N \l_@@_val_ok_bool }
+          }
+      }
+    \bool_if:NTF \l_@@_val_ok_bool
+      { \tl_set_eq:NN #1 \l_@@_val_acc_tl \prg_return_true: }
+      { \prg_return_false: }
+  }
+\cs_new_protected:Npn \@@_val_read_list:nnN #1#2#3
+  {
+    \seq_set_split:Nnn \l_@@_val_seq { , } {#2}
+    \tl_clear:N \l_@@_val_acc_tl
+    \bool_set_true:N \l_@@_val_ok_bool
+    \seq_map_inline:Nn \l_@@_val_seq
+      {
+        \bool_if:NT \l_@@_val_ok_bool
+          {
+            \tl_if_blank:nF {##1}
+              {
+                \tc_value_read:nnNTF {#1} {##1} \l_@@_val_item_tl
+                  {
+                    \tl_put_right:Ne \l_@@_val_acc_tl
+                      { { \exp_not:V \l_@@_val_item_tl } }
+                  }
+                  { \bool_set_false:N \l_@@_val_ok_bool }
+              }
+          }
+      }
+    \bool_if:NTF \l_@@_val_ok_bool
+      { \tl_set_eq:NN #3 \l_@@_val_acc_tl \prg_return_true: }
+      { \prg_return_false: }
+  }
+\cs_generate_variant:Nn \@@_val_read_list:nnN { e }
+%    \end{macrocode}
+%
+% \subsection{Val, Decimal, Floating-Point, and List access}
+%
+%    \begin{macrocode}
+\cs_new:Npn \tc_value_val:nn #1#2
+  {
+    \str_if_eq:enTF { \str_range:nnn {#1} { 1 } { 5 } } { list< }
+      {
+        \exp_args:Ne \@@_val_list:nn
+          { \str_range:nnn {#1} { 6 } { -2 } } {#2}
+      }
+      { \@@_val_scalar:nn {#1} {#2} }
+  }
+\cs_new:Npn \@@_val_scalar:nn #1#2
+  {
+    \str_case:nnF {#1}
+      {
+        { int }   {#2}
+        { rat }   { \@@_val_rat:nn #2 }
+        { surd }  { \@@_val_surd:nnn #2 }
+        { real }  {#2}
+        { bool }  { \str_if_eq:nnTF {#2} { 1 } { true } { false } }
+        { text }  {#2}
+        { expr }  {#2}
+        { point } { \@@_val_point:n {#2} }
+      }
+      {#2}
+  }
+\cs_new:Npn \@@_val_rat:nn #1#2
+  { \str_if_eq:nnTF {#2} { 1 } {#1} { #1/#2 } }
+\cs_new:Npn \@@_val_surd:nnn #1#2#3
+  {
+    \str_if_eq:nnTF {#3} { 1 }
+      { \@@_val_rat:nn {#1} {#2} }
+      { \@@_val_rat:nn {#1} {#2} *sqrt(#3) }
+  }
+\cs_new:Npn \@@_val_point:n #1
+  {
+    (
+    \int_compare:nNnTF { \tl_count:n {#1} } = { 2 }
+      {
+        \@@_val_rat:ee { \tl_item:nn {#1} { 1 } }
+        ,~
+        \@@_val_rat:ee { \tl_item:nn {#1} { 2 } }
+      }
+      {
+        \@@_val_rat:ee { \tl_item:nn {#1} { 1 } }
+        ,~
+        \@@_val_rat:ee { \tl_item:nn {#1} { 2 } }
+        ,~
+        \@@_val_rat:ee { \tl_item:nn {#1} { 3 } }
+      }
+    )
+  }
+\cs_new:Npn \@@_val_rat_group:n #1 { \@@_val_rat:nn #1 }
+\cs_new:Npn \@@_val_rat:ee #1 { \exp_args:Ne \@@_val_rat_group:n {#1} }
+\cs_new:Npn \@@_val_list:nn #1#2
+  { \@@_val_list_i:nn {#1} {#2} }
+\cs_new:Npn \@@_val_list_i:nn #1#2
+  {
+    \int_compare:nNnTF { \tl_count:n {#2} } = { 0 }
+      { }
+      {
+        \@@_val_list_step:nnn {#1} {#2} { 1 }
+      }
+  }
+\cs_new:Npn \@@_val_list_step:nnn #1#2#3
+  {
+    \int_compare:nNnF {#3} > { \tl_count:n {#2} }
+      {
+        \int_compare:nNnT {#3} > { 1 } { ,~ }
+        \exp_args:Nne \tc_value_val:nn {#1} { \tl_item:nn {#2} {#3} }
+        \exp_args:Nnne \@@_val_list_step:nnn {#1} {#2}
+          { \int_eval:n { #3 + 1 } }
+      }
+  }
+\cs_new:Npn \tc_value_decimal:nnn #1#2#3
+  {
+    \str_case:nnF {#1}
+      {
+        { int }  {#2}
+        { rat }  { \tc_number_round:nn {#2} {#3} }
+        { surd } { \@@_val_surd_dec:nnnn #2 {#3} }
+        { real } { \fp_eval:n { round ( #2 , #3 ) } }
+      }
+      { }
+  }
+\cs_new:Npn \@@_val_surd_dec:nnnn #1#2#3#4
+  { \fp_eval:n { round ( (#1) / (#2) * sqrt(#3) , #4 ) } }
+\cs_new:Npn \tc_value_fp:nn #1#2
+  {
+    \str_case:nnF {#1}
+      {
+        { int }  {#2}
+        { rat }  { \@@_val_rat_fp:nn #2 }
+        { surd } { \@@_val_surd_fp:nnn #2 }
+        { real } {#2}
+      }
+      { 0 }
+  }
+\cs_new:Npn \@@_val_rat_fp:nn #1#2 { \fp_eval:n { (#1) / (#2) } }
+\cs_new:Npn \@@_val_surd_fp:nnn #1#2#3
+  { \fp_eval:n { (#1) / (#2) * sqrt(#3) } }
+\cs_new:Npn \tc_value_count:nn #1#2 { \tl_count:n {#2} }
+\cs_new:Npn \tc_value_item:nnn #1#2#3 { \tl_item:nn {#2} {#3} }
+%    \end{macrocode}
+%
+% \subsection{Printing}
+%
+%    \begin{macrocode}
+\keys_define:nn { tc/print }
+  {
+    decimals .tl_set:N = \l_@@_val_dec_tl ,
+    form     .tl_set:N = \l_@@_val_form_tl ,
+    locale   .tl_set:N = \l_@@_val_loc_tl ,
+  }
+\cs_new_protected:Npn \tc_value_print:nnn #1#2#3
+  {
+    \group_begin:
+    \tl_clear:N \l_@@_val_dec_tl
+    \tl_set:Nn \l_@@_val_form_tl { auto }
+    \tl_set_eq:NN \l_@@_val_loc_tl \l_tc_locale_tl
+    \keys_set:nn { tc/print } {#3}
+    \tl_set_eq:NN \l_tc_locale_tl \l_@@_val_loc_tl
+    \str_case:nnF {#1}
+      {
+        { int }  { #2 }
+        { rat }  { \@@_val_print_rat:n {#2} }
+        { surd } { \tc_surd_format:n {#2} }
+        { real }
+          {
+            \tl_if_empty:NTF \l_@@_val_dec_tl
+              { \fp_eval:n { round ( #2 , 4 ) } }
+              { \fp_eval:n { round ( #2 , \l_@@_val_dec_tl ) } }
+          }
+        { bool }
+          {
+            \str_if_eq:VnTF \l_tc_locale_tl { en }
+              { \str_if_eq:nnTF {#2} { 1 } { true } { false } }
+              { \str_if_eq:nnTF {#2} { 1 } { dung } { sai } }
+          }
+        { text } { #2 }
+        { expr } { #2 }
+        { point } { \tc_value_val:nn { point } {#2} }
+      }
+      { \tc_value_val:nn {#1} {#2} }
+    \group_end:
+  }
+\cs_new_protected:Npn \@@_val_print_rat:n #1
+  {
+    \str_case:VnF \l_@@_val_form_tl
+      {
+        { decimal }
+          {
+            \tl_if_empty:NTF \l_@@_val_dec_tl
+              { \tc_number_format_decimal:nn {#1} { 4 } }
+              { \tc_number_format_decimal:nn {#1} { \l_@@_val_dec_tl } }
+          }
+        { percent }
+          {
+            \exp_args:Ne \tc_number_format_decimal:nn
+              { \tc_rat_mul:nn {#1} { {100}{1} } }
+              {
+                \tl_if_empty:NTF \l_@@_val_dec_tl
+                  { 2 } { \l_@@_val_dec_tl }
+              }
+            \%
+          }
+        { mixed } { \@@_val_print_mixed:nn #1 }
+      }
+      {
+        \tl_if_empty:NTF \l_@@_val_dec_tl
+          { \tc_number_format_fraction:n {#1} }
+          { \tc_number_format_decimal:nn {#1} { \l_@@_val_dec_tl } }
+      }
+  }
+\cs_new_protected:Npn \@@_val_print_mixed:nn #1#2
+  {
+    \int_compare:nNnTF
+      { \tc_bigint_cmp:nn { \tc_bigint_abs:n {#1} } {#2} } < { 0 }
+      { \tc_number_format_fraction:n { {#1}{#2} } }
+      {
+        \str_if_eq:enTF { \tc_bigint_umod:nn {#1} {#2} } { 0 }
+          { \tc_bigint_norm:n {#1} }
+          {
+            \int_compare:nNnT { \tc_bigint_sign:n {#1} } < { 0 } { - }
+            \tc_bigint_udiv:nn {#1} {#2}
+            \frac{ \tc_bigint_umod:nn {#1} {#2} }{ #2 }
+          }
+      }
+  }
+% Required V variants (B7)
+\cs_generate_variant:Nn \tc_value_val:nn { nV }
+\cs_generate_variant:Nn \tc_value_decimal:nnn { nVn }
+\cs_generate_variant:Nn \tc_value_fp:nn { nV }
+\cs_generate_variant:Nn \tc_value_print:nnn { nVn }
+\cs_generate_variant:Nn \tc_value_count:nn { nV }
+\cs_generate_variant:Nn \tc_value_item:nnn { nVn }
+\cs_generate_variant:Nn \tc_value_val:nn { ne }
+\cs_generate_variant:Nn \seq_set_split:Nnn { Nne }
+\cs_generate_variant:Nn \regex_match:NnTF { NVTF }
+\cs_generate_variant:Nn \regex_extract_once:nnNTF { nVNTF }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
