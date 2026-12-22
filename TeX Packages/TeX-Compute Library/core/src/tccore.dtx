@@ -6,6 +6,7 @@
 \ifdefined\UserDocOnly \DisableImplementation \fi
 \begin{document}
 \DocInput{tccore.dtx}
+\DocInput{tccore-msg.dtx}
 \DocInput{tccore-keys.dtx}
 \DocInput{tccore-api.dtx}
 \DocInput{tccore-draw.dtx}
@@ -69,6 +70,7 @@
 \keys_define:nn { tccore }
   { draw .bool_gset:N = \g_@@_draw_bool }
 \ProcessKeyOptions [ tccore ]
+\file_input:n { tccore-msg.code.tex }
 \file_input:n { tccore-api.code.tex }
 \bool_if:NT \g_@@_draw_bool
   { \file_input:n { tccore-draw.code.tex } }
