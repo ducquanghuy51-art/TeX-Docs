@@ -1,12 +1,7 @@
-status: failure
-sha: d08561a7ed504ebfd398dd97367990f449bbedb6
+status: success
+sha: 1d4477c5413df539cebc919c8993a64a384b24c3
 job: core-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[check] core: `l3build check -e pdftex` trả mã 1
-Running checks on
-  bigint-01 (1/4)
-Error: failed to find any reference or expectation file for bigint-01!
-
-HỎNG: 1 lỗi
+ĐẠT
