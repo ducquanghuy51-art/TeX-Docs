@@ -2,6 +2,6 @@ name    = "tccore"
 prefix  = "TC"
 meaning = "Lõi chung của TeX-Compute Library"
 draw    = true
-modules = ["msg", "number", "bigint", "rat", "surd", "value", "parse", "setup", "command",
+modules = ["msg", "bigint", "rat", "number", "surd", "value", "parse", "setup", "command",
            "store", "object", "expr", "eval", "lua", "theme", "draw"]
 themes  = ["default", "sgk-vietnam", "cornell-pastel", "handwriting-sketch", "chalkboard-edu", "class-sync"]

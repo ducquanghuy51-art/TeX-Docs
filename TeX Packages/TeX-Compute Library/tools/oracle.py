@@ -237,6 +237,9 @@ def check(packages, count=COUNT):
         for path in sorted(oracle_dir.glob("*.py")):
             if path.name == "legacy.py" or path.name.startswith("_"):
                 continue
+            mod = _load_oracle(path)
+            if not hasattr(mod, "OBJECT"):
+                continue
             obj_errors = check_object(root, manifest, path, count=count)
             errors.extend(obj_errors[:MAX_REPORT_PER_OBJECT])
             if len(obj_errors) > MAX_REPORT_PER_OBJECT:
