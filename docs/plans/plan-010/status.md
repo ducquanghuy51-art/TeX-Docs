@@ -21,7 +21,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R1-06 | R1-01 |  | xong | rebuild-r1-06 | 57c9e38 | `tools` success (ci-report) |
 | R1-07 | R1-01 |  | xong | rebuild-r1-07 | 36de973 | `tools` success (ci-report) |
 | R1-08 | R1-03 |  | xong | rebuild-r1-08 | d0183b8 | `tools` success (ci-report) |
-| R2-01 | R1-02, R1-03 |  | đang làm | rebuild-r2-01 | |  |
+| R2-01 | R1-02, R1-03 |  | xong | rebuild-r2-01 | 01daf4d | `tools` + 4 job `core` xanh (ci-report) |
 | R2-02 | R2-01 |  | chưa làm | | |  |
 | R2-03 | R2-02 |  | chưa làm | | |  |
 | R2-04 | R2-03 | M | chưa làm | | |  |
