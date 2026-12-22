@@ -1,0 +1,4 @@
+status: failure
+sha: bfc831588d2475fa71e315e82769e984da5c5e4e
+job: core-luatex-latest
+
