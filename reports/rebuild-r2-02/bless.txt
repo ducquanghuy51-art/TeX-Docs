@@ -1,0 +1,46 @@
+status: success
+sha: bfc831588d2475fa71e315e82769e984da5c5e4e
+job: bless
+
+Creating and copying msg-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./msg-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./tccore.sty (./tccore-msg.code.tex) (./tccore-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file msg-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: standard-messages-en
+============================================================
+============================================================
+
+============================================================
+TEST 2: standard-messages-vi
+============================================================
+============================================================
+
+============================================================
+TEST 3: silent-mode
+============================================================
+SILENT-OK
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
+Transcript written on msg-01.log.
