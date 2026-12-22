@@ -55,7 +55,8 @@ jobs:
 
   full:
     needs: plan
-    if: needs.plan.outputs.matrix != '{"include": []}'
+    if: >-
+      needs.plan.outputs.matrix != '{"include": []}'
     runs-on: ubuntu-latest
     name: full (${{ matrix.package }}, ${{ matrix.part }}, ${{ matrix.texlive }})
     permissions:
