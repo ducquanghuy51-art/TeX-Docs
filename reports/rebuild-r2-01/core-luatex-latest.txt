@@ -1,4 +1,7 @@
-status: cancelled
-sha: 414550001f0034563adbf4cc6399c7535fe92050
+status: success
+sha: 01daf4d42b3688835bd93b07ecdc555463a107d1
 job: core-luatex-latest
 
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+ĐẠT
