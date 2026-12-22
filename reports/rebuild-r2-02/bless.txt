@@ -1,17 +1,16 @@
 status: success
-sha: bfc831588d2475fa71e315e82769e984da5c5e4e
+sha: faaa88fb2dcebd9078032f0d651876d6b8b77b3e
 job: bless
 
-Creating and copying msg-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+Creating and copying msg-01.xetex.tlg
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex)
  restricted \write18 enabled.
- (./ascii.tcx)
 entering extended mode
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./msg-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+(./msg-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./tccore.sty (./tccore-msg.code.tex) (./tccore-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./tccore.sty (./tccore-msg.code.tex) (./tccore-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-xetex.def)
 No file msg-01.aux.
 
 START-TEST-LOG
