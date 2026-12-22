@@ -1,0 +1,684 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Big integers}
+%
+% Integers of any length, written as digit strings with an optional
+% minus sign. Sums, products and quotients are expandable.
+%
+% \begin{function}[EXP]
+%   {\tc_bigint_add:nn, \tc_bigint_sub:nn, \tc_bigint_mul:nn, \tc_bigint_pow:nn}
+%   \begin{syntax}
+%     \cs{tc_bigint_add:nn} \Arg{a} \Arg{b}
+%   \end{syntax}
+%   Sum, difference, product and non-negative integer power. Expandable.
+% \end{function}
+%
+% \begin{function}[EXP]
+%   {\tc_bigint_udiv:nn, \tc_bigint_umod:nn, \tc_bigint_gcd:nn}
+%   \begin{syntax}
+%     \cs{tc_bigint_udiv:nn} \Arg{a} \Arg{b}
+%   \end{syntax}
+%   Quotient, remainder and greatest common divisor of $|a|$ and $|b|$.
+%   Expandable.
+% \end{function}
+%
+% \begin{function}{\tc_bigint_divmod:nnNN}
+%   \begin{syntax}
+%     \cs{tc_bigint_divmod:nnNN} \Arg{a} \Arg{b} \meta{q} \meta{r}
+%   \end{syntax}
+%   Truncating division into two variables, with signs. Not expandable.
+% \end{function}
+%
+% \begin{function}[EXP]
+%   {
+%     \tc_bigint_norm:n, \tc_bigint_sign:n, \tc_bigint_abs:n,
+%     \tc_bigint_neg:n, \tc_bigint_cmp:nn
+%   }
+%   \begin{syntax}
+%     \cs{tc_bigint_cmp:nn} \Arg{a} \Arg{b}
+%   \end{syntax}
+%   Canonical form, sign, absolute value, negation, and comparison
+%   ($-1$, $0$ or $1$). Expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Big integers}
+%
+% Base $10^4$ with a fast path on 32-bit integers, ported from the
+% \pkg{fastgraph} kernel. Unlike the original, long division skips the
+% trial products when a quotient digit is zero.
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=tc>
+\tl_new:N \l_@@_bigint_tmp_tl
+% Helper: normalize integer string (strip leading zeros, handle "-0" -> "0")
+\cs_new:Npn \tc_bigint_norm:n #1
+  { \@@_bigint_norm_i:e { \exp_args:Ne \tl_trim_spaces:n {#1} } }
+\cs_new:Npn \@@_bigint_norm_i:n #1
+  {
+    \tl_if_empty:nTF {#1}
+      { 0 }
+      { \@@_bigint_norm_ii:w #1 \q_stop }
+  }
+\cs_generate_variant:Nn \@@_bigint_norm_i:n { e }
+\cs_new:Npn \@@_bigint_norm_ii:w #1#2 \q_stop
+  {
+    \str_if_eq:nnTF {#1} { - }
+      { \@@_bigint_norm_neg:e { \@@_bigint_strip_zeros:n {#2} } }
+      {
+        \str_if_eq:nnTF {#1} { + }
+          { \@@_bigint_strip_zeros:n {#2} }
+          { \@@_bigint_strip_zeros:n { #1#2 } }
+      }
+  }
+\cs_new:Npn \@@_bigint_norm_neg:n #1
+  { \str_if_eq:nnTF {#1} { 0 } { 0 } { -#1 } }
+\cs_generate_variant:Nn \@@_bigint_norm_neg:n { e }
+
+\cs_new:Npn \@@_bigint_strip_zeros:n #1
+  {
+    \tl_if_empty:nTF {#1}
+      { 0 }
+      { \@@_bigint_strip_i:w #1 \q_stop }
+  }
+\cs_new:Npn \@@_bigint_strip_i:w #1#2 \q_stop
+  {
+    \str_if_eq:nnTF {#1} { 0 }
+      {
+        \tl_if_empty:nTF {#2}
+          { 0 }
+          { \@@_bigint_strip_i:w #2 \q_stop }
+      }
+      { #1#2 }
+  }
+
+% Sign & Absolute value of normalized BigInt
+\cs_new:Npn \tc_bigint_sign:n #1
+  { \@@_bigint_sign_i:e { \tc_bigint_norm:n {#1} } }
+\cs_new:Npn \@@_bigint_sign_i:n #1
+  {
+    \str_if_eq:nnTF {#1} { 0 }
+      { 0 }
+      { \@@_bigint_sign_ii:w #1 \q_stop }
+  }
+\cs_generate_variant:Nn \@@_bigint_sign_i:n { e }
+\cs_new:Npn \@@_bigint_sign_ii:w #1#2 \q_stop
+  { \str_if_eq:nnTF {#1} { - } { -1 } { 1 } }
+
+\cs_new:Npn \tc_bigint_abs:n #1
+  { \@@_bigint_abs_i:e { \tc_bigint_norm:n {#1} } }
+\cs_new:Npn \@@_bigint_abs_i:n #1
+  { \@@_bigint_abs_ii:w #1 \q_stop }
+\cs_generate_variant:Nn \@@_bigint_abs_i:n { e }
+\cs_new:Npn \@@_bigint_abs_ii:w #1#2 \q_stop
+  { \str_if_eq:nnTF {#1} { - } {#2} { #1#2 } }
+
+\cs_new:Npn \tc_bigint_neg:n #1
+  { \@@_bigint_neg_i:e { \tc_bigint_norm:n {#1} } }
+\cs_new:Npn \@@_bigint_neg_i:n #1
+  {
+    \str_if_eq:nnTF {#1} { 0 }
+      { 0 }
+      { \@@_bigint_neg_ii:w #1 \q_stop }
+  }
+\cs_generate_variant:Nn \@@_bigint_neg_i:n { e }
+\cs_new:Npn \@@_bigint_neg_ii:w #1#2 \q_stop
+  { \str_if_eq:nnTF {#1} { - } {#2} { -#1#2 } }
+
+% Compare two non-negative normalized digit strings A and B -> -1, 0, 1
+\cs_new:Npn \@@_bigint_ucmp:nn #1#2
+  {
+    \int_compare:nNnTF { \int_eval:n { \str_count:n {#1} } } <
+      { \int_eval:n { \str_count:n {#2} } }
+      { -1 }
+      {
+        \int_compare:nNnTF { \int_eval:n { \str_count:n {#1} } } >
+          { \int_eval:n { \str_count:n {#2} } }
+          { 1 }
+          { \@@_bigint_ucmp_lex:nn {#1} {#2} }
+      }
+  }
+\cs_new:Npn \@@_bigint_ucmp_lex:nn #1#2
+  {
+    \str_if_eq:nnTF {#1} {#2}
+      { 0 }
+      { \@@_bigint_ucmp_step:w #1 \q_mark #2 \q_stop }
+  }
+\cs_new:Npn \@@_bigint_ucmp_step:w #1#2 \q_mark #3#4 \q_stop
+  {
+    \int_compare:nNnTF {#1} < {#3}
+      { -1 }
+      {
+        \int_compare:nNnTF {#1} > {#3}
+          { 1 }
+          { \@@_bigint_ucmp_step:w #2 \q_mark #4 \q_stop }
+      }
+  }
+
+% Compare two signed BigInts #1 and #2 -> -1, 0, 1
+\cs_new:Npn \tc_bigint_cmp:nn #1#2
+  {
+    \@@_bigint_cmp_i:ee
+      { \tc_bigint_norm:n {#1} }
+      { \tc_bigint_norm:n {#2} }
+  }
+\cs_new:Npn \@@_bigint_cmp_i:nn #1#2
+  {
+    \str_if_eq:nnTF {#1} {#2}
+      { 0 }
+      {
+        \int_compare:nNnTF { \tc_bigint_sign:n {#1} } <
+          { \tc_bigint_sign:n {#2} }
+          { -1 }
+          {
+            \int_compare:nNnTF { \tc_bigint_sign:n {#1} } >
+              { \tc_bigint_sign:n {#2} }
+              { 1 }
+              {
+                \int_compare:nNnTF { \tc_bigint_sign:n {#1} } > 0
+                  { \@@_bigint_ucmp:nn {#1} {#2} }
+                  {
+                    \@@_bigint_ucmp:ee
+                      { \tc_bigint_abs:n {#2} }
+                      { \tc_bigint_abs:n {#1} }
+                  }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_cmp_i:nn { ee }
+\cs_generate_variant:Nn \@@_bigint_ucmp:nn { ee }
+
+% Unsigned addition of two non-negative digit strings A + B (expandable)
+\cs_new:Npn \@@_bigint_uadd:nn #1#2
+  {
+    \bool_if:nTF
+      {
+        ! \int_compare_p:nNn { \int_eval:n { \str_count:n {#1} } } > { 9 }
+        && ! \int_compare_p:nNn { \int_eval:n { \str_count:n {#2} } } >
+          { 9 }
+      }
+      { \int_eval:n { #1 + #2 } }
+      { \@@_bigint_uadd_big:nn {#1} {#2} }
+  }
+% Expandable digit-by-digit / chunk-by-chunk big addition via tail extraction
+\cs_new:Npn \@@_bigint_uadd_big:nn #1#2
+  { \@@_bigint_strip_zeros:e
+    { \@@_bigint_uadd_loop:nnn {#1} {#2} { 0 } } }
+\cs_generate_variant:Nn \@@_bigint_strip_zeros:n { e }
+
+\cs_new:Npn \@@_bigint_pad_four:n #1
+  {
+    \int_compare:nNnTF { \int_eval:n {#1} } < { 10 }
+      { 000 \int_eval:n {#1} }
+      {
+        \int_compare:nNnTF { \int_eval:n {#1} } < { 100 }
+          { 00 \int_eval:n {#1} }
+          {
+            \int_compare:nNnTF { \int_eval:n {#1} } < { 1000 }
+              { 0 \int_eval:n {#1} }
+              { \int_eval:n {#1} }
+          }
+      }
+  }
+
+\cs_new:Npn \@@_bigint_uadd_loop:nnn #1#2#3
+  {
+    \bool_if:nTF { \tl_if_empty_p:n {#1} && \tl_if_empty_p:n {#2} }
+      { \int_compare:nNnTF {#3} > { 0 } { \int_eval:n {#3} } { } }
+      {
+        \@@_bigint_uadd_chunk:eeee {#1} {#2} {#3}
+          {
+            \int_eval:n
+              {
+                ( \tl_if_empty:nTF {#1} { 0 }
+                  { \str_range:nnn {#1} { -4 } { -1 } } )
+                + ( \tl_if_empty:nTF {#2} { 0 }
+                  { \str_range:nnn {#2} { -4 } { -1 } } )
+                + #3
+              }
+          }
+      }
+  }
+\cs_new:Npn \@@_bigint_uadd_chunk:nnnn #1#2#3#4
+  {
+    \@@_bigint_uadd_loop:eee
+      { \int_compare:nNnTF { \int_eval:n { \str_count:n {#1} } } > { 4 }
+        { \str_range:nnn {#1} { 1 } { -5 } } { } }
+      { \int_compare:nNnTF { \int_eval:n { \str_count:n {#2} } } > { 4 }
+        { \str_range:nnn {#2} { 1 } { -5 } } { } }
+      { \int_eval:n { \int_div_truncate:nn {#4} { 10000 } } }
+    \@@_bigint_pad_four:n { \int_mod:nn {#4} { 10000 } }
+  }
+\cs_generate_variant:Nn \@@_bigint_uadd_chunk:nnnn { eeee }
+\cs_generate_variant:Nn \@@_bigint_uadd_loop:nnn { eee }
+
+% Unsigned subtraction A - B assuming A >= B >= 0 (expandable)
+\cs_new:Npn \@@_bigint_usub:nn #1#2
+  {
+    \int_compare:nNnTF { \int_eval:n { \str_count:n {#1} } } < { 10 }
+      { \int_eval:n { #1 - #2 } }
+      { \@@_bigint_strip_zeros:e
+        { \@@_bigint_usub_loop:nnn {#1} {#2} { 0 } } }
+  }
+\cs_new:Npn \@@_bigint_usub_loop:nnn #1#2#3
+  {
+    \bool_if:nTF { \tl_if_empty_p:n {#1} && \tl_if_empty_p:n {#2} }
+      { }
+      {
+        \@@_bigint_usub_chunk:eee {#1} {#2}
+          {
+            \int_eval:n
+              {
+                ( \tl_if_empty:nTF {#1} { 0 }
+                  { \str_range:nnn {#1} { -4 } { -1 } } )
+                - ( \tl_if_empty:nTF {#2} { 0 }
+                  { \str_range:nnn {#2} { -4 } { -1 } } )
+                - #3
+              }
+          }
+      }
+  }
+\cs_new:Npn \@@_bigint_usub_chunk:nnn #1#2#3
+  {
+    \int_compare:nNnTF {#3} < { 0 }
+      {
+        \@@_bigint_usub_loop:eee
+          { \int_compare:nNnTF { \int_eval:n { \str_count:n {#1} } } >
+            { 4 } { \str_range:nnn {#1} { 1 } { -5 } } { } }
+          { \int_compare:nNnTF { \int_eval:n { \str_count:n {#2} } } >
+            { 4 } { \str_range:nnn {#2} { 1 } { -5 } } { } }
+          { 1 }
+        \@@_bigint_pad_four:n { #3 + 10000 }
+      }
+      {
+        \@@_bigint_usub_loop:eee
+          { \int_compare:nNnTF { \int_eval:n { \str_count:n {#1} } } >
+            { 4 } { \str_range:nnn {#1} { 1 } { -5 } } { } }
+          { \int_compare:nNnTF { \int_eval:n { \str_count:n {#2} } } >
+            { 4 } { \str_range:nnn {#2} { 1 } { -5 } } { } }
+          { 0 }
+        \@@_bigint_pad_four:n {#3}
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_usub_chunk:nnn { eee }
+\cs_generate_variant:Nn \@@_bigint_usub_loop:nnn { eee }
+
+% Signed BigInt addition: \tc_bigint_add:nn {#1} {#2}
+\cs_new:Npn \tc_bigint_add:nn #1#2
+  {
+    \@@_bigint_add_i:ee
+      { \tc_bigint_norm:n {#1} }
+      { \tc_bigint_norm:n {#2} }
+  }
+\cs_new:Npn \@@_bigint_add_i:nn #1#2
+  {
+    \bool_if:nTF
+      {
+        ! \int_compare_p:nNn { \int_eval:n { \str_count:n {#1} } } > { 9 }
+        && ! \int_compare_p:nNn { \int_eval:n { \str_count:n {#2} } } >
+          { 9 }
+      }
+      { \int_eval:n { (#1) + (#2) } }
+      {
+        \@@_bigint_add_signed:eeee
+          { \tc_bigint_sign:n {#1} }
+          { \tc_bigint_abs:n {#1} }
+          { \tc_bigint_sign:n {#2} }
+          { \tc_bigint_abs:n {#2} }
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_add_i:nn { ee }
+
+\cs_new:Npn \@@_bigint_add_signed:nnnn #1#2#3#4
+  {
+    \int_compare:nNnTF {#1} = { 0 }
+      { \int_compare:nNnTF {#3} < { 0 } { -#4 } {#4} }
+      {
+        \int_compare:nNnTF {#3} = { 0 }
+          { \int_compare:nNnTF {#1} < { 0 } { -#2 } {#2} }
+          {
+            \int_compare:nNnTF {#1} = {#3}
+              {
+                \int_compare:nNnTF {#1} < { 0 } { - } { }
+                \@@_bigint_uadd:nn {#2} {#4}
+              }
+              {
+                \int_case:nn { \@@_bigint_ucmp:nn {#2} {#4} }
+                  {
+                    { 0 }  { 0 }
+                    { 1 } 
+                      { \int_compare:nNnTF {#1} < { 0 } { - } { }
+                        \@@_bigint_usub:nn {#2} {#4} }
+                    { -1 }
+                      { \int_compare:nNnTF {#3} < { 0 } { - } { }
+                        \@@_bigint_usub:nn {#4} {#2} }
+                  }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_add_signed:nnnn { eeee }
+
+% Signed BigInt subtraction: \tc_bigint_sub:nn {#1} {#2}
+\cs_new:Npn \tc_bigint_sub:nn #1#2
+  { \tc_bigint_add:ne {#1} { \tc_bigint_neg:n {#2} } }
+\cs_generate_variant:Nn \tc_bigint_add:nn { ne, ee }
+
+% Multiply unsigned BigInt A by small integer 0 <= k < 10000
+\cs_new:Npn \@@_bigint_umul_small:nn #1#2
+  {
+    \int_compare:nNnTF { \int_eval:n {#2} } = { 0 }
+      { 0 }
+      { \@@_bigint_strip_zeros:e
+        { \@@_bigint_umul_small_loop:nnn {#1} {#2} { 0 } } }
+  }
+\cs_new:Npn \@@_bigint_umul_small_loop:nnn #1#2#3
+  {
+    \tl_if_empty:nTF {#1}
+      { \int_compare:nNnTF {#3} > { 0 } { \int_eval:n {#3} } { } }
+      {
+        \@@_bigint_umul_small_chunk:een {#1} {#2}
+          {
+            \int_eval:n
+              { ( \str_range:nnn {#1} { -4 } { -1 } ) * (#2) + (#3) }
+          }
+      }
+  }
+\cs_new:Npn \@@_bigint_umul_small_chunk:nnn #1#2#3
+  {
+    \@@_bigint_umul_small_loop:eee
+      { \int_compare:nNnTF { \int_eval:n { \str_count:n {#1} } } > { 4 }
+        { \str_range:nnn {#1} { 1 } { -5 } } { } }
+      {#2}
+      { \int_eval:n { \int_div_truncate:nn {#3} { 10000 } } }
+    \@@_bigint_pad_four:n { \int_mod:nn {#3} { 10000 } }
+  }
+\cs_generate_variant:Nn \@@_bigint_umul_small_chunk:nnn { een }
+\cs_generate_variant:Nn \@@_bigint_umul_small_loop:nnn { eee }
+
+% Unsigned BigInt multiplication A * B (chunked base 10000)
+\cs_new:Npn \@@_bigint_umul:nn #1#2
+  {
+    \bool_if:nTF
+      { \str_if_eq_p:nn {#1} { 0 } || \str_if_eq_p:nn {#2} { 0 } }
+      { 0 }
+      {
+        \int_compare:nNnTF
+          { \int_eval:n { \str_count:n {#1} + \str_count:n {#2} } } <
+            { 10 }
+          { \int_eval:n { (#1) * (#2) } }
+          { \@@_bigint_umul_big:nn {#1} {#2} }
+      }
+  }
+\cs_new:Npn \@@_bigint_umul_big:nn #1#2
+  {
+    \int_compare:nNnTF { \int_eval:n { \str_count:n {#2} } } > { 4 }
+      {
+        \@@_bigint_uadd:ee
+          {
+            \@@_bigint_umul_big:ne {#1}
+              { \str_range:nnn {#2} { 1 } { -5 } }
+            0000
+          }
+          {
+            \@@_bigint_umul_small:ne {#1}
+              { \int_eval:n { \str_range:nnn {#2} { -4 } { -1 } } }
+          }
+      }
+      { \@@_bigint_umul_small:ne {#1} { \int_eval:n {#2} } }
+  }
+\cs_generate_variant:Nn \@@_bigint_umul_big:nn { ne }
+\cs_generate_variant:Nn \@@_bigint_umul_small:nn { ne }
+\cs_generate_variant:Nn \@@_bigint_uadd:nn { ee }
+
+% Signed BigInt multiplication: \tc_bigint_mul:nn {#1} {#2}
+\cs_new:Npn \tc_bigint_mul:nn #1#2
+  {
+    \@@_bigint_mul_i:ee
+      { \tc_bigint_norm:n {#1} }
+      { \tc_bigint_norm:n {#2} }
+  }
+\cs_new:Npn \@@_bigint_mul_i:nn #1#2
+  {
+    \bool_if:nTF
+      { \str_if_eq_p:nn {#1} { 0 } || \str_if_eq_p:nn {#2} { 0 } }
+      { 0 }
+      {
+        \int_compare:nNnTF
+          { \int_eval:n
+            { ( \tc_bigint_sign:n {#1} ) * ( \tc_bigint_sign:n {#2} ) } }
+              < { 0 }
+          { - } { }
+        \@@_bigint_umul:ee
+          { \tc_bigint_abs:n {#1} }
+          { \tc_bigint_abs:n {#2} }
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_mul_i:nn { ee }
+\cs_generate_variant:Nn \@@_bigint_umul:nn { ee }
+
+% Unsigned long division A / B -> {quotient}{remainder} (expandable
+% digit-by-digit)
+\cs_new:Npn \@@_bigint_udivmod:nn #1#2
+  {
+    \str_if_eq:nnTF {#2} { 0 }
+      { {0}{0} }
+      {
+        \int_compare:nNnTF { \@@_bigint_ucmp:nn {#1} {#2} } < { 0 }
+          { {0}{#1} }
+          {
+            \int_compare:nNnTF { \int_eval:n { \str_count:n {#1} } } <
+              { 10 }
+              {
+                { \int_eval:n { \int_div_truncate:nn {#1} {#2} } }
+                { \int_eval:n { \int_mod:nn {#1} {#2} } }
+              }
+              {
+                \int_compare:nNnTF { \str_count:n {#2} } < { 6 }
+                  { \@@_bigint_short:nn {#1} {#2} }
+                  { \@@_bigint_udiv_digits:nnnn {} { 0 } {#2} {#1} }
+              }
+          }
+      }
+  }
+%    \end{macrocode}
+% A divisor of at most five digits takes the dividend four digits at a
+% time: remainder times $10^4$ plus a group still fits in |\int|.
+%    \begin{macrocode}
+\cs_new:Npn \@@_bigint_short:nn #1#2
+  {
+    \exp_args:Ne \@@_bigint_short_start:nn
+      {
+        \prg_replicate:nn
+          {
+            \int_mod:nn
+              { 4 - \int_mod:nn { \str_count:n {#1} } { 4 } } { 4 }
+          }
+          { 0 }
+        #1
+      }
+      {#2}
+  }
+\cs_new:Npn \@@_bigint_short_start:nn #1#2
+  {
+    \@@_bigint_short_loop:nnnNNNN {#2} { 0 } { } #1
+      \q_stop \q_stop \q_stop \q_stop
+  }
+%    \end{macrocode}
+% |#1| divisor, |#2| remainder, |#3| quotient so far, then four digits.
+%    \begin{macrocode}
+\cs_new:Npn \@@_bigint_short_loop:nnnNNNN #1#2#3#4#5#6#7
+  {
+    \cs_if_eq:NNTF #4 \q_stop
+      { { \@@_bigint_strip_zeros:n {#3} } {#2} }
+      {
+        \exp_args:Ne \@@_bigint_short_step:nnn
+          { \int_eval:n { #2 * 10000 + #4#5#6#7 } } {#1} {#3}
+      }
+  }
+\cs_new:Npn \@@_bigint_short_step:nnn #1#2#3
+  {
+    \exp_args:Nnee \@@_bigint_short_loop:nnnNNNN {#2}
+      { \int_mod:nn {#1} {#2} }
+      {
+        #3
+        \@@_bigint_pad_four:n { \int_div_truncate:nn {#1} {#2} }
+      }
+  }
+\cs_new:Npn \@@_bigint_udiv_digits:nnnn #1#2#3#4
+  {
+    \tl_if_empty:nTF {#4}
+      { { \@@_bigint_strip_zeros:n {#1} } {#2} }
+      {
+        \@@_bigint_udiv_step:nnee {#1} {#3}
+          { \@@_bigint_strip_zeros:e { #2 \str_head:n {#4} } }
+          { \str_tail:n {#4} }
+      }
+  }
+\cs_new:Npn \@@_bigint_udiv_step:nnnn #1#2#3#4
+  {
+    \int_compare:nNnTF { \@@_bigint_ucmp:nn {#3} {#2} } < { 0 }
+      { \@@_bigint_udiv_digits:nnnn { #1 0 } {#3} {#2} {#4} }
+      { \@@_bigint_udiv_findq:nnnnn {#1} {#2} {#3} { 9 } {#4} }
+  }
+\cs_generate_variant:Nn \@@_bigint_udiv_step:nnnn { nnee }
+\cs_new:Npn \@@_bigint_udiv_findq:nnnnn #1#2#3#4#5
+  {
+    \int_compare:nNnTF {#4} = { 0 }
+      { \@@_bigint_udiv_digits:nnnn { #1 0 } {#3} {#2} {#5} }
+      {
+        \@@_bigint_udiv_tryq:nnnnee {#1} {#2} {#3} {#4}
+          { \@@_bigint_umul_small:nn {#2} {#4} }
+          {#5}
+      }
+  }
+\cs_new:Npn \@@_bigint_udiv_tryq:nnnnnn #1#2#3#4#5#6
+  {
+    \int_compare:nNnTF { \@@_bigint_ucmp:nn {#3} {#5} } < { 0 }
+      {
+        \exp_args:Nnnne \@@_bigint_udiv_findq:nnnnn
+          {#1} {#2} {#3} { \int_eval:n { #4 - 1 } } {#6}
+      }
+      {
+        \exp_args:Nne \@@_bigint_udiv_digits:nnnn
+          { #1 #4 }
+          { \@@_bigint_usub:nn {#3} {#5} }
+          {#2}
+          {#6}
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_udiv_tryq:nnnnnn { nnnnee }
+
+% Expandable unsigned quotient and remainder
+\cs_new:Npn \tc_bigint_udiv:nn #1#2
+  {
+    \exp_last_unbraced:Ne \use_i:nn
+      {
+        \@@_bigint_udivmod:ee
+          { \tc_bigint_abs:n {#1} }
+          { \tc_bigint_abs:n {#2} }
+      }
+  }
+\cs_new:Npn \tc_bigint_umod:nn #1#2
+  {
+    \exp_last_unbraced:Ne \use_ii:nn
+      {
+        \@@_bigint_udivmod:ee
+          { \tc_bigint_abs:n {#1} }
+          { \tc_bigint_abs:n {#2} }
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_udivmod:nn { ee }
+
+% Protected divmod storing into two tl variables: \tc_bigint_divmod:nnNN
+% {A}{B}\l_q_tl\l_r_tl
+\cs_new_protected:Npn \tc_bigint_divmod:nnNN #1#2#3#4
+  {
+    \tl_set:Ne \l_@@_bigint_tmp_tl
+      { \@@_bigint_udivmod:ee { \tc_bigint_abs:n {#1} }
+        { \tc_bigint_abs:n {#2} } }
+    \tl_set:Ne #3 { \exp_after:wN \use_i:nn \l_@@_bigint_tmp_tl }
+    \tl_set:Ne #4 { \exp_after:wN \use_ii:nn \l_@@_bigint_tmp_tl }
+    \int_compare:nNnT
+      { \int_eval:n
+        { ( \tc_bigint_sign:n {#1} ) * ( \tc_bigint_sign:n {#2} ) } } <
+          { 0 }
+      { \tl_set:Ne #3 { \tc_bigint_neg:n {#3} } }
+    \int_compare:nNnT { \tc_bigint_sign:n {#1} } < { 0 }
+      { \tl_set:Ne #4 { \tc_bigint_neg:n {#4} } }
+  }
+
+% Expandable GCD of two BigInts: \tc_bigint_gcd:nn {#1} {#2}
+\cs_new:Npn \tc_bigint_gcd:nn #1#2
+  {
+    \@@_bigint_gcd_i:ee
+      { \tc_bigint_abs:n {#1} }
+      { \tc_bigint_abs:n {#2} }
+  }
+\cs_new:Npn \@@_bigint_gcd_i:nn #1#2
+  {
+    \str_if_eq:nnTF {#2} { 0 }
+      {#1}
+      {
+        \bool_if:nTF
+          {
+            ! \int_compare_p:nNn { \int_eval:n { \str_count:n {#1} } } >
+              { 9 }
+            && ! \int_compare_p:nNn { \int_eval:n { \str_count:n {#2} } }
+              > { 9 }
+          }
+          { \@@_bigint_gcd_fast:nn {#1} {#2} }
+          { \@@_bigint_gcd_i:ne {#2} { \tc_bigint_umod:nn {#1} {#2} } }
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_gcd_i:nn { ee, ne }
+
+\cs_new:Npn \@@_bigint_gcd_fast:nn #1#2
+  {
+    \int_compare:nNnTF {#2} = 0
+      { \int_eval:n {#1} }
+      { \@@_bigint_gcd_fast:ne {#2}
+        { \int_eval:n { \int_mod:nn {#1} {#2} } } }
+  }
+\cs_generate_variant:Nn \@@_bigint_gcd_fast:nn { ne }
+
+% Expandable integer power: \tc_bigint_pow:nn {a}{k}, k >= 0
+\cs_new:Npn \tc_bigint_pow:nn #1#2
+  {
+    \@@_bigint_pow_i:een { 1 } { \tc_bigint_norm:n {#1} }
+      { \int_eval:n {#2} }
+  }
+\cs_new:Npn \@@_bigint_pow_i:nnn #1#2#3
+  {
+    \int_compare:nNnTF {#3} < { 1 }
+      {#1}
+      {
+        \int_if_odd:nTF {#3}
+          {
+            \@@_bigint_pow_i:eee
+              { \tc_bigint_mul:nn {#1} {#2} }
+              { \tc_bigint_mul:nn {#2} {#2} }
+              { \int_div_truncate:nn {#3} { 2 } }
+          }
+          {
+            \@@_bigint_pow_i:eee
+              {#1}
+              { \tc_bigint_mul:nn {#2} {#2} }
+              { \int_div_truncate:nn {#3} { 2 } }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_bigint_pow_i:nnn { een, eee }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
