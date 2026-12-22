@@ -22,9 +22,14 @@ class TexRunTest(unittest.TestCase):
             self.assertEqual(names, ["core", "AlphaCompute", "SampleCompute"])
 
     def test_load_package_reads_prefix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg = Path(tmp) / "SampleCompute"
+            pkg.mkdir()
+            (pkg / "package.toml").write_text('name = "fastsample"\nprefix = "Sample"\n', encoding="utf-8")
+            manifest = texrun.load_package(pkg)
+            self.assertEqual(manifest["prefix"], "Sample")
         sample = texrun.TEMPLATES / "SampleCompute"
-        manifest = texrun.load_package(sample)
-        self.assertEqual(manifest["prefix"], "Sample")
+        self.assertEqual(texrun.load_package(sample)["name"], "fastsample")
 
     def test_load_keys_reads_library_keys(self):
         keys = texrun.load_keys()
