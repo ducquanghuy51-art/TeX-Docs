@@ -1,0 +1,12 @@
+status: failure
+sha: d08561a7ed504ebfd398dd97367990f449bbedb6
+job: core-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e luatex` trả mã 1
+Running checks on
+  bigint-01 (1/4)
+Error: failed to find any reference or expectation file for bigint-01!
+
+HỎNG: 1 lỗi
