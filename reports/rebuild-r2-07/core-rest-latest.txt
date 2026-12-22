@@ -1,0 +1,33 @@
+status: failure
+sha: 9a2374ee6270b7a18ae6f281a83266abcb2174bc
+job: core-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build doc
+  core: l3build ctan
+  core: cài sạch
+  core: oracle bigint --self-test
+  core: oracle rat --self-test
+  core: oracle value --self-test
+  core: oracle.py
+[G6] core: tccore.log: Overfull \hbox (2.18771pt too wide) in paragraph at lines 249--249
+[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 450--450
+[ctan] core: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Running checks on
+  bigint-01 (1/8)
+  contract-load-01 (2/8)
+  contract-load-02 (3/8)
+  msg-01 (4/8)
+  number-01 (5/8)
+  rat-01 (6/8)
+  surd-01 (7/8)
+  value-01 (8/8)
+Error: failed to find any reference or expectation file for value-01!
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+HỎNG: 3 lỗi
