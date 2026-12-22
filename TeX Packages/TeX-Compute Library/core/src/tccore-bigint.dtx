@@ -654,7 +654,7 @@
 % Expandable integer power: \tc_bigint_pow:nn {a}{k}, k >= 0
 \cs_new:Npn \tc_bigint_pow:nn #1#2
   {
-    \@@_bigint_pow_i:een { 1 } { \tc_bigint_norm:n {#1} }
+    \@@_bigint_pow_i:eee { 1 } { \tc_bigint_norm:n {#1} }
       { \int_eval:n {#2} }
   }
 \cs_new:Npn \@@_bigint_pow_i:nnn #1#2#3
