@@ -1,16 +1,4 @@
-status: failure
-sha: 67625b34ed4eb29e46e6233cbed5fd14493f2cf9
+status: cancelled
+sha: 00a929eccdb1b06ee5fef9fe2a32cb66b4acb70a
 job: core-xetex-latest
 
-tầng nhanh: 0 lỗi, 1 gói
-  core: l3build check
-[check] core: `l3build check -e xetex` trả mã 1
-Running checks on
-  bigint-01 (1/5)
-  contract-load-01 (2/5)
-  contract-load-02 (3/5)
-  msg-01 (4/5)
-  rat-01 (5/5)
-Error: failed to find any reference or expectation file for rat-01!
-
-HỎNG: 1 lỗi
