@@ -1,0 +1,4 @@
+status: cancelled
+sha: 8ebe530d3e9fc46d185c072972efc888d835bcf5
+job: bless
+
