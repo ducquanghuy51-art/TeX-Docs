@@ -164,6 +164,8 @@ jobs:
     # G4: so với commit gốc của pull request, hoặc với commit trước khi push.
     needs: fast
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -191,24 +193,32 @@ jobs:
       - name: Đo commit gốc
         if: steps.base.outputs.sha
         run: |
+          set -o pipefail
           git worktree add ../base ${{ steps.base.outputs.sha }}
-          if [ -f "../base/$LIBRARY/tools/bench.py" ]; then
+          if [ -f "../base/$LIBRARY/tools/bench.py" ] && [ -f "../base/$LIBRARY/core/build.lua" ]; then
             # cùng công cụ và cùng bài đo; chỉ mã nguồn là của commit gốc
             cp "$LIBRARY"/tools/*.py "../base/$LIBRARY/tools/"
             for bench in "$LIBRARY"/*/bench; do
               package="../base/${bench%/bench}"
               if [ -d "$package" ]; then rm -rf "$package/bench" && cp -r "$bench" "$package/bench"; fi
             done
-            python "../base/$LIBRARY/tools/bench.py" update --skip-failing --baseline "$RUNNER_TEMP/base.json"
+            python "../base/$LIBRARY/tools/bench.py" update --skip-failing --baseline "$RUNNER_TEMP/base.json" 2>&1 | tee perf.txt
+          else
+            echo "Commit gốc chưa có core/, bỏ qua đo G4." | tee perf.txt
           fi
       - name: So với commit gốc
         if: steps.base.outputs.sha
         run: |
           if [ -f "$RUNNER_TEMP/base.json" ]; then
-            python "$LIBRARY/tools/bench.py" check --self-test --baseline "$RUNNER_TEMP/base.json" | tee perf.txt
-            exit "${PIPESTATUS[0]}"
+            set -o pipefail
+            python "$LIBRARY/tools/bench.py" check --self-test --baseline "$RUNNER_TEMP/base.json" 2>&1 | tee -a perf.txt
           fi
       - name: Công bố số đo
         if: always() && hashFiles('perf.txt') != ''
         run: |
           while IFS= read -r line; do echo "::notice title=perf::$line"; done < <(grep -v '^ *$' perf.txt | tail -9)
+      - name: Báo cáo
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh perf perf.txt "${{ job.status }}"

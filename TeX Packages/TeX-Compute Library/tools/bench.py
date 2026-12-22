@@ -23,7 +23,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from texrun import LIBRARY, discover, run
+from texrun import LIBRARY, TEMPLATES, discover, run
 
 OLD = LIBRARY.parent / "TeX-Compute Packages"
 PACKAGES = {
@@ -145,11 +145,17 @@ def measure_library(runs, skip_failing=False):
     reference = "\\ExplSyntaxOn\\int_step_inline:nn{2000}{\\fp_set:Nn\\l_tmpa_fp{sin(1.2345)}}\\ExplSyntaxOff x"
     jobs = {"(empty)": (document(), None), "(reference)": (document(body=reference), None)}
     core = LIBRARY / "core"
-    run(["l3build", "unpack"], core)
-    for root in discover():
+    pkgs = [p for p in discover() if TEMPLATES not in p.parents]
+    if not pkgs:
+        return {"reference_s": 0.0, "jobs": {}}
+    if (core / "build.lua").is_file():
+        run(["l3build", "unpack"], core)
+    for root in pkgs:
         run(["l3build", "unpack"], root)
         unpacked = (root / "build" / "unpacked").as_posix()
-        env = dict(os.environ, TEXINPUTS=os.pathsep.join([".", unpacked, (core / "build" / "unpacked").as_posix(), ""]))
+        core_unpacked = (core / "build" / "unpacked").as_posix()
+        texinputs = [p for p in (".", unpacked, core_unpacked if (core / "build" / "unpacked").is_dir() else "") if p]
+        env = dict(os.environ, TEXINPUTS=os.pathsep.join([*texinputs, ""]))
         for path in sorted((root / "bench").glob("*.tex")):
             jobs[f"{root.name}/{path.stem}"] = (path.read_text(encoding="utf-8"), env)
     digests = {name: hashlib.sha256(source.encode()).hexdigest()[:12] for name, (source, _) in jobs.items()}
