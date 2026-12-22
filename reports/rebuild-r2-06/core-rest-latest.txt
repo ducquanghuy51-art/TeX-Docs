@@ -1,4 +1,12 @@
-status: cancelled
-sha: 94c9707bebfb2f6203e0ae74de510a777c670ce4
+status: success
+sha: 01d94d065ddcd4743edd5fe50d4a20f4a1f08b3d
 job: core-rest-latest
 
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build doc
+  core: l3build ctan
+  core: cài sạch
+  core: oracle bigint --self-test
+  core: oracle rat --self-test
+  core: oracle.py
+ĐẠT
