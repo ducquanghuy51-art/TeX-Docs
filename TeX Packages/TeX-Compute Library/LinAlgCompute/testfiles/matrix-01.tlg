@@ -1,8 +1,186 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: matrix-stub
+TEST 1: matrix-define-then-solve
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+object m1
+ type = Matrix
+ state = solved
+ rows = 2
+ cols = 2
+ entries = {{{1}{1}}{{2}{1}}}{{{3}{1}}{{4}{1}}}
+ rank = 2
+ det = {-2}{1}
+ trace = {5}{1}
+============================================================
+============================================================
+TEST 2: matrix-direct-rect-and-frac
+============================================================
+object m2
+ type = Matrix
+ state = solved
+ rows = 2
+ cols = 3
+ entries = {{{1}{1}}{{2}{1}}{{3}{1}}}{{{4}{1}}{{5}{1}}{{6}{1}}}
+ rank = 2
+object m3
+ type = Matrix
+ state = solved
+ rows = 2
+ cols = 2
+ entries = {{{1}{2}}{{-1}{3}}}{{{2}{3}}{{4}{5}}}
+ rank = 2
+ det = {28}{45}
+ trace = {13}{10}
+object m4
+ type = Matrix
+ state = solved
+ rows = 1
+ cols = 1
+ entries = {{{-7}{3}}}
+ rank = 1
+ det = {-7}{3}
+ trace = {-7}{3}
+============================================================
+============================================================
+TEST 3: matrix-singular-and-3x3
+============================================================
+object ms
+ type = Matrix
+ state = solved
+ rows = 2
+ cols = 2
+ entries = {{{1}{1}}{{2}{1}}}{{{2}{1}}{{4}{1}}}
+ rank = 1
+ det = {0}{1}
+ trace = {5}{1}
+object m33
+ type = Matrix
+ state = solved
+ rows = 3
+ cols = 3
+ entries = {{{0}{1}}{{1}{1}}{{2}{1}}}{{{1}{1}}{{0}{1}}{{3}{1}}}{{{4}{1}}{{-3}{1}}{{8}{1}}}
+ rank = 3
+ det = {-2}{1}
+ trace = {8}{1}
+============================================================
+============================================================
+TEST 4: matrix-ops-binary
+============================================================
+object oadd
+ type = Matrix
+ state = solved
+ op = add
+ left = a
+ right = b
+ rows = 2
+ cols = 2
+ entries = {{{6}{1}}{{0}{1}}}{{{4}{1}}{{4}{1}}}
+ rank = 2
+ det = {24}{1}
+ trace = {10}{1}
+object osub
+ type = Matrix
+ state = solved
+ op = sub
+ left = a
+ right = b
+ rows = 2
+ cols = 2
+ entries = {{{-4}{1}}{{4}{1}}}{{{2}{1}}{{4}{1}}}
+ rank = 2
+ det = {-24}{1}
+ trace = {0}{1}
+object omul
+ type = Matrix
+ state = solved
+ op = mul
+ left = a
+ right = c
+ rows = 2
+ cols = 2
+ entries = {{{4}{1}}{{4}{1}}}{{{10}{1}}{{8}{1}}}
+ rank = 2
+ det = {-8}{1}
+ trace = {12}{1}
+============================================================
+============================================================
+TEST 5: matrix-ops-unary-and-power
+============================================================
+object osmul
+ type = Matrix
+ state = solved
+ op = smul
+ left = a
+ scalar = {-3}{2}
+ rows = 2
+ cols = 2
+ entries = {{{-3}{2}}{{-3}{1}}}{{{-9}{2}}{{-6}{1}}}
+ rank = 2
+ det = {-9}{2}
+ trace = {-15}{2}
+object otr
+ type = Matrix
+ state = solved
+ op = transpose
+ left = r
+ rows = 3
+ cols = 2
+ entries = {{{1}{1}}{{4}{1}}}{{{2}{1}}{{5}{1}}}{{{3}{1}}{{6}{1}}}
+ rank = 2
+object opow0
+ type = Matrix
+ state = solved
+ op = power
+ left = fib
+ power = 0
+ rows = 2
+ cols = 2
+ entries = {{{1}{1}}{{0}{1}}}{{{0}{1}}{{1}{1}}}
+ rank = 2
+ det = {1}{1}
+ trace = {2}{1}
+object opow4
+ type = Matrix
+ state = solved
+ op = power
+ left = fib
+ power = 4
+ rows = 2
+ cols = 2
+ entries = {{{5}{1}}{{3}{1}}}{{{3}{1}}{{2}{1}}}
+ rank = 2
+ det = {1}{1}
+ trace = {7}{1}
+object oinv
+ type = Matrix
+ state = solved
+ op = inv
+ left = a
+ rows = 2
+ cols = 2
+ entries = {{{-2}{1}}{{1}{1}}}{{{3}{2}}{{-1}{2}}}
+ rank = 2
+ det = {-1}{2}
+ trace = {-5}{2}
+============================================================
+============================================================
+TEST 6: matrix-errors
+============================================================
+Package tccore Info: There is no object 'e1'. Create it before reading it.
+Package tccore Info: Invalid value 'entries'. Expected another value of this key.
+Package tccore Info: Invalid value 'entries'. Expected another value of this key.
+Package tccore Info: No solution: singular.
+Package tccore Info: Invalid value 'inv'. Expected another value of this key.
+Package tccore Info: Invalid value 'size'. Expected another value of this key.
+Package tccore Info: Invalid value 'power'. Expected another value of this key.
+Package tccore Info: Invalid value 'power'. Expected another value of this key.
+Package tccore Info: Invalid value 'bogus'. Expected another value of this key.
+Package tccore Info: The key 'right' is required.
+Package tccore Info: The key 'scalar' is required.
+Package tccore Info: The key 'power' is required.
+Package tccore Info: There is no object 'missingid'. Create it before reading it.
+Package tccore Info: Object 'pend' is not solved yet. Run Solve first.
+Package tccore Info: There is no object 'e4'. Create it before reading it.
+Package tccore Info: There is no object 'e15'. Create it before reading it.
 ============================================================
