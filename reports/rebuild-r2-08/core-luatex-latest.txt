@@ -1,0 +1,17 @@
+status: failure
+sha: cd4265e00de33236fc74d05c78659e26f4cbe648
+job: core-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e luatex` trả mã 1
+Running checks on
+  bigint-01 (1/9)
+  contract-load-01 (2/9)
+  contract-load-02 (3/9)
+  msg-01 (4/9)
+  number-01 (5/9)
+  parse-01 (6/9)
+Error: failed to find any reference or expectation file for parse-01!
+
+HỎNG: 1 lỗi
