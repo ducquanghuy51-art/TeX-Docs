@@ -6,11 +6,11 @@ TEST 1: order-pair
 object oa
  type = Pair
  state = defined
- a = 3/4
- b = -2
+ a = {3}{4}
+ b = {-2}{1}
 object ob
  type = Pair
  state = defined
- a = 3/4
- b = -2
+ a = {3}{4}
+ b = {-2}{1}
 ============================================================
