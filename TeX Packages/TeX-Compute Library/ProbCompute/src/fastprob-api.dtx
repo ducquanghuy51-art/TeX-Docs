@@ -365,7 +365,8 @@
 \tc_command_new:nnn { ProbDrawDistribution }
   { id! , theme , style , locale , on-error , preset }
   {
-    \tc_object_begin:nnnn { Distribution } { draw } { ProbDrawDistribution } { }
+    \tc_object_begin:nnnn { Distribution } { draw }
+      { ProbDrawDistribution } { }
     \tc_object_if_ok:T { \tc_draw_scope:n { \fastprob_distribution_draw: } }
     \tc_object_commit:
   }

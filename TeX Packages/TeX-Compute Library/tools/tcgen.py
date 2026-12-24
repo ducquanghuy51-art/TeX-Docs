@@ -171,7 +171,7 @@ def render_entry_dtx(root, manifest, keys):
             continue
         lines += [
             rf"% \subsection*{{{_esc_tex(obj)}}}",
-            r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
+            r"% {\scriptsize\setlength{\tabcolsep}{3pt}"
             r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}",
             r"% Field & Type & Written by \\",
         ]
@@ -360,11 +360,20 @@ def render_api_dtx(manifest):
         if draw_spec is not None:
             d_keys = list(draw_spec.get("keys", []))
             drw_keys = ["id!", "theme", "style", *d_keys, *COMMON_KEYS]
+            draw_begin = rf"    \tc_object_begin:nnnn {{ {obj} }} {{ draw }} {{ {prefix}Draw{obj} }} {{ }}"
+            draw_begin_lines = (
+                [draw_begin]
+                if len(draw_begin) <= 74
+                else [
+                    rf"    \tc_object_begin:nnnn {{ {obj} }} {{ draw }}",
+                    rf"      {{ {prefix}Draw{obj} }} {{ }}",
+                ]
+            )
             lines += [
                 rf"\tc_command_new:nnn {{ {prefix}Draw{obj} }}",
                 f"  {{ {_join_keys(drw_keys)} }}",
                 "  {",
-                rf"    \tc_object_begin:nnnn {{ {obj} }} {{ draw }} {{ {prefix}Draw{obj} }} {{ }}",
+                *draw_begin_lines,
                 rf"    \tc_object_if_ok:T {{ \tc_draw_scope:n {{ \{name}_{mod}_draw: }} }}",
                 r"    \tc_object_commit:",
                 "  }",
