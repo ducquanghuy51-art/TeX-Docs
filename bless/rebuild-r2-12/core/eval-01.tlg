@@ -41,105 +41,10 @@ pole same: 0
 ============================================================
 TEST 4: table-and-root
 ============================================================
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
 table-lua: 0,0.25,1,2.25,4
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
 table-tex: 0,0.25,1,2.25,4
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
 root-lua: 1.41421356
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
 root-tex: 1.41421356
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l. ...\TEST{table-and-root}{\TestTableRoot}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
 Package tccore Info: No solution: bracket.
 ============================================================
 ============================================================

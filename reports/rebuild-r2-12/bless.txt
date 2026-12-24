@@ -1,5 +1,5 @@
 status: success
-sha: a1d72125ecf4b8cbdfd5b0802951a67743ad60c9
+sha: 0551760d46254923ef686b3d61ca6e47996f108a
 job: bless
 
 Creating and copying eval-01.tlg
@@ -40,81 +40,6 @@ TEST 3: loops
 ============================================================
 TEST 4: table-and-root
 ============================================================
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   !
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_2_0: 
-l.105 \TEST{table-and-root}{\TestTableRoot}
-                                           
 ============================================================
 
 ============================================================
@@ -126,6 +51,5 @@ TEST 5: slow-loop
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on eval-01.log.
