@@ -1,0 +1,32 @@
+status: failure
+sha: 1c27954cbbbd92a1b0c5cd0246d6cc6c9d9ee36c
+job: LinAlgCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build doc
+  LinAlgCompute: l3build ctan
+  LinAlgCompute: cài sạch
+  LinAlgCompute: oracle matrix --self-test
+  LinAlgCompute: oracle objective --self-test
+  LinAlgCompute: oracle reaction --self-test
+  LinAlgCompute: oracle region --self-test
+  LinAlgCompute: oracle system --self-test
+  LinAlgCompute: oracle.py
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 869, in <module>
+    main()
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 861, in main
+    errors += run_rest_checks(packages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 803, in run_rest_checks
+    errors += oracle.check([root])
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 243, in check
+    obj_errors = check_object(root, manifest, path, count=count)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 202, in check_object
+    expected = mod.solve(**ca)
+               ^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/matrix.py", line 15, in solve
+    raise NotImplementedError("not-implemented")
+NotImplementedError: not-implemented
