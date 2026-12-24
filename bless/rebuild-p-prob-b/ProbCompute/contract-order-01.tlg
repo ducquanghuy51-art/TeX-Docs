@@ -1,0 +1,160 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-count
+============================================================
+object oa
+ type = Count
+ state = defined
+object ob
+ type = Count
+ state = defined
+============================================================
+============================================================
+TEST 2: order-newton
+============================================================
+object oa
+ type = Newton
+ state = defined
+object ob
+ type = Newton
+ state = defined
+============================================================
+============================================================
+TEST 3: order-classical
+============================================================
+! Package tccore Error: Key '2)' is given twice.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Unknown key '2)'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Key '2)' is given twice.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Unknown key '2)'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+object oa
+ type = Newton
+ state = defined
+object ob
+ type = Newton
+ state = defined
+============================================================
+============================================================
+TEST 4: order-urn
+============================================================
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+! Package tccore Error: The key 'event' is required.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+! Package tccore Error: The key 'event' is required.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+object oa
+ type = Newton
+ state = defined
+object ob
+ type = Newton
+ state = defined
+============================================================
+============================================================
+TEST 5: order-incexc
+============================================================
+object oa
+ type = IncExc
+ state = defined
+object ob
+ type = IncExc
+ state = defined
+============================================================
+============================================================
+TEST 6: order-events
+============================================================
+object oa
+ type = Events
+ state = defined
+object ob
+ type = Events
+ state = defined
+============================================================
+============================================================
+TEST 7: order-tree
+============================================================
+object oa
+ type = Tree
+ state = defined
+object ob
+ type = Tree
+ state = defined
+============================================================
+============================================================
+TEST 8: order-table
+============================================================
+object oa
+ type = Table
+ state = defined
+object ob
+ type = Table
+ state = defined
+============================================================
+============================================================
+TEST 9: order-distribution
+============================================================
+object oa
+ type = Distribution
+ state = defined
+object ob
+ type = Distribution
+ state = defined
+============================================================
+============================================================
+TEST 10: order-rv
+============================================================
+object oa
+ type = RV
+ state = defined
+object ob
+ type = RV
+ state = defined
+============================================================
