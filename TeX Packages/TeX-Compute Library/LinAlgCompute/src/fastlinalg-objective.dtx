@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Objective}
+%
+% Stub for |Objective| (to be implemented in P-LinAlg-O-objective).
+%
+% \begin{function}{\fastlinalg_objective_define:}
+%   \begin{syntax}
+%     \cs{fastlinalg_objective_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastlinalg_objective_solve:}
+%   \begin{syntax}
+%     \cs{fastlinalg_objective_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub (not implemented yet).
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Objective}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\cs_new_protected:Npn \fastlinalg_objective_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastlinalg_objective_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { LPSolveObjective }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

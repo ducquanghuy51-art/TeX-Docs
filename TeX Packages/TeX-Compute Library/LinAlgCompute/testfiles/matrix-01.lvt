@@ -1,0 +1,17 @@
+% T1: Matrix (stub); messages raised here: not-implemented
+% Planned fields: rows, cols, entries, rank, det, trace
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{fastlinalg}
+\LPSetup{ locale = en, on-error = warning }
+\begin{document}
+\START
+\TEST{matrix-stub}{
+  \LPSolveMatrix{ id = s1 }
+  \LPShow{ id = s1 }
+}
+\END

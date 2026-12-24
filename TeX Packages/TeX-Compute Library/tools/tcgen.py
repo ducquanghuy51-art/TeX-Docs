@@ -115,7 +115,8 @@ def render_entry_dtx(root, manifest, keys):
     # Bảng lệnh
     lines += [
         r"% \section{Commands}",
-        r"% {\small\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.2cm}@{}}",
+        r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
+        r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.0cm}@{}}",
         r"% Command & Group & Keys \\",
     ]
     used_keys = set()
@@ -140,7 +141,8 @@ def render_entry_dtx(root, manifest, keys):
     used_keys.update(["id", "theme", "style", "limit", *COMMON_KEYS])
     lines += [
         r"% \section{Keys}",
-        r"% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.0cm}@{}}",
+        r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
+        r"\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}",
         r"% Key & Type & Default & Meaning \\",
     ]
     for key in sorted(used_keys):
@@ -151,17 +153,23 @@ def render_entry_dtx(root, manifest, keys):
         lines.append(rf"% {_esc_tex(key)} & {_esc_tex(ktype)} & {_esc_tex(default)} & {_esc_tex(kmean)} \\")
     lines += [r"% \end{tabular}}", "%"]
 
-    # Bảng trường của mỗi đối tượng
-    lines += [
-        r"% \section{Fields}",
-        r"% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{2.8cm}@{}}",
-        r"% Object & Field & Type & Written by \\",
-    ]
+    # Bảng trường của mỗi đối tượng (tách theo đối tượng tránh Overfull \vbox)
+    lines += [r"% \section{Fields}"]
     for obj, spec in objects.items():
-        if "solve" in spec:
-            for field, ftype in spec["solve"].get("fields", {}).items():
-                lines.append(rf"% {_esc_tex(obj)} & {_esc_tex(field)} & {_esc_tex(ftype)} & \cs{{{prefix}Solve{obj}}} \\")
-    lines += [r"% \end{tabular}}", "%"]
+        if "solve" not in spec:
+            continue
+        f_items = list(spec["solve"].get("fields", {}).items())
+        if not f_items:
+            continue
+        lines += [
+            rf"% \subsection*{{{_esc_tex(obj)}}}",
+            r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
+            r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}",
+            r"% Field & Type & Written by \\",
+        ]
+        for field, ftype in f_items:
+            lines.append(rf"% {_esc_tex(field)} & {_esc_tex(ftype)} & \cs{{{prefix}Solve{obj}}} \\")
+        lines += [r"% \end{tabular}}", "%"]
 
     # Bảng thông báo
     messages = manifest.get("messages", {})
@@ -271,13 +279,38 @@ def render_api_dtx(manifest):
         fields = list(solve_spec.get("fields", {}).keys()) if solve_spec else []
         reads = list(draw_spec.get("reads", [])) if draw_spec else []
 
-        lines.append(
-            rf"\tc_object_declare:nnn {{ {obj} }} {{ {', '.join(fields)} }} {{ {', '.join(reads)} }}"
-        )
+        def _wrap_csv(items, width=56, indent="    "):
+            if not items:
+                return ""
+            rows, cur = [], ""
+            for it in items:
+                piece = f"{cur}, {it}" if cur else it
+                if cur and len(piece) > width:
+                    rows.append(cur + ",")
+                    cur = it
+                else:
+                    cur = piece
+            if cur:
+                rows.append(cur)
+            if len(rows) == 1:
+                return rows[0]
+            return "\n" + "\n".join(indent + r for r in rows) + "\n  "
+
+        fields_str = _wrap_csv(fields)
+        reads_str = _wrap_csv(reads)
+        single = rf"\tc_object_declare:nnn {{ {obj} }} {{ {', '.join(fields)} }} {{ {', '.join(reads)} }}"
+        if len(single) <= 78:
+            lines.append(single)
+        else:
+            lines += [
+                rf"\tc_object_declare:nnn {{ {obj} }}",
+                rf"  {{ {fields_str} }}",
+                rf"  {{ {reads_str} }}",
+            ]
         def_keys = ["id!", *req_bang, *opt, *COMMON_KEYS]
         lines += [
             rf"\tc_command_new:nnn {{ {prefix}Define{obj} }}",
-            f"  {{ {_join_keys(def_keys)} }}",
+            f"  {{ {_wrap_csv(def_keys, width=52)} }}",
             "  {",
             rf"    \tc_object_begin:nnnn {{ {obj} }} {{ define }}",
             rf"      {{ {prefix}Define{obj} }} {{ {', '.join(all_in)} }}",
@@ -290,7 +323,7 @@ def render_api_dtx(manifest):
             sol_keys = ["id!", *all_in, *s_keys, "limit", *COMMON_KEYS]
             lines += [
                 rf"\tc_command_new:nnn {{ {prefix}Solve{obj} }}",
-                f"  {{ {_join_keys(sol_keys)} }}",
+                f"  {{ {_wrap_csv(sol_keys, width=52)} }}",
                 "  {",
                 rf"    \tc_object_begin:nnnn {{ {obj} }} {{ solve }}",
                 rf"      {{ {prefix}Solve{obj} }} {{ {', '.join(all_in)} }}",

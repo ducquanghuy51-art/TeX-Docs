@@ -70,7 +70,7 @@ example = "{axis = {thick}}"
 type    = "choice"
 meaning = "Phương pháp giải (theo đối tượng)"
 owner   = "tccore"
-choices = ["auto"]
+choices = ["auto", "gauss", "cramer", "inverse"]
 example = "auto"
 
 [keys.limit]
@@ -90,3 +90,130 @@ type    = "rat"
 meaning = "Số thứ hai"
 owner   = "fastsample"
 example = "-2"
+
+[keys.eq]
+type    = "list<text>"
+meaning = "Danh sách phương trình tuyến tính"
+owner   = "fastlinalg"
+example = "{x+y=3, x-y=1}"
+
+[keys.ineq]
+type    = "list<text>"
+meaning = "Danh sách bất phương trình tuyến tính 2 ẩn"
+owner   = "fastlinalg"
+example = "{x>=0, y>=0, x+y<=4}"
+
+[keys.expr]
+type    = "text"
+meaning = "Biểu thức đại số"
+owner   = "fastlinalg"
+example = "2x+3y"
+
+[keys.vars]
+type    = "list<text>"
+meaning = "Danh sách tên biến"
+owner   = "fastlinalg"
+example = "{x, y}"
+
+[keys.param]
+type    = "text"
+meaning = "Tên tham số"
+owner   = "fastlinalg"
+example = "m"
+
+[keys.entries]
+type    = "text"
+meaning = "Các phần tử của ma trận theo hàng"
+owner   = "fastlinalg"
+example = "{1, 2; 3, 4}"
+
+[keys.op]
+type    = "choice"
+meaning = "Phép toán cần thực hiện"
+owner   = "fastlinalg"
+choices = ["add", "sub", "mul", "smul", "power", "transpose", "inv"]
+example = "add"
+
+[keys.left]
+type    = "ref"
+meaning = "Đối tượng bên trái trong phép toán hai ngôi"
+owner   = "fastlinalg"
+example = "m1"
+
+[keys.right]
+type    = "ref"
+meaning = "Đối tượng bên phải trong phép toán hai ngôi"
+owner   = "fastlinalg"
+example = "m2"
+
+[keys.scalar]
+type    = "rat"
+meaning = "Hệ số nhân vô hướng"
+owner   = "fastlinalg"
+example = "2"
+
+[keys.power]
+type    = "int"
+meaning = "Số mũ nguyên không âm"
+owner   = "fastlinalg"
+example = "2"
+
+[keys.reaction]
+type    = "text"
+meaning = "Phương trình phản ứng hóa học cần cân bằng"
+owner   = "fastlinalg"
+example = "H2 + O2 -> H2O"
+
+[keys.points]
+type    = "list<point>"
+meaning = "Danh sách điểm cần kiểm tra"
+owner   = "fastlinalg"
+example = "{(1,1), (5,5)}"
+
+[keys.region]
+type    = "ref"
+meaning = "Mã đối tượng miền nghiệm Region"
+owner   = "fastlinalg"
+example = "r1"
+
+[keys.goal]
+type    = "choice"
+meaning = "Mục tiêu tối ưu"
+owner   = "fastlinalg"
+default = "both"
+choices = ["max", "min", "both"]
+example = "both"
+
+[keys.domain]
+type    = "choice"
+meaning = "Miền giá trị của biến tối ưu"
+owner   = "fastlinalg"
+default = "real"
+choices = ["real", "integer"]
+example = "real"
+
+[keys.window]
+type    = "list<real>"
+meaning = "Khung cửa sổ vẽ {xmin, xmax, ymin, ymax}"
+owner   = "fastlinalg"
+example = "{-5, 5, -5, 5}"
+
+[keys.values]
+type    = "list<rat>"
+meaning = "Danh sách giá trị tham số khi vẽ họ đường"
+owner   = "fastlinalg"
+example = "{-1, 0, 1}"
+
+[keys.step]
+type    = "int"
+meaning = "Số bước hiển thị khi vẽ từng bất phương trình"
+owner   = "fastlinalg"
+example = "2"
+
+[keys.show]
+type    = "choice"
+meaning = "Chế độ hiển thị khi vẽ miền nghiệm"
+owner   = "fastlinalg"
+default = "region"
+choices = ["region", "step", "lattice"]
+example = "region"

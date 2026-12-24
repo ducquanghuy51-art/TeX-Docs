@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{System}
+%
+% Stub for |System| (to be implemented in P-LinAlg-O-system).
+%
+% \begin{function}{\fastlinalg_system_define:}
+%   \begin{syntax}
+%     \cs{fastlinalg_system_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastlinalg_system_solve:}
+%   \begin{syntax}
+%     \cs{fastlinalg_system_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub (not implemented yet).
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{System}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\cs_new_protected:Npn \fastlinalg_system_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastlinalg_system_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { LPSolveSystem }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

@@ -1,0 +1,54 @@
+name      = "fastlinalg"
+prefix    = "LP"
+meaning   = "Đại số tuyến tính và quy hoạch tuyến tính chính xác"
+draw      = true
+tolerance = 1e-9
+
+[objects.System]
+module  = "system"
+meaning = "Hệ phương trình tuyến tính (có thể chứa một tham số)"
+input   = ["eq!", "vars", "param"]
+solve   = { keys = ["method"], fields = { status = "text", rank = "int", rank-augmented = "int", det = "rat", solution = "list<rat>", cramer-dets = "list<rat>", inverse = "list<list<rat>>", free-vars = "list<text>", general-solution = "list<expr>", det-polys = "list<expr>", generic-status = "text", cases = "list<surd>" } }
+draw    = { keys = ["values", "window"], reads = ["eq", "vars", "param"] }
+limits  = {}
+uses    = []
+
+[objects.Matrix]
+module  = "matrix"
+meaning = "Ma trận số hữu tỉ và các phép toán ma trận chính xác"
+input   = ["entries", "op", "left", "right", "scalar", "power"]
+solve   = { keys = [], fields = { rows = "int", cols = "int", entries = "list<list<rat>>", rank = "int", det = "rat", trace = "rat" } }
+limits  = {}
+uses    = []
+
+[objects.Region]
+module  = "region"
+meaning = "Miền nghiệm trong mặt phẳng của hệ bất phương trình tuyến tính 2 ẩn"
+input   = ["ineq!", "vars", "points"]
+solve   = { keys = [], fields = { status = "text", vertex-count = "int", vertices = "list<point>", vertex-names = "list<text>", vertex-in = "list<bool>", area = "rat", lattice = "int", points-inside = "list<bool>" } }
+draw    = { keys = ["window", "step", "show"], reads = ["ineq", "status", "vertices", "vertex-names", "vertex-in"] }
+limits  = {}
+uses    = []
+
+[objects.Objective]
+module  = "objective"
+meaning = "Hàm mục tiêu tuyến tính và bài toán tối ưu trên một Region"
+input   = ["expr!", "vars", "region!", "goal", "domain"]
+solve   = { keys = [], fields = { coeffs = "list<rat>", max-status = "text", max-value = "rat", max-point = "point", max-unique = "bool", min-status = "text", min-value = "rat", min-point = "point", min-unique = "bool", vertex-values = "list<rat>" } }
+draw    = { keys = ["window"], reads = ["region", "coeffs", "max-point", "min-point"] }
+limits  = {}
+uses    = ["region"]
+
+[objects.Reaction]
+module  = "reaction"
+meaning = "Cân bằng phương trình phản ứng hóa học trung hòa điện"
+input   = ["reaction!"]
+solve   = { keys = [], fields = { status = "text", reactants = "int", products = "int", species = "list<text>", coefficients = "list<int>" } }
+limits  = {}
+uses    = []
+
+[roles]
+
+[messages]
+
+[exceptions]

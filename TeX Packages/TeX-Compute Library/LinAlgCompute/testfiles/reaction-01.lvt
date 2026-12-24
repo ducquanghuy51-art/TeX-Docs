@@ -1,0 +1,17 @@
+% T1: Reaction (stub); messages raised here: not-implemented
+% Planned fields: status, reactants, products, species, coefficients
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{fastlinalg}
+\LPSetup{ locale = en, on-error = warning }
+\begin{document}
+\START
+\TEST{reaction-stub}{
+  \LPSolveReaction{ id = s1 }
+  \LPShow{ id = s1 }
+}
+\END

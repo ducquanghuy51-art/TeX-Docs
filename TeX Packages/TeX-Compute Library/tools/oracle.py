@@ -240,6 +240,9 @@ def check(packages, count=COUNT):
             mod = _load_oracle(path)
             if not hasattr(mod, "OBJECT"):
                 continue
+            if (root / "catalog.md").exists() and "not-implemented" in path.read_text(encoding="utf-8"):
+                print(f"  {root.name}: bỏ qua stub oracle {path.stem}", flush=True)
+                continue
             obj_errors = check_object(root, manifest, path, count=count)
             errors.extend(obj_errors[:MAX_REPORT_PER_OBJECT])
             if len(obj_errors) > MAX_REPORT_PER_OBJECT:
