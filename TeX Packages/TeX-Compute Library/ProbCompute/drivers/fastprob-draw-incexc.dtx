@@ -28,12 +28,12 @@
 %<@@=fastprob>
 \cs_new_protected:Npn \@@_ie_draw_atom:nn #1#2
   {
-    \exp_args:Nnnne \tc_draw_label:nnnn { label } {#1} { center }
+    \exp_args:Nnnne \tc_draw_label:nnnn { label } {#1} { anchor=center }
       { \prop_item:Nn \l_@@_ie_cn_prop {#2} }
   }
 \cs_new_protected:Npn \@@_ie_draw_name:nn #1#2
   {
-    \exp_args:Nnnne \tc_draw_label:nnnn { label } {#1} { center }
+    \exp_args:Nnnne \tc_draw_label:nnnn { label } {#1} { anchor=center }
       { \seq_item:Nn \l_@@_ie_nm_seq {#2} }
   }
 \cs_new_protected:Npn \@@_ie_draw_two:
@@ -64,7 +64,7 @@
   }
 \cs_new_protected:Npn \@@_ie_draw_universe:
   {
-    \tc_draw_polygon:nn { frame }
+    \tc_draw_polygon:nn { line }
       { (-4.2,-2.6);(4.2,-2.6);(4.2,2.8);(-4.2,2.8) }
     \tl_set:Ne \l_@@_ie_u_tl { \tc_object_item:n { universe } }
     \tl_if_blank:VF \l_@@_ie_u_tl
