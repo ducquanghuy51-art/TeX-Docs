@@ -1,7 +1,4 @@
-status: success
-sha: 39279355c7ad07885a4d0478c397de61af595dd4
+status: cancelled
+sha: 2d0d45a1892937cea5a1ce83eaa39c009bfe1515
 job: SampleCompute-pdftex-latest
 
-tầng nhanh: 0 lỗi, 1 gói
-  SampleCompute: l3build check
-ĐẠT
