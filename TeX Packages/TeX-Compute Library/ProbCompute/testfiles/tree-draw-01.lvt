@@ -14,7 +14,7 @@
 \START
 \TEST{tree-draw-two}{
   \par
-  \ProbDefineTree{
+  \ProbSolveTree{
     id = d1,
     branches = {A/0.6, B/0.4},
     children = {A/X/0.2, A/Y/0.8, B/X/0.5, B/Y/0.5},

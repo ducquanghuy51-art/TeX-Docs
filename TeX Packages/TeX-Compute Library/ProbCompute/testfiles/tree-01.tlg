@@ -1,8 +1,47 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: tree-stub
+TEST 1: tree-total
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+prob=8/25
+complement=17/25
+numerator=
+denominator=
+posterior=
+branch-names=A, B
+branch-probs=3/5, 2/5
+child-parents=A, A, B, B
+child-names=X, Y, X, Y
+child-probs=1/5, 4/5, 1/2, 1/2
+============================================================
+============================================================
+TEST 2: tree-bayes
+============================================================
+prob=3/8
+complement=5/8
+numerator=3/25
+denominator=8/25
+posterior=3/8
+branch-names=A, B
+branch-probs=3/5, 2/5
+child-parents=A, A, B, B
+child-names=X, Y, X, Y
+child-probs=1/5, 4/5, 1/2, 1/2
+============================================================
+============================================================
+TEST 3: tree-bayes-three
+============================================================
+numerator=1/10
+denominator=1/5
+posterior=1/2
+prob=1/2
+complement=1/2
+============================================================
+============================================================
+TEST 4: tree-errors
+============================================================
+Package tccore Info: Invalid value 'A/0.3, B/0.4'. Expected another value of this key.
+Package tccore Info: Invalid value 'A'. Expected another value of this key.
+Package tccore Info: Invalid value 'C/X/1'. Expected another value of this key.
+Package tccore Info: Division by zero.
 ============================================================
