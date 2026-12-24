@@ -445,12 +445,13 @@ def render_figures_tex(root, manifest, keys):
         r"\documentclass{article}",
         rf"\usepackage[draw]{{{name}}}",
         r"\pagestyle{empty}",
-        r"\ifdefined\pdfpagewidth\pdfpagewidth=9cm\pdfpageheight=4cm\fi",
         r"\setlength{\parindent}{0pt}\setlength{\hoffset}{-1in}\setlength{\voffset}{-1in}",
         r"\setlength{\topmargin}{0.4cm}\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}",
         r"\setlength{\oddsidemargin}{0.5cm}\setlength{\evensidemargin}{0.5cm}",
         r"\setlength{\textwidth}{8cm}\setlength{\textheight}{3.2cm}",
         r"\begin{document}",
+        r"\paperwidth=9cm\paperheight=4cm",
+        r"\ifdefined\pdfpagewidth\pdfpagewidth=9cm\pdfpageheight=4cm\fi",
     ]
     idx = 0
     for obj, spec in objects.items():
