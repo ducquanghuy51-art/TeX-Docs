@@ -1,0 +1,15 @@
+status: failure
+sha: a1d72125ecf4b8cbdfd5b0802951a67743ad60c9
+job: core-pdftex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e pdftex` trả mã 1
+Running checks on
+  bigint-01 (1/11)
+  contract-load-01 (2/11)
+  contract-load-02 (3/11)
+  eval-01 (4/11)
+Error: failed to find any reference or expectation file for eval-01!
+
+HỎNG: 1 lỗi
