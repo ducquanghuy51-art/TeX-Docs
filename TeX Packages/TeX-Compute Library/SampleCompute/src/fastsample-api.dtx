@@ -13,14 +13,16 @@
 \tc_command_new:nnn { SampleDefinePair }
   { id! , a! , b! , locale , on-error , preset }
   {
-    \tc_object_begin:nnnn { Pair } { define } { SampleDefinePair } { a, b }
+    \tc_object_begin:nnnn { Pair } { define }
+      { SampleDefinePair } { a, b }
     \fastsample_pair_define:
     \tc_object_commit:
   }
 \tc_command_new:nnn { SampleSolvePair }
   { id! , a , b , limit , locale , on-error , preset }
   {
-    \tc_object_begin:nnnn { Pair } { solve } { SampleSolvePair } { a, b }
+    \tc_object_begin:nnnn { Pair } { solve }
+      { SampleSolvePair } { a, b }
     \tc_object_if_input:T
       {
         \tc_object_require:n { a, b }
