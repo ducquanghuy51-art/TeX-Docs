@@ -1,5 +1,5 @@
-status: failure
-sha: e33535063f8ac29a7e9139118cbdd7dbdd5798e5
+status: cancelled
+sha: 32ca274f570ca2c84be1e282425afca48225299a
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,5 +10,4 @@ tầng nhanh: 0 lỗi, 1 gói
   core: oracle rat --self-test
   core: oracle value --self-test
   core: oracle.py
-[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 336--336
-HỎNG: 1 lỗi
+ĐẠT
