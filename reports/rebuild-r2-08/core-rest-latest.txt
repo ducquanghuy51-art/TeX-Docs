@@ -1,0 +1,62 @@
+status: failure
+sha: cd4265e00de33236fc74d05c78659e26f4cbe648
+job: core-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build doc
+  core: l3build ctan
+  core: cài sạch
+  core: oracle bigint --self-test
+  core: oracle rat --self-test
+  core: oracle value --self-test
+  core: oracle.py
+[ctan] core: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Running checks on
+  bigint-01 (1/9)
+  contract-load-01 (2/9)
+  contract-load-02 (3/9)
+  msg-01 (4/9)
+  number-01 (5/9)
+  parse-01 (6/9)
+Error: failed to find any reference or expectation file for parse-01!
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[install] core: `pdflatex -interaction=nonstopmode -halt-on-error -recorder job.tex` trả mã 1
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+entering extended mode
+(./job.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ar
+ticle.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/si
+ze10.clo)) (/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore.sty
+(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-msg.code.tex)
+(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-bigint.code.tex)
+(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-rat.code.tex)
+(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-number.code.tex)
+(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-surd.code.tex)
+(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-value.code.tex)
+(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-parse.code.tex
+
+! LaTeX Error: Variant form 'VVT' invalid for base form
+(LaTeX)        '\tc_value_read:nnNTF'.
+
+For immediate help type H <return>.
+ ...                                              
+                                                  
+l.27 ...te_variant:Nn \tc_value_read:nnNTF { VVT }
+                                                  
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on job.log.
+
+HỎNG: 2 lỗi
