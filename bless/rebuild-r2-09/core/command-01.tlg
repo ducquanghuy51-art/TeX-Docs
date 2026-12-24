@@ -1,0 +1,60 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: priority-k8
+============================================================
+id=a
+dec=;given=\tc_key_if_given:nTF {decimals}{Y}{N}
+form=auto
+id=b
+dec=1;given=\tc_key_if_given:nTF {decimals}{Y}{N}
+form=auto
+id=c
+dec=2;given=\tc_key_if_given:nTF {decimals}{Y}{N}
+form=auto
+id=d
+dec=3;given=\tc_key_if_given:nTF {decimals}{Y}{N}
+form=auto
+id=e
+dec=0;given=\tc_key_if_given:nTF {decimals}{Y}{N}
+form=auto
+id=f
+dec=1;given=\tc_key_if_given:nTF {decimals}{Y}{N}
+form=auto
+============================================================
+============================================================
+TEST 2: order-independence
+============================================================
+id=g
+dec=4;given=\tc_key_if_given:nTF {decimals}{Y}{N}
+form=auto
+id=h
+dec=4;given=\tc_key_if_given:nTF {decimals}{Y}{N}
+form=auto
+============================================================
+============================================================
+TEST 3: errors-warning-mode
+============================================================
+Package tccore Info: Kh^^c3^^b4ng c^^c3^^b3 kh^^c3^^b3a 'decimal'. C^^c3^^b3 ph^^e1^^ba^^a3i b^^e1^^ba^^a1n mu^^e1^^bb^^91n vi^^e1^^ba^^bft 'decimals'?
+Package tccore Info: Thi^^e1^^ba^^bfu kh^^c3^^b3a b^^e1^^ba^^aft bu^^e1^^bb^^99c 'id'.
+Package tccore Info: Kh^^c3^^b3a 'id' ^^c4^^91^^c6^^b0^^e1^^bb^^a3c ghi hai l^^e1^^ba^^a7n.
+Package tccore Info: Gi^^c3^^a1 tr^^e1^^bb^^8b 'abc' kh^^c3^^b4ng h^^e1^^bb^^a3p l^^e1^^bb^^87. C^^e1^^ba^^a7n s^^e1^^bb^^91 nguy^^c3^^aan kh^^c3^^b4ng ^^c3^^a2m.
+! Package tccore Error: Invalid value 'nothing'. Expected the name of a defined preset.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 4: show-command
+============================================================
+command TestEcho
+ id (required)
+ decimals
+ form
+ locale
+ preset
+ on-error
+============================================================

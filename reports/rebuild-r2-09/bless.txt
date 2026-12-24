@@ -1,0 +1,59 @@
+status: success
+sha: f2d65ac4c53ae11594c467edba40b30c1f04f865
+job: bless
+
+Creating and copying command-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./command-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-expr.code.tex) (./tccore-keys.code.tex) (./tccore-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file command-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: priority-k8
+============================================================
+============================================================
+
+============================================================
+TEST 2: order-independence
+============================================================
+============================================================
+
+============================================================
+TEST 3: errors-warning-mode
+============================================================
+
+! Package tccore Error: Invalid value 'nothing'. Expected the name of a defined preset.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.49 }
+      
+============================================================
+
+============================================================
+TEST 4: show-command
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on command-01.log.
