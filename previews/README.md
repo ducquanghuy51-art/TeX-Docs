@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild-r3-02` (job `SampleCompute-rest-latest`, sha `63627e8`).
+Cập nhật từ nhánh `rebuild-r3-02` (job `core-rest-latest`, sha `63627e8`).
 
 - [rebuild-r2-10/core/tccore-user.pdf](rebuild-r2-10/core/tccore-user.pdf)
 - [rebuild-r2-10/core/tccore.pdf](rebuild-r2-10/core/tccore.pdf)
@@ -18,6 +18,8 @@ Cập nhật từ nhánh `rebuild-r3-02` (job `SampleCompute-rest-latest`, sha `
 - [rebuild-r3-01/core/tccore.pdf](rebuild-r3-01/core/tccore.pdf)
 - [rebuild-r3-02/SampleCompute/fastsample-user.pdf](rebuild-r3-02/SampleCompute/fastsample-user.pdf)
 - [rebuild-r3-02/SampleCompute/fastsample.pdf](rebuild-r3-02/SampleCompute/fastsample.pdf)
+- [rebuild-r3-02/core/tccore-user.pdf](rebuild-r3-02/core/tccore-user.pdf)
+- [rebuild-r3-02/core/tccore.pdf](rebuild-r3-02/core/tccore.pdf)
 - [rebuild/SampleCompute/fastsample-user.pdf](rebuild/SampleCompute/fastsample-user.pdf)
 - [rebuild/SampleCompute/fastsample.pdf](rebuild/SampleCompute/fastsample.pdf)
 - [rebuild/core/tccore-user.pdf](rebuild/core/tccore-user.pdf)
