@@ -1,5 +1,5 @@
 status: success
-sha: a7c3a0a7d0ce0fefb0b82333a8992732f1d6441a
+sha: 929c3e2bf168c936a2af90797ba110729ce9a5dd
 job: bless
 
 Installing dependency: ../core
@@ -51,20 +51,11 @@ TEST 5: matrix-ops-unary-and-power
 ============================================================
 TEST 6: matrix-errors
 ============================================================
-
-! Package tccore Error: Object transaction opened while another is already open.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.78 }
-      
 ============================================================
 
 
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on matrix-01.log.
