@@ -1,0 +1,241 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: roles-of-the-library
+============================================================
+line: 
+point: 
+fill: 
+label: 
+axis: 
+axis.tick: 
+axis.label: 
+grid: 
+curve: 
+node: 
+edge: 
+bar: 
+legend: 
+region: 
+vertex: 
+point.test: 
+chart.bar: 
+chart.line: 
+chart.axis: 
+chart.series.1: 
+chart.series.6: 
+tree.node: 
+tree.edge: 
+tree.label: 
+venn.set: 
+venn.universe: 
+karnaugh.cell: 
+karnaugh.group: 
+graph.node: 
+graph.edge: 
+graph.edge.highlight: 
+graph.label: 
+plot.function: 
+plot.tangent: 
+plot.asymptote: 
+plot.region: 
+============================================================
+============================================================
+TEST 2: default-inheritance
+============================================================
+line: 
+prob.tree.edge: 
+line.thick=1.2pt
+tcCanvas { H
+tcInk { H
+tcPrimary { H
+tcSecondary { H
+tcAccent { H
+tcHighlight { H
+tcMuted { H
+tcAxis { H
+tcGrid { H
+============================================================
+============================================================
+TEST 3: style-is-local
+============================================================
+prob.tree.edge: red
+prob.tree.edge: red,blue
+prob.tree.edge: 
+============================================================
+============================================================
+TEST 4: select-theme
+============================================================
+axis: 
+line.thick=1.6pt
+color.canvas={HTML}{1E3A2F}
+color.canvas={HTML}{FFFDF7}
+color.canvas={HTML}{FFFFFF}
+============================================================
+============================================================
+TEST 5: define-theme
+============================================================
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+! Package tccore Error: There is no role 'mark size'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: There is no theme 'exam'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+color.primary={HTML}{1B365D}
+line.thick=1.2pt
+vertex: 
+============================================================
+============================================================
+TEST 6: bw-mode
+============================================================
+curve.secondary: {dashed}
+tcCanvas { H
+tcInk { H
+tcPrimary { H
+tcSecondary { H
+tcAccent { H
+tcHighlight { H
+tcMuted { H
+tcAxis { H
+tcGrid { H
+curve.secondary: 
+============================================================
+============================================================
+TEST 7: class-source-keeps-class-colours
+============================================================
+tcCanvas { H
+tcInk { H
+tcSecondary { H
+tcAccent { H
+tcHighlight { H
+tcMuted { H
+tcAxis { H
+tcGrid { H
+============================================================
+============================================================
+TEST 8: renderer-and-hook
+============================================================
+geo.point uses the default
+geo.point uses \mypoint 
+hook ran
+============================================================
+============================================================
+TEST 9: show-theme
+============================================================
+theme default (colour)
+ color.canvas = {HTML}{FFFFFF} (from default)
+ color.ink = {HTML}{111111} (from default)
+ color.primary = {HTML}{1B365D} (from default)
+ color.secondary = {HTML}{2E6F40} (from default)
+ color.accent = {HTML}{B45309} (from default)
+ color.highlight = {HTML}{D97706} (from default)
+ color.muted = {HTML}{64748B} (from default)
+ color.axis = {HTML}{334155} (from default)
+ color.grid = {HTML}{CBD5E1} (from default)
+ color.source = {theme} (from default)
+ line.thin = 0.4pt (from default)
+ line.normal = 0.8pt (from default)
+ line.thick = 1.2pt (from default)
+ font.label = \small (from default)
+ font.title = \normalsize (from default)
+ mark.size = 2pt (from default)
+ layout.label-sep = 2pt (from default)
+ layout.sep = 4pt (from default)
+ layout.figure = 8cm (from default)
+ mark.radius = 1.5pt (from default)
+ line: 
+ axis: 
+ axis.tick: 
+ axis.label: 
+ grid: 
+ curve: 
+ curve.primary: 
+ curve.secondary: 
+ curve.strict: 
+ edge: 
+ point: 
+ vertex: 
+ point.test: 
+ node: 
+ text: 
+ label: 
+ title: 
+ legend: 
+ area: 
+ fill: 
+ bar: 
+ region: 
+ background: 
+ chart.bar: 
+ chart.line: 
+ chart.axis: 
+ chart.series.1: 
+ chart.series.2: 
+ chart.series.3: 
+ chart.series.4: 
+ chart.series.5: 
+ chart.series.6: 
+ tree.node: 
+ tree.edge: 
+ tree.label: 
+ venn.set: 
+ venn.universe: 
+ karnaugh.cell: 
+ karnaugh.group: 
+ graph.node: 
+ graph.edge: 
+ graph.edge.highlight: 
+ graph.label: 
+ plot.function: 
+ plot.tangent: 
+ plot.asymptote: 
+ plot.region: 
+============================================================
+============================================================
+TEST 10: errors-unknown-theme-unknown-role-unknown-token
+============================================================
+Package tccore Info: There is no theme 'nothing'.
+Package tccore Info: There is no role 'nothing.here'.
+Package tccore Info: There is no role 'nothing'.
+nothing: 
+Package tccore Warning: There is no token 'color.nope'.
+Package tccore Info: There is no role 'nope'.
+Package tccore Info: There is no theme 'nothing'.
+Package tccore Info: There is no theme 'bad'.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: There is no token 'nope.token'.
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+nope.token=
+============================================================
+============================================================
+TEST 11: no-tikz
+============================================================
+tikz not loaded
+============================================================
+============================================================
+TEST 12: token-command
+============================================================
+thick = macro:->1.2pt
+canvas = macro:->{HTML}{1E3A2F}
+============================================================

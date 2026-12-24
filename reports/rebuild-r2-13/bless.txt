@@ -1,0 +1,248 @@
+status: success
+sha: baa5a8870557f9b31d714fdb3def5da7b950f3af
+job: bless
+
+Creating and copying theme-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./theme-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tccore-api.code.tex))
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 74
+l.74 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 80
+l.80 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 86
+l.86 }
+      
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file theme-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: roles-of-the-library
+============================================================
+============================================================
+
+============================================================
+TEST 2: default-inheritance
+============================================================
+============================================================
+
+============================================================
+TEST 3: style-is-local
+============================================================
+============================================================
+
+============================================================
+TEST 4: select-theme
+============================================================
+============================================================
+
+============================================================
+TEST 5: define-theme
+============================================================
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line 144
+l.144 }
+       
+
+! Package tccore Error: There is no role 'mark size'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.144 }
+       
+
+! Package tccore Error: There is no theme 'exam'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.144 }
+       
+============================================================
+
+============================================================
+TEST 6: bw-mode
+============================================================
+============================================================
+
+============================================================
+TEST 7: class-source-keeps-class-colours
+============================================================
+============================================================
+
+============================================================
+TEST 8: renderer-and-hook
+============================================================
+hook ran
+============================================================
+
+============================================================
+TEST 9: show-theme
+============================================================
+============================================================
+
+============================================================
+TEST 10: errors-unknown-theme-unknown-role-unknown-token
+============================================================
+
+Package tccore Warning: There is no token 'color.nope'.
+
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: There is no token 'nope.token'.
+l.180 }
+       
+============================================================
+
+============================================================
+TEST 11: no-tikz
+============================================================
+tikz not loaded
+============================================================
+
+============================================================
+TEST 12: token-command
+============================================================
+thick = macro:->1.2pt
+canvas = macro:->{HTML}{1E3A2F}
+============================================================
+
+
+END-TEST-LOG
+
+
+Overfull \hbox (311.52948pt too wide) in paragraph at lines 114--193
+[]\OT1/cmr/m/n/10 TML}{FFFFFF}TML}{111111}TML}{1B365D}TML}{2E6F40}TML}{B45309}TML}{D97706}TML}{64748B}TML}{334155}TML}{CBD5E1}
+
+Overfull \hbox (296.52948pt too wide) in paragraph at lines 114--193
+\OT1/cmr/m/n/10 TML}{FFFFFF}TML}{111111}TML}{1B365D}TML}{2E6F40}TML}{B45309}TML}{D97706}TML}{64748B}TML}{334155}TML}{CBD5E1}
+
+Overfull \hbox (224.16818pt too wide) in paragraph at lines 114--193
+\OT1/cmr/m/n/10 TML}{FFFFFF}TML}{111111}TML}{2E6F40}TML}{B45309}TML}{D97706}TML}{64748B}TML}{334155}TML}{CBD5E1}
+
+Underfull \hbox (badness 10000) in paragraph at lines 114--193
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on theme-01.log.
+Creating and copying theme-02.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./theme-02.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tccore-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file theme-02.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: four-layer-tokens
+============================================================
+============================================================
+
+============================================================
+TEST 2: four-layer-roles
+============================================================
+============================================================
+
+============================================================
+TEST 3: four-layer-roles-with-style-and-bw
+============================================================
+============================================================
+
+============================================================
+TEST 4: cache-invalidation-on-parent-redefine
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
+Transcript written on theme-02.log.
