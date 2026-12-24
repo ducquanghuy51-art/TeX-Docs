@@ -1,0 +1,341 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: All draw primitives with trace and hooks
+============================================================
+! Undefined control sequence.
+\TestAllPrimitives ->\tc_draw_trace:n 
+                                      {on}\tc_draw_begin:n {-2,2,-2,2}\tc_dr...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...race:n {on}\tc_draw_begin:n 
+                                                  {-2,2,-2,2}\tc_draw_grid:n...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ... {-2,2,-2,2}\tc_draw_grid:n 
+                                                  {1}\tc_draw_axes:n {xy}\tc...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...w_grid:n {1}\tc_draw_axes:n 
+                                                  {xy}\tc_draw_point:nnn {po...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...es:n {xy}\tc_draw_point:nnn 
+                                                  {point}{(0,0)}{O}\tc_draw_...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...,0)}{O}\tc_draw_segment:nnn 
+                                                  {line}{(-1,-1)}{(1,1)}\tc_...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...-1)}{(1,1)}\tc_draw_line:nn 
+                                                  {line}{1,-1,0}\tc_draw_pat...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...ne}{1,-1,0}\tc_draw_path:nn 
+                                                  {line}{(-3,0);(0,1);(3,0)}...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...);(3,0)}\tc_draw_polygon:nn 
+                                                  {region}{(0,0);(1,0);(0,1)...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...);(0,1)}\tc_draw_curve:nnnn 
+                                                  {curve}{x^2}{x}{-3,3}\tc_d...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Missing $ inserted.
+<inserted text> 
+                $
+l. ...}
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+! Extra }, or forgotten $.
+\TestAllPrimitives ...draw_curve:nnnn {curve}{x^2}
+                                                  {x}{-3,3}\tc_draw_circle:n...
+l. ...}
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+! Undefined control sequence.
+\TestAllPrimitives ...x}{-3,3}\tc_draw_circle:nnn 
+                                                  {line}{(0,0)}{1}\tc_draw_a...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...(0,0)}{1}\tc_draw_arc:nnnnn 
+                                                  {line}{(0,0)}{1}{0}{90}\tc...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...}{0}{90}\tc_draw_label:nnnn 
+                                                  {label}{(1,1)}{above}{P}\t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...above}{P}\tc_draw_node:nnnn 
+                                                  {node}{A}{(-1,1)}{A}\tc_dr...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...-1,1)}{A}\tc_draw_node:nnnn 
+                                                  {node}{B}{(1,-1)}{B}\tc_dr...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...1,-1)}{B}\tc_draw_edge:nnnn 
+                                                  {edge}{A}{B}{e}\tc_draw_ba...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...}{A}{B}{e}\tc_draw_bar:nnnn 
+                                                  {bar}{0}{0.5}{1}\tc_draw_l...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...}{0.5}{1}\tc_draw_legend:nn 
+                                                  {legend}{line=f}\tc_draw_e...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestAllPrimitives ...egend}{line=f}\tc_draw_end: 
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Missing $ inserted.
+<inserted text> 
+                $
+l. ...}
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+! Missing } inserted.
+<inserted text> 
+                }
+l. ...}
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+============================================================
+============================================================
+TEST 2: Replacement renderer
+============================================================
+! Undefined control sequence.
+\TestRenderer ...m renderer ##1}}\tc_draw_trace:n 
+                                                  {on}\tc_draw_begin:n {-1,1...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestRenderer ...raw_trace:n {on}\tc_draw_begin:n 
+                                                  {-1,1,-1,1}\tc_draw_point:...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestRenderer ...:n {-1,1,-1,1}\tc_draw_point:nnn 
+                                                  {point}{(0.5,-0.5)}{Q}\tc_...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestRenderer ...int}{(0.5,-0.5)}{Q}\tc_draw_end: 
+                                                  \group_end: 
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+============================================================
+============================================================
+TEST 3: Black and white mode and e variants
+============================================================
+! Undefined control sequence.
+\TestBwAndVariants ...mode:n {bw}\tc_draw_trace:n 
+                                                  {on}\tc_draw_begin:e {-2,2...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestBwAndVariants ...race:n {on}\tc_draw_begin:e 
+                                                  {-2,2,-2,2}\tc_draw_point:...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestBwAndVariants ...2,2,-2,2}\tc_draw_point:nen 
+                                                  {point}{(1/2,1)}{M}\tc_dra...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestBwAndVariants ...,1)}{M}\tc_draw_segment:nee 
+                                                  {line}{(-3,0)}{(3,0)}\tc_d...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestBwAndVariants ...(-3,0)}{(3,0)}\tc_draw_end: 
+                                                  \group_end: 
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+============================================================
+============================================================
+TEST 4: Line completely outside window
+============================================================
+! Undefined control sequence.
+\TestClipOut ->\tc_draw_trace:n 
+                                {on}\tc_draw_begin:n {0,1,0,1}\tc_draw_line:...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestClipOut ...draw_trace:n {on}\tc_draw_begin:n 
+                                                  {0,1,0,1}\tc_draw_line:nn ...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestClipOut ...begin:n {0,1,0,1}\tc_draw_line:nn 
+                                                  {line}{0,1,5}\tc_draw_end: 
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\TestClipOut ...ine:nn {line}{0,1,5}\tc_draw_end: 
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+============================================================
