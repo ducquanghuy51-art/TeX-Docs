@@ -369,13 +369,13 @@
         \tc_object_put:nV { exactly-zero } \l_@@_ie_t_tl
         \tc_object_put:ne { prob-union }
           {
-            \tc_rat_norm:nn
-              { \l_@@_ie_un_tl } { \l_@@_ie_u_tl }
+            \exp_args:NVV \tc_rat_norm:nn
+              \l_@@_ie_un_tl \l_@@_ie_u_tl
           }
         \tc_object_put:ne { prob-neither }
           {
-            \tc_rat_norm:nn
-              { \l_@@_ie_t_tl } { \l_@@_ie_u_tl }
+            \exp_args:NVV \tc_rat_norm:nn
+              \l_@@_ie_t_tl \l_@@_ie_u_tl
           }
       }
   }
