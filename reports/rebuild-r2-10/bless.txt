@@ -1,63 +1,7 @@
 status: success
-sha: 8a01640f7e3d8e7a863122d95d7a5fce12e22bd9
+sha: 32edeff18ea4db79d3b65d22448bde811106df0e
 job: bless
 
-Creating and copying store-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./store-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-keys.code.tex) (./tccore-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file store-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: write-and-read
-============================================================
-============================================================
-
-============================================================
-TEST 2: replace-drops-old-fields
-============================================================
-============================================================
-
-============================================================
-TEST 3: store-is-global
-============================================================
-============================================================
-
-============================================================
-TEST 4: clear-one-then-all
-============================================================
-============================================================
-
-============================================================
-TEST 5: empty-list-leaves-no-object
-============================================================
-============================================================
-
-============================================================
-TEST 6: errors-bad-input-unknown-id-unknown-field
-============================================================
-============================================================
-
-
-END-TEST-LOG
-
- )
-No pages of output.
-Transcript written on store-01.log.
 Creating and copying object-01.tlg
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
  restricted \write18 enabled.
@@ -81,26 +25,6 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: define-and-solve-without-input
 ============================================================
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.135 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.135 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.135 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.135 }
-       
 ============================================================
 
 ============================================================
@@ -179,16 +103,6 @@ l.147 }
 ============================================================
 TEST 4: errors-and-rollback-o7
 ============================================================
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.155 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.155 }
-       
 ============================================================
 
 ============================================================
@@ -199,96 +113,6 @@ TEST 5: limit-and-override
 ============================================================
 TEST 6: debug-nested-readonly-missingfield
 ============================================================
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
-! Undefined control sequence.
-\__seq_item:n #1->\exp_args:NVn 
-                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
-l.169 }
-       
 ============================================================
 
 
