@@ -67,113 +67,87 @@ object m33
 ============================================================
 TEST 4: matrix-ops-binary
 ============================================================
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'oadd'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'osub'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'omul'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+object oadd
+ type = Matrix
+ state = solved
+ op = add
+ left = a
+ right = b
+ rows = 2
+ cols = 2
+ entries = {{{6}{1}}{{0}{1}}}{{{4}{1}}{{4}{1}}}
+ rank = 2
+ det = {24}{1}
+ trace = {10}{1}
+object osub
+ type = Matrix
+ state = solved
+ op = sub
+ left = a
+ right = b
+ rows = 2
+ cols = 2
+ entries = {{{-4}{1}}{{4}{1}}}{{{2}{1}}{{4}{1}}}
+ rank = 2
+ det = {-24}{1}
+ trace = {0}{1}
+object omul
+ type = Matrix
+ state = solved
+ op = mul
+ left = a
+ right = c
+ rows = 2
+ cols = 2
+ entries = {{{4}{1}}{{4}{1}}}{{{10}{1}}{{8}{1}}}
+ rank = 2
+ det = {-8}{1}
+ trace = {12}{1}
 ============================================================
 ============================================================
 TEST 5: matrix-ops-unary-and-power
 ============================================================
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'osmul'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Object 'r' is not solved yet. Run Solve first.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+object osmul
+ type = Matrix
+ state = solved
+ op = smul
+ left = a
+ scalar = {-3}{2}
+ rows = 2
+ cols = 2
+ entries = {{{-3}{2}}{{-3}{1}}}{{{-9}{2}}{{-6}{1}}}
+ rank = 2
+ det = {-9}{2}
+ trace = {-15}{2}
 object otr
  type = Matrix
  state = solved
  op = transpose
  left = r
-! Package tccore Error: Object 'fib' is not solved yet. Run Solve first.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'opow0'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Object 'fib' is not solved yet. Run Solve first.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'opow4'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+object opow0
+ type = Matrix
+ state = solved
+ op = power
+ left = fib
+ power = 0
+ rows = 2
+ cols = 2
+ entries = {{{1}{1}}{{0}{1}}}{{{0}{1}}{{1}{1}}}
+ rank = 2
+ det = {1}{1}
+ trace = {2}{1}
+object opow4
+ type = Matrix
+ state = solved
+ op = power
+ left = fib
+ power = 4
+ rows = 2
+ cols = 2
+ entries = {{{34}{1}}{{21}{1}}}{{{21}{1}}{{13}{1}}}
+ rank = 2
+ det = {1}{1}
+ trace = {47}{1}
 object oinv
  type = Matrix
  state = solved
@@ -186,17 +160,16 @@ TEST 6: matrix-errors
 Package tccore Info: There is no object 'e1'. Create it before reading it.
 Package tccore Info: Invalid value 'entries'. Expected another value of this key.
 Package tccore Info: Invalid value 'entries'. Expected another value of this key.
-Package tccore Info: Object 'ms' is not solved yet. Run Solve first.
-Package tccore Info: Object 'r' is not solved yet. Run Solve first.
-Package tccore Info: Object 'a' is not solved yet. Run Solve first.
-Package tccore Info: Object 'a' is not solved yet. Run Solve first.
+Package tccore Info: No solution: singular.
+Package tccore Info: Invalid value 'inv'. Expected another value of this key.
+Package tccore Info: Invalid value 'size'. Expected another value of this key.
 Package tccore Info: Invalid value 'power'. Expected another value of this key.
-Package tccore Info: Object 'r' is not solved yet. Run Solve first.
+Package tccore Info: Invalid value 'power'. Expected another value of this key.
 Package tccore Info: Invalid value 'bogus'. Expected another value of this key.
 Package tccore Info: The key 'right' is required.
 Package tccore Info: The key 'scalar' is required.
 Package tccore Info: The key 'power' is required.
-Package tccore Info: There is no object 'missing_id'. Create it before reading it.
+Package tccore Info: There is no object 'missingid'. Create it before reading it.
 ! Package tccore Error: Object transaction opened while another is already open.
 Type <return> to continue.
  ...                                              

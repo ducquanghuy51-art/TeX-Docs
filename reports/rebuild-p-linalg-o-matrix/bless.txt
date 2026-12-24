@@ -1,5 +1,5 @@
 status: success
-sha: 36896a303c43724d711e4a143f36f1a6fbd6d6ab
+sha: a7c3a0a7d0ce0fefb0b82333a8992732f1d6441a
 job: bless
 
 Installing dependency: ../core
@@ -41,123 +41,11 @@ TEST 3: matrix-singular-and-3x3
 ============================================================
 TEST 4: matrix-ops-binary
 ============================================================
-
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.42 }
-      
-
-! Package tccore Error: There is no object 'oadd'. Create it before reading it.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.42 }
-      
-
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.42 }
-      
-
-! Package tccore Error: There is no object 'osub'. Create it before reading it.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.42 }
-      
-
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.42 }
-      
-
-! Package tccore Error: There is no object 'omul'. Create it before reading it.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.42 }
-      
 ============================================================
 
 ============================================================
 TEST 5: matrix-ops-unary-and-power
 ============================================================
-
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.57 }
-      
-
-! Package tccore Error: There is no object 'osmul'. Create it before reading it.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.57 }
-      
-
-! Package tccore Error: Object 'r' is not solved yet. Run Solve first.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.57 }
-      
-
-! Package tccore Error: Object 'fib' is not solved yet. Run Solve first.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.57 }
-      
-
-! Package tccore Error: There is no object 'opow0'. Create it before reading it.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.57 }
-      
-
-! Package tccore Error: Object 'fib' is not solved yet. Run Solve first.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.57 }
-      
-
-! Package tccore Error: There is no object 'opow4'. Create it before reading it.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.57 }
-      
-
-! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.57 }
-      
 ============================================================
 
 ============================================================
