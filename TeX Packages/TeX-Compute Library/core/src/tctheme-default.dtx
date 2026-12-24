@@ -1,0 +1,83 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \subsection{Theme \texttt{default}}
+%
+%   The base of every theme: all tokens and roles.
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \subsection{Theme \texttt{default}}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=tccore>
+\TCDefineTheme{
+  name   = default,
+  tokens = {
+    color.canvas     = {HTML}{FFFFFF},
+    color.ink        = {HTML}{1A1A1A},
+    color.primary    = {HTML}{1F4E99},
+    color.secondary  = {HTML}{B03A2E},
+    color.accent     = {HTML}{1E7B4F},
+    color.highlight  = {HTML}{FFE8A3},
+    color.muted      = {HTML}{666666},
+    color.axis       = {HTML}{333333},
+    color.grid       = {HTML}{CCCCCC},
+    color.source     = theme,
+    line.thin        = 0.3pt,
+    line.normal      = 0.6pt,
+    line.thick       = 1.1pt,
+    font.label       = \small,
+    font.title       = \bfseries,
+    mark.size        = 3pt,
+    layout.label-sep = 2pt,
+    layout.sep       = 6pt,
+    layout.figure    = 7cm,
+    mark.radius      = 1.5pt,
+  },
+  roles = {
+    line            = {draw=tcInk, line width=\TCToken{line.normal}},
+    axis            = {draw=tcAxis, ->},
+    grid            = {draw=tcGrid, line width=\TCToken{line.thin}},
+    curve           = {draw=tcPrimary, line width=\TCToken{line.thick}},
+    curve.secondary = {draw=tcSecondary},
+    curve.strict    = {dashed},
+    point           = {fill=tcInk, mark=*, mark size=\TCToken{mark.size}},
+    vertex          = {circle, draw=tcInk, fill=tcCanvas},
+    point.test      = {fill=tcSecondary},
+    text            = {text=tcInk, font=\TCToken{font.label}},
+    label           = {inner sep=\TCToken{layout.label-sep}},
+    title           = {font=\TCToken{font.title}},
+    area            = {fill=tcHighlight, fill opacity=0.5},
+    background      = {fill=tcCanvas, draw=none},
+    chart.bar       = {fill=tcPrimary, draw=tcInk},
+    chart.series.1  = {fill=tcPrimary, draw=tcPrimary},
+    chart.series.2  = {fill=tcSecondary, draw=tcSecondary},
+    chart.series.3  = {fill=tcAccent, draw=tcAccent},
+    chart.series.4  = {fill=tcMuted, draw=tcMuted},
+    chart.series.5  = {fill=tcHighlight, draw=tcInk},
+    chart.series.6  = {fill=tcAxis, draw=tcAxis},
+    tree.node       = {fill=tcCanvas},
+    venn.set        = {fill=tcPrimary, draw=tcPrimary, fill opacity=0.25},
+    venn.universe   = {draw=tcMuted},
+    karnaugh.group  = {draw=tcSecondary, line width=\TCToken{line.thick}},
+    graph.edge.highlight =
+      {draw=tcSecondary, line width=\TCToken{line.thick}},
+    plot.tangent    = {draw=tcAccent},
+    plot.asymptote  = {draw=tcMuted, dashed},
+    bw:chart.bar    = {fill=tcGrid},
+    bw:venn.set     = {fill=tcGrid, draw=tcInk},
+    bw:curve.secondary = {dashed},
+    bw:area         = {fill=tcGrid},
+  },
+}
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
