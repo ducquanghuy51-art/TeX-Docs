@@ -1,5 +1,5 @@
 status: failure
-sha: 4a8bdec6325efbc8f403f6551b7e18991f6700a2
+sha: 204654e9ecd3ae53981b96d0c51363cd43babd39
 job: ProbCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -25,8 +25,6 @@ Running checks on
   events-01 (12/24)
   events-draw-01 (13/24)
   incexc-01 (14/24)
-          --> failed
-
   incexc-draw-01 (15/24)
           --> failed
 
@@ -43,7 +41,6 @@ Running checks on
   Check failed with difference files
   - ./build/test/contract-atomic-01.luatex.diff
   - ./build/test/contract-order-01.luatex.diff
-  - ./build/test/incexc-01.luatex.diff
   - ./build/test/incexc-draw-01.luatex.diff
 
 
