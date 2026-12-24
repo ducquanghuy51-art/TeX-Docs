@@ -1,5 +1,5 @@
 status: success
-sha: f2d65ac4c53ae11594c467edba40b30c1f04f865
+sha: ccf912cef6deaaa8974ea83d70834647a323740e
 job: bless
 
 Creating and copying command-01.tlg
@@ -35,14 +35,6 @@ TEST 2: order-independence
 ============================================================
 TEST 3: errors-warning-mode
 ============================================================
-
-! Package tccore Error: Invalid value 'nothing'. Expected the name of a defined preset.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.49 }
-      
 ============================================================
 
 ============================================================
@@ -54,6 +46,5 @@ TEST 4: show-command
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on command-01.log.
