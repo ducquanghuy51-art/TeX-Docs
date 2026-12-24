@@ -84,8 +84,9 @@
 \cs_new:Npn \@@_obj_eval:nn #1#2
   { \@@_obj_add:nn { \@@_obj_add:nn { \@@_obj_mul:nn {\l_@@_obj_oa_tl} {#1} }
       { \@@_obj_mul:nn {\l_@@_obj_ob_tl} {#2} } } {\l_@@_obj_oc_tl} }
-\cs_new:Npn \@@_obj_ceil:n #1
-  { \int_eval:n { - ( \@@_obj_flr:n { \@@_obj_neg:n {#1} } ) } }
+\cs_new_protected:Npn \@@_obj_set_ceil:Nn #1#2
+  { \tl_set:Ne \l_@@_obj_tmp_tl { \@@_obj_flr:n { \@@_obj_neg:n {#2} } }
+    \int_set:Nn #1 { - \l_@@_obj_tmp_tl } }
 \cs_new_protected:Npn \@@_obj_upd_bound:NNnnn #1#2#3#4#5
   {
     \tl_set:Ne \l_@@_obj_tmp_tl {#3}
@@ -477,8 +478,9 @@
     \@@_obj_put_side:n {#1}
   }
 \cs_new_protected:Npn \@@_obj_int_bounds:NN #1#2
-  { \int_set:Nn #1 { \@@_obj_ceil:n { \l_@@_obj_lo_tl } }
-    \int_set:Nn #2 { \@@_obj_flr:n { \l_@@_obj_hi_tl } }
+  { \@@_obj_set_ceil:Nn #1 { \l_@@_obj_lo_tl }
+    \tl_set:Ne \l_@@_obj_tmp_tl { \@@_obj_flr:n { \l_@@_obj_hi_tl } }
+    \int_set:Nn #2 { \l_@@_obj_tmp_tl }
     \bool_lazy_and:nnT { \l_@@_obj_lo_open_bool }
       { \exp_args:Ne \tc_rat_if_integer_p:n { \l_@@_obj_lo_tl } }
       { \int_incr:N #1 }
