@@ -1,5 +1,5 @@
 status: success
-sha: d41beb3854d2dc7e561efe3e173668a3d5fc8ec3
+sha: ff878e0d84805d9b38f67af6ab47aa68519c9227
 job: bless
 
 Installing dependency: ../core
@@ -75,15 +75,11 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: region-draw-modes
 ============================================================
-
-Overfull \hbox (70.56682pt too wide) in paragraph at lines 22--22
-[][] []
 ============================================================
 
 
 END-TEST-LOG
 
- )
-(see the transcript file for additional information)
-No pages of output.
+[1] )</home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
+Output written on region-draw-01.pdf (1 page, 11035 bytes).
 Transcript written on region-draw-01.log.
