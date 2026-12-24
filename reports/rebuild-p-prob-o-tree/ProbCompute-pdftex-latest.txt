@@ -1,5 +1,5 @@
 status: failure
-sha: 841cde02e48940c5e004de2b618ba28ea805585b
+sha: d50f467622eb1318c82028e1fc4f9551eb1c7cd7
 job: ProbCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -37,8 +37,6 @@ Running checks on
   table-01 (20/24)
   tree-01 (21/24)
   tree-draw-01 (22/24)
-          --> failed
-
   urn-01 (23/24)
   urn-draw-01 (24/24)
 
@@ -47,7 +45,6 @@ Running checks on
   - ./build/test/contract-groups-01.pdftex.diff
   - ./build/test/contract-keys-01.pdftex.diff
   - ./build/test/contract-order-01.pdftex.diff
-  - ./build/test/tree-draw-01.pdftex.diff
 
 
 HỎNG: 1 lỗi
