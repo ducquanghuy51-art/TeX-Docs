@@ -1,17 +1,10 @@
 status: failure
-sha: f9ad65734f2dfdb5d7fe00a4ee9dcad13876e194
+sha: c266800cd73d34291ddf01a9ff996373f2564cde
 job: core-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[check] core: `l3build check -e luatex` trả mã 1
-Running checks on
-  bigint-01 (1/9)
-  contract-load-01 (2/9)
-  contract-load-02 (3/9)
-  msg-01 (4/9)
-  number-01 (5/9)
-  parse-01 (6/9)
-Error: failed to find any reference or expectation file for parse-01!
-
-HỎNG: 1 lỗi
+[G6] core: bigint-01.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
+[G6] core: rat-01.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
+[G6] core: value-01.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
+HỎNG: 3 lỗi
