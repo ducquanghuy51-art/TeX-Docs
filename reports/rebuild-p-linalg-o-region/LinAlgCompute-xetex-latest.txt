@@ -1,5 +1,5 @@
 status: failure
-sha: 2936f4ba669ab2f5524d432d6eb2ab84dfac374d
+sha: 0bf8f394fa4056cfa30b06d7f53ccc9fcbc9b611
 job: LinAlgCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -24,8 +24,6 @@ Running checks on
   objective-draw-01 (9/14)
   reaction-01 (10/14)
   region-01 (11/14)
-          --> failed
-
   region-draw-01 (12/14)
           --> failed
 
@@ -36,7 +34,6 @@ Running checks on
   - ./build/test/contract-atomic-01.xetex.diff
   - ./build/test/contract-keys-01.xetex.diff
   - ./build/test/contract-order-01.xetex.diff
-  - ./build/test/region-01.xetex.diff
   - ./build/test/region-draw-01.xetex.diff
 
 
