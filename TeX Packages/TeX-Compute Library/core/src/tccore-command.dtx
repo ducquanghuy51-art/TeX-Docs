@@ -417,7 +417,8 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \tc_command_get:nN #1#2
   { \prop_get:NnN \l_@@_command_prop {#1} #2 }
-\prg_new_protected_conditional:Npnn \tc_command_get:nN #1#2 { TF , T , F }
+\prg_new_protected_conditional:Npnn \tc_command_get:nN #1#2
+  { TF , T , F }
   {
     \prop_get:NnNTF \l_@@_command_prop {#1} #2
       { \prg_return_true: }
@@ -545,14 +546,19 @@
         \tc_command_new:nnn { #1 Print }
           { from! , decimals , locale , preset , on-error }
           { \@@_command_print: }
-        \tc_command_new:nnn { #1 Clear } { id , all , on-error , locale }
+        \tc_command_new:nnn { #1 Clear }
+          { id , all , on-error , locale }
           { \@@_command_clear: }
-        \tc_command_new:nnn { #1 Show } { id , command , on-error , locale }
+        \tc_command_new:nnn { #1 Show }
+          { id , command , on-error , locale }
           {
             \tc_command_get:nNT { command } \l_@@_command_tl
               { \exp_args:NV \@@_command_show:n \l_@@_command_tl }
             \tc_command_get:nNT { id } \l_@@_command_tl
-              { \exp_args:NV \@@_command_show_object:n \l_@@_command_tl }
+              {
+                \exp_args:NV \@@_command_show_object:n
+                  \l_@@_command_tl
+              }
           }
         \tc_command_new:nnn { #1 Export } { id! , on-error , locale }
           {
@@ -743,9 +749,15 @@
   }
 \cs_generate_variant:Nn \tl_remove_once:Nn { Ne }
 \cs_if_exist:NT \tc_theme_if_role:nTF
-  { \prg_generate_conditional_variant:Nnn \tc_theme_if_role:n { V } { F , TF } }
+  {
+    \prg_generate_conditional_variant:Nnn \tc_theme_if_role:n
+      { V } { F , TF }
+  }
 \cs_if_exist:NT \tc_theme_if_token:nTF
-  { \prg_generate_conditional_variant:Nnn \tc_theme_if_token:n { V } { F } }
+  {
+    \prg_generate_conditional_variant:Nnn \tc_theme_if_token:n
+      { V } { F }
+  }
 \tc_command_new:nnn { TCTheme } { name , for , mode , on-error }
   {
     \tc_command_get:nNT { mode } \l_@@_command_tl

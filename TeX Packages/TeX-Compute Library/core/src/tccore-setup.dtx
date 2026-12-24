@@ -9,7 +9,8 @@
 % The key dictionary and the settings made before a command runs.
 % Settings and presets are local to the current group.
 %
-% \begin{function}{\tc_setup_key:nn, \tc_setup_key:nnn, \tc_setup_choices:nn}
+% \begin{function}
+%   {\tc_setup_key:nn, \tc_setup_key:nnn, \tc_setup_choices:nn}
 %   \begin{syntax}
 %     \cs{tc_setup_key:nnn} \Arg{key} \Arg{type} \Arg{default}
 %     \cs{tc_setup_choices:nn} \Arg{key} \Arg{choices}
@@ -29,7 +30,8 @@
 %
 % \begin{function}[TF]{\tc_setup_if_valid:nn, \tc_setup_if_type:nn}
 %   \begin{syntax}
-%     \cs{tc_setup_if_valid:nnTF} \Arg{key} \Arg{value} \Arg{true} \Arg{false}
+%     \cs{tc_setup_if_valid:nnTF} \Arg{key} \Arg{value}
+%       \Arg{true} \Arg{false}
 %   \end{syntax}
 %   Tests key validity or declared type. Not expandable.
 % \end{function}
@@ -87,7 +89,8 @@
       }
       { \prg_return_false: }
   }
-\prg_new_protected_conditional:Npnn \tc_setup_if_valid:nn #1#2 { TF , F }
+\prg_new_protected_conditional:Npnn \tc_setup_if_valid:nn #1#2
+  { TF , F }
   {
     \prop_get:NnNF \g_@@_setup_type_prop {#1} \l_@@_setup_type_tl
       { \tl_set:Nn \l_@@_setup_type_tl { text } }
