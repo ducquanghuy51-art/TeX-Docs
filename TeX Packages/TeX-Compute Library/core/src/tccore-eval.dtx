@@ -40,8 +40,10 @@
 %
 % \begin{function}{\tc_expr_table:nnnnN, \tc_expr_root:nnnnN}
 %   \begin{syntax}
-%     \cs{tc_expr_table:nnnnN} \Arg{expr} \Arg{var} \Arg{a,b} \Arg{steps} \meta{seq}
-%     \cs{tc_expr_root:nnnnN} \Arg{expr} \Arg{var} \Arg{a,b} \Arg{tol} \meta{tl}
+%     \cs{tc_expr_table:nnnnN} \Arg{expr} \Arg{var}
+%     ~~\Arg{a,b} \Arg{steps} \meta{seq}
+%     \cs{tc_expr_root:nnnnN} \Arg{expr} \Arg{var}
+%     ~~\Arg{a,b} \Arg{tol} \meta{tl}
 %   \end{syntax}
 %   Evenly spaced value table (rounded to eight decimals) and bisection
 %   root on $[a,b]$; no sign change raises |no-solution|. Not expandable.
@@ -314,7 +316,7 @@
       {
         \g_@@_expr_bad_bool ||
         \int_compare_p:nNn \l_@@_expr_steps_int < { 1 } ||
-        \int_compare_p:nNn { \seq_count:N \l_@@_expr_bounds_seq } != { 2 }
+        ! \int_compare_p:nNn { \seq_count:N \l_@@_expr_bounds_seq } = { 2 }
       }
       {
         \bool_if:NF \g_@@_expr_bad_bool
@@ -379,7 +381,7 @@
     \bool_if:nTF
       {
         \g_@@_expr_bad_bool ||
-        \int_compare_p:nNn { \seq_count:N \l_@@_expr_bounds_seq } != { 2 }
+        ! \int_compare_p:nNn { \seq_count:N \l_@@_expr_bounds_seq } = { 2 }
       }
       {
         \bool_if:NF \g_@@_expr_bad_bool
