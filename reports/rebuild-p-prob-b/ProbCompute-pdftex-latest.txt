@@ -1,16 +1,7 @@
-status: failure
-sha: 2e72b117f4430c6a91615f902fd028b6a86c4fe0
+status: success
+sha: 9ef9320e6eef82589054f7ced667166b832737e1
 job: ProbCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: l3build check
-[check] ProbCompute: `l3build check -e pdftex` trả mã 1
-Installing dependency: ../core
-Running checks on
-  classical-01 (1/24)
-  classical-draw-01 (2/24)
-  contract-atomic-01 (3/24)
-  contract-groups-01 (4/24)
-Error: failed to find any reference or expectation file for contract-groups-01!
-
-HỎNG: 1 lỗi
+ĐẠT
