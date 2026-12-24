@@ -1,0 +1,20 @@
+status: failure
+sha: 8a01640f7e3d8e7a863122d95d7a5fce12e22bd9
+job: core-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e xetex` trả mã 1
+Running checks on
+  bigint-01 (1/14)
+  command-01 (2/14)
+  contract-load-01 (3/14)
+  contract-load-02 (4/14)
+  eval-01 (5/14)
+  expr-01 (6/14)
+  msg-01 (7/14)
+  number-01 (8/14)
+  object-01 (9/14)
+Error: failed to find any reference or expectation file for object-01!
+
+HỎNG: 1 lỗi
