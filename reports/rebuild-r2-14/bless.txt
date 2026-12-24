@@ -1,255 +1,404 @@
 status: success
-sha: 0e668e4424bc9b8ab504b77d35eab93ce69f752b
+sha: 62068aab32dc9a0eba5a27f3259c627726867991
 job: bless
 
-Creating and copying draw-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tccore-api.code.tex) (./tccore-draw.code.tex))
-! Undefined control sequence.
-l.49 \TCSetup
-             { locale = en , on-error = warning }
-
-! LaTeX Error: Missing \begin{document}.
-
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.49 \TCSetup{ l
-                ocale = en , on-error = warning }
-! Illegal parameter number in definition of \TestRenderer.
-<to be read again> 
-                   1
-l.80       { \iow_log:e { custom~renderer~#1
-                                             } }
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file draw-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: All draw primitives with trace and hooks
-============================================================
-! Undefined control sequence.
-\TestAllPrimitives ->\tc_draw_trace:n 
-                                      {on}\tc_draw_begin:n {-2,2,-2,2}\tc_dr...
-l.110 }
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...race:n {on}\tc_draw_begin:n 
-                                                  {-2,2,-2,2}\tc_draw_grid:n...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word tc.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ... {-2,2,-2,2}\tc_draw_grid:n 
-                                                  {1}\tc_draw_axes:n {xy}\tc...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...w_grid:n {1}\tc_draw_axes:n 
-                                                  {xy}\tc_draw_point:nnn {po...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...es:n {xy}\tc_draw_point:nnn 
-                                                  {point}{(0,0)}{O}\tc_draw_...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word draw.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...,0)}{O}\tc_draw_segment:nnn 
-                                                  {line}{(-1,-1)}{(1,1)}\tc_...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...-1)}{(1,1)}\tc_draw_line:nn 
-                                                  {line}{1,-1,0}\tc_draw_pat...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...ne}{1,-1,0}\tc_draw_path:nn 
-                                                  {line}{(-3,0);(0,1);(3,0)}...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word pts.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...);(3,0)}\tc_draw_polygon:nn 
-                                                  {region}{(0,0);(1,0);(0,1)...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...);(0,1)}\tc_draw_curve:nnnn 
-                                                  {curve}{x^2}{x}{-3,3}\tc_d...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
        
-! Missing $ inserted.
-<inserted text> 
-                $
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word seq.
+l.111 }
        
-! Extra }, or forgotten $.
-\TestAllPrimitives ...draw_curve:nnnn {curve}{x^2}
-                                                  {x}{-3,3}\tc_draw_circle:n...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...x}{-3,3}\tc_draw_circle:nnn 
-                                                  {line}{(0,0)}{1}\tc_draw_a...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol { ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...(0,0)}{1}\tc_draw_arc:nnnnn 
-                                                  {line}{(0,0)}{1}{0}{90}\tc...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...}{0}{90}\tc_draw_label:nnnn 
-                                                  {label}{(1,1)}{above}{P}\t...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol } ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...above}{P}\tc_draw_node:nnnn 
-                                                  {node}{A}{(-1,1)}{A}\tc_dr...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Premature end in fp expression.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...-1,1)}{A}\tc_draw_node:nnnn 
-                                                  {node}{B}{(1,-1)}{B}\tc_dr...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol \ ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...1,-1)}{B}\tc_draw_edge:nnnn 
-                                                  {edge}{A}{B}{e}\tc_draw_ba...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word seq.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...}{A}{B}{e}\tc_draw_bar:nnnn 
-                                                  {bar}{0}{0.5}{1}\tc_draw_l...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...}{0.5}{1}\tc_draw_legend:nn 
-                                                  {legend}{line=f}\tc_draw_e...
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestAllPrimitives ...egend}{line=f}\tc_draw_end: 
-                                                  
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing number before ':'.
+l.111 }
        
-! Missing $ inserted.
-<inserted text> 
-                $
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: item() needs 2 arguments, got 1.
+l.111 }
        
-! Missing } inserted.
-<inserted text> 
-                }
-l.110 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing ? inserted for ?:.
+l.111 }
        
-============================================================
-
-============================================================
-TEST 2: Replacement renderer
-============================================================
-! Undefined control sequence.
-\TestRenderer ...m renderer ##1}}\tc_draw_trace:n 
-                                                  {on}\tc_draw_begin:n {-1,1...
-l.113 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word Nn.
+l.111 }
        
-! Undefined control sequence.
-\TestRenderer ...raw_trace:n {on}\tc_draw_begin:n 
-                                                  {-1,1,-1,1}\tc_draw_point:...
-l.113 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestRenderer ...:n {-1,1,-1,1}\tc_draw_point:nnn 
-                                                  {point}{(0.5,-0.5)}{Q}\tc_...
-l.113 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol \ ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestRenderer ...int}{(0.5,-0.5)}{Q}\tc_draw_end: 
-                                                  \group_end: 
-l.113 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word l.
+l.111 }
        
-============================================================
-
-============================================================
-TEST 3: Black and white mode and e variants
-============================================================
-! Undefined control sequence.
-\TestBwAndVariants ...mode:n {bw}\tc_draw_trace:n 
-                                                  {on}\tc_draw_begin:e {-2,2...
-l.116 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestBwAndVariants ...race:n {on}\tc_draw_begin:e 
-                                                  {-2,2,-2,2}\tc_draw_point:...
-l.116 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestBwAndVariants ...2,2,-2,2}\tc_draw_point:nen 
-                                                  {point}{(1/2,1)}{M}\tc_dra...
-l.116 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestBwAndVariants ...,1)}{M}\tc_draw_segment:nee 
-                                                  {line}{(-3,0)}{(3,0)}\tc_d...
-l.116 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word tc.
+l.111 }
        
-! Undefined control sequence.
-\TestBwAndVariants ...(-3,0)}{(3,0)}\tc_draw_end: 
-                                                  \group_end: 
-l.116 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-============================================================
-
-============================================================
-TEST 4: Line completely outside window
-============================================================
-! Undefined control sequence.
-\TestClipOut ->\tc_draw_trace:n 
-                                {on}\tc_draw_begin:n {0,1,0,1}\tc_draw_line:...
-l.119 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
        
-! Undefined control sequence.
-\TestClipOut ...draw_trace:n {on}\tc_draw_begin:n 
-                                                  {0,1,0,1}\tc_draw_line:nn ...
-l.119 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word draw.
+l.111 }
        
-! Undefined control sequence.
-\TestClipOut ...begin:n {0,1,0,1}\tc_draw_line:nn 
-                                                  {line}{0,1,5}\tc_draw_end: 
-l.119 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
        
-! Undefined control sequence.
-\TestClipOut ...ine:nn {line}{0,1,5}\tc_draw_end: 
-                                                  
-l.119 }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
        
-============================================================
-
-
-END-TEST-LOG
-
-
-Overfull \hbox (362.8426pt too wide) in paragraph at lines 49--120
-\OT1/cmr/m/n/10 1,0line(-3,0);(0,1);(3,0)region(0,0);(1,0);(0,1)curvex$[]\OML/cmm/m/it/10 x[][][]\OT1/cmr/m/n/10 1[][]10[][][][]\OML/cmm/m/it/10 P[]A[]A[]B[]B[]ABe[]\OT1/cmr/m/n/10 0[]1[][]$
-
-Overfull \hbox (22.49873pt too wide) in paragraph at lines 49--120
-\OT1/cmr/m/n/10 on-1,1,-1,1point(0.5,-0.5)Q  on-2,2,-2,2point(1/2,1)Mline(-3,0)(3,0)  on0,1,0,1line0,1,5 
- )
-(see the transcript file for additional information)
-No pages of output.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word pts.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word seq.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol { ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol } ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Premature end in fp expression.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation (())-(-2)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation (2)-(())
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Arguments in round((), 4) are invalid.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Arguments in round((), 4) are invalid.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Arguments in round((), 4) are invalid.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Arguments in round((), 4) are invalid.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol \ ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word seq.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing number before ':'.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: item() needs 2 arguments, got 1.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing ? inserted for ?:.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word Nn.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol \ ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word l.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word tc.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word draw.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown symbol _ ignored.
+l.111 }
+       
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Unknown fp word pts.
+l.111 }
+       
+(That makes 100 errors; please try again.)
+!  ==> Fatal error occurred, no output PDF file produced!
 Transcript written on draw-01.log.
