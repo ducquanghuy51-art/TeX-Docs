@@ -591,7 +591,7 @@
     \int_set:Nn \l_@@_m_int { \seq_count:N \l_@@_eqs_seq }
     \tl_if_empty:NTF \l_@@_vars_tl
       { \fastlinalg_common_infer_vars:N \l_@@_eq_tl }
-      { \exp_args:NNV \seq_set_from_clist:Nn \l_@@_names_seq \l_@@_vars_tl }
+      { \fastlinalg_common_set_vars:N \l_@@_vars_tl }
     \int_set:Nn \l_@@_n_int { \seq_count:N \l_@@_names_seq }
     \int_compare:nNnT \l_@@_m_int = 0
       { \fastlinalg_common_fail:nn { missing-key } { eq } }

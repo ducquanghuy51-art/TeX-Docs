@@ -9,7 +9,7 @@
 \begin{document}
 \paperwidth=9cm\paperheight=4cm
 \ifdefined\pdfpagewidth\pdfpagewidth=9cm\pdfpageheight=4cm\fi
-\LPSolveSystem{id = f1, eq = {x+y=3, x-y=1}, vars = {x, y}, param = m}
+\LPSolveSystem{id = f1, eq = {2x+y=5, x-y=1}, vars = {x, y}}
 \LPDrawSystem{id = f1}
 \newpage
 \LPSolveRegion{id = f2, ineq = {x>=0, y>=0, x+y<=4}, vars = {x, y}, points = {(1,1), (5,5)}}

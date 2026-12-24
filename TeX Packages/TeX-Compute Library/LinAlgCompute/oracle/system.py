@@ -26,8 +26,8 @@ FIELDS = [
 ]
 
 _NUM_RE = r"\d+(?:\.\d+|/0*[1-9]\d*)?"
-_TERM_SPLIT_RE = re.compile(r"[+-]?(?:\([^()]*\)|[^+-()])+")
-_INNER_SPLIT_RE = re.compile(r"[+-]?[^+-]+")
+_TERM_SPLIT_RE = re.compile(r"[+\-]?(?:\([^()]*\)|[^+\-()])+")
+_INNER_SPLIT_RE = re.compile(r"[+\-]?[^+\-]+")
 _LETTER_TERM_RE = re.compile(
     rf"^([+-]?)(?:(\([^()]+\)|{_NUM_RE}|[A-Za-z])\*?)?([A-Za-z])$"
 )

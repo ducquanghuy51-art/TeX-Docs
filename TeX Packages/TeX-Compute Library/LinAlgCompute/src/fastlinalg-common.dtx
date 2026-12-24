@@ -257,16 +257,24 @@
       }
       { \fastlinalg_common_fail:nn { bad-input } { eq } }
   }
+\cs_new_protected:Npn \fastlinalg_common_set_vars:N #1
+  {
+    \seq_clear:N \l_@@_names_seq
+    \exp_args:NNV \seq_set_from_clist:Nn \l_@@_tmp_seq #1
+    \seq_map_inline:Nn \l_@@_tmp_seq
+      { \seq_put_right:Ne \l_@@_names_seq { \tl_to_str:n {##1} } }
+  }
 \cs_new_protected:Npn \fastlinalg_common_infer_vars:N #1
   {
     \seq_clear:N \l_@@_names_seq
     \regex_extract_all:nVN { [A-Za-z] } #1 \l_@@_tmp_seq
     \seq_map_inline:Nn \l_@@_tmp_seq
       {
-        \str_if_eq:nVF {##1} \l_@@_param_str
+        \str_set:Ne \l_@@_tmp_str { \tl_to_str:n {##1} }
+        \str_if_eq:VVF \l_@@_tmp_str \l_@@_param_str
           {
-            \seq_if_in:NnF \l_@@_names_seq {##1}
-              { \seq_put_right:Nn \l_@@_names_seq {##1} }
+            \seq_if_in:NVF \l_@@_names_seq \l_@@_tmp_str
+              { \seq_put_right:NV \l_@@_names_seq \l_@@_tmp_str }
           }
       }
     \seq_sort:Nn \l_@@_names_seq
