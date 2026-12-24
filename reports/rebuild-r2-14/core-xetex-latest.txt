@@ -1,16 +1,8 @@
 status: failure
-sha: 9cf34c6b532478fd39bb694a7b8c1956c7ff2ac1
+sha: cdff836884e3cf13834328e5c0c9869c12d86349
 job: core-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[check] core: `l3build check -e xetex` trả mã 1
-Running checks on
-  bigint-01 (1/17)
-  command-01 (2/17)
-  contract-load-01 (3/17)
-  contract-load-02 (4/17)
-  draw-01 (5/17)
-Error: failed to find any reference or expectation file for draw-01!
-
+[G6] core: draw-01.log: Overfull \hbox (265.068pt too wide) in paragraph at lines 111--121
 HỎNG: 1 lỗi
