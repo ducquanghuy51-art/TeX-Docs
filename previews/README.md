@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild-r2-15` (job `core-rest-latest`, sha `068745e`).
+Cập nhật từ nhánh `rebuild` (job `core-rest-latest`, sha `a3f22e9`).
 
 - [rebuild-r2-10/core/tccore-user.pdf](rebuild-r2-10/core/tccore-user.pdf)
 - [rebuild-r2-10/core/tccore.pdf](rebuild-r2-10/core/tccore.pdf)
