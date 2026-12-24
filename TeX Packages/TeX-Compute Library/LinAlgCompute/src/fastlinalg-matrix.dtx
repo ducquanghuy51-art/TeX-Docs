@@ -110,11 +110,11 @@
       {
         \tl_set:Ne \l_@@_mat_row_tl { \tl_item:nn {#1} {##1} }
         \int_compare:nNnT {#4} = { 0 }
-          { \int_set:Nn #4 { \tl_count:V \l_@@_mat_row_tl } }
+          { \int_set:Nn #4 { \tl_count:N \l_@@_mat_row_tl } }
         \int_step_inline:nn {#4}
           {
             \tl_set:Ne \l_@@_mat_cell_tl
-              { \tl_item:Vn \l_@@_mat_row_tl {####1} }
+              { \tl_item:Nn \l_@@_mat_row_tl {####1} }
             \@@_mat_put:NnnV #2 {##1} {####1} \l_@@_mat_cell_tl
           }
       }
@@ -157,7 +157,7 @@
 \cs_new_protected:Npn \@@_mat_parse_entries:n #1
   {
     \tl_set:Ne \l_@@_mat_tmp_tl { \tl_to_str:n {#1} }
-    \tl_if_blank:VTF \l_@@_mat_tmp_tl
+    \exp_args:NV \tl_if_blank:nTF \l_@@_mat_tmp_tl
       { \tc_object_fail:nn { bad-input } { entries } }
       {
         \seq_set_split:NnV \l_@@_mat_rows_seq { ; } \l_@@_mat_tmp_tl
@@ -306,7 +306,7 @@
 \cs_new_protected:Npn \@@_mat_elim_row:nn #1#2
   {
     \@@_mat_get:NnnN \l_@@_mat_grid_prop {#1} {#2} \l_@@_mat_factor_tl
-    \tc_rat_if_zero:VF \l_@@_mat_factor_tl
+    \exp_args:NV \tc_rat_if_zero:nF \l_@@_mat_factor_tl
       {
         \int_step_inline:nn { \l_@@_mat_w_int }
           {
@@ -353,7 +353,7 @@
           {
             \@@_mat_get:NnnN \l_@@_mat_grid_prop {##1} {#1}
               \l_@@_mat_pivot_tl
-            \tc_rat_if_zero:VF \l_@@_mat_pivot_tl
+            \exp_args:NV \tc_rat_if_zero:nF \l_@@_mat_pivot_tl
               { \int_set:Nn \l_@@_mat_found_int {##1} }
           }
       }
