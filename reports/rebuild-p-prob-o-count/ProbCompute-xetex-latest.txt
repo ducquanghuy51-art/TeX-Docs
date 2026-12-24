@@ -1,0 +1,47 @@
+status: failure
+sha: 530a4d1d6eced95b957be0683ed60958729689d7
+job: ProbCompute-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  ProbCompute: l3build check
+[check] ProbCompute: `l3build check -e xetex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  classical-01 (1/24)
+  classical-draw-01 (2/24)
+  contract-atomic-01 (3/24)
+  contract-groups-01 (4/24)
+          --> failed
+
+  contract-keys-01 (5/24)
+  contract-load-01 (6/24)
+  contract-load-02 (7/24)
+  contract-order-01 (8/24)
+          --> failed
+
+  count-01 (9/24)
+          --> failed
+
+  distribution-01 (10/24)
+  distribution-draw-01 (11/24)
+  events-01 (12/24)
+  events-draw-01 (13/24)
+  incexc-01 (14/24)
+  incexc-draw-01 (15/24)
+  newton-01 (16/24)
+  newton-draw-01 (17/24)
+  rv-01 (18/24)
+  rv-draw-01 (19/24)
+  table-01 (20/24)
+  tree-01 (21/24)
+  tree-draw-01 (22/24)
+  urn-01 (23/24)
+  urn-draw-01 (24/24)
+
+  Check failed with difference files
+  - ./build/test/contract-groups-01.xetex.diff
+  - ./build/test/contract-order-01.xetex.diff
+  - ./build/test/count-01.xetex.diff
+
+
+HỎNG: 1 lỗi
