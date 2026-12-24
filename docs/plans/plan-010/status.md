@@ -39,7 +39,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R2-16 | R2-01 đến R2-15 |  | xong | rebuild-r2-16 | c27ea50 | 6/6 job xanh (run 51581629774) |
 | R3-01 | R1-08, R2-16 |  | xong | rebuild-r3-01 | 799e6a2 | 12/12 job xanh (run 51589542863) |
 | R3-02 | R3-01 |  | xong | rebuild-r3-02 | 63627e8 | 12/12 job xanh (run 51606657946) |
-| P-LinAlg-A | R3-02 | M | đang làm | rebuild-p-linalg-a | | Thẻ O thêm sau thẻ B |
+| P-LinAlg-A | R3-02 | M | xong | rebuild-p-linalg-a | 12a917d | 38/38 lệnh cũ, 5 đối tượng (run 51608307771) |
 | P-LinAlg-B | P-LinAlg-A |  | chưa làm | | |  |
 | P-LinAlg-C | P-LinAlg-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
