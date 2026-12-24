@@ -6,13 +6,16 @@
 %
 % \section{System}
 %
-% Stub for |System| (to be implemented in P-LinAlg-O-system).
+% Exact solver for linear systems (numeric and 2x2 one-parameter).
+% Supports |method = gauss| (default), |cramer| and |inverse|.
+% All calculations are exact rational or pure surd; no floating-point
+% arithmetic is used.
 %
 % \begin{function}{\fastlinalg_system_define:}
 %   \begin{syntax}
 %     \cs{fastlinalg_system_define:}
 %   \end{syntax}
-%   Called inside a transaction opened by the generated commands.
+%   Stores |eq|, |vars| and |param| in the open transaction buffer.
 %   Not expandable.
 % \end{function}
 %
@@ -20,8 +23,8 @@
 %   \begin{syntax}
 %     \cs{fastlinalg_system_solve:}
 %   \end{syntax}
-%   Called inside a transaction opened by the generated commands.
-%   Stub (not implemented yet).
+%   Parses equations, solves by Gauss--Jordan elimination (or discusses
+%   a 2x2 parametric system), and writes the declared result fields.
 %   Not expandable.
 % \end{function}
 %
@@ -34,13 +37,572 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastlinalg>
+\prop_new:N \l_@@_grid_prop
+\prop_new:N \l_@@_pivot_prop
+\prop_new:N \l_@@_seen_prop
+\seq_new:N \l_@@_eqs_seq
+\seq_new:N \l_@@_roots_seq
+\int_new:N \l_@@_m_int
+\int_new:N \l_@@_n_int
+\int_new:N \l_@@_w_int
+\int_new:N \l_@@_rank_int
+\int_new:N \l_@@_aug_int
+\int_new:N \l_@@_found_int
+\int_new:N \l_@@_gen_int
+\int_new:N \l_@@_sample_int
+\tl_new:N \l_@@_eq_tl
+\tl_new:N \l_@@_vars_tl
+\tl_new:N \l_@@_method_tl
+\tl_new:N \l_@@_det_tl
+\tl_new:N \l_@@_piv_tl
+\tl_new:N \l_@@_fac_tl
+\tl_new:N \l_@@_pd_tl
+\tl_new:N \l_@@_px_tl
+\tl_new:N \l_@@_py_tl
+\tl_new:N \l_@@_disc_tl
+\tl_new:N \l_@@_root_tl
+\tl_new:N \l_@@_mid_tl
+\tl_new:N \l_@@_ai_tl
+\tl_new:N \l_@@_bi_tl
+\tl_new:N \l_@@_ci_tl
+\tl_new:N \l_@@_aii_tl
+\tl_new:N \l_@@_bii_tl
+\tl_new:N \l_@@_cii_tl
+\tl_new:N \l_@@_out_tl
+\tl_new:N \l_@@_row_tl
+\str_new:N \l_@@_status_str
+\str_new:N \l_@@_gen_str
+\cs_new_protected:Npn \@@_cget:nnN #1#2#3
+  {
+    \prop_get:NeN \l_@@_grid_prop
+      { \int_eval:n {#1} . \int_eval:n {#2} } #3
+  }
+\cs_new_protected:Npn \@@_cput:nnn #1#2#3
+  {
+    \prop_put:Nee \l_@@_grid_prop
+      { \int_eval:n {#1} . \int_eval:n {#2} } { \exp_not:n {#3} }
+  }
+\cs_generate_variant:Nn \@@_cput:nnn { nnV , nne }
+\cs_new_protected:Npn \@@_swap_rows:
+  {
+    \tl_set:Ne \l_@@_det_tl { \tc_rat_sub:VV \c_@@_zero_tl \l_@@_det_tl }
+    \int_step_inline:nn { \l_@@_w_int }
+      {
+        \@@_cget:nnN \l_@@_rank_int {##1} \l_@@_cell_tl
+        \@@_cget:nnN \l_@@_found_int {##1} \l_@@_oth_tl
+        \@@_cput:nnV \l_@@_rank_int {##1} \l_@@_oth_tl
+        \@@_cput:nnV \l_@@_found_int {##1} \l_@@_cell_tl
+      }
+  }
+\cs_new_protected:Npn \@@_elim_row:nn #1#2
+  {
+    \@@_cget:nnN {#1} {#2} \l_@@_fac_tl
+    \str_if_eq:VnF \l_@@_fac_tl { { 0 } { 1 } }
+      {
+        \int_step_inline:nn { \l_@@_w_int }
+          {
+            \@@_cget:nnN \l_@@_rank_int {##1} \l_@@_oth_tl
+            \@@_cget:nnN {#1} {##1} \l_@@_cell_tl
+            \tl_set:Ne \l_@@_oth_tl { \tc_rat_mul:VV \l_@@_fac_tl \l_@@_oth_tl }
+            \@@_cput:nne {#1} {##1}
+              { \tc_rat_sub:VV \l_@@_cell_tl \l_@@_oth_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_reduce_col:n #1
+  {
+    \int_zero:N \l_@@_found_int
+    \int_step_inline:nnn { \l_@@_rank_int + 1 } { \l_@@_m_int }
+      {
+        \int_compare:nNnT \l_@@_found_int = 0
+          {
+            \@@_cget:nnN {##1} {#1} \l_@@_piv_tl
+            \str_if_eq:VnF \l_@@_piv_tl { { 0 } { 1 } }
+              { \int_set:Nn \l_@@_found_int {##1} }
+          }
+      }
+    \int_compare:nNnT \l_@@_found_int > 0
+      {
+        \int_incr:N \l_@@_rank_int
+        \prop_put:Nne \l_@@_pivot_prop {#1} { \int_use:N \l_@@_rank_int }
+        \@@_cget:nnN \l_@@_found_int {#1} \l_@@_piv_tl
+        \tl_set:Ne \l_@@_det_tl { \tc_rat_mul:VV \l_@@_det_tl \l_@@_piv_tl }
+        \int_compare:nNnF \l_@@_found_int = \l_@@_rank_int
+          { \@@_swap_rows: }
+        \int_step_inline:nn { \l_@@_w_int }
+          {
+            \@@_cget:nnN \l_@@_rank_int {##1} \l_@@_cell_tl
+            \@@_cput:nne \l_@@_rank_int {##1}
+              { \tc_rat_div:VV \l_@@_cell_tl \l_@@_piv_tl }
+          }
+        \int_step_inline:nn { \l_@@_m_int }
+          { \int_compare:nNnF {##1} = \l_@@_rank_int
+              { \@@_elim_row:nn {##1} {#1} } }
+      }
+  }
+\cs_new_protected:Npn \@@_reduce:
+  {
+    \int_zero:N \l_@@_rank_int
+    \prop_clear:N \l_@@_pivot_prop
+    \tl_set_eq:NN \l_@@_det_tl \c_@@_one_tl
+    \int_step_inline:nn { \l_@@_n_int }
+      { \int_compare:nNnT \l_@@_rank_int < \l_@@_m_int
+          { \@@_reduce_col:n {##1} } }
+    \int_compare:nNnT \l_@@_rank_int < \l_@@_n_int
+      { \tl_set_eq:NN \l_@@_det_tl \c_@@_zero_tl }
+    \int_set_eq:NN \l_@@_aug_int \l_@@_rank_int
+    \int_step_inline:nnn { \l_@@_rank_int + 1 } { \l_@@_m_int }
+      {
+        \@@_cget:nnN {##1} { \l_@@_n_int + 1 } \l_@@_cell_tl
+        \str_if_eq:VnF \l_@@_cell_tl { { 0 } { 1 } }
+          { \int_set:Nn \l_@@_aug_int { \l_@@_rank_int + 1 } }
+      }
+    \str_set:Ne \l_@@_status_str
+      {
+        \int_compare:nNnTF \l_@@_aug_int > \l_@@_rank_int { none }
+          { \int_compare:nNnTF \l_@@_rank_int = \l_@@_n_int
+              { unique } { infinite } }
+      }
+  }
+\cs_new_protected:Npn \@@_pub_unique:
+  {
+    \tl_clear:N \l_@@_out_tl
+    \tl_clear:N \l_@@_row_tl
+    \seq_map_indexed_inline:Nn \l_@@_names_seq
+      {
+        \@@_cget:nnN {##1} { \l_@@_n_int + 1 } \l_@@_cell_tl
+        \tl_put_right:Ne \l_@@_out_tl { { \exp_not:V \l_@@_cell_tl } }
+        \str_if_eq:VnT \l_@@_method_tl { cramer }
+          { \tl_put_right:Ne \l_@@_row_tl
+              { { \tc_rat_mul:VV \l_@@_det_tl \l_@@_cell_tl } } }
+      }
+    \tc_object_put:nV { solution } \l_@@_out_tl
+    \str_if_eq:VnT \l_@@_method_tl { cramer }
+      { \tc_object_put:nV { cramer-dets } \l_@@_row_tl }
+    \str_if_eq:VnT \l_@@_method_tl { inverse }
+      {
+        \tl_clear:N \l_@@_out_tl
+        \int_step_inline:nn { \l_@@_n_int }
+          {
+            \tl_clear:N \l_@@_row_tl
+            \int_step_inline:nn { \l_@@_n_int }
+              {
+                \@@_cget:nnN {##1} { \l_@@_n_int + 1 + ####1 } \l_@@_cell_tl
+                \tl_put_right:Ne \l_@@_row_tl { { \exp_not:V \l_@@_cell_tl } }
+              }
+            \tl_put_right:Ne \l_@@_out_tl { { \exp_not:V \l_@@_row_tl } }
+          }
+        \tc_object_put:nV { inverse } \l_@@_out_tl
+      }
+  }
+\cs_new_protected:Npn \@@_pub_infinite:
+  {
+    \tl_clear:N \l_@@_out_tl
+    \tl_clear:N \l_@@_row_tl
+    \seq_map_indexed_inline:Nn \l_@@_names_seq
+      {
+        \prop_if_in:NnF \l_@@_pivot_prop {##1}
+          { \tl_put_right:Nn \l_@@_out_tl { {##2} } }
+      }
+    \tc_object_put:nV { free-vars } \l_@@_out_tl
+    \seq_map_indexed_inline:Nn \l_@@_names_seq
+      {
+        \tl_clear:N \l_@@_va_tl
+        \prop_get:NnNTF \l_@@_pivot_prop {##1} \l_@@_piv_tl
+          {
+            \@@_cget:nnN \l_@@_piv_tl { \l_@@_n_int + 1 } \l_@@_cell_tl
+            \exp_args:NNV \fastlinalg_common_fmt_append:Nnnn
+              \l_@@_va_tl \l_@@_cell_tl { } { }
+            \seq_map_indexed_inline:Nn \l_@@_names_seq
+              {
+                \prop_if_in:NnF \l_@@_pivot_prop {####1}
+                  {
+                    \@@_cget:nnN \l_@@_piv_tl {####1} \l_@@_cell_tl
+                    \tl_set:Ne \l_@@_vb_tl
+                      { \tc_rat_sub:VV \c_@@_zero_tl \l_@@_cell_tl }
+                    \exp_args:NNV \fastlinalg_common_fmt_append:Nnnn
+                      \l_@@_va_tl \l_@@_vb_tl {####2} { }
+                  }
+              }
+            \tl_if_empty:NT \l_@@_va_tl { \tl_set:Nn \l_@@_va_tl { 0 } }
+          }
+          { \tl_set:Nn \l_@@_va_tl {##2} }
+        \tl_put_right:Ne \l_@@_row_tl { { \exp_not:V \l_@@_va_tl } }
+      }
+    \tc_object_put:nV { general-solution } \l_@@_row_tl
+  }
+\cs_new_protected:Npn \@@_solve_numeric:
+  {
+    \prop_clear:N \l_@@_grid_prop
+    \int_set:Nn \l_@@_w_int { \l_@@_n_int + 1 }
+    \str_if_eq:VnT \l_@@_method_tl { inverse }
+      { \int_set:Nn \l_@@_w_int { 2 * \l_@@_n_int + 1 } }
+    \seq_map_indexed_inline:Nn \l_@@_eqs_seq
+      {
+        \fastlinalg_common_parse_eq:n {##2}
+        \bool_if:NT \l_@@_ok_bool
+          {
+            \seq_map_indexed_inline:Nn \l_@@_names_seq
+              {
+                \prop_get:NnN \l_@@_parse_prop {####2} \l_@@_cell_tl
+                \@@_cput:nnV {##1} {####1} \l_@@_cell_tl
+              }
+            \prop_get:NnN \l_@@_parse_prop { const } \l_@@_cell_tl
+            \@@_cput:nne {##1} { \l_@@_n_int + 1 }
+              { \tc_rat_sub:VV \c_@@_zero_tl \l_@@_cell_tl }
+            \str_if_eq:VnT \l_@@_method_tl { inverse }
+              {
+                \int_step_inline:nn { \l_@@_n_int }
+                  { \@@_cput:nne {##1} { \l_@@_n_int + 1 + ####1 }
+                      { { \int_compare:nNnTF {##1} = {####1} 1 0 } { 1 } } }
+              }
+          }
+      }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \@@_reduce:
+        \bool_lazy_and:nnTF
+          { ! \str_if_eq_p:Vn \l_@@_method_tl { gauss } }
+          { ! \str_if_eq_p:Vn \l_@@_status_str { unique }
+            || ! \int_compare_p:nNn \l_@@_m_int = \l_@@_n_int }
+          { \fastlinalg_common_fail:nn { bad-input } { method } }
+          {
+            \tc_object_put:nV { status } \l_@@_status_str
+            \tc_object_put:ne { rank } { \int_use:N \l_@@_rank_int }
+            \tc_object_put:ne { rank-augmented } { \int_use:N \l_@@_aug_int }
+            \int_compare:nNnT \l_@@_m_int = \l_@@_n_int
+              { \tc_object_put:nV { det } \l_@@_det_tl }
+            \str_case:Vn \l_@@_status_str
+              {
+                { unique }   { \@@_pub_unique: }
+                { infinite } { \@@_pub_infinite: }
+              }
+          }
+      }
+  }
+\cs_new:Npn \@@_ptimes:nn #1#2 { \@@_ptimes:nnnn #1 #2 }
+\cs_new:Npn \@@_ptimes:nnnn #1#2#3#4
+  {
+    { \tc_rat_mul:nn {#1} {#3} }
+    { \exp_args:Nee \tc_rat_add:nn
+        { \tc_rat_mul:nn {#1} {#4} } { \tc_rat_mul:nn {#2} {#3} } }
+    { \tc_rat_mul:nn {#2} {#4} }
+  }
+\cs_new:Npn \@@_pminus:nn #1#2 { \@@_pminus:nnnnnn #1 #2 }
+\cs_new:Npn \@@_pminus:nnnnnn #1#2#3#4#5#6
+  { { \tc_rat_sub:nn {#1} {#4} } { \tc_rat_sub:nn {#2} {#5} }
+    { \tc_rat_sub:nn {#3} {#6} } }
+\cs_new_protected:Npn \@@_pdet:NNNNN #1#2#3#4#5
+  {
+    \tl_set:Ne \l_@@_va_tl { \exp_args:NVV \@@_ptimes:nn #1 #2 }
+    \tl_set:Ne \l_@@_vb_tl { \exp_args:NVV \@@_ptimes:nn #3 #4 }
+    \tl_set:Ne #5 { \exp_args:NVV \@@_pminus:nn \l_@@_va_tl \l_@@_vb_tl }
+  }
+\cs_new_protected:Npn \@@_fmt_poly_N:NN #1#2
+  { \exp_after:wN \@@_fmt_poly_aux:nnnN #1 #2 }
+\cs_new_protected:Npn \@@_fmt_poly_aux:nnnN #1#2#3#4
+  {
+    \tl_clear:N #4
+    \fastlinalg_common_fmt_append:Nnnn #4 {#1} { } { }
+    \fastlinalg_common_fmt_append:Nnnn #4 {#2} { \l_@@_param_str } { }
+    \fastlinalg_common_fmt_append:Nnnn #4 {#3}
+      { \l_@@_param_str } { \c_circumflex_str 2 }
+    \tl_if_empty:NT #4 { \tl_set:Nn #4 { 0 } }
+  }
+\cs_new_protected:Npn \@@_add_root:nn #1#2
+  {
+    \prop_if_in:NnF \l_@@_seen_prop {#1}
+      {
+        \prop_put:Nnn \l_@@_seen_prop {#1} { }
+        \seq_put_right:Nn \l_@@_roots_seq { {#1} {#2} }
+      }
+  }
+\cs_generate_variant:Nn \@@_add_root:nn { eV , VV }
+\cs_new_protected:Npn \@@_roots_of:N #1
+  { \exp_after:wN \@@_roots_aux:nnnN #1 #1 }
+\cs_new_protected:Npn \@@_roots_aux:nnnN #1#2#3#4
+  {
+    \str_if_eq:nnTF {#3} { { 0 } { 1 } }
+      {
+        \str_if_eq:nnF {#2} { { 0 } { 1 } }
+          {
+            \tl_set:Ne \l_@@_mid_tl
+              { \exp_args:Ne \tc_rat_div:nn
+                  { \tc_rat_sub:nn { { 0 } { 1 } } {#1} } {#2} }
+            \@@_add_root:eV { \l_@@_mid_tl { 1 } } #4
+          }
+      }
+      { \@@_roots_quad:nnnN {#1}{#2}{#3} #4 }
+  }
+\cs_new_protected:Npn \@@_roots_quad:nnnN #1#2#3#4
+  {
+    \tl_set:Ne \l_@@_disc_tl
+      { \exp_args:Nee \tc_rat_sub:nn { \tc_rat_mul:nn {#2}{#2} }
+          { \exp_args:Nne \tc_rat_mul:nn { { 4 } { 1 } }
+              { \tc_rat_mul:nn {#1}{#3} } } }
+    \int_compare:nNnF { \tc_rat_cmp:VV \l_@@_disc_tl \c_@@_zero_tl } < 0
+      {
+        \exp_after:wN \@@_check_disc:nn \l_@@_disc_tl
+        \bool_if:NT \l_@@_ok_bool
+          { \@@_roots_both:nnN {#2}{#3} #4 }
+      }
+  }
+\cs_new_protected:Npn \@@_check_disc:nn #1#2
+  {
+    \int_compare:nNnT { \str_count:n { #1 #2 } } > 9
+      { \fastlinalg_common_fail:nn { limit-exceeded } { #1 / #2 } }
+  }
+\cs_new_protected:Npn \@@_roots_both:nnN #1#2#3
+  {
+    \tl_set:Ne \l_@@_va_tl { \tc_rat_mul:nn { { 2 } { 1 } } {#2} }
+    \tl_set:Ne \l_@@_mid_tl
+      { \exp_args:NeV \tc_rat_div:nn
+          { \tc_rat_sub:nn { { 0 } { 1 } } {#1} } \l_@@_va_tl }
+    \tl_set:Ne \l_@@_root_tl { \exp_args:NV \tc_surd_sqrt:n \l_@@_disc_tl }
+    \exp_after:wN \@@_scale_surd:nnn \l_@@_root_tl
+    \int_compare:nNnTF { \exp_after:wN \use_iii:nnn \l_@@_root_tl } = 1
+      {
+        \tl_set:Ne \l_@@_vb_tl
+          { \exp_after:wN \@@_surd_q:nnn \l_@@_root_tl }
+        \@@_add_root:eV
+          { \tc_rat_sub:VV \l_@@_mid_tl \l_@@_vb_tl { 1 } } #3
+        \@@_add_root:eV
+          { \tc_rat_add:VV \l_@@_mid_tl \l_@@_vb_tl { 1 } } #3
+      }
+      {
+        \str_if_eq:VnTF \l_@@_mid_tl { { 0 } { 1 } }
+          {
+            \@@_add_root:eV
+              { \exp_after:wN \@@_surd_neg:nnn \l_@@_root_tl } #3
+            \@@_add_root:VV \l_@@_root_tl #3
+          }
+          { \fastlinalg_common_fail:nn { not-exact } { parametric } }
+      }
+  }
+\cs_new_protected:Npn \@@_scale_surd:nnn #1#2#3
+  {
+    \tl_set:Ne \l_@@_vb_tl
+      { \exp_args:NnV \tc_rat_div:nn { {#1} {#2} } \l_@@_va_tl }
+    \tl_set:Ne \l_@@_root_tl
+      { \exp_after:wN \@@_surd_abs:nnn \l_@@_vb_tl {#3} }
+  }
+\cs_new:Npn \@@_surd_abs:nnn #1#2#3
+  { { \tc_bigint_abs:n {#1} } {#2} {#3} }
+\cs_new:Npn \@@_surd_q:nnn #1#2#3 { {#1} {#2} }
+\cs_new:Npn \@@_surd_neg:nnn #1#2#3 { { \tc_bigint_neg:n {#1} } {#2} {#3} }
+\cs_new:Npn \@@_surd_sq:nnn #1#2#3
+  {
+    \tc_rat_mul:nn
+      { { \tc_bigint_mul:nn {#1} {#1} } { \tc_bigint_mul:nn {#2} {#2} } }
+      { {#3} { 1 } }
+  }
+\cs_new:Npn \@@_surd_gt_p:nn #1#2
+  { \@@_surd_gt_p:nnnnnn #1 #2 }
+\cs_new:Npn \@@_surd_gt_p:nnnnnn #1#2#3#4#5#6
+  {
+    \int_compare:nNnTF { \tc_bigint_sign:n {#1} } = { \tc_bigint_sign:n {#4} }
+      {
+        \int_compare:nNnTF { \tc_bigint_sign:n {#1} } < 0
+          { \int_compare_p:nNn
+              { \exp_args:Nee \tc_rat_cmp:nn
+                  { \@@_surd_sq:nnn {#1}{#2}{#3} }
+                  { \@@_surd_sq:nnn {#4}{#5}{#6} } } < 0 }
+          { \int_compare_p:nNn
+              { \exp_args:Nee \tc_rat_cmp:nn
+                  { \@@_surd_sq:nnn {#1}{#2}{#3} }
+                  { \@@_surd_sq:nnn {#4}{#5}{#6} } } > 0 }
+      }
+      { \int_compare_p:nNn
+          { \tc_bigint_sign:n {#1} } > { \tc_bigint_sign:n {#4} } }
+  }
+\cs_new:Npn \@@_at:nnn #1#2#3
+  { \exp_args:Nne \tc_rat_add:nn {#1} { \tc_rat_mul:nn {#2}{#3} } }
+\cs_new_protected:Npn \@@_rank_at:n #1
+  {
+    \prop_clear:N \l_@@_grid_prop
+    \int_set:Nn \l_@@_w_int { 3 }
+    \@@_cput:nne { 1 } { 1 } { \exp_after:wN \@@_at:nnn \l_@@_ai_tl {#1} }
+    \@@_cput:nne { 1 } { 2 } { \exp_after:wN \@@_at:nnn \l_@@_bi_tl {#1} }
+    \@@_cput:nne { 1 } { 3 } { \exp_after:wN \@@_at:nnn \l_@@_ci_tl {#1} }
+    \@@_cput:nne { 2 } { 1 } { \exp_after:wN \@@_at:nnn \l_@@_aii_tl {#1} }
+    \@@_cput:nne { 2 } { 2 } { \exp_after:wN \@@_at:nnn \l_@@_bii_tl {#1} }
+    \@@_cput:nne { 2 } { 3 } { \exp_after:wN \@@_at:nnn \l_@@_cii_tl {#1} }
+    \@@_reduce:
+  }
+\cs_generate_variant:Nn \@@_rank_at:n { e }
+\cs_new:Npn \@@_mult_p:nn #1#2
+  { \@@_mult_p:nnnnnn #1 #2 }
+\cs_new:Npn \@@_mult_p:nnnnnn #1#2#3#4#5#6
+  {
+    \bool_lazy_and_p:nn
+      { \str_if_eq_p:ee
+          { \tc_rat_mul:nn {#1}{#6} } { \tc_rat_mul:nn {#3}{#4} } }
+      { \str_if_eq_p:ee
+          { \tc_rat_mul:nn {#2}{#6} } { \tc_rat_mul:nn {#3}{#5} } }
+  }
+\cs_new_protected:Npn \@@_case:nn #1#2
+  {
+    \int_compare:nNnTF { \use_iii:nnn #1 } = 1
+      { \@@_rank_at:e { { \use_i:nnn #1 } { \use_ii:nnn #1 } } }
+      {
+        \int_set:Nn \l_@@_rank_int { 1 }
+        \tl_set:Nn \l_@@_tmp_tl {#2}
+        \bool_lazy_and:nnTF
+          { \exp_args:NVV \@@_mult_p:nn \l_@@_px_tl \l_@@_tmp_tl }
+          { \exp_args:NVV \@@_mult_p:nn \l_@@_py_tl \l_@@_tmp_tl }
+          { \str_set:Nn \l_@@_status_str { infinite } }
+          { \str_set:Nn \l_@@_status_str { none } }
+      }
+    \bool_lazy_and:nnF
+      { \str_if_eq_p:NN \l_@@_status_str \l_@@_gen_str }
+      { \int_compare_p:nNn \l_@@_rank_int = \l_@@_gen_int }
+      { \tl_put_right:Nn \l_@@_out_tl { {#1} } }
+  }
+\cs_new_protected:Npn \@@_find_sample:
+  {
+    \prop_if_in:NeT \l_@@_seen_prop
+      { { \int_use:N \l_@@_sample_int } { 1 } { 1 } }
+      { \int_incr:N \l_@@_sample_int \@@_find_sample: }
+  }
+\cs_new:Npn \@@_neg_pair:nn #1#2
+  {
+    { \tc_rat_sub:nn { { 0 } { 1 } } {#1} }
+    { \tc_rat_sub:nn { { 0 } { 1 } } {#2} }
+  }
+\cs_new_protected:Npn \@@_read_pair:nnN #1#2#3
+  {
+    \prop_get:NnN \l_@@_parse_prop {#1} \l_@@_cell_tl
+    \prop_get:NnN \l_@@_parse_prop {#2} \l_@@_oth_tl
+    \tl_set:Ne #3 { { \exp_not:V \l_@@_cell_tl } { \exp_not:V \l_@@_oth_tl } }
+  }
+\cs_new_protected:Npn \@@_load_param_row:nNNN #1#2#3#4
+  {
+    \fastlinalg_common_parse_eq:n {#1}
+    \exp_args:Ne \@@_read_pair:nnN
+      { \seq_item:Nn \l_@@_names_seq { 1 } }
+      { \seq_item:Nn \l_@@_names_seq { 1 } .p } #2
+    \exp_args:Ne \@@_read_pair:nnN
+      { \seq_item:Nn \l_@@_names_seq { 2 } }
+      { \seq_item:Nn \l_@@_names_seq { 2 } .p } #3
+    \@@_read_pair:nnN { const } { const.p } #4
+    \tl_set:Ne #4 { \exp_after:wN \@@_neg_pair:nn #4 }
+  }
+\cs_new_protected:Npn \@@_solve_param:
+  {
+    \bool_lazy_or:nnTF
+      { ! \int_compare_p:nNn \l_@@_m_int = 2 }
+      { ! \int_compare_p:nNn \l_@@_n_int = 2 }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
+      {
+        \str_if_eq:VnF \l_@@_method_tl { gauss }
+          { \fastlinalg_common_fail:nn { bad-input } { method } }
+      }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \exp_args:Ne \@@_load_param_row:nNNN
+          { \seq_item:Nn \l_@@_eqs_seq { 1 } }
+          \l_@@_ai_tl \l_@@_bi_tl \l_@@_ci_tl
+        \exp_args:Ne \@@_load_param_row:nNNN
+          { \seq_item:Nn \l_@@_eqs_seq { 2 } }
+          \l_@@_aii_tl \l_@@_bii_tl \l_@@_cii_tl
+      }
+    \bool_if:NT \l_@@_ok_bool { \@@_discuss: }
+  }
+\cs_new_protected:Npn \@@_discuss:
+  {
+    \@@_pdet:NNNNN \l_@@_ai_tl \l_@@_bii_tl \l_@@_aii_tl \l_@@_bi_tl \l_@@_pd_tl
+    \@@_pdet:NNNNN \l_@@_ci_tl \l_@@_bii_tl \l_@@_cii_tl \l_@@_bi_tl \l_@@_px_tl
+    \@@_pdet:NNNNN \l_@@_ai_tl \l_@@_cii_tl \l_@@_aii_tl \l_@@_ci_tl \l_@@_py_tl
+    \seq_clear:N \l_@@_roots_seq
+    \prop_clear:N \l_@@_seen_prop
+    \str_if_eq:VnTF \l_@@_pd_tl
+      { { { 0 } { 1 } } { { 0 } { 1 } } { { 0 } { 1 } } }
+      { \@@_cand_sing: }
+      {
+        \str_set:Nn \l_@@_gen_str { unique }
+        \int_set:Nn \l_@@_gen_int { 2 }
+        \@@_roots_of:N \l_@@_pd_tl
+      }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \seq_sort:Nn \l_@@_roots_seq
+          {
+            \bool_if:nTF
+              { \exp_args:Nee \@@_surd_gt_p:nn
+                  { \use_i:nn ##1 } { \use_i:nn ##2 } }
+              { \sort_return_swapped: } { \sort_return_same: }
+          }
+        \tl_clear:N \l_@@_out_tl
+        \seq_map_inline:Nn \l_@@_roots_seq { \@@_case:nn ##1 }
+        \tc_object_put:nn { status } { parametric }
+        \@@_fmt_poly_N:NN \l_@@_pd_tl \l_@@_va_tl
+        \@@_fmt_poly_N:NN \l_@@_px_tl \l_@@_vb_tl
+        \@@_fmt_poly_N:NN \l_@@_py_tl \l_@@_row_tl
+        \tc_object_put:ne { det-polys }
+          { { \exp_not:V \l_@@_va_tl } { \exp_not:V \l_@@_vb_tl }
+            { \exp_not:V \l_@@_row_tl } }
+        \tc_object_put:nV { generic-status } \l_@@_gen_str
+        \tc_object_put:nV { cases } \l_@@_out_tl
+      }
+  }
+\cs_new_protected:Npn \@@_cand_sing:
+  {
+    \@@_roots_of:N \l_@@_px_tl
+    \@@_roots_of:N \l_@@_py_tl
+    \clist_map_inline:nn
+      { ai , bi , ci , aii , bii , cii }
+      {
+        \tl_set:Ne \l_@@_va_tl
+          { \exp_not:v { l_@@_##1_tl } { { 0 } { 1 } } }
+        \@@_roots_of:N \l_@@_va_tl
+      }
+    \int_zero:N \l_@@_sample_int
+    \@@_find_sample:
+    \@@_rank_at:e { { \int_use:N \l_@@_sample_int } { 1 } }
+    \str_set_eq:NN \l_@@_gen_str \l_@@_status_str
+    \int_set_eq:NN \l_@@_gen_int \l_@@_rank_int
+  }
 \cs_new_protected:Npn \fastlinalg_system_define:
   {
-    \prg_do_nothing:
+    \tc_key_get:nN { eq } \l_@@_eq_tl
+    \tc_object_put:nV { eq } \l_@@_eq_tl
+    \tc_key_if_given:nTF { vars }
+      { \tc_key_get:nN { vars } \l_@@_vars_tl }
+      { \tl_clear:N \l_@@_vars_tl }
+    \tc_object_put:nV { vars } \l_@@_vars_tl
+    \tc_key_if_given:nTF { param }
+      { \tc_key_get:nN { param } \l_@@_va_tl }
+      { \tl_clear:N \l_@@_va_tl }
+    \tc_object_put:nV { param } \l_@@_va_tl
   }
 \cs_new_protected:Npn \fastlinalg_system_solve:
   {
-    \tc_object_fail:nn { not-implemented } { LPSolveSystem }
+    \bool_set_true:N \l_@@_ok_bool
+    \tc_object_get:nN { eq } \l_@@_eq_tl
+    \tl_set:Ne \l_@@_vars_tl { \tc_object_item:n { vars } }
+    \str_set:Ne \l_@@_param_str
+      { \tl_trim_spaces:e { \tc_object_item:n { param } } }
+    \tc_key_if_given:nTF { method }
+      { \tc_key_get:nN { method } \l_@@_method_tl }
+      { \tl_set:Nn \l_@@_method_tl { gauss } }
+    \tl_if_empty:NT \l_@@_method_tl { \tl_set:Nn \l_@@_method_tl { gauss } }
+    \seq_set_split:NnV \l_@@_eqs_seq { , } \l_@@_eq_tl
+    \seq_remove_all:Nn \l_@@_eqs_seq { }
+    \int_set:Nn \l_@@_m_int { \seq_count:N \l_@@_eqs_seq }
+    \tl_if_empty:NTF \l_@@_vars_tl
+      { \fastlinalg_common_infer_vars:N \l_@@_eq_tl }
+      { \exp_args:NNV \seq_set_from_clist:Nn \l_@@_names_seq \l_@@_vars_tl }
+    \int_set:Nn \l_@@_n_int { \seq_count:N \l_@@_names_seq }
+    \int_compare:nNnT \l_@@_m_int = 0
+      { \fastlinalg_common_fail:nn { missing-key } { eq } }
+    \int_compare:nNnT \l_@@_n_int = 0
+      { \fastlinalg_common_fail:nn { bad-input } { vars } }
+    \bool_if:NT \l_@@_ok_bool
+      {
+        \str_if_empty:NTF \l_@@_param_str
+          { \@@_solve_numeric: }
+          { \@@_solve_param: }
+      }
   }
 %</code>
 %    \end{macrocode}

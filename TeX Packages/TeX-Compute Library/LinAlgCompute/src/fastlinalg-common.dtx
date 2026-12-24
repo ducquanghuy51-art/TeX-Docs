@@ -1,0 +1,281 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Common helpers}
+%
+% Shared exact rational formatting and linear equation parsing helpers
+% used by \pkg{fastlinalg} modules (|System|, |Region|, |Objective|).
+% No floating-point arithmetic is used here.
+%
+% \begin{function}{\fastlinalg_common_fail:nn}
+%   \begin{syntax}
+%     \cs{fastlinalg_common_fail:nn} \Arg{message} \Arg{arg}
+%   \end{syntax}
+%   Marks the current operation failed and reports via
+%   \cs{tc_object_fail:nn}. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastlinalg_common_parse_eq:n}
+%   \begin{syntax}
+%     \cs{fastlinalg_common_parse_eq:n} \Arg{equation}
+%   \end{syntax}
+%   Parses a linear equation |LHS = RHS| (optionally linear in
+%   |\l__fastlinalg_param_str|) into |\l__fastlinalg_parse_prop|, moving
+%   all terms to the left-hand side. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastlinalg_common_infer_vars:N}
+%   \begin{syntax}
+%     \cs{fastlinalg_common_infer_vars:N} \meta{tl var}
+%   \end{syntax}
+%   Extracts distinct letters (excluding |\l__fastlinalg_param_str|)
+%   from \meta{tl var}, sorted alphabetically into
+%   |\l__fastlinalg_names_seq|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastlinalg_common_fmt_append:Nnnn}
+%   \begin{syntax}
+%     \cs{fastlinalg_common_fmt_append:Nnnn} \meta{tl var} \Arg{rat}
+%     ~~\Arg{var} \Arg{suffix}
+%   \end{syntax}
+%   Appends a formatted linear/polynomial term to \meta{tl var} with
+%   normalized sign spacing. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Common helpers}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\prop_new:N \l_@@_parse_prop
+\seq_new:N \l_@@_names_seq
+\seq_new:N \l_@@_terms_seq
+\seq_new:N \l_@@_parts_seq
+\seq_new:N \l_@@_match_seq
+\seq_new:N \l_@@_inner_seq
+\seq_new:N \l_@@_tmp_seq
+\int_new:N \l_@@_side_int
+\int_new:N \l_@@_sgn_int
+\tl_new:N \l_@@_cell_tl
+\tl_new:N \l_@@_oth_tl
+\tl_new:N \l_@@_pa_tl
+\tl_new:N \l_@@_pb_tl
+\tl_new:N \l_@@_old_tl
+\tl_new:N \l_@@_va_tl
+\tl_new:N \l_@@_vb_tl
+\str_new:N \l_@@_param_str
+\str_new:N \l_@@_txt_str
+\str_new:N \l_@@_tmp_str
+\str_new:N \l_@@_tmpb_str
+\bool_new:N \l_@@_ok_bool
+\tl_const:Nn \c_@@_zero_tl { { 0 } { 1 } }
+\tl_const:Nn \c_@@_one_tl { { 1 } { 1 } }
+\regex_const:Nn \c_@@_num_regex
+  { \d+ (?: \. \d+ | / 0* [1-9] \d* )? }
+\cs_generate_variant:Nn \regex_extract_once:nnNTF { neNTF }
+\cs_generate_variant:Nn \str_if_eq:nnTF { eVTF }
+\cs_generate_variant:Nn \tc_object_put:nn { nV , ne }
+\cs_generate_variant:Nn \tc_rat_cmp:nn { VV }
+\cs_generate_variant:Nn \tc_rat_add:nn { VV }
+\cs_generate_variant:Nn \tc_rat_sub:nn { VV }
+\cs_generate_variant:Nn \tc_rat_mul:nn { VV }
+\cs_generate_variant:Nn \tc_rat_div:nn { VV }
+\cs_new_protected:Npn \fastlinalg_common_fail:nn #1#2
+  {
+    \bool_set_false:N \l_@@_ok_bool
+    \tc_object_fail:nn {#1} {#2}
+  }
+\cs_new:Npn \@@_fmt_q:n #1 { \@@_fmt_q:nn #1 }
+\cs_new:Npn \@@_fmt_q:nn #1#2
+  { \str_if_eq:nnTF {#2} { 1 } {#1} { #1 / #2 } }
+\cs_new:Npn \@@_fmt_q:e #1 { \exp_args:Ne \@@_fmt_q:n {#1} }
+\cs_new:Npn \@@_fmt_part_e:nnn #1#2#3
+  {
+    \str_if_empty:nTF {#2}
+      { \@@_fmt_q:e { \tc_rat_abs:n {#1} } }
+      {
+        \str_if_eq:enTF { \tc_rat_abs:n {#1} } { { 1 } { 1 } }
+          { #2 #3 }
+          { \@@_fmt_q:e { \tc_rat_abs:n {#1} } * #2 #3 }
+      }
+  }
+\cs_new_protected:Npn \fastlinalg_common_fmt_append:Nnnn #1#2#3#4
+  {
+    \str_if_eq:nnF {#2} { { 0 } { 1 } }
+      {
+        \int_compare:nNnTF { \tc_rat_sign:n {#2} } < 0
+          {
+            \tl_if_empty:NTF #1
+              { \tl_put_right:Ne #1 { - \@@_fmt_part_e:nnn {#2}{#3}{#4} } }
+              { \tl_put_right:Ne #1 { ~-~ \@@_fmt_part_e:nnn {#2}{#3}{#4} } }
+          }
+          {
+            \tl_if_empty:NTF #1
+              { \tl_put_right:Ne #1 { \@@_fmt_part_e:nnn {#2}{#3}{#4} } }
+              { \tl_put_right:Ne #1 { ~+~ \@@_fmt_part_e:nnn {#2}{#3}{#4} } }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_parse_zero:n #1
+  {
+    \prop_put:Nnn \l_@@_parse_prop {#1} { { 0 } { 1 } }
+    \str_if_empty:NF \l_@@_param_str
+      { \prop_put:Nnn \l_@@_parse_prop { #1 .p } { { 0 } { 1 } } }
+  }
+\cs_new_protected:Npn \@@_parse_add:nN #1#2
+  {
+    \prop_get:NnN \l_@@_parse_prop {#1} \l_@@_old_tl
+    \int_compare:nNnTF \l_@@_sgn_int > 0
+      { \tl_set:Ne \l_@@_old_tl { \tc_rat_add:VV \l_@@_old_tl #2 } }
+      { \tl_set:Ne \l_@@_old_tl { \tc_rat_sub:VV \l_@@_old_tl #2 } }
+    \prop_put:NnV \l_@@_parse_prop {#1} \l_@@_old_tl
+  }
+\cs_generate_variant:Nn \@@_parse_add:nN { V }
+\cs_new_protected:Npn \@@_parse_part_add:Nn #1#2
+  {
+    \str_set:Ne \l_@@_tmp_str {#2}
+    \bool_lazy_or:nnTF
+      { \str_if_empty_p:N \l_@@_tmp_str }
+      { \str_if_eq_p:VV \l_@@_tmp_str \l_@@_param_str }
+      {
+        \tl_set:Ne \l_@@_va_tl { \seq_item:Nn \l_@@_tmp_seq { 3 } }
+        \tl_if_empty:NT \l_@@_va_tl { \tl_set:Nn \l_@@_va_tl { 1 } }
+        \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_va_tl \l_@@_va_tl
+          {
+            \str_if_eq:eeTF { \seq_item:Nn \l_@@_tmp_seq { 2 } } { - }
+              { \tl_set:Ne #1 { \tc_rat_sub:VV #1 \l_@@_va_tl } }
+              { \tl_set:Ne #1 { \tc_rat_add:VV #1 \l_@@_va_tl } }
+          }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
+      }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
+  }
+\cs_new_protected:Npn \@@_parse_part:n #1
+  {
+    \regex_extract_once:neNTF
+      { \A ([\+\-]?) (\ur{c_@@_num_regex}) \Z } {#1} \l_@@_tmp_seq
+      { \@@_parse_part_add:Nn \l_@@_pa_tl { } }
+      {
+        \regex_extract_once:neNTF
+          { \A ([\+\-]?) (?: (\ur{c_@@_num_regex}) \*? )? ([A-Za-z]) \Z }
+          {#1} \l_@@_tmp_seq
+          { \@@_parse_part_add:Nn \l_@@_pb_tl
+              { \seq_item:Nn \l_@@_tmp_seq { 4 } } }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
+      }
+  }
+\cs_new_protected:Npn \@@_parse_coeff:n #1
+  {
+    \tl_set_eq:NN \l_@@_pa_tl \c_@@_zero_tl
+    \tl_set_eq:NN \l_@@_pb_tl \c_@@_zero_tl
+    \str_set:Nn \l_@@_tmpb_str {#1}
+    \str_if_empty:NT \l_@@_tmpb_str { \str_set:Nn \l_@@_tmpb_str { 1 } }
+    \regex_replace_once:nnN { \A \( (.*) \) \Z } { \1 } \l_@@_tmpb_str
+    \regex_extract_all:nVN { [\+\-]? [^\+\-]+ }
+      \l_@@_tmpb_str \l_@@_inner_seq
+    \str_if_eq:eVTF { \seq_use:Nn \l_@@_inner_seq { } } \l_@@_tmpb_str
+      { \seq_map_function:NN \l_@@_inner_seq \@@_parse_part:n }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
+  }
+\cs_new_protected:Npn \@@_parse_letter:
+  {
+    \int_set:Nn \l_@@_sgn_int
+      { \str_if_eq:eeTF { \seq_item:Nn \l_@@_match_seq { 2 } } { - }
+          { - \l_@@_side_int } { \l_@@_side_int } }
+    \exp_args:Ne \@@_parse_coeff:n { \seq_item:Nn \l_@@_match_seq { 3 } }
+    \str_set:Ne \l_@@_tmp_str { \seq_item:Nn \l_@@_match_seq { 4 } }
+    \str_if_eq:VVTF \l_@@_tmp_str \l_@@_param_str
+      {
+        \str_if_eq:VnTF \l_@@_pb_tl { { 0 } { 1 } }
+          { \@@_parse_add:nN { const.p } \l_@@_pa_tl }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
+      }
+      {
+        \seq_if_in:NVTF \l_@@_names_seq \l_@@_tmp_str
+          {
+            \@@_parse_add:VN \l_@@_tmp_str \l_@@_pa_tl
+            \str_if_empty:NF \l_@@_param_str
+              { \exp_args:Ne \@@_parse_add:nN
+                  { \l_@@_tmp_str .p } \l_@@_pb_tl }
+          }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
+      }
+  }
+\cs_new_protected:Npn \@@_parse_term:n #1
+  {
+    \regex_extract_once:neNTF
+      { \A ([\+\-]?) (?: (\([^()]+\) | \ur{c_@@_num_regex} | [A-Za-z])
+        \*? )? ([A-Za-z]) \Z }
+      {#1} \l_@@_match_seq
+      { \@@_parse_letter: }
+      {
+        \regex_extract_once:neNTF
+          { \A ([\+\-]?) (\([^()]+\) | \ur{c_@@_num_regex}) () \Z }
+          {#1} \l_@@_match_seq
+          {
+            \int_set:Nn \l_@@_sgn_int
+              { \str_if_eq:eeTF { \seq_item:Nn \l_@@_match_seq { 2 } }
+                  { - } { - \l_@@_side_int } { \l_@@_side_int } }
+            \exp_args:Ne \@@_parse_coeff:n
+              { \seq_item:Nn \l_@@_match_seq { 3 } }
+            \@@_parse_add:nN { const } \l_@@_pa_tl
+            \str_if_empty:NF \l_@@_param_str
+              { \@@_parse_add:nN { const.p } \l_@@_pb_tl }
+          }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
+      }
+  }
+\cs_new_protected:Npn \@@_parse_side:n #1
+  {
+    \regex_extract_all:nnN
+      { [\+\-]? (?: \( [^()]* \) | [^\+\-()] )+ } {#1} \l_@@_terms_seq
+    \str_if_eq:eeTF { \seq_use:Nn \l_@@_terms_seq { } } {#1}
+      { \seq_map_function:NN \l_@@_terms_seq \@@_parse_term:n }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
+  }
+\cs_new_protected:Npn \fastlinalg_common_parse_eq:n #1
+  {
+    \str_set:Nn \l_@@_txt_str {#1}
+    \regex_replace_all:nnN { \s+ } { } \l_@@_txt_str
+    \prop_clear:N \l_@@_parse_prop
+    \seq_map_inline:Nn \l_@@_names_seq { \@@_parse_zero:n {##1} }
+    \@@_parse_zero:n { const }
+    \regex_extract_once:nVNTF { \A ([^=]+) = ([^=]+) \Z }
+      \l_@@_txt_str \l_@@_parts_seq
+      {
+        \int_set:Nn \l_@@_side_int { 1 }
+        \exp_args:Ne \@@_parse_side:n { \seq_item:Nn \l_@@_parts_seq { 2 } }
+        \int_set:Nn \l_@@_side_int { -1 }
+        \exp_args:Ne \@@_parse_side:n { \seq_item:Nn \l_@@_parts_seq { 3 } }
+      }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
+  }
+\cs_new_protected:Npn \fastlinalg_common_infer_vars:N #1
+  {
+    \seq_clear:N \l_@@_names_seq
+    \regex_extract_all:nVN { [A-Za-z] } #1 \l_@@_tmp_seq
+    \seq_map_inline:Nn \l_@@_tmp_seq
+      {
+        \str_if_eq:nVF {##1} \l_@@_param_str
+          {
+            \seq_if_in:NnF \l_@@_names_seq {##1}
+              { \seq_put_right:Nn \l_@@_names_seq {##1} }
+          }
+      }
+    \seq_sort:Nn \l_@@_names_seq
+      {
+        \str_compare:nNnTF {##1} > {##2}
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
