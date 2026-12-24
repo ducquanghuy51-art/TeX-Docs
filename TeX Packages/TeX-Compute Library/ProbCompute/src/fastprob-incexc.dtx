@@ -105,7 +105,7 @@
 \cs_new_protected:Npn \fastprob_incexc_define:
   {
     \tc_key_get:nN { sets } \l_@@_ie_sets_tl
-    \tl_if_blank:NTF \l_@@_ie_sets_tl
+    \tl_if_blank:VTF \l_@@_ie_sets_tl
       { \tc_object_fail:nnn { bad-input } { } { sets } }
       { \tc_object_put:nV { sets } \l_@@_ie_sets_tl }
     \tc_key_if_given:nT { universe }
@@ -312,7 +312,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_ie_universe:
   {
-    \tl_if_blank:NF \l_@@_ie_u_tl
+    \tl_if_blank:VF \l_@@_ie_u_tl
       {
         \regex_match:nVTF { \A \s* \d+ \s* \Z } \l_@@_ie_u_tl
           {
@@ -355,7 +355,7 @@
       { \@@_ie_build_level:n {##1} }
     \tc_object_put:nV { exactly } \l_@@_ie_el_tl
     \tc_object_put:nV { at-least } \l_@@_ie_at_tl
-    \tl_if_blank:NTF \l_@@_ie_u_tl
+    \tl_if_blank:VTF \l_@@_ie_u_tl
       {
         \tc_object_put:nn { universe } { }
         \tc_object_put:nn { neither } { }

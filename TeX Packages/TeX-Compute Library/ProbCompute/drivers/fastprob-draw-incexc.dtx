@@ -67,10 +67,10 @@
     \tc_draw_polygon:nn { frame }
       { (-4.2,-2.6);(4.2,-2.6);(4.2,2.8);(-4.2,2.8) }
     \tl_set:Ne \l_@@_ie_u_tl { \tc_object_item:n { universe } }
-    \tl_if_blank:NF \l_@@_ie_u_tl
+    \tl_if_blank:VF \l_@@_ie_u_tl
       {
         \tl_set:Ne \l_@@_ie_t_tl { \tc_object_item:n { neither } }
-        \tl_if_blank:NT \l_@@_ie_t_tl
+        \tl_if_blank:VT \l_@@_ie_t_tl
           {
             \tl_set:Ne \l_@@_ie_t_tl
               {
