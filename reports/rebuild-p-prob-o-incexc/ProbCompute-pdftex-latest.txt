@@ -1,5 +1,5 @@
 status: failure
-sha: 204654e9ecd3ae53981b96d0c51363cd43babd39
+sha: 08186833d232cf9944d182f06a5030b838da98bc
 job: ProbCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -26,8 +26,6 @@ Running checks on
   events-draw-01 (13/24)
   incexc-01 (14/24)
   incexc-draw-01 (15/24)
-          --> failed
-
   newton-01 (16/24)
   newton-draw-01 (17/24)
   rv-01 (18/24)
@@ -41,7 +39,6 @@ Running checks on
   Check failed with difference files
   - ./build/test/contract-atomic-01.pdftex.diff
   - ./build/test/contract-order-01.pdftex.diff
-  - ./build/test/incexc-draw-01.pdftex.diff
 
 
 HỎNG: 1 lỗi
