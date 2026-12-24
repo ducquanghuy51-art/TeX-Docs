@@ -1,5 +1,5 @@
 status: failure
-sha: 0e668e4424bc9b8ab504b77d35eab93ce69f752b
+sha: 62068aab32dc9a0eba5a27f3259c627726867991
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,6 +10,12 @@ tầng nhanh: 0 lỗi, 1 gói
   core: oracle rat --self-test
   core: oracle value --self-test
   core: oracle.py
+[G6] core: tccore.log: Overfull \hbox (6.9127pt too wide) in paragraph at lines 286--286
+[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 641--641
+[G6] core: tccore.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 641--641
+[G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 641--641
+[G6] core: tccore.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 641--641
+[G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 710--710
 [ctan] core: `l3build ctan` trả mã 1
 Running l3build with target "check" for module "."
 Running checks on
@@ -25,4 +31,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-HỎNG: 1 lỗi
+HỎNG: 7 lỗi
