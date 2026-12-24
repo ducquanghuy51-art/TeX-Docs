@@ -1,5 +1,5 @@
 status: failure
-sha: cd4265e00de33236fc74d05c78659e26f4cbe648
+sha: f9ad65734f2dfdb5d7fe00a4ee9dcad13876e194
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -26,37 +26,5 @@ Tests failed, zip stage skipped!
 ====================
 
 
-[install] core: `pdflatex -interaction=nonstopmode -halt-on-error -recorder job.tex` trả mã 1
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
-entering extended mode
-(./job.tex
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/ar
-ticle.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/si
-ze10.clo)) (/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore.sty
-(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-msg.code.tex)
-(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-bigint.code.tex)
-(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-rat.code.tex)
-(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-number.code.tex)
-(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-surd.code.tex)
-(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-value.code.tex)
-(/tmp/tmpy0qu23rg/texmf/tex/latex/tccore/tccore-parse.code.tex
-
-! LaTeX Error: Variant form 'VVT' invalid for base form
-(LaTeX)        '\tc_value_read:nnNTF'.
-
-For immediate help type H <return>.
- ...                                              
-                                                  
-l.27 ...te_variant:Nn \tc_value_read:nnNTF { VVT }
-                                                  
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
-
+[install] core: cảnh báo khi cài sạch: job.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
 HỎNG: 2 lỗi
