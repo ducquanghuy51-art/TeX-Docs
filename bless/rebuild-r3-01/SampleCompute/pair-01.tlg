@@ -3,219 +3,34 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: pair-define-then-solve
 ============================================================
-! Missing number, treated as zero.
-<to be read again> 
-                   /
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   \__int_eval_end: 
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Arithmetic overflow.
-<recently read> \__int_eval_end: 
-l. ...}
-I can't evaluate this expression,
-since the result is out of range.
-! Missing number, treated as zero.
-<to be read again> 
-                   /
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   *
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   \__int_eval_end: 
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Arithmetic overflow.
-<recently read> \__int_eval_end: 
-l. ...}
-I can't evaluate this expression,
-since the result is out of range.
-! Arithmetic overflow.
-\int_eval:n ...l:w {}\int_eval:n \__int_eval_end: 
-l. ...}
-I can't evaluate this expression,
-since the result is out of range.
-! Arithmetic overflow.
-\int_eval:n ...l:w {}\int_eval:n \__int_eval_end: 
-l. ...}
-I can't evaluate this expression,
-since the result is out of range.
-! Missing number, treated as zero.
-<to be read again> 
-                   /
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   *
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   \__int_eval_end: 
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Arithmetic overflow.
-<recently read> \__int_eval_end: 
-l. ...}
-I can't evaluate this expression,
-since the result is out of range.
-! Package tccore Error: No solution: b = 0.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
 object p1
  type = Pair
- state = defined
- a = 3/4
- b = -2
+ state = solved
+ a = {3}{4}
+ b = {-2}{1}
+ sum = {-5}{4}
+ product = {-3}{2}
+ quotient = {-3}{8}
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line ....
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line ....
-! Package tccore Error: Object 'p1' has no field 'sum'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Object 'p1' has no field 'product'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Object 'p1' has no field 'quotient'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
 ============================================================
 ============================================================
 TEST 2: pair-solve-with-input
 ============================================================
-! Missing number, treated as zero.
-<to be read again> 
-                   .
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   .
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   .
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   .
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Arithmetic overflow.
-<to be read again> 
-                   .
-l. ...}
-I can't evaluate this expression,
-since the result is out of range.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Division by zero.
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
 object p2
  type = Pair
  state = solved
- a = 7
- b = 0.5
- sum = {35.*0\__int_eval_end: /(35.*0\__int_eval_end: \__int_eval_end: \exp_stop_f: \__int_eval_end: )\__int_eval_end: }{0.*0\__int_eval_end: \__int_eval_end: \exp_stop_f: \__int_eval_end: )\__int_eval_end: }
- product = {0.\__int_eval_end: /(0.\__int_eval_end: \__int_eval_end: \exp_stop_f: \__int_eval_end: )\__int_eval_end: }{0.\__int_eval_end: \__int_eval_end: \exp_stop_f: \__int_eval_end: )\__int_eval_end: }
- quotient = {1}{0}
+ a = {7}{1}
+ b = {1}{2}
+ sum = {15}{2}
+ product = {7}{2}
+ quotient = {14}{1}
 ============================================================
 ============================================================
 TEST 3: pair-no-solution
 ============================================================
-! Argument of \__tc_rat_add:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_add:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__tc_rat_mul:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_mul:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \__int_eval:w 
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
 Package tccore Info: No solution: b = 0.
 Package tccore Info: There is no object 'p3'. Create it before reading it.
 ============================================================
