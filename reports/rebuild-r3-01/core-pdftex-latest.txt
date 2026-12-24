@@ -1,4 +1,7 @@
-status: cancelled
-sha: 003f2bebdbaee1960c5c522e18bb95cea17af41e
+status: success
+sha: f6fe67714358c474ba50d780b2a9686f7471a027
 job: core-pdftex-latest
 
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+ĐẠT
