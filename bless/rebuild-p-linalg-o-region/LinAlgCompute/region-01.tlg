@@ -3,48 +3,48 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: region-empty
 ============================================================
-r1.status=unbounded
+r1.status=empty
 r1.vertex-count=0
 r1.vertices=
 r1.vertex-names=
 r1.vertex-in=
 r1.area=0
 r1.lattice=0
-r1.points-inside=true
+r1.points-inside=false
 ============================================================
 ============================================================
 TEST 2: region-bounded
 ============================================================
-r2.status=unbounded
-r2.vertex-count=0
-r2.vertices=
-r2.vertex-names=
-r2.vertex-in=
-r2.area=0
-r2.lattice=0
-r2.points-inside=false, false, false
+r2.status=bounded
+r2.vertex-count=3
+r2.vertices=(0, 0), (4, 0), (0, 4)
+r2.vertex-names=O, A, B
+r2.vertex-in=true, true, true
+r2.area=8
+r2.lattice=15
+r2.points-inside=true, true, false
 ============================================================
 ============================================================
 TEST 3: region-strict
 ============================================================
-r3.status=empty
-r3.vertex-count=0
-r3.vertices=
-r3.vertex-names=
-r3.vertex-in=
-r3.area=0
+r3.status=bounded
+r3.vertex-count=3
+r3.vertices=(0, 0), (2, 0), (0, 2)
+r3.vertex-names=O, A, B
+r3.vertex-in=false, false, false
+r3.area=2
 r3.lattice=0
-r3.points-inside=false, false
+r3.points-inside=true, false
 ============================================================
 ============================================================
 TEST 4: region-unbounded
 ============================================================
 r4.status=unbounded
-r4.vertex-count=0
-r4.vertices=
-r4.vertex-names=
-r4.vertex-in=
+r4.vertex-count=1
+r4.vertices=(0, 1)
+r4.vertex-names=A
+r4.vertex-in=true
 r4.area=0
 r4.lattice=0
-r4.points-inside=true, true
+r4.points-inside=true, false
 ============================================================

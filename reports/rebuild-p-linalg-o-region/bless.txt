@@ -1,5 +1,5 @@
 status: success
-sha: ff878e0d84805d9b38f67af6ab47aa68519c9227
+sha: 2936f4ba669ab2f5524d432d6eb2ab84dfac374d
 job: bless
 
 Installing dependency: ../core
@@ -75,11 +75,14 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: region-draw-modes
 ============================================================
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no 0 in font nullfont!
 ============================================================
 
 
 END-TEST-LOG
 
 [1] )</home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
-Output written on region-draw-01.pdf (1 page, 11035 bytes).
+Output written on region-draw-01.pdf (1 page, 15982 bytes).
 Transcript written on region-draw-01.log.
