@@ -1,15 +1,7 @@
-status: failure
-sha: 0551760d46254923ef686b3d61ca6e47996f108a
+status: success
+sha: 5a7bf3b5d55330e020da9494d64aef61479e99f2
 job: core-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[check] core: `l3build check -e xetex` trả mã 1
-Running checks on
-  bigint-01 (1/11)
-  contract-load-01 (2/11)
-  contract-load-02 (3/11)
-  eval-01 (4/11)
-Error: failed to find any reference or expectation file for eval-01!
-
-HỎNG: 1 lỗi
+ĐẠT
