@@ -1,5 +1,5 @@
 status: failure
-sha: 74e5a0003a6ca6a906156d8b53d2a821847f7b71
+sha: 68d62ff7d4619da2dfa89c9684da534ada632a51
 job: LinAlgCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
