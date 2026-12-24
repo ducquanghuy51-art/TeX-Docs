@@ -547,48 +547,37 @@
 %
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_obj_load_region:
-  {
-    \tc_object_get:nN { region } \l_@@_obj_reg_tl
+  { \tc_object_get:nN { region } \l_@@_obj_reg_tl
     \exp_args:NV \tc_store_if_exist:nTF \l_@@_obj_reg_tl
-      {
-        \tl_set:Ne \l_@@_obj_tmp_tl
+      { \tl_set:Ne \l_@@_obj_tmp_tl
           { \tc_store_item:nn { \l_@@_obj_reg_tl } { type } }
         \str_if_eq:VnTF \l_@@_obj_tmp_tl { Region }
-          {
-            \tl_set:Ne \l_@@_obj_tmp_tl
+          { \tl_set:Ne \l_@@_obj_tmp_tl
               { \tc_store_item:nn { \l_@@_obj_reg_tl } { state } }
             \str_if_eq:VnTF \l_@@_obj_tmp_tl { solved }
-              {
-                \exp_args:NV \tc_store_get:nnN \l_@@_obj_reg_tl
+              { \exp_args:NV \tc_store_get:nnN \l_@@_obj_reg_tl
                   { status } \l_@@_obj_rstat_tl
                 \exp_args:NV \tc_store_get:nnN \l_@@_obj_reg_tl
                   { ineq } \l_@@_obj_ineq_tl
                 \exp_args:NV \tc_store_get:nnN \l_@@_obj_reg_tl
-                  { vertices } \l_@@_obj_verts_tl
-              }
+                  { vertices } \l_@@_obj_verts_tl }
               { \bool_set_false:N \l_@@_obj_ok_bool
-                \tc_object_fail:nV { not-solved } \l_@@_obj_reg_tl }
-          }
+                \tc_object_fail:nV { not-solved } \l_@@_obj_reg_tl } }
           { \bool_set_false:N \l_@@_obj_ok_bool
-            \tc_object_fail:nVn { wrong-type } \l_@@_obj_reg_tl { Region } }
-      }
+            \tc_object_fail:nVn { wrong-type } \l_@@_obj_reg_tl { Region } } }
       { \bool_set_false:N \l_@@_obj_ok_bool
-        \tc_object_fail:nV { unknown-ref } \l_@@_obj_reg_tl }
-  }
+        \tc_object_fail:nV { unknown-ref } \l_@@_obj_reg_tl } }
 \cs_new_protected:Npn \@@_obj_load_vars:
-  {
-    \tl_set:Ne \l_@@_obj_vars_tl { \tc_object_item:n { vars } }
+  { \tl_set:Ne \l_@@_obj_vars_tl { \tc_object_item:n { vars } }
     \tl_if_empty:NT \l_@@_obj_vars_tl
       { \tl_set:Ne \l_@@_obj_vars_tl
           { \tc_store_item:nn { \l_@@_obj_reg_tl } { vars } } }
-    \tl_if_empty:NT \l_@@_obj_vars_tl
-      { \tl_set:Nn \l_@@_obj_vars_tl { x , y } }
+    \tl_if_empty:NT \l_@@_obj_vars_tl { \tl_set:Nn \l_@@_obj_vars_tl {x,y} }
     \int_compare:nNnTF { \clist_count:N \l_@@_obj_vars_tl } = { 2 }
       { \tl_set:Ne \l_@@_obj_vone_tl { \clist_item:Nn \l_@@_obj_vars_tl {1} }
         \tl_set:Ne \l_@@_obj_vtwo_tl { \clist_item:Nn \l_@@_obj_vars_tl {2} } }
       { \bool_set_false:N \l_@@_obj_ok_bool
-        \tc_object_fail:nVn { bad-input } \l_@@_obj_vars_tl { vars } }
-  }
+        \tc_object_fail:nVn { bad-input } \l_@@_obj_vars_tl { vars } } }
 \cs_new_protected:Npn \@@_obj_init_and_verts:
   {
     \clist_map_inline:nn { max , min }
@@ -616,7 +605,17 @@
           { {\l_@@_obj_tmp_tl}{\l_@@_obj_tmpb_tl} }
         \tl_put_right:Ne \l_@@_obj_vvals_tl
           { {\@@_obj_eval:nn {\l_@@_obj_tmp_tl}{\l_@@_obj_tmpb_tl}} } } }
-\cs_new_protected:Npn \fastlinalg_objective_define: { \prg_do_nothing: }
+\cs_new_protected:Npn \fastlinalg_objective_define:
+  { \tc_key_get:nN { expr } \l_@@_obj_expr_tl
+    \tc_key_get:nN { region } \l_@@_obj_reg_tl
+    \tc_key_get:nN { vars } \l_@@_obj_vars_tl
+    \tc_key_get:nN { goal } \l_@@_obj_goal_tl
+    \tc_key_get:nN { domain } \l_@@_obj_dom_tl
+    \tc_object_put:nV {expr} \l_@@_obj_expr_tl
+    \tc_object_put:nV {region} \l_@@_obj_reg_tl
+    \tc_object_put:nV {vars} \l_@@_obj_vars_tl
+    \tc_object_put:nV {goal} \l_@@_obj_goal_tl
+    \tc_object_put:nV {domain} \l_@@_obj_dom_tl }
 \cs_new_protected:Npn \fastlinalg_objective_solve:
   {
     \bool_set_true:N \l_@@_obj_ok_bool
