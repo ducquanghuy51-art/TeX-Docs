@@ -198,9 +198,7 @@
 \cs_new_protected:Npn \tc_parse_keyval:nN #1#2
   {
     \prop_clear:N \l_@@_parse_prop
-    \tl_set:Ne \l_@@_parse_tl { \tl_to_str:n {#1} }
-    \keyval_parse:NNV \@@_parse_alone:n \@@_parse_pair:nn
-      \l_@@_parse_tl
+    \keyval_parse:NNn \@@_parse_alone:n \@@_parse_pair:nn {#1}
     \prop_set_eq:NN #2 \l_@@_parse_prop
   }
 \cs_new_protected:Npn \@@_parse_alone:n #1

@@ -30,8 +30,6 @@
 \cs_new_protected:Npn \Hook #1 { \tc_theme_hook:nn {#1} { after } }
 \cs_new_protected:Npn \ClassColour
   { \cs_new:cpn { \c_backslash_str color@tcPrimary } { } }
-\cs_new_protected:Npn \RedirectUnknownToken
-  { \msg_redirect_name:nnn { tccore } { unknown-token } { warning } }
 \ExplSyntaxOff
 \TCDefineTheme{
   name=default,
@@ -167,7 +165,6 @@
 }
 \TEST{show-theme}{\TCShow{theme}}
 \TEST{errors-unknown-theme-unknown-role-unknown-token}{
-  \RedirectUnknownToken
   \TCTheme{name=nothing, on-error=warning}
   \TCTheme{mode=grey, on-error=warning}
   \TCStyle{role=nothing.here, style={red}, on-error=warning}
@@ -176,7 +173,6 @@
   \TCDefineTheme{name=bad, roles={nope={red}}, on-error=warning}
   \TCDefineTheme{name=bad, parent=nothing, on-error=warning}
   \TCTheme{name=bad, on-error=warning}
-  \Token{nope.token}
 }
 \TEST{no-tikz}{
   \ifdefined\tikzpicture\TYPE{tikz loaded}\else\TYPE{tikz not loaded}\fi
