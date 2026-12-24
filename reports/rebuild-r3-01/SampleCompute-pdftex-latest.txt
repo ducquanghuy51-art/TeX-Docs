@@ -1,5 +1,5 @@
 status: failure
-sha: 102fe2b62686b70bacc7df7ac0805d06042084af
+sha: c0a0e396d9cc7b1df978bf1c1618993fd55a785f
 job: SampleCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -8,6 +8,14 @@ tầng nhanh: 0 lỗi, 1 gói
 Installing dependency: ../core
 Running checks on
   contract-atomic-01 (1/8)
-Error: failed to find any reference or expectation file for contract-atomic-01!
+  contract-groups-01 (2/8)
+  contract-keys-01 (3/8)
+  contract-load-01 (4/8)
+  contract-load-02 (5/8)
+  contract-order-01 (6/8)
+          --> failed
+
+  pair-01 (7/8)
+Error: failed to find any reference or expectation file for pair-01!
 
 HỎNG: 1 lỗi
