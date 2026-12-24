@@ -49,7 +49,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-LinAlg-C | P-LinAlg-O-system, P-LinAlg-O-matrix, P-LinAlg-O-region, P-LinAlg-O-objective, P-LinAlg-O-reaction |  | chưa làm | | |  |
 | P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
 | P-Prob-A | R3-02 | M | xong | rebuild-p-prob-a | 4dac83a | 49/49 lệnh cũ, 10 đối tượng (run 51608327152) |
-| P-Prob-B | P-Prob-A |  | chưa làm | | |  |
+| P-Prob-B | P-Prob-A |  | đang làm | rebuild-p-prob-b | |  |
 | P-Prob-C | P-Prob-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
 | P-Set-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
