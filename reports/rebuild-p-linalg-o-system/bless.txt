@@ -1,404 +1,404 @@
 status: success
-sha: 61adda33c128a78ed0cc1aec0dbab2046d0279f9
+sha: a7b12ce6e0b2f1e110edfdbcad9155c01c14b94b
 job: bless
 
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_mul:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_mul:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_mul:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+! Argument of \__tc_rat_add:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_add:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
       
 ! Argument of \__tc_rat_neg:nn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_neg:nn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_neg:nn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_neg:nn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_mul:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_mul:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
+      
+! Argument of \__tc_rat_add:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_add:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
       
 ! Argument of \__tc_rat_mul:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_mul:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_mul:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_mul:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
+      
+! Argument of \__tc_rat_add:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_add:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
       
 ! Argument of \__tc_rat_neg:nn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_neg:nn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \scan_stop: 
-l.28 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \scan_stop: 
-l.28 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \__int_eval:w 
-l.28 }
-      
-! Argument of \__tc_rat_mul:nnnn has an extra }.
-<inserted text> 
-                \par 
-l.28 }
-      
-Runaway argument?
-! Paragraph ended before \__tc_rat_mul:nnnn was complete.
-<to be read again> 
-                   \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_neg:nn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_neg:nn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
-      
-! Argument of \__tc_rat_invert:nn has an extra }.
-<inserted text> 
-                \par 
-l.28 }
-      
-Runaway argument?
-! Paragraph ended before \__tc_rat_invert:nn was complete.
-<to be read again> 
-                   \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_mul:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_mul:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
-! Argument of \__tc_surd_sqrt:nn has an extra }.
+! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
-! Paragraph ended before \__tc_surd_sqrt:nn was complete.
+! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
-      
-! Argument of \__tc_rat_invert:nn has an extra }.
-<inserted text> 
-                \par 
-l.28 }
-      
-Runaway argument?
-! Paragraph ended before \__tc_rat_invert:nn was complete.
-<to be read again> 
-                   \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_mul:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_mul:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
-! Argument of \__fastlinalg_surd_abs:nnn has an extra }.
+! Argument of \__tc_rat_mul:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
-! Paragraph ended before \__fastlinalg_surd_abs:nnn was complete.
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
-! Argument of \__fastlinalg_surd_q:nnn has an extra }.
+! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
-! Paragraph ended before \__fastlinalg_surd_q:nnn was complete.
+! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
       
 ! Argument of \__tc_rat_neg:nn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_neg:nn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
 ! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
+      
+! Argument of \__tc_rat_neg:nn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_neg:nn was complete.
+<to be read again> 
+                   \par 
+l.48 }
       
 ! Argument of \__tc_rat_add:nnnn has an extra }.
 <inserted text> 
                 \par 
-l.28 }
+l.48 }
       
 Runaway argument?
 ! Paragraph ended before \__tc_rat_add:nnnn was complete.
 <to be read again> 
                    \par 
-l.28 }
+l.48 }
       
-============================================================
-
-
-END-TEST-LOG
-
- )
-(see the transcript file for additional information)
-No pages of output.
-Transcript written on system-draw-01.log.
-Creating and copying contract-atomic-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./contract-atomic-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastlinalg.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastlinalg-msg.code.tex) (./fastlinalg-common.code.tex) (./fastlinalg-system.code.tex) (./fastlinalg-matrix.code.tex) (./fastlinalg-region.code.tex) (./fastlinalg-objective.code.tex) (./fastlinalg-reaction.code.tex) (./fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file contract-atomic-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: atomic-system
-============================================================
-============================================================
-
-============================================================
-TEST 2: atomic-matrix
-============================================================
-============================================================
-
-============================================================
-TEST 3: atomic-region
-============================================================
-============================================================
-
-============================================================
-TEST 4: atomic-objective
-============================================================
-============================================================
-
-============================================================
-TEST 5: atomic-reaction
-============================================================
-============================================================
-
-
-END-TEST-LOG
-
- )
-No pages of output.
-Transcript written on contract-atomic-01.log.
-Creating and copying contract-order-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./contract-order-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastlinalg.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastlinalg-msg.code.tex) (./fastlinalg-common.code.tex) (./fastlinalg-system.code.tex) (./fastlinalg-matrix.code.tex) (./fastlinalg-region.code.tex) (./fastlinalg-objective.code.tex) (./fastlinalg-reaction.code.tex) (./fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file contract-order-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: order-system
-============================================================
-============================================================
-
-============================================================
-TEST 2: order-matrix
-============================================================
-============================================================
-
-============================================================
-TEST 3: order-region
-============================================================
-============================================================
-
-============================================================
-TEST 4: order-objective
-============================================================
-============================================================
-
-============================================================
-TEST 5: order-reaction
-============================================================
-============================================================
-
-
-END-TEST-LOG
-
- )
-No pages of output.
-Transcript written on contract-order-01.log.
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+! Argument of \__tc_rat_neg:nn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_neg:nn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+! Argument of \__tc_rat_add:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.48 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_add:nnnn was complete.
+<to be read again> 
+                   \par 
+l.48 }
+      
+(That makes 100 errors; please try again.)
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on system-01.log.
