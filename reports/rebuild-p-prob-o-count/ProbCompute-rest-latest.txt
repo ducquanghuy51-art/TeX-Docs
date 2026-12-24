@@ -1,5 +1,5 @@
 status: failure
-sha: 530a4d1d6eced95b957be0683ed60958729689d7
+sha: a9b36db38df307e7c1315e78edd1b086c9fae773
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -27,10 +27,8 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: bỏ qua stub oracle tree
   ProbCompute: bỏ qua stub oracle urn
   ProbCompute: bỏ qua images.py (stub)
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (10.8553pt too wide) in paragraph at lines 12--14
-[G6] ProbCompute: fastprob.log: Overfull \hbox (10.8553pt too wide) in paragraph at lines 12--14
-[G6] ProbCompute: fastprob.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 495--495
-[G6] ProbCompute: fastprob.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 495--495
+[G6] ProbCompute: fastprob.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 502--502
+[G6] ProbCompute: fastprob.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 502--502
 [ctan] ProbCompute: `l3build ctan` trả mã 1
 Running l3build with target "check" for module "."
 Installing dependency: ../core
@@ -48,8 +46,6 @@ Running checks on
           --> failed
 
   count-01 (9/24)
-          --> failed
-
   distribution-01 (10/24)
   distribution-draw-01 (11/24)
   events-01 (12/24)
@@ -73,9 +69,6 @@ Running checks on
   - ./build/test/contract-order-01.luatex.diff
   - ./build/test/contract-order-01.pdftex.diff
   - ./build/test/contract-order-01.xetex.diff
-  - ./build/test/count-01.luatex.diff
-  - ./build/test/count-01.pdftex.diff
-  - ./build/test/count-01.xetex.diff
 
 
 ====================
@@ -83,4 +76,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-HỎNG: 5 lỗi
+HỎNG: 3 lỗi
