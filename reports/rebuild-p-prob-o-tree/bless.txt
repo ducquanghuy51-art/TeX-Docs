@@ -1,79 +1,8 @@
 status: success
-sha: 5cfb31dbaf0007a978d9538aa34d0c5bb5554d9a
+sha: 841cde02e48940c5e004de2b618ba28ea805585b
 job: bless
 
 Installing dependency: ../core
-Creating and copying tree-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./tree-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastprob.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastprob-msg.code.tex) (./fastprob-count.code.tex) (./fastprob-newton.code.tex) (./fastprob-classical.code.tex) (./fastprob-urn.code.tex) (./fastprob-incexc.code.tex) (./fastprob-events.code.tex) (./fastprob-tree.code.tex) (./fastprob-table.code.tex) (./fastprob-distribution.code.tex) (./fastprob-rv.code.tex) (./fastprob-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file tree-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: tree-total
-============================================================
-prob=8/25
-complement=17/25
-numerator=
-denominator=
-posterior=
-branch-names=A, B
-branch-probs=3/5, 2/5
-child-parents=A, A, B, B
-child-names=X, Y, X, Y
-child-probs=1/5, 4/5, 1/2, 1/2
-============================================================
-
-============================================================
-TEST 2: tree-bayes
-============================================================
-prob=3/8
-complement=5/8
-numerator=3/25
-denominator=8/25
-posterior=3/8
-branch-names=A, B
-branch-probs=3/5, 2/5
-child-parents=A, A, B, B
-child-names=X, Y, X, Y
-child-probs=1/5, 4/5, 1/2, 1/2
-============================================================
-
-============================================================
-TEST 3: tree-bayes-three
-============================================================
-numerator=1/10
-denominator=1/5
-posterior=1/2
-prob=1/2
-complement=1/2
-============================================================
-
-============================================================
-TEST 4: tree-errors
-============================================================
-============================================================
-
-
-END-TEST-LOG
-
- )
-No pages of output.
-Transcript written on tree-01.log.
 Creating and copying tree-draw-01.tlg
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
  restricted \write18 enabled.
