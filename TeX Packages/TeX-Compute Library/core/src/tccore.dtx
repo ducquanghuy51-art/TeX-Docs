@@ -106,12 +106,12 @@
 \file_input:n { tccore-lua.code.tex }
 \file_input:n { tccore-theme.code.tex }
 \file_input:n { tccore-keys.code.tex }
-\file_input:n { tctheme-default.code.tex }
-\file_input:n { tctheme-sgk-vietnam.code.tex }
-\file_input:n { tctheme-cornell-pastel.code.tex }
-\file_input:n { tctheme-handwriting-sketch.code.tex }
-\file_input:n { tctheme-chalkboard-edu.code.tex }
-\file_input:n { tctheme-class-sync.code.tex }
+\ExplSyntaxOff \input{tctheme-default.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-sgk-vietnam.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-cornell-pastel.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-handwriting-sketch.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-chalkboard-edu.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-class-sync.code.tex} \ExplSyntaxOn
 \file_input:n { tccore-api.code.tex }
 \bool_if:NT \g_@@_draw_bool
   { \file_input:n { tccore-draw.code.tex } }

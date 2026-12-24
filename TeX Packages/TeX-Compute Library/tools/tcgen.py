@@ -220,7 +220,9 @@ def render_entry_dtx(root, manifest, keys):
             lines.append(rf"\file_input:n {{ {name}-keys.code.tex }}")
         for theme in manifest.get("themes", []):
             if (root / "src" / f"tctheme-{theme}.dtx").is_file():
-                lines.append(rf"\file_input:n {{ tctheme-{theme}.code.tex }}")
+                lines.append(
+                    rf"\ExplSyntaxOff \input{{tctheme-{theme}.code.tex}} \ExplSyntaxOn"
+                )
     if has_common:
         lines.append(rf"\file_input:n {{ {name}-common.code.tex }}")
     for spec in objects.values():
