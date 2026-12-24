@@ -1,0 +1,50 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: region-empty
+============================================================
+r1.status=unbounded
+r1.vertex-count=0
+r1.vertices=
+r1.vertex-names=
+r1.vertex-in=
+r1.area=0
+r1.lattice=0
+r1.points-inside=true
+============================================================
+============================================================
+TEST 2: region-bounded
+============================================================
+r2.status=unbounded
+r2.vertex-count=0
+r2.vertices=
+r2.vertex-names=
+r2.vertex-in=
+r2.area=0
+r2.lattice=0
+r2.points-inside=false, false, false
+============================================================
+============================================================
+TEST 3: region-strict
+============================================================
+r3.status=empty
+r3.vertex-count=0
+r3.vertices=
+r3.vertex-names=
+r3.vertex-in=
+r3.area=0
+r3.lattice=0
+r3.points-inside=false, false
+============================================================
+============================================================
+TEST 4: region-unbounded
+============================================================
+r4.status=unbounded
+r4.vertex-count=0
+r4.vertices=
+r4.vertex-names=
+r4.vertex-in=
+r4.area=0
+r4.lattice=0
+r4.points-inside=true, true
+============================================================
