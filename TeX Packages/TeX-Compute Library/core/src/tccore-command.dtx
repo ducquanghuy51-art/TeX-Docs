@@ -275,6 +275,8 @@
     \tc_setup_get:nN { \l_@@_command_prefix_tl }
       \l_@@_command_layer_prop
     \@@_command_layer:
+    \@@_command_apply:nN { locale } \l_tc_locale_tl
+    \@@_command_apply:nN { on-error } \l_tc_msg_on_error_tl
     \prop_get:NnNT \l_@@_command_given_prop { preset }
       \l_@@_command_tl
       {

@@ -17,7 +17,9 @@
     \tc_key_get:nN { id } \l_test_tl
     \iow_log:e { id=\l_test_tl }
     \tc_key_get:nN { decimals } \l_test_tl
-    \iow_log:e { dec=\l_test_tl ; given=\tc_key_if_given:nTF { decimals } { Y } { N } }
+    \tc_key_if_given:nTF { decimals }
+      { \iow_log:e { dec=\l_test_tl ; given=Y } }
+      { \iow_log:e { dec=\l_test_tl ; given=N } }
     \iow_log:e { form=\tc_key_item:n { form } }
   }
 \ExplSyntaxOff
@@ -40,7 +42,7 @@
   \TestEcho{id=h, decimals=4}
 }
 \TEST{errors-warning-mode}{
-  \TestSetup{on-error=warning}
+  \TestSetup{locale=en, on-error=warning}
   \TestEcho{id=a, decimal=2}
   \TestEcho{decimals=2}
   \TestEcho{id=a, id=b}
