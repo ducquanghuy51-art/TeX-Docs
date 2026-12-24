@@ -18,8 +18,6 @@ Package tccore Info: Command 'ProbDrawNewton' requires package option [draw].
 ============================================================
 TEST 4: silent-classical
 ============================================================
-Package tccore Info: Key '2)' is given twice.
-Package tccore Info: Unknown key '2)'.
 WD=0.0pt
 ============================================================
 ============================================================
@@ -30,15 +28,6 @@ Package tccore Info: Command 'ProbDrawClassical' requires package option [draw].
 ============================================================
 TEST 6: silent-urn
 ============================================================
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-Package tccore Info: The key 'event' is required.
 WD=0.0pt
 ============================================================
 ============================================================

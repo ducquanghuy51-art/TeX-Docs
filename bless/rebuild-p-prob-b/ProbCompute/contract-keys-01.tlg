@@ -42,21 +42,16 @@ TEST 8: keys-bad-newton
 ============================================================
 TEST 9: keys-unknown-classical
 ============================================================
-Package tccore Info: Key '2)' is given twice.
-Package tccore Info: Unknown key '2)'.
 Package tccore Info: Unknown key 'no-such-key'.
 ============================================================
 ============================================================
 TEST 10: keys-dup-classical
 ============================================================
-Package tccore Info: Key '2)' is given twice.
 Package tccore Info: Key 'id' is given twice.
-Package tccore Info: Unknown key '2)'.
 ============================================================
 ============================================================
 TEST 11: keys-missing-classical
 ============================================================
-Package tccore Info: Unknown key '2)'.
 Package tccore Info: The key 'favorable' is required.
 ============================================================
 ============================================================
@@ -67,44 +62,17 @@ Package tccore Info: The key 'omega' is required.
 ============================================================
 TEST 13: keys-unknown-urn
 ============================================================
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
 Package tccore Info: Unknown key 'no-such-key'.
-Package tccore Info: The key 'event' is required.
 ============================================================
 ============================================================
 TEST 14: keys-dup-urn
 ============================================================
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
 Package tccore Info: Key 'id' is given twice.
-Package tccore Info: The key 'event' is required.
 ============================================================
 ============================================================
 TEST 15: keys-missing-urn
 ============================================================
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
 Package tccore Info: The key 'items' is required.
-Package tccore Info: The key 'event' is required.
 ============================================================
 ============================================================
 TEST 16: keys-bad-urn
