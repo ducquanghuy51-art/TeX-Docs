@@ -1,5 +1,5 @@
 status: failure
-sha: 2e72b117f4430c6a91615f902fd028b6a86c4fe0
+sha: 9ef9320e6eef82589054f7ced667166b832737e1
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -28,54 +28,28 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: bỏ qua stub oracle tree
   ProbCompute: bỏ qua stub oracle urn
   ProbCompute: bỏ qua images.py (stub)
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 178--179
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 179--180
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 180--181
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 181--182
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 182--183
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 255--256
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 256--257
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 257--258
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 258--259
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 259--260
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 260--261
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 261--262
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 262--263
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 263--264
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 264--265
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 265--266
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 266--267
-[G6] ProbCompute: fastprob.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 178--179
-[G6] ProbCompute: fastprob.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 179--180
-[G6] ProbCompute: fastprob.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 180--181
-[G6] ProbCompute: fastprob.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 181--182
-[G6] ProbCompute: fastprob.log: Overfull \hbox (3.92766pt too wide) in paragraph at lines 182--183
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 255--256
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 256--257
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 257--258
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 258--259
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 259--260
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 260--261
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 261--262
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 262--263
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 263--264
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 264--265
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 265--266
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.67766pt too wide) in paragraph at lines 266--267
-[G6] ProbCompute: fastprob.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 410--410
-[ctan] ProbCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  classical-01 (1/24)
-  classical-draw-01 (2/24)
-  contract-atomic-01 (3/24)
-  contract-groups-01 (4/24)
-Error: failed to find any reference or expectation file for contract-groups-01!
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 36 lỗi
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 255--256
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 256--257
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 257--258
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 258--259
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 259--260
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 260--261
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 261--262
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 262--263
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 263--264
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 264--265
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 265--266
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 266--267
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 255--256
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 256--257
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 257--258
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 258--259
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 259--260
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 260--261
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 261--262
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 262--263
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 263--264
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 264--265
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 265--266
+[G6] ProbCompute: fastprob.log: Overfull \hbox (4.99016pt too wide) in paragraph at lines 266--267
+HỎNG: 24 lỗi
