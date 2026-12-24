@@ -178,6 +178,7 @@
     \fp_set:Nn #2 { \seq_item:Nn \l_@@_draw_seq {1} }
     \fp_set:Nn #3 { \seq_item:Nn \l_@@_draw_seq {2} }
   }
+\cs_generate_variant:Nn \@@_draw_pt:nNN { eNN }
 \cs_new_protected:Npn \@@_draw_set_pa:n #1
   {
     \@@_draw_pt:nNN {#1} \l_@@_draw_xa_fp \l_@@_draw_ya_fp
@@ -313,7 +314,7 @@
           { \dim_set:Nn \l_@@_draw_fig_dim { \l_@@_draw_tmp_tl } }
       }
     \fp_set:Nn \l_@@_draw_scale_fp
-      { \dim_to_decimal_in_cm:N \l_@@_draw_fig_dim / \l_@@_draw_dx_fp }
+      { \dim_to_decimal:N \l_@@_draw_fig_dim / 28.4527559 / \l_@@_draw_dx_fp }
     \bool_set_true:N \l_@@_draw_active_bool
     \use:e
       { \exp_not:N \begin{tikzpicture}
@@ -391,7 +392,7 @@
               { ceil(\l_@@_draw_xmin_fp/\l_@@_draw_step_fp)
                 *\l_@@_draw_step_fp }
             \bool_while_do:nn
-              { \fp_compare_p:nNn \l_@@_draw_cur_fp<={\l_@@_draw_xmax_fp} }
+              { \fp_compare_p:n { \l_@@_draw_cur_fp <= \l_@@_draw_xmax_fp } }
               { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
                   \l_@@_draw_cur_fp \l_@@_draw_ymin_fp
                   \l_@@_draw_cur_fp \l_@@_draw_ymax_fp
@@ -400,7 +401,7 @@
               { ceil(\l_@@_draw_ymin_fp/\l_@@_draw_step_fp)
                 *\l_@@_draw_step_fp }
             \bool_while_do:nn
-              { \fp_compare_p:nNn \l_@@_draw_cur_fp<={\l_@@_draw_ymax_fp} }
+              { \fp_compare_p:n { \l_@@_draw_cur_fp <= \l_@@_draw_ymax_fp } }
               { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
                   \l_@@_draw_xmin_fp \l_@@_draw_cur_fp
                   \l_@@_draw_xmax_fp \l_@@_draw_cur_fp
@@ -502,9 +503,9 @@
       {
         \int_step_inline:nn { \l_@@_draw_n_int - 1 }
           {
-            \@@_draw_pt:nNN { \seq_item:Nn \l_@@_draw_pts_seq {##1} }
+            \@@_draw_pt:eNN { \seq_item:Nn \l_@@_draw_pts_seq {##1} }
               \l_@@_draw_xa_fp \l_@@_draw_ya_fp
-            \@@_draw_pt:nNN { \seq_item:Nn \l_@@_draw_pts_seq {##1+1} }
+            \@@_draw_pt:eNN { \seq_item:Nn \l_@@_draw_pts_seq {##1+1} }
               \l_@@_draw_xb_fp \l_@@_draw_yb_fp
             \@@_draw_clip:NNNN \l_@@_draw_xa_fp \l_@@_draw_ya_fp
               \l_@@_draw_xb_fp \l_@@_draw_yb_fp
