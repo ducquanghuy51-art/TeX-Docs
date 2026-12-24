@@ -43,7 +43,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-LinAlg-B | P-LinAlg-A |  | chưa làm | | |  |
 | P-LinAlg-C | P-LinAlg-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
-| P-Prob-A | R3-02 | M | đang làm | rebuild-p-prob-a | | Thẻ O thêm sau thẻ B |
+| P-Prob-A | R3-02 | M | xong | rebuild-p-prob-a | 4dac83a | 49/49 lệnh cũ, 10 đối tượng (run 51608327152) |
 | P-Prob-B | P-Prob-A |  | chưa làm | | |  |
 | P-Prob-C | P-Prob-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
