@@ -13,43 +13,15 @@ draw segment line (-1,-1)--(1,1)
 draw line line (-2,-2)--(2,2)
 draw path line (-2,0.3333)--(0,1);(0,1)--(2,0.3333);
 draw polygon region (0,0);(1,0);(0,1);
-! Dimension too large.
-<recently read> \pgf@xx 
-l. ...}
-I can't work with sizes bigger than about 19 feet.
-Continue and I'll use the largest value I can.
-! Dimension too large.
-\pgfusepath ...@x by.5\pgflinewidth \ifdim \pgf@x 
-                                                  >\pgf@picmaxx \global \pgf...
-l. ...}
-I can't work with sizes bigger than about 19 feet.
-Continue and I'll use the largest value I can.
-! Dimension too large.
-<recently read> \pgf@xx 
-l. ...}
-I can't work with sizes bigger than about 19 feet.
-Continue and I'll use the largest value I can.
-! Dimension too large.
-\pgfusepath ...x by-.5\pgflinewidth \ifdim \pgf@x 
-                                                  <\pgf@picminx \global \pgf...
-l. ...}
-I can't work with sizes bigger than about 19 feet.
-Continue and I'll use the largest value I can.
 draw curve curve x^2 x [-3,3] n=101
 draw circle line (0,0) r=1
-draw arc line (0,0) r=10:90
+draw arc line (0,0) r=1 0:90
 draw label label (1,1) above P
 draw node node A (-1,1) A
 draw node node B (1,-1) B
 draw edge edge A--B e
-draw bar bar x=0w=0.5h=1
+draw bar bar x=0 w=0.5 h=1
 draw legend legend line=f
-! Dimension too large.
-\pgfsys@typesetpicturebox ... \wd #1=\pgf@picmaxx 
-                                                  \dp #1=0pt\leavevmode \pgf...
-l. ...}
-I can't work with sizes bigger than about 19 feet.
-Continue and I'll use the largest value I can.
 draw end window 
 ============================================================
 ============================================================

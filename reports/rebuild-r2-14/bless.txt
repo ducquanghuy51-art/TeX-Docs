@@ -1,5 +1,5 @@
 status: success
-sha: c26478fad2f1ac72ba0e35d731a71181c764bd3e
+sha: 9cf34c6b532478fd39bb694a7b8c1956c7ff2ac1
 job: bless
 
 Creating and copying draw-01.tlg
@@ -28,31 +28,6 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: All draw primitives with trace and hooks
 ============================================================
-! Dimension too large.
-<recently read> \pgf@xx 
-                        
-l.111 }
-       
-! Dimension too large.
-\pgfusepath ...@x by.5\pgflinewidth \ifdim \pgf@x 
-                                                  >\pgf@picmaxx \global \pgf...
-l.111 }
-       
-! Dimension too large.
-<recently read> \pgf@xx 
-                        
-l.111 }
-       
-! Dimension too large.
-\pgfusepath ...x by-.5\pgflinewidth \ifdim \pgf@x 
-                                                  <\pgf@picminx \global \pgf...
-l.111 }
-       
-! Dimension too large.
-\pgfsys@typesetpicturebox ... \wd #1=\pgf@picmaxx 
-                                                  \dp #1=0pt\leavevmode \pgf...
-l.111 }
-       
 ============================================================
 
 ============================================================
@@ -74,11 +49,8 @@ TEST 4: Line completely outside window
 END-TEST-LOG
 
 
-Overfull \hbox (16053.99998pt too wide) in paragraph at lines 111--121
-[][]
-
-Overfull \hbox (1.27744pt too wide) in paragraph at lines 111--121
-[]  []
+Overfull \hbox (265.07132pt too wide) in paragraph at lines 111--121
+[][]  []  []
  )
 (see the transcript file for additional information)
 No pages of output.
