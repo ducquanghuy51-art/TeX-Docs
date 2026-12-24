@@ -1,404 +1,51 @@
 status: success
-sha: 2cad41fe070332636a9660d3ea3664a7745c0f5c
+sha: 66ead024ae3bbaa68ed6e758583b3bd97c3d7b6d
 job: bless
 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{H2O}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{Fe2(SO4)3}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{NH3}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{H2O}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{Fe(OH)3}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{(NH4)2SO4}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{Fe2(SO4)3}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{NH3}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{H2O}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{Fe(OH)3}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{(NH4)2SO4}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{KMnO4}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{HCl}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{KCl}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{MnCl2}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{H2O}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{Cl2}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{KMnO4}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{HCl}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{KCl}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{MnCl2}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{H2O}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{Cl2}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{NaOH}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{H2SO4}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{Na2SO4}
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.29 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.29 }
-      
-! Undefined control sequence.
-<argument> \regex_match_p:nn 
-                             {\(\)}{H2O}
-l.29 }
-      
-(That makes 100 errors; please try again.)
-!  ==> Fatal error occurred, no output PDF file produced!
+Installing dependency: ../core
+Creating and copying reaction-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./reaction-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastlinalg.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastlinalg-msg.code.tex) (./fastlinalg-common.code.tex) (./fastlinalg-system.code.tex) (./fastlinalg-matrix.code.tex) (./fastlinalg-region.code.tex) (./fastlinalg-objective.code.tex) (./fastlinalg-reaction.code.tex) (./fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file reaction-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: reaction-define-then-solve
+============================================================
+============================================================
+
+============================================================
+TEST 2: reaction-parentheses-and-complex
+============================================================
+============================================================
+
+============================================================
+TEST 3: reaction-none-and-ambiguous
+============================================================
+============================================================
+
+============================================================
+TEST 4: reaction-errors
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
 Transcript written on reaction-01.log.
