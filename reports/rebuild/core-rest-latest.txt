@@ -1,5 +1,5 @@
 status: success
-sha: 2a07c60f04a36dd46a38904cc4d25a446f89a4ae
+sha: df29daf82f5772365e835735902364a1a92b48c9
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
