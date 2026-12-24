@@ -154,14 +154,14 @@ def render_entry_dtx(root, manifest, keys):
     # Bảng trường của mỗi đối tượng
     lines += [
         r"% \section{Fields}",
-        r"% \begin{tabular}{llll}",
+        r"% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{2.8cm}@{}}",
         r"% Object & Field & Type & Written by \\",
     ]
     for obj, spec in objects.items():
         if "solve" in spec:
             for field, ftype in spec["solve"].get("fields", {}).items():
                 lines.append(rf"% {_esc_tex(obj)} & {_esc_tex(field)} & {_esc_tex(ftype)} & \cs{{{prefix}Solve{obj}}} \\")
-    lines += [r"% \end{tabular}", "%"]
+    lines += [r"% \end{tabular}}", "%"]
 
     # Bảng thông báo
     messages = manifest.get("messages", {})
