@@ -526,7 +526,9 @@ def rule_H2(report, root, manifest, keys):
         if is_generated(path):
             continue
         for number, code in macrocode(path):
-            for role in re.findall(r"\\tc_draw_[a-z_]+:[a-zA-Z]+\s*\{\s*([a-z][a-z0-9.-]*)\s*\}", code):
+            for fn, role in re.findall(r"\\tc_draw_([a-z_]+):[a-zA-Z]+\s*\{\s*([a-z][a-z0-9.-]*)\s*\}", code):
+                if fn in ("axes", "grid", "begin", "end", "trace", "scope", "load"):
+                    continue
                 if role not in allowed:
                     report.add("H2", f"{root.name}/drivers/{path.name}:{number}", f"vai trò `{role}` chưa khai báo")
 

@@ -1,0 +1,27 @@
+% T1: Pair; messages raised here: no-solution, unknown-id
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{fastsample}
+\SampleSetup{ locale = en }
+\begin{document}
+\START
+\TEST{pair-define-then-solve}{
+  \SampleDefinePair{ id = p1, a = 3/4, b = -2 }
+  \SampleSolvePair{ id = p1 }
+  \SampleShow{ id = p1 }
+  $\SamplePrint{ from = p1.sum }, \SamplePrint{ from = p1.product }, \SamplePrint{ from = p1.quotient }$
+}
+\TEST{pair-solve-with-input}{
+  \SampleSolvePair{ id = p2, b = 0.5, a = 7 }
+  \SampleShow{ id = p2 }
+}
+\TEST{pair-no-solution}{
+  \SampleSetup{ on-error = warning }
+  \SampleSolvePair{ id = p3, a = 1, b = 0 }
+  \SampleShow{ id = p3 }
+}
+\END

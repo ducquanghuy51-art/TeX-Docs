@@ -1,0 +1,20 @@
+name      = "fastsample"
+prefix    = "Sample"
+meaning   = "Gói mẫu của TeX-Compute Library"
+draw      = true
+tolerance = 1e-9
+
+[objects.Pair]
+module  = "pair"
+meaning = "Hai số hữu tỉ"
+input   = ["a!", "b!"]
+solve   = { keys = [], fields = { sum = "rat", product = "rat", quotient = "rat" } }
+draw    = { keys = [], reads = ["a", "b"] }
+limits  = {}
+uses    = []
+
+[roles]
+
+[messages]
+
+[exceptions]

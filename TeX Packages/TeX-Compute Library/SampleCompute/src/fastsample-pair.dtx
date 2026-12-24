@@ -1,0 +1,78 @@
+% \iffalse meta-comment
+% Part of fastsample. Typeset through fastsample.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Pair: two rational numbers}
+%
+% A |Pair| holds two exact rationals |a| and |b|. Solving it gives their
+% sum, product and quotient. The keys and fields are listed in the tables
+% generated from \texttt{package.toml}.
+%
+% \subsection{Method}
+%
+% Exact arithmetic with \pkg{tccore}; no real numbers are used.
+%
+% \subsection{Limits and errors}
+%
+% |b = 0| raises |no-solution|, and the object is not written.
+%
+% \begin{function}{\fastsample_pair_define:, \fastsample_pair_solve:}
+%   \begin{syntax}
+%     \cs{fastsample_pair_define:}
+%     \cs{fastsample_pair_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   \cs{fastsample_pair_define:} copies the keys |a| and |b| into the
+%   object; \cs{fastsample_pair_solve:} writes |sum|, |product| and
+%   |quotient|. Not expandable. Constant time.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Pair}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastsample>
+\tl_new:N \l_@@_pair_a_tl
+\tl_new:N \l_@@_pair_b_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastsample_pair_define:
+  {
+    \tc_key_get:nN { a } \l_@@_pair_a_tl
+    \tc_key_get:nN { b } \l_@@_pair_b_tl
+    \tc_object_put:nV { a } \l_@@_pair_a_tl
+    \tc_object_put:nV { b } \l_@@_pair_b_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastsample_pair_solve:
+  {
+    \tc_object_get:nN { a } \l_@@_pair_a_tl
+    \tc_object_get:nN { b } \l_@@_pair_b_tl
+    \tc_object_put:ne { sum }
+      { \tc_rat_add:VV \l_@@_pair_a_tl \l_@@_pair_b_tl }
+    \tc_object_put:ne { product }
+      { \tc_rat_mul:VV \l_@@_pair_a_tl \l_@@_pair_b_tl }
+    \tc_rat_if_zero:VTF \l_@@_pair_b_tl
+      { \tc_object_fail:nn { no-solution } { b~=~0 } }
+      {
+        \tc_object_put:ne { quotient }
+          { \tc_rat_div:VV \l_@@_pair_a_tl \l_@@_pair_b_tl }
+      }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
