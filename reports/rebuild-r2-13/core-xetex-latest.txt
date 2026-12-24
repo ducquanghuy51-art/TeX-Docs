@@ -1,0 +1,23 @@
+status: failure
+sha: baa5a8870557f9b31d714fdb3def5da7b950f3af
+job: core-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e xetex` trả mã 1
+Running checks on
+  bigint-01 (1/14)
+  command-01 (2/14)
+  contract-load-01 (3/14)
+  contract-load-02 (4/14)
+  eval-01 (5/14)
+  expr-01 (6/14)
+  msg-01 (7/14)
+  number-01 (8/14)
+  parse-01 (9/14)
+  rat-01 (10/14)
+  surd-01 (11/14)
+  theme-01 (12/14)
+Error: failed to find any reference or expectation file for theme-01!
+
+HỎNG: 1 lỗi
