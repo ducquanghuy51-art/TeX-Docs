@@ -1,8 +1,7 @@
-status: failure
-sha: cdff836884e3cf13834328e5c0c9869c12d86349
+status: success
+sha: 925b06f9221ebe6eb996069012ca8c1e8cc161e7
 job: core-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[G6] core: draw-01.log: Overfull \hbox (265.068pt too wide) in paragraph at lines 111--121
-HỎNG: 1 lỗi
+ĐẠT
