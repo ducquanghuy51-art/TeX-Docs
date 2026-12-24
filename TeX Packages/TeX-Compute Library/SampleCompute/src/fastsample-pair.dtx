@@ -18,15 +18,22 @@
 %
 % |b = 0| raises |no-solution|, and the object is not written.
 %
-% \begin{function}{\fastsample_pair_define:, \fastsample_pair_solve:}
+% \begin{function}{\fastsample_pair_define:}
 %   \begin{syntax}
 %     \cs{fastsample_pair_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Copies the keys |a| and |b| into the object.
+%   Not expandable. Constant time.
+% \end{function}
+%
+% \begin{function}{\fastsample_pair_solve:}
+%   \begin{syntax}
 %     \cs{fastsample_pair_solve:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   \cs{fastsample_pair_define:} copies the keys |a| and |b| into the
-%   object; \cs{fastsample_pair_solve:} writes |sum|, |product| and
-%   |quotient|. Not expandable. Constant time.
+%   Writes |sum|, |product| and |quotient|.
+%   Not expandable. Constant time.
 % \end{function}
 %
 % \end{documentation}
