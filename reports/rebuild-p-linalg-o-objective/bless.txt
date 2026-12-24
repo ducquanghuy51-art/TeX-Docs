@@ -1,5 +1,5 @@
 status: success
-sha: 09d78c7396c1b1cb3606944ee3140be8266c5ef6
+sha: 2cb540a6667242feb80099412dca7a20deca31d1
 job: bless
 
 Installing dependency: ../core
@@ -66,56 +66,6 @@ TEST 6: objective-strict
 ============================================================
 TEST 7: objective-integer
 ============================================================
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   (
-l.55 }
-      
 ============================================================
 
 ============================================================
@@ -132,7 +82,6 @@ TEST 9: objective-errors
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on objective-01.log.
 Creating and copying objective-draw-01.tlg
