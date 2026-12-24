@@ -1,5 +1,5 @@
 status: failure
-sha: 32ca274f570ca2c84be1e282425afca48225299a
+sha: 7abd8972434f281f55d4aecbe9f40f0171385de3
 job: SampleCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -11,5 +11,4 @@ tầng nhanh: 0 lỗi, 1 gói
   SampleCompute: images.py
 [G6] SampleCompute: fastsample.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 52--52
 [G6] SampleCompute: fastsample.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 52--52
-[T7] page-01.png: thiếu dòng trong figures.md5
-HỎNG: 3 lỗi
+HỎNG: 2 lỗi
