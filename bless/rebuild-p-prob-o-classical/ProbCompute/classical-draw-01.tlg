@@ -1,0 +1,40 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: classical-draw-mid
+============================================================
+draw begin window 0,10,-0.8,2.8
+draw polygon region (0,0);(10,0);(10,2);(0,2);
+draw bar bar x=0 w=2.2222 h=2
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw label label (1.1111,1)  $A$
+draw bar region x=2.2222 w=7.7778 h=2
+draw label label (6.1111,1)  $\bar {A}$
+draw label label (10,2) above left $\Omega $
+draw end window 
+============================================================
+============================================================
+TEST 2: classical-draw-zero
+============================================================
+draw begin window 0,10,-0.8,2.8
+draw polygon region (0,0);(10,0);(10,2);(0,2);
+draw bar region x=0 w=10 h=2
+draw label label (5,1)  $\bar {A}$
+draw label label (10,2) above left $\Omega $
+draw end window 
+============================================================
+============================================================
+TEST 3: classical-draw-one
+============================================================
+draw begin window 0,10,-0.8,2.8
+draw polygon region (0,0);(10,0);(10,2);(0,2);
+draw bar bar x=0 w=10 h=2
+draw label label (5,1)  $A$
+draw label label (10,2) above left $\Omega $
+draw end window 
+============================================================
