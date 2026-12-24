@@ -1,8 +1,139 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: table-stub
+TEST 1: table-counts-dependent
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+object t1
+ type = Table
+ state = solved
+ counts = 38, 2; 12, 148
+ nrows = 2
+ ncols = 2
+ cells = 38, 2, 12, 148
+ rows = A, nA
+ cols = B, nB
+ row-labels = Row A, Row nA
+ col-labels = Col B, Col nB
+ total = {200}{1}
+ independent = false
+ row-sums = 40, 160
+ col-sums = 50, 150
+ branch-names = A, nA
+ branch-probs = 1/5, 4/5
+object t1c
+ type = Table
+ state = solved
+ counts = 38, 2; 12, 148
+ nrows = 2
+ ncols = 2
+ cells = 38, 2, 12, 148
+ rows = A, nA
+ cols = B, nB
+ total = {200}{1}
+ independent = false
+ row-sums = 40, 160
+ col-sums = 50, 150
+ branch-names = B, nB
+ branch-probs = 1/4, 3/4
+============================================================
+============================================================
+TEST 2: table-counts-independent-and-shapes
+============================================================
+object ti
+ type = Table
+ state = solved
+ counts = 10, 20; 20, 40
+ nrows = 2
+ ncols = 2
+ cells = 10, 20, 20, 40
+ total = {90}{1}
+ independent = true
+ row-sums = 30, 60
+ col-sums = 30, 60
+ branch-names = R1, R2
+ branch-probs = 1/3, 2/3
+object tz
+ type = Table
+ state = solved
+ counts = 0, 0; 3, 5
+ nrows = 2
+ ncols = 2
+ cells = 0, 0, 3, 5
+ total = {8}{1}
+ independent = true
+ row-sums = 0, 8
+ col-sums = 3, 5
+ branch-names = C1, C2
+ branch-probs = 3/8, 5/8
+object t11
+ type = Table
+ state = solved
+ counts = 5
+ nrows = 1
+ ncols = 1
+ cells = 5
+ total = {5}{1}
+ independent = true
+ row-sums = 5
+ col-sums = 5
+ branch-names = R1
+ branch-probs = 1
+object t23
+ type = Table
+ state = solved
+ counts = 1, 2, 3; 4, 5, 6
+ nrows = 2
+ ncols = 3
+ cells = 1, 2, 3, 4, 5, 6
+ total = {21}{1}
+ independent = false
+ row-sums = 6, 15
+ col-sums = 5, 7, 9
+ branch-names = R1, R2
+ branch-probs = 2/7, 5/7
+============================================================
+============================================================
+TEST 3: table-probs
+============================================================
+object pi
+ type = Table
+ state = solved
+ probs = 1/4, 1/4; 1/4, 1/4
+ nrows = 2
+ ncols = 2
+ cells = 1/4, 1/4, 1/4, 1/4
+ total = {1}{1}
+ independent = true
+ row-sums = 1/2, 1/2
+ col-sums = 1/2, 1/2
+ branch-names = R1, R2
+ branch-probs = 1/2, 1/2
+object pd
+ type = Table
+ state = solved
+ probs = 0.2, 0.3; 0.1, 0.4
+ nrows = 2
+ ncols = 2
+ cells = 1/5, 3/10, 1/10, 2/5
+ rows = R, S
+ cols = X, Y
+ total = {1}{1}
+ independent = false
+ row-sums = 1/2, 1/2
+ col-sums = 3/10, 7/10
+ branch-names = X, Y
+ branch-probs = 3/10, 7/10
+============================================================
+============================================================
+TEST 4: table-errors
+============================================================
+Package tccore Info: Invalid value '1/4, 1/4; 1/4, 1/4'. Expected another value of this key.
+Package tccore Info: The key 'counts' is required.
+Package tccore Info: Invalid value '1/2, 1/2; 1/2, 1/2'. Expected another value of this key.
+Package tccore Info: Invalid value '-1/2'. Expected an integer, a decimal or a fraction.
+Package tccore Info: Invalid value '3'. Expected another value of this key.
+Package tccore Info: Invalid value '-2'. Expected an integer.
+Package tccore Info: Invalid value '0, 0; 0, 0'. Expected another value of this key.
+Package tccore Info: Invalid value 'A'. Expected another value of this key.
+Package tccore Info: Invalid value 'diag'. Expected another value of this key.
 ============================================================
