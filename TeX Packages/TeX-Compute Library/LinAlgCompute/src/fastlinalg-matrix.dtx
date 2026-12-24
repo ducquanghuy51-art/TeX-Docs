@@ -216,7 +216,7 @@
   }
 \cs_new_protected:Npn \@@_mat_define_op_args:
   {
-    \str_case:VnT \l_@@_mat_op_tl
+    \str_case:Vn \l_@@_mat_op_tl
       {
         { add } { \@@_mat_req_right: }
         { sub } { \@@_mat_req_right: }
@@ -482,11 +482,11 @@
       { \int_div_truncate:nn { \l_@@_mat_pow_int } { 2 } }
     \int_compare:nNnT \l_@@_mat_pow_int > { 0 }
       {
-        \prop_set_eq:NN \l_@@_mat_c_prop \l_@@_mat_a_prop
+        \prop_set_eq:NN \l_@@_mat_grid_prop \l_@@_mat_a_prop
         \prop_set_eq:NN \l_@@_mat_a_prop \l_@@_mat_b_prop
         \@@_mat_product:n { \l_@@_mat_ac_int }
         \prop_set_eq:NN \l_@@_mat_b_prop \l_@@_mat_a_prop
-        \prop_set_eq:NN \l_@@_mat_a_prop \l_@@_mat_c_prop
+        \prop_set_eq:NN \l_@@_mat_a_prop \l_@@_mat_grid_prop
         \@@_mat_pow_step:
       }
   }
