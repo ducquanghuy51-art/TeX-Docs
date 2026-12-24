@@ -1,5 +1,5 @@
 status: failure
-sha: 102fe2b62686b70bacc7df7ac0805d06042084af
+sha: c0a0e396d9cc7b1df978bf1c1618993fd55a785f
 job: SampleCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -8,36 +8,85 @@ tầng nhanh: 0 lỗi, 1 gói
   SampleCompute: cài sạch
   SampleCompute: oracle pair --self-test
   SampleCompute: oracle.py
+  SampleCompute: images.py
 Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 869, in <module>
     main()
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 861, in main
     errors += run_rest_checks(packages)
               ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 803, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 243, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 213, in check_object
-    found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 162, in compare_batch
-    log = compile_tex(Path(tmp), source, env, engine=engine)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 806, in run_rest_checks
+    errors += images.check_package(root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/images.py", line 150, in check_package
+    def_ppms, def_pngs = _render_figures(figures_tex, work, env, "def", probe=False)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/images.py", line 124, in _render_figures
+    compile_tex(work, source, env, engine="pdflatex", recorder=False)
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 52, in compile_tex
     run([*command, "job.tex"], work, env)
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 43, in run
     raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
 RuntimeError: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-ary/core/build/unpacked/tccore-number.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-surd.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-value.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-parse.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-setup.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-command.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SampleCompute/build/unpacked/fastsample-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SampleCompute/build/unpacked/fastsample-pair.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SampleCompute/build/unpacked/fastsample-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+c/pgf/m
+odules/pgfmoduleplot.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/com
+patibility/pgfcomp-version-0-65.sty)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/com
+patibility/pgfcomp-version-1-18.sty))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/uti
+lities/pgffor.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/uti
+lities/pgfkeys.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/u
+tilities/pgfkeys.code.tex))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/mat
+h/pgfmath.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/m
+ath/pgfmath.code.tex))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/u
+tilities/pgffor.code.tex))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/f
+rontendlayer/tikz/tikz.code.tex
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/l
+ibraries/pgflibraryplothandlers.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/m
+odules/pgfmodulematrix.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/f
+rontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex)))))
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SampleCom
+pute/build/unpacked/fastsample-msg.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SampleCom
+pute/build/unpacked/fastsample-pair.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SampleCom
+pute/build/unpacked/fastsample-api.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SampleCom
+pute/build/unpacked/fastsample-draw.code.tex
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SampleCom
+pute/build/unpacked/fastsample-draw-pair.code.tex)))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kerne
+l/l3backend-pdftex.def)
 No file job.aux.
-! Argument of \__tc_rat_add:nnnn has an extra }.
-<inserted text> 
-                \par 
-l.7 \SampleSolvePair{id = c0, a = 0, b = 1}
-                                           
+
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/
+mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopd
+f-pkg/epstopdf-base.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexco
+nfig/epstopdf-sys.cfg))
+
+! Package pgfkeys Error: I do not know the key '/tikz/marksize', to which you p
+assed '\TCToken {mark.size}', and I am going to ignore it. Perhaps you misspell
+ed it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.7 \SampleDrawPair{id = f1}
+                            
 !  ==> Fatal error occurred, no output PDF file produced!
 Transcript written on job.log.
 
