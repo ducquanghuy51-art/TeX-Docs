@@ -1,5 +1,5 @@
-status: success
-sha: f6fe67714358c474ba50d780b2a9686f7471a027
+status: failure
+sha: 9335780189246220fb156b94127377ffc84f613c
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,4 +10,6 @@ tầng nhanh: 0 lỗi, 1 gói
   core: oracle rat --self-test
   core: oracle value --self-test
   core: oracle.py
-ĐẠT
+[G6] core: tccore-user.log: Underfull \hbox (badness 2698) in paragraph at lines 58--59
+[G6] core: tccore.log: Underfull \hbox (badness 2698) in paragraph at lines 58--59
+HỎNG: 2 lỗi
