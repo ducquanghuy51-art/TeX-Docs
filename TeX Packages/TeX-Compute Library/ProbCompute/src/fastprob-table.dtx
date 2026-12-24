@@ -6,14 +6,17 @@
 %
 % \section{Table}
 %
-% Stub for |Table| (to be implemented in P-Prob-O-table).
+% Exact two-way contingency table using \pkg{tccore} rational arithmetic
+% (\cs{tc_rat_*}). Accepts either |counts| or |probs| (never both);
+% for |probs|, entries must lie in $[0,1]$ and sum to $1$.
 %
 % \begin{function}{\fastprob_table_define:}
 %   \begin{syntax}
 %     \cs{fastprob_table_define:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   Not expandable.
+%   Validates |counts| or |probs|, grid dimensions, and optional
+%   |rows|, |cols|, |row-labels|, and |col-labels|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastprob_table_solve:}
@@ -21,7 +24,8 @@
 %     \cs{fastprob_table_solve:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   Stub (not implemented yet).
+%   Computes |nrows|, |ncols|, |total|, |independent|, |row-sums|,
+%   |col-sums|, |cells|, |branch-names|, and |branch-probs|.
 %   Not expandable.
 % \end{function}
 %
@@ -34,13 +38,398 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
+\tl_new:N \l_@@_tbl_raw_tl
+\tl_new:N \l_@@_tbl_row_tl
+\tl_new:N \l_@@_tbl_cell_tl
+\tl_new:N \l_@@_tbl_num_tl
+\tl_new:N \l_@@_tbl_sum_tl
+\tl_new:N \l_@@_tbl_a_tl
+\tl_new:N \l_@@_tbl_b_tl
+\tl_new:N \l_@@_tbl_lhs_tl
+\tl_new:N \l_@@_tbl_rhs_tl
+\tl_new:N \l_@@_tbl_first_tl
+\tl_new:N \l_@@_tbl_tmp_tl
+\int_new:N \l_@@_tbl_nrows_int
+\int_new:N \l_@@_tbl_ncols_int
+\int_new:N \l_@@_tbl_r_int
+\int_new:N \l_@@_tbl_c_int
+\bool_new:N \l_@@_tbl_is_probs_bool
+\bool_new:N \l_@@_tbl_ind_bool
+\seq_new:N \l_@@_tbl_rows_seq
+\seq_new:N \l_@@_tbl_cols_seq
+\seq_new:N \l_@@_tbl_cells_seq
+\seq_new:N \l_@@_tbl_rsums_seq
+\seq_new:N \l_@@_tbl_csums_seq
+\seq_new:N \l_@@_tbl_bnames_seq
+\seq_new:N \l_@@_tbl_bprobs_seq
+\seq_new:N \l_@@_tbl_names_seq
+\prop_new:N \l_@@_tbl_grid_prop
+\prop_new:N \l_@@_tbl_rsum_prop
+\prop_new:N \l_@@_tbl_csum_prop
+\cs_generate_variant:Nn \prop_put:Nnn { Nee , NeV }
+\cs_generate_variant:Nn \prop_get:NnN { NeN }
+\cs_generate_variant:Nn \seq_set_split:Nnn { NnV }
+\cs_generate_variant:Nn \tc_object_fail:nnn { nVn }
+\cs_generate_variant:Nn \tc_rat_add:nn { VV }
+\cs_generate_variant:Nn \tc_rat_mul:nn { VV }
+\cs_generate_variant:Nn \tc_rat_div:nn { VV }
+\cs_generate_variant:Nn \tc_rat_cmp:nn { Vn }
+\cs_generate_variant:Nn \tc_rat_sign:n { V }
+\cs_generate_variant:Nn \tl_trim_spaces:n { e }
+%    \end{macrocode}
+%
+% \subsection{Formatting and parsing helpers}
+%
+%    \begin{macrocode}
+\cs_new:Npn \@@_tbl_rat_str:n #1
+  { \@@_tbl_rat_str_aux:nn #1 }
+\cs_new:Npn \@@_tbl_rat_str_aux:nn #1#2
+  { #1 \str_if_eq:nnF {#2} { 1 } { / #2 } }
+\cs_generate_variant:Nn \@@_tbl_rat_str:n { V }
+\cs_new_protected:Npn \@@_tbl_parse_cell:n #1
+  {
+    \bool_if:NTF \l_@@_tbl_is_probs_bool
+      { \@@_tbl_parse_prob:n {#1} }
+      { \@@_tbl_parse_count:n {#1} }
+  }
+\cs_new_protected:Npn \@@_tbl_parse_count:n #1
+  {
+    \tc_value_read:nnNTF { int } {#1} \l_@@_tbl_num_tl
+      {
+        \int_compare:nNnTF
+          { \tc_bigint_sign:n { \l_@@_tbl_num_tl } } < { 0 }
+          {
+            \tc_object_fail:nnn { bad-input } {#1} { int }
+          }
+          {
+            \tl_set:Ne \l_@@_tbl_cell_tl
+              { { \l_@@_tbl_num_tl } { 1 } }
+          }
+      }
+      { \tc_object_fail:nnn { bad-input } {#1} { int } }
+  }
+\cs_new_protected:Npn \@@_tbl_parse_prob:n #1
+  {
+    \tc_value_read:nnNTF { rat } {#1} \l_@@_tbl_cell_tl
+      {
+        \bool_lazy_or:nnT
+          {
+            \int_compare_p:nNn
+              { \tc_rat_sign:V \l_@@_tbl_cell_tl } < { 0 }
+          }
+          {
+            \int_compare_p:nNn
+              { \tc_rat_cmp:Vn \l_@@_tbl_cell_tl { { 1 } { 1 } } } > { 0 }
+          }
+          { \tc_object_fail:nnn { bad-input } {#1} { numeral } }
+      }
+      { \tc_object_fail:nnn { bad-input } {#1} { numeral } }
+  }
+\cs_new_protected:Npn \@@_tbl_parse_row:n #1
+  {
+    \tl_set:Ne \l_@@_tbl_row_tl { \tl_trim_spaces:n {#1} }
+    \tl_if_empty:NTF \l_@@_tbl_row_tl
+      { \tc_object_fail:nnn { bad-input } {#1} { list } }
+      {
+        \int_incr:N \l_@@_tbl_nrows_int
+        \seq_set_split:NnV \l_@@_tbl_cols_seq { , } \l_@@_tbl_row_tl
+        \int_compare:nNnTF \l_@@_tbl_ncols_int = { 0 }
+          {
+            \int_set:Nn \l_@@_tbl_ncols_int
+              { \seq_count:N \l_@@_tbl_cols_seq }
+            \int_compare:nNnT \l_@@_tbl_ncols_int = { 0 }
+              { \tc_object_fail:nnn { bad-input } {#1} { list } }
+          }
+          {
+            \int_compare:nNnF
+              { \seq_count:N \l_@@_tbl_cols_seq } = \l_@@_tbl_ncols_int
+              { \tc_object_fail:nnn { bad-input } {#1} { list } }
+          }
+        \seq_map_inline:Nn \l_@@_tbl_cols_seq
+          {
+            \tc_object_if_ok:T
+              {
+                \@@_tbl_parse_cell:n {##1}
+                \tc_object_if_ok:T
+                  {
+                    \seq_put_right:Ne \l_@@_tbl_cells_seq
+                      { \@@_tbl_rat_str:V \l_@@_tbl_cell_tl }
+                    \tl_set:Ne \l_@@_tbl_sum_tl
+                      {
+                        \tc_rat_add:VV \l_@@_tbl_sum_tl
+                          \l_@@_tbl_cell_tl
+                      }
+                  }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_parse_grid:n #1
+  {
+    \tc_key_get:nN {#1} \l_@@_tbl_raw_tl
+    \tl_set:Ne \l_@@_tbl_raw_tl
+      { \tl_trim_spaces:e { \tl_to_str:N \l_@@_tbl_raw_tl } }
+    \tl_if_empty:NTF \l_@@_tbl_raw_tl
+      { \tc_object_fail:nVn { bad-input } \l_@@_tbl_raw_tl { list } }
+      {
+        \seq_set_split:NnV \l_@@_tbl_rows_seq { ; } \l_@@_tbl_raw_tl
+        \int_zero:N \l_@@_tbl_nrows_int
+        \int_zero:N \l_@@_tbl_ncols_int
+        \tl_set:Nn \l_@@_tbl_sum_tl { { 0 } { 1 } }
+        \seq_clear:N \l_@@_tbl_cells_seq
+        \seq_map_inline:Nn \l_@@_tbl_rows_seq
+          { \tc_object_if_ok:T { \@@_tbl_parse_row:n {##1} } }
+        \tc_object_if_ok:T { \@@_tbl_check_total:n {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_check_total:n #1
+  {
+    \bool_if:NTF \l_@@_tbl_is_probs_bool
+      {
+        \str_if_eq:VnF \l_@@_tbl_sum_tl { { 1 } { 1 } }
+          { \tc_object_fail:nVn { bad-input } \l_@@_tbl_raw_tl { sum } }
+      }
+      {
+        \str_if_eq:VnT \l_@@_tbl_sum_tl { { 0 } { 1 } }
+          { \tc_object_fail:nVn { bad-input } \l_@@_tbl_raw_tl { sum } }
+      }
+    \tc_object_if_ok:T
+      {
+        \tc_object_put:nV {#1} \l_@@_tbl_raw_tl
+        \tc_object_put:ne { nrows } { \int_use:N \l_@@_tbl_nrows_int }
+        \tc_object_put:ne { ncols } { \int_use:N \l_@@_tbl_ncols_int }
+        \tc_object_put:ne { cells }
+          { \seq_use:Nn \l_@@_tbl_cells_seq { ,~ } }
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_check_list:nN #1#2
+  {
+    \tc_key_if_given:nT {#1}
+      {
+        \tc_key_get:nN {#1} \l_@@_tbl_raw_tl
+        \seq_set_split:NnV \l_@@_tbl_names_seq { , } \l_@@_tbl_raw_tl
+        \seq_clear:N \l_@@_tbl_bnames_seq
+        \seq_map_inline:Nn \l_@@_tbl_names_seq
+          {
+            \tl_set:Ne \l_@@_tbl_tmp_tl { \tl_trim_spaces:n {##1} }
+            \tl_if_empty:NF \l_@@_tbl_tmp_tl
+              { \seq_put_right:NV \l_@@_tbl_bnames_seq \l_@@_tbl_tmp_tl }
+          }
+        \int_compare:nNnTF { \seq_count:N \l_@@_tbl_bnames_seq } = {#2}
+          {
+            \tc_object_put:ne {#1}
+              { \seq_use:Nn \l_@@_tbl_bnames_seq { ,~ } }
+          }
+          { \tc_object_fail:nVn { bad-input } \l_@@_tbl_raw_tl { list } }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Transaction callbacks}
+%
+%    \begin{macrocode}
 \cs_new_protected:Npn \fastprob_table_define:
   {
-    \prg_do_nothing:
+    \tc_key_if_given:nTF { counts }
+      {
+        \tc_key_if_given:nTF { probs }
+          {
+            \tc_key_get:nN { probs } \l_@@_tbl_tmp_tl
+            \tc_object_fail:nVn { bad-input } \l_@@_tbl_tmp_tl { choice }
+          }
+          {
+            \bool_set_false:N \l_@@_tbl_is_probs_bool
+            \@@_tbl_parse_grid:n { counts }
+          }
+      }
+      {
+        \tc_key_if_given:nTF { probs }
+          {
+            \bool_set_true:N \l_@@_tbl_is_probs_bool
+            \@@_tbl_parse_grid:n { probs }
+          }
+          { \tc_object_fail:nn { missing-key } { counts } }
+      }
+    \tc_object_if_ok:T
+      {
+        \@@_tbl_check_list:nN { rows } \l_@@_tbl_nrows_int
+        \@@_tbl_check_list:nN { cols } \l_@@_tbl_ncols_int
+        \@@_tbl_check_list:nN { row-labels } \l_@@_tbl_nrows_int
+        \@@_tbl_check_list:nN { col-labels } \l_@@_tbl_ncols_int
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_read_first:
+  {
+    \tl_set:Nn \l_@@_tbl_first_tl { row }
+    \tc_key_if_given:nT { first }
+      {
+        \tc_key_get:nN { first } \l_@@_tbl_tmp_tl
+        \tl_set:Ne \l_@@_tbl_tmp_tl
+          { \tl_trim_spaces:e { \tl_to_str:N \l_@@_tbl_tmp_tl } }
+        \tl_if_empty:NF \l_@@_tbl_tmp_tl
+          {
+            \str_case:VnF \l_@@_tbl_tmp_tl
+              {
+                { row } { \tl_set:Nn \l_@@_tbl_first_tl { row } }
+                { col } { \tl_set:Nn \l_@@_tbl_first_tl { col } }
+              }
+              {
+                \tc_object_fail:nVn { bad-input }
+                  \l_@@_tbl_tmp_tl { choice }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_load_grid:
+  {
+    \int_set:Nn \l_@@_tbl_nrows_int { \tc_object_item:n { nrows } }
+    \int_set:Nn \l_@@_tbl_ncols_int { \tc_object_item:n { ncols } }
+    \tl_set:Ne \l_@@_tbl_raw_tl { \tc_object_item:n { cells } }
+    \seq_set_split:NnV \l_@@_tbl_cells_seq { , } \l_@@_tbl_raw_tl
+    \prop_clear:N \l_@@_tbl_grid_prop
+    \int_set:Nn \l_@@_tbl_r_int { 1 }
+    \int_set:Nn \l_@@_tbl_c_int { 1 }
+    \seq_map_inline:Nn \l_@@_tbl_cells_seq
+      {
+        \tc_value_read:nnNTF { rat } {##1} \l_@@_tbl_cell_tl
+          {
+            \prop_put:NeV \l_@@_tbl_grid_prop
+              { \int_use:N \l_@@_tbl_r_int . \int_use:N \l_@@_tbl_c_int }
+              \l_@@_tbl_cell_tl
+          }
+          { \tc_object_fail:nnn { bad-input } {##1} { numeral } }
+        \int_incr:N \l_@@_tbl_c_int
+        \int_compare:nNnT \l_@@_tbl_c_int > \l_@@_tbl_ncols_int
+          {
+            \int_set:Nn \l_@@_tbl_c_int { 1 }
+            \int_incr:N \l_@@_tbl_r_int
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_compute_sums:
+  {
+    \prop_clear:N \l_@@_tbl_rsum_prop
+    \prop_clear:N \l_@@_tbl_csum_prop
+    \seq_clear:N \l_@@_tbl_rsums_seq
+    \seq_clear:N \l_@@_tbl_csums_seq
+    \tl_set:Nn \l_@@_tbl_sum_tl { { 0 } { 1 } }
+    \int_step_inline:nn \l_@@_tbl_ncols_int
+      { \prop_put:Nee \l_@@_tbl_csum_prop {##1} { { 0 } { 1 } } }
+    \int_step_inline:nn \l_@@_tbl_nrows_int
+      {
+        \tl_set:Nn \l_@@_tbl_a_tl { { 0 } { 1 } }
+        \int_step_inline:nn \l_@@_tbl_ncols_int
+          {
+            \prop_get:NeN \l_@@_tbl_grid_prop { ##1 . ####1 }
+              \l_@@_tbl_cell_tl
+            \tl_set:Ne \l_@@_tbl_a_tl
+              { \tc_rat_add:VV \l_@@_tbl_a_tl \l_@@_tbl_cell_tl }
+            \prop_get:NeN \l_@@_tbl_csum_prop {####1} \l_@@_tbl_b_tl
+            \tl_set:Ne \l_@@_tbl_b_tl
+              { \tc_rat_add:VV \l_@@_tbl_b_tl \l_@@_tbl_cell_tl }
+            \prop_put:NeV \l_@@_tbl_csum_prop {####1} \l_@@_tbl_b_tl
+          }
+        \prop_put:NeV \l_@@_tbl_rsum_prop {##1} \l_@@_tbl_a_tl
+        \seq_put_right:Ne \l_@@_tbl_rsums_seq
+          { \@@_tbl_rat_str:V \l_@@_tbl_a_tl }
+        \tl_set:Ne \l_@@_tbl_sum_tl
+          { \tc_rat_add:VV \l_@@_tbl_sum_tl \l_@@_tbl_a_tl }
+      }
+    \int_step_inline:nn \l_@@_tbl_ncols_int
+      {
+        \prop_get:NeN \l_@@_tbl_csum_prop {##1} \l_@@_tbl_b_tl
+        \seq_put_right:Ne \l_@@_tbl_csums_seq
+          { \@@_tbl_rat_str:V \l_@@_tbl_b_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_check_indep:
+  {
+    \bool_set_true:N \l_@@_tbl_ind_bool
+    \int_step_inline:nn \l_@@_tbl_nrows_int
+      {
+        \prop_get:NeN \l_@@_tbl_rsum_prop {##1} \l_@@_tbl_a_tl
+        \int_step_inline:nn \l_@@_tbl_ncols_int
+          {
+            \bool_if:NT \l_@@_tbl_ind_bool
+              {
+                \prop_get:NeN \l_@@_tbl_grid_prop { ##1 . ####1 }
+                  \l_@@_tbl_cell_tl
+                \prop_get:NeN \l_@@_tbl_csum_prop {####1} \l_@@_tbl_b_tl
+                \tl_set:Ne \l_@@_tbl_lhs_tl
+                  { \tc_rat_mul:VV \l_@@_tbl_cell_tl \l_@@_tbl_sum_tl }
+                \tl_set:Ne \l_@@_tbl_rhs_tl
+                  { \tc_rat_mul:VV \l_@@_tbl_a_tl \l_@@_tbl_b_tl }
+                \str_if_eq:VVF \l_@@_tbl_lhs_tl \l_@@_tbl_rhs_tl
+                  { \bool_set_false:N \l_@@_tbl_ind_bool }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_build_branches:
+  {
+    \seq_clear:N \l_@@_tbl_bnames_seq
+    \seq_clear:N \l_@@_tbl_bprobs_seq
+    \str_if_eq:VnTF \l_@@_tbl_first_tl { row }
+      {
+        \@@_tbl_fill_names:nnN { rows } { R } \l_@@_tbl_nrows_int
+        \@@_tbl_fill_probs:NN \l_@@_tbl_rsum_prop \l_@@_tbl_nrows_int
+      }
+      {
+        \@@_tbl_fill_names:nnN { cols } { C } \l_@@_tbl_ncols_int
+        \@@_tbl_fill_probs:NN \l_@@_tbl_csum_prop \l_@@_tbl_ncols_int
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_fill_names:nnN #1#2#3
+  {
+    \tl_set:Ne \l_@@_tbl_raw_tl { \tc_object_item:n {#1} }
+    \tl_if_empty:NTF \l_@@_tbl_raw_tl
+      {
+        \int_step_inline:nn {#3}
+          { \seq_put_right:Ne \l_@@_tbl_bnames_seq { #2 ##1 } }
+      }
+      {
+        \seq_set_split:NnV \l_@@_tbl_names_seq { , } \l_@@_tbl_raw_tl
+        \seq_map_inline:Nn \l_@@_tbl_names_seq
+          {
+            \seq_put_right:Ne \l_@@_tbl_bnames_seq
+              { \tl_trim_spaces:n {##1} }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_tbl_fill_probs:NN #1#2
+  {
+    \int_step_inline:nn {#2}
+      {
+        \prop_get:NeN #1 {##1} \l_@@_tbl_a_tl
+        \tl_set:Ne \l_@@_tbl_b_tl
+          { \tc_rat_div:VV \l_@@_tbl_a_tl \l_@@_tbl_sum_tl }
+        \seq_put_right:Ne \l_@@_tbl_bprobs_seq
+          { \@@_tbl_rat_str:V \l_@@_tbl_b_tl }
+      }
   }
 \cs_new_protected:Npn \fastprob_table_solve:
   {
-    \tc_object_fail:nn { not-implemented } { ProbSolveTable }
+    \@@_tbl_read_first:
+    \tc_object_if_ok:T { \@@_tbl_load_grid: }
+    \tc_object_if_ok:T
+      {
+        \@@_tbl_compute_sums:
+        \@@_tbl_check_indep:
+        \@@_tbl_build_branches:
+        \tc_object_put:ne { nrows } { \int_use:N \l_@@_tbl_nrows_int }
+        \tc_object_put:ne { ncols } { \int_use:N \l_@@_tbl_ncols_int }
+        \tc_object_put:nV { total } \l_@@_tbl_sum_tl
+        \tc_object_put:ne { independent }
+          { \bool_if:NTF \l_@@_tbl_ind_bool { true } { false } }
+        \tc_object_put:ne { row-sums }
+          { \seq_use:Nn \l_@@_tbl_rsums_seq { ,~ } }
+        \tc_object_put:ne { col-sums }
+          { \seq_use:Nn \l_@@_tbl_csums_seq { ,~ } }
+        \tc_object_put:ne { branch-names }
+          { \seq_use:Nn \l_@@_tbl_bnames_seq { ,~ } }
+        \tc_object_put:ne { branch-probs }
+          { \seq_use:Nn \l_@@_tbl_bprobs_seq { ,~ } }
+      }
   }
 %</code>
 %    \end{macrocode}
