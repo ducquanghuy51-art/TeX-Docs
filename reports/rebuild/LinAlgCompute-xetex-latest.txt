@@ -1,5 +1,5 @@
 status: failure
-sha: 2d0d45a1892937cea5a1ce83eaa39c009bfe1515
+sha: aab636d0e756112b8bdaa274db89322dd5e0fe00
 job: LinAlgCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -28,13 +28,19 @@ Running checks on
           --> failed
 
   system-01 (13/14)
+          --> failed
+
   system-draw-01 (14/14)
+          --> failed
+
 
   Check failed with difference files
   - ./build/test/contract-atomic-01.xetex.diff
   - ./build/test/contract-keys-01.xetex.diff
   - ./build/test/contract-order-01.xetex.diff
   - ./build/test/region-draw-01.xetex.diff
+  - ./build/test/system-01.xetex.diff
+  - ./build/test/system-draw-01.xetex.diff
 
 
 HỎNG: 1 lỗi
