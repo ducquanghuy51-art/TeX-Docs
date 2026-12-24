@@ -4,11 +4,19 @@ from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, list_val, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
 
 OBJECT = "Matrix"
 COMMAND = "LPSolveMatrix"
 FIELDS = ["rows", "cols", "entries", "rank", "det", "trace"]
+
+
+def _matrix_val(mat):
+    """Dạng Val hiện tại của tccore cho list<list<rat>>: {{{p}{q}}...}."""
+    def cell(x):
+        frac = Fraction(x)
+        return f"{{{{{frac.numerator}}}{{{frac.denominator}}}}}"
+    return "".join("{" + "".join(cell(x) for x in row) + "}" for row in mat)
 
 
 def _parse_entries(entries):
@@ -190,7 +198,7 @@ def solve(entries=None, op=None, left=None, right=None, scalar=None, power=None)
     result = {
         "rows": str(rows),
         "cols": str(cols),
-        "entries": list_val([rat_val(x) for row in mat for x in row]),
+        "entries": _matrix_val(mat),
         "rank": str(rank),
     }
     if rows == cols:
@@ -241,7 +249,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "2",
-            "entries": "1, 2, 3, 4",
+            "entries": "{{{1}{1}}{{2}{1}}}{{{3}{1}}{{4}{1}}}",
             "rank": "2",
             "det": "-2",
             "trace": "5",
@@ -252,7 +260,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "3",
-            "entries": "1, 2, 3, 4, 5, 6",
+            "entries": "{{{1}{1}}{{2}{1}}{{3}{1}}}{{{4}{1}}{{5}{1}}{{6}{1}}}",
             "rank": "2",
         },
     ),
@@ -261,7 +269,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "2",
-            "entries": "6, 0, 4, 4",
+            "entries": "{{{6}{1}}{{0}{1}}}{{{4}{1}}{{4}{1}}}",
             "rank": "2",
             "det": "24",
             "trace": "10",
@@ -272,7 +280,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "2",
-            "entries": "-4, 4, 2, 4",
+            "entries": "{{{-4}{1}}{{4}{1}}}{{{2}{1}}{{4}{1}}}",
             "rank": "2",
             "det": "-24",
             "trace": "0",
@@ -283,7 +291,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "2",
-            "entries": "4, 4, 10, 8",
+            "entries": "{{{4}{1}}{{4}{1}}}{{{10}{1}}{{8}{1}}}",
             "rank": "2",
             "det": "-8",
             "trace": "12",
@@ -294,7 +302,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "2",
-            "entries": "3, -2, 9, 0",
+            "entries": "{{{3}{1}}{{-2}{1}}}{{{9}{1}}{{0}{1}}}",
             "rank": "2",
             "det": "18",
             "trace": "3",
@@ -305,7 +313,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "2",
-            "entries": "1, 3, 2, 4",
+            "entries": "{{{1}{1}}{{3}{1}}}{{{2}{1}}{{4}{1}}}",
             "rank": "2",
             "det": "-2",
             "trace": "5",
@@ -316,7 +324,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "2",
-            "entries": "5, 3, 3, 2",
+            "entries": "{{{5}{1}}{{3}{1}}}{{{3}{1}}{{2}{1}}}",
             "rank": "2",
             "det": "1",
             "trace": "7",
@@ -327,7 +335,7 @@ EXAMPLES = [
         {
             "rows": "2",
             "cols": "2",
-            "entries": "-2, 1, 3/2, -1/2",
+            "entries": "{{{-2}{1}}{{1}{1}}}{{{3}{2}}{{-1}{2}}}",
             "rank": "2",
             "det": "-1/2",
             "trace": "-5/2",

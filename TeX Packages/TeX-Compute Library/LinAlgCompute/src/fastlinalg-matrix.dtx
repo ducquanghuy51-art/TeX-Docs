@@ -181,13 +181,11 @@
         \tc_store_get:nnN {#1} { type } \l_@@_mat_tmp_tl
         \str_if_eq:VnTF \l_@@_mat_tmp_tl { Matrix }
           {
-            \tc_store_fields:nN {#1} \l_@@_mat_fields_seq
-            \seq_if_in:NnTF \l_@@_mat_fields_seq { entries }
-              {
-                \tc_store_get:nnN {#1} { entries } \l_@@_mat_tmp_tl
-                \@@_mat_unpack:VNNN \l_@@_mat_tmp_tl #2 #3 #4
-              }
+            \tl_set:Ne \l_@@_mat_tmp_tl
+              { \tc_store_item:nn {#1} { entries } }
+            \tl_if_empty:NTF \l_@@_mat_tmp_tl
               { \tc_object_fail:nn { not-solved } {#1} }
+              { \@@_mat_unpack:VNNN \l_@@_mat_tmp_tl #2 #3 #4 }
           }
           { \tc_object_fail:nn { wrong-type } {#1} }
       }

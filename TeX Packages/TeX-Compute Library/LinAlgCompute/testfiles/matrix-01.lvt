@@ -70,7 +70,7 @@
   \LPSolveMatrix{ id = e11, op = add, left = a }
   \LPSolveMatrix{ id = e12, op = smul, left = a }
   \LPSolveMatrix{ id = e13, op = power, left = a }
-  \LPSolveMatrix{ id = e14, op = transpose, left = missing_id }
+  \LPSolveMatrix{ id = e14, op = transpose, left = missingid }
   \LPDefineMatrix{ id = pend, op = transpose, left = a }
   \LPSolveMatrix{ id = e15, op = transpose, left = pend }
   \LPShow{ id = e4 }
