@@ -1,5 +1,5 @@
 status: failure
-sha: 925b06f9221ebe6eb996069012ca8c1e8cc161e7
+sha: c4b1e1f70b6bd9f4587df38568c5b932602bfef3
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,13 +10,5 @@ tầng nhanh: 0 lỗi, 1 gói
   core: oracle rat --self-test
   core: oracle value --self-test
   core: oracle.py
-[G6] core: tccore.log: Overfull \hbox (2.18771pt too wide) in paragraph at lines 281--281
-[G6] core: tccore.log: Overfull \hbox (6.9127pt too wide) in paragraph at lines 281--281
-[G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 331--331
-[G6] core: tccore.log: Overfull \hbox (6.9127pt too wide) in paragraph at lines 405--405
-[G6] core: tccore.log: Overfull \hbox (6.9127pt too wide) in paragraph at lines 405--405
-[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 638--638
-[G6] core: tccore.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 638--638
-[G6] core: tccore.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 638--638
-[G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 707--707
-HỎNG: 9 lỗi
+[G6] core: tccore.log: Overfull \hbox (2.18771pt too wide) in paragraph at lines 638--638
+HỎNG: 1 lỗi
