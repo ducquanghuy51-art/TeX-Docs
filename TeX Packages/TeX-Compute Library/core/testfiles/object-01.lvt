@@ -1,0 +1,172 @@
+% B10: object transactions (define, solve, draw), errors, O7 rollback, limits, debug mode.
+% messages raised here: unknown-id, wrong-type, not-solved, driver-missing, missing-key, unknown-field, limit-exceeded, no-solution
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { error } { info }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_new:N \l_test_tl
+\tl_new:N \l_test_a_tl
+\tl_new:N \l_test_b_tl
+\prop_new:N \l_test_wrong_prop
+\tc_setup_key:nnn { alpha } { int } { }
+\tc_setup_key:nnn { beta } { int } { }
+\tc_object_declare:nnn { Pair } { sum, product } { alpha, beta }
+\tc_command_prefix:n { Obj }
+\tc_command_new:nnn { ObjDefinePair }
+  { id!, alpha, beta, locale, on-error }
+  {
+    \tc_object_begin:nnnn { Pair } { define } { ObjDefinePair } { alpha, beta }
+    \tc_object_require:n { alpha, beta }
+    \tc_object_if_ok:T
+      {
+        \tc_key_get:nN { alpha } \l_test_a_tl
+        \tc_key_get:nN { beta } \l_test_b_tl
+        \tc_object_put:nV { alpha } \l_test_a_tl
+        \tc_object_put:nV { beta } \l_test_b_tl
+        \iow_log:e { def:\tc_object_id:/\tc_object_type: }
+      }
+    \tc_object_commit:
+  }
+\tc_command_new:nnn { ObjSolvePair }
+  { id!, alpha, beta, limit, locale, on-error }
+  {
+    \tc_object_begin:nnnn { Pair } { solve } { ObjSolvePair } { alpha, beta }
+    \tc_object_if_input:T
+      {
+        \tc_object_require:n { alpha, beta }
+        \tc_object_if_ok:T
+          {
+            \tc_key_get:nN { alpha } \l_test_a_tl
+            \tc_key_get:nN { beta } \l_test_b_tl
+            \tc_object_put:nV { alpha } \l_test_a_tl
+            \tc_object_put:nV { beta } \l_test_b_tl
+          }
+      }
+    \tc_object_limit:nn { alpha } { 10 }
+    \tc_object_if_ok:T
+      {
+        \tc_object_get:nN { alpha } \l_test_a_tl
+        \tc_object_get:nN { beta } \l_test_b_tl
+        \tc_object_put:ne { sum } { \int_eval:n { \l_test_a_tl + \l_test_b_tl } }
+        \tc_object_put:ne { product } { \int_eval:n { \l_test_a_tl * \l_test_b_tl } }
+        \iow_log:e { item-sum=\tc_object_item:n { sum } ; item-miss=[\tc_object_item:n { ghost }] }
+      }
+    \tc_object_commit:
+  }
+\tc_command_new:nnn { ObjDrawPair }
+  { id!, locale, on-error }
+  {
+    \tc_object_begin:nnnn { Pair } { draw } { ObjDrawPair } { }
+    \tc_object_if_ok:T
+      {
+        \tc_object_get:nN { alpha } \l_test_a_tl
+        \iow_log:e { draw-alpha=\l_test_a_tl }
+      }
+    \tc_object_commit:
+  }
+\tc_command_new:nnn { ObjFailPair }
+  { id!, alpha, beta, locale, on-error }
+  {
+    \tc_object_begin:nnnn { Pair } { define } { ObjFailPair } { alpha, beta }
+    \tc_object_put:nn { alpha } { 999 }
+    \tc_object_fail:nn { no-solution } { test-fail }
+    \tc_object_commit:
+  }
+\tc_command_new:nnn { ObjDebugPut }
+  { id!, locale, on-error }
+  {
+    \tc_object_debug:n { on }
+    \tc_object_begin:nnnn { Pair } { define } { ObjDebugPut } { alpha, beta }
+    \tc_object_put:nn { alpha } { 1 }
+    \tc_object_put:nn { ghost } { 2 }
+    \tc_object_commit:
+    \tc_object_debug:n { off }
+  }
+\tc_command_new:nnn { ObjNested }
+  { id!, locale, on-error }
+  {
+    \tc_object_begin:nnnn { Pair } { define } { ObjNested } { }
+    \tc_object_begin:nnnn { Pair } { define } { ObjNested } { }
+    \tc_object_commit:
+  }
+\tc_command_new:nnn { ObjWriteInDraw }
+  { id!, locale, on-error }
+  {
+    \bool_gset_true:N \g__tccore_draw_bool
+    \tc_object_begin:nnnn { Pair } { draw } { ObjWriteInDraw } { }
+    \tc_object_if_ok:T { \tc_object_put:nn { alpha } { 5 } }
+    \tc_object_commit:
+    \bool_gset_false:N \g__tccore_draw_bool
+  }
+\cs_new_protected:Npn \TestShowState #1
+  {
+    \iow_log:e { #1: type=\tc_store_item:nn {#1} { type } ~ state=\tc_store_item:nn {#1} { state } ~ a=\tc_store_item:nn {#1} { alpha } ~ sum=\tc_store_item:nn {#1} { sum } }
+  }
+\cs_new_protected:Npn \TestPutWrongType
+  {
+    \prop_clear:N \l_test_wrong_prop
+    \prop_put:Nnn \l_test_wrong_prop { type } { Other }
+    \prop_put:Nnn \l_test_wrong_prop { state } { solved }
+    \tc_store_set:nN { other } \l_test_wrong_prop
+  }
+\cs_new_protected:Npn \TestDrawOn
+  { \bool_gset_true:N \g__tccore_draw_bool }
+\cs_new_protected:Npn \TestDrawOff
+  { \bool_gset_false:N \g__tccore_draw_bool }
+\cs_new_protected:Npn \TestMissingField
+  {
+    \tc_object_begin:nnnn { Pair } { solve } { ObjSolvePair } { }
+    \tc_object_get:nN { missing } \l_test_tl
+    \tc_object_commit:
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ObjSetup{locale=en, on-error=warning}
+\TEST{define-and-solve-without-input}{
+  \ObjDefinePair{id=p1, alpha=3, beta=4}
+  \TestShowState{p1}
+  \ObjSolvePair{id=p1}
+  \TestShowState{p1}
+}
+\TEST{solve-with-input}{
+  \ObjSolvePair{id=p2, alpha=2, beta=5}
+  \TestShowState{p2}
+}
+\TEST{draw-mode-and-driver-missing}{
+  \ObjDrawPair{id=p1}
+  \ObjDefinePair{id=p3, alpha=1, beta=2}
+  \TestDrawOn
+  \ObjDrawPair{id=p3}
+  \ObjDrawPair{id=p1}
+  \TestDrawOff
+}
+\TEST{errors-and-rollback-o7}{
+  \ObjSolvePair{id=nope}
+  \TestPutWrongType
+  \ObjSolvePair{id=other}
+  \ObjDefinePair{id=miss, alpha=1}
+  \ObjFailPair{id=p1, alpha=99, beta=99}
+  \TestShowState{p1}
+}
+\TEST{limit-and-override}{
+  \ObjSolvePair{id=lim1, alpha=15, beta=1}
+  \TestShowState{lim1}
+  \ObjSolvePair{id=lim2, alpha=15, beta=1, limit=20}
+  \TestShowState{lim2}
+}
+\TEST{debug-nested-readonly-missingfield}{
+  \ObjDebugPut{id=dbg}
+  \ObjNested{id=nst}
+  \ObjWriteInDraw{id=p1}
+  \TestShowState{p1}
+  \ObjSolvePair{id=p1}
+  \TestMissingField
+}
+\END

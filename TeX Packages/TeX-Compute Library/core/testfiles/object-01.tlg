@@ -1,0 +1,51 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: define-and-solve-without-input
+============================================================
+def:p1/Pair
+p1:type=Pair state=defined a=3 sum=
+item-sum=7;item-miss=[]
+p1:type=Pair state=solved a=3 sum=7
+============================================================
+============================================================
+TEST 2: solve-with-input
+============================================================
+item-sum=7;item-miss=[]
+p2:type=Pair state=solved a=2 sum=7
+============================================================
+============================================================
+TEST 3: draw-mode-and-driver-missing
+============================================================
+Package tccore Info: Command 'ObjDrawPair' requires package option [draw].
+def:p3/Pair
+Package tccore Info: Object 'p3' is not solved yet. Run Solve first.
+draw-alpha=3
+============================================================
+============================================================
+TEST 4: errors-and-rollback-o7
+============================================================
+Package tccore Info: There is no object 'nope'. Create it before reading it.
+Package tccore Info: Object 'other' has type 'Other', expected 'Pair'.
+Package tccore Info: The key 'beta' is required.
+Package tccore Info: No solution: test-fail.
+p1:type=Pair state=solved a=3 sum=7
+============================================================
+============================================================
+TEST 5: limit-and-override
+============================================================
+Package tccore Info: 'alpha' is too large for an exact calculation.
+lim1:type= state= a= sum=
+item-sum=16;item-miss=[]
+lim2:type=Pair state=solved a=15 sum=16
+============================================================
+============================================================
+TEST 6: debug-nested-readonly-missingfield
+============================================================
+Package tccore Info: Field 'ghost' is not declared for object type 'Pair'.
+Package tccore Info: Object transaction opened while another is already open.
+Package tccore Info: Cannot write field 'alpha' during a read-only draw transaction.
+p1:type=Pair state=solved a=3 sum=7
+item-sum=7;item-miss=[]
+Package tccore Info: Object 'p1' has no field 'missing'.
+============================================================
