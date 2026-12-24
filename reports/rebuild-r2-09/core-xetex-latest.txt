@@ -1,13 +1,7 @@
-status: failure
-sha: ccf912cef6deaaa8974ea83d70834647a323740e
+status: success
+sha: 13fc50f246c7f00918204f56e35b65b09ac17cae
 job: core-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[check] core: `l3build check -e xetex` trả mã 1
-Running checks on
-  bigint-01 (1/11)
-  command-01 (2/11)
-Error: failed to find any reference or expectation file for command-01!
-
-HỎNG: 1 lỗi
+ĐẠT
