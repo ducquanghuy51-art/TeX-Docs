@@ -46,6 +46,7 @@
 \seq_new:N \l_@@_reg_terms_seq  \seq_new:N \l_@@_reg_parts_seq
 \seq_new:N \l_@@_reg_match_seq  \seq_new:N \l_@@_reg_vfmt_seq
 \seq_new:N \l_@@_reg_nfmt_seq   \seq_new:N \l_@@_reg_ifmt_seq
+\seq_new:N \l_@@_reg_sides_seq
 \tl_new:N \l_@@_reg_ineq_tl     \tl_new:N \l_@@_reg_vars_tl
 \tl_new:N \l_@@_reg_pts_tl      \tl_new:N \l_@@_reg_vone_tl
 \tl_new:N \l_@@_reg_vtwo_tl     \tl_new:N \l_@@_reg_a_tl
@@ -160,10 +161,10 @@
     \tl_set_eq:NN \l_@@_reg_c_tl \c_@@_reg_zero_tl
     \regex_extract_once:nVNTF
       { \A ([^<>=]+) (<=|>=|<|>) ([^<>=]+) \Z }
-      \l_@@_reg_txt_str \l_@@_reg_match_seq
+      \l_@@_reg_txt_str \l_@@_reg_sides_seq
       { \@@_reg_parse_sides: } { \bool_set_false:N \l_@@_reg_ok_bool } }
 \cs_new_protected:Npn \@@_reg_parse_sides:
-  { \tl_set:Ne \l_@@_reg_rel_tl { \seq_item:Nn \l_@@_reg_match_seq { 3 } }
+  { \tl_set:Ne \l_@@_reg_rel_tl { \seq_item:Nn \l_@@_reg_sides_seq { 3 } }
     \int_set:Nn \l_@@_reg_side_int { 1 }
     \int_zero:N \l_@@_reg_strict_int
     \regex_replace_once:nnNT { > } { < } \l_@@_reg_rel_tl
@@ -171,10 +172,10 @@
     \str_if_eq:VnT \l_@@_reg_rel_tl { < }
       { \int_set:Nn \l_@@_reg_strict_int { 1 } }
     \exp_args:Ne \@@_reg_parse_side:n
-      { \seq_item:Nn \l_@@_reg_match_seq { 2 } }
+      { \seq_item:Nn \l_@@_reg_sides_seq { 2 } }
     \int_set:Nn \l_@@_reg_side_int { - \l_@@_reg_side_int }
     \exp_args:Ne \@@_reg_parse_side:n
-      { \seq_item:Nn \l_@@_reg_match_seq { 4 } }
+      { \seq_item:Nn \l_@@_reg_sides_seq { 4 } }
     \bool_if:NT \l_@@_reg_ok_bool
       { \seq_put_right:Ne \l_@@_reg_hp_seq
           { { \l_@@_reg_a_tl } { \l_@@_reg_b_tl }

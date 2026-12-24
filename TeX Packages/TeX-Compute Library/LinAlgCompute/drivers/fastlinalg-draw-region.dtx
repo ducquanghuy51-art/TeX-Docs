@@ -95,12 +95,22 @@
   }
 \cs_new_protected:Npn \@@_rdraw_line:nnnn #1#2#3#4
   {
-    \tc_draw_line:ne
-      { \int_compare:nNnTF {#4} = 1 { curve.strict } { curve } }
+    \int_compare:nNnTF {#4} = 1
       {
-        \@@_rdraw_fp:n {#1} ,
-        \@@_rdraw_fp:n {#2} ,
-        \fp_eval:n { - ( \@@_rdraw_fp:n {#3} ) }
+        \tc_draw_line:ne { line }
+          {
+            \@@_rdraw_fp:n {#1} ,
+            \@@_rdraw_fp:n {#2} ,
+            \fp_eval:n { - ( \@@_rdraw_fp:n {#3} ) }
+          }
+      }
+      {
+        \tc_draw_line:ne { curve }
+          {
+            \@@_rdraw_fp:n {#1} ,
+            \@@_rdraw_fp:n {#2} ,
+            \fp_eval:n { - ( \@@_rdraw_fp:n {#3} ) }
+          }
       }
   }
 \cs_new_protected:Npn \@@_rdraw_poly:
