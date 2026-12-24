@@ -1,0 +1,21 @@
+status: success
+sha: 309ef859a4c497272ceee64c223dd9ded3332fd4
+job: LinAlgCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build doc
+  LinAlgCompute: l3build ctan
+  LinAlgCompute: cài sạch
+  LinAlgCompute: bỏ qua stub oracle matrix --self-test
+  LinAlgCompute: bỏ qua stub oracle objective --self-test
+  LinAlgCompute: bỏ qua stub oracle reaction --self-test
+  LinAlgCompute: bỏ qua stub oracle region --self-test
+  LinAlgCompute: bỏ qua stub oracle system --self-test
+  LinAlgCompute: oracle.py
+  LinAlgCompute: bỏ qua stub oracle matrix
+  LinAlgCompute: bỏ qua stub oracle objective
+  LinAlgCompute: bỏ qua stub oracle reaction
+  LinAlgCompute: bỏ qua stub oracle region
+  LinAlgCompute: bỏ qua stub oracle system
+  LinAlgCompute: bỏ qua images.py (stub)
+ĐẠT

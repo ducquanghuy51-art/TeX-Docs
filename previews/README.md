@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild-p-prob-b` (job `core-rest-latest`, sha `309ef85`).
+Cập nhật từ nhánh `rebuild-p-prob-b` (job `LinAlgCompute-rest-latest`, sha `309ef85`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -8,6 +8,8 @@ Cập nhật từ nhánh `rebuild-p-prob-b` (job `core-rest-latest`, sha `309ef8
 - [rebuild-p-linalg-b/SampleCompute/fastsample.pdf](rebuild-p-linalg-b/SampleCompute/fastsample.pdf)
 - [rebuild-p-linalg-b/core/tccore-user.pdf](rebuild-p-linalg-b/core/tccore-user.pdf)
 - [rebuild-p-linalg-b/core/tccore.pdf](rebuild-p-linalg-b/core/tccore.pdf)
+- [rebuild-p-prob-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-prob-b/LinAlgCompute/fastlinalg-user.pdf)
+- [rebuild-p-prob-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-prob-b/LinAlgCompute/fastlinalg.pdf)
 - [rebuild-p-prob-b/ProbCompute/fastprob-user.pdf](rebuild-p-prob-b/ProbCompute/fastprob-user.pdf)
 - [rebuild-p-prob-b/ProbCompute/fastprob.pdf](rebuild-p-prob-b/ProbCompute/fastprob.pdf)
 - [rebuild-p-prob-b/SampleCompute/fastsample-user.pdf](rebuild-p-prob-b/SampleCompute/fastsample-user.pdf)
