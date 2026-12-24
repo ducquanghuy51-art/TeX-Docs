@@ -1,5 +1,5 @@
 status: success
-sha: 72cd38c44df441b67aaeecb5fa77f514b1ebb406
+sha: 5c3a5a06c3c42fe1d9481fc9e627e779cc4dad94
 job: bless
 
 Installing dependency: ../core
@@ -31,32 +31,6 @@ TEST 1: classical-define-then-solve
 ============================================================
 TEST 2: classical-inline-and-expr
 ============================================================
-! Undefined control sequence.
-<argument> \str_if_eq:enT 
-                          {\__fastprob_cl_first:N \l__fastprob_cl_v_tl }{0}{...
-l.39 }
-      
-
-! Package tccore Error: Division by zero.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.39 }
-      
-! Undefined control sequence.
-<argument> \str_if_eq:enT 
-                          {\__fastprob_cl_first:N \l__fastprob_cl_v_tl }{0}{...
-l.39 }
-      
-
-! Package tccore Error: Division by zero.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.39 }
-      
 ============================================================
 
 ============================================================
@@ -67,28 +41,12 @@ TEST 3: classical-edges
 ============================================================
 TEST 4: classical-errors
 ============================================================
-! Undefined control sequence.
-<argument> \str_if_eq:enT 
-                          {\__fastprob_cl_first:N \l__fastprob_cl_v_tl }{0}{...
-l.66 }
-      
-! Undefined control sequence.
-<argument> \str_if_eq:enT 
-                          {\__fastprob_cl_first:N \l__fastprob_cl_v_tl }{0}{...
-l.66 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Division by zero.
-l.66 }
-      
 ============================================================
 
 
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on classical-01.log.
 Creating and copying classical-draw-01.tlg
