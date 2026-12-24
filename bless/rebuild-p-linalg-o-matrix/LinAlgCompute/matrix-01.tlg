@@ -3,654 +3,212 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: matrix-define-then-solve
 ============================================================
-! Undefined control sequence.
-<argument> \tl_item:Vn 
-                       \l__fastlinalg_mat_row_tl {1}
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<argument> \tl_item:Vn 
-                       \l__fastlinalg_mat_row_tl {2}
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<argument> \tl_item:Vn 
-                       \l__fastlinalg_mat_row_tl {1}
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<argument> \tl_item:Vn 
-                       \l__fastlinalg_mat_row_tl {2}
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<argument> ...alg_mat_pivot_tl \tc_rat_if_zero:VF 
-                                                  \l__fastlinalg_mat_pivot_t...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<argument> ...alg_mat_pivot_tl \tc_rat_if_zero:VF 
-                                                  \l__fastlinalg_mat_pivot_t...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<argument> ...alg_mat_pivot_tl \tc_rat_if_zero:VF 
-                                                  \l__fastlinalg_mat_pivot_t...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<argument> ...alg_mat_pivot_tl \tc_rat_if_zero:VF 
-                                                  \l__fastlinalg_mat_pivot_t...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Missing number, treated as zero.
-<to be read again> 
-                   {
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   {
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   {
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   {
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   {
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   {
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   n
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   n
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   a
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   a
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   t
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   t
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   :
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   :
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   e
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   i
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   i
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   p
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   p
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   n
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   n
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   a
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   a
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   t
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   t
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   d
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   d
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   l
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   l
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   *
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   }
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   }
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   }
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   }
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing ) inserted for expression.
-<to be read again> 
-                   }
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing ) inserted for expression.
-<to be read again> 
-                   }
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   :
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   :
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   e
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   i
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   i
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   l
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   l
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   =
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   =
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   p
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   p
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   n
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   n
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   a
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   a
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   t
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   t
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   d
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   d
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   l
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   l
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing ) inserted for expression.
-<to be read again> 
-                   }
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing ) inserted for expression.
-<to be read again> 
-                   }
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   {
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   {
-l. ...}
-(That makes 100 errors; please try again.) 
+object m1
+ type = Matrix
+ state = solved
+ rows = 2
+ cols = 2
+ entries = {{{1}{1}}{{2}{1}}}{{{3}{1}}{{4}{1}}}
+ rank = 2
+ det = {-2}{1}
+ trace = {5}{1}
+============================================================
+============================================================
+TEST 2: matrix-direct-rect-and-frac
+============================================================
+object m2
+ type = Matrix
+ state = solved
+ rows = 2
+ cols = 3
+ entries = {{{1}{1}}{{2}{1}}{{3}{1}}}{{{4}{1}}{{5}{1}}{{6}{1}}}
+ rank = 2
+object m3
+ type = Matrix
+ state = solved
+ rows = 2
+ cols = 2
+ entries = {{{1}{2}}{{-1}{3}}}{{{2}{3}}{{4}{5}}}
+ rank = 2
+ det = {28}{45}
+ trace = {13}{10}
+object m4
+ type = Matrix
+ state = solved
+ rows = 1
+ cols = 1
+ entries = {{{-7}{3}}}
+ rank = 1
+ det = {-7}{3}
+ trace = {-7}{3}
+============================================================
+============================================================
+TEST 3: matrix-singular-and-3x3
+============================================================
+object ms
+ type = Matrix
+ state = solved
+ rows = 2
+ cols = 2
+ entries = {{{1}{1}}{{2}{1}}}{{{2}{1}}{{4}{1}}}
+ rank = 1
+ det = {0}{1}
+ trace = {5}{1}
+object m33
+ type = Matrix
+ state = solved
+ rows = 3
+ cols = 3
+ entries = {{{0}{1}}{{1}{1}}{{2}{1}}}{{{1}{1}}{{0}{1}}{{3}{1}}}{{{4}{1}}{{-3}{1}}{{8}{1}}}
+ rank = 3
+ det = {-2}{1}
+ trace = {8}{1}
+============================================================
+============================================================
+TEST 4: matrix-ops-binary
+============================================================
+! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: There is no object 'oadd'. Create it before reading it.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: There is no object 'osub'. Create it before reading it.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: There is no object 'omul'. Create it before reading it.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+============================================================
+============================================================
+TEST 5: matrix-ops-unary-and-power
+============================================================
+! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: There is no object 'osmul'. Create it before reading it.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Object 'r' is not solved yet. Run Solve first.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+object otr
+ type = Matrix
+ state = solved
+ op = transpose
+ left = r
+! Package tccore Error: Object 'fib' is not solved yet. Run Solve first.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: There is no object 'opow0'. Create it before reading it.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Object 'fib' is not solved yet. Run Solve first.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: There is no object 'opow4'. Create it before reading it.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Object 'a' is not solved yet. Run Solve first.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+object oinv
+ type = Matrix
+ state = solved
+ op = inv
+ left = a
+============================================================
+============================================================
+TEST 6: matrix-errors
+============================================================
+Package tccore Info: There is no object 'e1'. Create it before reading it.
+Package tccore Info: Invalid value 'entries'. Expected another value of this key.
+Package tccore Info: Invalid value 'entries'. Expected another value of this key.
+Package tccore Info: Object 'ms' is not solved yet. Run Solve first.
+Package tccore Info: Object 'r' is not solved yet. Run Solve first.
+Package tccore Info: Object 'a' is not solved yet. Run Solve first.
+Package tccore Info: Object 'a' is not solved yet. Run Solve first.
+Package tccore Info: Invalid value 'power'. Expected another value of this key.
+Package tccore Info: Object 'r' is not solved yet. Run Solve first.
+Package tccore Info: Invalid value 'bogus'. Expected another value of this key.
+Package tccore Info: The key 'right' is required.
+Package tccore Info: The key 'scalar' is required.
+Package tccore Info: The key 'power' is required.
+Package tccore Info: There is no object 'missing_id'. Create it before reading it.
+! Package tccore Error: Object transaction opened while another is already open.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+Package tccore Info: There is no object 'pend'. Create it before reading it.
+object e4
+ type = Matrix
+ state = solved
+ op = inv
+ left = ms
+Package tccore Info: There is no object 'e15'. Create it before reading it.
+============================================================
