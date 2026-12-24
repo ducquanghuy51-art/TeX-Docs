@@ -1,0 +1,13 @@
+status: failure
+sha: 309ef859a4c497272ceee64c223dd9ded3332fd4
+job: ProbCompute-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  ProbCompute: l3build check
+[check] ProbCompute: `l3build check -e xetex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  classical-01 (1/24)
+Error: failed to find any reference or expectation file for classical-01!
+
+HỎNG: 1 lỗi
