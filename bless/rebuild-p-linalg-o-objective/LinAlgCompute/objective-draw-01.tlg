@@ -1,0 +1,9 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: objective-draw-bounded
+============================================================
+Package tccore Info: Object 'd1' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: There is no object 'd1'. Create it before reading it.
+============================================================

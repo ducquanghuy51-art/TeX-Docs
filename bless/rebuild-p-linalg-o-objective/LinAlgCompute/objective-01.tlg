@@ -1,0 +1,157 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: objective-bounded
+============================================================
+Package tccore Info: Object 'o1' has no field 'region'.
+Package tccore Info: There is no value ''.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.coeffs=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.max-status=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.max-value=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.max-point=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.max-unique=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.min-status=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.min-value=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.min-point=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.min-unique=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+o1.vertex-values=
+============================================================
+============================================================
+TEST 2: objective-multiple
+============================================================
+Package tccore Info: Object 'o2' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: There is no object 'o2'. Create it before reading it.
+============================================================
+============================================================
+TEST 3: objective-constant
+============================================================
+Package tccore Info: Object 'o3' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: There is no object 'o3'. Create it before reading it.
+============================================================
+============================================================
+TEST 4: objective-infeasible
+============================================================
+Package tccore Info: Object 'o4' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: There is no object 'o4'. Create it before reading it.
+============================================================
+============================================================
+TEST 5: objective-unbounded
+============================================================
+Package tccore Info: Object 'o5' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: There is no object 'o5'. Create it before reading it.
+============================================================
+============================================================
+TEST 6: objective-strict
+============================================================
+Package tccore Info: Object 'o6' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: There is no object 'o6'. Create it before reading it.
+============================================================
+============================================================
+TEST 7: objective-integer
+============================================================
+Package tccore Info: Object 'o7' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: There is no object 'o7'. Create it before reading it.
+============================================================
+============================================================
+TEST 8: objective-vars
+============================================================
+Package tccore Info: Object 'o8' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: There is no object 'o8'. Create it before reading it.
+============================================================
+============================================================
+TEST 9: objective-errors
+============================================================
+Package tccore Info: Object 'e1' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: Object 'e2' has no field 'region'.
+Package tccore Info: There is no value ''.
+Package tccore Info: Object 'e3' has no field 'region'.
+Package tccore Info: There is no value ''.
+============================================================
