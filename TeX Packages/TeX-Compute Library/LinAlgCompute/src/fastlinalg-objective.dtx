@@ -195,17 +195,17 @@
     \exp_args:NV \@@_obj_parse_side:n \l_@@_obj_lhs_tl
     \bool_if:NT \l_@@_obj_ok_bool
       {
-        \tl_set_eq:NN \l_@@_obj_tmp_tl \l_@@_obj_pa_tl
-        \tl_set_eq:NN \l_@@_obj_tmpb_tl \l_@@_obj_pb_tl
+        \tl_set_eq:NN \l_@@_obj_lhs_tl \l_@@_obj_pa_tl
+        \tl_set_eq:NN \l_@@_obj_du_tl \l_@@_obj_pb_tl
         \tl_set_eq:NN \l_@@_obj_cell_tl \l_@@_obj_pc_tl
         \exp_args:NV \@@_obj_parse_side:n \l_@@_obj_rhs_tl
       }
     \bool_if:NT \l_@@_obj_ok_bool
       {
         \tl_set:Ne \l_@@_obj_pa_tl
-          { \@@_obj_sub:nn { \l_@@_obj_tmp_tl } { \l_@@_obj_pa_tl } }
+          { \@@_obj_sub:nn { \l_@@_obj_lhs_tl } { \l_@@_obj_pa_tl } }
         \tl_set:Ne \l_@@_obj_pb_tl
-          { \@@_obj_sub:nn { \l_@@_obj_tmpb_tl } { \l_@@_obj_pb_tl } }
+          { \@@_obj_sub:nn { \l_@@_obj_du_tl } { \l_@@_obj_pb_tl } }
         \tl_set:Ne \l_@@_obj_pc_tl
           { \@@_obj_sub:nn { \l_@@_obj_pc_tl } { \l_@@_obj_cell_tl } }
         \str_case:Vn \l_@@_obj_op_tl
