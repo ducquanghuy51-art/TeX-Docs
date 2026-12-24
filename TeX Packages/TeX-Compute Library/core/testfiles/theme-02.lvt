@@ -1,0 +1,121 @@
+% B13: Four-layer theme inheritance by name (tokens, roles, bw, styles).
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_set:Nn \l_tc_msg_on_error_tl { warning }
+\tl_new:N \l_test_tl
+\cs_new_protected:Npn \Role #1
+  {
+    \tc_theme_role:nN {#1} \l_test_tl
+    \iow_log:e { #1 :~ \exp_not:V \l_test_tl }
+  }
+\cs_new_protected:Npn \Token #1
+  { \iow_log:e { #1 = \tc_theme_token:n {#1} } }
+\ExplSyntaxOff
+\TCDefineTheme{
+  name=default,
+  tokens={
+    color.canvas={HTML}{FFFFFF},
+    color.ink={HTML}{000000},
+    color.primary={HTML}{112233},
+    color.secondary={HTML}{445566},
+    line.thin=0.3pt,
+    line.normal=0.6pt,
+    line.thick=1.0pt,
+    mark.size=1pt
+  },
+  roles={
+    line={L1-line},
+    edge={L1-edge},
+    tree.edge={L1-tree-edge},
+    bw:line={BW1-line}
+  }
+}
+\TCDefineTheme{
+  name=layer-two,
+  parent=default,
+  tokens={
+    color.primary={HTML}{223344},
+    line.normal=0.8pt,
+    line.thick=1.2pt
+  },
+  roles={
+    line={L2-line},
+    tree.edge={L2-tree-edge}
+  }
+}
+\TCDefineTheme{
+  name=layer-three,
+  parent=layer-two,
+  tokens={
+    line.thick=1.5pt,
+    mark.size=2pt
+  },
+  roles={
+    edge={L3-edge},
+    bw:edge={BW3-edge}
+  }
+}
+\TCDefineTheme{
+  name=layer-four,
+  parent=layer-three,
+  tokens={
+    color.secondary={HTML}{778899}
+  },
+  roles={
+    prob.tree.edge={L4-prob-tree-edge},
+    bw:prob.tree.edge={BW4-prob-tree-edge}
+  }
+}
+\begin{document}
+\START
+\TEST{four-layer-tokens}{
+  \begingroup
+    \TCTheme{name=layer-four}
+    \Token{color.canvas}
+    \Token{color.primary}
+    \Token{line.normal}
+    \Token{line.thick}
+    \Token{mark.size}
+    \Token{color.secondary}
+    \Token{line.thin}
+  \endgroup
+}
+\TEST{four-layer-roles}{
+  \begingroup
+    \TCTheme{name=layer-four}
+    \Role{line}
+    \Role{edge}
+    \Role{tree.edge}
+    \Role{prob.tree.edge}
+  \endgroup
+}
+\TEST{four-layer-roles-with-style-and-bw}{
+  \begingroup
+    \TCTheme{name=layer-four, mode=bw}
+    \TCStyle{role=line, style={U-line}}
+    \TCStyle{role=prob.tree.edge, style={U-prob}}
+    \Role{prob.tree.edge}
+  \endgroup
+}
+\TEST{cache-invalidation-on-parent-redefine}{
+  \begingroup
+    \TCTheme{name=layer-four}
+    \Role{line}
+    \TCDefineTheme{
+      name=layer-two,
+      parent=default,
+      tokens={color.primary={HTML}{223344}, line.normal=0.8pt, line.thick=1.2pt},
+      roles={line={L2-line-v2}, tree.edge={L2-tree-edge}}
+    }
+    \Role{line}
+    \Token{line.thick}
+  \endgroup
+}
+\END
