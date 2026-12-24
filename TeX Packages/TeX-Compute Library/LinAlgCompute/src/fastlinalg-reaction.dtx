@@ -153,29 +153,31 @@
   }
 \cs_new_protected:Npn \@@_rxn_formula:n #1
   {
-    \bool_lazy_or:nnTF
-      { \tl_if_empty_p:n {#1} }
-      { \regex_match_p:nn { \(\) } {#1} }
+    \tl_if_empty:nTF {#1}
       { \@@_rxn_bad: }
       {
-        \regex_extract_all:nnN
-          { [A-Z][a-z]? | \d{1,4} | [()] }
-          {#1} \l_@@_rxn_tok_seq
-        \str_if_eq:eeTF
-          { \seq_use:Nn \l_@@_rxn_tok_seq { } } {#1}
+        \regex_match:nnTF { \(\) } {#1}
+          { \@@_rxn_bad: }
           {
-            \int_set:Nn \l_@@_rxn_factor_int { 1 }
-            \int_zero:N \l_@@_rxn_count_int
-            \seq_clear:N \l_@@_rxn_stack_seq
-            \seq_reverse:N \l_@@_rxn_tok_seq
-            \seq_map_function:NN \l_@@_rxn_tok_seq
-              \@@_rxn_token:n
-            \bool_lazy_and:nnF
-              { \int_compare_p:nNn \l_@@_rxn_count_int = 0 }
-              { \seq_if_empty_p:N \l_@@_rxn_stack_seq }
+            \regex_extract_all:nnN
+              { [A-Z][a-z]? | \d{1,4} | [()] }
+              {#1} \l_@@_rxn_tok_seq
+            \str_if_eq:eeTF
+              { \seq_use:Nn \l_@@_rxn_tok_seq { } } {#1}
+              {
+                \int_set:Nn \l_@@_rxn_factor_int { 1 }
+                \int_zero:N \l_@@_rxn_count_int
+                \seq_clear:N \l_@@_rxn_stack_seq
+                \seq_reverse:N \l_@@_rxn_tok_seq
+                \seq_map_function:NN \l_@@_rxn_tok_seq
+                  \@@_rxn_token:n
+                \bool_lazy_and:nnF
+                  { \int_compare_p:nNn \l_@@_rxn_count_int = 0 }
+                  { \seq_if_empty_p:N \l_@@_rxn_stack_seq }
+                  { \@@_rxn_bad: }
+              }
               { \@@_rxn_bad: }
           }
-          { \@@_rxn_bad: }
       }
   }
 \cs_new_protected:Npn \@@_rxn_side:nNN #1#2#3
