@@ -1,4 +1,33 @@
 status: success
-sha: 2a07c60f04a36dd46a38904cc4d25a446f89a4ae
+sha: df29daf82f5772365e835735902364a1a92b48c9
 job: perf
 
+{
+  "date": "2026-12-24T10:47:43",
+  "commit": "2a07c60f04a36dd46a38904cc4d25a446f89a4ae",
+  "tex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+  "machine": {
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "cpu": "",
+    "cores": 4
+  },
+  "runs": 5,
+  "reference_s": 0.496,
+  "jobs": {
+    "core/load-draw": {
+      "seconds": 0.014,
+      "ratio": 0.028,
+      "source": "80f428f49345"
+    },
+    "core/load": {
+      "seconds": 0.013,
+      "ratio": 0.026,
+      "source": "d741bf7249dc"
+    }
+  }
+}
+  core/load-draw: 0.014 s, tỉ số 0.028, mốc 0.028
+  core/load: 0.013 s, tỉ số 0.026, mốc 0.026
+tự kiểm: 0 bài, mốc hạ một nửa
+tự kiểm: bỏ qua (chưa có bài đo nào > 0,2 s)
+hiệu năng đạt
