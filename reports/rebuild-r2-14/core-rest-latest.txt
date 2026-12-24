@@ -1,5 +1,5 @@
 status: failure
-sha: c26478fad2f1ac72ba0e35d731a71181c764bd3e
+sha: 9cf34c6b532478fd39bb694a7b8c1956c7ff2ac1
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -15,10 +15,10 @@ tầng nhanh: 0 lỗi, 1 gói
 [G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 331--331
 [G6] core: tccore.log: Overfull \hbox (6.9127pt too wide) in paragraph at lines 405--405
 [G6] core: tccore.log: Overfull \hbox (6.9127pt too wide) in paragraph at lines 405--405
-[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 637--637
-[G6] core: tccore.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 637--637
-[G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 637--637
-[G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 706--706
+[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 638--638
+[G6] core: tccore.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 638--638
+[G6] core: tccore.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 638--638
+[G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 707--707
 [ctan] core: `l3build ctan` trả mã 1
 Running l3build with target "check" for module "."
 Running checks on
