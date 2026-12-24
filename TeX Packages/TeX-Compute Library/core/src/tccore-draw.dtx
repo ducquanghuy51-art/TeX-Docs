@@ -1,0 +1,709 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing layer}
+%
+% Loaded only when \pkg{tccore} receives the option |draw|. Each
+% primitive takes a role first, resolves it with \cs{tc_theme_role:nN},
+% runs the |before| hook, calls a replacement renderer if registered,
+% otherwise emits Ti\emph{k}Z code, runs the |after| hook, and logs a
+% normalized line when trace mode is enabled.
+%
+% \begin{function}{\tc_draw_load:, \tc_draw_trace:n, \tc_draw_scope:n}
+%   \begin{syntax}
+%     \cs{tc_draw_load:}
+%     \cs{tc_draw_trace:n} \Arg{on or off}
+%     \cs{tc_draw_scope:n} \Arg{code}
+%   \end{syntax}
+%   Loads Ti\emph{k}Z once; toggles trace logging; wraps drawing code in
+%   a group applying |theme| and |style|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\tc_draw_begin:n, \tc_draw_end:}
+%   \begin{syntax}
+%     \cs{tc_draw_begin:n} \Arg{xmin, xmax, ymin, ymax}
+%     \cs{tc_draw_end:}
+%   \end{syntax}
+%   Opens and closes a drawing frame in data units scaled to
+%   |layout.figure|. Also provides |:e|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\tc_draw_axes:n, \tc_draw_grid:n}
+%   \begin{syntax}
+%     \cs{tc_draw_axes:n} \Arg{x, y or xy}
+%     \cs{tc_draw_grid:n} \Arg{step}
+%   \end{syntax}
+%   Draws axes with tick step in $\{1,2,5\}\times 10^k$, or a grid with
+%   spacing \meta{step}. Also provides |\tc_draw_grid:e|. Not expandable.
+% \end{function}
+%
+% \begin{function}
+%   {
+%     \tc_draw_point:nnn, \tc_draw_segment:nnn,
+%     \tc_draw_line:nn, \tc_draw_path:nn, \tc_draw_polygon:nn,
+%     \tc_draw_curve:nnnn, \tc_draw_circle:nnn, \tc_draw_arc:nnnnn,
+%     \tc_draw_label:nnnn, \tc_draw_node:nnnn, \tc_draw_edge:nnnn,
+%     \tc_draw_bar:nnnn, \tc_draw_legend:nn
+%   }
+%   \begin{syntax}
+%     \cs{tc_draw_point:nnn} \Arg{role} \Arg{(x,y)} \Arg{label}
+%     \cs{tc_draw_segment:nnn} \Arg{role} \Arg{(x1,y1)} \Arg{(x2,y2)}
+%     \cs{tc_draw_line:nn} \Arg{role} \Arg{a,b,c}
+%     \cs{tc_draw_path:nn} \Arg{role} \Arg{(x1,y1);...}
+%     \cs{tc_draw_polygon:nn} \Arg{role} \Arg{(x1,y1);...}
+%     \cs{tc_draw_curve:nnnn} \Arg{role} \Arg{expr} \Arg{var} \Arg{a,b}
+%     \cs{tc_draw_circle:nnn} \Arg{role} \Arg{(x,y)} \Arg{r}
+%     \cs{tc_draw_arc:nnnnn} \Arg{role} \Arg{(x,y)} \Arg{r} \Arg{a0} \Arg{a1}
+%     \cs{tc_draw_label:nnnn} \Arg{role} \Arg{(x,y)} \Arg{dir} \Arg{text}
+%     \cs{tc_draw_node:nnnn} \Arg{role} \Arg{name} \Arg{(x,y)} \Arg{text}
+%     \cs{tc_draw_edge:nnnn} \Arg{role} \Arg{name1} \Arg{name2} \Arg{label}
+%     \cs{tc_draw_bar:nnnn} \Arg{role} \Arg{x} \Arg{w} \Arg{h}
+%     \cs{tc_draw_legend:nn} \Arg{role} \Arg{role=text,...}
+%   \end{syntax}
+%   Core drawing primitives. Coordinate arguments also have |e|
+%   variants. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing layer}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=tc>
+\bool_new:N \g_@@_draw_loaded_bool
+\bool_new:N \l_@@_draw_active_bool \bool_new:N \l_@@_draw_trace_bool
+\bool_new:N \l_@@_draw_clip_ok_bool \bool_new:N \l_@@_draw_pen_bool
+\fp_new:N \l_@@_draw_xmin_fp \fp_new:N \l_@@_draw_xmax_fp
+\fp_new:N \l_@@_draw_ymin_fp \fp_new:N \l_@@_draw_ymax_fp
+\fp_new:N \l_@@_draw_scale_fp \fp_new:N \l_@@_draw_step_fp
+\fp_new:N \l_@@_draw_xa_fp \fp_new:N \l_@@_draw_ya_fp
+\fp_new:N \l_@@_draw_xb_fp \fp_new:N \l_@@_draw_yb_fp
+\fp_new:N \l_@@_draw_ca_fp \fp_new:N \l_@@_draw_cb_fp
+\fp_new:N \l_@@_draw_cc_fp \fp_new:N \l_@@_draw_cd_fp
+\fp_new:N \l_@@_draw_ta_fp \fp_new:N \l_@@_draw_tb_fp
+\fp_new:N \l_@@_draw_dx_fp \fp_new:N \l_@@_draw_dy_fp
+\fp_new:N \l_@@_draw_cur_fp \fp_new:N \l_@@_draw_rad_fp
+\fp_new:N \l_@@_draw_anga_fp \fp_new:N \l_@@_draw_angb_fp
+\dim_new:N \l_@@_draw_fig_dim
+\tl_new:N \l_@@_draw_opt_tl \tl_new:N \l_@@_draw_ren_tl
+\tl_new:N \l_@@_draw_tmp_tl \tl_new:N \l_@@_draw_arg_tl
+\tl_new:N \l_@@_draw_x_tl \tl_new:N \l_@@_draw_y_tl
+\tl_new:N \l_@@_draw_xb_tl \tl_new:N \l_@@_draw_yb_tl
+\tl_new:N \l_@@_draw_txt_tl \tl_new:N \l_@@_draw_pts_tl
+\seq_new:N \l_@@_draw_seq \seq_new:N \l_@@_draw_pts_seq
+\seq_new:N \l_@@_draw_eval_seq \prop_new:N \l_@@_draw_style_prop
+\int_new:N \l_@@_draw_n_int \int_new:N \l_@@_draw_idx_int
+\msg_new:nnn { tccore } { draw-outside }
+  { Drawing~command~`#1'~called~outside~tc_draw_begin~/~tc_draw_end. }
+\msg_new:nnn { tccore } { draw-nested }
+  { Nested~tc_draw_begin~is~not~allowed. }
+\msg_new:nnn { tccore } { draw-not-open }
+  { tc_draw_end~called~with~no~open~drawing. }
+\msg_new:nnn { tccore } { draw-bad-window }
+  { Invalid~drawing~window~`#1'. }
+%    \end{macrocode}
+%
+% \subsection{Loading, tracing, scoping}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \tc_draw_load:
+  { \bool_if:NF \g_@@_draw_loaded_bool
+      { \bool_gset_true:N \g_@@_draw_loaded_bool
+        \ExplSyntaxOff \RequirePackage{tikz} \ExplSyntaxOn } }
+\cs_new_protected:Npn \tc_draw_trace:n #1
+  { \str_if_eq:nnTF {#1} { on }
+      { \bool_set_true:N \l_@@_draw_trace_bool }
+      { \bool_set_false:N \l_@@_draw_trace_bool } }
+\cs_new_protected:Npn \tc_draw_scope:n #1
+  {
+    \group_begin:
+    \cs_if_exist:NT \tc_key_if_given:nTF
+      {
+        \tc_key_if_given:nT { theme }
+          {
+            \tc_key_get:nN { theme } \l_@@_draw_tmp_tl
+            \tl_if_empty:NF \l_@@_draw_tmp_tl
+              {
+                \exp_args:NV \tc_theme_load:n \l_@@_draw_tmp_tl
+                \exp_args:NV \tc_theme_if_exist:nT \l_@@_draw_tmp_tl
+                  { \exp_args:NV \tc_theme_set:nn \l_@@_draw_tmp_tl {} }
+              }
+          }
+        \tc_key_if_given:nT { style }
+          {
+            \tc_key_get:nN { style } \l_@@_draw_tmp_tl
+            \tl_if_empty:NF \l_@@_draw_tmp_tl
+              {
+                \exp_args:NnV \tc_parse_map:nnN { text }
+                  \l_@@_draw_tmp_tl \l_@@_draw_style_prop
+                \prop_map_inline:Nn \l_@@_draw_style_prop
+                  { \tc_theme_style:nn {##1} {##2} }
+              }
+          }
+      }
+    #1
+    \group_end:
+  }
+%    \end{macrocode}
+%
+% \subsection{Internal helpers}
+%
+%    \begin{macrocode}
+\cs_new:Npn \@@_draw_fmt:n #1 { \fp_eval:n { round(#1,4) } }
+\cs_new:Npn \@@_draw_fmt:N #1 { \fp_eval:n { round(#1,4) } }
+\cs_new_protected:Npn \@@_draw_color:nnn #1#2#3
+  { \definecolor{#1}{#2}{#3} }
+\cs_new_protected:Npn \@@_draw_open:n #1
+  {
+    \bool_if:NF \l_@@_draw_active_bool
+      { \msg_error:nnn { tccore } { draw-outside } {#1} }
+  }
+\cs_new_protected:Npn \@@_draw_trace:nnn #1#2#3
+  {
+    \bool_if:NT \l_@@_draw_trace_bool
+      { \iow_log:e { draw~#1~#2~#3 } }
+  }
+\cs_new_protected:Npn \@@_draw_pt:nNN #1#2#3
+  {
+    \tl_set:Ne \l_@@_draw_tmp_tl { \tl_to_str:n {#1} }
+    \tl_remove_all:Nn \l_@@_draw_tmp_tl { ( }
+    \tl_remove_all:Nn \l_@@_draw_tmp_tl { ) }
+    \seq_set_split:NnV \l_@@_draw_seq { , } \l_@@_draw_tmp_tl
+    \fp_set:Nn #2 { \seq_item:Nn \l_@@_draw_seq {1} }
+    \fp_set:Nn #3 { \seq_item:Nn \l_@@_draw_seq {2} }
+  }
+\cs_generate_variant:Nn \@@_draw_pt:nNN { eNN }
+\cs_new_protected:Npn \@@_draw_set_pa:n #1
+  {
+    \@@_draw_pt:nNN {#1} \l_@@_draw_xa_fp \l_@@_draw_ya_fp
+    \tl_set:Ne \l_@@_draw_x_tl { \@@_draw_fmt:N \l_@@_draw_xa_fp }
+    \tl_set:Ne \l_@@_draw_y_tl { \@@_draw_fmt:N \l_@@_draw_ya_fp }
+  }
+\cs_new_protected:Npn \@@_draw_set_pb:n #1
+  {
+    \@@_draw_pt:nNN {#1} \l_@@_draw_xb_fp \l_@@_draw_yb_fp
+    \tl_set:Ne \l_@@_draw_xb_tl { \@@_draw_fmt:N \l_@@_draw_xb_fp }
+    \tl_set:Ne \l_@@_draw_yb_tl { \@@_draw_fmt:N \l_@@_draw_yb_fp }
+  }
+\cs_new_protected:Npn \@@_draw_clear:
+  {
+    \tl_clear:N \l_@@_draw_x_tl \tl_clear:N \l_@@_draw_y_tl
+    \tl_clear:N \l_@@_draw_xb_tl \tl_clear:N \l_@@_draw_yb_tl
+    \tl_clear:N \l_@@_draw_txt_tl
+  }
+\cs_new_protected:Npn \@@_draw_ren:n #1 {}
+\cs_new_protected:Npn \@@_draw_emit:nnnN #1#2#3#4
+  {
+    \tc_theme_role:nN {#2} \l_@@_draw_opt_tl
+    \tc_theme_hook:nn {#2} { before }
+    \tc_theme_renderer:nNTF {#2} \l_@@_draw_ren_tl
+      {
+     \exp_args:NNV \cs_set_protected:Nn \@@_draw_ren:n \l_@@_draw_ren_tl
+        \@@_draw_ren:n
+          {
+            role={#2}, x={\l_@@_draw_x_tl}, y={\l_@@_draw_y_tl},
+            x2={\l_@@_draw_xb_tl}, y2={\l_@@_draw_yb_tl},
+            text={\l_@@_draw_txt_tl}
+          }
+      }
+      { #4 }
+    \tc_theme_hook:nn {#2} { after }
+    \@@_draw_trace:nnn {#1} {#2} {#3}
+  }
+\cs_new_protected:Npn \@@_draw_seg:VNNNN #1#2#3#4#5
+  {
+    \use:e
+      {
+        \exp_not:N \draw[\exp_not:V #1]
+        (\@@_draw_fmt:N #2,\@@_draw_fmt:N #3)--
+        (\@@_draw_fmt:N #4,\@@_draw_fmt:N #5);
+      }
+  }
+\cs_new_protected:Npn \@@_draw_clip_t:nn #1#2
+  {
+    \fp_compare:nNnTF {#1} < {0}
+      { \fp_set:Nn \l_@@_draw_cur_fp { (#2)/(#1) }
+        \fp_compare:nNnTF \l_@@_draw_cur_fp > \l_@@_draw_tb_fp
+          { \bool_set_false:N \l_@@_draw_clip_ok_bool }
+          { \fp_set:Nn \l_@@_draw_ta_fp
+              { max(\l_@@_draw_ta_fp,\l_@@_draw_cur_fp) } } }
+      { \fp_compare:nNnTF {#1} > {0}
+          { \fp_set:Nn \l_@@_draw_cur_fp { (#2)/(#1) }
+            \fp_compare:nNnTF \l_@@_draw_cur_fp < \l_@@_draw_ta_fp
+              { \bool_set_false:N \l_@@_draw_clip_ok_bool }
+              { \fp_set:Nn \l_@@_draw_tb_fp
+                  { min(\l_@@_draw_tb_fp,\l_@@_draw_cur_fp) } } }
+          { \fp_compare:nNnT {#2} < {0}
+              { \bool_set_false:N \l_@@_draw_clip_ok_bool } } }
+  }
+\cs_new_protected:Npn \@@_draw_clip:NNNN #1#2#3#4
+  {
+ \fp_set:Nn \l_@@_draw_dx_fp {#3-#1} \fp_set:Nn \l_@@_draw_dy_fp {#4-#2}
+    \fp_zero:N \l_@@_draw_ta_fp \fp_set:Nn \l_@@_draw_tb_fp {1}
+    \bool_set_true:N \l_@@_draw_clip_ok_bool
+    \@@_draw_clip_t:nn {-\l_@@_draw_dx_fp} {#1-\l_@@_draw_xmin_fp}
+    \bool_if:NT \l_@@_draw_clip_ok_bool
+      { \@@_draw_clip_t:nn {\l_@@_draw_dx_fp} {\l_@@_draw_xmax_fp-#1} }
+    \bool_if:NT \l_@@_draw_clip_ok_bool
+      { \@@_draw_clip_t:nn {-\l_@@_draw_dy_fp} {#2-\l_@@_draw_ymin_fp} }
+    \bool_if:NT \l_@@_draw_clip_ok_bool
+      { \@@_draw_clip_t:nn {\l_@@_draw_dy_fp} {\l_@@_draw_ymax_fp-#2} }
+    \bool_if:NT \l_@@_draw_clip_ok_bool
+    { \fp_set:Nn \l_@@_draw_ca_fp {#1+\l_@@_draw_ta_fp*\l_@@_draw_dx_fp}
+      \fp_set:Nn \l_@@_draw_cb_fp {#2+\l_@@_draw_ta_fp*\l_@@_draw_dy_fp}
+      \fp_set:Nn \l_@@_draw_cc_fp {#1+\l_@@_draw_tb_fp*\l_@@_draw_dx_fp}
+    \fp_set:Nn \l_@@_draw_cd_fp {#2+\l_@@_draw_tb_fp*\l_@@_draw_dy_fp} }
+  }
+\cs_new_protected:Npn \@@_draw_step:nnN #1#2#3
+  {
+    \fp_set:Nn \l_@@_draw_dx_fp { (#2-#1)/6 }
+    \fp_compare:nNnTF \l_@@_draw_dx_fp > {0}
+      {
+        \fp_set:Nn \l_@@_draw_cur_fp
+          { 10^floor(ln(\l_@@_draw_dx_fp)/ln(10)) }
+      \fp_set:Nn \l_@@_draw_dy_fp { \l_@@_draw_dx_fp/\l_@@_draw_cur_fp }
+        \fp_set:Nn #3
+          {
+            \l_@@_draw_dy_fp < 1.5 ? \l_@@_draw_cur_fp :
+            \l_@@_draw_dy_fp < 3.5 ? 2*\l_@@_draw_cur_fp :
+            \l_@@_draw_dy_fp < 7.5 ? 5*\l_@@_draw_cur_fp :
+            10*\l_@@_draw_cur_fp
+          }
+      }
+      { \fp_set:Nn #3 {1} }
+  }
+%    \end{macrocode}
+%
+% \subsection{Frame: begin and end}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \tc_draw_begin:n #1
+  {
+    \bool_if:NT \l_@@_draw_active_bool
+      { \msg_error:nn { tccore } { draw-nested } }
+    \seq_set_from_clist:Nn \l_@@_draw_seq {#1}
+    \int_compare:nNnTF { \seq_count:N \l_@@_draw_seq } = {4}
+      {
+        \fp_set:Nn \l_@@_draw_xmin_fp { \seq_item:Nn \l_@@_draw_seq {1} }
+        \fp_set:Nn \l_@@_draw_xmax_fp { \seq_item:Nn \l_@@_draw_seq {2} }
+        \fp_set:Nn \l_@@_draw_ymin_fp { \seq_item:Nn \l_@@_draw_seq {3} }
+        \fp_set:Nn \l_@@_draw_ymax_fp { \seq_item:Nn \l_@@_draw_seq {4} }
+      }
+      { \msg_error:nnn { tccore } { draw-bad-window } {#1} }
+    \fp_set:Nn \l_@@_draw_dx_fp { \l_@@_draw_xmax_fp-\l_@@_draw_xmin_fp }
+    \fp_compare:nNnF \l_@@_draw_dx_fp > {0}
+      { \msg_error:nnn { tccore } { draw-bad-window } {#1} }
+    \dim_set:Nn \l_@@_draw_fig_dim {8cm}
+    \tc_theme_if_exist:nT { default }
+      {
+        \tc_theme_map_colors:N \@@_draw_color:nnn
+    \tl_set:Ne \l_@@_draw_tmp_tl { \tc_theme_token:n { layout.figure } }
+        \tl_if_empty:NF \l_@@_draw_tmp_tl
+          { \dim_set:Nn \l_@@_draw_fig_dim { \l_@@_draw_tmp_tl } }
+      }
+    \fp_set:Nn \l_@@_draw_scale_fp
+{ \dim_to_decimal:n {\l_@@_draw_fig_dim}/28.4527559/\l_@@_draw_dx_fp }
+    \bool_set_true:N \l_@@_draw_active_bool
+    \use:e
+      { \exp_not:N \begin{tikzpicture}
+        [x=\@@_draw_fmt:N \l_@@_draw_scale_fp cm,
+         y=\@@_draw_fmt:N \l_@@_draw_scale_fp cm] }
+    \@@_draw_trace:nnn { begin } { window }
+      { \@@_draw_fmt:N \l_@@_draw_xmin_fp,
+        \@@_draw_fmt:N \l_@@_draw_xmax_fp,
+        \@@_draw_fmt:N \l_@@_draw_ymin_fp,
+        \@@_draw_fmt:N \l_@@_draw_ymax_fp }
+  }
+\cs_generate_variant:Nn \tc_draw_begin:n { e }
+\cs_new_protected:Npn \tc_draw_end:
+  {
+    \bool_if:NF \l_@@_draw_active_bool
+      { \msg_error:nn { tccore } { draw-not-open } }
+    \end{tikzpicture} \bool_set_false:N \l_@@_draw_active_bool
+    \@@_draw_trace:nnn { end } { window } {}
+  }
+%    \end{macrocode}
+%
+% \subsection{Axes and grid}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_draw_axis:nNN #1#2#3
+  {
+    \str_if_eq:nnTF {#1} { x }
+    { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl #2 \c_zero_fp #3 \c_zero_fp }
+    { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl \c_zero_fp #2 \c_zero_fp #3 }
+    \@@_draw_step:nnN {#2} {#3} \l_@@_draw_step_fp
+    \fp_set:Nn \l_@@_draw_cur_fp
+      { ceil(#2/\l_@@_draw_step_fp)*\l_@@_draw_step_fp }
+    \tc_theme_role:nN { axis.tick } \l_@@_draw_ren_tl
+    \tc_theme_role:nN { axis.label } \l_@@_draw_tmp_tl
+    \bool_while_do:nn { \fp_compare_p:nNn \l_@@_draw_cur_fp < {#3} }
+      {
+        \fp_compare:nNnF \l_@@_draw_cur_fp = {0}
+          { \str_if_eq:nnTF {#1} { x }
+              { \use:e { \exp_not:N \draw[\exp_not:V \l_@@_draw_ren_tl]
+                  (\@@_draw_fmt:N \l_@@_draw_cur_fp,-0.1)--
+                  (\@@_draw_fmt:N \l_@@_draw_cur_fp,0.1);
+                  \exp_not:N \node[below,\exp_not:V \l_@@_draw_tmp_tl]
+                  at (\@@_draw_fmt:N \l_@@_draw_cur_fp,-0.1)
+                  {\@@_draw_fmt:N \l_@@_draw_cur_fp}; } }
+              { \use:e { \exp_not:N \draw[\exp_not:V \l_@@_draw_ren_tl]
+                  (-0.1,\@@_draw_fmt:N \l_@@_draw_cur_fp)--
+                  (0.1,\@@_draw_fmt:N \l_@@_draw_cur_fp);
+                  \exp_not:N \node[left,\exp_not:V \l_@@_draw_tmp_tl]
+                  at (-0.1,\@@_draw_fmt:N \l_@@_draw_cur_fp)
+                  {\@@_draw_fmt:N \l_@@_draw_cur_fp}; } } }
+        \fp_add:Nn \l_@@_draw_cur_fp { \l_@@_draw_step_fp }
+      }
+  }
+\cs_new_protected:Npn \tc_draw_axes:n #1
+  {
+    \@@_draw_open:n { axes } \@@_draw_clear:
+    \tl_set:Ne \l_@@_draw_arg_tl { \tl_to_str:n {#1} }
+    \tc_theme_role:nN { axis } \l_@@_draw_opt_tl
+    \tc_theme_hook:nn { axis } { before }
+    \tl_if_in:NnT \l_@@_draw_arg_tl { x }
+      { \@@_draw_axis:nNN {x} \l_@@_draw_xmin_fp \l_@@_draw_xmax_fp }
+    \tl_if_in:NnT \l_@@_draw_arg_tl { y }
+      { \@@_draw_axis:nNN {y} \l_@@_draw_ymin_fp \l_@@_draw_ymax_fp }
+    \tc_theme_hook:nn { axis } { after }
+    \@@_draw_trace:nnn { axes } { axis } { \l_@@_draw_arg_tl }
+  }
+\cs_new_protected:Npn \tc_draw_grid:n #1
+  {
+    \@@_draw_open:n { grid } \@@_draw_clear:
+    \fp_set:Nn \l_@@_draw_step_fp {#1}
+    \tl_set:Ne \l_@@_draw_arg_tl { \@@_draw_fmt:N \l_@@_draw_step_fp }
+    \@@_draw_emit:nnnN { grid } { grid } { \l_@@_draw_arg_tl }
+      { \fp_compare:nNnT \l_@@_draw_step_fp > {0}
+          { \fp_set:Nn \l_@@_draw_cur_fp
+              { ceil(\l_@@_draw_xmin_fp/\l_@@_draw_step_fp)
+                *\l_@@_draw_step_fp }
+            \bool_while_do:nn
+         { \fp_compare_p:n { \l_@@_draw_cur_fp <= \l_@@_draw_xmax_fp } }
+              { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
+                  \l_@@_draw_cur_fp \l_@@_draw_ymin_fp
+                  \l_@@_draw_cur_fp \l_@@_draw_ymax_fp
+                \fp_add:Nn \l_@@_draw_cur_fp { \l_@@_draw_step_fp } }
+            \fp_set:Nn \l_@@_draw_cur_fp
+              { ceil(\l_@@_draw_ymin_fp/\l_@@_draw_step_fp)
+                *\l_@@_draw_step_fp }
+            \bool_while_do:nn
+         { \fp_compare_p:n { \l_@@_draw_cur_fp <= \l_@@_draw_ymax_fp } }
+              { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
+                  \l_@@_draw_xmin_fp \l_@@_draw_cur_fp
+                  \l_@@_draw_xmax_fp \l_@@_draw_cur_fp
+                \fp_add:Nn \l_@@_draw_cur_fp { \l_@@_draw_step_fp } } } }
+  }
+\cs_generate_variant:Nn \tc_draw_grid:n { e }
+%    \end{macrocode}
+%
+% \subsection{Points, segments, lines, paths, polygons}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \tc_draw_point:nnn #1#2#3
+  {
+    \@@_draw_open:n { point } \@@_draw_clear: \@@_draw_set_pa:n {#2}
+    \tl_set:Nn \l_@@_draw_txt_tl {#3}
+    \@@_draw_emit:nnnN { point } {#1}
+      { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~\tl_to_str:n {#3} }
+      {
+        \use:e { \exp_not:N \fill[\exp_not:V \l_@@_draw_opt_tl]
+          (\l_@@_draw_x_tl,\l_@@_draw_y_tl) circle (2pt); }
+        \tl_if_empty:nF {#3}
+          { \use:e { \exp_not:N \node[above~right]
+            at (\l_@@_draw_x_tl,\l_@@_draw_y_tl) {\exp_not:n {#3}}; } }
+      }
+  }
+\cs_generate_variant:Nn \tc_draw_point:nnn { nen }
+\cs_new_protected:Npn \tc_draw_segment:nnn #1#2#3
+  {
+    \@@_draw_open:n { segment } \@@_draw_clear:
+    \@@_draw_set_pa:n {#2} \@@_draw_set_pb:n {#3}
+    \@@_draw_emit:nnnN { segment } {#1}
+      { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)--
+        (\l_@@_draw_xb_tl,\l_@@_draw_yb_tl) }
+      { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
+          \l_@@_draw_xa_fp \l_@@_draw_ya_fp
+          \l_@@_draw_xb_fp \l_@@_draw_yb_fp }
+  }
+\cs_generate_variant:Nn \tc_draw_segment:nnn { nee , nen , nne }
+\cs_new_protected:Npn \@@_draw_line_clip:n #1
+  {
+    \seq_set_from_clist:Nn \l_@@_draw_seq {#1}
+    \fp_set:Nn \l_@@_draw_ca_fp { \seq_item:Nn \l_@@_draw_seq {1} }
+    \fp_set:Nn \l_@@_draw_cb_fp { \seq_item:Nn \l_@@_draw_seq {2} }
+    \fp_set:Nn \l_@@_draw_cc_fp { \seq_item:Nn \l_@@_draw_seq {3} }
+    \bool_set_false:N \l_@@_draw_clip_ok_bool
+ \fp_compare:nNnTF { abs(\l_@@_draw_cb_fp) } > { abs(\l_@@_draw_ca_fp) }
+      {
+        \fp_set_eq:NN \l_@@_draw_xa_fp \l_@@_draw_xmin_fp
+        \fp_set_eq:NN \l_@@_draw_xb_fp \l_@@_draw_xmax_fp
+        \fp_set:Nn \l_@@_draw_ya_fp { (\l_@@_draw_cc_fp
+          -\l_@@_draw_ca_fp*\l_@@_draw_xmin_fp)/\l_@@_draw_cb_fp }
+        \fp_set:Nn \l_@@_draw_yb_fp { (\l_@@_draw_cc_fp
+          -\l_@@_draw_ca_fp*\l_@@_draw_xmax_fp)/\l_@@_draw_cb_fp }
+        \@@_draw_clip:NNNN \l_@@_draw_xa_fp \l_@@_draw_ya_fp
+          \l_@@_draw_xb_fp \l_@@_draw_yb_fp
+      }
+      {
+        \fp_compare:nNnF { abs(\l_@@_draw_ca_fp) } = {0}
+          {
+            \fp_set_eq:NN \l_@@_draw_ya_fp \l_@@_draw_ymin_fp
+            \fp_set_eq:NN \l_@@_draw_yb_fp \l_@@_draw_ymax_fp
+            \fp_set:Nn \l_@@_draw_xa_fp { (\l_@@_draw_cc_fp
+              -\l_@@_draw_cb_fp*\l_@@_draw_ymin_fp)/\l_@@_draw_ca_fp }
+            \fp_set:Nn \l_@@_draw_xb_fp { (\l_@@_draw_cc_fp
+              -\l_@@_draw_cb_fp*\l_@@_draw_ymax_fp)/\l_@@_draw_ca_fp }
+            \@@_draw_clip:NNNN \l_@@_draw_xa_fp \l_@@_draw_ya_fp
+              \l_@@_draw_xb_fp \l_@@_draw_yb_fp
+          }
+      }
+  }
+\cs_new_protected:Npn \tc_draw_line:nn #1#2
+  {
+    \@@_draw_open:n { line } \@@_draw_clear: \@@_draw_line_clip:n {#2}
+    \bool_if:NTF \l_@@_draw_clip_ok_bool
+      {
+        \tl_set:Ne \l_@@_draw_x_tl { \@@_draw_fmt:N \l_@@_draw_ca_fp }
+        \tl_set:Ne \l_@@_draw_y_tl { \@@_draw_fmt:N \l_@@_draw_cb_fp }
+        \tl_set:Ne \l_@@_draw_xb_tl { \@@_draw_fmt:N \l_@@_draw_cc_fp }
+        \tl_set:Ne \l_@@_draw_yb_tl { \@@_draw_fmt:N \l_@@_draw_cd_fp }
+        \@@_draw_emit:nnnN { line } {#1}
+          { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)--
+            (\l_@@_draw_xb_tl,\l_@@_draw_yb_tl) }
+          { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
+              \l_@@_draw_ca_fp \l_@@_draw_cb_fp
+              \l_@@_draw_cc_fp \l_@@_draw_cd_fp }
+      }
+      { \@@_draw_trace:nnn { line } {#1} { clipped } }
+  }
+\cs_generate_variant:Nn \tc_draw_line:nn { ne }
+\cs_new_protected:Npn \tc_draw_path:nn #1#2
+  {
+    \@@_draw_open:n { path } \@@_draw_clear:
+    \tl_set:Ne \l_@@_draw_tmp_tl { \tl_to_str:n {#2} }
+    \seq_set_split:NnV \l_@@_draw_pts_seq { ; } \l_@@_draw_tmp_tl
+    \seq_remove_all:Nn \l_@@_draw_pts_seq {}
+    \int_set:Nn \l_@@_draw_n_int { \seq_count:N \l_@@_draw_pts_seq }
+    \tl_clear:N \l_@@_draw_arg_tl
+    \@@_draw_emit:nnnN { path } {#1} { \l_@@_draw_arg_tl }
+      {
+        \int_step_inline:nn { \l_@@_draw_n_int - 1 }
+          {
+            \@@_draw_pt:eNN { \seq_item:Nn \l_@@_draw_pts_seq {##1} }
+              \l_@@_draw_xa_fp \l_@@_draw_ya_fp
+            \@@_draw_pt:eNN { \seq_item:Nn \l_@@_draw_pts_seq {##1+1} }
+              \l_@@_draw_xb_fp \l_@@_draw_yb_fp
+            \@@_draw_clip:NNNN \l_@@_draw_xa_fp \l_@@_draw_ya_fp
+              \l_@@_draw_xb_fp \l_@@_draw_yb_fp
+            \bool_if:NT \l_@@_draw_clip_ok_bool
+              {
+                \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
+                  \l_@@_draw_ca_fp \l_@@_draw_cb_fp
+                  \l_@@_draw_cc_fp \l_@@_draw_cd_fp
+                \tl_put_right:Ne \l_@@_draw_arg_tl
+                  { (\@@_draw_fmt:N \l_@@_draw_ca_fp,
+                     \@@_draw_fmt:N \l_@@_draw_cb_fp)--
+                    (\@@_draw_fmt:N \l_@@_draw_cc_fp,
+                     \@@_draw_fmt:N \l_@@_draw_cd_fp); }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \tc_draw_path:nn { ne }
+\cs_new_protected:Npn \tc_draw_polygon:nn #1#2
+  {
+    \@@_draw_open:n { polygon } \@@_draw_clear:
+    \tl_set:Ne \l_@@_draw_tmp_tl { \tl_to_str:n {#2} }
+    \seq_set_split:NnV \l_@@_draw_pts_seq { ; } \l_@@_draw_tmp_tl
+    \seq_remove_all:Nn \l_@@_draw_pts_seq {}
+    \tl_clear:N \l_@@_draw_pts_tl \tl_clear:N \l_@@_draw_arg_tl
+    \seq_map_inline:Nn \l_@@_draw_pts_seq
+      {
+        \@@_draw_pt:nNN {##1} \l_@@_draw_xa_fp \l_@@_draw_ya_fp
+        \tl_put_right:Ne \l_@@_draw_pts_tl
+          { (\@@_draw_fmt:N \l_@@_draw_xa_fp,
+             \@@_draw_fmt:N \l_@@_draw_ya_fp)-- }
+        \tl_put_right:Ne \l_@@_draw_arg_tl
+          { (\@@_draw_fmt:N \l_@@_draw_xa_fp,
+             \@@_draw_fmt:N \l_@@_draw_ya_fp); }
+      }
+    \@@_draw_emit:nnnN { polygon } {#1} { \l_@@_draw_arg_tl }
+      { \use:e { \exp_not:N \draw[\exp_not:V \l_@@_draw_opt_tl]
+          \exp_not:V \l_@@_draw_pts_tl cycle; } }
+  }
+\cs_generate_variant:Nn \tc_draw_polygon:nn { ne }
+%    \end{macrocode}
+%
+% \subsection{Curves, circles, arcs}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_draw_curve_walk:
+  {
+    \bool_set_false:N \l_@@_draw_pen_bool
+    \int_zero:N \l_@@_draw_idx_int
+    \seq_map_inline:Nn \l_@@_draw_eval_seq
+      {
+        \fp_set:Nn \l_@@_draw_cur_fp
+          { \l_@@_draw_xa_fp + \l_@@_draw_idx_int*\l_@@_draw_step_fp }
+        \str_if_eq:nnTF {##1} { nan }
+          { \bool_set_false:N \l_@@_draw_pen_bool }
+          {
+            \fp_set:Nn \l_@@_draw_yb_fp {##1}
+            \bool_if:NT \l_@@_draw_pen_bool
+              {
+                \@@_draw_clip:NNNN \l_@@_draw_ca_fp \l_@@_draw_cb_fp
+                  \l_@@_draw_cur_fp \l_@@_draw_yb_fp
+                \bool_if:NT \l_@@_draw_clip_ok_bool
+                  { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
+                      \l_@@_draw_ca_fp \l_@@_draw_cb_fp
+                      \l_@@_draw_cc_fp \l_@@_draw_cd_fp }
+              }
+            \fp_set:Nn \l_@@_draw_ca_fp
+            { \l_@@_draw_xa_fp + \l_@@_draw_idx_int*\l_@@_draw_step_fp }
+            \fp_set_eq:NN \l_@@_draw_cb_fp \l_@@_draw_yb_fp
+            \bool_set_true:N \l_@@_draw_pen_bool
+          }
+        \int_incr:N \l_@@_draw_idx_int
+      }
+  }
+\cs_new_protected:Npn \tc_draw_curve:nnnn #1#2#3#4
+  {
+    \@@_draw_open:n { curve } \@@_draw_clear:
+    \seq_set_from_clist:Nn \l_@@_draw_seq {#4}
+    \fp_set:Nn \l_@@_draw_xa_fp { \seq_item:Nn \l_@@_draw_seq {1} }
+    \fp_set:Nn \l_@@_draw_xb_fp { \seq_item:Nn \l_@@_draw_seq {2} }
+    \tl_set:Nn \l_@@_draw_tmp_tl {101}
+    \tc_theme_if_token:nTF { layout.samples }
+      { \tc_theme_if_exist:nT { default }
+          { \tl_set:Ne \l_@@_draw_tmp_tl
+              { \tc_theme_token:n { layout.samples } } } } {}
+    \int_set:Nn \l_@@_draw_n_int
+      { \tl_if_empty:NTF \l_@@_draw_tmp_tl {101} { \l_@@_draw_tmp_tl } }
+    \tc_expr_table:nnnnN {#2} {#3} {#4} { \l_@@_draw_n_int }
+      \l_@@_draw_eval_seq
+    \fp_set:Nn \l_@@_draw_step_fp
+      { (\l_@@_draw_xb_fp-\l_@@_draw_xa_fp)/(\l_@@_draw_n_int-1) }
+    \tl_set:Ne \l_@@_draw_arg_tl
+      { \tl_to_str:n {#2}~\tl_to_str:n {#3}~
+    [\@@_draw_fmt:N \l_@@_draw_xa_fp,\@@_draw_fmt:N \l_@@_draw_xb_fp]~
+        n=\int_use:N \l_@@_draw_n_int }
+    \@@_draw_emit:nnnN { curve } {#1} { \l_@@_draw_arg_tl }
+      { \@@_draw_curve_walk: }
+  }
+\cs_generate_variant:Nn \tc_draw_curve:nnnn { nnne }
+\cs_new_protected:Npn \tc_draw_circle:nnn #1#2#3
+  {
+    \@@_draw_open:n { circle } \@@_draw_clear: \@@_draw_set_pa:n {#2}
+    \fp_set:Nn \l_@@_draw_rad_fp {#3}
+    \@@_draw_emit:nnnN { circle } {#1}
+{ (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp }
+      { \use:e { \exp_not:N \draw[\exp_not:V \l_@@_draw_opt_tl]
+          (\l_@@_draw_x_tl,\l_@@_draw_y_tl)
+          circle (\@@_draw_fmt:N \l_@@_draw_rad_fp); } }
+  }
+\cs_generate_variant:Nn \tc_draw_circle:nnn { nee , nen , nne }
+\cs_new_protected:Npn \tc_draw_arc:nnnnn #1#2#3#4#5
+  {
+    \@@_draw_open:n { arc } \@@_draw_clear: \@@_draw_set_pa:n {#2}
+    \fp_set:Nn \l_@@_draw_rad_fp {#3}
+  \fp_set:Nn \l_@@_draw_anga_fp {#4} \fp_set:Nn \l_@@_draw_angb_fp {#5}
+    \tl_set:Ne \l_@@_draw_arg_tl
+{ (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp
+        \c_space_tl \@@_draw_fmt:N \l_@@_draw_anga_fp \c_colon_str
+        \@@_draw_fmt:N \l_@@_draw_angb_fp }
+    \@@_draw_emit:nnnN { arc } {#1} { \l_@@_draw_arg_tl }
+      {
+        \use:e
+          {
+            \exp_not:N \draw[\exp_not:V \l_@@_draw_opt_tl]
+            (\@@_draw_fmt:n {\l_@@_draw_xa_fp
+               +\l_@@_draw_rad_fp*cosd(\l_@@_draw_anga_fp)},
+             \@@_draw_fmt:n {\l_@@_draw_ya_fp
+               +\l_@@_draw_rad_fp*sind(\l_@@_draw_anga_fp)})
+            arc [start~angle=\@@_draw_fmt:N \l_@@_draw_anga_fp,
+                 end~angle=\@@_draw_fmt:N \l_@@_draw_angb_fp,
+                 radius=\@@_draw_fmt:N \l_@@_draw_rad_fp];
+          }
+      }
+  }
+\cs_generate_variant:Nn \tc_draw_arc:nnnnn { neeee , nennn }
+%    \end{macrocode}
+%
+% \subsection{Labels, nodes, edges, bars, legend}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \tc_draw_label:nnnn #1#2#3#4
+  {
+    \@@_draw_open:n { label } \@@_draw_clear: \@@_draw_set_pa:n {#2}
+    \tl_set:Nn \l_@@_draw_txt_tl {#4}
+    \@@_draw_emit:nnnN { label } {#1}
+      { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~
+        \tl_to_str:n {#3}~\tl_to_str:n {#4} }
+      { \use:e { \exp_not:N \node[#3,\exp_not:V \l_@@_draw_opt_tl]
+          at (\l_@@_draw_x_tl,\l_@@_draw_y_tl) {\exp_not:n {#4}}; } }
+  }
+\cs_generate_variant:Nn \tc_draw_label:nnnn { nenn }
+\cs_new_protected:Npn \tc_draw_node:nnnn #1#2#3#4
+  {
+    \@@_draw_open:n { node } \@@_draw_clear: \@@_draw_set_pa:n {#3}
+    \tl_set:Nn \l_@@_draw_txt_tl {#4}
+    \@@_draw_emit:nnnN { node } {#1}
+      { \tl_to_str:n {#2}~(\l_@@_draw_x_tl,\l_@@_draw_y_tl)~
+        \tl_to_str:n {#4} }
+      { \use:e { \exp_not:N \node[\exp_not:V \l_@@_draw_opt_tl]
+        (#2) at (\l_@@_draw_x_tl,\l_@@_draw_y_tl) {\exp_not:n {#4}}; } }
+  }
+\cs_generate_variant:Nn \tc_draw_node:nnnn { nnen }
+\cs_new_protected:Npn \tc_draw_edge:nnnn #1#2#3#4
+  {
+    \@@_draw_open:n { edge } \@@_draw_clear:
+    \tl_set:Nn \l_@@_draw_txt_tl {#4}
+    \@@_draw_emit:nnnN { edge } {#1}
+      { \tl_to_str:n {#2}--\tl_to_str:n {#3}~\tl_to_str:n {#4} }
+      {
+        \tl_if_empty:nTF {#4}
+          { \use:e { \exp_not:N \draw[\exp_not:V \l_@@_draw_opt_tl]
+              (#2)--(#3); } }
+          { \use:e { \exp_not:N \draw[\exp_not:V \l_@@_draw_opt_tl]
+              (#2)--node[above]{\exp_not:n {#4}}(#3); } }
+      }
+  }
+\cs_new_protected:Npn \tc_draw_bar:nnnn #1#2#3#4
+  {
+    \@@_draw_open:n { bar } \@@_draw_clear:
+    \fp_set:Nn \l_@@_draw_xa_fp {#2}
+    \fp_set:Nn \l_@@_draw_dx_fp {#3}
+    \fp_set:Nn \l_@@_draw_ya_fp {#4}
+    \fp_set:Nn \l_@@_draw_xb_fp { \l_@@_draw_xa_fp+\l_@@_draw_dx_fp }
+    \tl_set:Ne \l_@@_draw_x_tl { \@@_draw_fmt:N \l_@@_draw_xa_fp }
+    \tl_set:Ne \l_@@_draw_y_tl { \@@_draw_fmt:N \l_@@_draw_ya_fp }
+    \tl_set:Ne \l_@@_draw_xb_tl { \@@_draw_fmt:N \l_@@_draw_xb_fp }
+    \@@_draw_emit:nnnN { bar } {#1}
+      { x=\l_@@_draw_x_tl \c_space_tl w=\@@_draw_fmt:N \l_@@_draw_dx_fp
+        \c_space_tl h=\l_@@_draw_y_tl }
+      { \use:e { \exp_not:N \filldraw[\exp_not:V \l_@@_draw_opt_tl]
+   (\l_@@_draw_x_tl,0) rectangle (\l_@@_draw_xb_tl,\l_@@_draw_y_tl); } }
+  }
+\cs_generate_variant:Nn \tc_draw_bar:nnnn { neee }
+\cs_new_protected:Npn \tc_draw_legend:nn #1#2
+  {
+    \@@_draw_open:n { legend } \@@_draw_clear:
+    \tl_set:Nn \l_@@_draw_txt_tl {#2}
+    \@@_draw_emit:nnnN { legend } {#1} { \tl_to_str:n {#2} }
+      { \use:e { \exp_not:N \node[\exp_not:V \l_@@_draw_opt_tl]
+          at (\@@_draw_fmt:N \l_@@_draw_xmax_fp,
+              \@@_draw_fmt:N \l_@@_draw_ymax_fp) {\exp_not:n {#2}}; } }
+  }
+\tc_draw_load:
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

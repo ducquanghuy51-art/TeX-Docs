@@ -67,7 +67,7 @@ def render_entry_dtx(root, manifest, keys):
     if is_core:
         doc_inputs.append(f"{name}-keys.dtx")
         for mod in manifest.get("modules", []):
-            if mod in ("msg", "keys"):
+            if mod in ("msg", "keys", "draw"):
                 continue
             if (root / "src" / f"{name}-{mod}.dtx").is_file():
                 doc_inputs.append(f"{name}-{mod}.dtx")
@@ -211,7 +211,7 @@ def render_entry_dtx(root, manifest, keys):
         lines.append(rf"\file_input:n {{ {name}-msg.code.tex }}")
     else:
         for mod in manifest.get("modules", []):
-            if (root / "src" / f"{name}-{mod}.dtx").is_file():
+            if mod != "draw" and (root / "src" / f"{name}-{mod}.dtx").is_file():
                 lines.append(rf"\file_input:n {{ {name}-{mod}.code.tex }}")
         if (root / "src" / f"{name}-setup.dtx").is_file():
             lines.append(rf"\file_input:n {{ {name}-keys.code.tex }}")
@@ -617,7 +617,8 @@ def generate_files(root, manifest, keys):
     if name == "tccore":
         files["src/tccore-keys.dtx"] = render_keys_dtx(keys)
     if has_draw:
-        files[f"drivers/{name}-draw.dtx"] = render_draw_dtx(manifest, root)
+        if not (name == "tccore" and (root / "src" / "tccore-draw.dtx").is_file()):
+            files[f"drivers/{name}-draw.dtx"] = render_draw_dtx(manifest, root)
         files["bench/load-draw.tex"] = _clean_text(
             TEX_HEADER + rf"\documentclass{{article}}\usepackage[draw]{{{name}}}\begin{{document}}x\end{{document}}"
         )
