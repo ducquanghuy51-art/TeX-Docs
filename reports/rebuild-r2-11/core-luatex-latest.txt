@@ -1,0 +1,15 @@
+status: failure
+sha: 9126209389cc79d34d95730f99871e0aeb3f3e7a
+job: core-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e luatex` trả mã 1
+Running checks on
+  bigint-01 (1/9)
+  contract-load-01 (2/9)
+  contract-load-02 (3/9)
+  expr-01 (4/9)
+Error: failed to find any reference or expectation file for expr-01!
+
+HỎNG: 1 lỗi
