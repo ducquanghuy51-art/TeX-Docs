@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Region}
+%
+% \cs{LPDrawRegion} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastlinalg_region_draw:}
+%   \begin{syntax}
+%     \cs{fastlinalg_region_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Region}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\fp_new:N \l_@@_region_xa_fp
+\fp_new:N \l_@@_region_xb_fp
+\cs_new_protected:Npn \fastlinalg_region_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { LPDrawRegion }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

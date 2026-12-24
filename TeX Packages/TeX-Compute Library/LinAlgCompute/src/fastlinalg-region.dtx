@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Region}
+%
+% Stub for |Region| (to be implemented in P-LinAlg-O-region).
+%
+% \begin{function}{\fastlinalg_region_define:}
+%   \begin{syntax}
+%     \cs{fastlinalg_region_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastlinalg_region_solve:}
+%   \begin{syntax}
+%     \cs{fastlinalg_region_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub: raises |not-implemented|.
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Region}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\cs_new_protected:Npn \fastlinalg_region_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastlinalg_region_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { LPSolveRegion }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

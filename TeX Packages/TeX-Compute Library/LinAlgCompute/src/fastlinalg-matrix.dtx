@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Matrix}
+%
+% Stub for |Matrix| (to be implemented in P-LinAlg-O-matrix).
+%
+% \begin{function}{\fastlinalg_matrix_define:}
+%   \begin{syntax}
+%     \cs{fastlinalg_matrix_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastlinalg_matrix_solve:}
+%   \begin{syntax}
+%     \cs{fastlinalg_matrix_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub: raises |not-implemented|.
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Matrix}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\cs_new_protected:Npn \fastlinalg_matrix_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastlinalg_matrix_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { LPSolveMatrix }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

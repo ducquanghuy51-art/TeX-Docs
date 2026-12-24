@@ -23,10 +23,34 @@
 \tc_setup_key:nnn { theme } { text } {  }
 \tc_setup_key:nnn { style } { map<text> } {  }
 \tc_setup_key:nnn { method } { choice } {  }
-\tc_setup_choices:nn { method } { auto }
+\tc_setup_choices:nn { method } { auto, gauss, cramer, inverse }
 \tc_setup_key:nnn { limit } { int } {  }
 \tc_setup_key:nnn { a } { rat } {  }
 \tc_setup_key:nnn { b } { rat } {  }
+\tc_setup_key:nnn { eq } { list<text> } {  }
+\tc_setup_key:nnn { ineq } { list<text> } {  }
+\tc_setup_key:nnn { expr } { text } {  }
+\tc_setup_key:nnn { vars } { list<text> } {  }
+\tc_setup_key:nnn { param } { text } {  }
+\tc_setup_key:nnn { entries } { text } {  }
+\tc_setup_key:nnn { op } { choice } {  }
+\tc_setup_choices:nn { op } { add, sub, mul, smul, power, transpose, inv }
+\tc_setup_key:nnn { left } { ref } {  }
+\tc_setup_key:nnn { right } { ref } {  }
+\tc_setup_key:nnn { scalar } { rat } {  }
+\tc_setup_key:nnn { power } { int } {  }
+\tc_setup_key:nnn { reaction } { text } {  }
+\tc_setup_key:nnn { points } { list<point> } {  }
+\tc_setup_key:nnn { region } { ref } {  }
+\tc_setup_key:nnn { goal } { choice } { both }
+\tc_setup_choices:nn { goal } { max, min, both }
+\tc_setup_key:nnn { domain } { choice } { real }
+\tc_setup_choices:nn { domain } { real, integer }
+\tc_setup_key:nnn { window } { list<real> } {  }
+\tc_setup_key:nnn { values } { list<rat> } {  }
+\tc_setup_key:nnn { step } { int } {  }
+\tc_setup_key:nnn { show } { choice } { region }
+\tc_setup_choices:nn { show } { region, step, lattice }
 %</code>
 %    \end{macrocode}
 % \end{implementation}

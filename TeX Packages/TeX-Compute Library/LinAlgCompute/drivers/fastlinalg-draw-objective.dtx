@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastlinalg. Typeset through fastlinalg.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Objective}
+%
+% \cs{LPDrawObjective} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastlinalg_objective_draw:}
+%   \begin{syntax}
+%     \cs{fastlinalg_objective_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Objective}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastlinalg>
+\fp_new:N \l_@@_objective_xa_fp
+\fp_new:N \l_@@_objective_xb_fp
+\cs_new_protected:Npn \fastlinalg_objective_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { LPDrawObjective }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
