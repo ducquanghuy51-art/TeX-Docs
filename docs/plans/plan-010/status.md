@@ -51,7 +51,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-A | R3-02 | M | xong | rebuild-p-prob-a | 4dac83a | 49/49 lệnh cũ, 10 đối tượng (run 51608327152) |
 | P-Prob-B | P-Prob-A |  | xong | rebuild-p-prob-b | e8c0208 | 20/20 job xanh (run 51616908993); thêm 49 khóa fastprob, 24 .tlg |
 | P-Prob-O-count | P-Prob-B |  | đang làm | rebuild-p-prob-o-count | |  |
-| P-Prob-O-newton | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-newton | P-Prob-B |  | đang làm | rebuild-p-prob-o-newton | |  |
 | P-Prob-O-classical | P-Prob-B |  | đang làm | rebuild-p-prob-o-classical | |  |
 | P-Prob-O-urn | P-Prob-B |  | chưa làm | | |  |
 | P-Prob-O-incexc | P-Prob-B |  | đang làm | rebuild-p-prob-o-incexc | |  |
