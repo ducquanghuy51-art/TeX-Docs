@@ -1,5 +1,5 @@
-status: cancelled
-sha: 2d0d45a1892937cea5a1ce83eaa39c009bfe1515
+status: success
+sha: aab636d0e756112b8bdaa274db89322dd5e0fe00
 job: ProbCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
