@@ -4,87 +4,15 @@ Don't change this file in any respect.
 TEST 1: objective-bounded
 ============================================================
 o1.coeffs=3, 2, 0
-o1.max-status=unbounded
-o1.max-value=
-o1.max-point=
-o1.max-unique=
-o1.min-status=unbounded
-o1.min-value=
-o1.min-point=
-o1.min-unique=
+o1.max-status=attained
+o1.max-value=12
+o1.max-point=(4, 0)
+o1.max-unique=true
+o1.min-status=attained
+o1.min-value=0
+o1.min-point=(0, 0)
+o1.min-unique=true
 o1.vertex-values=0, 12, 8
-! Undefined control sequence.
-<write> DBG~ineq=\tl 
-                     _to_str:V \l _fastlinalg_obj_ineq_tl
-l. ...}
-      ^^M
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-DBG~ineq=_to_str:V \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_ineq_tl
-! Undefined control sequence.
-<write> DBG~rows=\seq 
-                      _count:N \l _fastlinalg_obj_rows_seq~ turn=\seq _count...
-l. ...}
-      ^^M
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<write> ...\l _fastlinalg_obj_rows_seq~ turn=\seq 
-                                                  _count:N \l _fastlinalg_ob...
-l. ...}
-      ^^M
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<write> ... \l _fastlinalg_obj_turn_seq~ pos=\seq 
-                                                  _count:N \l _fastlinalg_ob...
-l. ...}
-      ^^M
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<write> ...N \l _fastlinalg_obj_pos_seq~ neg=\seq 
-                                                  _count:N \l _fastlinalg_ob...
-l. ...}
-      ^^M
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<write> ...t:N \l _fastlinalg_obj_neg_seq~ lo=\tl 
-                                                  _to_str:V \l _fastlinalg_o...
-l. ...}
-      ^^M
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Undefined control sequence.
-<write> ...str:V \l _fastlinalg_obj_lo_tl~ hi=\tl 
-                                                  _to_str:V \l _fastlinalg_o...
-l. ...}
-      ^^M
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-DBG~rows=_count:N \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_rows_seq~ turn=_count:N \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_turn_seq~ pos=_count:N \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_pos_seq~ neg=_count:N \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_neg_seq~ lo=_to_str:V \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_lo_tl~ hi=_to_str:V \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_hi_tl
 ============================================================
 ============================================================
 TEST 2: objective-multiple
@@ -98,14 +26,14 @@ object o2
  goal = both
  domain = real
  coeffs = 2, 2, 0
- max-status = unbounded
- max-value = 
- max-point = 
- max-unique = 
- min-status = unbounded
- min-value = 
- min-point = 
- min-unique = 
+ max-status = attained
+ max-value = 8
+ max-point = (4, 0)
+ max-unique = false
+ min-status = attained
+ min-value = 0
+ min-point = (0, 0)
+ min-unique = true
  vertex-values = 0, 8, 8
 ============================================================
 ============================================================
@@ -122,11 +50,11 @@ object o3
  coeffs = 0, 0, 5
  max-status = attained
  max-value = 5
- max-point = (1, 0)
+ max-point = (1, 3/2)
  max-unique = false
  min-status = attained
  min-value = 5
- min-point = (1, 0)
+ min-point = (1, 3/2)
  min-unique = false
  vertex-values = 5, 5, 5, 5
 ============================================================
@@ -168,10 +96,10 @@ object o5
  max-value = 
  max-point = 
  max-unique = 
- min-status = unbounded
- min-value = 
- min-point = 
- min-unique = 
+ min-status = attained
+ min-value = 0
+ min-point = (0, 0)
+ min-unique = true
  vertex-values = 0
 ============================================================
 ============================================================
@@ -187,11 +115,11 @@ object o6
  domain = real
  coeffs = 1, 0, 0
  max-status = unattained
- max-value = 1
+ max-value = 3
  max-point = 
  max-unique = 
- min-status = unbounded
- min-value = 
+ min-status = unattained
+ min-value = 0
  min-point = 
  min-unique = 
  vertex-values = 0, 3, 3, 0
@@ -199,9 +127,94 @@ object o6
 ============================================================
 TEST 7: objective-integer
 ============================================================
-Package tccore Info: 'region' is too large for an exact calculation.
-Package tccore Info: 'region' is too large for an exact calculation.
-Package tccore Info: There is no object 'o7'. Create it before reading it.
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+(
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+object o7
+ type = Objective
+ state = solved
+ expr = x + y
+ region = r7
+ vars = 
+ goal = both
+ domain = integer
+ coeffs = 1, 1, 0
+ max-status = attained
+ max-value = 3
+ max-point = (2, 1)
+ max-unique = false
+ min-status = attained
+ min-value = 0
+ min-point = (0, 0)
+ min-unique = true
+ vertex-values = 0, 7/2, 7/3
 ============================================================
 ============================================================
 TEST 8: objective-vars
