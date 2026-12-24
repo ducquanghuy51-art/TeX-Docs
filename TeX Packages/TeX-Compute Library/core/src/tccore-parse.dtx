@@ -71,7 +71,6 @@
 \cs_generate_variant:Nn \seq_set_from_clist:Nn { NV }
 \cs_generate_variant:Nn \prop_if_in:NnTF { NVTF }
 \cs_generate_variant:Nn \prop_put:Nnn { NVV }
-\cs_generate_variant:Nn \tc_value_read:nnNTF { VVT }
 %    \end{macrocode}
 %
 % \subsection{Key and map readers (B8)}
@@ -100,7 +99,8 @@
 \cs_new_protected:Npn \@@_parse_choice:nnN #1#2#3
   {
     \tl_set:Ne \l_@@_parse_tl { \tl_trim_spaces:e { \tl_to_str:n {#2} } }
-    \seq_set_from_clist:Nn \l_@@_parse_choices_seq {#1}
+    \tl_set:Ne \l_@@_parse_item_tl { \tl_to_str:n {#1} }
+    \seq_set_from_clist:NV \l_@@_parse_choices_seq \l_@@_parse_item_tl
     \seq_if_in:NVTF \l_@@_parse_choices_seq \l_@@_parse_tl
       { \tl_set_eq:NN #3 \l_@@_parse_tl }
       { \@@_parse_bad:nn {#2} { choice } }
@@ -156,8 +156,8 @@
     \prop_if_in:NVTF \l_@@_parse_prop \l_@@_parse_key_tl
       { \@@_parse_bad:nn {#1} { pair } }
       {
-        \tc_value_read:nnNTF
-          { \l_@@_parse_type_tl } {#2} \l_@@_parse_val_tl
+        \exp_args:NV \tc_value_read:nnNTF
+          \l_@@_parse_type_tl {#2} \l_@@_parse_val_tl
           {
             \prop_put:NVV \l_@@_parse_prop
               \l_@@_parse_key_tl \l_@@_parse_val_tl
