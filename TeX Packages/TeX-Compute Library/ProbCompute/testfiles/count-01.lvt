@@ -1,5 +1,4 @@
-% T1: Count (stub); messages raised here: not-implemented
-% Planned fields: value
+% T1: Count; messages raised here: bad-input, missing-key, unknown-id
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -7,11 +6,87 @@
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
 \usepackage{fastprob}
-\ProbSetup{ locale = en, on-error = warning }
+\ProbSetup{ locale = en }
 \begin{document}
 \START
-\TEST{count-stub}{
-  \ProbSolveCount{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{count-define-then-solve}{
+  \ProbDefineCount{ id = c1, op = fact, n = 5 }
+  \ProbSolveCount{ id = c1 }
+  \ProbShow{ id = c1 }
+  \ProbVal{c1.value}
+}
+\TEST{count-fact-and-bigint}{
+  \ProbSolveCount{ id = f0, op = fact, n = 0 }
+  \ProbShow{ id = f0 }
+  \ProbSolveCount{ id = f21, op = fact, n = 21 }
+  \ProbShow{ id = f21 }
+}
+\TEST{count-perm-comb-combrep}{
+  \ProbSolveCount{ id = p00, op = perm, n = 0, k = 0 }
+  \ProbShow{ id = p00 }
+  \ProbSolveCount{ id = p50, op = perm, n = 5, k = 0 }
+  \ProbShow{ id = p50 }
+  \ProbSolveCount{ id = p53, op = perm, n = 5, k = 3 }
+  \ProbShow{ id = p53 }
+  \ProbSolveCount{ id = p55, op = perm, n = 5, k = 5 }
+  \ProbShow{ id = p55 }
+  \ProbSolveCount{ id = c00, op = comb, n = 0, k = 0 }
+  \ProbShow{ id = c00 }
+  \ProbSolveCount{ id = c100, op = comb, n = 10, k = 0 }
+  \ProbShow{ id = c100 }
+  \ProbSolveCount{ id = c103, op = comb, n = 10, k = 3 }
+  \ProbShow{ id = c103 }
+  \ProbSolveCount{ id = c1010, op = comb, n = 10, k = 10 }
+  \ProbShow{ id = c1010 }
+  \ProbSolveCount{ id = cr00, op = comb-rep, n = 0, k = 0 }
+  \ProbShow{ id = cr00 }
+  \ProbSolveCount{ id = cr03, op = comb-rep, n = 0, k = 3 }
+  \ProbShow{ id = cr03 }
+  \ProbSolveCount{ id = cr50, op = comb-rep, n = 5, k = 0 }
+  \ProbShow{ id = cr50 }
+  \ProbSolveCount{ id = cr34, op = comb-rep, n = 3, k = 4 }
+  \ProbShow{ id = cr34 }
+}
+\TEST{count-other-ops}{
+  \ProbSolveCount{ id = m1, op = multinomial, n = 5, parts = {2, 2, 1} }
+  \ProbShow{ id = m1 }
+  \ProbSolveCount{ id = m2, op = multinomial, parts = {3, 2, 1} }
+  \ProbShow{ id = m2 }
+  \ProbSolveCount{ id = m0, op = multinomial, n = 0, parts = {0, 0} }
+  \ProbShow{ id = m0 }
+  \ProbSolveCount{ id = d0, op = derangement, n = 0 }
+  \ProbShow{ id = d0 }
+  \ProbSolveCount{ id = d1, op = derangement, n = 1 }
+  \ProbShow{ id = d1 }
+  \ProbSolveCount{ id = d5, op = derangement, n = 5 }
+  \ProbShow{ id = d5 }
+  \ProbSolveCount{ id = s00, op = stirling2, n = 0, k = 0 }
+  \ProbShow{ id = s00 }
+  \ProbSolveCount{ id = s50, op = stirling2, n = 5, k = 0 }
+  \ProbShow{ id = s50 }
+  \ProbSolveCount{ id = s53, op = stirling2, n = 5, k = 3 }
+  \ProbShow{ id = s53 }
+  \ProbSolveCount{ id = s55, op = stirling2, n = 5, k = 5 }
+  \ProbShow{ id = s55 }
+  \ProbSolveCount{ id = s25, op = stirling2, n = 2, k = 5 }
+  \ProbShow{ id = s25 }
+  \ProbSolveCount{ id = cat0, op = catalan, n = 0 }
+  \ProbShow{ id = cat0 }
+  \ProbSolveCount{ id = cat5, op = catalan, n = 5 }
+  \ProbShow{ id = cat5 }
+}
+\TEST{count-errors}{
+  \ProbSetup{ on-error = warning }
+  \ProbSolveCount{ id = e1 }
+  \ProbSolveCount{ id = e2, op = fact }
+  \ProbSolveCount{ id = e3, op = comb, n = 5 }
+  \ProbSolveCount{ id = e4, op = multinomial, n = 5 }
+  \ProbSolveCount{ id = e5, op = fact, n = -1 }
+  \ProbSolveCount{ id = e6, op = fact, n = abc }
+  \ProbSolveCount{ id = e7, op = perm, n = 3, k = 5 }
+  \ProbSolveCount{ id = e8, op = comb, n = 4, k = 7 }
+  \ProbSolveCount{ id = e9, op = multinomial, n = 4, parts = {2, 1} }
+  \ProbSolveCount{ id = e10, op = multinomial, parts = {2, -1} }
+  \ProbSolveCount{ id = e11, op = add, n = 3 }
 }
 \END
