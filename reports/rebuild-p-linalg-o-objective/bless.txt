@@ -1,33 +1,7 @@
 status: success
-sha: 40c5c3526cfe657bf5bc4af97863702439667dba
+sha: b4eb9732c666cb4a166b27c0ac0353fa2c9d342e
 job: bless
 
-Installing dependency: ../core
-Creating and copying objective-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./objective-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastlinalg.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastlinalg-msg.code.tex) (./fastlinalg-system.code.tex) (./fastlinalg-matrix.code.tex) (./fastlinalg-region.code.tex) (./fastlinalg-objective.code.tex) (./fastlinalg-reaction.code.tex) (./fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file objective-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: objective-bounded
-============================================================
-o1.coeffs={{3}{1}}{{2}{1}}{{0}{1}}
-o1.max-status=unbounded
 o1.max-value=
 o1.max-point=
 o1.max-unique=
@@ -35,37 +9,301 @@ o1.min-status=unbounded
 o1.min-value=
 o1.min-point=
 o1.min-unique=
-o1.vertex-values={{0}{1}}{{12}{1}}{{8}{1}}
+o1.vertex-values=\par , \par , \par 
 ============================================================
 
 ============================================================
 TEST 2: objective-multiple
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.30 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.30 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.30 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.30 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.30 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.30 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.30 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.30 }
+      
 ============================================================
 
 ============================================================
 TEST 3: objective-constant
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.35 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.35 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.35 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.35 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.35 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.35 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.35 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.35 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.35 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.35 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.35 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.35 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.35 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.35 }
+      
 ============================================================
 
 ============================================================
 TEST 4: objective-infeasible
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.40 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.40 }
+      
 ============================================================
 
 ============================================================
 TEST 5: objective-unbounded
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.45 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.45 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.45 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.45 }
+      
 ============================================================
 
 ============================================================
 TEST 6: objective-strict
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.50 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.50 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.50 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.50 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.50 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.50 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.50 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.50 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.50 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.50 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.50 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.50 }
+      
 ============================================================
 
 ============================================================
 TEST 7: objective-integer
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.55 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.55 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.55 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.55 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.55 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.55 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.55 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.55 }
+      
 ============================================================
 
 ============================================================
@@ -82,6 +320,7 @@ TEST 9: objective-errors
 END-TEST-LOG
 
  )
+(see the transcript file for additional information)
 No pages of output.
 Transcript written on objective-01.log.
 Creating and copying objective-draw-01.tlg
@@ -110,11 +349,56 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: objective-draw-bounded
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.21 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.21 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.21 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.21 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.21 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.21 }
+      
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l.21 }
+      
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l.21 }
+      
 ============================================================
 
 
 END-TEST-LOG
 
  )
+(see the transcript file for additional information)
 No pages of output.
 Transcript written on objective-draw-01.log.

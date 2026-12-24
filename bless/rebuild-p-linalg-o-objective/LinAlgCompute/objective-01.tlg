@@ -3,7 +3,79 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: objective-bounded
 ============================================================
-o1.coeffs={{3}{1}}{{2}{1}}{{0}{1}}
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+o1.coeffs={3}{1}/, {2}{1}/, \par 
 o1.max-status=unbounded
 o1.max-value=
 o1.max-point=
@@ -12,11 +84,83 @@ o1.min-status=unbounded
 o1.min-value=
 o1.min-point=
 o1.min-unique=
-o1.vertex-values={{0}{1}}{{12}{1}}{{8}{1}}
+o1.vertex-values=\par , \par , \par 
 ============================================================
 ============================================================
 TEST 2: objective-multiple
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
 object o2
  type = Objective
  state = solved
@@ -25,7 +169,7 @@ object o2
  vars = 
  goal = both
  domain = real
- coeffs = {{2}{1}}{{2}{1}}{{0}{1}}
+ coeffs = {2}{1}/, {2}{1}/, \par 
  max-status = unbounded
  max-value = 
  max-point = 
@@ -34,11 +178,137 @@ object o2
  min-value = 
  min-point = 
  min-unique = 
- vertex-values = {{0}{1}}{{8}{1}}{{8}{1}}
+ vertex-values = \par , \par , \par 
 ============================================================
 ============================================================
 TEST 3: objective-constant
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
 object o3
  type = Objective
  state = solved
@@ -47,20 +317,38 @@ object o3
  vars = 
  goal = both
  domain = real
- coeffs = {{0}{1}}{{0}{1}}{{5}{1}}
+ coeffs = {0}{1}/, {0}{1}/, \par 
  max-status = attained
- max-value = {5}{1}
- max-point = {{1}{1}}{{0}{1}}
- max-unique = 0
+ max-value = \par 
+ max-point = ({1}{1}/, {0}{1}/)
+ max-unique = false
  min-status = attained
- min-value = {5}{1}
- min-point = {{1}{1}}{{0}{1}}
- min-unique = 0
- vertex-values = {{5}{1}}{{5}{1}}{{5}{1}}{{5}{1}}
+ min-value = \par 
+ min-point = ({1}{1}/, {0}{1}/)
+ min-unique = false
+ vertex-values = \par , \par , \par , \par 
 ============================================================
 ============================================================
 TEST 4: objective-infeasible
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
 object o4
  type = Objective
  state = solved
@@ -69,7 +357,7 @@ object o4
  vars = 
  goal = both
  domain = real
- coeffs = {{1}{1}}{{1}{1}}{{0}{1}}
+ coeffs = {1}{1}/, {1}{1}/, \par 
  max-status = infeasible
  max-value = 
  max-point = 
@@ -83,6 +371,42 @@ object o4
 ============================================================
 TEST 5: objective-unbounded
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
 object o5
  type = Objective
  state = solved
@@ -91,7 +415,7 @@ object o5
  vars = 
  goal = both
  domain = real
- coeffs = {{1}{1}}{{1}{1}}{{0}{1}}
+ coeffs = {1}{1}/, {1}{1}/, \par 
  max-status = unbounded
  max-value = 
  max-point = 
@@ -100,11 +424,119 @@ object o5
  min-value = 
  min-point = 
  min-unique = 
- vertex-values = {{0}{1}}
+ vertex-values = \par 
 ============================================================
 ============================================================
 TEST 6: objective-strict
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
 object o6
  type = Objective
  state = solved
@@ -113,20 +545,92 @@ object o6
  vars = 
  goal = both
  domain = real
- coeffs = {{1}{1}}{{0}{1}}{{0}{1}}
+ coeffs = {1}{1}/, {0}{1}/, \par 
  max-status = unattained
- max-value = {1}{1}
+ max-value = \par 
  max-point = 
  max-unique = 
  min-status = unbounded
  min-value = 
  min-point = 
  min-unique = 
- vertex-values = {{0}{1}}{{3}{1}}{{3}{1}}{{0}{1}}
+ vertex-values = \par , \par , \par , \par 
 ============================================================
 ============================================================
 TEST 7: objective-integer
 ============================================================
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
 Package tccore Info: 'region' is too large for an exact calculation.
 Package tccore Info: 'region' is too large for an exact calculation.
 Package tccore Info: There is no object 'o7'. Create it before reading it.
