@@ -1,5 +1,5 @@
 status: failure
-sha: 309ef859a4c497272ceee64c223dd9ded3332fd4
+sha: 2e72b117f4430c6a91615f902fd028b6a86c4fe0
 job: ProbCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -8,6 +8,9 @@ tầng nhanh: 0 lỗi, 1 gói
 Installing dependency: ../core
 Running checks on
   classical-01 (1/24)
-Error: failed to find any reference or expectation file for classical-01!
+  classical-draw-01 (2/24)
+  contract-atomic-01 (3/24)
+  contract-groups-01 (4/24)
+Error: failed to find any reference or expectation file for contract-groups-01!
 
 HỎNG: 1 lỗi
