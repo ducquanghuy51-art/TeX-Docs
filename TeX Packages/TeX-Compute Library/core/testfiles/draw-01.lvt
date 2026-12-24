@@ -27,7 +27,7 @@
         mark.radius = {2pt} ,
         layout.label-sep = {2pt} ,
         layout.sep = {4pt} ,
-        layout.figure = {8cm}
+        layout.figure = {4cm}
       } ,
     roles =
       {
@@ -107,16 +107,16 @@
 \begin{document}
 \START
 \TEST{All draw primitives with trace and hooks}{
-  \TestAllPrimitives
+  \par\TestAllPrimitives\par
 }
 \TEST{Replacement renderer}{
-  \TestRenderer
+  \par\TestRenderer\par
 }
 \TEST{Black and white mode and e variants}{
-  \TestBwAndVariants
+  \par\TestBwAndVariants\par
 }
 \TEST{Line completely outside window}{
-  \TestClipOut
+  \par\TestClipOut\par
 }
 \END
 \end{document}
