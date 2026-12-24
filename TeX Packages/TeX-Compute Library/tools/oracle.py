@@ -197,6 +197,8 @@ def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
                 idx = start + offset
                 cid = f"c{idx}"
                 key_str = mod.keys(ca)
+                if hasattr(mod, "setup"):
+                    lines.extend(mod.setup(cid, ca))
                 lines.append(f"\\{prefix}Solve{obj}{{id = {cid}, {key_str}}}")
                 try:
                     expected = mod.solve(**ca)
