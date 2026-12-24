@@ -1,0 +1,210 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: roles-of-the-library
+============================================================
+line: draw=tcInk
+point: fill=tcPrimary
+fill: fill=tcMuted
+label: text=tcInk,text=tcInk
+axis: draw=tcInk,draw=tcAxis
+axis.tick: draw=tcInk,draw=tcAxis
+axis.label: text=tcInk,text=tcInk
+grid: draw=tcInk,draw=tcGrid
+curve: draw=tcInk,draw=tcPrimary
+node: 
+edge: draw=tcInk,draw=tcInk
+bar: fill=tcMuted
+legend: text=tcInk
+region: fill=tcMuted
+vertex: fill=tcPrimary,fill=tcAccent
+point.test: fill=tcPrimary
+chart.bar: fill=tcMuted
+chart.line: draw=tcInk,draw=tcPrimary
+chart.axis: draw=tcInk,draw=tcAxis
+chart.series.1: fill=tcMuted
+chart.series.6: fill=tcMuted
+tree.node: fill=tcPrimary,fill=tcAccent
+tree.edge: draw=tcInk,draw=tcInk
+tree.label: text=tcInk,text=tcInk
+venn.set: fill=tcMuted
+venn.universe: draw=tcInk
+karnaugh.cell: draw=tcInk
+karnaugh.group: draw=tcInk
+graph.node: fill=tcPrimary,fill=tcAccent
+graph.edge: draw=tcInk,draw=tcInk
+graph.edge.highlight: draw=tcInk,draw=tcInk
+graph.label: text=tcInk,text=tcInk
+plot.function: draw=tcInk,draw=tcPrimary
+plot.tangent: draw=tcInk,draw=tcPrimary,draw=tcSecondary
+plot.asymptote: draw=tcInk
+plot.region: fill=tcMuted
+============================================================
+============================================================
+TEST 2: default-inheritance
+============================================================
+line: draw=tcInk
+prob.tree.edge: draw=tcInk,draw=tcInk
+line.thick=1.2pt
+tcCanvas HTML FFFFFF
+tcInk HTML 111111
+tcPrimary HTML 1B365D
+tcSecondary HTML 2E6F40
+tcAccent HTML B45309
+tcHighlight HTML D97706
+tcMuted HTML 64748B
+tcAxis HTML 334155
+tcGrid HTML CBD5E1
+============================================================
+============================================================
+TEST 3: style-is-local
+============================================================
+prob.tree.edge: draw=tcInk,draw=tcInk,red
+prob.tree.edge: draw=tcInk,draw=tcInk,red,blue
+prob.tree.edge: draw=tcInk,draw=tcInk
+============================================================
+============================================================
+TEST 4: select-theme
+============================================================
+axis: draw=tcInk,draw=tcAxis,draw=tcPrimary
+line.thick=1.6pt
+color.canvas={HTML}{1E3A2F}
+color.canvas={HTML}{FFFDF7}
+color.canvas={HTML}{FFFFFF}
+============================================================
+============================================================
+TEST 5: define-theme
+============================================================
+color.primary={HTML}{0F172A}
+line.thick=2pt
+vertex: fill=tcPrimary,fill=tcAccent,mark=square, mark size=2pt
+============================================================
+============================================================
+TEST 6: bw-mode
+============================================================
+curve.secondary: draw=tcInk,draw=tcPrimary,draw=tcSecondary,dashed
+tcCanvas gray 1
+tcInk gray 0.067
+tcPrimary gray 0.198
+tcSecondary gray 0.338
+tcAccent gray 0.406
+tcHighlight gray 0.531
+tcMuted gray 0.446
+tcAxis gray 0.247
+tcGrid gray 0.829
+curve.secondary: draw=tcInk,draw=tcPrimary,draw=tcSecondary
+============================================================
+============================================================
+TEST 7: class-source-keeps-class-colours
+============================================================
+tcCanvas HTML FFFFFF
+tcInk HTML 111111
+tcSecondary HTML 2E6F40
+tcAccent HTML B45309
+tcHighlight HTML D97706
+tcMuted HTML 64748B
+tcAxis HTML 334155
+tcGrid HTML CBD5E1
+============================================================
+============================================================
+TEST 8: renderer-and-hook
+============================================================
+geo.point uses the default
+geo.point uses \mypoint 
+hook ran
+============================================================
+============================================================
+TEST 9: show-theme
+============================================================
+theme default (colour)
+ color.canvas = {HTML}{FFFFFF} (from default)
+ color.ink = {HTML}{111111} (from default)
+ color.primary = {HTML}{1B365D} (from default)
+ color.secondary = {HTML}{2E6F40} (from default)
+ color.accent = {HTML}{B45309} (from default)
+ color.highlight = {HTML}{D97706} (from default)
+ color.muted = {HTML}{64748B} (from default)
+ color.axis = {HTML}{334155} (from default)
+ color.grid = {HTML}{CBD5E1} (from default)
+ color.source = theme (from default)
+ line.thin = 0.4pt (from default)
+ line.normal = 0.8pt (from default)
+ line.thick = 1.2pt (from default)
+ font.label = \small  (from default)
+ font.title = \normalsize  (from default)
+ mark.size = 2pt (from default)
+ layout.label-sep = 2pt (from default)
+ layout.sep = 4pt (from default)
+ layout.figure = 8cm (from default)
+ mark.radius = 1.5pt (from default)
+ line: draw=tcInk
+ axis: draw=tcInk,draw=tcAxis
+ axis.tick: draw=tcInk,draw=tcAxis
+ axis.label: text=tcInk,text=tcInk
+ grid: draw=tcInk,draw=tcGrid
+ curve: draw=tcInk,draw=tcPrimary
+ curve.primary: draw=tcInk,draw=tcPrimary
+ curve.secondary: draw=tcInk,draw=tcPrimary,draw=tcSecondary
+ curve.strict: draw=tcInk,draw=tcPrimary
+ edge: draw=tcInk,draw=tcInk
+ point: fill=tcPrimary
+ vertex: fill=tcPrimary,fill=tcAccent
+ point.test: fill=tcPrimary
+ node: 
+ text: text=tcInk
+ label: text=tcInk,text=tcInk
+ title: text=tcInk
+ legend: text=tcInk
+ area: fill=tcMuted
+ fill: fill=tcMuted
+ bar: fill=tcMuted
+ region: fill=tcMuted
+ background: 
+ chart.bar: fill=tcMuted
+ chart.line: draw=tcInk,draw=tcPrimary
+ chart.axis: draw=tcInk,draw=tcAxis
+ chart.series.1: fill=tcMuted
+ chart.series.2: fill=tcMuted
+ chart.series.3: fill=tcMuted
+ chart.series.4: fill=tcMuted
+ chart.series.5: fill=tcMuted
+ chart.series.6: fill=tcMuted
+ tree.node: fill=tcPrimary,fill=tcAccent
+ tree.edge: draw=tcInk,draw=tcInk
+ tree.label: text=tcInk,text=tcInk
+ venn.set: fill=tcMuted
+ venn.universe: draw=tcInk
+ karnaugh.cell: draw=tcInk
+ karnaugh.group: draw=tcInk
+ graph.node: fill=tcPrimary,fill=tcAccent
+ graph.edge: draw=tcInk,draw=tcInk
+ graph.edge.highlight: draw=tcInk,draw=tcInk
+ graph.label: text=tcInk,text=tcInk
+ plot.function: draw=tcInk,draw=tcPrimary
+ plot.tangent: draw=tcInk,draw=tcPrimary,draw=tcSecondary
+ plot.asymptote: draw=tcInk
+ plot.region: fill=tcMuted
+============================================================
+============================================================
+TEST 10: errors-unknown-theme-unknown-role-unknown-token
+============================================================
+Package tccore Info: There is no theme 'nothing'.
+Package tccore Info: There is no role 'nothing.here'.
+Package tccore Info: There is no role 'nothing'.
+nothing: 
+Package tccore Info: There is no token 'color.nope'.
+Package tccore Info: There is no role 'nope'.
+Package tccore Info: There is no theme 'nothing'.
+Package tccore Info: There is no theme 'bad'.
+============================================================
+============================================================
+TEST 11: no-tikz
+============================================================
+tikz not loaded
+============================================================
+============================================================
+TEST 12: token-command
+============================================================
+thick = macro:->1.2pt
+canvas = macro:->{HTML}{1E3A2F}
+============================================================
