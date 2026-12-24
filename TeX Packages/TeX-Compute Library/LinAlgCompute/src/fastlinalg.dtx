@@ -46,7 +46,7 @@
 % \cs{LPDrawObjective} & N5 & id!, theme, style, window, locale, on-error, preset \\
 % \cs{LPDefineReaction} & N2 & id!, reaction!, locale, on-error, preset \\
 % \cs{LPSolveReaction} & N3 & id!, reaction, limit, locale, on-error, preset \\
-% \end{tabular}}
+% \end{tabular}}\par\medskip
 %
 % \section{Keys}
 % {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}
@@ -71,6 +71,10 @@
 % reaction & text &  & Phương trình phản ứng hóa học cần cân bằng \\
 % region & ref &  & Mã đối tượng miền nghiệm Region \\
 % right & ref &  & Đối tượng bên phải trong phép toán hai ngôi \\
+% \end{tabular}}\par\medskip
+%
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}
+% Key & Type & Default & Meaning \\
 % scalar & rat &  & Hệ số nhân vô hướng \\
 % show & choice & region & Chế độ hiển thị khi vẽ miền nghiệm \\
 % step & int &  & Số bước hiển thị khi vẽ từng bất phương trình \\
@@ -79,11 +83,11 @@
 % values & list<rat> &  & Danh sách giá trị tham số khi vẽ họ đường \\
 % vars & list<text> &  & Danh sách tên biến \\
 % window & list<real> &  & Khung cửa sổ vẽ {xmin, xmax, ymin, ymax} \\
-% \end{tabular}}
+% \end{tabular}}\par\medskip
 %
 % \section{Fields}
 % \subsection*{System}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll@{}}
 % Field & Type & Written by \\
 % status & text & \cs{LPSolveSystem} \\
 % rank & int & \cs{LPSolveSystem} \\
@@ -100,7 +104,7 @@
 % \end{tabular}}
 %
 % \subsection*{Matrix}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll@{}}
 % Field & Type & Written by \\
 % rows & int & \cs{LPSolveMatrix} \\
 % cols & int & \cs{LPSolveMatrix} \\
@@ -111,7 +115,7 @@
 % \end{tabular}}
 %
 % \subsection*{Region}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll@{}}
 % Field & Type & Written by \\
 % status & text & \cs{LPSolveRegion} \\
 % vertex-count & int & \cs{LPSolveRegion} \\
@@ -124,7 +128,7 @@
 % \end{tabular}}
 %
 % \subsection*{Objective}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll@{}}
 % Field & Type & Written by \\
 % coeffs & list<rat> & \cs{LPSolveObjective} \\
 % max-status & text & \cs{LPSolveObjective} \\
@@ -139,7 +143,7 @@
 % \end{tabular}}
 %
 % \subsection*{Reaction}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\scriptsize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll@{}}
 % Field & Type & Written by \\
 % status & text & \cs{LPSolveReaction} \\
 % reactants & int & \cs{LPSolveReaction} \\

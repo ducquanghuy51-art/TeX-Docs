@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Classical}
+%
+% Stub for |Classical| (to be implemented in P-Prob-O-classical).
+%
+% \begin{function}{\fastprob_classical_define:}
+%   \begin{syntax}
+%     \cs{fastprob_classical_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastprob_classical_solve:}
+%   \begin{syntax}
+%     \cs{fastprob_classical_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub (not implemented yet).
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Classical}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\cs_new_protected:Npn \fastprob_classical_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastprob_classical_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { ProbSolveClassical }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

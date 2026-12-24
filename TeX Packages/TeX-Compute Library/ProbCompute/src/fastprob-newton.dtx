@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Newton}
+%
+% Stub for |Newton| (to be implemented in P-Prob-O-newton).
+%
+% \begin{function}{\fastprob_newton_define:}
+%   \begin{syntax}
+%     \cs{fastprob_newton_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastprob_newton_solve:}
+%   \begin{syntax}
+%     \cs{fastprob_newton_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub (not implemented yet).
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Newton}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\cs_new_protected:Npn \fastprob_newton_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastprob_newton_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { ProbSolveNewton }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

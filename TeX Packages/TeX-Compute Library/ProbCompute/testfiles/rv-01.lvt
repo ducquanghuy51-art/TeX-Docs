@@ -1,0 +1,17 @@
+% T1: RV (stub); messages raised here: not-implemented
+% Planned fields: n, x, p, cdf, mean, mean-square, variance, sd, median, modes
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{fastprob}
+\ProbSetup{ locale = en, on-error = warning }
+\begin{document}
+\START
+\TEST{rv-stub}{
+  \ProbSolveRV{ id = s1 }
+  \ProbShow{ id = s1 }
+}
+\END

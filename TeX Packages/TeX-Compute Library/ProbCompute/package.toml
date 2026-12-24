@@ -1,0 +1,99 @@
+name      = "fastprob"
+prefix    = "Prob"
+meaning   = "Tổ hợp, xác suất và phân phối rời rạc"
+draw      = true
+tolerance = 1e-9
+
+[objects.Count]
+module  = "count"
+meaning = "Phép đếm tổ hợp"
+input   = ["op!", "n", "k", "parts"]
+solve   = { keys = [], fields = { value = "int" } }
+limits  = {}
+uses    = []
+
+[objects.Newton]
+module  = "newton"
+meaning = "Khai triển nhị thức Newton"
+input   = ["expr!", "var", "find-power", "find-max-coeff", "order"]
+solve   = { keys = [], fields = { n = "int", term-count = "int", other = "text", coeffs = "list<rat>", powers = "list<int>", powers2 = "list<int>", found = "bool", found-index = "int", found-coeff = "rat", max-coeff = "rat", max-coeff-index = "int", max-coeff-power = "int" } }
+draw    = { keys = [], reads = ["n", "coeffs"] }
+limits  = {}
+uses    = ["count"]
+
+[objects.Classical]
+module  = "classical"
+meaning = "Xác suất cổ điển từ biểu thức đếm"
+input   = ["favorable!", "omega!", "complement"]
+solve   = { keys = [], fields = { n-a = "int", n-omega = "int", prob = "rat", complement-count = "int", complement-prob = "rat" } }
+draw    = { keys = [], reads = ["n-a", "n-omega"] }
+limits  = {}
+uses    = ["count"]
+
+[objects.Urn]
+module  = "urn"
+meaning = "Bài toán rút bóng từ hộp"
+input   = ["items!", "draw!", "replace", "ordered", "event!"]
+solve   = { keys = [], fields = { n-a = "int", n-omega = "int", prob = "rat", complement-count = "int", complement-prob = "rat" } }
+draw    = { keys = [], reads = ["items", "draw", "n-a", "n-omega"] }
+limits  = {}
+uses    = ["count"]
+
+[objects.IncExc]
+module  = "incexc"
+meaning = "Nguyên lý bao hàm - loại trừ"
+input   = ["sets!", "universe"]
+solve   = { keys = [], fields = { universe = "int", union = "int", neither = "int", prob-union = "rat", prob-neither = "rat", at-least = "list<int>", exactly = "list<int>", exactly-zero = "int" } }
+draw    = { keys = [], reads = ["sets", "universe", "union", "neither"] }
+limits  = {}
+uses    = []
+
+[objects.Events]
+module  = "events"
+meaning = "Hệ 2 hoặc 3 biến cố và truy vấn xác suất"
+input   = ["count", "names", "event-probs!", "independent", "mutually-exclusive"]
+solve   = { keys = ["query", "given"], fields = { names = "list<text>", regions = "int", region-probs = "list<rat>", is-independent = "bool", is-exclusive = "bool", p-union = "rat", p-neither = "rat", p-given = "rat", query-prob = "rat", query-regions = "list<text>" } }
+draw    = { keys = [], reads = ["names", "region-probs"] }
+limits  = {}
+uses    = []
+
+[objects.Tree]
+module  = "tree"
+meaning = "Sơ đồ cây xác suất, xác suất toàn phần và Bayes"
+input   = ["branches!", "children", "root-label"]
+solve   = { keys = ["ask", "event", "hypothesis", "evidence"], fields = { prob = "rat", complement = "rat", numerator = "rat", denominator = "rat", posterior = "rat", branch-names = "list<text>", branch-probs = "list<rat>", child-parents = "list<text>", child-names = "list<text>", child-probs = "list<rat>" } }
+draw    = { keys = [], reads = ["root-label", "branch-names", "branch-probs", "child-parents", "child-names", "child-probs"] }
+limits  = {}
+uses    = []
+
+[objects.Table]
+module  = "table"
+meaning = "Bảng chéo số lượng hoặc xác suất"
+input   = ["counts", "probs", "rows", "cols", "row-labels", "col-labels"]
+solve   = { keys = ["first"], fields = { nrows = "int", ncols = "int", total = "rat", independent = "bool", row-sums = "list<rat>", col-sums = "list<rat>", cells = "list<rat>", branch-names = "list<text>", branch-probs = "list<rat>" } }
+limits  = {}
+uses    = []
+
+[objects.Distribution]
+module  = "distribution"
+meaning = "Phân phối xác suất rời rạc chuẩn"
+input   = ["kind!", "n", "p", "pop", "success", "draw", "lambda", "max-k", "var"]
+solve   = { keys = ["at"], fields = { support = "list<int>", pmf = "list<rat>", cdf = "list<rat>", mass = "rat", tail = "rat", mean = "rat", variance = "rat", median = "rat", mode = "int", pmf-at = "rat", cdf-at = "rat", sf-at = "rat" } }
+draw    = { keys = [], reads = ["support", "pmf", "cdf", "var"] }
+limits  = {}
+uses    = ["count"]
+
+[objects.RV]
+module  = "rv"
+meaning = "Biến ngẫu nhiên rời rạc tổng quát"
+input   = ["dist!", "var"]
+solve   = { keys = ["linear", "sum", "markov-a", "chebyshev-k"], fields = { n = "int", x = "list<rat>", p = "list<rat>", cdf = "list<rat>", mean = "rat", mean-square = "rat", variance = "rat", sd = "real", median = "rat", modes = "list<rat>" } }
+draw    = { keys = [], reads = ["x", "p", "cdf", "var"] }
+limits  = {}
+uses    = []
+
+[roles]
+
+[messages]
+
+[exceptions]

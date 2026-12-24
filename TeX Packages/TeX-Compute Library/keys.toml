@@ -130,8 +130,8 @@ example = "{1, 2; 3, 4}"
 [keys.op]
 type    = "choice"
 meaning = "Phép toán cần thực hiện"
-owner   = "fastlinalg"
-choices = ["add", "sub", "mul", "smul", "power", "transpose", "inv"]
+owner   = "tccore"
+choices = ["add", "sub", "mul", "smul", "power", "transpose", "inv", "fact", "perm", "comb", "comb-rep", "multinomial", "derangement", "stirling2", "catalan"]
 example = "add"
 
 [keys.left]
@@ -217,3 +217,310 @@ owner   = "fastlinalg"
 default = "region"
 choices = ["region", "step", "lattice"]
 example = "region"
+
+[keys.n]
+type    = "int"
+meaning = "Số phần tử hoặc số phép thử"
+owner   = "fastprob"
+example = "5"
+
+[keys.k]
+type    = "int"
+meaning = "Số phần tử được chọn"
+owner   = "fastprob"
+example = "2"
+
+[keys.parts]
+type    = "list<int>"
+meaning = "Danh sách cỡ các nhóm trong hệ số đa thức"
+owner   = "fastprob"
+example = "{2, 3}"
+
+[keys.favorable]
+type    = "text"
+meaning = "Biểu thức đếm số kết quả thuận lợi"
+owner   = "fastprob"
+example = "{C(5,2)}"
+
+[keys.omega]
+type    = "text"
+meaning = "Biểu thức đếm số phần tử không gian mẫu"
+owner   = "fastprob"
+example = "{C(10,2)}"
+
+[keys.complement]
+type    = "bool"
+meaning = "Tính kèm biến cố đối"
+owner   = "fastprob"
+default = "false"
+example = "false"
+
+[keys.var]
+type    = "text"
+meaning = "Tên biến hoặc biến ngẫu nhiên"
+owner   = "fastprob"
+default = "X"
+example = "x"
+
+[keys.find-power]
+type    = "int"
+meaning = "Số mũ cần tìm hệ số trong khai triển Newton"
+owner   = "fastprob"
+example = "3"
+
+[keys.find-max-coeff]
+type    = "bool"
+meaning = "Tìm hệ số lớn nhất trong khai triển Newton"
+owner   = "fastprob"
+default = "false"
+example = "false"
+
+[keys.order]
+type    = "choice"
+meaning = "Thứ tự sắp xếp các hạng tử"
+owner   = "fastprob"
+default = "desc"
+choices = ["asc", "desc"]
+example = "desc"
+
+[keys.items]
+type    = "list<text>"
+meaning = "Danh sách loại phần tử và số lượng (tên:số)"
+owner   = "fastprob"
+example = "{red:3, blue:2}"
+
+[keys.draw]
+type    = "int"
+meaning = "Số phần tử rút ra trong bài toán hộp bóng hoặc siêu bội"
+owner   = "fastprob"
+example = "2"
+
+[keys.replace]
+type    = "bool"
+meaning = "Rút có hoàn lại"
+owner   = "fastprob"
+default = "false"
+example = "false"
+
+[keys.ordered]
+type    = "bool"
+meaning = "Rút có phân biệt thứ tự"
+owner   = "fastprob"
+default = "false"
+example = "false"
+
+[keys.event]
+type    = "text"
+meaning = "Biểu thức mô tả biến cố cần tính xác suất"
+owner   = "fastprob"
+example = "{red=2}"
+
+[keys.count]
+type    = "int"
+meaning = "Số biến cố (2 hoặc 3)"
+owner   = "fastprob"
+default = "2"
+example = "2"
+
+[keys.names]
+type    = "list<text>"
+meaning = "Tên các biến cố"
+owner   = "fastprob"
+example = "{A, B}"
+
+[keys.event-probs]
+type    = "list<text>"
+meaning = "Các xác suất cho trước dạng tên:giá-trị"
+owner   = "fastprob"
+example = "{A:1/2, B:1/3, A&B:1/6}"
+
+[keys.independent]
+type    = "bool"
+meaning = "Giả thiết các biến cố độc lập"
+owner   = "fastprob"
+default = "false"
+example = "false"
+
+[keys.mutually-exclusive]
+type    = "bool"
+meaning = "Giả thiết các biến cố xung khắc"
+owner   = "fastprob"
+default = "false"
+example = "false"
+
+[keys.query]
+type    = "text"
+meaning = "Biểu thức biến cố cần truy vấn"
+owner   = "fastprob"
+example = "A|B"
+
+[keys.given]
+type    = "text"
+meaning = "Biến cố điều kiện"
+owner   = "fastprob"
+example = "B"
+
+[keys.sets]
+type    = "list<text>"
+meaning = "Số lượng phần tử các tập hợp và phần giao (tên:số)"
+owner   = "fastprob"
+example = "{A:40, B:30, A&B:12}"
+
+[keys.universe]
+type    = "int"
+meaning = "Kích thước không gian mẫu hữu hạn"
+owner   = "fastprob"
+example = "100"
+
+[keys.branches]
+type    = "list<text>"
+meaning = "Danh sách nhánh cấp một (tên/xác-suất)"
+owner   = "fastprob"
+example = "{A/1/3, B/2/3}"
+
+[keys.children]
+type    = "list<text>"
+meaning = "Danh sách nhánh cấp hai (cha/con/xác-suất)"
+owner   = "fastprob"
+example = "{A/W/1/2, A/L/1/2}"
+
+[keys.root-label]
+type    = "text"
+meaning = "Nhãn gốc của cây xác suất"
+owner   = "fastprob"
+example = "S"
+
+[keys.ask]
+type    = "choice"
+meaning = "Loại câu hỏi trên cây xác suất"
+owner   = "fastprob"
+choices = ["total", "bayes"]
+example = "total"
+
+[keys.hypothesis]
+type    = "text"
+meaning = "Giả thiết cần tính xác suất hậu nghiệm Bayes"
+owner   = "fastprob"
+example = "A"
+
+[keys.evidence]
+type    = "text"
+meaning = "Bằng chứng quan sát được"
+owner   = "fastprob"
+example = "W"
+
+[keys.counts]
+type    = "text"
+meaning = "Bảng số lượng theo hàng cách nhau bởi dấu chấm phẩy"
+owner   = "fastprob"
+example = "{10, 20; 30, 40}"
+
+[keys.probs]
+type    = "text"
+meaning = "Bảng xác suất theo hàng cách nhau bởi dấu chấm phẩy"
+owner   = "fastprob"
+example = "{1/4, 1/4; 1/4, 1/4}"
+
+[keys.rows]
+type    = "list<text>"
+meaning = "Tên các hàng của bảng chéo"
+owner   = "fastprob"
+example = "{R1, R2}"
+
+[keys.cols]
+type    = "list<text>"
+meaning = "Tên các cột của bảng chéo"
+owner   = "fastprob"
+example = "{C1, C2}"
+
+[keys.row-labels]
+type    = "list<text>"
+meaning = "Nhãn hiển thị của các hàng"
+owner   = "fastprob"
+example = "{Male, Female}"
+
+[keys.col-labels]
+type    = "list<text>"
+meaning = "Nhãn hiển thị của các cột"
+owner   = "fastprob"
+example = "{Pass, Fail}"
+
+[keys.first]
+type    = "choice"
+meaning = "Chiều phân nhánh đầu tiên khi chuyển bảng thành cây"
+owner   = "fastprob"
+choices = ["row", "col"]
+example = "row"
+
+[keys.kind]
+type    = "choice"
+meaning = "Loại phân phối xác suất rời rạc"
+owner   = "fastprob"
+choices = ["binomial", "hypergeom", "geometric", "poisson"]
+example = "binomial"
+
+[keys.p]
+type    = "rat"
+meaning = "Xác suất thành công trong mỗi phép thử"
+owner   = "fastprob"
+example = "1/2"
+
+[keys.pop]
+type    = "int"
+meaning = "Cỡ tổng thể trong phân phối siêu bội"
+owner   = "fastprob"
+example = "20"
+
+[keys.success]
+type    = "int"
+meaning = "Số phần tử thành công trong tổng thể siêu bội"
+owner   = "fastprob"
+example = "8"
+
+[keys.lambda]
+type    = "rat"
+meaning = "Tham số trung bình của phân phối Poisson"
+owner   = "fastprob"
+example = "2"
+
+[keys.max-k]
+type    = "int"
+meaning = "Giá trị k lớn nhất khi lập bảng phân phối"
+owner   = "fastprob"
+example = "10"
+
+[keys.at]
+type    = "int"
+meaning = "Giá trị cần tính pmf, cdf, sf"
+owner   = "fastprob"
+example = "3"
+
+[keys.dist]
+type    = "list<text>"
+meaning = "Bảng phân phối xác suất rời rạc dạng x/p hoặc x/auto"
+owner   = "fastprob"
+example = "{0/1/4, 1/1/2, 2/1/4}"
+
+[keys.linear]
+type    = "text"
+meaning = "Hệ số biến đổi tuyến tính a, b cho aX+b"
+owner   = "fastprob"
+example = "{2, 1}"
+
+[keys.sum]
+type    = "int"
+meaning = "Số bản sao độc lập cùng phân phối cần cộng"
+owner   = "fastprob"
+example = "2"
+
+[keys.markov-a]
+type    = "rat"
+meaning = "Ngưỡng a trong bất đẳng thức Markov"
+owner   = "fastprob"
+example = "2"
+
+[keys.chebyshev-k]
+type    = "rat"
+meaning = "Hệ số k trong bất đẳng thức Chebyshev"
+owner   = "fastprob"
+example = "2"

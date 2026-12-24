@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Distribution}
+%
+% \cs{ProbDrawDistribution} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastprob_distribution_draw:}
+%   \begin{syntax}
+%     \cs{fastprob_distribution_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Distribution}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\fp_new:N \l_@@_distribution_xa_fp
+\fp_new:N \l_@@_distribution_xb_fp
+\cs_new_protected:Npn \fastprob_distribution_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { ProbDrawDistribution }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

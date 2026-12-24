@@ -1,0 +1,17 @@
+% T1: Distribution (stub); messages raised here: not-implemented
+% Planned fields: support, pmf, cdf, mass, tail, mean, variance, median, mode, pmf-at, cdf-at, sf-at
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{fastprob}
+\ProbSetup{ locale = en, on-error = warning }
+\begin{document}
+\START
+\TEST{distribution-stub}{
+  \ProbSolveDistribution{ id = s1 }
+  \ProbShow{ id = s1 }
+}
+\END
