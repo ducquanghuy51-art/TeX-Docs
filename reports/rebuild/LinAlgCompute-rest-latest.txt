@@ -1,21 +1,94 @@
-status: success
-sha: 46ec3d02a42691ad6020da63c5a5fb5e8690c6a9
+status: failure
+sha: aab636d0e756112b8bdaa274db89322dd5e0fe00
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: l3build doc
   LinAlgCompute: l3build ctan
   LinAlgCompute: cài sạch
-  LinAlgCompute: bỏ qua stub oracle matrix --self-test
+  LinAlgCompute: oracle matrix --self-test
   LinAlgCompute: bỏ qua stub oracle objective --self-test
   LinAlgCompute: bỏ qua stub oracle reaction --self-test
-  LinAlgCompute: bỏ qua stub oracle region --self-test
-  LinAlgCompute: bỏ qua stub oracle system --self-test
+  LinAlgCompute: oracle region --self-test
+  LinAlgCompute: oracle system --self-test
   LinAlgCompute: oracle.py
-  LinAlgCompute: bỏ qua stub oracle matrix
   LinAlgCompute: bỏ qua stub oracle objective
   LinAlgCompute: bỏ qua stub oracle reaction
-  LinAlgCompute: bỏ qua stub oracle region
-  LinAlgCompute: bỏ qua stub oracle system
-  LinAlgCompute: bỏ qua images.py (stub)
-ĐẠT
+  LinAlgCompute: images.py
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in <module>
+    main()
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 878, in main
+    errors += run_rest_checks(packages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 823, in run_rest_checks
+    errors += images.check_package(root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/images.py", line 150, in check_package
+    def_ppms, def_pngs = _render_figures(figures_tex, work, env, "def", probe=False)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/images.py", line 124, in _render_figures
+    compile_tex(work, source, env, engine="pdflatex", recorder=False)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 52, in compile_tex
+    run([*command, "job.tex"], work, env)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 43, in run
+    raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
+RuntimeError: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
+t/tex/generic/pgf/l
+ibraries/pgflibraryplothandlers.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/m
+odules/pgfmodulematrix.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/f
+rontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex)))))
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-msg.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-common.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-system.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-matrix.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-region.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-objective.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-reaction.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-api.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw.code.tex
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-system.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-region.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-objective.code.tex)))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kerne
+l/l3backend-pdftex.def)
+No file job.aux.
+
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/
+mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopd
+f-pkg/epstopdf-base.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexco
+nfig/epstopdf-sys.cfg)) [1]
+Overfull \vbox (108.71968pt too high) has occurred while \output is active
+[2{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex
+/updmap/pdftex.map}]
+Overfull \vbox (109.22664pt too high) has occurred while \output is active
+[3]
+
+! Package tccore Error: Lệnh 'LPSolveObjective' chưa được cài đặt.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.18 ..., region = r1, goal = both, domain = real}
+                                                  
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on job.log.
+
