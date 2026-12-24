@@ -1,0 +1,13 @@
+status: failure
+sha: 1c27954cbbbd92a1b0c5cd0246d6cc6c9d9ee36c
+job: LinAlgCompute-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build check
+[check] LinAlgCompute: `l3build check -e xetex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+Error: failed to find any reference or expectation file for contract-atomic-01!
+
+HỎNG: 1 lỗi
