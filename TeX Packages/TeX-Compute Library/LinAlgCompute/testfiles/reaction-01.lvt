@@ -1,5 +1,4 @@
-% T1: Reaction (stub); messages raised here: not-implemented
-% Planned fields: status, reactants, products, species, coefficients
+% T1: Reaction; messages raised here: bad-input
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -7,11 +6,47 @@
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
 \usepackage{fastlinalg}
-\LPSetup{ locale = en, on-error = warning }
+\LPSetup{ locale = en }
 \begin{document}
 \START
-\TEST{reaction-stub}{
-  \LPSolveReaction{ id = s1 }
-  \LPShow{ id = s1 }
+\TEST{reaction-define-then-solve}{
+  \LPDefineReaction{ id = r1, reaction = {H2 + O2 -> H2O} }
+  \LPSolveReaction{ id = r1 }
+  \LPShow{ id = r1 }
+  \LPVal{r1.status}|\LPVal{r1.reactants}|\LPVal{r1.products}|\LPVal{r1.species}|\LPVal{r1.coefficients}
+}
+\TEST{reaction-parentheses-and-complex}{
+  \LPSolveReaction{ id = r2, reaction = {Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O} }
+  \LPShow{ id = r2 }
+  \LPSolveReaction{ id = r3, reaction = {Fe2(SO4)3 + NH3 + H2O -> Fe(OH)3 + (NH4)2SO4} }
+  \LPShow{ id = r3 }
+  \LPSolveReaction{ id = r4, reaction = {KMnO4 + HCl -> KCl + MnCl2 + H2O + Cl2} }
+  \LPShow{ id = r4 }
+  \LPSolveReaction{ id = r5, reaction = {  NaOH  +  H2SO4  ->  Na2SO4  +  H2O  } }
+  \LPShow{ id = r5 }
+  \LPSolveReaction{ id = r6, reaction = {Fe(NO3)2 + H2SO4 -> Fe2(SO4)3 + Fe(NO3)3 + NO + H2O} }
+  \LPShow{ id = r6 }
+}
+\TEST{reaction-none-and-ambiguous}{
+  \LPSolveReaction{ id = n1, reaction = {H2 + O2 -> CO2} }
+  \LPShow{ id = n1 }
+  \LPSolveReaction{ id = n2, reaction = {H2 + H2O -> O2} }
+  \LPShow{ id = n2 }
+  \LPSolveReaction{ id = a1, reaction = {Fe + O2 -> FeO + Fe2O3} }
+  \LPShow{ id = a1 }
+  \LPSolveReaction{ id = a2, reaction = {C + O2 -> CO + CO2} }
+  \LPShow{ id = a2 }
+}
+\TEST{reaction-errors}{
+  \LPSetup{ on-error = warning }
+  \LPSolveReaction{ id = e1, reaction = {H2 + O2} }
+  \LPSolveReaction{ id = e2, reaction = {H2 + O2 ->} }
+  \LPSolveReaction{ id = e3, reaction = {H2 + O2 -> H2O -> H2O} }
+  \LPSolveReaction{ id = e4, reaction = {H2O0 -> H2} }
+  \LPSolveReaction{ id = e5, reaction = {Ca(OH2 -> CaO} }
+  \LPSolveReaction{ id = e6, reaction = {2H2 + O2 -> H2O} }
+  \LPSolveReaction{ id = e7, reaction = {H2 + () -> H2} }
+  \LPSolveReaction{ id = e8, reaction = {h2 + O2 -> H2O} }
+  \LPSolveReaction{ id = e9, reaction = {} }
 }
 \END
