@@ -1,0 +1,53 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: All draw primitives with trace and hooks
+============================================================
+draw begin window -2,2,-2,2
+draw grid grid 1
+draw axes axis xy
+hook point before
+hook point after
+draw point point (0,0) O
+draw segment line (-1,-1)--(1,1)
+draw line line (-2,-2)--(2,2)
+draw path line (-2,0.3333)--(0,1);(0,1)--(2,0.3333);
+draw polygon region (0,0);(1,0);(0,1);
+draw curve curve x^2 x [-3,3] n=101
+draw circle line (0,0) r=1
+draw arc line (0,0) r=1 0:90
+draw label label (1,1) above P
+draw node node A (-1,1) A
+draw node node B (1,-1) B
+draw edge edge A--B e
+draw bar bar x=0 w=0.5 h=1
+draw legend legend line=f
+draw end window 
+============================================================
+============================================================
+TEST 2: Replacement renderer
+============================================================
+draw begin window -1,1,-1,1
+hook point before
+custom renderer role={point},x={0.5},y={-0.5},x2={},y2={},text={Q}
+hook point after
+draw point point (0.5,-0.5) Q
+draw end window 
+============================================================
+============================================================
+TEST 3: Black and white mode and e variants
+============================================================
+draw begin window -2,2,-2,2
+hook point before
+hook point after
+draw point point (0.5,1) M
+draw segment line (-3,0)--(3,0)
+draw end window 
+============================================================
+============================================================
+TEST 4: Line completely outside window
+============================================================
+draw begin window 0,1,0,1
+draw line line clipped
+draw end window 
+============================================================
