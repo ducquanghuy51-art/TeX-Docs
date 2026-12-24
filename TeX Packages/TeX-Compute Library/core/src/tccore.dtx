@@ -44,12 +44,12 @@
 % Lõi chung của TeX-Compute Library
 %
 % \section{Commands}
-% \begin{tabular}{lll}
+% {\small\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.2cm}@{}}
 % Command & Group & Keys \\
-% \end{tabular}
+% \end{tabular}}
 %
 % \section{Keys}
-% \begin{tabular}{lllp{4.5cm}}
+% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.0cm}@{}}
 % Key & Type & Default & Meaning \\
 % id & id &  & Tên đối tượng \\
 % limit & int &  & Nâng giới hạn đầu vào có chủ ý (theo đối tượng) \\
@@ -58,12 +58,12 @@
 % preset & text &  & Tên bộ thiết lập khóa đặt trước \\
 % style & map<text> &  & Ghi đè kiểu theo vai trò: {vai-trò = {khóa TikZ}} \\
 % theme & text &  & Tên theme dùng khi vẽ \\
-% \end{tabular}
+% \end{tabular}}
 %
 % \section{Fields}
-% \begin{tabular}{llll}
+% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{2.8cm}@{}}
 % Object & Field & Type & Written by \\
-% \end{tabular}
+% \end{tabular}}
 %
 % \section{Messages}
 % \begin{tabular}{ll}
@@ -106,12 +106,12 @@
 \file_input:n { tccore-lua.code.tex }
 \file_input:n { tccore-theme.code.tex }
 \file_input:n { tccore-keys.code.tex }
-\file_input:n { tctheme-default.code.tex }
-\file_input:n { tctheme-sgk-vietnam.code.tex }
-\file_input:n { tctheme-cornell-pastel.code.tex }
-\file_input:n { tctheme-handwriting-sketch.code.tex }
-\file_input:n { tctheme-chalkboard-edu.code.tex }
-\file_input:n { tctheme-class-sync.code.tex }
+\ExplSyntaxOff \input{tctheme-default.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-sgk-vietnam.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-cornell-pastel.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-handwriting-sketch.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-chalkboard-edu.code.tex} \ExplSyntaxOn
+\ExplSyntaxOff \input{tctheme-class-sync.code.tex} \ExplSyntaxOn
 \file_input:n { tccore-api.code.tex }
 \bool_if:NT \g_@@_draw_bool
   { \file_input:n { tccore-draw.code.tex } }

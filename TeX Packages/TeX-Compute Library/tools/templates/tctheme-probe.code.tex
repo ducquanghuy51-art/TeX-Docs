@@ -4,19 +4,22 @@
 \TCDefineTheme
   {
     name = probe ,
-    color.canvas    = {HTML}{FFF000} ,
-    color.ink       = {HTML}{FF00FF} ,
-    color.accent    = {HTML}{00FFFF} ,
-    color.muted     = {HTML}{00FF00} ,
-    color.alert     = {HTML}{FF0000} ,
-    color.axis      = {HTML}{0000FF} ,
-    color.grid      = {HTML}{FF8800} ,
-    color.region    = {HTML}{8800FF} ,
-    line.width      = 2pt ,
-    line.axis       = 2pt ,
-    line.curve      = 2pt ,
-    line.grid       = 2pt ,
-    point.radius    = 4pt
+    tokens =
+      {
+        color.canvas    = {HTML}{FFF000} ,
+        color.ink       = {HTML}{FF00FF} ,
+        color.primary   = {HTML}{00FFFF} ,
+        color.secondary = {HTML}{00FF00} ,
+        color.accent    = {HTML}{FF0000} ,
+        color.axis      = {HTML}{0000FF} ,
+        color.grid      = {HTML}{FF8800} ,
+        color.highlight = {HTML}{8800FF} ,
+        line.thin       = 2pt ,
+        line.normal     = 2pt ,
+        line.thick      = 2pt ,
+        mark.size       = 4pt ,
+        mark.radius     = 4pt
+      }
   }
 \TCTheme { name = probe }
 \ExplSyntaxOff

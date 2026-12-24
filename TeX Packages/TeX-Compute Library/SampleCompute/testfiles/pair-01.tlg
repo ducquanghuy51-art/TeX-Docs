@@ -1,0 +1,36 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: pair-define-then-solve
+============================================================
+object p1
+ type = Pair
+ state = solved
+ a = {3}{4}
+ b = {-2}{1}
+ sum = {-5}{4}
+ product = {-3}{2}
+ quotient = {-3}{8}
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+============================================================
+============================================================
+TEST 2: pair-solve-with-input
+============================================================
+object p2
+ type = Pair
+ state = solved
+ a = {7}{1}
+ b = {1}{2}
+ sum = {15}{2}
+ product = {7}{2}
+ quotient = {14}{1}
+============================================================
+============================================================
+TEST 3: pair-no-solution
+============================================================
+Package tccore Info: No solution: b = 0.
+Package tccore Info: There is no object 'p3'. Create it before reading it.
+============================================================

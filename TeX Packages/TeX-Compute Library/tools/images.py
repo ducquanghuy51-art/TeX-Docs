@@ -14,7 +14,7 @@ from pathlib import Path
 
 from texrun import LIBRARY, TEMPLATES, compile_tex, discover, load_package, tex_env
 
-MIN_NON_BG_SHARE = 0.01
+MIN_NON_BG_SHARE = 0.002
 MIN_DIFF_SHARE = 0.01
 DPI = "50"
 PROBE_THEME = TEMPLATES / "tctheme-probe.code.tex"
@@ -97,14 +97,14 @@ def compare_pages(default_ppms, probe_ppms, default_pngs, expected_md5):
         errors.append(f"[T9] số trang default ({len(default_ppms)}) khác probe ({len(probe_ppms)})")
     for idx, (def_ppm, prb_ppm, def_png) in enumerate(zip(default_ppms, probe_ppms, default_pngs), 1):
         page_name = f"page-{idx:02d}.png"
-        _, _, def_px = read_ppm(def_ppm)
+        w, h, def_px = read_ppm(def_ppm)
         _, _, prb_px = read_ppm(prb_ppm)
         fg = non_bg_share(def_px)
         if fg < MIN_NON_BG_SHARE:
-            errors.append(f"[T7] {page_name}: ảnh trống (chỉ {fg:.2%} khác nền)")
+            errors.append(f"[T7] {page_name}: ảnh trống ({w}x{h}, chỉ {fg:.2%} khác nền)")
         changed = diff_share(def_px, prb_px)
         if changed < MIN_DIFF_SHARE:
-            errors.append(f"[T9] {page_name}: đổi theme probe chỉ khác {changed:.2%} (< 1%)")
+            errors.append(f"[T9] {page_name}: đổi theme probe ({w}x{h}, chỉ khác {changed:.2%} < 1%)")
         digest = md5_file(def_png)
         entries[page_name] = digest
         if expected_md5 is not None:

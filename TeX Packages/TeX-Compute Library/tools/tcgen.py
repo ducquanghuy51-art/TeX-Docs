@@ -115,7 +115,7 @@ def render_entry_dtx(root, manifest, keys):
     # Bảng lệnh
     lines += [
         r"% \section{Commands}",
-        r"% \begin{tabular}{lll}",
+        r"% {\small\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.2cm}@{}}",
         r"% Command & Group & Keys \\",
     ]
     used_keys = set()
@@ -134,13 +134,13 @@ def render_entry_dtx(root, manifest, keys):
             used_keys.update(d_keys)
             drw_keys = ["id!", "theme", "style", *d_keys, *COMMON_KEYS]
             lines.append(rf"% \cs{{{prefix}Draw{obj}}} & N5 & {_esc_tex(', '.join(drw_keys))} \\")
-    lines += [r"% \end{tabular}", "%"]
+    lines += [r"% \end{tabular}}", "%"]
 
     # Bảng khóa
     used_keys.update(["id", "theme", "style", "limit", *COMMON_KEYS])
     lines += [
         r"% \section{Keys}",
-        r"% \begin{tabular}{lllp{4.5cm}}",
+        r"% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.0cm}@{}}",
         r"% Key & Type & Default & Meaning \\",
     ]
     for key in sorted(used_keys):
@@ -149,19 +149,19 @@ def render_entry_dtx(root, manifest, keys):
         default = info.get("default", "")
         kmean = info.get("meaning", "")
         lines.append(rf"% {_esc_tex(key)} & {_esc_tex(ktype)} & {_esc_tex(default)} & {_esc_tex(kmean)} \\")
-    lines += [r"% \end{tabular}", "%"]
+    lines += [r"% \end{tabular}}", "%"]
 
     # Bảng trường của mỗi đối tượng
     lines += [
         r"% \section{Fields}",
-        r"% \begin{tabular}{llll}",
+        r"% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{2.8cm}@{}}",
         r"% Object & Field & Type & Written by \\",
     ]
     for obj, spec in objects.items():
         if "solve" in spec:
             for field, ftype in spec["solve"].get("fields", {}).items():
                 lines.append(rf"% {_esc_tex(obj)} & {_esc_tex(field)} & {_esc_tex(ftype)} & \cs{{{prefix}Solve{obj}}} \\")
-    lines += [r"% \end{tabular}", "%"]
+    lines += [r"% \end{tabular}}", "%"]
 
     # Bảng thông báo
     messages = manifest.get("messages", {})
@@ -199,16 +199,19 @@ def render_entry_dtx(root, manifest, keys):
         rf"\ProvidesExplPackage{{{name}}}{{@DATE@}}{{@VERSION@}}",
         rf"  {{{meaning}}}",
     ]
-    if not is_core:
-        lines.append(r"\RequirePackage { tccore }")
     lines += [
         rf"\keys_define:nn {{ {name} }}",
         r"  { draw .bool_gset:N = \g_@@_draw_bool }",
         rf"\ProcessKeyOptions [ {name} ]",
     ]
     if not is_core:
-        lines.append(rf"\tc_command_prefix:n {{ {prefix} }}")
-        lines.append(rf"\file_input:n {{ {name}-msg.code.tex }}")
+        lines += [
+            r"\bool_if:NTF \g_@@_draw_bool",
+            r"  { \RequirePackage [ draw ] { tccore } }",
+            r"  { \RequirePackage { tccore } }",
+            rf"\tc_command_prefix:n {{ {prefix} }}",
+            rf"\file_input:n {{ {name}-msg.code.tex }}",
+        ]
     else:
         for mod in manifest.get("modules", []):
             if mod != "draw" and (root / "src" / f"{name}-{mod}.dtx").is_file():
@@ -217,7 +220,9 @@ def render_entry_dtx(root, manifest, keys):
             lines.append(rf"\file_input:n {{ {name}-keys.code.tex }}")
         for theme in manifest.get("themes", []):
             if (root / "src" / f"tctheme-{theme}.dtx").is_file():
-                lines.append(rf"\file_input:n {{ tctheme-{theme}.code.tex }}")
+                lines.append(
+                    rf"\ExplSyntaxOff \input{{tctheme-{theme}.code.tex}} \ExplSyntaxOn"
+                )
     if has_common:
         lines.append(rf"\file_input:n {{ {name}-common.code.tex }}")
     for spec in objects.values():
@@ -274,7 +279,8 @@ def render_api_dtx(manifest):
             rf"\tc_command_new:nnn {{ {prefix}Define{obj} }}",
             f"  {{ {_join_keys(def_keys)} }}",
             "  {",
-            rf"    \tc_object_begin:nnnn {{ {obj} }} {{ define }} {{ {prefix}Define{obj} }} {{ {', '.join(all_in)} }}",
+            rf"    \tc_object_begin:nnnn {{ {obj} }} {{ define }}",
+            rf"      {{ {prefix}Define{obj} }} {{ {', '.join(all_in)} }}",
             rf"    \{name}_{mod}_define:",
             r"    \tc_object_commit:",
             "  }",
@@ -286,7 +292,8 @@ def render_api_dtx(manifest):
                 rf"\tc_command_new:nnn {{ {prefix}Solve{obj} }}",
                 f"  {{ {_join_keys(sol_keys)} }}",
                 "  {",
-                rf"    \tc_object_begin:nnnn {{ {obj} }} {{ solve }} {{ {prefix}Solve{obj} }} {{ {', '.join(all_in)} }}",
+                rf"    \tc_object_begin:nnnn {{ {obj} }} {{ solve }}",
+                rf"      {{ {prefix}Solve{obj} }} {{ {', '.join(all_in)} }}",
                 r"    \tc_object_if_input:T",
                 "      {",
                 rf"        \tc_object_require:n {{ {', '.join(req_no_bang)} }}",
@@ -440,7 +447,13 @@ def render_figures_tex(root, manifest, keys):
         r"\documentclass{article}",
         rf"\usepackage[draw]{{{name}}}",
         r"\pagestyle{empty}",
+        r"\setlength{\parindent}{0pt}\setlength{\hoffset}{-1in}\setlength{\voffset}{-1in}",
+        r"\setlength{\topmargin}{0.4cm}\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}",
+        r"\setlength{\oddsidemargin}{0.5cm}\setlength{\evensidemargin}{0.5cm}",
+        r"\setlength{\textwidth}{8cm}\setlength{\textheight}{3.2cm}",
         r"\begin{document}",
+        r"\paperwidth=9cm\paperheight=4cm",
+        r"\ifdefined\pdfpagewidth\pdfpagewidth=9cm\pdfpageheight=4cm\fi",
     ]
     idx = 0
     for obj, spec in objects.items():

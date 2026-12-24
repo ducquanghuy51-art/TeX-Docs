@@ -1,0 +1,12 @@
+% G4: mỗi kiểu đối tượng một bài, lặp năm vòng.
+\documentclass{article}
+\usepackage{fastsample}
+\begin{document}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ROUNDS { \int_step_inline:nn { 5 } }
+\ExplSyntaxOff
+\ROUNDS{%
+  \SampleSolvePair{id=p, a=355/113, b=-22/7}%
+}
+x
+\end{document}
