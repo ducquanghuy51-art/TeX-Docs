@@ -52,7 +52,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-B | P-Prob-A |  | xong | rebuild-p-prob-b | e8c0208 | 20/20 job xanh (run 51616908993); thêm 49 khóa fastprob, 24 .tlg |
 | P-Prob-O-count | P-Prob-B |  | đang làm | rebuild-p-prob-o-count | |  |
 | P-Prob-O-newton | P-Prob-B |  | chưa làm | | |  |
-| P-Prob-O-classical | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-classical | P-Prob-B |  | đang làm | rebuild-p-prob-o-classical | |  |
 | P-Prob-O-urn | P-Prob-B |  | chưa làm | | |  |
 | P-Prob-O-incexc | P-Prob-B |  | đang làm | rebuild-p-prob-o-incexc | |  |
 | P-Prob-O-events | P-Prob-B |  | chưa làm | | |  |
