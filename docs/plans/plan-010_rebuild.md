@@ -49,7 +49,7 @@ Hai cách chạy, chọn theo công cụ:
 - **Một agent** (một cuộc trò chuyện Antigravity, Gemini CLI hay Claude Code): agent vừa là điều phối vừa là thợ. Mỗi lần làm một thẻ, theo 0.0.
 - **Nhiều agent song song** (Agent Manager của Antigravity, subagent của Claude Code, nhiều cửa sổ):
   - Chỉ một agent làm điều phối. Chỉ điều phối sửa `status.md` và gộp nhánh.
-  - Mỗi thợ làm trong một thư mục riêng, tạo bằng `git worktree add "D:/w/<mã thẻ>" -b rebuild-<mã thẻ> rebuild`.
+  - Mỗi thợ làm trong một thư mục riêng, tạo bằng `git worktree add "/tmp/w/<mã thẻ>" -b rebuild-<mã thẻ> rebuild` (trên Linux / Cloud sandbox) hoặc `git worktree add "D:/w/<mã thẻ>" -b rebuild-<mã thẻ> rebuild` (trên Windows).
   - Hai thợ không bao giờ sửa cùng một tệp. `keys.toml` chỉ điều phối sửa; thợ cần khóa mới thì ghi vào báo cáo.
   - Máy yếu: chạy song song tối đa **bốn** thợ. Việc nặng nằm trên Actions, nên mỗi thợ ở máy chỉ soạn tệp và chạy `git`.
 
@@ -97,7 +97,7 @@ Không được: <điều dễ làm sai>
    - Chỉ tin báo cáo có dòng `sha:` bằng `git rev-parse HEAD`.
    - Chưa có thì đợi 90 giây (PowerShell `Start-Sleep -Seconds 90`, bash `sleep 90`) rồi `fetch` lại. Mỗi vòng mất 4–8 phút.
    - Không cần trình duyệt. Người dùng muốn xem thì đưa đường dẫn `https://github.com/ducquanghuy51-art/TeX-Docs/actions`. Có `gh` thì `gh run list --branch <nhánh> --limit 5` cũng được.
-   - Job `fast` hoặc `tools` không ghi vào `ci-report`. Hai job này đỏ thì xem bằng `gh run view <id> --log-failed`, hoặc nhờ người dùng chép lỗi.
+   - Mọi job (`fast` khi lỗi, `tools`, `perf`, và bốn job `full`) đều ghi vào nhánh `ci-report` (`reports/<nhánh>/<job>.txt`). PDF tài liệu và ảnh render mới nhất từ `*-rest-latest` tự động xuất tại `origin/ci-report:previews/<nhánh>/<gói>/` (kèm mục lục `previews/README.md`) và trong GitHub Actions Artifacts (giữ 14 ngày).
 3. Test mới cần `.tlg`: commit có dòng `[bless pdftex <Gói> <test1> <test2>]` (hoặc `all`). Lấy kết quả ở `origin/ci-report:bless/<nhánh>/<Gói>/`. Đọc từng tệp theo bảng kiểm 0.4.1, rồi chép vào `testfiles/` và commit (không có dòng `bless`).
 4. Lặp tới khi bốn job `success` cho sha cuối.
 

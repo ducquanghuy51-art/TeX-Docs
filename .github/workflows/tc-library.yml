@@ -5,6 +5,7 @@ on:
     paths: &paths
       - "TeX Packages/TeX-Compute Library/**"
       - ".github/workflows/tc-library.yml"
+      - ".github/scripts/**"
   pull_request:
     paths: *paths
   workflow_dispatch:
@@ -23,12 +24,21 @@ env:
 jobs:
   fast:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python "$LIBRARY/tools/check.py" fast
+      - run: |
+          set -o pipefail
+          python "$LIBRARY/tools/check.py" fast 2>&1 | tee "$RUNNER_TEMP/fast.txt"
+      - name: Báo cáo khi lỗi
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh fast "$RUNNER_TEMP/fast.txt" "${{ job.status }}"
 
   plan:
     needs: fast
@@ -101,6 +111,36 @@ jobs:
         run: |
           set -o pipefail
           python "$LIBRARY/tools/check.py" full --no-tools --package "${{ matrix.package }}" --part "${{ matrix.part }}" 2>&1 | tee "$RUNNER_TEMP/out.txt"
+      - name: Gom PDF và ảnh preview
+        if: always() && matrix.part == 'rest' && matrix.texlive == 'latest'
+        run: |
+          pkg="${{ matrix.package }}"
+          dest="$RUNNER_TEMP/preview/$pkg"
+          mkdir -p "$dest"
+          count=0
+          if [ -d "$LIBRARY/$pkg/build/doc" ]; then
+            for f in "$LIBRARY/$pkg/build/doc"/*.pdf; do
+              [ -f "$f" ] && cp "$f" "$dest/" && count=$((count + 1))
+            done
+          fi
+          if [ -d "$LIBRARY/$pkg/build" ]; then
+            while IFS= read -r f; do
+              [ -f "$f" ] && cp "$f" "$dest/" && count=$((count + 1))
+            done < <(find "$LIBRARY/$pkg/build" -type f -name '*.png' | sort)
+          fi
+          if [ "$count" -gt 0 ]; then
+            echo "PREVIEW_DIR=$RUNNER_TEMP/preview" >> "$GITHUB_ENV"
+            echo "HAS_PREVIEW=1" >> "$GITHUB_ENV"
+            echo "Đã gom $count tệp preview cho $pkg."
+          fi
+      - name: Lưu Artifact PDF và ảnh
+        if: always() && env.HAS_PREVIEW == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.package }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/preview/${{ matrix.package }}
+          retention-days: 14
+          if-no-files-found: ignore
       - name: Báo cáo
         if: always()
         env:

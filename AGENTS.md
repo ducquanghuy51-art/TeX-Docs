@@ -39,3 +39,13 @@ Tài liệu này quy định nguyên tắc phối hợp ở cấp workspace gố
 | `docs/reviews/` | Báo cáo rà soát liên dự án (`review-NNN_<ten>.md`). |
 | `scripts/` | Công cụ tự động hóa cấp workspace (`sync-packages.*`, `dev.ps1`). |
 | `.vscode/` | Cấu hình multi-root workspace (`tex-docs.code-workspace`) và `tasks.json`. |
+
+---
+
+## 4. Vận hành trên Cloud & Antigravity Mobile (Plan 011)
+
+- Chi tiết xem tại [`docs/plans/plan-011_cloud-workflow.md`](docs/plans/plan-011_cloud-workflow.md).
+- **Môi trường Cloud Linux (Antigravity Remote Agents)**: dùng `bash`, worktree tại `/tmp/w/<mã thẻ>`, không phụ thuộc đường dẫn `D:/` hay PowerShell.
+- **Đọc kết quả CI**: mọi job (`fast` khi lỗi, `tools`, `perf`, và các job `full`) đều ghi báo cáo vào `origin/ci-report:reports/<nhánh>/<job>.txt`.
+- **Xem PDF & ảnh render**: mở `origin/ci-report:previews/README.md` (hoặc GitHub Actions Artifacts, giữ 14 ngày).
+- **Biên dịch `.tex` tùy ý trên cloud**: chạy workflow `.github/workflows/render-pdf.yml` (`workflow_dispatch`, chọn `tex_path`, `engine`, `install_library`).

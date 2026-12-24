@@ -25,9 +25,32 @@ for try in 1 2 3 4 5; do
   if [ -n "${BLESS_DIR:-}" ] && [ -d "$BLESS_DIR" ]; then
     mkdir -p "$dir/rb/bless/$branch"; cp -r "$BLESS_DIR"/. "$dir/rb/bless/$branch/"
   fi
+  if [ -n "${PREVIEW_DIR:-}" ] && [ -d "$PREVIEW_DIR" ]; then
+    mkdir -p "$dir/rb/previews/$branch"
+    cp -r "$PREVIEW_DIR"/. "$dir/rb/previews/$branch/"
+    {
+      echo "# Xem trước PDF và ảnh render (tự động từ CI)"
+      echo
+      echo "Cập nhật từ nhánh \`$branch\` (job \`$job\`, sha \`${GITHUB_SHA:0:7}\`)."
+      echo
+      (cd "$dir/rb/previews" && find . -type f \( -name '*.pdf' -o -name '*.png' \) | sed 's|^\./||' | sort | while IFS= read -r rel; do
+        echo "- [$rel]($rel)"
+      done)
+    } > "$dir/rb/previews/README.md"
+  fi
   git -C "$dir/rb" add -A
-  git -C "$dir/rb" -c user.name=ci -c user.email=ci@example.invalid commit -q -m "report $branch $job" || exit 0
-  git -C "$dir/rb" push -q origin ci-report && exit 0
+  git -C "$dir/rb" -c user.name=ci -c user.email=ci@example.invalid commit -q -m "report $branch $job" || pushed=1
+  if [ "${pushed:-0}" -eq 1 ] || git -C "$dir/rb" push -q origin ci-report; then
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ] && [ -n "${PREVIEW_DIR:-}" ] && [ -d "$PREVIEW_DIR" ]; then
+      {
+        echo "### Xem trực tiếp PDF / ảnh render (\`$branch\`)"
+        (cd "$PREVIEW_DIR" && find . -type f \( -name '*.pdf' -o -name '*.png' \) | sed 's|^\./||' | sort | while IFS= read -r rel; do
+          echo "- [$rel](https://github.com/${GITHUB_REPOSITORY}/blob/ci-report/previews/${branch}/${rel})"
+        done)
+      } >> "$GITHUB_STEP_SUMMARY"
+    fi
+    exit 0
+  fi
   sleep $((try * 2))
 done
 exit 0

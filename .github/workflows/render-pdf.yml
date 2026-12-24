@@ -1,0 +1,130 @@
+name: Render PDF (Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tex_path:
+        description: "Đường dẫn tệp .tex cần biên dịch (tính từ gốc repo)"
+        required: true
+        type: string
+      engine:
+        description: "Engine LaTeX"
+        required: true
+        default: pdflatex
+        type: choice
+        options:
+          - pdflatex
+          - xelatex
+          - lualatex
+      install_library:
+        description: "Cài TeX-Compute Library trước khi biên dịch"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  LIBRARY: TeX Packages/TeX-Compute Library
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: TeX-Live/setup-texlive-action@v3
+        with:
+          packages: |
+            scheme-basic
+            collection-latexrecommended
+            collection-fontsrecommended
+            collection-xetex
+            collection-luatex
+            l3build
+            alphalph
+            enumitem
+            fancyvrb
+            hologo
+            hypdoc
+            underscore
+            makeindex
+            pgf
+            csquotes
+            vntex
+            babel-french
+            hyphen-french
+            babel-vietnamese
+            beamer
+            hyperref
+      - name: Cài pdftoppm để xuất PNG từng trang
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Cài TeX-Compute Library vào TEXMFHOME
+        if: inputs.install_library
+        run: |
+          set -eu
+          home="$RUNNER_TEMP/texmf"
+          mkdir -p "$home"
+          if [ -f "$LIBRARY/core/build.lua" ]; then
+            (cd "$LIBRARY/core" && l3build install --texmfhome "$home")
+          fi
+          for toml in "$LIBRARY"/*/package.toml; do
+            [ -f "$toml" ] || continue
+            pkg="$(dirname "$toml")"
+            base="$(basename "$pkg")"
+            case "$base" in
+              core|tools) continue ;;
+            esac
+            if [ -f "$pkg/build.lua" ]; then
+              (cd "$pkg" && l3build install --texmfhome "$home")
+            fi
+          done
+          echo "TEXMFHOME=$home" >> "$GITHUB_ENV"
+      - name: Biên dịch PDF và xuất PNG
+        env:
+          TEX_PATH: ${{ inputs.tex_path }}
+          ENGINE: ${{ inputs.engine }}
+        run: |
+          set -eu
+          if [ ! -f "$TEX_PATH" ]; then
+            echo "Không tìm thấy tệp: $TEX_PATH" | tee "$RUNNER_TEMP/render.log"
+            exit 1
+          fi
+          tex_dir="$(dirname "$TEX_PATH")"
+          tex_base="$(basename "$TEX_PATH")"
+          stem="${tex_base%.tex}"
+          out_dir="$RUNNER_TEMP/render_out"
+          preview_dir="$RUNNER_TEMP/preview/manual/$stem"
+          mkdir -p "$out_dir" "$preview_dir"
+          rc=0
+          for pass in 1 2; do
+            (cd "$tex_dir" && "$ENGINE" -interaction=nonstopmode -halt-on-error -output-directory="$out_dir" "$tex_base") >> "$RUNNER_TEMP/render.log" 2>&1 || rc=$?
+            [ "$rc" -eq 0 ] || break
+          done
+          if [ -f "$out_dir/$stem.pdf" ]; then
+            cp "$out_dir/$stem.pdf" "$preview_dir/"
+            pdftoppm -png -r 150 "$out_dir/$stem.pdf" "$out_dir/page"
+            for png in "$out_dir"/page-*.png; do
+              [ -f "$png" ] && cp "$png" "$preview_dir/"
+            done
+          fi
+          if [ -f "$out_dir/$stem.log" ]; then
+            cp "$out_dir/$stem.log" "$preview_dir/"
+          elif [ -f "$RUNNER_TEMP/render.log" ]; then
+            cp "$RUNNER_TEMP/render.log" "$preview_dir/"
+          fi
+          echo "PREVIEW_DIR=$RUNNER_TEMP/preview" >> "$GITHUB_ENV"
+          exit "$rc"
+      - name: Lưu Artifact PDF và ảnh
+        if: always() && env.PREVIEW_DIR != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-pdf-${{ github.run_id }}
+          path: ${{ runner.temp }}/preview/manual
+          retention-days: 14
+          if-no-files-found: warn
+      - name: Xuất link xem trực tiếp trên ci-report
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/report.sh render-pdf "$RUNNER_TEMP/render.log" "${{ job.status }}"
