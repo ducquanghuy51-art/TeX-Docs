@@ -1,0 +1,77 @@
+status: failure
+sha: 309ef859a4c497272ceee64c223dd9ded3332fd4
+job: ProbCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  ProbCompute: l3build doc
+  ProbCompute: l3build ctan
+  ProbCompute: cài sạch
+  ProbCompute: bỏ qua stub oracle classical --self-test
+  ProbCompute: bỏ qua stub oracle count --self-test
+  ProbCompute: bỏ qua stub oracle distribution --self-test
+  ProbCompute: bỏ qua stub oracle events --self-test
+  ProbCompute: bỏ qua stub oracle incexc --self-test
+  ProbCompute: bỏ qua stub oracle newton --self-test
+  ProbCompute: bỏ qua stub oracle rv --self-test
+  ProbCompute: bỏ qua stub oracle table --self-test
+  ProbCompute: bỏ qua stub oracle tree --self-test
+  ProbCompute: bỏ qua stub oracle urn --self-test
+  ProbCompute: oracle.py
+  ProbCompute: bỏ qua stub oracle classical
+  ProbCompute: bỏ qua stub oracle count
+  ProbCompute: bỏ qua stub oracle distribution
+  ProbCompute: bỏ qua stub oracle events
+  ProbCompute: bỏ qua stub oracle incexc
+  ProbCompute: bỏ qua stub oracle newton
+  ProbCompute: bỏ qua stub oracle rv
+  ProbCompute: bỏ qua stub oracle table
+  ProbCompute: bỏ qua stub oracle tree
+  ProbCompute: bỏ qua stub oracle urn
+  ProbCompute: bỏ qua images.py (stub)
+[G6] ProbCompute: fastprob-user.log: Overfull \vbox (139.9022pt too high) has occurred while \output is active []
+[G6] ProbCompute: fastprob-user.log: Overfull \vbox (455.06488pt too high) has occurred while \output is active []
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 243--244
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 244--245
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 245--246
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 246--247
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 247--248
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 248--249
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 249--250
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 250--251
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 251--252
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 252--253
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 253--254
+[G6] ProbCompute: fastprob-user.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 254--255
+[G6] ProbCompute: fastprob.log: Overfull \vbox (139.9022pt too high) has occurred while \output is active []
+[G6] ProbCompute: fastprob.log: Overfull \vbox (455.06488pt too high) has occurred while \output is active []
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 243--244
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 244--245
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 245--246
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 246--247
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 247--248
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 248--249
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 249--250
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 250--251
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 251--252
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 252--253
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 253--254
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.45128pt too wide) in paragraph at lines 254--255
+[G6] ProbCompute: fastprob.log: Overfull \hbox (50.17662pt too wide) in paragraph at lines 384--384
+[G6] ProbCompute: fastprob.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 384--384
+[G6] ProbCompute: fastprob.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 384--384
+[G6] ProbCompute: fastprob.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 384--384
+[G6] ProbCompute: fastprob.log: Overfull \hbox (36.00165pt too wide) in paragraph at lines 384--384
+[G6] ProbCompute: fastprob.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 384--384
+[ctan] ProbCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  classical-01 (1/24)
+Error: failed to find any reference or expectation file for classical-01!
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+HỎNG: 35 lỗi
