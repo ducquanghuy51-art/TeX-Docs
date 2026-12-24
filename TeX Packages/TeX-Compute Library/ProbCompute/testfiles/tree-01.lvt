@@ -1,5 +1,4 @@
-% T1: Tree (stub); messages raised here: not-implemented
-% Planned fields: prob, complement, numerator, denominator, posterior, branch-names, branch-probs, child-parents, child-names, child-probs
+% T1: Tree (total, bayes, define-only, errors, all 10 fields)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -10,8 +9,82 @@
 \ProbSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{tree-stub}{
-  \ProbSolveTree{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{tree-total}{
+  \ProbSolveTree{
+    id = t1,
+    branches = {A/0.6, B/0.4},
+    children = {A/X/0.2, A/Y/0.8, B/X/0.5, B/Y/0.5},
+    root-label = Start,
+    ask = total,
+    event = X
+  }
+  \TYPE{prob=\ProbVal{t1.prob}}
+  \TYPE{complement=\ProbVal{t1.complement}}
+  \TYPE{numerator=\ProbVal{t1.numerator}}
+  \TYPE{denominator=\ProbVal{t1.denominator}}
+  \TYPE{posterior=\ProbVal{t1.posterior}}
+  \TYPE{branch-names=\ProbVal{t1.branch-names}}
+  \TYPE{branch-probs=\ProbVal{t1.branch-probs}}
+  \TYPE{child-parents=\ProbVal{t1.child-parents}}
+  \TYPE{child-names=\ProbVal{t1.child-names}}
+  \TYPE{child-probs=\ProbVal{t1.child-probs}}
+}
+\TEST{tree-bayes}{
+  \ProbSolveTree{
+    id = t2,
+    branches = {A/0.6, B/0.4},
+    children = {A/X/0.2, A/Y/0.8, B/X/0.5, B/Y/0.5},
+    ask = bayes,
+    hypothesis = A,
+    evidence = X
+  }
+  \TYPE{prob=\ProbVal{t2.prob}}
+  \TYPE{complement=\ProbVal{t2.complement}}
+  \TYPE{numerator=\ProbVal{t2.numerator}}
+  \TYPE{denominator=\ProbVal{t2.denominator}}
+  \TYPE{posterior=\ProbVal{t2.posterior}}
+  \TYPE{branch-names=\ProbVal{t2.branch-names}}
+  \TYPE{branch-probs=\ProbVal{t2.branch-probs}}
+  \TYPE{child-parents=\ProbVal{t2.child-parents}}
+  \TYPE{child-names=\ProbVal{t2.child-names}}
+  \TYPE{child-probs=\ProbVal{t2.child-probs}}
+}
+\TEST{tree-bayes-three}{
+  \ProbDefineTree{
+    id = t3,
+    branches = {A/1/3, B/1/3, C/1/3},
+    children = {A/D/1/10, A/N/9/10, B/D/1/5, B/N/4/5, C/D/3/10, C/N/7/10}
+  }
+  \ProbSolveTree{ id = t3, ask = bayes, hypothesis = C, evidence = D }
+  \TYPE{numerator=\ProbVal{t3.numerator}}
+  \TYPE{denominator=\ProbVal{t3.denominator}}
+  \TYPE{posterior=\ProbVal{t3.posterior}}
+  \TYPE{prob=\ProbVal{t3.prob}}
+  \TYPE{complement=\ProbVal{t3.complement}}
+}
+\TEST{tree-errors}{
+  \ProbSolveTree{ id = e1, branches = {A/0.3, B/0.4} }
+  \ProbSolveTree{
+    id = e2,
+    branches = {A/0.6, B/0.4},
+    children = {A/X/0.3, A/Y/0.5},
+    ask = total,
+    event = X
+  }
+  \ProbSolveTree{
+    id = e3,
+    branches = {A/0.6, B/0.4},
+    children = {C/X/1},
+    ask = total,
+    event = X
+  }
+  \ProbSolveTree{
+    id = e4,
+    branches = {A/1/2, B/1/2},
+    children = {A/X/0, A/Y/1, B/X/0, B/Y/1},
+    ask = bayes,
+    hypothesis = A,
+    evidence = X
+  }
 }
 \END

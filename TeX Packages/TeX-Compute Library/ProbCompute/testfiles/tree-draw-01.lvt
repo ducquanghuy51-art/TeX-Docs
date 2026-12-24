@@ -1,4 +1,4 @@
-% T1: Tree draw (stub); messages raised here: not-implemented
+% T1: Tree draw (2-level probability tree via tc_draw_*)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -12,10 +12,24 @@
 \ProbSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{tree-draw-stub}{
+\TEST{tree-draw-two}{
   \par
-  \ProbDefineTree{ id = d1 }
+  \ProbDefineTree{
+    id = d1,
+    branches = {A/0.6, B/0.4},
+    children = {A/X/0.2, A/Y/0.8, B/X/0.5, B/Y/0.5},
+    root-label = S
+  }
   \ProbDrawTree{ id = d1 }
+  \par
+}
+\TEST{tree-draw-branches-only}{
+  \par
+  \ProbSolveTree{
+    id = d2,
+    branches = {A/1/2, B/1/2}
+  }
+  \ProbDrawTree{ id = d2 }
   \par
 }
 \END

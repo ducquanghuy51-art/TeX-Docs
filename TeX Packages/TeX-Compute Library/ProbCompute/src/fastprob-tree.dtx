@@ -6,23 +6,22 @@
 %
 % \section{Tree}
 %
-% Stub for |Tree| (to be implemented in P-Prob-O-tree).
+% Two-level probability tree, law of total probability, and Bayes' rule.
 %
 % \begin{function}{\fastprob_tree_define:}
 %   \begin{syntax}
 %     \cs{fastprob_tree_define:}
 %   \end{syntax}
-%   Called inside a transaction opened by the generated commands.
-%   Not expandable.
+%   Validates and stores |branches|, optional |children|, and |root-label|
+%   plus parsed tree lists in the transaction buffer. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastprob_tree_solve:}
 %   \begin{syntax}
 %     \cs{fastprob_tree_solve:}
 %   \end{syntax}
-%   Called inside a transaction opened by the generated commands.
-%   Stub (not implemented yet).
-%   Not expandable.
+%   Computes all 10 fields of |Tree| using exact \pkg{tccore} rational
+%   arithmetic. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -34,13 +33,464 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
+\cs_generate_variant:Nn \prop_get:NnNTF { NVN }
+\cs_generate_variant:Nn \prop_if_in:NnTF { NeTF }
+\cs_generate_variant:Nn \prop_item:Nn { Ne }
+\cs_generate_variant:Nn \prop_put:Nnn { NVV }
+\cs_generate_variant:Nn \seq_if_in:NnF { NVF }
+\cs_generate_variant:Nn \seq_if_in:NnTF { NVTF }
+\cs_generate_variant:Nn \seq_put_right:Nn { NV }
+\cs_generate_variant:Nn \str_if_eq:nnTF { enTF }
+\cs_generate_variant:Nn \str_if_eq:nnF { VnF }
+\cs_generate_variant:Nn \str_case:nnF { VnF }
+\cs_generate_variant:Nn \tc_object_fail:nnn { nVn }
+\cs_generate_variant:Nn \tc_rat_cmp:nn { Vn }
+\cs_generate_variant:Nn \tc_rat_add:nn { VV }
+\cs_generate_variant:Nn \tc_rat_mul:nn { VV }
+\cs_generate_variant:Nn \tc_rat_div:nn { VV }
+\cs_generate_variant:Nn \tc_rat_sub:nn { nV }
+\prop_new:N \l_@@_tr_sum_prop
+\prop_new:N \l_@@_tr_br_prop
+\prop_new:N \l_@@_tr_ch_prop
+\seq_new:N \l_@@_tr_br_seq
+\seq_new:N \l_@@_tr_cn_seq
+\seq_new:N \l_@@_tr_pair_seq
+\seq_new:N \l_@@_tr_item_seq
+\seq_new:N \l_@@_tr_match_seq
+\seq_new:N \l_@@_tr_num_seq
+\tl_new:N \l_@@_tr_raw_tl
+\tl_new:N \l_@@_tr_root_tl
+\tl_new:N \l_@@_tr_ch_tl
+\tl_new:N \l_@@_tr_bn_tl
+\tl_new:N \l_@@_tr_bp_tl
+\tl_new:N \l_@@_tr_cp_tl
+\tl_new:N \l_@@_tr_cn_tl
+\tl_new:N \l_@@_tr_cpr_tl
+\tl_new:N \l_@@_tr_name_tl
+\tl_new:N \l_@@_tr_par_tl
+\tl_new:N \l_@@_tr_key_tl
+\tl_new:N \l_@@_tr_p_tl
+\tl_new:N \l_@@_tr_sum_tl
+\tl_new:N \l_@@_tr_val_tl
+\tl_new:N \l_@@_tr_num_tl
+\tl_new:N \l_@@_tr_den_tl
+\tl_new:N \l_@@_tr_ask_tl
+\tl_new:N \l_@@_tr_ev_tl
+\tl_new:N \l_@@_tr_hyp_tl
+\tl_new:N \l_@@_tr_cond_tl
+\tl_new:N \l_@@_tr_term_tl
+\tl_new:N \l_@@_tr_post_tl
+\bool_new:N \l_@@_tr_ok_bool
+\regex_const:Nn \c_@@_tr_br_regex
+  { \A \s* ( [A-Za-z] [A-Za-z0-9]* ) \s* / \s* (.+?) \s* \Z }
+\regex_const:Nn \c_@@_tr_ch_regex
+  {
+    \A \s* ( [A-Za-z] [A-Za-z0-9]* ) \s* / \s*
+    ( [A-Za-z] [A-Za-z0-9]* ) \s* / \s* (.+?) \s* \Z
+  }
+\regex_const:Nn \c_@@_tr_num_regex
+  {
+    \A \s* ( [\+\-]? ) \s* ( \d+ )
+    (?: [\.\,] ( \d+ ) | \s* / \s* ( [\+\-]? \d+ ) )? \s* \Z
+  }
+\cs_new:Npn \@@_tr_rat_plain:nn #1#2
+  { \str_if_eq:nnTF {#2} { 1 } {#1} { #1 / #2 } }
+\cs_new:Npn \@@_tr_rat_fmt:n #1 { \@@_tr_rat_plain:nn #1 }
+\cs_generate_variant:Nn \@@_tr_rat_fmt:n { V }
+\cs_new_protected:Npn \@@_tr_fail:nn #1#2
+  {
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \bool_set_false:N \l_@@_tr_ok_bool
+        \tc_object_fail:nnn { bad-input } {#1} {#2}
+      }
+  }
+\cs_generate_variant:Nn \@@_tr_fail:nn { Vn }
+\cs_new_protected:Npn \@@_tr_append:Nn #1#2
+  {
+    \tl_if_empty:NF #1 { \tl_put_right:Nn #1 { ,~ } }
+    \tl_put_right:Nn #1 {#2}
+  }
+\cs_generate_variant:Nn \@@_tr_append:Nn { NV, Ne }
+\cs_new_protected:Npn \@@_tr_reset:
+  {
+    \bool_set_true:N \l_@@_tr_ok_bool
+    \prop_clear:N \l_@@_tr_sum_prop
+    \prop_clear:N \l_@@_tr_br_prop
+    \prop_clear:N \l_@@_tr_ch_prop
+    \seq_clear:N \l_@@_tr_br_seq
+    \seq_clear:N \l_@@_tr_cn_seq
+    \seq_clear:N \l_@@_tr_pair_seq
+    \tl_clear:N \l_@@_tr_bn_tl
+    \tl_clear:N \l_@@_tr_bp_tl
+    \tl_clear:N \l_@@_tr_cp_tl
+    \tl_clear:N \l_@@_tr_cn_tl
+    \tl_clear:N \l_@@_tr_cpr_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Parsing exact probabilities in $[0,1]$}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tr_prob:nnN #1#2#3
+  {
+    \tl_set:Nn #3 { { 0 } { 1 } }
+    \regex_extract_once:NnNTF \c_@@_tr_num_regex {#2}
+      \l_@@_tr_num_seq
+      { \@@_tr_prob_build:nnN {#1} {#2} #3 }
+      { \@@_tr_fail:nn {#2} {#1} }
+  }
+\cs_new_protected:Npn \@@_tr_prob_build:nnN #1#2#3
+  {
+    \tl_set:Ne \l_@@_tr_num_tl
+      {
+        \seq_item:Nn \l_@@_tr_num_seq { 2 }
+        \seq_item:Nn \l_@@_tr_num_seq { 3 }
+        \seq_item:Nn \l_@@_tr_num_seq { 4 }
+      }
+    \tl_set:Ne \l_@@_tr_den_tl
+      { \seq_item:Nn \l_@@_tr_num_seq { 5 } }
+    \tl_if_empty:NT \l_@@_tr_den_tl
+      {
+        \tl_set:Ne \l_@@_tr_den_tl
+          {
+            1
+            \prg_replicate:nn
+              { \str_count:e { \seq_item:Nn \l_@@_tr_num_seq { 4 } } }
+              { 0 }
+          }
+      }
+    \str_if_eq:enTF { \tc_bigint_norm:n { \l_@@_tr_den_tl } } { 0 }
+      { \@@_tr_fail:nn {#2} {#1} }
+      {
+        \tl_set:Ne #3
+          {
+            \exp_args:Nee \tc_rat_norm:nn
+              { \tc_bigint_norm:n { \l_@@_tr_num_tl } }
+              { \tc_bigint_norm:n { \l_@@_tr_den_tl } }
+          }
+        \@@_tr_prob_range:nnN {#1} {#2} #3
+      }
+  }
+\cs_generate_variant:Nn \str_count:n { e }
+\cs_new_protected:Npn \@@_tr_prob_range:nnN #1#2#3
+  {
+    \bool_lazy_or:nnT
+      { \int_compare_p:n { \tc_rat_cmp:Vn #3 { { 0 } { 1 } } < 0 } }
+      { \int_compare_p:n { \tc_rat_cmp:Vn #3 { { 1 } { 1 } } > 0 } }
+      { \@@_tr_fail:nn {#2} {#1} }
+  }
+\cs_new_protected:Npn \@@_tr_sum_one:nn #1#2
+  {
+    \str_if_eq:VnF \l_@@_tr_sum_tl { { 1 } { 1 } }
+      { \@@_tr_fail:nn {#1} {#2} }
+  }
+\cs_generate_variant:Nn \@@_tr_sum_one:nn { Vn }
+%    \end{macrocode}
+%
+% \subsection{Parsing branches and children}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tr_read_branches:n #1
+  {
+    \tl_if_blank:nTF {#1}
+      { \@@_tr_fail:nn {#1} { branches } }
+      {
+        \seq_set_split:Nnn \l_@@_tr_item_seq { , } {#1}
+        \seq_remove_all:Nn \l_@@_tr_item_seq { }
+        \tl_set:Nn \l_@@_tr_sum_tl { { 0 } { 1 } }
+        \seq_map_inline:Nn \l_@@_tr_item_seq
+          { \@@_tr_branch_item:n {##1} }
+        \bool_if:NT \l_@@_tr_ok_bool
+          {
+            \int_compare:nNnTF { \seq_count:N \l_@@_tr_br_seq } > { 0 }
+              { \@@_tr_sum_one:nn {#1} { branches } }
+              { \@@_tr_fail:nn {#1} { branches } }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_tr_read_branches:n { V }
+\cs_new_protected:Npn \@@_tr_branch_item:n #1
+  {
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \regex_extract_once:NnNTF \c_@@_tr_br_regex {#1}
+          \l_@@_tr_match_seq
+          { \@@_tr_branch_add:n {#1} }
+          { \@@_tr_fail:nn {#1} { branches } }
+      }
+  }
+\cs_new_protected:Npn \@@_tr_branch_add:n #1
+  {
+    \tl_set:Ne \l_@@_tr_name_tl
+      { \seq_item:Nn \l_@@_tr_match_seq { 2 } }
+    \seq_if_in:NVTF \l_@@_tr_br_seq \l_@@_tr_name_tl
+      { \@@_tr_fail:nn {#1} { branches } }
+      {
+        \exp_args:Nne \@@_tr_prob:nnN { branches }
+          { \seq_item:Nn \l_@@_tr_match_seq { 3 } } \l_@@_tr_p_tl
+        \bool_if:NT \l_@@_tr_ok_bool
+          {
+            \seq_put_right:NV \l_@@_tr_br_seq \l_@@_tr_name_tl
+            \prop_put:NVV \l_@@_tr_br_prop
+              \l_@@_tr_name_tl \l_@@_tr_p_tl
+            \tl_set:Ne \l_@@_tr_sum_tl
+              { \tc_rat_add:VV \l_@@_tr_sum_tl \l_@@_tr_p_tl }
+            \@@_tr_append:NV \l_@@_tr_bn_tl \l_@@_tr_name_tl
+            \@@_tr_append:Ne \l_@@_tr_bp_tl
+              { \@@_tr_rat_fmt:V \l_@@_tr_p_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_tr_read_children:n #1
+  {
+    \tl_if_blank:nF {#1}
+      {
+        \seq_set_split:Nnn \l_@@_tr_item_seq { , } {#1}
+        \seq_remove_all:Nn \l_@@_tr_item_seq { }
+        \seq_map_inline:Nn \l_@@_tr_item_seq
+          { \@@_tr_child_item:n {##1} }
+        \bool_if:NT \l_@@_tr_ok_bool
+          {
+            \prop_map_inline:Nn \l_@@_tr_sum_prop
+              {
+                \tl_set:Nn \l_@@_tr_sum_tl {##2}
+                \@@_tr_sum_one:nn {##1} { children }
+              }
+          }
+      }
+  }
+\cs_generate_variant:Nn \@@_tr_read_children:n { V }
+\cs_new_protected:Npn \@@_tr_child_item:n #1
+  {
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \regex_extract_once:NnNTF \c_@@_tr_ch_regex {#1}
+          \l_@@_tr_match_seq
+          { \@@_tr_child_check:n {#1} }
+          { \@@_tr_fail:nn {#1} { children } }
+      }
+  }
+\cs_new_protected:Npn \@@_tr_child_check:n #1
+  {
+    \tl_set:Ne \l_@@_tr_par_tl
+      { \seq_item:Nn \l_@@_tr_match_seq { 2 } }
+    \tl_set:Ne \l_@@_tr_name_tl
+      { \seq_item:Nn \l_@@_tr_match_seq { 3 } }
+    \tl_set:Ne \l_@@_tr_key_tl
+      { \l_@@_tr_par_tl / \l_@@_tr_name_tl }
+    \seq_if_in:NVTF \l_@@_tr_br_seq \l_@@_tr_par_tl
+      {
+        \seq_if_in:NVTF \l_@@_tr_pair_seq \l_@@_tr_key_tl
+          { \@@_tr_fail:nn {#1} { children } }
+          { \@@_tr_child_add: }
+      }
+      { \@@_tr_fail:nn {#1} { children } }
+  }
+\cs_new_protected:Npn \@@_tr_child_add:
+  {
+    \exp_args:Nne \@@_tr_prob:nnN { children }
+      { \seq_item:Nn \l_@@_tr_match_seq { 4 } } \l_@@_tr_p_tl
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \seq_put_right:NV \l_@@_tr_pair_seq \l_@@_tr_key_tl
+        \seq_if_in:NVF \l_@@_tr_cn_seq \l_@@_tr_name_tl
+          { \seq_put_right:NV \l_@@_tr_cn_seq \l_@@_tr_name_tl }
+        \prop_put:NVV \l_@@_tr_ch_prop \l_@@_tr_key_tl \l_@@_tr_p_tl
+        \prop_get:NVNTF \l_@@_tr_sum_prop \l_@@_tr_par_tl
+          \l_@@_tr_val_tl
+          {
+            \tl_set:Ne \l_@@_tr_val_tl
+              { \tc_rat_add:VV \l_@@_tr_val_tl \l_@@_tr_p_tl }
+          }
+          { \tl_set_eq:NN \l_@@_tr_val_tl \l_@@_tr_p_tl }
+        \prop_put:NVV \l_@@_tr_sum_prop \l_@@_tr_par_tl \l_@@_tr_val_tl
+        \@@_tr_append:NV \l_@@_tr_cp_tl \l_@@_tr_par_tl
+        \@@_tr_append:NV \l_@@_tr_cn_tl \l_@@_tr_name_tl
+        \@@_tr_append:Ne \l_@@_tr_cpr_tl
+          { \@@_tr_rat_fmt:V \l_@@_tr_p_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_tr_put_lists:
+  {
+    \tc_object_put:nV { branch-names } \l_@@_tr_bn_tl
+    \tc_object_put:nV { branch-probs } \l_@@_tr_bp_tl
+    \tc_object_put:nV { child-parents } \l_@@_tr_cp_tl
+    \tc_object_put:nV { child-names } \l_@@_tr_cn_tl
+    \tc_object_put:nV { child-probs } \l_@@_tr_cpr_tl
+  }
+\cs_new_protected:Npn \@@_tr_clear_ans:
+  {
+    \tc_object_put:nn { prob } { }
+    \tc_object_put:nn { complement } { }
+    \tc_object_put:nn { numerator } { }
+    \tc_object_put:nn { denominator } { }
+    \tc_object_put:nn { posterior } { }
+  }
+%    \end{macrocode}
+%
+% \subsection{Total probability and Bayes' rule}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_tr_total_for:n #1
+  {
+    \tl_set:Nn \l_@@_tr_den_tl { { 0 } { 1 } }
+    \seq_map_inline:Nn \l_@@_tr_br_seq
+      {
+        \tl_set:Ne \l_@@_tr_p_tl
+          { \prop_item:Nn \l_@@_tr_br_prop {##1} }
+        \tl_set:Ne \l_@@_tr_cond_tl
+          {
+            \prop_if_in:NnTF \l_@@_tr_ch_prop { ##1 / #1 }
+              { \prop_item:Nn \l_@@_tr_ch_prop { ##1 / #1 } }
+              { { 0 } { 1 } }
+          }
+        \tl_set:Ne \l_@@_tr_term_tl
+          { \tc_rat_mul:VV \l_@@_tr_p_tl \l_@@_tr_cond_tl }
+        \tl_set:Ne \l_@@_tr_den_tl
+          { \tc_rat_add:VV \l_@@_tr_den_tl \l_@@_tr_term_tl }
+      }
+  }
+\cs_generate_variant:Nn \@@_tr_total_for:n { V }
+\cs_new_protected:Npn \@@_tr_need_key:nN #1#2
+  {
+    \tc_key_if_given:nTF {#1}
+      {
+        \tc_key_get:nN {#1} #2
+        \tl_trim_spaces:N #2
+        \tl_if_blank:VT #2 { \@@_tr_fail:Vn #2 {#1} }
+      }
+      { \@@_tr_fail:nn { } {#1} }
+  }
+\cs_new_protected:Npn \@@_tr_solve_total:
+  {
+    \@@_tr_need_key:nN { event } \l_@@_tr_ev_tl
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \seq_if_in:NVTF \l_@@_tr_cn_seq \l_@@_tr_ev_tl
+          {
+            \@@_tr_total_for:V \l_@@_tr_ev_tl
+            \tc_object_put:nV { prob } \l_@@_tr_den_tl
+            \tc_object_put:ne { complement }
+              { \tc_rat_sub:nV { { 1 } { 1 } } \l_@@_tr_den_tl }
+            \tc_object_put:nn { numerator } { }
+            \tc_object_put:nn { denominator } { }
+            \tc_object_put:nn { posterior } { }
+          }
+          { \@@_tr_fail:Vn \l_@@_tr_ev_tl { event } }
+      }
+  }
+\cs_new_protected:Npn \@@_tr_solve_bayes:
+  {
+    \@@_tr_need_key:nN { hypothesis } \l_@@_tr_hyp_tl
+    \bool_if:NT \l_@@_tr_ok_bool
+      { \@@_tr_need_key:nN { evidence } \l_@@_tr_ev_tl }
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \seq_if_in:NVF \l_@@_tr_br_seq \l_@@_tr_hyp_tl
+          { \@@_tr_fail:Vn \l_@@_tr_hyp_tl { hypothesis } }
+      }
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \seq_if_in:NVF \l_@@_tr_cn_seq \l_@@_tr_ev_tl
+          { \@@_tr_fail:Vn \l_@@_tr_ev_tl { evidence } }
+      }
+    \bool_if:NT \l_@@_tr_ok_bool { \@@_tr_bayes_compute: }
+  }
+\cs_new_protected:Npn \@@_tr_bayes_compute:
+  {
+    \@@_tr_total_for:V \l_@@_tr_ev_tl
+    \str_if_eq:VnTF \l_@@_tr_den_tl { { 0 } { 1 } }
+      {
+        \bool_set_false:N \l_@@_tr_ok_bool
+        \tc_object_fail:nnn { zero-division } { } { }
+      }
+      {
+        \tl_set:Ne \l_@@_tr_p_tl
+          { \prop_item:Ne \l_@@_tr_br_prop { \l_@@_tr_hyp_tl } }
+        \tl_set:Ne \l_@@_tr_cond_tl
+          {
+            \prop_if_in:NeTF \l_@@_tr_ch_prop
+              { \l_@@_tr_hyp_tl / \l_@@_tr_ev_tl }
+              {
+                \prop_item:Ne \l_@@_tr_ch_prop
+                  { \l_@@_tr_hyp_tl / \l_@@_tr_ev_tl }
+              }
+              { { 0 } { 1 } }
+          }
+        \tl_set:Ne \l_@@_tr_term_tl
+          { \tc_rat_mul:VV \l_@@_tr_p_tl \l_@@_tr_cond_tl }
+        \tl_set:Ne \l_@@_tr_post_tl
+          { \tc_rat_div:VV \l_@@_tr_term_tl \l_@@_tr_den_tl }
+        \tc_object_put:nV { numerator } \l_@@_tr_term_tl
+        \tc_object_put:nV { denominator } \l_@@_tr_den_tl
+        \tc_object_put:nV { posterior } \l_@@_tr_post_tl
+        \tc_object_put:nV { prob } \l_@@_tr_post_tl
+        \tc_object_put:ne { complement }
+          { \tc_rat_sub:nV { { 1 } { 1 } } \l_@@_tr_post_tl }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Define and Solve entry points}
+%
+%    \begin{macrocode}
 \cs_new_protected:Npn \fastprob_tree_define:
   {
-    \prg_do_nothing:
+    \@@_tr_reset:
+    \tc_key_get:nN { branches } \l_@@_tr_raw_tl
+    \@@_tr_read_branches:V \l_@@_tr_raw_tl
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \tc_object_put:nV { branches } \l_@@_tr_raw_tl
+        \tc_key_if_given:nT { children }
+          {
+            \tc_key_get:nN { children } \l_@@_tr_ch_tl
+            \@@_tr_read_children:V \l_@@_tr_ch_tl
+            \bool_if:NT \l_@@_tr_ok_bool
+              { \tc_object_put:nV { children } \l_@@_tr_ch_tl }
+          }
+      }
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \tc_key_if_given:nT { root-label }
+          {
+            \tc_key_get:nN { root-label } \l_@@_tr_root_tl
+            \tc_object_put:nV { root-label } \l_@@_tr_root_tl
+          }
+        \@@_tr_put_lists:
+      }
   }
 \cs_new_protected:Npn \fastprob_tree_solve:
   {
-    \tc_object_fail:nn { not-implemented } { ProbSolveTree }
+    \@@_tr_reset:
+    \tl_set:Ne \l_@@_tr_raw_tl { \tc_object_item:n { branches } }
+    \tl_set:Ne \l_@@_tr_ch_tl { \tc_object_item:n { children } }
+    \@@_tr_read_branches:V \l_@@_tr_raw_tl
+    \bool_if:NT \l_@@_tr_ok_bool
+      { \@@_tr_read_children:V \l_@@_tr_ch_tl }
+    \bool_if:NT \l_@@_tr_ok_bool
+      {
+        \@@_tr_put_lists:
+        \tc_key_if_given:nTF { ask }
+          { \@@_tr_dispatch_ask: }
+          { \@@_tr_clear_ans: }
+      }
+  }
+\cs_new_protected:Npn \@@_tr_dispatch_ask:
+  {
+    \tc_key_get:nN { ask } \l_@@_tr_ask_tl
+    \tl_trim_spaces:N \l_@@_tr_ask_tl
+    \tl_if_blank:VTF \l_@@_tr_ask_tl
+      { \@@_tr_clear_ans: }
+      {
+        \str_case:VnF \l_@@_tr_ask_tl
+          {
+            { total } { \@@_tr_solve_total: }
+            { bayes } { \@@_tr_solve_bayes: }
+          }
+          { \@@_tr_fail:Vn \l_@@_tr_ask_tl { ask } }
+      }
   }
 %</code>
 %    \end{macrocode}

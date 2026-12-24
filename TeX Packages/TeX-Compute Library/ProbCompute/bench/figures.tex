@@ -24,7 +24,7 @@
 \ProbSolveEvents{id = f5, count = 2, names = {A, B}, event-probs = {A:1/2, B:1/3, A&B:1/6}, independent = false, mutually-exclusive = false}
 \ProbDrawEvents{id = f5}
 \newpage
-\ProbSolveTree{id = f6, branches = {A/1/3, B/2/3}, children = {A/W/1/2, A/L/1/2}, root-label = S}
+\ProbSolveTree{id = f6, branches = {A/0.6, B/0.4}, children = {A/X/0.2, A/Y/0.8, B/X/0.5, B/Y/0.5}, ask = total, event = X}
 \ProbDrawTree{id = f6}
 \newpage
 \ProbSolveDistribution{id = f7, kind = binomial, n = 5, p = 1/2, pop = 20, success = 8, draw = 2, lambda = 2, max-k = 10, var = x}
