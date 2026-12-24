@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild-p-linalg-o-matrix` (job `LinAlgCompute-rest-latest`, sha `36896a3`).
+Cập nhật từ nhánh `rebuild-p-linalg-o-system` (job `LinAlgCompute-rest-latest`, sha `62159fb`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -10,6 +10,8 @@ Cập nhật từ nhánh `rebuild-p-linalg-o-matrix` (job `LinAlgCompute-rest-la
 - [rebuild-p-linalg-b/core/tccore.pdf](rebuild-p-linalg-b/core/tccore.pdf)
 - [rebuild-p-linalg-o-matrix/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-o-matrix/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-o-matrix/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-o-matrix/LinAlgCompute/fastlinalg.pdf)
+- [rebuild-p-linalg-o-system/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-o-system/LinAlgCompute/fastlinalg-user.pdf)
+- [rebuild-p-linalg-o-system/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-o-system/LinAlgCompute/fastlinalg.pdf)
 - [rebuild-p-prob-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-prob-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-prob-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-prob-b/LinAlgCompute/fastlinalg.pdf)
 - [rebuild-p-prob-b/ProbCompute/fastprob-user.pdf](rebuild-p-prob-b/ProbCompute/fastprob-user.pdf)
