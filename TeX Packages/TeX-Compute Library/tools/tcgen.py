@@ -298,11 +298,15 @@ def render_api_dtx(manifest):
 
         fields_str = _wrap_csv(fields)
         reads_str = _wrap_csv(reads)
-        lines += [
-            rf"\tc_object_declare:nnn {{ {obj} }}",
-            rf"  {{ {fields_str} }}",
-            rf"  {{ {reads_str} }}",
-        ]
+        single = rf"\tc_object_declare:nnn {{ {obj} }} {{ {', '.join(fields)} }} {{ {', '.join(reads)} }}"
+        if len(single) <= 78:
+            lines.append(single)
+        else:
+            lines += [
+                rf"\tc_object_declare:nnn {{ {obj} }}",
+                rf"  {{ {fields_str} }}",
+                rf"  {{ {reads_str} }}",
+            ]
         def_keys = ["id!", *req_bang, *opt, *COMMON_KEYS]
         lines += [
             rf"\tc_command_new:nnn {{ {prefix}Define{obj} }}",
