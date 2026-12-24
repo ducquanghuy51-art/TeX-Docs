@@ -52,10 +52,11 @@
           { ! \exp_args:Ne \tc_rat_if_zero_p:n { \l_@@_odraw_ob_tl } }
       }
       {
+        \exp_args:NV \tc_number_read:nN \l_@@_odraw_val_tl \l_@@_odraw_rhs_tl
         \tl_set:Ne \l_@@_odraw_rhs_tl
           {
             \exp_args:Nee \tc_rat_sub:nn
-              { \l_@@_odraw_val_tl }
+              { \l_@@_odraw_rhs_tl }
               { \l_@@_odraw_oc_tl }
           }
         \tc_draw_line:ne { curve }
@@ -69,15 +70,26 @@
 \cs_new_protected:Npn \@@_odraw_opt_pt:n #1
   {
     \tl_set:Ne \l_@@_odraw_pt_tl { \tc_object_item:n { #1 -point } }
-    \tl_if_empty:NF \l_@@_odraw_pt_tl
+    \tl_if_blank:VF \l_@@_odraw_pt_tl
       {
-        \tl_set:Ne \l_@@_odraw_x_tl
-          { \@@_odraw_coord:n { \tl_item:Nn \l_@@_odraw_pt_tl { 1 } } }
-        \tl_set:Ne \l_@@_odraw_y_tl
-          { \@@_odraw_coord:n { \tl_item:Nn \l_@@_odraw_pt_tl { 2 } } }
-        \tc_draw_point:nen { point }
-          { (\l_@@_odraw_x_tl , \l_@@_odraw_y_tl) }
-          { #1 }
+        \tl_set:Ne \l_@@_odraw_pt_tl { \tl_to_str:V \l_@@_odraw_pt_tl }
+        \regex_replace_all:nnN { \s+ } { } \l_@@_odraw_pt_tl
+        \regex_extract_once:nVNT { \A \( ([^,]+) , ([^)]+) \) \Z }
+          \l_@@_odraw_pt_tl \l_tmpb_seq
+          {
+            \exp_args:Ne \tc_number_read:nN
+              { \seq_item:Nn \l_tmpb_seq {2} } \l_@@_odraw_x_tl
+            \exp_args:Ne \tc_number_read:nN
+              { \seq_item:Nn \l_tmpb_seq {3} } \l_@@_odraw_y_tl
+            \tc_draw_point:nen { point }
+              {
+                (
+                \@@_odraw_coord:n { \l_@@_odraw_x_tl } ,
+                \@@_odraw_coord:n { \l_@@_odraw_y_tl }
+                )
+              }
+              { #1 }
+          }
       }
   }
 \cs_new_protected:Npn \@@_odraw_region:
@@ -122,12 +134,12 @@
     \tl_if_empty:NTF \l_@@_odraw_cf_tl
       { \tc_object_fail:nn { not-solved } { \tc_object_id: } }
       {
-        \tl_set:Ne \l_@@_odraw_oa_tl
-          { \tl_item:Nn \l_@@_odraw_cf_tl { 1 } }
-        \tl_set:Ne \l_@@_odraw_ob_tl
-          { \tl_item:Nn \l_@@_odraw_cf_tl { 2 } }
-        \tl_set:Ne \l_@@_odraw_oc_tl
-          { \tl_item:Nn \l_@@_odraw_cf_tl { 3 } }
+        \exp_args:Ne \tc_number_read:nN
+          { \clist_item:Nn \l_@@_odraw_cf_tl {1} } \l_@@_odraw_oa_tl
+        \exp_args:Ne \tc_number_read:nN
+          { \clist_item:Nn \l_@@_odraw_cf_tl {2} } \l_@@_odraw_ob_tl
+        \exp_args:Ne \tc_number_read:nN
+          { \clist_item:Nn \l_@@_odraw_cf_tl {3} } \l_@@_odraw_oc_tl
         \tc_key_get:nN { window } \l_@@_odraw_win_tl
         \tl_if_empty:NT \l_@@_odraw_win_tl
           { \tl_set:Nn \l_@@_odraw_win_tl { -5 , 5 , -5 , 5 } }
