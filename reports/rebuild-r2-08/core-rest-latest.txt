@@ -1,5 +1,5 @@
-status: failure
-sha: c266800cd73d34291ddf01a9ff996373f2564cde
+status: success
+sha: 0182eec1b7027da2792138daf26aba45a26aafa7
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,5 +10,4 @@ tầng nhanh: 0 lỗi, 1 gói
   core: oracle rat --self-test
   core: oracle value --self-test
   core: oracle.py
-[install] core: cảnh báo khi cài sạch: job.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
-HỎNG: 1 lỗi
+ĐẠT
