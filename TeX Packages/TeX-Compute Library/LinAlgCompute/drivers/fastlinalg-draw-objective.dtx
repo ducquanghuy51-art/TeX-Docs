@@ -4,10 +4,11 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Objective}
+% \section{Drawing an Objective}
 %
-% \cs{LPDrawObjective} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{LPDrawObjective} draws the referenced |Region| polygon, optimal
+% level lines for |max| and |min|, and the optimal points using only
+% |\tc_draw_*| primitives.
 %
 % \begin{function}{\fastlinalg_objective_draw:}
 %   \begin{syntax}
@@ -20,16 +21,111 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Objective}
+% \section{Drawing an Objective}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastlinalg>
-\fp_new:N \l_@@_objective_xa_fp
-\fp_new:N \l_@@_objective_xb_fp
+\tl_new:N \l_@@_odraw_reg_tl
+\tl_new:N \l_@@_odraw_win_tl
+\tl_new:N \l_@@_odraw_cf_tl
+\tl_new:N \l_@@_odraw_oa_tl
+\tl_new:N \l_@@_odraw_ob_tl
+\tl_new:N \l_@@_odraw_oc_tl
+\tl_new:N \l_@@_odraw_val_tl
+\tl_new:N \l_@@_odraw_pt_tl
+\tl_new:N \l_@@_odraw_verts_tl
+\tl_new:N \l_@@_odraw_poly_tl
+\tl_new:N \l_@@_odraw_x_tl
+\tl_new:N \l_@@_odraw_y_tl
+\tl_new:N \l_@@_odraw_rhs_tl
+\cs_new:Npn \@@_odraw_coord:n #1
+  { \tc_value_fp:nn { rat } {#1} }
+\cs_new_protected:Npn \@@_odraw_level:n #1
+  {
+    \tl_set:Ne \l_@@_odraw_val_tl { \tc_object_item:n { #1 -value } }
+    \bool_lazy_and:nnT
+      { ! \tl_if_empty_p:N \l_@@_odraw_val_tl }
+      {
+        \bool_lazy_or_p:nn
+          { ! \tc_rat_if_zero_p:n { \l_@@_odraw_oa_tl } }
+          { ! \tc_rat_if_zero_p:n { \l_@@_odraw_ob_tl } }
+      }
+      {
+        \tl_set:Ne \l_@@_odraw_rhs_tl
+          {
+            \tc_rat_sub:nn
+              { \l_@@_odraw_val_tl }
+              { \l_@@_odraw_oc_tl }
+          }
+        \tc_draw_line:ne { curve }
+          {
+            \@@_odraw_coord:n { \l_@@_odraw_oa_tl } ,
+            \@@_odraw_coord:n { \l_@@_odraw_ob_tl } ,
+            \@@_odraw_coord:n { \l_@@_odraw_rhs_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_odraw_opt_pt:n #1
+  {
+    \tl_set:Ne \l_@@_odraw_pt_tl { \tc_object_item:n { #1 -point } }
+    \tl_if_empty:NF \l_@@_odraw_pt_tl
+      {
+        \tl_set:Ne \l_@@_odraw_x_tl
+          { \@@_odraw_coord:n { \tl_item:Nn \l_@@_odraw_pt_tl { 1 } } }
+        \tl_set:Ne \l_@@_odraw_y_tl
+          { \@@_odraw_coord:n { \tl_item:Nn \l_@@_odraw_pt_tl { 2 } } }
+        \tc_draw_point:nen { point }
+          { (\l_@@_odraw_x_tl , \l_@@_odraw_y_tl) }
+          { #1 }
+      }
+  }
+\cs_new_protected:Npn \@@_odraw_region:
+  {
+    \tl_set:Ne \l_@@_odraw_verts_tl
+      { \tc_store_item:nn { \l_@@_odraw_reg_tl } { vertices } }
+    \tl_clear:N \l_@@_odraw_poly_tl
+    \tl_map_inline:Nn \l_@@_odraw_verts_tl
+      {
+        \tl_if_empty:NF \l_@@_odraw_poly_tl
+          { \tl_put_right:Nn \l_@@_odraw_poly_tl { ; } }
+        \tl_put_right:Ne \l_@@_odraw_poly_tl
+          {
+            (
+            \@@_odraw_coord:n { \tl_item:nn {##1} { 1 } } ,
+            \@@_odraw_coord:n { \tl_item:nn {##1} { 2 } }
+            )
+          }
+      }
+    \int_compare:nNnT { \tl_count:N \l_@@_odraw_verts_tl } > { 2 }
+      { \tc_draw_polygon:ne { region } { \l_@@_odraw_poly_tl } }
+  }
 \cs_new_protected:Npn \fastlinalg_objective_draw:
   {
-    \tc_object_fail:nn { not-implemented } { LPDrawObjective }
+    \tl_set:Ne \l_@@_odraw_reg_tl { \tc_object_item:n { region } }
+    \tl_set:Ne \l_@@_odraw_cf_tl { \tc_object_item:n { coeffs } }
+    \tl_if_empty:NTF \l_@@_odraw_cf_tl
+      { \tc_object_fail:nn { not-solved } { \tc_object_id: } }
+      {
+        \tl_set:Ne \l_@@_odraw_oa_tl
+          { \tl_item:Nn \l_@@_odraw_cf_tl { 1 } }
+        \tl_set:Ne \l_@@_odraw_ob_tl
+          { \tl_item:Nn \l_@@_odraw_cf_tl { 2 } }
+        \tl_set:Ne \l_@@_odraw_oc_tl
+          { \tl_item:Nn \l_@@_odraw_cf_tl { 3 } }
+        \tc_key_get:nN { window } \l_@@_odraw_win_tl
+        \tl_if_empty:NT \l_@@_odraw_win_tl
+          { \tl_set:Nn \l_@@_odraw_win_tl { -5 , 5 , -5 , 5 } }
+        \tc_draw_begin:e { \l_@@_odraw_win_tl }
+        \tc_draw_axes:n { xy }
+        \tc_draw_grid:n { 1 }
+        \@@_odraw_region:
+        \@@_odraw_level:n { max }
+        \@@_odraw_level:n { min }
+        \@@_odraw_opt_pt:n { max }
+        \@@_odraw_opt_pt:n { min }
+        \tc_draw_end:
+      }
   }
 %</code>
 %    \end{macrocode}

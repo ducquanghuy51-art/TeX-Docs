@@ -1,5 +1,6 @@
-% T1: Objective (stub); messages raised here: not-implemented
+% T1: Objective (independent error paths while Region is stub)
 % Planned fields: coeffs, max-status, max-value, max-point, max-unique, min-status, min-value, min-point, min-unique, vertex-values
+% Blocked on P-LinAlg-O-region for full runtime tests with solved Region.
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -10,8 +11,15 @@
 \LPSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{objective-stub}{
-  \LPSolveObjective{ id = s1 }
-  \LPShow{ id = s1 }
+\TEST{objective-unknown-region}{
+  \LPSolveObjective{ id = o1, region = no_such, expr = {3x + 2y} }
+}
+\TEST{objective-region-not-solved}{
+  \LPDefineRegion{ id = rdef, ineq = {x >= 0, y >= 0, x + y <= 4} }
+  \LPSolveObjective{ id = o2, region = rdef, expr = {3x + 2y} }
+}
+\TEST{objective-wrong-type}{
+  \LPDefineMatrix{ id = m1, entries = {1, 0; 0, 1} }
+  \LPSolveObjective{ id = o3, region = m1, expr = {x + y} }
 }
 \END
