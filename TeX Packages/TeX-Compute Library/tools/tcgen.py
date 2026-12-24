@@ -172,7 +172,7 @@ def render_entry_dtx(root, manifest, keys):
         lines += [
             rf"% \subsection*{{{_esc_tex(obj)}}}",
             r"% {\scriptsize\setlength{\tabcolsep}{3pt}"
-            r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}",
+            r"\begin{tabular}{@{}lll@{}}",
             r"% Field & Type & Written by \\",
         ]
         for field, ftype in f_items:
