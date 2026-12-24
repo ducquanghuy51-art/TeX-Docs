@@ -46,7 +46,8 @@
         legend = {text=tcInk}
       }
   }
-\TCSetup{ locale = en , on-error = warning }
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_set:Nn \l_tc_msg_on_error_tl { warning }
 \hook_gput_code:nnn { tc/draw/point/before } { test }
   { \iow_log:n { hook~point~before } }
 \hook_gput_code:nnn { tc/draw/point/after } { test }
@@ -77,7 +78,7 @@
   {
     \group_begin:
     \tc_theme_renderer_set:nn { point }
-      { \iow_log:e { custom~renderer~#1 } }
+      { \iow_log:e { custom~renderer~##1 } }
     \tc_draw_trace:n { on }
     \tc_draw_begin:n { -1 , 1 , -1 , 1 }
     \tc_draw_point:nnn { point } { (0.5, -0.5) } { Q }
