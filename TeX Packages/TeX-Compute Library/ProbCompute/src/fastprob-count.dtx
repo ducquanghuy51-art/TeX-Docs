@@ -9,7 +9,7 @@
 % Exact arbitrary-precision combinatorial counting using \pkg{tccore}
 % big integers (\cs{tc_bigint_*}). No floating-point arithmetic is used.
 %
-% Supported operations for |op|: |fact|, |perm|, |comb|, |comb-rep|,
+% Supported operations: |fact|, |perm|, |comb|, |comb-rep|,
 % |multinomial|, |derangement|, |stirling2|, and |catalan|.
 %
 % \begin{function}[EXP]{\fastprob_count_fact:n}
@@ -19,12 +19,19 @@
 %   Computes $n!$ for non-negative integer \Arg{n}. Expandable.
 % \end{function}
 %
-% \begin{function}[EXP]{\fastprob_count_perm:nn, \fastprob_count_comb:nn}
+% \begin{function}[EXP]{\fastprob_count_perm:nn}
 %   \begin{syntax}
 %     \cs{fastprob_count_perm:nn} \Arg{n} \Arg{k}
+%   \end{syntax}
+%   Computes $A(n,k)$ as an exact decimal string.
+%   Returns |0| when $k < 0$ or $k > n$. Expandable.
+% \end{function}
+%
+% \begin{function}[EXP]{\fastprob_count_comb:nn}
+%   \begin{syntax}
 %     \cs{fastprob_count_comb:nn} \Arg{n} \Arg{k}
 %   \end{syntax}
-%   Computes $A(n,k)$ and $C(n,k)$ as exact decimal strings.
+%   Computes $C(n,k)$ as an exact decimal string.
 %   Returns |0| when $k < 0$ or $k > n$. Expandable.
 % \end{function}
 %
