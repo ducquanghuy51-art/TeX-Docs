@@ -1,5 +1,5 @@
 status: success
-sha: df29daf82f5772365e835735902364a1a92b48c9
+sha: d0a9eb3edcc13d71b8300c3e1f7dd030cde8dee1
 job: core-pdftex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
