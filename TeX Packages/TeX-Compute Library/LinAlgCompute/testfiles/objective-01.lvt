@@ -22,6 +22,15 @@
   \TYPE{o1.min-point=\LPVal{o1.min-point}}
   \TYPE{o1.min-unique=\LPVal{o1.min-unique}}
   \TYPE{o1.vertex-values=\LPVal{o1.vertex-values}}
+  \ExplSyntaxOn
+  \TYPE{DBG~ineq=\tl_to_str:V \l_fastlinalg_obj_ineq_tl}
+  \TYPE{DBG~rows=\seq_count:N \l_fastlinalg_obj_rows_seq~
+    turn=\seq_count:N \l_fastlinalg_obj_turn_seq~
+    pos=\seq_count:N \l_fastlinalg_obj_pos_seq~
+    neg=\seq_count:N \l_fastlinalg_obj_neg_seq~
+    lo=\tl_to_str:V \l_fastlinalg_obj_lo_tl~
+    hi=\tl_to_str:V \l_fastlinalg_obj_hi_tl}
+  \ExplSyntaxOff
 }
 \TEST{objective-multiple}{
   \LPSolveRegion{ id = r2, ineq = {x >= 0, y >= 0, x + y <= 4} }
