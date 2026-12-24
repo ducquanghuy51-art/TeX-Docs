@@ -1,0 +1,16 @@
+status: failure
+sha: d311877d42c0a026cbe161fdc4aac906821bef92
+job: core-xetex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+[check] core: `l3build check -e xetex` trả mã 1
+Running checks on
+  bigint-01 (1/17)
+  command-01 (2/17)
+  contract-load-01 (3/17)
+  contract-load-02 (4/17)
+  draw-01 (5/17)
+Error: failed to find any reference or expectation file for draw-01!
+
+HỎNG: 1 lỗi
