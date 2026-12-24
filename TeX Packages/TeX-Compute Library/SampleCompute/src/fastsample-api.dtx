@@ -9,9 +9,11 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastsample>
-\tc_object_declare:nnn { Pair } { sum, product, quotient } { a, b }
+\tc_object_declare:nnn { Pair }
+  { sum, product, quotient }
+  { a, b }
 \tc_command_new:nnn { SampleDefinePair }
-  { id! , a! , b! , locale , on-error , preset }
+  { id!, a!, b!, locale, on-error, preset }
   {
     \tc_object_begin:nnnn { Pair } { define }
       { SampleDefinePair } { a, b }
@@ -19,7 +21,7 @@
     \tc_object_commit:
   }
 \tc_command_new:nnn { SampleSolvePair }
-  { id! , a , b , limit , locale , on-error , preset }
+  { id!, a, b, limit, locale, on-error, preset }
   {
     \tc_object_begin:nnnn { Pair } { solve }
       { SampleSolvePair } { a, b }

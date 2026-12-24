@@ -28,9 +28,7 @@ EDGE = [
 ]
 
 # Ví dụ tính tay: --self-test so solve() với chúng.
-EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
-]
+EXAMPLES = []
 
 
 def cases(rng, count):

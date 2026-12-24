@@ -31,7 +31,7 @@
 % Đại số tuyến tính và quy hoạch tuyến tính chính xác
 %
 % \section{Commands}
-% {\small\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.0cm}@{}}
 % Command & Group & Keys \\
 % \cs{LPDefineSystem} & N2 & id!, eq!, vars, param, locale, on-error, preset \\
 % \cs{LPSolveSystem} & N3 & id!, eq, vars, param, method, limit, locale, on-error, preset \\
@@ -49,7 +49,7 @@
 % \end{tabular}}
 %
 % \section{Keys}
-% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.0cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}
 % Key & Type & Default & Meaning \\
 % domain & choice & real & Miền giá trị của biến tối ưu \\
 % entries & text &  & Các phần tử của ma trận theo hàng \\
@@ -82,49 +82,70 @@
 % \end{tabular}}
 %
 % \section{Fields}
-% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{2.8cm}@{}}
-% Object & Field & Type & Written by \\
-% System & status & text & \cs{LPSolveSystem} \\
-% System & rank & int & \cs{LPSolveSystem} \\
-% System & rank-augmented & int & \cs{LPSolveSystem} \\
-% System & det & rat & \cs{LPSolveSystem} \\
-% System & solution & list<rat> & \cs{LPSolveSystem} \\
-% System & cramer-dets & list<rat> & \cs{LPSolveSystem} \\
-% System & inverse & list<list<rat>> & \cs{LPSolveSystem} \\
-% System & free-vars & list<text> & \cs{LPSolveSystem} \\
-% System & general-solution & list<expr> & \cs{LPSolveSystem} \\
-% System & det-polys & list<expr> & \cs{LPSolveSystem} \\
-% System & generic-status & text & \cs{LPSolveSystem} \\
-% System & cases & list<surd> & \cs{LPSolveSystem} \\
-% Matrix & rows & int & \cs{LPSolveMatrix} \\
-% Matrix & cols & int & \cs{LPSolveMatrix} \\
-% Matrix & entries & list<list<rat>> & \cs{LPSolveMatrix} \\
-% Matrix & rank & int & \cs{LPSolveMatrix} \\
-% Matrix & det & rat & \cs{LPSolveMatrix} \\
-% Matrix & trace & rat & \cs{LPSolveMatrix} \\
-% Region & status & text & \cs{LPSolveRegion} \\
-% Region & vertex-count & int & \cs{LPSolveRegion} \\
-% Region & vertices & list<point> & \cs{LPSolveRegion} \\
-% Region & vertex-names & list<text> & \cs{LPSolveRegion} \\
-% Region & vertex-in & list<bool> & \cs{LPSolveRegion} \\
-% Region & area & rat & \cs{LPSolveRegion} \\
-% Region & lattice & int & \cs{LPSolveRegion} \\
-% Region & points-inside & list<bool> & \cs{LPSolveRegion} \\
-% Objective & coeffs & list<rat> & \cs{LPSolveObjective} \\
-% Objective & max-status & text & \cs{LPSolveObjective} \\
-% Objective & max-value & rat & \cs{LPSolveObjective} \\
-% Objective & max-point & point & \cs{LPSolveObjective} \\
-% Objective & max-unique & bool & \cs{LPSolveObjective} \\
-% Objective & min-status & text & \cs{LPSolveObjective} \\
-% Objective & min-value & rat & \cs{LPSolveObjective} \\
-% Objective & min-point & point & \cs{LPSolveObjective} \\
-% Objective & min-unique & bool & \cs{LPSolveObjective} \\
-% Objective & vertex-values & list<rat> & \cs{LPSolveObjective} \\
-% Reaction & status & text & \cs{LPSolveReaction} \\
-% Reaction & reactants & int & \cs{LPSolveReaction} \\
-% Reaction & products & int & \cs{LPSolveReaction} \\
-% Reaction & species & list<text> & \cs{LPSolveReaction} \\
-% Reaction & coefficients & list<int> & \cs{LPSolveReaction} \\
+% \subsection*{System}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% Field & Type & Written by \\
+% status & text & \cs{LPSolveSystem} \\
+% rank & int & \cs{LPSolveSystem} \\
+% rank-augmented & int & \cs{LPSolveSystem} \\
+% det & rat & \cs{LPSolveSystem} \\
+% solution & list<rat> & \cs{LPSolveSystem} \\
+% cramer-dets & list<rat> & \cs{LPSolveSystem} \\
+% inverse & list<list<rat>> & \cs{LPSolveSystem} \\
+% free-vars & list<text> & \cs{LPSolveSystem} \\
+% general-solution & list<expr> & \cs{LPSolveSystem} \\
+% det-polys & list<expr> & \cs{LPSolveSystem} \\
+% generic-status & text & \cs{LPSolveSystem} \\
+% cases & list<surd> & \cs{LPSolveSystem} \\
+% \end{tabular}}
+%
+% \subsection*{Matrix}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% Field & Type & Written by \\
+% rows & int & \cs{LPSolveMatrix} \\
+% cols & int & \cs{LPSolveMatrix} \\
+% entries & list<list<rat>> & \cs{LPSolveMatrix} \\
+% rank & int & \cs{LPSolveMatrix} \\
+% det & rat & \cs{LPSolveMatrix} \\
+% trace & rat & \cs{LPSolveMatrix} \\
+% \end{tabular}}
+%
+% \subsection*{Region}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% Field & Type & Written by \\
+% status & text & \cs{LPSolveRegion} \\
+% vertex-count & int & \cs{LPSolveRegion} \\
+% vertices & list<point> & \cs{LPSolveRegion} \\
+% vertex-names & list<text> & \cs{LPSolveRegion} \\
+% vertex-in & list<bool> & \cs{LPSolveRegion} \\
+% area & rat & \cs{LPSolveRegion} \\
+% lattice & int & \cs{LPSolveRegion} \\
+% points-inside & list<bool> & \cs{LPSolveRegion} \\
+% \end{tabular}}
+%
+% \subsection*{Objective}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% Field & Type & Written by \\
+% coeffs & list<rat> & \cs{LPSolveObjective} \\
+% max-status & text & \cs{LPSolveObjective} \\
+% max-value & rat & \cs{LPSolveObjective} \\
+% max-point & point & \cs{LPSolveObjective} \\
+% max-unique & bool & \cs{LPSolveObjective} \\
+% min-status & text & \cs{LPSolveObjective} \\
+% min-value & rat & \cs{LPSolveObjective} \\
+% min-point & point & \cs{LPSolveObjective} \\
+% min-unique & bool & \cs{LPSolveObjective} \\
+% vertex-values & list<rat> & \cs{LPSolveObjective} \\
+% \end{tabular}}
+%
+% \subsection*{Reaction}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% Field & Type & Written by \\
+% status & text & \cs{LPSolveReaction} \\
+% reactants & int & \cs{LPSolveReaction} \\
+% products & int & \cs{LPSolveReaction} \\
+% species & list<text> & \cs{LPSolveReaction} \\
+% coefficients & list<int> & \cs{LPSolveReaction} \\
 % \end{tabular}}
 %
 % \section{Messages}
