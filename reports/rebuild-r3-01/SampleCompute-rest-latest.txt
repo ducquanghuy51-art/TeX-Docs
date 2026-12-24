@@ -1,5 +1,5 @@
 status: failure
-sha: 9335780189246220fb156b94127377ffc84f613c
+sha: ba9f6eba5a2675037ad1c2c35491866453e67aba
 job: SampleCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,33 +13,7 @@ tầng nhanh: 0 lỗi, 1 gói
 [G6] SampleCompute: fastsample.log: Underfull \hbox (badness 2698) in paragraph at lines 44--45
 [G6] SampleCompute: fastsample.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 52--52
 [G6] SampleCompute: fastsample.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 52--52
-[ctan] SampleCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  contract-atomic-01 (1/8)
-  contract-groups-01 (2/8)
-  contract-keys-01 (3/8)
-  contract-load-01 (4/8)
-  contract-load-02 (5/8)
-  contract-order-01 (6/8)
-          --> failed
-
-  pair-01 (7/8)
-  pair-draw-01 (8/8)
-
-  Check failed with difference files
-  - ./build/test/contract-order-01.luatex.diff
-  - ./build/test/contract-order-01.pdftex.diff
-  - ./build/test/contract-order-01.xetex.diff
-
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
 [T7] page-01.png: ảnh trống (chỉ 0.02% khác nền)
 [T9] page-01.png: đổi theme probe chỉ khác 0.01% (< 1%)
 [T7] page-01.png: thiếu dòng trong figures.md5
-HỎNG: 8 lỗi
+HỎNG: 7 lỗi
