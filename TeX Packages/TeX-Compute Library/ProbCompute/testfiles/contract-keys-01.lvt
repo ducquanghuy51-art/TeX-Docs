@@ -35,25 +35,25 @@
   \ProbDefineNewton{ id = k4, expr = @@bad@@ }
 }
 \TEST{keys-unknown-classical}{
-  \ProbDefineClassical{ id = k1, favorable = C(5,2), omega = C(10,2), complement = false, no-such-key = 1 }
+  \ProbDefineClassical{ id = k1, favorable = {C(5,2)}, omega = {C(10,2)}, complement = false, no-such-key = 1 }
 }
 \TEST{keys-dup-classical}{
-  \ProbDefineClassical{ id = k1, favorable = C(5,2), omega = C(10,2), complement = false, id = k2 }
+  \ProbDefineClassical{ id = k1, favorable = {C(5,2)}, omega = {C(10,2)}, complement = false, id = k2 }
 }
 \TEST{keys-missing-classical}{
-  \ProbDefineClassical{ id = k3, omega = C(10,2), complement = false }
+  \ProbDefineClassical{ id = k3, omega = {C(10,2)}, complement = false }
 }
 \TEST{keys-bad-classical}{
   \ProbDefineClassical{ id = k4, favorable = @@bad@@ }
 }
 \TEST{keys-unknown-urn}{
-  \ProbDefineUrn{ id = k1, items = {red:3, blue:2}, draw = 2, replace = false, ordered = false, event = red=2, no-such-key = 1 }
+  \ProbDefineUrn{ id = k1, items = {red:3, blue:2}, draw = 2, replace = false, ordered = false, event = {red=2}, no-such-key = 1 }
 }
 \TEST{keys-dup-urn}{
-  \ProbDefineUrn{ id = k1, items = {red:3, blue:2}, draw = 2, replace = false, ordered = false, event = red=2, id = k2 }
+  \ProbDefineUrn{ id = k1, items = {red:3, blue:2}, draw = 2, replace = false, ordered = false, event = {red=2}, id = k2 }
 }
 \TEST{keys-missing-urn}{
-  \ProbDefineUrn{ id = k3, draw = 2, replace = false, ordered = false, event = red=2 }
+  \ProbDefineUrn{ id = k3, draw = 2, replace = false, ordered = false, event = {red=2} }
 }
 \TEST{keys-bad-urn}{
   \ProbDefineUrn{ id = k4, items = @@bad@@ }

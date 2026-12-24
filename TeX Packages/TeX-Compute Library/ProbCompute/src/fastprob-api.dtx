@@ -48,7 +48,8 @@
    }
   {
     \tc_object_begin:nnnn { Newton } { define }
-      { ProbDefineNewton } { expr, var, find-power, find-max-coeff, order }
+      { ProbDefineNewton }
+      { expr, var, find-power, find-max-coeff, order }
     \fastprob_newton_define:
     \tc_object_commit:
   }
@@ -59,7 +60,8 @@
    }
   {
     \tc_object_begin:nnnn { Newton } { solve }
-      { ProbSolveNewton } { expr, var, find-power, find-max-coeff, order }
+      { ProbSolveNewton }
+      { expr, var, find-power, find-max-coeff, order }
     \tc_object_if_input:T
       {
         \tc_object_require:n { expr }
@@ -197,7 +199,11 @@
    }
   {
     \tc_object_begin:nnnn { Events } { define }
-      { ProbDefineEvents } { count, names, event-probs, independent, mutually-exclusive }
+      { ProbDefineEvents }
+      {
+        count, names, event-probs, independent,
+        mutually-exclusive
+   }
     \fastprob_events_define:
     \tc_object_commit:
   }
@@ -209,7 +215,11 @@
    }
   {
     \tc_object_begin:nnnn { Events } { solve }
-      { ProbSolveEvents } { count, names, event-probs, independent, mutually-exclusive }
+      { ProbSolveEvents }
+      {
+        count, names, event-probs, independent,
+        mutually-exclusive
+   }
     \tc_object_if_input:T
       {
         \tc_object_require:n { event-probs }
@@ -283,7 +293,11 @@
    }
   {
     \tc_object_begin:nnnn { Table } { define }
-      { ProbDefineTable } { counts, probs, rows, cols, row-labels, col-labels }
+      { ProbDefineTable }
+      {
+        counts, probs, rows, cols, row-labels,
+        col-labels
+   }
     \fastprob_table_define:
     \tc_object_commit:
   }
@@ -294,7 +308,11 @@
    }
   {
     \tc_object_begin:nnnn { Table } { solve }
-      { ProbSolveTable } { counts, probs, rows, cols, row-labels, col-labels }
+      { ProbSolveTable }
+      {
+        counts, probs, rows, cols, row-labels,
+        col-labels
+   }
     \tc_object_if_input:T
       {
         \tc_object_require:n {  }
@@ -316,7 +334,11 @@
    }
   {
     \tc_object_begin:nnnn { Distribution } { define }
-      { ProbDefineDistribution } { kind, n, p, pop, success, draw, lambda, max-k, var }
+      { ProbDefineDistribution }
+      {
+        kind, n, p, pop, success, draw, lambda, max-k,
+        var
+   }
     \fastprob_distribution_define:
     \tc_object_commit:
   }
@@ -327,7 +349,11 @@
    }
   {
     \tc_object_begin:nnnn { Distribution } { solve }
-      { ProbSolveDistribution } { kind, n, p, pop, success, draw, lambda, max-k, var }
+      { ProbSolveDistribution }
+      {
+        kind, n, p, pop, success, draw, lambda, max-k,
+        var
+   }
     \tc_object_if_input:T
       {
         \tc_object_require:n { kind }

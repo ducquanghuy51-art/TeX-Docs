@@ -34,7 +34,12 @@
 \tc_setup_key:nnn { param } { text } {  }
 \tc_setup_key:nnn { entries } { text } {  }
 \tc_setup_key:nnn { op } { choice } {  }
-\tc_setup_choices:nn { op } { add, sub, mul, smul, power, transpose, inv, fact, perm, comb, comb-rep, multinomial, derangement, stirling2, catalan }
+\tc_setup_choices:nn { op }
+  {
+    add, sub, mul, smul, power, transpose, inv, fact,
+    perm, comb, comb-rep, multinomial, derangement,
+    stirling2, catalan
+  }
 \tc_setup_key:nnn { left } { ref } {  }
 \tc_setup_key:nnn { right } { ref } {  }
 \tc_setup_key:nnn { scalar } { rat } {  }

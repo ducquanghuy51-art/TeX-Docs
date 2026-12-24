@@ -22,14 +22,14 @@
   \ProbDrawNewton{ id = gp }
 }
 \TEST{silent-classical}{
-  \setbox0=\hbox{\ProbDefineClassical{ id = gp, favorable = C(5,2), omega = C(10,2), complement = false }}
+  \setbox0=\hbox{\ProbDefineClassical{ id = gp, favorable = {C(5,2)}, omega = {C(10,2)}, complement = false }}
   \TYPE{WD=\the\wd0}
 }
 \TEST{driver-missing-classical}{
   \ProbDrawClassical{ id = gp }
 }
 \TEST{silent-urn}{
-  \setbox0=\hbox{\ProbDefineUrn{ id = gp, items = {red:3, blue:2}, draw = 2, replace = false, ordered = false, event = red=2 }}
+  \setbox0=\hbox{\ProbDefineUrn{ id = gp, items = {red:3, blue:2}, draw = 2, replace = false, ordered = false, event = {red=2} }}
   \TYPE{WD=\the\wd0}
 }
 \TEST{driver-missing-urn}{

@@ -240,13 +240,13 @@ example = "{2, 3}"
 type    = "text"
 meaning = "Biểu thức đếm số kết quả thuận lợi"
 owner   = "fastprob"
-example = "C(5,2)"
+example = "{C(5,2)}"
 
 [keys.omega]
 type    = "text"
 meaning = "Biểu thức đếm số phần tử không gian mẫu"
 owner   = "fastprob"
-example = "C(10,2)"
+example = "{C(10,2)}"
 
 [keys.complement]
 type    = "bool"
@@ -313,7 +313,7 @@ example = "false"
 type    = "text"
 meaning = "Biểu thức mô tả biến cố cần tính xác suất"
 owner   = "fastprob"
-example = "red=2"
+example = "{red=2}"
 
 [keys.count]
 type    = "int"

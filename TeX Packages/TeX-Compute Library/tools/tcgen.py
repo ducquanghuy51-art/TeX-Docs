@@ -112,46 +112,54 @@ def render_entry_dtx(root, manifest, keys):
         "%",
     ]
 
-    # Bảng lệnh
-    lines += [
-        r"% \section{Commands}",
-        r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
-        r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.0cm}@{}}",
-        r"% Command & Group & Keys \\",
-    ]
+    # Bảng lệnh (chia nhỏ tránh Overfull \vbox khi gói có nhiều đối tượng)
+    cmd_rows = []
     used_keys = set()
     for obj, spec in objects.items():
         all_in, _req, req_b, opt = _split_inputs(spec.get("input", []))
         used_keys.update(all_in)
         def_keys = ["id!", *req_b, *opt, *COMMON_KEYS]
-        lines.append(rf"% \cs{{{prefix}Define{obj}}} & N2 & {_esc_tex(', '.join(def_keys))} \\")
+        cmd_rows.append(rf"% \cs{{{prefix}Define{obj}}} & N2 & {_esc_tex(', '.join(def_keys))} \\")
         if "solve" in spec:
             s_keys = list(spec["solve"].get("keys", []))
             used_keys.update(s_keys)
             sol_keys = ["id!", *all_in, *s_keys, "limit", *COMMON_KEYS]
-            lines.append(rf"% \cs{{{prefix}Solve{obj}}} & N3 & {_esc_tex(', '.join(sol_keys))} \\")
+            cmd_rows.append(rf"% \cs{{{prefix}Solve{obj}}} & N3 & {_esc_tex(', '.join(sol_keys))} \\")
         if "draw" in spec:
             d_keys = list(spec["draw"].get("keys", []))
             used_keys.update(d_keys)
             drw_keys = ["id!", "theme", "style", *d_keys, *COMMON_KEYS]
-            lines.append(rf"% \cs{{{prefix}Draw{obj}}} & N5 & {_esc_tex(', '.join(drw_keys))} \\")
-    lines += [r"% \end{tabular}}", "%"]
+            cmd_rows.append(rf"% \cs{{{prefix}Draw{obj}}} & N5 & {_esc_tex(', '.join(drw_keys))} \\")
+    lines += [r"% \section{Commands}"]
+    for i in range(0, max(1, len(cmd_rows)), 14):
+        lines += [
+            r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
+            r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.0cm}@{}}",
+            r"% Command & Group & Keys \\",
+            *cmd_rows[i : i + 14],
+            r"% \end{tabular}}\par\medskip",
+            "%",
+        ]
 
-    # Bảng khóa
+    # Bảng khóa (chia nhỏ tránh Overfull \vbox khi gói có nhiều khóa)
     used_keys.update(["id", "theme", "style", "limit", *COMMON_KEYS])
-    lines += [
-        r"% \section{Keys}",
-        r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
-        r"\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}",
-        r"% Key & Type & Default & Meaning \\",
-    ]
+    key_rows = []
     for key in sorted(used_keys):
         info = keys.get(key, {})
         ktype = info.get("type", "")
         default = info.get("default", "")
         kmean = info.get("meaning", "")
-        lines.append(rf"% {_esc_tex(key)} & {_esc_tex(ktype)} & {_esc_tex(default)} & {_esc_tex(kmean)} \\")
-    lines += [r"% \end{tabular}}", "%"]
+        key_rows.append(rf"% {_esc_tex(key)} & {_esc_tex(ktype)} & {_esc_tex(default)} & {_esc_tex(kmean)} \\")
+    lines += [r"% \section{Keys}"]
+    for i in range(0, max(1, len(key_rows)), 20):
+        lines += [
+            r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
+            r"\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}",
+            r"% Key & Type & Default & Meaning \\",
+            *key_rows[i : i + 20],
+            r"% \end{tabular}}\par\medskip",
+            "%",
+        ]
 
     # Bảng trường của mỗi đối tượng (tách theo đối tượng tránh Overfull \vbox)
     lines += [r"% \section{Fields}"]
@@ -164,7 +172,7 @@ def render_entry_dtx(root, manifest, keys):
         lines += [
             rf"% \subsection*{{{_esc_tex(obj)}}}",
             r"% {\footnotesize\setlength{\tabcolsep}{3pt}"
-            r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}",
+            r"\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}",
             r"% Field & Type & Written by \\",
         ]
         for field, ftype in f_items:
@@ -308,12 +316,21 @@ def render_api_dtx(manifest):
                 rf"  {{ {reads_str} }}",
             ]
         def_keys = ["id!", *req_bang, *opt, *COMMON_KEYS]
+        def _obj_begin_arg(cmd_name):
+            single_line = rf"      {{ {cmd_name} }} {{ {', '.join(all_in)} }}"
+            if len(single_line) <= 72:
+                return [single_line]
+            return [
+                rf"      {{ {cmd_name} }}",
+                rf"      {{ {_wrap_csv(all_in, width=48, indent='        ')} }}",
+            ]
+
         lines += [
             rf"\tc_command_new:nnn {{ {prefix}Define{obj} }}",
             f"  {{ {_wrap_csv(def_keys, width=52)} }}",
             "  {",
             rf"    \tc_object_begin:nnnn {{ {obj} }} {{ define }}",
-            rf"      {{ {prefix}Define{obj} }} {{ {', '.join(all_in)} }}",
+            *_obj_begin_arg(f"{prefix}Define{obj}"),
             rf"    \{name}_{mod}_define:",
             r"    \tc_object_commit:",
             "  }",
@@ -326,7 +343,7 @@ def render_api_dtx(manifest):
                 f"  {{ {_wrap_csv(sol_keys, width=52)} }}",
                 "  {",
                 rf"    \tc_object_begin:nnnn {{ {obj} }} {{ solve }}",
-                rf"      {{ {prefix}Solve{obj} }} {{ {', '.join(all_in)} }}",
+                *_obj_begin_arg(f"{prefix}Solve{obj}"),
                 r"    \tc_object_if_input:T",
                 "      {",
                 rf"        \tc_object_require:n {{ {', '.join(req_no_bang)} }}",
@@ -413,8 +430,26 @@ def render_keys_dtx(keys):
         default = info.get("default", "")
         lines.append(rf"\tc_setup_key:nnn {{ {kname} }} {{ {ktype} }} {{ {default} }}")
         if ktype == "choice":
-            choices = ", ".join(info.get("choices", []))
-            lines.append(rf"\tc_setup_choices:nn {{ {kname} }} {{ {choices} }}")
+            items = list(info.get("choices", []))
+            choices = ", ".join(items)
+            if len(choices) <= 44:
+                lines.append(rf"\tc_setup_choices:nn {{ {kname} }} {{ {choices} }}")
+            else:
+                rows, cur = [], ""
+                for it in items:
+                    piece = f"{cur}, {it}" if cur else it
+                    if cur and len(piece) > 48:
+                        rows.append(cur + ",")
+                        cur = it
+                    else:
+                        cur = piece
+                if cur:
+                    rows.append(cur)
+                lines.append(rf"\tc_setup_choices:nn {{ {kname} }}")
+                lines.append("  {")
+                for r in rows:
+                    lines.append(f"    {r}")
+                lines.append("  }")
     lines += [
         "%</code>",
         r"%    \end{macrocode}",

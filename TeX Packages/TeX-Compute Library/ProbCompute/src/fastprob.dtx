@@ -57,6 +57,10 @@
 % \cs{ProbDefineIncExc} & N2 & id!, sets!, universe, locale, on-error, preset \\
 % \cs{ProbSolveIncExc} & N3 & id!, sets, universe, limit, locale, on-error, preset \\
 % \cs{ProbDrawIncExc} & N5 & id!, theme, style, locale, on-error, preset \\
+% \end{tabular}}\par\medskip
+%
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.0cm}@{}}
+% Command & Group & Keys \\
 % \cs{ProbDefineEvents} & N2 & id!, event-probs!, count, names, independent, mutually-exclusive, locale, on-error, preset \\
 % \cs{ProbSolveEvents} & N3 & id!, count, names, event-probs, independent, mutually-exclusive, query, given, limit, locale, on-error, preset \\
 % \cs{ProbDrawEvents} & N5 & id!, theme, style, locale, on-error, preset \\
@@ -71,7 +75,7 @@
 % \cs{ProbDefineRV} & N2 & id!, dist!, var, locale, on-error, preset \\
 % \cs{ProbSolveRV} & N3 & id!, dist, var, linear, sum, markov-a, chebyshev-k, limit, locale, on-error, preset \\
 % \cs{ProbDrawRV} & N5 & id!, theme, style, locale, on-error, preset \\
-% \end{tabular}}
+% \end{tabular}}\par\medskip
 %
 % \section{Keys}
 % {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}
@@ -96,6 +100,10 @@
 % find-max-coeff & bool & false & Tìm hệ số lớn nhất trong khai triển Newton \\
 % find-power & int &  & Số mũ cần tìm hệ số trong khai triển Newton \\
 % first & choice &  & Chiều phân nhánh đầu tiên khi chuyển bảng thành cây \\
+% \end{tabular}}\par\medskip
+%
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}
+% Key & Type & Default & Meaning \\
 % given & text &  & Biến cố điều kiện \\
 % hypothesis & text &  & Giả thiết cần tính xác suất hậu nghiệm Bayes \\
 % id & id &  & Tên đối tượng \\
@@ -116,6 +124,10 @@
 % on-error & choice & error & Cách xử lý khi gặp lỗi \\
 % op & choice &  & Phép toán cần thực hiện \\
 % order & choice & desc & Thứ tự sắp xếp các hạng tử \\
+% \end{tabular}}\par\medskip
+%
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}
+% Key & Type & Default & Meaning \\
 % ordered & bool & false & Rút có phân biệt thứ tự \\
 % p & rat &  & Xác suất thành công trong mỗi phép thử \\
 % parts & list<int> &  & Danh sách cỡ các nhóm trong hệ số đa thức \\
@@ -134,17 +146,17 @@
 % theme & text &  & Tên theme dùng khi vẽ \\
 % universe & int &  & Kích thước không gian mẫu hữu hạn \\
 % var & text & X & Tên biến hoặc biến ngẫu nhiên \\
-% \end{tabular}}
+% \end{tabular}}\par\medskip
 %
 % \section{Fields}
 % \subsection*{Count}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % value & int & \cs{ProbSolveCount} \\
 % \end{tabular}}
 %
 % \subsection*{Newton}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % n & int & \cs{ProbSolveNewton} \\
 % term-count & int & \cs{ProbSolveNewton} \\
@@ -161,7 +173,7 @@
 % \end{tabular}}
 %
 % \subsection*{Classical}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % n-a & int & \cs{ProbSolveClassical} \\
 % n-omega & int & \cs{ProbSolveClassical} \\
@@ -171,7 +183,7 @@
 % \end{tabular}}
 %
 % \subsection*{Urn}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % n-a & int & \cs{ProbSolveUrn} \\
 % n-omega & int & \cs{ProbSolveUrn} \\
@@ -181,7 +193,7 @@
 % \end{tabular}}
 %
 % \subsection*{IncExc}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % universe & int & \cs{ProbSolveIncExc} \\
 % union & int & \cs{ProbSolveIncExc} \\
@@ -194,7 +206,7 @@
 % \end{tabular}}
 %
 % \subsection*{Events}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % names & list<text> & \cs{ProbSolveEvents} \\
 % regions & int & \cs{ProbSolveEvents} \\
@@ -209,7 +221,7 @@
 % \end{tabular}}
 %
 % \subsection*{Tree}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % prob & rat & \cs{ProbSolveTree} \\
 % complement & rat & \cs{ProbSolveTree} \\
@@ -224,7 +236,7 @@
 % \end{tabular}}
 %
 % \subsection*{Table}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % nrows & int & \cs{ProbSolveTable} \\
 % ncols & int & \cs{ProbSolveTable} \\
@@ -238,7 +250,7 @@
 % \end{tabular}}
 %
 % \subsection*{Distribution}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % support & list<int> & \cs{ProbSolveDistribution} \\
 % pmf & list<rat> & \cs{ProbSolveDistribution} \\
@@ -255,7 +267,7 @@
 % \end{tabular}}
 %
 % \subsection*{RV}
-% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{3.2cm}@{}}
+% {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{2.7cm}@{}}
 % Field & Type & Written by \\
 % n & int & \cs{ProbSolveRV} \\
 % x & list<rat> & \cs{ProbSolveRV} \\
