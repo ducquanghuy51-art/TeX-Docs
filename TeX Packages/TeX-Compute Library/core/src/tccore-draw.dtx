@@ -314,6 +314,11 @@
       { \exp_not:N \begin{tikzpicture}
         [x=\@@_draw_fmt:N \l_@@_draw_scale_fp cm,
          y=\@@_draw_fmt:N \l_@@_draw_scale_fp cm] }
+    \tc_theme_role:nN { background } \l_@@_draw_opt_tl
+    \use:e { \exp_not:N \fill[\exp_not:V \l_@@_draw_opt_tl]
+  (\@@_draw_fmt:N \l_@@_draw_xmin_fp,\@@_draw_fmt:N \l_@@_draw_ymin_fp)
+  rectangle
+  (\@@_draw_fmt:N \l_@@_draw_xmax_fp,\@@_draw_fmt:N \l_@@_draw_ymax_fp); }
     \@@_draw_trace:nnn { begin } { window }
       { \@@_draw_fmt:N \l_@@_draw_xmin_fp,
         \@@_draw_fmt:N \l_@@_draw_xmax_fp,

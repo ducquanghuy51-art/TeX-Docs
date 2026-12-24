@@ -115,7 +115,7 @@ def render_entry_dtx(root, manifest, keys):
     # Bảng lệnh
     lines += [
         r"% \section{Commands}",
-        r"% \begin{tabular}{lll}",
+        r"% {\small\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{4.2cm}@{}}",
         r"% Command & Group & Keys \\",
     ]
     used_keys = set()
@@ -134,13 +134,13 @@ def render_entry_dtx(root, manifest, keys):
             used_keys.update(d_keys)
             drw_keys = ["id!", "theme", "style", *d_keys, *COMMON_KEYS]
             lines.append(rf"% \cs{{{prefix}Draw{obj}}} & N5 & {_esc_tex(', '.join(drw_keys))} \\")
-    lines += [r"% \end{tabular}", "%"]
+    lines += [r"% \end{tabular}}", "%"]
 
     # Bảng khóa
     used_keys.update(["id", "theme", "style", "limit", *COMMON_KEYS])
     lines += [
         r"% \section{Keys}",
-        r"% {\small\begin{tabular}{@{}lllp{2.8cm}@{}}",
+        r"% {\small\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.0cm}@{}}",
         r"% Key & Type & Default & Meaning \\",
     ]
     for key in sorted(used_keys):
@@ -446,9 +446,10 @@ def render_figures_tex(root, manifest, keys):
         rf"\usepackage[draw]{{{name}}}",
         r"\pagestyle{empty}",
         r"\ifdefined\pdfpagewidth\pdfpagewidth=9cm\pdfpageheight=4cm\fi",
-        r"\setlength{\parindent}{0pt}",
-        r"\setlength{\topmargin}{-1in}\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}",
-        r"\setlength{\oddsidemargin}{-1in}\setlength{\evensidemargin}{-1in}",
+        r"\setlength{\parindent}{0pt}\setlength{\hoffset}{-1in}\setlength{\voffset}{-1in}",
+        r"\setlength{\topmargin}{0.4cm}\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}",
+        r"\setlength{\oddsidemargin}{0.5cm}\setlength{\evensidemargin}{0.5cm}",
+        r"\setlength{\textwidth}{8cm}\setlength{\textheight}{3.2cm}",
         r"\begin{document}",
     ]
     idx = 0
