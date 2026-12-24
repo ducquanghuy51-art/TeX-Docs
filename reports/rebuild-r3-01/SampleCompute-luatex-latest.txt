@@ -1,0 +1,13 @@
+status: failure
+sha: 102fe2b62686b70bacc7df7ac0805d06042084af
+job: SampleCompute-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build check
+[check] SampleCompute: `l3build check -e luatex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/8)
+Error: failed to find any reference or expectation file for contract-atomic-01!
+
+HỎNG: 1 lỗi
