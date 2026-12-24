@@ -1,5 +1,5 @@
 status: failure
-sha: 72cd38c44df441b67aaeecb5fa77f514b1ebb406
+sha: 5c3a5a06c3c42fe1d9481fc9e627e779cc4dad94
 job: ProbCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
