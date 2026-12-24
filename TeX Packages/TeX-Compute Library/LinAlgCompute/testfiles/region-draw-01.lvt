@@ -1,4 +1,4 @@
-% T1: Region draw (stub); messages raised here: not-implemented
+% T1: Region draw trace (region, step, lattice, window)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -12,10 +12,14 @@
 \LPSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{region-draw-stub}{
+\TEST{region-draw-modes}{
   \par
-  \LPDefineRegion{ id = d1 }
+  \LPSolveRegion{ id = d1, ineq = { x >= 0, y >= 0, x + y <= 2 } }
   \LPDrawRegion{ id = d1 }
+  \par
+  \LPDrawRegion{ id = d1, window = { -1, 3, -1, 3 }, show = step, step = 2 }
+  \par
+  \LPDrawRegion{ id = d1, show = lattice }
   \par
 }
 \END
