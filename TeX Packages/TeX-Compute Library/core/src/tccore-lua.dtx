@@ -1,0 +1,263 @@
+% \iffalse meta-comment
+% Part of tccore. Typeset through tccore.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{LuaTeX acceleration}
+%
+% On Lua\TeX\ the product, the long division and the greatest common
+% divisor of big integers are computed in Lua. The results are the same,
+% character for character, as those of the \TeX\ code, which the other
+% engines keep using. The functions stay expandable.
+%
+% \begin{function}{\tc_lua_enable:, \tc_lua_disable:}
+%   \begin{syntax}
+%     \cs{tc_lua_enable:}
+%     \cs{tc_lua_disable:}
+%   \end{syntax}
+%   Chooses between Lua and \TeX\ in the current group. Loading the
+%   package enables Lua. Both do nothing on other engines. Not expandable.
+% \end{function}
+%
+% \begin{function}[TF]{\tc_lua_if_active:}
+%   \begin{syntax}
+%     \cs{tc_lua_if_active:TF} \Arg{true} \Arg{false}
+%   \end{syntax}
+%   Whether Lua is in use. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{LuaTeX acceleration}
+%
+% \subsection{\TeX{} side}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=tc>
+\bool_new:N \l_@@_lua_bool
+\cs_new_eq:NN \@@_lua_umul_tex:nn    \@@_bigint_umul:nn
+\cs_new_eq:NN \@@_lua_udivmod_tex:nn \@@_bigint_udivmod:nn
+\cs_new_eq:NN \@@_lua_gcd_tex:nn     \@@_bigint_gcd_i:nn
+\cs_new:Npn \@@_lua_umul:nn #1#2
+  { \lua_now:e { tc_lua.mul("#1","#2") } }
+\cs_new:Npn \@@_lua_udivmod:nn #1#2
+  { \lua_now:e { tc_lua.divmod("#1","#2") } }
+\cs_new:Npn \@@_lua_gcd:nn #1#2
+  { \lua_now:e { tc_lua.gcd("#1","#2") } }
+\sys_if_engine_luatex:TF
+  {
+    \lua_now:n
+      { tc_lua=dofile(assert(kpse.find_file("tccore-lua.lua","tex"))) }
+    \cs_new_protected:Npn \tc_lua_enable:
+      {
+        \bool_set_true:N \l_@@_lua_bool
+        \cs_set_eq:NN \@@_bigint_umul:nn    \@@_lua_umul:nn
+        \cs_set_eq:NN \@@_bigint_udivmod:nn \@@_lua_udivmod:nn
+        \cs_set_eq:NN \@@_bigint_gcd_i:nn   \@@_lua_gcd:nn
+      }
+  }
+  { \cs_new_protected:Npn \tc_lua_enable: { } }
+\cs_new_protected:Npn \tc_lua_disable:
+  {
+    \bool_set_false:N \l_@@_lua_bool
+    \cs_set_eq:NN \@@_bigint_umul:nn    \@@_lua_umul_tex:nn
+    \cs_set_eq:NN \@@_bigint_udivmod:nn \@@_lua_udivmod_tex:nn
+    \cs_set_eq:NN \@@_bigint_gcd_i:nn   \@@_lua_gcd_tex:nn
+  }
+\prg_new_protected_conditional:Npnn \tc_lua_if_active: { T , F , TF }
+  {
+    \bool_if:NTF \l_@@_lua_bool
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\tc_lua_enable:
+%</code>
+%    \end{macrocode}
+%
+% \subsection{Lua side}
+%
+% Numbers are lists of base-10000 limbs, the lowest first. The arguments
+% are non-negative digit strings.
+%    \begin{macrocode}
+%<*lua>
+local base = 10000
+
+local function trim(a)
+  while #a > 1 and a[#a] == 0 do a[#a] = nil end
+  return a
+end
+
+local function limbs(s)
+  local a = {}
+  for i = #s, 1, -4 do
+    a[#a + 1] = tonumber(s:sub(math.max(1, i - 3), i))
+  end
+  return trim(a)
+end
+
+local function decimal(a)
+  local out = {tostring(a[#a])}
+  for i = #a - 1, 1, -1 do out[#out + 1] = string.format("%04d", a[i]) end
+  return table.concat(out)
+end
+
+local function compare(a, b)
+  if #a ~= #b then return #a - #b end
+  for i = #a, 1, -1 do
+    if a[i] ~= b[i] then return a[i] - b[i] end
+  end
+  return 0
+end
+
+local function subtract(a, b)
+  local borrow = 0
+  for i = 1, #a do
+    local v = a[i] - (b[i] or 0) - borrow
+    borrow = v < 0 and 1 or 0
+    a[i] = v % base
+  end
+  return trim(a)
+end
+
+local function multiply(a, b)
+  local r = {}
+  for i = 1, #a + #b do r[i] = 0 end
+  for i = 1, #a do
+    local carry = 0
+    for j = 1, #b do
+      local k = i + j - 1
+      local value = r[k] + a[i] * b[j] + carry
+      r[k], carry = value % base, value // base
+    end
+    r[i + #b] = carry
+  end
+  return trim(r)
+end
+
+-- Long division; each quotient limb is found by bisection.
+local function divide(a, b)
+  local q, r = {}, {0}
+  for i = #a, 1, -1 do
+    table.insert(r, 1, a[i])
+    trim(r)
+    local lo, hi = 0, base - 1
+    while lo < hi do
+      local mid = (lo + hi + 1) // 2
+      if compare(multiply(b, {mid}), r) <= 0 then
+        lo = mid
+      else
+        hi = mid - 1
+      end
+    end
+    q[i] = lo
+    if lo > 0 then subtract(r, multiply(b, {lo})) end
+  end
+  return trim(q), r
+end
+
+local function is_zero(a)
+  return #a == 1 and a[1] == 0
+end
+
+local M = {}
+
+function M.mul(x, y)
+  tex.sprint(decimal(multiply(limbs(x), limbs(y))))
+end
+
+-- Prints {quotient}{remainder}; {0}{0} for a zero divisor, as TeX does.
+function M.divmod(x, y)
+  local a, b = limbs(x), limbs(y)
+  local q, r = {0}, {0}
+  if not is_zero(b) then q, r = divide(a, b) end
+  tex.sprint("{" .. decimal(q) .. "}{" .. decimal(r) .. "}")
+end
+
+function M.gcd(x, y)
+  local a, b = limbs(x), limbs(y)
+  while not is_zero(b) do
+    local _, r = divide(a, b)
+    a, b = b, r
+  end
+  tex.sprint(decimal(a))
+end
+
+-- Expressions (tccore-expr). The source is the normalised text of the
+-- expression: its names are those of the table below.
+local function compile(source, name)
+  local env = {
+    sin = math.sin, cos = math.cos, tan = math.tan,
+    cot = function(x) return 1 / math.tan(x) end,
+    ln = math.log, log = function(x) return math.log(x, 10) end,
+    exp = math.exp, sqrt = math.sqrt, abs = math.abs,
+    pi = math.pi, e = math.exp(1),
+  }
+  local text = "local " .. name .. " = ... return " .. source
+  return load(text, "tc_expr", "t", env)
+end
+
+local function shown(x)
+  if x ~= x or x == math.huge or x == -math.huge then return "nan" end
+  return string.format("%.15g", x)
+end
+
+function M.sum(source, name, from, to)
+  local f = compile(source, name)
+  local s = 0
+  local ok = f and pcall(function()
+    for k = from, to do s = s + f(k) end
+  end)
+  tex.sprint(ok and shown(s) or "nan")
+end
+
+-- Midpoint rule with n steps.
+function M.integral(source, name, a, b, n)
+  local f = compile(source, name)
+  local h, s = (b - a) / n, 0
+  local ok = f and pcall(function()
+    for k = 1, n do s = s + f(a + (k - 0.5) * h) end
+  end)
+  tex.sprint(ok and shown(s * h) or "nan")
+end
+
+-- Evenly spaced value table with n points on [a, b].
+function M.table(source, name, a, b, n)
+  local f = compile(source, name)
+  local out = {}
+  local step = (n == 1) and 0 or (b - a) / (n - 1)
+  for i = 0, n - 1 do
+    local x = a + i * step
+    local ok, y = false, nil
+    if f then ok, y = pcall(f, x) end
+    if ok and y == y and y ~= math.huge and y ~= -math.huge then
+      out[#out + 1] = string.format("%.8f", y):gsub("(%..-)0+$", "%1"):gsub("%.$", "")
+    else
+      out[#out + 1] = "nan"
+    end
+  end
+  tex.sprint(table.concat(out, ","))
+end
+
+-- Bisection root on [a, b] within tol.
+function M.root(source, name, a, b, tol)
+  local f = compile(source, name)
+  if not f then tex.sprint("none"); return end
+  local fa, fb = f(a), f(b)
+  if fa * fb > 0 then tex.sprint("none"); return end
+  for _ = 1, 80 do
+    if math.abs(b - a) <= tol then break end
+    local m = (a + b) / 2
+    local fm = f(m)
+    if fa * fm > 0 then a, fa = m, fm else b = m end
+  end
+  tex.sprint(shown((a + b) / 2))
+end
+
+return M
+%</lua>
+%    \end{macrocode}
+%
+% \end{implementation}
