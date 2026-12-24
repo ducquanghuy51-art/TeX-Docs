@@ -566,7 +566,8 @@
                       \l_@@_draw_ca_fp \l_@@_draw_cb_fp
                       \l_@@_draw_cc_fp \l_@@_draw_cd_fp }
               }
-            \fp_set_eq:NN \l_@@_draw_ca_fp \l_@@_draw_cur_fp
+            \fp_set:Nn \l_@@_draw_ca_fp
+              { \l_@@_draw_xa_fp + \l_@@_draw_idx_int*\l_@@_draw_step_fp }
             \fp_set_eq:NN \l_@@_draw_cb_fp \l_@@_draw_yb_fp
             \bool_set_true:N \l_@@_draw_pen_bool
           }
@@ -615,8 +616,8 @@
     \fp_set:Nn \l_@@_draw_rad_fp {#3}
     \fp_set:Nn \l_@@_draw_anga_fp {#4} \fp_set:Nn \l_@@_draw_angb_fp {#5}
     \tl_set:Ne \l_@@_draw_arg_tl
-      { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp~
-        \@@_draw_fmt:N \l_@@_draw_anga_fp \c_colon_str
+      { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp
+        \c_space_tl \@@_draw_fmt:N \l_@@_draw_anga_fp \c_colon_str
         \@@_draw_fmt:N \l_@@_draw_angb_fp }
     \@@_draw_emit:nnnN { arc } {#1} { \l_@@_draw_arg_tl }
       {
@@ -686,8 +687,8 @@
     \tl_set:Ne \l_@@_draw_y_tl { \@@_draw_fmt:N \l_@@_draw_ya_fp }
     \tl_set:Ne \l_@@_draw_xb_tl { \@@_draw_fmt:N \l_@@_draw_xb_fp }
     \@@_draw_emit:nnnN { bar } {#1}
-      { x=\l_@@_draw_x_tl~w=\@@_draw_fmt:N \l_@@_draw_dx_fp~
-        h=\l_@@_draw_y_tl }
+      { x=\l_@@_draw_x_tl \c_space_tl w=\@@_draw_fmt:N \l_@@_draw_dx_fp
+        \c_space_tl h=\l_@@_draw_y_tl }
       { \use:e { \exp_not:N \filldraw[\exp_not:V \l_@@_draw_opt_tl]
           (\l_@@_draw_x_tl,0) rectangle (\l_@@_draw_xb_tl,\l_@@_draw_y_tl); } }
   }
