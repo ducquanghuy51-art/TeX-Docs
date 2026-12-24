@@ -69,11 +69,19 @@
 % \subsection{Exact helpers}
 %
 %    \begin{macrocode}
+\cs_new:Npn \@@_obj_add:nn #1#2 { \exp_args:Nee \tc_rat_add:nn {#1}{#2} }
+\cs_new:Npn \@@_obj_sub:nn #1#2 { \exp_args:Nee \tc_rat_sub:nn {#1}{#2} }
+\cs_new:Npn \@@_obj_mul:nn #1#2 { \exp_args:Nee \tc_rat_mul:nn {#1}{#2} }
+\cs_new:Npn \@@_obj_div:nn #1#2 { \exp_args:Nee \tc_rat_div:nn {#1}{#2} }
+\cs_new:Npn \@@_obj_neg:n #1 { \exp_args:Ne \tc_rat_neg:n {#1} }
+\cs_new:Npn \@@_obj_sgn:n #1 { \exp_args:Ne \tc_rat_sign:n {#1} }
+\cs_new:Npn \@@_obj_cmp:nn #1#2 { \exp_args:Nee \tc_rat_cmp:nn {#1}{#2} }
+\cs_new:Npn \@@_obj_flr:n #1 { \exp_args:Ne \tc_rat_floor:n {#1} }
 \cs_new:Npn \@@_obj_eval:nn #1#2
-  { \tc_rat_add:nn { \tc_rat_add:nn { \tc_rat_mul:nn { \l_@@_obj_oa_tl } {#1} }
-      { \tc_rat_mul:nn { \l_@@_obj_ob_tl } {#2} } } { \l_@@_obj_oc_tl } }
+  { \@@_obj_add:nn { \@@_obj_add:nn { \@@_obj_mul:nn {\l_@@_obj_oa_tl} {#1} }
+      { \@@_obj_mul:nn {\l_@@_obj_ob_tl} {#2} } } {\l_@@_obj_oc_tl} }
 \cs_new:Npn \@@_obj_ceil:n #1
-  { \int_eval:n { - ( \tc_rat_floor:n { \tc_rat_neg:n {#1} } ) } }
+  { \int_eval:n { - ( \@@_obj_flr:n { \@@_obj_neg:n {#1} } ) } }
 \cs_new_protected:Npn \@@_obj_upd_bound:NNnnn #1#2#3#4#5
   {
     \tl_set:Ne \l_@@_obj_tmp_tl {#3}
@@ -81,7 +89,7 @@
       { \tl_set_eq:NN #1 \l_@@_obj_tmp_tl
         \bool_set:Nn #2 { \int_compare_p:nNn {#4} = {1} } }
       {
-        \int_set:Nn \l_@@_obj_cmp_int { \tc_rat_cmp:nn {\l_@@_obj_tmp_tl} {#1} }
+        \int_set:Nn \l_@@_obj_cmp_int { \@@_obj_cmp:nn {\l_@@_obj_tmp_tl} {#1} }
         \int_compare:nNnTF \l_@@_obj_cmp_int = {#5}
           { \tl_set_eq:NN #1 \l_@@_obj_tmp_tl
             \bool_set:Nn #2 { \int_compare_p:nNn {#4} = {1} } }
@@ -95,7 +103,7 @@
       { ! \tl_if_empty_p:N \l_@@_obj_hi_tl }
       {
         \int_set:Nn \l_@@_obj_cmp_int
-          { \tc_rat_cmp:nn { \l_@@_obj_lo_tl } { \l_@@_obj_hi_tl } }
+          { \@@_obj_cmp:nn { \l_@@_obj_lo_tl } { \l_@@_obj_hi_tl } }
         \int_compare:nNnT \l_@@_obj_cmp_int > {0}
           { \bool_set_true:N \l_@@_obj_empty_bool }
         \bool_lazy_and:nnT { \int_compare_p:nNn \l_@@_obj_cmp_int = {0} }
@@ -144,18 +152,18 @@
       { \tl_set:Nn \l_@@_obj_tmp_tl { { 1 } { 1 } } }
       { \exp_args:NV \tc_number_read:nN \l_@@_obj_num_tl \l_@@_obj_tmp_tl }
     \str_if_eq:VnT \l_@@_obj_sign_tl { - }
-      { \tl_set:Ne \l_@@_obj_tmp_tl { \tc_rat_neg:n { \l_@@_obj_tmp_tl } } }
+      { \tl_set:Ne \l_@@_obj_tmp_tl { \@@_obj_neg:n { \l_@@_obj_tmp_tl } } }
     \tl_if_empty:NTF \l_@@_obj_var_tl
       { \tl_set:Ne \l_@@_obj_pc_tl
-          { \tc_rat_add:nn { \l_@@_obj_pc_tl } { \l_@@_obj_tmp_tl } } }
+          { \@@_obj_add:nn { \l_@@_obj_pc_tl } { \l_@@_obj_tmp_tl } } }
       {
         \str_if_eq:VVTF \l_@@_obj_var_tl \l_@@_obj_vone_tl
           { \tl_set:Ne \l_@@_obj_pa_tl
-              { \tc_rat_add:nn { \l_@@_obj_pa_tl } { \l_@@_obj_tmp_tl } } }
+              { \@@_obj_add:nn { \l_@@_obj_pa_tl } { \l_@@_obj_tmp_tl } } }
           {
             \str_if_eq:VVTF \l_@@_obj_var_tl \l_@@_obj_vtwo_tl
               { \tl_set:Ne \l_@@_obj_pb_tl
-                  { \tc_rat_add:nn { \l_@@_obj_pb_tl } { \l_@@_obj_tmp_tl } } }
+                  { \@@_obj_add:nn { \l_@@_obj_pb_tl } { \l_@@_obj_tmp_tl } } }
               {
                 \bool_set_false:N \l_@@_obj_ok_bool
                 \tc_object_fail:nVn { bad-input } \l_@@_obj_var_tl { vars }
@@ -191,11 +199,11 @@
     \bool_if:NT \l_@@_obj_ok_bool
       {
         \tl_set:Ne \l_@@_obj_pa_tl
-          { \tc_rat_sub:nn { \l_@@_obj_tmp_tl } { \l_@@_obj_pa_tl } }
+          { \@@_obj_sub:nn { \l_@@_obj_tmp_tl } { \l_@@_obj_pa_tl } }
         \tl_set:Ne \l_@@_obj_pb_tl
-          { \tc_rat_sub:nn { \l_@@_obj_tmpb_tl } { \l_@@_obj_pb_tl } }
+          { \@@_obj_sub:nn { \l_@@_obj_tmpb_tl } { \l_@@_obj_pb_tl } }
         \tl_set:Ne \l_@@_obj_pc_tl
-          { \tc_rat_sub:nn { \l_@@_obj_pc_tl } { \l_@@_obj_cell_tl } }
+          { \@@_obj_sub:nn { \l_@@_obj_pc_tl } { \l_@@_obj_cell_tl } }
         \str_case:Vn \l_@@_obj_op_tl
           {
             { <= } { \tl_set:Nn \l_@@_obj_st_tl { 0 } }
@@ -210,9 +218,9 @@
   }
 \cs_new_protected:Npn \@@_obj_neg_row:
   {
-    \tl_set:Ne \l_@@_obj_pa_tl { \tc_rat_neg:n { \l_@@_obj_pa_tl } }
-    \tl_set:Ne \l_@@_obj_pb_tl { \tc_rat_neg:n { \l_@@_obj_pb_tl } }
-    \tl_set:Ne \l_@@_obj_pc_tl { \tc_rat_neg:n { \l_@@_obj_pc_tl } }
+    \tl_set:Ne \l_@@_obj_pa_tl { \@@_obj_neg:n { \l_@@_obj_pa_tl } }
+    \tl_set:Ne \l_@@_obj_pb_tl { \@@_obj_neg:n { \l_@@_obj_pb_tl } }
+    \tl_set:Ne \l_@@_obj_pc_tl { \@@_obj_neg:n { \l_@@_obj_pc_tl } }
   }
 %    \end{macrocode}
 %
@@ -240,22 +248,22 @@
   }
 \cs_new_protected:Npn \@@_obj_proj_row:nnnn #1#2#3#4
   {
-    \int_compare:nNnTF { \tc_rat_sign:n {#2} } = { 0 }
+    \int_compare:nNnTF { \@@_obj_sgn:n {#2} } = { 0 }
       { \@@_obj_bound_u:nnn {#1} {#3} {#4} }
       {
-        \int_compare:nNnTF { \tc_rat_sign:n {#2} } > { 0 }
+        \int_compare:nNnTF { \@@_obj_sgn:n {#2} } > { 0 }
           { \seq_put_right:Ne \l_@@_obj_pos_seq
-              { { \tc_rat_div:nn {#1} {#2} }
-                { \tc_rat_div:nn {#4} {#2} } {#3} } }
+              { { \@@_obj_div:nn {#1} {#2} }
+                { \@@_obj_div:nn {#4} {#2} } {#3} } }
           { \seq_put_right:Ne \l_@@_obj_neg_seq
-              { { \tc_rat_neg:n { \tc_rat_div:nn {#1} {#2} } }
-                { \tc_rat_neg:n { \tc_rat_div:nn {#4} {#2} } } {#3} } }
+              { { \@@_obj_neg:n { \@@_obj_div:nn {#1} {#2} } }
+                { \@@_obj_neg:n { \@@_obj_div:nn {#4} {#2} } } {#3} } }
       }
   }
 \cs_new_protected:Npn \@@_obj_proj_pair:nnnnnn #1#2#3#4#5#6
   {
-    \tl_set:Ne \l_@@_obj_du_tl { \tc_rat_sub:nn {#1} {#4} }
-    \tl_set:Ne \l_@@_obj_dc_tl { \tc_rat_sub:nn {#2} {#5} }
+    \tl_set:Ne \l_@@_obj_du_tl { \@@_obj_sub:nn {#1} {#4} }
+    \tl_set:Ne \l_@@_obj_dc_tl { \@@_obj_sub:nn {#2} {#5} }
     \tl_set:Ne \l_@@_obj_st_tl
       { \bool_lazy_or:nnTF { \int_compare_p:nNn {#3} = {1} }
           { \int_compare_p:nNn {#6} = {1} } { 1 } { 0 } }
@@ -263,10 +271,10 @@
   }
 \cs_new_protected:Npn \@@_obj_bound_u:nnn #1#2#3
   {
-    \int_set:Nn \l_@@_obj_cmp_int { \tc_rat_sign:n {#1} }
+    \int_set:Nn \l_@@_obj_cmp_int { \@@_obj_sgn:n {#1} }
     \int_compare:nNnTF \l_@@_obj_cmp_int = { 0 }
       {
-        \int_set:Nn \l_@@_obj_cmp_int { \tc_rat_sign:n {#3} }
+        \int_set:Nn \l_@@_obj_cmp_int { \@@_obj_sgn:n {#3} }
         \int_compare:nNnT \l_@@_obj_cmp_int < { 0 }
           { \bool_set_true:N \l_@@_obj_empty_bool }
         \bool_lazy_and:nnT { \int_compare_p:nNn \l_@@_obj_cmp_int = {0} }
@@ -276,9 +284,9 @@
       {
         \int_compare:nNnTF \l_@@_obj_cmp_int > { 0 }
           { \@@_obj_upd_bound:NNnnn \l_@@_obj_hi_tl \l_@@_obj_hi_open_bool
-              { \tc_rat_div:nn {#3} {#1} } {#2} { -1 } }
+              { \@@_obj_div:nn {#3} {#1} } {#2} { -1 } }
           { \@@_obj_upd_bound:NNnnn \l_@@_obj_lo_tl \l_@@_obj_lo_open_bool
-              { \tc_rat_div:nn {#3} {#1} } {#2} { 1 } }
+              { \@@_obj_div:nn {#3} {#1} } {#2} { 1 } }
       }
   }
 \cs_generate_variant:Nn \@@_obj_bound_u:nnn { VVV , nnV }
@@ -291,15 +299,15 @@
 \cs_new_protected:Npn \@@_obj_slice_row:nnnnn #1#2#3#4#5
   {
     \tl_set:Ne \l_@@_obj_dc_tl
-      { \tc_rat_sub:nn {#4} { \tc_rat_mul:nn {#1} {#5} } }
+      { \@@_obj_sub:nn {#4} { \@@_obj_mul:nn {#1} {#5} } }
     \@@_obj_bound_u:nnV {#2} {#3} \l_@@_obj_dc_tl
   }
 \cs_new_protected:Npn \@@_obj_sample:
   {
     \bool_lazy_and:nnTF { ! \tl_if_empty_p:N \l_@@_obj_lo_tl }
       { ! \tl_if_empty_p:N \l_@@_obj_hi_tl }
-      { \tl_set:Ne \l_@@_obj_sample_tl { \tc_rat_div:nn
-          { \tc_rat_add:nn { \l_@@_obj_lo_tl } { \l_@@_obj_hi_tl } }
+      { \tl_set:Ne \l_@@_obj_sample_tl { \@@_obj_div:nn
+          { \@@_obj_add:nn { \l_@@_obj_lo_tl } { \l_@@_obj_hi_tl } }
           { { 2 } { 1 } } } }
       {
         \tl_if_empty:NTF \l_@@_obj_lo_tl
@@ -308,12 +316,12 @@
               { \tl_set:Nn \l_@@_obj_sample_tl { { 0 } { 1 } } }
               { \tl_set:Ne \l_@@_obj_sample_tl
                   { \bool_if:NTF \l_@@_obj_hi_open_bool
-                    { \tc_rat_sub:nn { \l_@@_obj_hi_tl } { {1}{1} } }
+                    { \@@_obj_sub:nn { \l_@@_obj_hi_tl } { {1}{1} } }
                     { \l_@@_obj_hi_tl } } }
           }
           { \tl_set:Ne \l_@@_obj_sample_tl
               { \bool_if:NTF \l_@@_obj_lo_open_bool
-                { \tc_rat_add:nn { \l_@@_obj_lo_tl } { {1}{1} } }
+                { \@@_obj_add:nn { \l_@@_obj_lo_tl } { {1}{1} } }
                 { \l_@@_obj_lo_tl } } }
       }
   }
@@ -324,7 +332,7 @@
         && ! \tl_if_empty_p:N \l_@@_obj_hi_tl }
       {
         \int_compare_p:nNn
-          { \tc_rat_cmp:nn { \l_@@_obj_lo_tl } { \l_@@_obj_hi_tl } } = {0}
+          { \@@_obj_cmp:nn { \l_@@_obj_lo_tl } { \l_@@_obj_hi_tl } } = {0}
         && ! \l_@@_obj_lo_open_bool && ! \l_@@_obj_hi_open_bool
       }
       { \prg_return_true: } { \prg_return_false: }
@@ -345,10 +353,10 @@
     \bool_if:NT \l_@@_obj_found_bool
       {
         \tl_set:Ne \l_@@_obj_dc_tl
-          { \tc_rat_sub:nn
-              { \tc_rat_add:nn { \tc_rat_mul:nn {#1}{#5} }
-                { \tc_rat_mul:nn {#2}{#6} } } {#4} }
-        \int_set:Nn \l_@@_obj_cmp_int { \tc_rat_sign:n { \l_@@_obj_dc_tl } }
+          { \@@_obj_sub:nn
+              { \@@_obj_add:nn { \@@_obj_mul:nn {#1}{#5} }
+                { \@@_obj_mul:nn {#2}{#6} } } {#4} }
+        \int_set:Nn \l_@@_obj_cmp_int { \@@_obj_sgn:n { \l_@@_obj_dc_tl } }
         \int_compare:nNnT \l_@@_obj_cmp_int > { 0 }
           { \bool_set_false:N \l_@@_obj_found_bool }
         \bool_lazy_and:nnT { \int_compare_p:nNn \l_@@_obj_cmp_int = {0} }
@@ -360,12 +368,12 @@
   {
     \seq_clear:N \l_@@_obj_turn_seq
     \bool_lazy_and:nnF
-      { \int_compare_p:nNn { \tc_rat_sign:n { \l_@@_obj_oa_tl } } = {0} }
-      { \int_compare_p:nNn { \tc_rat_sign:n { \l_@@_obj_ob_tl } } = {0} }
+      { \int_compare_p:nNn { \@@_obj_sgn:n { \l_@@_obj_oa_tl } } = {0} }
+      { \int_compare_p:nNn { \@@_obj_sgn:n { \l_@@_obj_ob_tl } } = {0} }
       {
         \seq_map_inline:Nn \l_@@_obj_rows_seq
           { \int_compare:nNnTF
-              { \tc_rat_sign:n { \l_@@_obj_oa_tl } } = { 0 }
+              { \@@_obj_sgn:n { \l_@@_obj_oa_tl } } = { 0 }
               { \@@_obj_turn_b:nnnn ##1 } { \@@_obj_turn_a:nnnn ##1 } }
       }
   }
@@ -373,16 +381,16 @@
   {
     \seq_put_right:Ne \l_@@_obj_turn_seq
       {
-        { \tc_rat_div:nn {#1} { \l_@@_obj_oa_tl } }
-        { \tc_rat_sub:nn {#2} { \tc_rat_div:nn
-            { \tc_rat_mul:nn {#1} { \l_@@_obj_ob_tl } } { \l_@@_obj_oa_tl } } }
+        { \@@_obj_div:nn {#1} { \l_@@_obj_oa_tl } }
+        { \@@_obj_sub:nn {#2} { \@@_obj_div:nn
+            { \@@_obj_mul:nn {#1} { \l_@@_obj_ob_tl } } { \l_@@_obj_oa_tl } } }
         {#3} {#4}
       }
   }
 \cs_new_protected:Npn \@@_obj_turn_b:nnnn #1#2#3#4
   {
     \seq_put_right:Ne \l_@@_obj_turn_seq
-      { { \tc_rat_div:nn {#2} { \l_@@_obj_ob_tl } } {#1} {#3} {#4} }
+      { { \@@_obj_div:nn {#2} { \l_@@_obj_ob_tl } } {#1} {#3} {#4} }
   }
 \cs_new_protected:Npn \@@_obj_put_side:n #1
   {
@@ -395,8 +403,8 @@
 \cs_new_protected:Npn \@@_obj_side_real:n #1
   {
     \bool_lazy_and:nnTF
-      { \int_compare_p:nNn { \tc_rat_sign:n { \l_@@_obj_oa_tl } } = {0} }
-      { \int_compare_p:nNn { \tc_rat_sign:n { \l_@@_obj_ob_tl } } = {0} }
+      { \int_compare_p:nNn { \@@_obj_sgn:n { \l_@@_obj_oa_tl } } = {0} }
+      { \int_compare_p:nNn { \@@_obj_sgn:n { \l_@@_obj_ob_tl } } = {0} }
       { \@@_obj_const:n {#1} }
       {
         \@@_obj_project:N \l_@@_obj_turn_seq
@@ -409,7 +417,7 @@
           { \tc_object_put:nn { #1 -status } { unbounded } }
           {
             \tl_set:Ne \l_@@_obj_best_tl
-              { \tc_rat_add:nn { \l_@@_obj_lim_tl } { \l_@@_obj_oc_tl } }
+              { \@@_obj_add:nn { \l_@@_obj_lim_tl } { \l_@@_obj_oc_tl } }
             \bool_if:NTF \l_tmpa_bool
               { \tc_object_put:nn { #1 -status } { unattained }
                 \tc_object_put:nV { #1 -value } \l_@@_obj_best_tl }
@@ -427,13 +435,13 @@
     \bool_if:NF \l_@@_obj_vtx_bool
       {
         \@@_obj_sample:
-        \int_compare:nNnTF { \tc_rat_sign:n { \l_@@_obj_oa_tl } } = {0}
+        \int_compare:nNnTF { \@@_obj_sgn:n { \l_@@_obj_oa_tl } } = {0}
           { \tl_set_eq:NN \l_@@_obj_px_tl \l_@@_obj_sample_tl
             \tl_set:Ne \l_@@_obj_py_tl
-              { \tc_rat_div:nn { \l_@@_obj_lim_tl } { \l_@@_obj_ob_tl } } }
+              { \@@_obj_div:nn { \l_@@_obj_lim_tl } { \l_@@_obj_ob_tl } } }
           { \tl_set_eq:NN \l_@@_obj_py_tl \l_@@_obj_sample_tl
-            \tl_set:Ne \l_@@_obj_px_tl { \tc_rat_div:nn { \tc_rat_sub:nn
-                { \l_@@_obj_lim_tl } { \tc_rat_mul:nn { \l_@@_obj_ob_tl }
+            \tl_set:Ne \l_@@_obj_px_tl { \@@_obj_div:nn { \@@_obj_sub:nn
+                { \l_@@_obj_lim_tl } { \@@_obj_mul:nn { \l_@@_obj_ob_tl }
                   { \l_@@_obj_py_tl } } } { \l_@@_obj_oa_tl } } }
       }
     \@@_obj_put_side:n {#1}
@@ -445,7 +453,7 @@
         \@@_obj_point_ok:nn {#1} {#2}
         \tl_set:Ne \l_@@_obj_cell_tl { \@@_obj_eval:nn {#1} {#2} }
         \bool_lazy_and:nnT { \l_@@_obj_found_bool }
-          { \int_compare_p:nNn { \tc_rat_cmp:nn { \l_@@_obj_cell_tl }
+          { \int_compare_p:nNn { \@@_obj_cmp:nn { \l_@@_obj_cell_tl }
               { \l_@@_obj_best_tl } } = { 0 } }
           {
             \bool_set_true:N \l_@@_obj_vtx_bool
@@ -469,30 +477,25 @@
     \@@_obj_put_side:n {#1}
   }
 \cs_new_protected:Npn \@@_obj_int_bounds:NN #1#2
-  {
-    \int_set:Nn #1 { \@@_obj_ceil:n { \l_@@_obj_lo_tl } }
-    \int_set:Nn #2 { \tc_rat_floor:n { \l_@@_obj_hi_tl } }
+  { \int_set:Nn #1 { \@@_obj_ceil:n { \l_@@_obj_lo_tl } }
+    \int_set:Nn #2 { \@@_obj_flr:n { \l_@@_obj_hi_tl } }
     \bool_lazy_and:nnT { \l_@@_obj_lo_open_bool }
-      { \tc_rat_if_integer_p:n { \l_@@_obj_lo_tl } } { \int_incr:N #1 }
+      { \exp_args:Ne \tc_rat_if_integer_p:n { \l_@@_obj_lo_tl } }
+      { \int_incr:N #1 }
     \bool_lazy_and:nnT { \l_@@_obj_hi_open_bool }
-      { \tc_rat_if_integer_p:n { \l_@@_obj_hi_tl } } { \int_decr:N #2 }
-  }
+      { \exp_args:Ne \tc_rat_if_integer_p:n { \l_@@_obj_hi_tl } }
+      { \int_decr:N #2 } }
 \cs_new_protected:Npn \@@_obj_side_int:n #1
-  {
-    \@@_obj_project:N \l_@@_obj_rows_seq
+  { \@@_obj_project:N \l_@@_obj_rows_seq
     \bool_lazy_or:nnTF { \tl_if_empty_p:N \l_@@_obj_lo_tl }
       { \tl_if_empty_p:N \l_@@_obj_hi_tl }
       { \tc_object_fail:nn { limit-exceeded } { region } }
-      {
-        \@@_obj_int_bounds:NN \l_@@_obj_xlo_int \l_@@_obj_xhi_int
+      { \@@_obj_int_bounds:NN \l_@@_obj_xlo_int \l_@@_obj_xhi_int
         \int_compare:nNnTF { \l_@@_obj_xhi_int - \l_@@_obj_xlo_int } > {1000}
           { \tc_object_fail:nn { limit-exceeded } { domain } }
-          { \@@_obj_int_scan:n {#1} }
-      }
-  }
+          { \@@_obj_int_scan:n {#1} } } }
 \cs_new_protected:Npn \@@_obj_int_scan:n #1
-  {
-    \int_zero:N \l_@@_obj_ties_int
+  { \int_zero:N \l_@@_obj_ties_int
     \int_step_variable:nnnNn \l_@@_obj_xlo_int {1} \l_@@_obj_xhi_int
       \l_@@_obj_tmp_tl
       { \int_set:Nn \l_@@_obj_col_int { \l_@@_obj_tmp_tl }
@@ -501,23 +504,18 @@
       { \tc_object_put:nn { #1 -status } { infeasible } }
       { \bool_set:Nn \l_@@_obj_uniq_bool
           { \int_compare_p:nNn \l_@@_obj_ties_int = { 1 } }
-        \@@_obj_put_side:n {#1} }
-  }
+        \@@_obj_put_side:n {#1} } }
 \cs_new_protected:Npn \@@_obj_int_col:n #1
-  {
-    \exp_args:NNe \@@_obj_slice:Nn \l_@@_obj_rows_seq
+  { \exp_args:NNe \@@_obj_slice:Nn \l_@@_obj_rows_seq
       { { \int_use:N \l_@@_obj_col_int } { 1 } }
     \bool_if:NF \l_@@_obj_empty_bool
-      {
-        \@@_obj_int_bounds:NN \l_@@_obj_bot_int \l_@@_obj_top_int
+      { \@@_obj_int_bounds:NN \l_@@_obj_bot_int \l_@@_obj_top_int
         \int_compare:nNnF \l_@@_obj_bot_int > \l_@@_obj_top_int
-          { \@@_obj_int_cand:n {#1} }
-      }
-  }
+          { \@@_obj_int_cand:n {#1} } } }
 \cs_new_protected:Npn \@@_obj_int_cand:n #1
   {
     \int_set:Nn \l_@@_obj_dir_int
-      { \tc_rat_sign:n { \l_@@_obj_ob_tl }
+      { \@@_obj_sgn:n { \l_@@_obj_ob_tl }
         \str_if_eq:nnT {#1} { min } { * -1 } }
     \int_compare:nNnTF \l_@@_obj_dir_int > { 0 }
       { \tl_set:Ne \l_@@_obj_tmpb_tl { {\int_use:N \l_@@_obj_top_int}{1} } }
@@ -530,7 +528,7 @@
           { \l_@@_obj_top_int - \l_@@_obj_bot_int + 1 } { 1 } }
     \int_set:Nn \l_@@_obj_cmp_int
       { \int_compare:nNnTF \l_@@_obj_ties_int = {0} { 1 }
-          { \tc_rat_cmp:nn { \l_@@_obj_cell_tl } { \l_@@_obj_best_tl }
+          { \@@_obj_cmp:nn { \l_@@_obj_cell_tl } { \l_@@_obj_best_tl }
             \str_if_eq:nnT {#1} { min } { * -1 } } }
     \int_case:nn \l_@@_obj_cmp_int
       {

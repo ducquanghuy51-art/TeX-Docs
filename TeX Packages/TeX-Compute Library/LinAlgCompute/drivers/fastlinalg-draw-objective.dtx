@@ -40,7 +40,7 @@
 \tl_new:N \l_@@_odraw_y_tl
 \tl_new:N \l_@@_odraw_rhs_tl
 \cs_new:Npn \@@_odraw_coord:n #1
-  { \tc_value_fp:nn { rat } {#1} }
+  { \exp_args:Nne \tc_value_fp:nn { rat } {#1} }
 \cs_new_protected:Npn \@@_odraw_level:n #1
   {
     \tl_set:Ne \l_@@_odraw_val_tl { \tc_object_item:n { #1 -value } }
@@ -48,13 +48,13 @@
       { ! \tl_if_empty_p:N \l_@@_odraw_val_tl }
       {
         \bool_lazy_or_p:nn
-          { ! \tc_rat_if_zero_p:n { \l_@@_odraw_oa_tl } }
-          { ! \tc_rat_if_zero_p:n { \l_@@_odraw_ob_tl } }
+          { ! \exp_args:Ne \tc_rat_if_zero_p:n { \l_@@_odraw_oa_tl } }
+          { ! \exp_args:Ne \tc_rat_if_zero_p:n { \l_@@_odraw_ob_tl } }
       }
       {
         \tl_set:Ne \l_@@_odraw_rhs_tl
           {
-            \tc_rat_sub:nn
+            \exp_args:Nee \tc_rat_sub:nn
               { \l_@@_odraw_val_tl }
               { \l_@@_odraw_oc_tl }
           }
