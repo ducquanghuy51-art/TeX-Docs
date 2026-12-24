@@ -1,0 +1,53 @@
+% B9: user commands, K8 precedence, tc_key_get/if_given/item, T10-clean errors.
+% messages raised here: unknown-key, duplicate-key, missing-key, bad-input
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_new:N \l_test_tl
+\tc_command_prefix:n { Test }
+\tc_command_new:nnn { TestEcho }
+  { id! , decimals , form , locale , preset , on-error }
+  {
+    \tc_key_get:nN { id } \l_test_tl
+    \iow_log:e { id=\l_test_tl }
+    \tc_key_get:nN { decimals } \l_test_tl
+    \iow_log:e { dec=\l_test_tl ; given=\tc_key_if_given:nTF { decimals } { Y } { N } }
+    \iow_log:e { form=\tc_key_item:n { form } }
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{priority-k8}{
+  \TestEcho{id=a}
+  \TestSetup{decimals=1}
+  \TestEcho{id=b}
+  \begin{TestScope}[decimals=2]
+    \TestEcho{id=c}
+    \TCDefinePreset{name=p, decimals=3}
+    \TestEcho{id=d, preset=p}
+    \TestEcho{id=e, preset=p, decimals=0}
+  \end{TestScope}
+  \TestEcho{id=f}
+}
+\TEST{order-independence}{
+  \TestEcho{decimals=4, id=g}
+  \TestEcho{id=h, decimals=4}
+}
+\TEST{errors-warning-mode}{
+  \TestSetup{on-error=warning}
+  \TestEcho{id=a, decimal=2}
+  \TestEcho{decimals=2}
+  \TestEcho{id=a, id=b}
+  \TestEcho{id=a, decimals=abc}
+  \TestEcho{id=a, preset=nothing}
+}
+\TEST{show-command}{
+  \TCShow{command=TestEcho}
+}
+\END
