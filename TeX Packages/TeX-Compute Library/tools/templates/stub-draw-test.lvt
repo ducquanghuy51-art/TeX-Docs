@@ -13,8 +13,10 @@
 \begin{document}
 \START
 \TEST{pair-draw-basic}{
+  \par
   \SampleSolvePair{ id = p1, a = 3/4, b = -2 }
   \SampleDrawPair{ id = p1 }
+  \par
 }
 \TEST{pair-draw-not-solved}{
   \SampleSetup{ on-error = warning }
