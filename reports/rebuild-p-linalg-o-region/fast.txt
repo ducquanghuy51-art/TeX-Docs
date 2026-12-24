@@ -1,0 +1,7 @@
+status: failure
+sha: 9579371b6c749fc84fe73d23799136f762589681
+job: fast
+
+tầng nhanh: 1 lỗi, 4 gói
+[S2] LinAlgCompute/bench/figures.tex: tệp sinh lệch; chạy tools/tcgen.py
+HỎNG: 1 lỗi
