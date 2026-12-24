@@ -233,7 +233,9 @@ function M.table(source, name, a, b, n)
     local ok, y = false, nil
     if f then ok, y = pcall(f, x) end
     if ok and y == y and y ~= math.huge and y ~= -math.huge then
-      out[#out + 1] = string.format("%.8f", y):gsub("(%..-)0+$", "%1"):gsub("%.$", "")
+      local s = string.format("%.8f", y)
+      s = s:gsub("(%..-)0+$", "%1"):gsub("%.$", "")
+      out[#out + 1] = s
     else
       out[#out + 1] = "nan"
     end
