@@ -1,8 +1,117 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: reaction-stub
+TEST 1: reaction-define-then-solve
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+object r1
+ type = Reaction
+ state = solved
+ reaction = H2 + O2 -> H2O
+ status = balanced
+ reactants = 2
+ products = 1
+ species = {H2}{O2}{H2O}
+ coefficients = {2}{1}{2}
+============================================================
+============================================================
+TEST 2: reaction-parentheses-and-complex
+============================================================
+object r2
+ type = Reaction
+ state = solved
+ reaction = Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O
+ status = balanced
+ reactants = 2
+ products = 2
+ species = {Ca(OH)2}{H3PO4}{Ca3(PO4)2}{H2O}
+ coefficients = {3}{2}{1}{6}
+object r3
+ type = Reaction
+ state = solved
+ reaction = Fe2(SO4)3 + NH3 + H2O -> Fe(OH)3 + (NH4)2SO4
+ status = balanced
+ reactants = 3
+ products = 2
+ species = {Fe2(SO4)3}{NH3}{H2O}{Fe(OH)3}{(NH4)2SO4}
+ coefficients = {1}{6}{6}{2}{3}
+object r4
+ type = Reaction
+ state = solved
+ reaction = KMnO4 + HCl -> KCl + MnCl2 + H2O + Cl2
+ status = balanced
+ reactants = 2
+ products = 4
+ species = {KMnO4}{HCl}{KCl}{MnCl2}{H2O}{Cl2}
+ coefficients = {2}{16}{2}{2}{8}{5}
+object r5
+ type = Reaction
+ state = solved
+ reaction =  NaOH + H2SO4 -> Na2SO4 + H2O 
+ status = balanced
+ reactants = 2
+ products = 2
+ species = {NaOH}{H2SO4}{Na2SO4}{H2O}
+ coefficients = {2}{1}{1}{2}
+object r6
+ type = Reaction
+ state = solved
+ reaction = Fe(NO3)2 + H2SO4 -> Fe2(SO4)3 + Fe(NO3)3 + NO + H2O
+ status = balanced
+ reactants = 2
+ products = 4
+ species = {Fe(NO3)2}{H2SO4}{Fe2(SO4)3}{Fe(NO3)3}{NO}{H2O}
+ coefficients = {9}{6}{2}{5}{3}{6}
+============================================================
+============================================================
+TEST 3: reaction-none-and-ambiguous
+============================================================
+object n1
+ type = Reaction
+ state = solved
+ reaction = H2 + O2 -> CO2
+ status = none
+ reactants = 2
+ products = 1
+ species = {H2}{O2}{CO2}
+ coefficients = 
+object n2
+ type = Reaction
+ state = solved
+ reaction = H2 + H2O -> O2
+ status = none
+ reactants = 2
+ products = 1
+ species = {H2}{H2O}{O2}
+ coefficients = 
+object a1
+ type = Reaction
+ state = solved
+ reaction = Fe + O2 -> FeO + Fe2O3
+ status = ambiguous
+ reactants = 2
+ products = 2
+ species = {Fe}{O2}{FeO}{Fe2O3}
+ coefficients = 
+object a2
+ type = Reaction
+ state = solved
+ reaction = C + O2 -> CO + CO2
+ status = ambiguous
+ reactants = 2
+ products = 2
+ species = {C}{O2}{CO}{CO2}
+ coefficients = 
+============================================================
+============================================================
+TEST 4: reaction-errors
+============================================================
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
+Package tccore Info: The key 'reaction' is required.
 ============================================================
