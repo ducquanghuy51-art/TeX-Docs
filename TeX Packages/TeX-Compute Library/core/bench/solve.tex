@@ -1,0 +1,36 @@
+% G4: benchmark lõi tccore (bigint, rat, expr, eval, draw ở chế độ ghi vết).
+\documentclass{article}
+\usepackage[draw]{tccore}
+\begin{document}
+\ExplSyntaxOn
+\tl_new:N \l_bench_tl
+\seq_new:N \l_bench_seq
+\int_step_inline:nn { 5 }
+  {
+    % bigint: nhân và lũy thừa số nguyên lớn
+    \tl_set:Ne \l_bench_tl
+      { \tc_bigint_mul:nn { 12345678901234567890 } { 9876543210987654321 } }
+    \tl_set:Ne \l_bench_tl { \tc_bigint_pow:nn { 12345 } { 8 } }
+    % rat: cộng và lũy thừa phân số
+    \tl_set:Ne \l_bench_tl { \tc_rat_add:nn { {355}{113} } { {-22}{7} } }
+    \tl_set:Ne \l_bench_tl { \tc_rat_pow:nn { {7}{5} } { 4 } }
+    % expr + eval: chuẩn hóa, tính số, bảng giá trị và nghiệm chia đôi
+    \tc_expr_normalize:nN { sin(x)^2 + cos(x)^2 + 2*x - 1 } \l_bench_tl
+    \tc_expr_fp:nnN { sin(x) + x^2 - 1 } { x=0.5 } \l_bench_tl
+    \tc_expr_table:nnnnN { x^2 - 2 } { x } { 0, 2 } { 21 } \l_bench_seq
+    \tc_expr_root:nnnnN { x^2 - 2 } { x } { 1, 2 } { 0.0001 } \l_bench_tl
+    % draw: chế độ ghi vết (tắt sinh PDF nặng)
+    \tc_draw_trace:n { on }
+    \tc_draw_begin:n { -2, 2, -2, 2 }
+    \tc_draw_grid:n { 1 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_point:nnn { point } { (0,0) } { O }
+    \tc_draw_segment:nnn { line } { (-1,-1) } { (1,1) }
+    \tc_draw_line:nn { line } { 1, -1, 0 }
+    \tc_draw_curve:nnnn { curve } { x^2 } { x } { -2, 2 }
+    \tc_draw_end:
+    \tc_draw_trace:n { off }
+  }
+\ExplSyntaxOff
+x
+\end{document}
