@@ -7,8 +7,7 @@ int=[-42]
 rat=[{-3}{4}]
 real=[0.015]
 bool=[1]
-Package tccore Info: Invalid value 'gauss'. Expected another value of this key.
-choice=[]
+choice=[gauss]
 id=[u1]
 ref=[u1.probability]
 macro=[\l_test_field_tl ]
@@ -39,11 +38,8 @@ point=[]
 ============================================================
 TEST 3: parse-map
 ============================================================
-Package tccore Info: Invalid value '5'. Expected another value of this key.
-Package tccore Info: Invalid value '3'. Expected another value of this key.
-r=;b=
-Package tccore Info: Invalid value '1'. Expected another value of this key.
-Package tccore Info: Invalid value '2'. Expected another value of this key.
+r=5;b=3
+Package tccore Info: Invalid value 'a'. Expected name=value.
 ============================================================
 ============================================================
 TEST 4: parse-active-semicolon
