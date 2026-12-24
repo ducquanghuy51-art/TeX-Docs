@@ -1,5 +1,5 @@
 status: success
-sha: 9cb9754f831016adedd1c411b7de0cd97de3b12f
+sha: ab0ccdefa9f13b06a174bd8af40638d0fcbff4f9
 job: SampleCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
