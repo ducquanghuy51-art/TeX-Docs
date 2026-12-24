@@ -1,5 +1,5 @@
 status: failure
-sha: 1544e343090c898235d97383bc335f728038b7ca
+sha: 955470d7773dd0edcde01952ae9842e68867d5c1
 job: LinAlgCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -8,12 +8,11 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: cài sạch
   LinAlgCompute: oracle matrix --self-test
   LinAlgCompute: bỏ qua stub oracle objective --self-test
-  LinAlgCompute: bỏ qua stub oracle reaction --self-test
+  LinAlgCompute: oracle reaction --self-test
   LinAlgCompute: oracle region --self-test
   LinAlgCompute: oracle system --self-test
   LinAlgCompute: oracle.py
   LinAlgCompute: bỏ qua stub oracle objective
-  LinAlgCompute: bỏ qua stub oracle reaction
   LinAlgCompute: images.py
 Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in <module>
