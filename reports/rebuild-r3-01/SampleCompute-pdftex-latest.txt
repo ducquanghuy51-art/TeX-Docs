@@ -1,5 +1,5 @@
 status: failure
-sha: 003f2bebdbaee1960c5c522e18bb95cea17af41e
+sha: f6fe67714358c474ba50d780b2a9686f7471a027
 job: SampleCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -17,6 +17,9 @@ Running checks on
 
   pair-01 (7/8)
   pair-draw-01 (8/8)
-Error: failed to find any reference or expectation file for pair-draw-01!
+
+  Check failed with difference files
+  - ./build/test/contract-order-01.pdftex.diff
+
 
 HỎNG: 1 lỗi
