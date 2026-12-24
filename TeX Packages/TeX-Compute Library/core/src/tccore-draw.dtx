@@ -204,7 +204,7 @@
     \tc_theme_hook:nn {#2} { before }
     \tc_theme_renderer:nNTF {#2} \l_@@_draw_ren_tl
       {
-        \cs_set_protected:NV \@@_draw_ren:n \l_@@_draw_ren_tl
+        \exp_args:NNV \cs_set_protected:Nn \@@_draw_ren:n \l_@@_draw_ren_tl
         \@@_draw_ren:n
           {
             role={#2}, x={\l_@@_draw_x_tl}, y={\l_@@_draw_y_tl},
@@ -228,25 +228,19 @@
 \cs_new_protected:Npn \@@_draw_clip_t:nn #1#2
   {
     \fp_compare:nNnTF {#1} < {0}
-      {
-        \fp_compare:nNnTF {#2} > {0}
+      { \fp_set:Nn \l_@@_draw_cur_fp { (#2)/(#1) }
+        \fp_compare:nNnTF \l_@@_draw_cur_fp > \l_@@_draw_tb_fp
           { \bool_set_false:N \l_@@_draw_clip_ok_bool }
-          { \fp_set:Nn \l_@@_draw_cur_fp { (#2)/(#1) }
-            \fp_compare:nNnTF \l_@@_draw_cur_fp > \l_@@_draw_tb_fp
-              { \bool_set_false:N \l_@@_draw_clip_ok_bool }
-              { \fp_set:Nn \l_@@_draw_ta_fp
-                  { max(\l_@@_draw_ta_fp,\l_@@_draw_cur_fp) } } }
-      }
-      {
-        \fp_compare:nNnTF {#1} > {0}
+          { \fp_set:Nn \l_@@_draw_ta_fp
+              { max(\l_@@_draw_ta_fp,\l_@@_draw_cur_fp) } } }
+      { \fp_compare:nNnTF {#1} > {0}
           { \fp_set:Nn \l_@@_draw_cur_fp { (#2)/(#1) }
             \fp_compare:nNnTF \l_@@_draw_cur_fp < \l_@@_draw_ta_fp
               { \bool_set_false:N \l_@@_draw_clip_ok_bool }
               { \fp_set:Nn \l_@@_draw_tb_fp
                   { min(\l_@@_draw_tb_fp,\l_@@_draw_cur_fp) } } }
           { \fp_compare:nNnT {#2} < {0}
-              { \bool_set_false:N \l_@@_draw_clip_ok_bool } }
-      }
+              { \bool_set_false:N \l_@@_draw_clip_ok_bool } } }
   }
 \cs_new_protected:Npn \@@_draw_clip:NNNN #1#2#3#4
   {
@@ -314,7 +308,7 @@
           { \dim_set:Nn \l_@@_draw_fig_dim { \l_@@_draw_tmp_tl } }
       }
     \fp_set:Nn \l_@@_draw_scale_fp
-      { \dim_to_decimal:N \l_@@_draw_fig_dim / 28.4527559 / \l_@@_draw_dx_fp }
+      { \dim_to_decimal:n {\l_@@_draw_fig_dim} / 28.4527559 / \l_@@_draw_dx_fp }
     \bool_set_true:N \l_@@_draw_active_bool
     \use:e
       { \exp_not:N \begin{tikzpicture}
@@ -586,10 +580,10 @@
     \fp_set:Nn \l_@@_draw_xa_fp { \seq_item:Nn \l_@@_draw_seq {1} }
     \fp_set:Nn \l_@@_draw_xb_fp { \seq_item:Nn \l_@@_draw_seq {2} }
     \tl_set:Nn \l_@@_draw_tmp_tl {101}
-    \tc_theme_if_token:nT { layout.samples }
+    \tc_theme_if_token:nTF { layout.samples }
       { \tc_theme_if_exist:nT { default }
           { \tl_set:Ne \l_@@_draw_tmp_tl
-              { \tc_theme_token:n { layout.samples } } } }
+              { \tc_theme_token:n { layout.samples } } } } {}
     \int_set:Nn \l_@@_draw_n_int
       { \tl_if_empty:NTF \l_@@_draw_tmp_tl {101} { \l_@@_draw_tmp_tl } }
     \tc_expr_table:nnnnN {#2} {#3} {#4} { \l_@@_draw_n_int }
@@ -622,7 +616,8 @@
     \fp_set:Nn \l_@@_draw_anga_fp {#4} \fp_set:Nn \l_@@_draw_angb_fp {#5}
     \tl_set:Ne \l_@@_draw_arg_tl
       { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp~
-        \@@_draw_fmt:N \l_@@_draw_anga_fp:\@@_draw_fmt:N \l_@@_draw_angb_fp }
+        \@@_draw_fmt:N \l_@@_draw_anga_fp \c_colon_str
+        \@@_draw_fmt:N \l_@@_draw_angb_fp }
     \@@_draw_emit:nnnN { arc } {#1} { \l_@@_draw_arg_tl }
       {
         \use:e
