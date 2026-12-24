@@ -199,16 +199,19 @@ def render_entry_dtx(root, manifest, keys):
         rf"\ProvidesExplPackage{{{name}}}{{@DATE@}}{{@VERSION@}}",
         rf"  {{{meaning}}}",
     ]
-    if not is_core:
-        lines.append(r"\RequirePackage { tccore }")
     lines += [
         rf"\keys_define:nn {{ {name} }}",
         r"  { draw .bool_gset:N = \g_@@_draw_bool }",
         rf"\ProcessKeyOptions [ {name} ]",
     ]
     if not is_core:
-        lines.append(rf"\tc_command_prefix:n {{ {prefix} }}")
-        lines.append(rf"\file_input:n {{ {name}-msg.code.tex }}")
+        lines += [
+            r"\bool_if:NTF \g_@@_draw_bool",
+            r"  { \RequirePackage [ draw ] { tccore } }",
+            r"  { \RequirePackage { tccore } }",
+            rf"\tc_command_prefix:n {{ {prefix} }}",
+            rf"\file_input:n {{ {name}-msg.code.tex }}",
+        ]
     else:
         for mod in manifest.get("modules", []):
             if mod != "draw" and (root / "src" / f"{name}-{mod}.dtx").is_file():

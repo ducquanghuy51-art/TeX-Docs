@@ -49,8 +49,14 @@
   {
     \tc_key_get:nN { a } \l_@@_pair_a_tl
     \tc_key_get:nN { b } \l_@@_pair_b_tl
-    \tc_object_put:nV { a } \l_@@_pair_a_tl
-    \tc_object_put:nV { b } \l_@@_pair_b_tl
+    \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_pair_a_tl
+      \l_@@_pair_a_tl
+      { \tc_object_put:nV { a } \l_@@_pair_a_tl }
+      { \tc_object_fail:nn { bad-input } { a } }
+    \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_pair_b_tl
+      \l_@@_pair_b_tl
+      { \tc_object_put:nV { b } \l_@@_pair_b_tl }
+      { \tc_object_fail:nn { bad-input } { b } }
   }
 %    \end{macrocode}
 %

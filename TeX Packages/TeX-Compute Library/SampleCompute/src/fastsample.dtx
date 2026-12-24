@@ -76,10 +76,12 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesExplPackage{fastsample}{@DATE@}{@VERSION@}
   {Gói mẫu của TeX-Compute Library}
-\RequirePackage { tccore }
 \keys_define:nn { fastsample }
   { draw .bool_gset:N = \g_@@_draw_bool }
 \ProcessKeyOptions [ fastsample ]
+\bool_if:NTF \g_@@_draw_bool
+  { \RequirePackage [ draw ] { tccore } }
+  { \RequirePackage { tccore } }
 \tc_command_prefix:n { Sample }
 \file_input:n { fastsample-msg.code.tex }
 \file_input:n { fastsample-pair.code.tex }
