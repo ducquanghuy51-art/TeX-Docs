@@ -3,14 +3,6 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: All draw primitives with trace and hooks
 ============================================================
-! Undefined control sequence.
-<argument> \dim_to_decimal:N 
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
 draw begin window -2,2,-2,2
 draw grid grid 1
 draw axes axis xy
@@ -19,96 +11,53 @@ hook point after
 draw point point (0,0) O
 draw segment line (-1,-1)--(1,1)
 draw line line (-2,-2)--(2,2)
-draw path line 
+draw path line (-2,0.3333)--(0,1);(0,1)--(2,0.3333);
 draw polygon region (0,0);(1,0);(0,1);
-! Undefined control sequence.
-\tc_draw_curve:nnnn ...{101}\tc_theme_if_token:nT 
-                                                  {layout.samples}{\tc_theme...
+! Dimension too large.
+<recently read> \pgf@xx 
 l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-Missing character: There is no l in font nullfont!
-Missing character: There is no a in font nullfont!
-Missing character: There is no y in font nullfont!
-Missing character: There is no o in font nullfont!
-Missing character: There is no u in font nullfont!
-Missing character: There is no t in font nullfont!
-Missing character: There is no . in font nullfont!
-Missing character: There is no s in font nullfont!
-Missing character: There is no a in font nullfont!
-Missing character: There is no m in font nullfont!
-Missing character: There is no p in font nullfont!
-Missing character: There is no l in font nullfont!
-Missing character: There is no e in font nullfont!
-Missing character: There is no s in font nullfont!
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: There is no token 'layout.samples'.
+I can't work with sizes bigger than about 19 feet.
+Continue and I'll use the largest value I can.
+! Dimension too large.
+\pgfusepath ...@x by.5\pgflinewidth \ifdim \pgf@x 
+                                                  >\pgf@picmaxx \global \pgf...
 l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+I can't work with sizes bigger than about 19 feet.
+Continue and I'll use the largest value I can.
+! Dimension too large.
+<recently read> \pgf@xx 
+l. ...}
+I can't work with sizes bigger than about 19 feet.
+Continue and I'll use the largest value I can.
+! Dimension too large.
+\pgfusepath ...x by-.5\pgflinewidth \ifdim \pgf@x 
+                                                  <\pgf@picminx \global \pgf...
+l. ...}
+I can't work with sizes bigger than about 19 feet.
+Continue and I'll use the largest value I can.
 draw curve curve x^2 x [-3,3] n=101
 draw circle line (0,0) r=1
-! Undefined control sequence.
-<argument> \l__tc_draw_anga_fp: 
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Missing number before ','.
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-draw arc line (0,0) r=1090
+draw arc line (0,0) r=10:90
 draw label label (1,1) above P
 draw node node A (-1,1) A
 draw node node B (1,-1) B
 draw edge edge A--B e
 draw bar bar x=0w=0.5h=1
 draw legend legend line=f
+! Dimension too large.
+\pgfsys@typesetpicturebox ... \wd #1=\pgf@picmaxx 
+                                                  \dp #1=0pt\leavevmode \pgf...
+l. ...}
+I can't work with sizes bigger than about 19 feet.
+Continue and I'll use the largest value I can.
 draw end window 
 ============================================================
 ============================================================
 TEST 2: Replacement renderer
 ============================================================
-! Undefined control sequence.
-<argument> \dim_to_decimal:N 
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
 draw begin window -1,1,-1,1
 hook point before
-! Undefined control sequence.
-<argument> \cs_set_protected:NV 
-                                \__tc_draw_ren:n \l__tc_draw_ren_tl \__tc_dr...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
+custom renderer role={point},x={0.5},y={-0.5},x2={},y2={},text={Q}
 hook point after
 draw point point (0.5,-0.5) Q
 draw end window 
@@ -116,14 +65,6 @@ draw end window
 ============================================================
 TEST 3: Black and white mode and e variants
 ============================================================
-! Undefined control sequence.
-<argument> \dim_to_decimal:N 
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
 draw begin window -2,2,-2,2
 hook point before
 hook point after
@@ -134,14 +75,6 @@ draw end window
 ============================================================
 TEST 4: Line completely outside window
 ============================================================
-! Undefined control sequence.
-<argument> \dim_to_decimal:N 
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
 draw begin window 0,1,0,1
 draw line line clipped
 draw end window 
