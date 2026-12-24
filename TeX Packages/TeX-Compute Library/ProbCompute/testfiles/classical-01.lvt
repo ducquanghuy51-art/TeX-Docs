@@ -1,5 +1,4 @@
-% T1: Classical (stub); messages raised here: not-implemented
-% Planned fields: n-a, n-omega, prob, complement-count, complement-prob
+% T1: Classical; messages raised here: bad-input, zero-division, missing-key
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -7,11 +6,62 @@
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
 \usepackage{fastprob}
-\ProbSetup{ locale = en, on-error = warning }
+\ProbSetup{ locale = en }
 \begin{document}
 \START
-\TEST{classical-stub}{
-  \ProbSolveClassical{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{classical-define-then-solve}{
+  \ProbDefineClassical{
+    id = c1, favorable = {C(5,2)}, omega = {C(10,2)},
+    complement = true
+  }
+  \ProbSolveClassical{ id = c1 }
+  \ProbShow{ id = c1 }
+  \ProbVal{c1.prob}
+  \ProbVal{c1.complement-prob}
+}
+\TEST{classical-inline-and-expr}{
+  \ProbSolveClassical{
+    id = c2, favorable = {A(4,2)+P(2)}, omega = {4!}
+  }
+  \ProbShow{ id = c2 }
+  \ProbSolveClassical{
+    id = c3, favorable = {2^3*3}, omega = {5!}
+  }
+  \ProbShow{ id = c3 }
+  \ProbSolveClassical{
+    id = c4, favorable = {6/2}, omega = {10/2}
+  }
+  \ProbShow{ id = c4 }
+  \ProbSolveClassical{
+    id = c5, favorable = {C(20,10)}, omega = {2^20}
+  }
+  \ProbShow{ id = c5 }
+}
+\TEST{classical-edges}{
+  \ProbSolveClassical{
+    id = z1, favorable = {0}, omega = {5}, complement = true
+  }
+  \ProbShow{ id = z1 }
+  \ProbSolveClassical{
+    id = f1, favorable = {5}, omega = {5}, complement = true
+  }
+  \ProbShow{ id = f1 }
+  \ProbSolveClassical{
+    id = k1, favorable = {C(5,6)}, omega = {10}
+  }
+  \ProbShow{ id = k1 }
+}
+\TEST{classical-errors}{
+  \ProbSetup{ on-error = warning }
+  \ProbSolveClassical{ id = e1 }
+  \ProbSolveClassical{ id = e2, favorable = {1}, omega = {0} }
+  \ProbSolveClassical{ id = e3, favorable = {7}, omega = {5} }
+  \ProbSolveClassical{ id = e4, favorable = {-1}, omega = {5} }
+  \ProbSolveClassical{ id = e5, favorable = {1/2}, omega = {2} }
+  \ProbSolveClassical{ id = e6, favorable = {1}, omega = {1/0} }
+  \ProbSolveClassical{ id = e7, favorable = {C(5,)}, omega = {10} }
+  \ProbSolveClassical{
+    id = e8, favorable = {1}, omega = {2}, complement = maybe
+  }
 }
 \END
