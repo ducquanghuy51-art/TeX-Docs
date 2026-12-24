@@ -1,5 +1,5 @@
 status: failure
-sha: 705c3247bac6709dc94a6cb9b679eac8e1a99b19
+sha: 32d831f8ad37ced96c10a95403b2c4c9b49fa9f0
 job: ProbCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -33,8 +33,6 @@ Running checks on
   rv-01 (18/24)
   rv-draw-01 (19/24)
   table-01 (20/24)
-          --> failed
-
   tree-01 (21/24)
   tree-draw-01 (22/24)
   urn-01 (23/24)
@@ -44,7 +42,6 @@ Running checks on
   - ./build/test/contract-atomic-01.xetex.diff
   - ./build/test/contract-groups-01.xetex.diff
   - ./build/test/contract-order-01.xetex.diff
-  - ./build/test/table-01.xetex.diff
 
 
 HỎNG: 1 lỗi
