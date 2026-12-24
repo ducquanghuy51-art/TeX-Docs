@@ -1,5 +1,4 @@
-% T1: Matrix (stub); messages raised here: not-implemented
-% Planned fields: rows, cols, entries, rank, det, trace
+% T1: Matrix; messages raised here: bad-input, no-solution, missing-key, unknown-id, not-solved
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -7,11 +6,74 @@
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
 \usepackage{fastlinalg}
-\LPSetup{ locale = en, on-error = warning }
+\LPSetup{ locale = en }
 \begin{document}
 \START
-\TEST{matrix-stub}{
-  \LPSolveMatrix{ id = s1 }
-  \LPShow{ id = s1 }
+\TEST{matrix-define-then-solve}{
+  \LPDefineMatrix{ id = m1, entries = {1, 2; 3, 4} }
+  \LPSolveMatrix{ id = m1 }
+  \LPShow{ id = m1 }
+  \LPVal{m1.rows}|\LPVal{m1.cols}|\LPVal{m1.entries}|\LPVal{m1.rank}|\LPVal{m1.det}|\LPVal{m1.trace}
+}
+\TEST{matrix-direct-rect-and-frac}{
+  \LPSolveMatrix{ id = m2, entries = {1, 2, 3; 4, 5, 6} }
+  \LPShow{ id = m2 }
+  \LPSolveMatrix{ id = m3, entries = {1/2, -1/3; 2/3, 4/5} }
+  \LPShow{ id = m3 }
+  \LPSolveMatrix{ id = m4, entries = {-7/3} }
+  \LPShow{ id = m4 }
+}
+\TEST{matrix-singular-and-3x3}{
+  \LPSolveMatrix{ id = ms, entries = {1, 2; 2, 4} }
+  \LPShow{ id = ms }
+  \LPSolveMatrix{ id = m33, entries = {0, 1, 2; 1, 0, 3; 4, -3, 8} }
+  \LPShow{ id = m33 }
+}
+\TEST{matrix-ops-binary}{
+  \LPDefineMatrix{ id = a, entries = {1, 2; 3, 4} }
+  \LPDefineMatrix{ id = b, entries = {5, -2; 1, 0} }
+  \LPSolveMatrix{ id = oadd, op = add, left = a, right = b }
+  \LPShow{ id = oadd }
+  \LPSolveMatrix{ id = osub, op = sub, left = a, right = b }
+  \LPShow{ id = osub }
+  \LPDefineMatrix{ id = c, entries = {2, 0; 1, 2} }
+  \LPSolveMatrix{ id = omul, op = mul, left = a, right = c }
+  \LPShow{ id = omul }
+}
+\TEST{matrix-ops-unary-and-power}{
+  \LPDefineMatrix{ id = a, entries = {1, 2; 3, 4} }
+  \LPSolveMatrix{ id = osmul, op = smul, left = a, scalar = -3/2 }
+  \LPShow{ id = osmul }
+  \LPDefineMatrix{ id = r, entries = {1, 2, 3; 4, 5, 6} }
+  \LPSolveMatrix{ id = otr, op = transpose, left = r }
+  \LPShow{ id = otr }
+  \LPDefineMatrix{ id = fib, entries = {1, 1; 1, 0} }
+  \LPSolveMatrix{ id = opow0, op = power, left = fib, power = 0 }
+  \LPShow{ id = opow0 }
+  \LPSolveMatrix{ id = opow4, op = power, left = fib, power = 4 }
+  \LPShow{ id = opow4 }
+  \LPSolveMatrix{ id = oinv, op = inv, left = a }
+  \LPShow{ id = oinv }
+}
+\TEST{matrix-errors}{
+  \LPSetup{ on-error = warning }
+  \LPSolveMatrix{ id = e1 }
+  \LPSolveMatrix{ id = e2, entries = {1, 2; 3} }
+  \LPSolveMatrix{ id = e3, entries = {1, x; 3, 4} }
+  \LPSolveMatrix{ id = e4, op = inv, left = ms }
+  \LPSolveMatrix{ id = e5, op = inv, left = r }
+  \LPSolveMatrix{ id = e6, op = add, left = a, right = r }
+  \LPSolveMatrix{ id = e7, op = mul, left = a, right = r }
+  \LPSolveMatrix{ id = e8, op = power, left = a, power = -1 }
+  \LPSolveMatrix{ id = e9, op = power, left = r, power = 2 }
+  \LPSolveMatrix{ id = e10, op = bogus, left = a }
+  \LPSolveMatrix{ id = e11, op = add, left = a }
+  \LPSolveMatrix{ id = e12, op = smul, left = a }
+  \LPSolveMatrix{ id = e13, op = power, left = a }
+  \LPSolveMatrix{ id = e14, op = transpose, left = missingid }
+  \LPDefineMatrix{ id = pend, op = transpose, left = a }
+  \LPSolveMatrix{ id = e15, op = transpose, left = pend }
+  \LPShow{ id = e4 }
+  \LPShow{ id = e15 }
 }
 \END
