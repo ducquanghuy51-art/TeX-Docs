@@ -1,10 +1,7 @@
-status: failure
-sha: c266800cd73d34291ddf01a9ff996373f2564cde
+status: success
+sha: 0182eec1b7027da2792138daf26aba45a26aafa7
 job: core-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   core: l3build check
-[G6] core: bigint-01.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
-[G6] core: rat-01.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
-[G6] core: value-01.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
-HỎNG: 3 lỗi
+ĐẠT
