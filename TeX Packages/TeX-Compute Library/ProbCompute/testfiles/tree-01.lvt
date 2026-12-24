@@ -1,0 +1,17 @@
+% T1: Tree (stub); messages raised here: not-implemented
+% Planned fields: prob, complement, numerator, denominator, posterior, branch-names, branch-probs, child-parents, child-names, child-probs
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{fastprob}
+\ProbSetup{ locale = en, on-error = warning }
+\begin{document}
+\START
+\TEST{tree-stub}{
+  \ProbSolveTree{ id = s1 }
+  \ProbShow{ id = s1 }
+}
+\END

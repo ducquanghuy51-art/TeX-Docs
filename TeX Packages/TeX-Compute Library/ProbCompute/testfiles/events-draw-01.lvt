@@ -1,0 +1,21 @@
+% T1: Events draw (stub); messages raised here: not-implemented
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{fastprob}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\ProbSetup{ locale = en, on-error = warning }
+\begin{document}
+\START
+\TEST{events-draw-stub}{
+  \par
+  \ProbDefineEvents{ id = d1 }
+  \ProbDrawEvents{ id = d1 }
+  \par
+}
+\END

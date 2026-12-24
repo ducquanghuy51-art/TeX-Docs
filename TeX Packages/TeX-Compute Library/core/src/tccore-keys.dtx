@@ -34,7 +34,7 @@
 \tc_setup_key:nnn { param } { text } {  }
 \tc_setup_key:nnn { entries } { text } {  }
 \tc_setup_key:nnn { op } { choice } {  }
-\tc_setup_choices:nn { op } { add, sub, mul, smul, power, transpose, inv }
+\tc_setup_choices:nn { op } { add, sub, mul, smul, power, transpose, inv, fact, perm, comb, comb-rep, multinomial, derangement, stirling2, catalan }
 \tc_setup_key:nnn { left } { ref } {  }
 \tc_setup_key:nnn { right } { ref } {  }
 \tc_setup_key:nnn { scalar } { rat } {  }
@@ -51,6 +51,59 @@
 \tc_setup_key:nnn { step } { int } {  }
 \tc_setup_key:nnn { show } { choice } { region }
 \tc_setup_choices:nn { show } { region, step, lattice }
+\tc_setup_key:nnn { n } { int } {  }
+\tc_setup_key:nnn { k } { int } {  }
+\tc_setup_key:nnn { parts } { list<int> } {  }
+\tc_setup_key:nnn { favorable } { text } {  }
+\tc_setup_key:nnn { omega } { text } {  }
+\tc_setup_key:nnn { complement } { bool } { false }
+\tc_setup_key:nnn { var } { text } { X }
+\tc_setup_key:nnn { find-power } { int } {  }
+\tc_setup_key:nnn { find-max-coeff } { bool } { false }
+\tc_setup_key:nnn { order } { choice } { desc }
+\tc_setup_choices:nn { order } { asc, desc }
+\tc_setup_key:nnn { items } { list<text> } {  }
+\tc_setup_key:nnn { draw } { int } {  }
+\tc_setup_key:nnn { replace } { bool } { false }
+\tc_setup_key:nnn { ordered } { bool } { false }
+\tc_setup_key:nnn { event } { text } {  }
+\tc_setup_key:nnn { count } { int } { 2 }
+\tc_setup_key:nnn { names } { list<text> } {  }
+\tc_setup_key:nnn { event-probs } { list<text> } {  }
+\tc_setup_key:nnn { independent } { bool } { false }
+\tc_setup_key:nnn { mutually-exclusive } { bool } { false }
+\tc_setup_key:nnn { query } { text } {  }
+\tc_setup_key:nnn { given } { text } {  }
+\tc_setup_key:nnn { sets } { list<text> } {  }
+\tc_setup_key:nnn { universe } { int } {  }
+\tc_setup_key:nnn { branches } { list<text> } {  }
+\tc_setup_key:nnn { children } { list<text> } {  }
+\tc_setup_key:nnn { root-label } { text } {  }
+\tc_setup_key:nnn { ask } { choice } {  }
+\tc_setup_choices:nn { ask } { total, bayes }
+\tc_setup_key:nnn { hypothesis } { text } {  }
+\tc_setup_key:nnn { evidence } { text } {  }
+\tc_setup_key:nnn { counts } { text } {  }
+\tc_setup_key:nnn { probs } { text } {  }
+\tc_setup_key:nnn { rows } { list<text> } {  }
+\tc_setup_key:nnn { cols } { list<text> } {  }
+\tc_setup_key:nnn { row-labels } { list<text> } {  }
+\tc_setup_key:nnn { col-labels } { list<text> } {  }
+\tc_setup_key:nnn { first } { choice } {  }
+\tc_setup_choices:nn { first } { row, col }
+\tc_setup_key:nnn { kind } { choice } {  }
+\tc_setup_choices:nn { kind } { binomial, hypergeom, geometric, poisson }
+\tc_setup_key:nnn { p } { rat } {  }
+\tc_setup_key:nnn { pop } { int } {  }
+\tc_setup_key:nnn { success } { int } {  }
+\tc_setup_key:nnn { lambda } { rat } {  }
+\tc_setup_key:nnn { max-k } { int } {  }
+\tc_setup_key:nnn { at } { int } {  }
+\tc_setup_key:nnn { dist } { list<text> } {  }
+\tc_setup_key:nnn { linear } { text } {  }
+\tc_setup_key:nnn { sum } { int } {  }
+\tc_setup_key:nnn { markov-a } { rat } {  }
+\tc_setup_key:nnn { chebyshev-k } { rat } {  }
 %</code>
 %    \end{macrocode}
 % \end{implementation}

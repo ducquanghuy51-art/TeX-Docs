@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Count}
+%
+% Stub for |Count| (to be implemented in P-Prob-O-count).
+%
+% \begin{function}{\fastprob_count_define:}
+%   \begin{syntax}
+%     \cs{fastprob_count_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastprob_count_solve:}
+%   \begin{syntax}
+%     \cs{fastprob_count_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub (not implemented yet).
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Count}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\cs_new_protected:Npn \fastprob_count_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastprob_count_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { ProbSolveCount }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{RV}
+%
+% Stub for |RV| (to be implemented in P-Prob-O-rv).
+%
+% \begin{function}{\fastprob_rv_define:}
+%   \begin{syntax}
+%     \cs{fastprob_rv_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastprob_rv_solve:}
+%   \begin{syntax}
+%     \cs{fastprob_rv_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub (not implemented yet).
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{RV}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\cs_new_protected:Npn \fastprob_rv_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastprob_rv_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { ProbSolveRV }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

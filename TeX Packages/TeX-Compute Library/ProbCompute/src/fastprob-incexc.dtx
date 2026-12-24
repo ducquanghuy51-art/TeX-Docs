@@ -1,0 +1,48 @@
+% \iffalse meta-comment
+% Part of fastprob. Typeset through fastprob.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{IncExc}
+%
+% Stub for |IncExc| (to be implemented in P-Prob-O-incexc).
+%
+% \begin{function}{\fastprob_incexc_define:}
+%   \begin{syntax}
+%     \cs{fastprob_incexc_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastprob_incexc_solve:}
+%   \begin{syntax}
+%     \cs{fastprob_incexc_solve:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Stub (not implemented yet).
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{IncExc}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastprob>
+\cs_new_protected:Npn \fastprob_incexc_define:
+  {
+    \prg_do_nothing:
+  }
+\cs_new_protected:Npn \fastprob_incexc_solve:
+  {
+    \tc_object_fail:nn { not-implemented } { ProbSolveIncExc }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
