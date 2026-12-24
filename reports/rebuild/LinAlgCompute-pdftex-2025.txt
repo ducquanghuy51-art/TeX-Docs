@@ -1,0 +1,7 @@
+status: success
+sha: 39279355c7ad07885a4d0478c397de61af595dd4
+job: LinAlgCompute-pdftex-2025
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build check
+ĐẠT
