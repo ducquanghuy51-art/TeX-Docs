@@ -1,5 +1,5 @@
 status: failure
-sha: 8a01640f7e3d8e7a863122d95d7a5fce12e22bd9
+sha: 32edeff18ea4db79d3b65d22448bde811106df0e
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,18 +10,8 @@ tầng nhanh: 0 lỗi, 1 gói
   core: oracle rat --self-test
   core: oracle value --self-test
   core: oracle.py
-[G6] core: tccore.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 158--158
-[G6] core: tccore.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 158--158
 [G6] core: tccore.log: Package l3doc Warning: A control sequence of the form '...__tccore_draw_bool'
 [G6] core: tccore.log: Package l3doc Warning: A control sequence of the form '...__tccore_draw_bool'
-[G6] core: tccore.log: Overfull \hbox (2.18771pt too wide) in paragraph at lines 253--253
-[G6] core: tccore.log: Overfull \hbox (6.9127pt too wide) in paragraph at lines 253--253
-[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 401--401
-[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 401--401
-[G6] core: tccore.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 401--401
-[G6] core: tccore.log: Overfull \hbox (11.6377pt too wide) in paragraph at lines 401--401
-[G6] core: tccore.log: Overfull \hbox (2.18771pt too wide) in paragraph at lines 401--401
-[G6] core: tccore.log: Overfull \hbox (2.18771pt too wide) in paragraph at lines 430--430
 [ctan] core: `l3build ctan` trả mã 1
 Running l3build with target "check" for module "."
 Running checks on
@@ -41,4 +31,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-HỎNG: 13 lỗi
+HỎNG: 3 lỗi
