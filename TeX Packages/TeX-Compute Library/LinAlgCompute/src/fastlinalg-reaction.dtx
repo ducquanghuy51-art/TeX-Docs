@@ -401,7 +401,7 @@
 \cs_new_protected:Npn \fastlinalg_reaction_define:
   {
     \bool_set_true:N \l_@@_ok_bool
-    \tc_object_get:nN { reaction } \l_@@_rxn_raw_tl
+    \tc_key_get:nN { reaction } \l_@@_rxn_raw_tl
     \@@_rxn_parse:
     \bool_if:NT \l_@@_ok_bool
       { \tc_object_put:nV { reaction } \l_@@_rxn_raw_tl }
