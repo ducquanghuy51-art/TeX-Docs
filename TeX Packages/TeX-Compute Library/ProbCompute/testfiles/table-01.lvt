@@ -1,5 +1,4 @@
-% T1: Table (stub); messages raised here: not-implemented
-% Planned fields: nrows, ncols, total, independent, row-sums, col-sums, cells, branch-names, branch-probs
+% T1: Table; messages raised here: bad-input, missing-key
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -7,11 +6,89 @@
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
 \usepackage{fastprob}
-\ProbSetup{ locale = en, on-error = warning }
+\ProbSetup{ locale = en }
 \begin{document}
 \START
-\TEST{table-stub}{
-  \ProbSolveTable{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{table-counts-dependent}{
+  \ProbDefineTable{
+    id = t1,
+    counts = {38, 2; 12, 148},
+    rows = {A, nA},
+    cols = {B, nB},
+    row-labels = {Row A, Row nA},
+    col-labels = {Col B, Col nB}
+  }
+  \ProbSolveTable{ id = t1 }
+  \ProbShow{ id = t1 }
+  \ProbVal{t1.nrows}
+  \ProbVal{t1.ncols}
+  \ProbVal{t1.total}
+  \ProbVal{t1.independent}
+  \ProbVal{t1.row-sums}
+  \ProbVal{t1.col-sums}
+  \ProbVal{t1.cells}
+  \ProbVal{t1.branch-names}
+  \ProbVal{t1.branch-probs}
+  \ProbSolveTable{
+    id = t1c,
+    counts = {38, 2; 12, 148},
+    rows = {A, nA},
+    cols = {B, nB},
+    first = col
+  }
+  \ProbShow{ id = t1c }
+  \ProbVal{t1c.branch-names}
+  \ProbVal{t1c.branch-probs}
+}
+\TEST{table-counts-independent-and-shapes}{
+  \ProbSolveTable{ id = ti, counts = {10, 20; 20, 40} }
+  \ProbShow{ id = ti }
+  \ProbVal{ti.independent}
+  \ProbVal{ti.total}
+  \ProbVal{ti.branch-names}
+  \ProbVal{ti.branch-probs}
+  \ProbSolveTable{ id = tz, counts = {0, 0; 3, 5}, first = col }
+  \ProbShow{ id = tz }
+  \ProbSolveTable{ id = t11, counts = {5} }
+  \ProbShow{ id = t11 }
+  \ProbSolveTable{ id = t23, counts = {1, 2, 3; 4, 5, 6} }
+  \ProbShow{ id = t23 }
+}
+\TEST{table-probs}{
+  \ProbSolveTable{ id = pi, probs = {1/4, 1/4; 1/4, 1/4} }
+  \ProbShow{ id = pi }
+  \ProbVal{pi.total}
+  \ProbVal{pi.independent}
+  \ProbVal{pi.row-sums}
+  \ProbVal{pi.col-sums}
+  \ProbVal{pi.cells}
+  \ProbVal{pi.branch-names}
+  \ProbVal{pi.branch-probs}
+  \ProbSolveTable{
+    id = pd,
+    probs = {0.2, 0.3; 0.1, 0.4},
+    rows = {R, S},
+    cols = {X, Y},
+    first = col
+  }
+  \ProbShow{ id = pd }
+  \ProbVal{pd.branch-names}
+  \ProbVal{pd.branch-probs}
+}
+\TEST{table-errors}{
+  \ProbSetup{ on-error = warning }
+  \ProbSolveTable{
+    id = e1,
+    counts = {1, 2; 3, 4},
+    probs = {1/4, 1/4; 1/4, 1/4}
+  }
+  \ProbDefineTable{ id = e2 }
+  \ProbSolveTable{ id = e3, probs = {1/2, 1/2; 1/2, 1/2} }
+  \ProbSolveTable{ id = e4, probs = {-1/2, 1/2; 1/2, 1/2} }
+  \ProbSolveTable{ id = e5, counts = {1, 2; 3} }
+  \ProbSolveTable{ id = e6, counts = {1, -2; 3, 4} }
+  \ProbSolveTable{ id = e7, counts = {0, 0; 0, 0} }
+  \ProbSolveTable{ id = e8, counts = {1, 2; 3, 4}, rows = {A} }
+  \ProbSolveTable{ id = e9, counts = {1, 2; 3, 4}, first = diag }
 }
 \END
