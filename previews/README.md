@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild-p-linalg-o-objective` (job `LinAlgCompute-rest-latest`, sha `c833a5f`).
+Cập nhật từ nhánh `rebuild-p-prob-o-table` (job `ProbCompute-rest-latest`, sha `705c324`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -31,6 +31,8 @@ Cập nhật từ nhánh `rebuild-p-linalg-o-objective` (job `LinAlgCompute-rest
 - [rebuild-p-prob-o-count/ProbCompute/fastprob.pdf](rebuild-p-prob-o-count/ProbCompute/fastprob.pdf)
 - [rebuild-p-prob-o-incexc/ProbCompute/fastprob-user.pdf](rebuild-p-prob-o-incexc/ProbCompute/fastprob-user.pdf)
 - [rebuild-p-prob-o-incexc/ProbCompute/fastprob.pdf](rebuild-p-prob-o-incexc/ProbCompute/fastprob.pdf)
+- [rebuild-p-prob-o-table/ProbCompute/fastprob-user.pdf](rebuild-p-prob-o-table/ProbCompute/fastprob-user.pdf)
+- [rebuild-p-prob-o-table/ProbCompute/fastprob.pdf](rebuild-p-prob-o-table/ProbCompute/fastprob.pdf)
 - [rebuild-r2-10/core/tccore-user.pdf](rebuild-r2-10/core/tccore-user.pdf)
 - [rebuild-r2-10/core/tccore.pdf](rebuild-r2-10/core/tccore.pdf)
 - [rebuild-r2-13/core/tccore-user.pdf](rebuild-r2-13/core/tccore-user.pdf)
