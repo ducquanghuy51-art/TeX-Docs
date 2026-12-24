@@ -41,10 +41,10 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R3-02 | R3-01 |  | xong | rebuild-r3-02 | 63627e8 | 12/12 job xanh (run 51606657946) |
 | P-LinAlg-A | R3-02 | M | xong | rebuild-p-linalg-a | 12a917d | 38/38 lệnh cũ, 5 đối tượng (run 51608307771) |
 | P-LinAlg-B | P-LinAlg-A |  | xong | rebuild-p-linalg-b | a73b055 | 16/16 job xanh (run 51614378011); thêm 20 khóa fastlinalg, 14 .tlg |
-| P-LinAlg-O-system | P-LinAlg-B |  | chưa làm | | |  |
-| P-LinAlg-O-matrix | P-LinAlg-B |  | chưa làm | | |  |
-| P-LinAlg-O-region | P-LinAlg-B |  | chưa làm | | |  |
-| P-LinAlg-O-objective | P-LinAlg-B |  | chưa làm | | |  |
+| P-LinAlg-O-system | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-system | |  |
+| P-LinAlg-O-matrix | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-matrix | |  |
+| P-LinAlg-O-region | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-region | |  |
+| P-LinAlg-O-objective | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-objective | |  |
 | P-LinAlg-O-reaction | P-LinAlg-B |  | chưa làm | | |  |
 | P-LinAlg-C | P-LinAlg-O-system, P-LinAlg-O-matrix, P-LinAlg-O-region, P-LinAlg-O-objective, P-LinAlg-O-reaction |  | chưa làm | | |  |
 | P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
