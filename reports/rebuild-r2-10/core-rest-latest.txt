@@ -1,5 +1,5 @@
 status: failure
-sha: 32edeff18ea4db79d3b65d22448bde811106df0e
+sha: d0993912ba3ccc0b60e60cbfdd8934b06969f473
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,8 +10,6 @@ tầng nhanh: 0 lỗi, 1 gói
   core: oracle rat --self-test
   core: oracle value --self-test
   core: oracle.py
-[G6] core: tccore.log: Package l3doc Warning: A control sequence of the form '...__tccore_draw_bool'
-[G6] core: tccore.log: Package l3doc Warning: A control sequence of the form '...__tccore_draw_bool'
 [ctan] core: `l3build ctan` trả mã 1
 Running l3build with target "check" for module "."
 Running checks on
@@ -31,4 +29,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-HỎNG: 3 lỗi
+HỎNG: 1 lỗi
