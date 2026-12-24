@@ -49,8 +49,18 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-LinAlg-C | P-LinAlg-O-system, P-LinAlg-O-matrix, P-LinAlg-O-region, P-LinAlg-O-objective, P-LinAlg-O-reaction |  | chưa làm | | |  |
 | P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
 | P-Prob-A | R3-02 | M | xong | rebuild-p-prob-a | 4dac83a | 49/49 lệnh cũ, 10 đối tượng (run 51608327152) |
-| P-Prob-B | P-Prob-A |  | đang làm | rebuild-p-prob-b | |  |
-| P-Prob-C | P-Prob-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Prob-B | P-Prob-A |  | xong | rebuild-p-prob-b | e8c0208 | 20/20 job xanh (run 51616908993); thêm 49 khóa fastprob, 24 .tlg |
+| P-Prob-O-count | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-newton | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-classical | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-urn | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-incexc | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-events | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-tree | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-table | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-distribution | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-rv | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | chưa làm | | |  |
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
 | P-Set-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
 | P-Set-B | P-Set-A |  | chưa làm | | |  |
