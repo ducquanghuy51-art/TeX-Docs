@@ -1,0 +1,74 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: system-gauss
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's1'. Create it before reading it.
+============================================================
+============================================================
+TEST 2: system-cramer
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's2'. Create it before reading it.
+============================================================
+============================================================
+TEST 3: system-inverse
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's3'. Create it before reading it.
+============================================================
+============================================================
+TEST 4: system-none
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's4'. Create it before reading it.
+============================================================
+============================================================
+TEST 5: system-infinite
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's5'. Create it before reading it.
+============================================================
+============================================================
+TEST 6: system-param-rat
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's6'. Create it before reading it.
+============================================================
+============================================================
+TEST 7: system-param-surd
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's7'. Create it before reading it.
+============================================================
+============================================================
+TEST 8: system-param-sing
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's8'. Create it before reading it.
+============================================================
