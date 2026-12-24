@@ -1,5 +1,5 @@
 status: failure
-sha: a7b12ce6e0b2f1e110edfdbcad9155c01c14b94b
+sha: c9c1a0e2ad7f6a445dd773c5119813e7b4906470
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -16,35 +16,79 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: bỏ qua stub oracle objective
   LinAlgCompute: bỏ qua stub oracle reaction
   LinAlgCompute: bỏ qua stub oracle region
+  LinAlgCompute: images.py
 Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in <module>
     main()
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 878, in main
     errors += run_rest_checks(packages)
               ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 812, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 246, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 213, in check_object
-    found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 162, in compare_batch
-    log = compile_tex(Path(tmp), source, env, engine=engine)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 823, in run_rest_checks
+    errors += images.check_package(root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/images.py", line 150, in check_package
+    def_ppms, def_pngs = _render_figures(figures_tex, work, env, "def", probe=False)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/images.py", line 124, in _render_figures
+    compile_tex(work, source, env, engine="pdflatex", recorder=False)
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 52, in compile_tex
     run([*command, "job.tex"], work, env)
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 43, in run
     raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
 RuntimeError: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-ccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-common.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-system.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-matrix.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-region.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-objective.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-reaction.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+er/tikz/tikz.code.tex
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/l
+ibraries/pgflibraryplothandlers.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/m
+odules/pgfmodulematrix.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/f
+rontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex)))))
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-msg.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-common.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-system.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-matrix.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-region.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-objective.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-reaction.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-api.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw.code.tex
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-system.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-region.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-objective.code.tex)))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kerne
+l/l3backend-pdftex.def)
 No file job.aux.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Không có giá trị 'c0.cramer-de...
-l.13 ...~c0.cramer-dets~=~\LPVal{c0.cramer-dets} }
+
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/
+mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopd
+f-pkg/epstopdf-base.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexco
+nfig/epstopdf-sys.cfg)) [1]
+Overfull \vbox (108.71968pt too high) has occurred while \output is active
+[2{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex
+/updmap/pdftex.map}]
+
+! Package tccore Error: Lệnh 'LPSolveRegion' chưa được cài đặt.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.15 ...}, vars = {x, y}, points = {(1,1), (5,5)}}
                                                   
 !  ==> Fatal error occurred, no output PDF file produced!
 Transcript written on job.log.
