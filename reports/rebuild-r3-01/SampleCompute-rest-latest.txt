@@ -1,16 +1,4 @@
-status: failure
-sha: dc05606506448942d05c5d94c1f5b37324f4328e
+status: cancelled
+sha: 49dcd14553bd9a051717bdbf5a2b7cc058e6eb0b
 job: SampleCompute-rest-latest
 
-tầng nhanh: 0 lỗi, 1 gói
-  SampleCompute: l3build doc
-  SampleCompute: l3build ctan
-  SampleCompute: cài sạch
-  SampleCompute: oracle pair --self-test
-  SampleCompute: oracle.py
-  SampleCompute: images.py
-[G6] SampleCompute: fastsample.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 52--52
-[G6] SampleCompute: fastsample.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 52--52
-[T7] page-01.png: ảnh trống (chỉ 0.02% khác nền)
-[T7] page-01.png: thiếu dòng trong figures.md5
-HỎNG: 4 lỗi
