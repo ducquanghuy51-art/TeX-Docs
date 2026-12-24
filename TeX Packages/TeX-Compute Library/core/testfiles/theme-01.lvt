@@ -1,0 +1,189 @@
+% B13: Themes: B13 roles, inheritance, selection, styles, modes, errors.
+% messages raised here: unknown-theme, unknown-role, unknown-token
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_set:Nn \l_tc_msg_on_error_tl { warning }
+\tl_new:N \l_test_tl
+\cs_new_protected:Npn \Role #1
+  {
+    \tc_theme_role:nN {#1} \l_test_tl
+    \iow_log:e { #1 :~ \exp_not:V \l_test_tl }
+  }
+\cs_new_protected:Npn \Token #1
+  { \iow_log:e { #1 = \tc_theme_token:n {#1} } }
+\cs_new_protected:Npn \Color #1#2#3 { \iow_log:e { #1 ~ #2 ~ #3 } }
+\cs_new_protected:Npn \Colors { \tc_theme_map_colors:N \Color }
+\cs_new_protected:Npn \Use #1 { \tc_theme_use:n {#1} }
+\cs_new_protected:Npn \Renderer #1
+  {
+    \tc_theme_renderer:nNTF {#1} \l_test_tl
+      { \iow_log:e { #1 ~ uses ~ \exp_not:V \l_test_tl } }
+      { \iow_log:e { #1 ~ uses ~ the ~ default } }
+  }
+\cs_new_protected:Npn \Hook #1 { \tc_theme_hook:nn {#1} { after } }
+\cs_new_protected:Npn \ClassColour
+  { \cs_new:cpn { \c_backslash_str color@tcPrimary } { } }
+\ExplSyntaxOff
+\TCDefineTheme{
+  name=default,
+  tokens={
+    color.canvas={HTML}{FFFFFF},
+    color.ink={HTML}{111111},
+    color.primary={HTML}{1B365D},
+    color.secondary={HTML}{2E6F40},
+    color.accent={HTML}{B45309},
+    color.highlight={HTML}{D97706},
+    color.muted={HTML}{64748B},
+    color.axis={HTML}{334155},
+    color.grid={HTML}{CBD5E1},
+    color.source={theme},
+    line.thin=0.4pt,
+    line.normal=0.8pt,
+    line.thick=1.2pt,
+    font.label=\small,
+    font.title=\normalsize,
+    mark.size=2pt,
+    mark.radius=1.5pt,
+    layout.label-sep=2pt,
+    layout.sep=4pt,
+    layout.figure=8cm
+  },
+  roles={
+    line={draw=tcInk},
+    axis={draw=tcAxis},
+    grid={draw=tcGrid},
+    curve={draw=tcPrimary},
+    curve.secondary={draw=tcSecondary},
+    bw:curve.secondary={dashed},
+    edge={draw=tcInk},
+    point={fill=tcPrimary},
+    vertex={fill=tcAccent},
+    text={text=tcInk},
+    label={text=tcInk},
+    area={fill=tcMuted}
+  }
+}
+\TCDefineTheme{
+  name=school,
+  parent=default,
+  tokens={color.canvas={HTML}{FFFDF7}, line.thick=1.6pt},
+  roles={axis={draw=tcPrimary}}
+}
+\TCDefineTheme{
+  name=board,
+  parent=default,
+  tokens={color.canvas={HTML}{1E3A2F}, color.ink={HTML}{F8FAFC}},
+  roles={line={draw=tcInk}}
+}
+\TCDefineTheme{
+  name=classlike,
+  parent=default,
+  tokens={color.source=class}
+}
+\begin{document}
+\START
+\TEST{roles-of-the-library}{
+  \Role{line} \Role{point} \Role{fill} \Role{label}
+  \Role{axis} \Role{axis.tick} \Role{axis.label} \Role{grid}
+  \Role{curve} \Role{node} \Role{edge} \Role{bar} \Role{legend}
+  \Role{region} \Role{vertex} \Role{point.test}
+  \Role{chart.bar} \Role{chart.line} \Role{chart.axis}
+  \Role{chart.series.1} \Role{chart.series.6}
+  \Role{tree.node} \Role{tree.edge} \Role{tree.label}
+  \Role{venn.set} \Role{venn.universe}
+  \Role{karnaugh.cell} \Role{karnaugh.group}
+  \Role{graph.node} \Role{graph.edge}
+  \Role{graph.edge.highlight} \Role{graph.label}
+  \Role{plot.function} \Role{plot.tangent}
+  \Role{plot.asymptote} \Role{plot.region}
+}
+\TEST{default-inheritance}{
+  \Role{line}
+  \Role{prob.tree.edge}
+  \Token{line.thick}
+  \Colors
+}
+\TEST{style-is-local}{
+  \begingroup
+    \TCStyle{role=line, style={red}}
+    \Role{prob.tree.edge}
+    \TCStyle{role=prob.tree.edge, style={blue}}
+    \Role{prob.tree.edge}
+  \endgroup
+  \Role{prob.tree.edge}
+}
+\TEST{select-theme}{
+  \begingroup
+    \TCTheme{name=school}
+    \Role{axis}
+    \Token{line.thick}
+    \TCTheme{name=board, for=prob}
+    \Use{prob}\Token{color.canvas}
+    \Use{geo}\Token{color.canvas}
+  \endgroup
+  \Use{prob}\Token{color.canvas}
+}
+\TEST{define-theme}{
+  \TCDefineTheme{name=exam, parent=school,
+    tokens={color.primary={HTML}{0F172A}, line.thick=2pt},
+    roles={point={mark=square, mark size=2pt}}}
+  \TCTheme{name=exam}
+  \Token{color.primary}
+  \Token{line.thick}
+  \Role{vertex}
+  \TCTheme{name=default}
+}
+\TEST{bw-mode}{
+  \begingroup
+    \TCTheme{mode=bw}
+    \Role{curve.secondary}
+    \Colors
+  \endgroup
+  \Role{curve.secondary}
+}
+\TEST{class-source-keeps-class-colours}{
+  \begingroup
+    \ClassColour
+    \TCTheme{name=classlike}
+    \Colors
+  \endgroup
+}
+\TEST{renderer-and-hook}{
+  \Renderer{geo.point}
+  \TCSetRenderer{role=point, code=\mypoint}
+  \Renderer{geo.point}
+  \AddToHook{tc/draw/axis/after}{\TYPE{hook ran}}
+  \Hook{axis}
+  \Hook{grid}
+}
+\TEST{show-theme}{\TCShow{theme}}
+\TEST{errors-unknown-theme-unknown-role-unknown-token}{
+  \TCTheme{name=nothing, on-error=warning}
+  \TCTheme{mode=grey, on-error=warning}
+  \TCStyle{role=nothing.here, style={red}, on-error=warning}
+  \Role{nothing}
+  \TCDefineTheme{name=bad, tokens={color.nope=1}, on-error=warning}
+  \TCDefineTheme{name=bad, roles={nope={red}}, on-error=warning}
+  \TCDefineTheme{name=bad, parent=nothing, on-error=warning}
+  \TCTheme{name=bad, on-error=warning}
+}
+\TEST{no-tikz}{
+  \ifdefined\tikzpicture\TYPE{tikz loaded}\else\TYPE{tikz not loaded}\fi
+}
+\TEST{token-command}{
+  \edef\z{\TCToken{line.thick}}
+  \TYPE{thick = \meaning\z}
+  \begingroup
+    \TCTheme{name=board}
+    \edef\z{\TCToken{color.canvas}}
+    \TYPE{canvas = \meaning\z}
+  \endgroup
+}
+\END

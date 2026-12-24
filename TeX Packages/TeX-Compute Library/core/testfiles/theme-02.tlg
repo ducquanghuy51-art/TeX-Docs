@@ -1,0 +1,33 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: four-layer-tokens
+============================================================
+color.canvas={HTML}{FFFFFF}
+color.primary={HTML}{223344}
+line.normal=0.8pt
+line.thick=1.5pt
+mark.size=2pt
+color.secondary={HTML}{778899}
+line.thin=0.3pt
+============================================================
+============================================================
+TEST 2: four-layer-roles
+============================================================
+line: L1-line,L2-line
+edge: L1-line,L1-edge,L2-line,L3-edge
+tree.edge: L1-line,L1-edge,L1-tree-edge,L2-line,L2-tree-edge,L3-edge
+prob.tree.edge: L1-line,L1-edge,L1-tree-edge,L2-line,L2-tree-edge,L3-edge,L4-prob-tree-edge
+============================================================
+============================================================
+TEST 3: four-layer-roles-with-style-and-bw
+============================================================
+prob.tree.edge: L1-line,L1-edge,L1-tree-edge,L2-line,L2-tree-edge,L3-edge,L4-prob-tree-edge,U-line,U-prob,BW1-line,BW3-edge,BW4-prob-tree-edge
+============================================================
+============================================================
+TEST 4: cache-invalidation-on-parent-redefine
+============================================================
+line: L1-line,L2-line
+line: L1-line,L2-line-v2
+line.thick=1.5pt
+============================================================
