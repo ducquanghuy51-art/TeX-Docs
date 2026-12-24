@@ -1,5 +1,4 @@
-% T1: Region (stub); messages raised here: not-implemented
-% Planned fields: status, vertex-count, vertices, vertex-names, vertex-in, area, lattice, points-inside
+% T1: Region (empty, bounded, strict, unbounded, points, all 8 fields)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -7,11 +6,50 @@
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
 \usepackage{fastlinalg}
+\ExplSyntaxOn
+\tc_object_debug:n { on }
+\cs_new_protected:Npn \TestDump #1
+  {
+    \iow_log:e { #1.status=\LPVal{#1.status} }
+    \iow_log:e { #1.vertex-count=\LPVal{#1.vertex-count} }
+    \iow_log:e { #1.vertices=\LPVal{#1.vertices} }
+    \iow_log:e { #1.vertex-names=\LPVal{#1.vertex-names} }
+    \iow_log:e { #1.vertex-in=\LPVal{#1.vertex-in} }
+    \iow_log:e { #1.area=\LPVal{#1.area} }
+    \iow_log:e { #1.lattice=\LPVal{#1.lattice} }
+    \iow_log:e { #1.points-inside=\LPVal{#1.points-inside} }
+  }
+\ExplSyntaxOff
 \LPSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{region-stub}{
-  \LPSolveRegion{ id = s1 }
-  \LPShow{ id = s1 }
+\TEST{region-empty}{
+  \LPSolveRegion{ id = r1, ineq = { x >= 2, x <= 1 }, points = { (0,0) } }
+  \TestDump{r1}
+}
+\TEST{region-bounded}{
+  \LPDefineRegion{
+    id = r2,
+    ineq = { x >= 0, y >= 0, x + y <= 4 },
+    points = { (1,1), (4,0), (3,3) }
+  }
+  \LPSolveRegion{ id = r2 }
+  \TestDump{r2}
+}
+\TEST{region-strict}{
+  \LPSolveRegion{
+    id = r3,
+    ineq = { x > 0, y > 0, x + y < 2 },
+    points = { (1/2,1/2), (0,0) }
+  }
+  \TestDump{r3}
+}
+\TEST{region-unbounded}{
+  \LPSolveRegion{
+    id = r4,
+    ineq = { x >= 0, y >= 1 },
+    points = { (2,2), (2,0) }
+  }
+  \TestDump{r4}
 }
 \END
