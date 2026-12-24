@@ -1,0 +1,325 @@
+status: success
+sha: 928181f691aa5b284c7139c553b1207a7b77e661
+job: bless
+
+Installing dependency: ../core
+Creating and copying reaction-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./reaction-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastlinalg.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastlinalg-msg.code.tex) (./fastlinalg-common.code.tex) (./fastlinalg-system.code.tex) (./fastlinalg-matrix.code.tex) (./fastlinalg-region.code.tex) (./fastlinalg-objective.code.tex) (./fastlinalg-reaction.code.tex) (./fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file reaction-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: reaction-define-then-solve
+============================================================
+
+! Package tccore Error: Object 'r1' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.17 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.17 }
+      
+
+! Package tccore Error: There is no object 'r1'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.17 }
+      
+
+! Package tccore Error: There is no object 'r1'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.17 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l.17 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l.17 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l.17 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l.17 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l.17 }
+      
+============================================================
+
+============================================================
+TEST 2: reaction-parentheses-and-complex
+============================================================
+
+! Package tccore Error: Object 'r2' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: There is no object 'r2'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Object 'r3' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: There is no object 'r3'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Object 'r4' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: There is no object 'r4'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Object 'r5' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: There is no object 'r5'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Object 'r6' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+
+! Package tccore Error: There is no object 'r6'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.29 }
+      
+============================================================
+
+============================================================
+TEST 3: reaction-none-and-ambiguous
+============================================================
+
+! Package tccore Error: Object 'n1' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: There is no object 'n1'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: Object 'n2' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: There is no object 'n2'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: Object 'a1' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: There is no object 'a1'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: Object 'a2' has no field 'reaction'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: Invalid value 'reaction'. Expected another value of this key.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+
+! Package tccore Error: There is no object 'a2'. Create it before reading it.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.39 }
+      
+============================================================
+
+============================================================
+TEST 4: reaction-errors
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on reaction-01.log.
