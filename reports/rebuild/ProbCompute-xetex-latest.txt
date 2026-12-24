@@ -1,5 +1,5 @@
 status: failure
-sha: 955470d7773dd0edcde01952ae9842e68867d5c1
+sha: 65f65a657c3210f32d0d4bf3352e1c059626de15
 job: ProbCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,6 +10,8 @@ Running checks on
   classical-01 (1/24)
   classical-draw-01 (2/24)
   contract-atomic-01 (3/24)
+          --> failed
+
   contract-groups-01 (4/24)
           --> failed
 
@@ -37,6 +39,7 @@ Running checks on
   urn-draw-01 (24/24)
 
   Check failed with difference files
+  - ./build/test/contract-atomic-01.xetex.diff
   - ./build/test/contract-groups-01.xetex.diff
   - ./build/test/contract-order-01.xetex.diff
 
