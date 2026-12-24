@@ -126,8 +126,8 @@
 \ExplSyntaxOff
 \begin{document}
 \START
+\ObjSetup{locale=en, on-error=warning}
 \TEST{define-and-solve-without-input}{
-  \ObjSetup{locale=en, on-error=warning}
   \ObjDefinePair{id=p1, alpha=3, beta=4}
   \TestShowState{p1}
   \ObjSolvePair{id=p1}
