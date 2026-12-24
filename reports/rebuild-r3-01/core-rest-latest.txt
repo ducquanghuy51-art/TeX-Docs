@@ -1,5 +1,5 @@
-status: success
-sha: 102fe2b62686b70bacc7df7ac0805d06042084af
+status: cancelled
+sha: c0a0e396d9cc7b1df978bf1c1618993fd55a785f
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
