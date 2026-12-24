@@ -1,5 +1,5 @@
 status: failure
-sha: baa5a8870557f9b31d714fdb3def5da7b950f3af
+sha: 5c6367aad757493031b1cba01d5c6aa886b93ca4
 job: core-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
