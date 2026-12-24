@@ -113,7 +113,7 @@
       { \@@_parse_bad:nn {#1} { id } }
   }
 \regex_const:Nn \c_@@_parse_id_regex
-  { \A [A-Za-z] [A-Za-z0-9_-]* \Z }
+  { \A [A-Za-z] [A-Za-z0-9_\-]* \Z }
 \cs_generate_variant:Nn \regex_match:NnTF { NVTF }
 \cs_new_protected:Npn \@@_parse_ref_key:nN #1#2
   {
