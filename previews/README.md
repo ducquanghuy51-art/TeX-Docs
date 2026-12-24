@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild-p-linalg-b` (job `SampleCompute-rest-latest`, sha `9cb9754`).
+Cập nhật từ nhánh `rebuild-p-linalg-b` (job `LinAlgCompute-rest-latest`, sha `9cb9754`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)

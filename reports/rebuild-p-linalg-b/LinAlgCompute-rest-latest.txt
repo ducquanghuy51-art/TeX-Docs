@@ -1,5 +1,5 @@
 status: failure
-sha: 1c27954cbbbd92a1b0c5cd0246d6cc6c9d9ee36c
+sha: 9cb9754f831016adedd1c411b7de0cd97de3b12f
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -12,21 +12,176 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle region --self-test
   LinAlgCompute: oracle system --self-test
   LinAlgCompute: oracle.py
+  LinAlgCompute: bỏ qua stub oracle matrix
+  LinAlgCompute: bỏ qua stub oracle objective
+  LinAlgCompute: bỏ qua stub oracle reaction
+  LinAlgCompute: bỏ qua stub oracle region
+  LinAlgCompute: bỏ qua stub oracle system
+  LinAlgCompute: bỏ qua images.py (stub)
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \vbox (80.70264pt too high) has occurred while \output is active []
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 113--114
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 114--115
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 115--116
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 116--117
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 117--118
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 118--119
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 119--120
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 120--121
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 121--122
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 122--123
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg.log: Overfull \vbox (80.70264pt too high) has occurred while \output is active []
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 113--114
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 114--115
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 115--116
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 116--117
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 117--118
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 118--119
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 119--120
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 120--121
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 121--122
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (0.65704pt too wide) in paragraph at lines 122--123
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (25.1289pt too wide) in paragraph at lines 19--26
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (508.50073pt too wide) in paragraph at lines 144--144
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 144--144
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 144--144
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (69.07658pt too wide) in paragraph at lines 144--144
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (456.52583pt too wide) in paragraph at lines 144--144
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (551.02565pt too wide) in paragraph at lines 144--144
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 144--144
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 144--144
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (78.52657pt too wide) in paragraph at lines 144--144
+[install] LinAlgCompute: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
+f-dist/tex/latex/pgf/mat
+h/pgfmath.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/m
+ath/pgfmath.code.tex))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/u
+tilities/pgffor.code.tex))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/f
+rontendlayer/tikz/tikz.code.tex
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/l
+ibraries/pgflibraryplothandlers.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/m
+odules/pgfmodulematrix.code.tex)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/f
+rontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex)))))
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-msg.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-system.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-matrix.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-region.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-objective.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-reaction.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-api.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw.code.tex
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-system.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-region.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCom
+pute/build/unpacked/fastlinalg-draw-objective.code.tex)))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kerne
+l/l3backend-pdftex.def)
+No file job.aux.
+
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/
+mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopd
+f-pkg/epstopdf-base.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexco
+nfig/epstopdf-sys.cfg))
+
+! Package tccore Error: Không có khóa 'a'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.12 \LPSolveSystem{id = f1, a = 3/4, b = -2}
+                                             
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on job.log.
+
+[oracle-self-test] LinAlgCompute/matrix: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/matrix.py --self-test` trả mã 1
 Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 869, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 861, in main
-    errors += run_rest_checks(packages)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 803, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 243, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 202, in check_object
-    expected = mod.solve(**ca)
-               ^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/matrix.py", line 43, in <module>
+    cli(sys.modules[__name__])
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 120, in cli
+    _self_test(module)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 97, in _self_test
+    got = module.solve(**inp)
+          ^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/matrix.py", line 15, in solve
     raise NotImplementedError("not-implemented")
 NotImplementedError: not-implemented
+
+[oracle-self-test] LinAlgCompute/objective: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py --self-test` trả mã 1
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py", line 43, in <module>
+    cli(sys.modules[__name__])
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 120, in cli
+    _self_test(module)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 97, in _self_test
+    got = module.solve(**inp)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py", line 15, in solve
+    raise NotImplementedError("not-implemented")
+NotImplementedError: not-implemented
+
+[oracle-self-test] LinAlgCompute/reaction: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/reaction.py --self-test` trả mã 1
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/reaction.py", line 43, in <module>
+    cli(sys.modules[__name__])
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 120, in cli
+    _self_test(module)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 97, in _self_test
+    got = module.solve(**inp)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/reaction.py", line 15, in solve
+    raise NotImplementedError("not-implemented")
+NotImplementedError: not-implemented
+
+[oracle-self-test] LinAlgCompute/region: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/region.py --self-test` trả mã 1
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/region.py", line 43, in <module>
+    cli(sys.modules[__name__])
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 120, in cli
+    _self_test(module)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 97, in _self_test
+    got = module.solve(**inp)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/region.py", line 15, in solve
+    raise NotImplementedError("not-implemented")
+NotImplementedError: not-implemented
+
+[oracle-self-test] LinAlgCompute/system: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/system.py --self-test` trả mã 1
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/system.py", line 43, in <module>
+    cli(sys.modules[__name__])
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 120, in cli
+    _self_test(module)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 97, in _self_test
+    got = module.solve(**inp)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/system.py", line 15, in solve
+    raise NotImplementedError("not-implemented")
+NotImplementedError: not-implemented
+
+HỎNG: 47 lỗi
