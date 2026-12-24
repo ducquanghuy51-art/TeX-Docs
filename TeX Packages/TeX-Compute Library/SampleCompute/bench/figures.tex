@@ -2,6 +2,10 @@
 \documentclass{article}
 \usepackage[draw]{fastsample}
 \pagestyle{empty}
+\ifdefined\pdfpagewidth\pdfpagewidth=9cm\pdfpageheight=4cm\fi
+\setlength{\parindent}{0pt}
+\setlength{\topmargin}{-1in}\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}
+\setlength{\oddsidemargin}{-1in}\setlength{\evensidemargin}{-1in}
 \begin{document}
 \SampleSolvePair{id = f1, a = 3/4, b = -2}
 \SampleDrawPair{id = f1}

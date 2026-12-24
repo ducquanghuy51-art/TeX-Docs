@@ -14,6 +14,10 @@ out="${RUNNER_TEMP}/bless/$package"
 mkdir -p "$out"
 
 if [ "$mode" = "images" ]; then
+  (cd "$lib/core" && l3build unpack)
+  if [ "$package" != "core" ]; then
+    (cd "$lib/$package" && l3build unpack)
+  fi
   python "$lib/tools/images.py" --package "$package" --update --out-dir "$out"
   cp "$lib/$package/testfiles/figures.md5" "$out/"
   echo "BLESS_DIR=${RUNNER_TEMP}/bless" >> "$GITHUB_ENV"

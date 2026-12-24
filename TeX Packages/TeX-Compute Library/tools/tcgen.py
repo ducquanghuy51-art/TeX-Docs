@@ -140,7 +140,7 @@ def render_entry_dtx(root, manifest, keys):
     used_keys.update(["id", "theme", "style", "limit", *COMMON_KEYS])
     lines += [
         r"% \section{Keys}",
-        r"% \begin{tabular}{lllp{4.5cm}}",
+        r"% {\small\begin{tabular}{@{}lllp{2.8cm}@{}}",
         r"% Key & Type & Default & Meaning \\",
     ]
     for key in sorted(used_keys):
@@ -149,7 +149,7 @@ def render_entry_dtx(root, manifest, keys):
         default = info.get("default", "")
         kmean = info.get("meaning", "")
         lines.append(rf"% {_esc_tex(key)} & {_esc_tex(ktype)} & {_esc_tex(default)} & {_esc_tex(kmean)} \\")
-    lines += [r"% \end{tabular}", "%"]
+    lines += [r"% \end{tabular}}", "%"]
 
     # Bảng trường của mỗi đối tượng
     lines += [
@@ -445,6 +445,10 @@ def render_figures_tex(root, manifest, keys):
         r"\documentclass{article}",
         rf"\usepackage[draw]{{{name}}}",
         r"\pagestyle{empty}",
+        r"\ifdefined\pdfpagewidth\pdfpagewidth=9cm\pdfpageheight=4cm\fi",
+        r"\setlength{\parindent}{0pt}",
+        r"\setlength{\topmargin}{-1in}\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}",
+        r"\setlength{\oddsidemargin}{-1in}\setlength{\evensidemargin}{-1in}",
         r"\begin{document}",
     ]
     idx = 0
