@@ -204,7 +204,7 @@
     \tc_theme_hook:nn {#2} { before }
     \tc_theme_renderer:nNTF {#2} \l_@@_draw_ren_tl
       {
-        \exp_args:NNV \cs_set_protected:Nn \@@_draw_ren:n \l_@@_draw_ren_tl
+     \exp_args:NNV \cs_set_protected:Nn \@@_draw_ren:n \l_@@_draw_ren_tl
         \@@_draw_ren:n
           {
             role={#2}, x={\l_@@_draw_x_tl}, y={\l_@@_draw_y_tl},
@@ -244,7 +244,7 @@
   }
 \cs_new_protected:Npn \@@_draw_clip:NNNN #1#2#3#4
   {
-    \fp_set:Nn \l_@@_draw_dx_fp {#3-#1} \fp_set:Nn \l_@@_draw_dy_fp {#4-#2}
+ \fp_set:Nn \l_@@_draw_dx_fp {#3-#1} \fp_set:Nn \l_@@_draw_dy_fp {#4-#2}
     \fp_zero:N \l_@@_draw_ta_fp \fp_set:Nn \l_@@_draw_tb_fp {1}
     \bool_set_true:N \l_@@_draw_clip_ok_bool
     \@@_draw_clip_t:nn {-\l_@@_draw_dx_fp} {#1-\l_@@_draw_xmin_fp}
@@ -255,10 +255,10 @@
     \bool_if:NT \l_@@_draw_clip_ok_bool
       { \@@_draw_clip_t:nn {\l_@@_draw_dy_fp} {\l_@@_draw_ymax_fp-#2} }
     \bool_if:NT \l_@@_draw_clip_ok_bool
-      { \fp_set:Nn \l_@@_draw_ca_fp {#1+\l_@@_draw_ta_fp*\l_@@_draw_dx_fp}
-        \fp_set:Nn \l_@@_draw_cb_fp {#2+\l_@@_draw_ta_fp*\l_@@_draw_dy_fp}
-        \fp_set:Nn \l_@@_draw_cc_fp {#1+\l_@@_draw_tb_fp*\l_@@_draw_dx_fp}
-        \fp_set:Nn \l_@@_draw_cd_fp {#2+\l_@@_draw_tb_fp*\l_@@_draw_dy_fp} }
+    { \fp_set:Nn \l_@@_draw_ca_fp {#1+\l_@@_draw_ta_fp*\l_@@_draw_dx_fp}
+      \fp_set:Nn \l_@@_draw_cb_fp {#2+\l_@@_draw_ta_fp*\l_@@_draw_dy_fp}
+      \fp_set:Nn \l_@@_draw_cc_fp {#1+\l_@@_draw_tb_fp*\l_@@_draw_dx_fp}
+    \fp_set:Nn \l_@@_draw_cd_fp {#2+\l_@@_draw_tb_fp*\l_@@_draw_dy_fp} }
   }
 \cs_new_protected:Npn \@@_draw_step:nnN #1#2#3
   {
@@ -267,7 +267,7 @@
       {
         \fp_set:Nn \l_@@_draw_cur_fp
           { 10^floor(ln(\l_@@_draw_dx_fp)/ln(10)) }
-        \fp_set:Nn \l_@@_draw_dy_fp { \l_@@_draw_dx_fp/\l_@@_draw_cur_fp }
+      \fp_set:Nn \l_@@_draw_dy_fp { \l_@@_draw_dx_fp/\l_@@_draw_cur_fp }
         \fp_set:Nn #3
           {
             \l_@@_draw_dy_fp < 1.5 ? \l_@@_draw_cur_fp :
@@ -303,12 +303,12 @@
     \tc_theme_if_exist:nT { default }
       {
         \tc_theme_map_colors:N \@@_draw_color:nnn
-        \tl_set:Ne \l_@@_draw_tmp_tl { \tc_theme_token:n { layout.figure } }
+    \tl_set:Ne \l_@@_draw_tmp_tl { \tc_theme_token:n { layout.figure } }
         \tl_if_empty:NF \l_@@_draw_tmp_tl
           { \dim_set:Nn \l_@@_draw_fig_dim { \l_@@_draw_tmp_tl } }
       }
     \fp_set:Nn \l_@@_draw_scale_fp
-      { \dim_to_decimal:n {\l_@@_draw_fig_dim} / 28.4527559 / \l_@@_draw_dx_fp }
+{ \dim_to_decimal:n {\l_@@_draw_fig_dim}/28.4527559/\l_@@_draw_dx_fp }
     \bool_set_true:N \l_@@_draw_active_bool
     \use:e
       { \exp_not:N \begin{tikzpicture}
@@ -336,8 +336,8 @@
 \cs_new_protected:Npn \@@_draw_axis:nNN #1#2#3
   {
     \str_if_eq:nnTF {#1} { x }
-      { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl #2 \c_zero_fp #3 \c_zero_fp }
-      { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl \c_zero_fp #2 \c_zero_fp #3 }
+    { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl #2 \c_zero_fp #3 \c_zero_fp }
+    { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl \c_zero_fp #2 \c_zero_fp #3 }
     \@@_draw_step:nnN {#2} {#3} \l_@@_draw_step_fp
     \fp_set:Nn \l_@@_draw_cur_fp
       { ceil(#2/\l_@@_draw_step_fp)*\l_@@_draw_step_fp }
@@ -386,7 +386,7 @@
               { ceil(\l_@@_draw_xmin_fp/\l_@@_draw_step_fp)
                 *\l_@@_draw_step_fp }
             \bool_while_do:nn
-              { \fp_compare_p:n { \l_@@_draw_cur_fp <= \l_@@_draw_xmax_fp } }
+         { \fp_compare_p:n { \l_@@_draw_cur_fp <= \l_@@_draw_xmax_fp } }
               { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
                   \l_@@_draw_cur_fp \l_@@_draw_ymin_fp
                   \l_@@_draw_cur_fp \l_@@_draw_ymax_fp
@@ -395,7 +395,7 @@
               { ceil(\l_@@_draw_ymin_fp/\l_@@_draw_step_fp)
                 *\l_@@_draw_step_fp }
             \bool_while_do:nn
-              { \fp_compare_p:n { \l_@@_draw_cur_fp <= \l_@@_draw_ymax_fp } }
+         { \fp_compare_p:n { \l_@@_draw_cur_fp <= \l_@@_draw_ymax_fp } }
               { \@@_draw_seg:VNNNN \l_@@_draw_opt_tl
                   \l_@@_draw_xmin_fp \l_@@_draw_cur_fp
                   \l_@@_draw_xmax_fp \l_@@_draw_cur_fp
@@ -441,7 +441,7 @@
     \fp_set:Nn \l_@@_draw_cb_fp { \seq_item:Nn \l_@@_draw_seq {2} }
     \fp_set:Nn \l_@@_draw_cc_fp { \seq_item:Nn \l_@@_draw_seq {3} }
     \bool_set_false:N \l_@@_draw_clip_ok_bool
-    \fp_compare:nNnTF { abs(\l_@@_draw_cb_fp) } > { abs(\l_@@_draw_ca_fp) }
+ \fp_compare:nNnTF { abs(\l_@@_draw_cb_fp) } > { abs(\l_@@_draw_ca_fp) }
       {
         \fp_set_eq:NN \l_@@_draw_xa_fp \l_@@_draw_xmin_fp
         \fp_set_eq:NN \l_@@_draw_xb_fp \l_@@_draw_xmax_fp
@@ -567,7 +567,7 @@
                       \l_@@_draw_cc_fp \l_@@_draw_cd_fp }
               }
             \fp_set:Nn \l_@@_draw_ca_fp
-              { \l_@@_draw_xa_fp + \l_@@_draw_idx_int*\l_@@_draw_step_fp }
+            { \l_@@_draw_xa_fp + \l_@@_draw_idx_int*\l_@@_draw_step_fp }
             \fp_set_eq:NN \l_@@_draw_cb_fp \l_@@_draw_yb_fp
             \bool_set_true:N \l_@@_draw_pen_bool
           }
@@ -593,7 +593,7 @@
       { (\l_@@_draw_xb_fp-\l_@@_draw_xa_fp)/(\l_@@_draw_n_int-1) }
     \tl_set:Ne \l_@@_draw_arg_tl
       { \tl_to_str:n {#2}~\tl_to_str:n {#3}~
-        [\@@_draw_fmt:N \l_@@_draw_xa_fp,\@@_draw_fmt:N \l_@@_draw_xb_fp]~
+      [\@@_draw_fmt:N \l_@@_draw_xa_fp,\@@_draw_fmt:N \l_@@_draw_xb_fp]~
         n=\int_use:N \l_@@_draw_n_int }
     \@@_draw_emit:nnnN { curve } {#1} { \l_@@_draw_arg_tl }
       { \@@_draw_curve_walk: }
@@ -604,7 +604,7 @@
     \@@_draw_open:n { circle } \@@_draw_clear: \@@_draw_set_pa:n {#2}
     \fp_set:Nn \l_@@_draw_rad_fp {#3}
     \@@_draw_emit:nnnN { circle } {#1}
-      { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp }
+{ (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp }
       { \use:e { \exp_not:N \draw[\exp_not:V \l_@@_draw_opt_tl]
           (\l_@@_draw_x_tl,\l_@@_draw_y_tl)
           circle (\@@_draw_fmt:N \l_@@_draw_rad_fp); } }
@@ -616,7 +616,7 @@
     \fp_set:Nn \l_@@_draw_rad_fp {#3}
     \fp_set:Nn \l_@@_draw_anga_fp {#4} \fp_set:Nn \l_@@_draw_angb_fp {#5}
     \tl_set:Ne \l_@@_draw_arg_tl
-      { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp
+  { (\l_@@_draw_x_tl,\l_@@_draw_y_tl)~r=\@@_draw_fmt:N \l_@@_draw_rad_fp
         \c_space_tl \@@_draw_fmt:N \l_@@_draw_anga_fp \c_colon_str
         \@@_draw_fmt:N \l_@@_draw_angb_fp }
     \@@_draw_emit:nnnN { arc } {#1} { \l_@@_draw_arg_tl }
@@ -659,7 +659,7 @@
       { \tl_to_str:n {#2}~(\l_@@_draw_x_tl,\l_@@_draw_y_tl)~
         \tl_to_str:n {#4} }
       { \use:e { \exp_not:N \node[\exp_not:V \l_@@_draw_opt_tl]
-          (#2) at (\l_@@_draw_x_tl,\l_@@_draw_y_tl) {\exp_not:n {#4}}; } }
+        (#2) at (\l_@@_draw_x_tl,\l_@@_draw_y_tl) {\exp_not:n {#4}}; } }
   }
 \cs_generate_variant:Nn \tc_draw_node:nnnn { nnen }
 \cs_new_protected:Npn \tc_draw_edge:nnnn #1#2#3#4
@@ -690,7 +690,7 @@
       { x=\l_@@_draw_x_tl \c_space_tl w=\@@_draw_fmt:N \l_@@_draw_dx_fp
         \c_space_tl h=\l_@@_draw_y_tl }
       { \use:e { \exp_not:N \filldraw[\exp_not:V \l_@@_draw_opt_tl]
-          (\l_@@_draw_x_tl,0) rectangle (\l_@@_draw_xb_tl,\l_@@_draw_y_tl); } }
+   (\l_@@_draw_x_tl,0) rectangle (\l_@@_draw_xb_tl,\l_@@_draw_y_tl); } }
   }
 \cs_generate_variant:Nn \tc_draw_bar:nnnn { neee }
 \cs_new_protected:Npn \tc_draw_legend:nn #1#2
