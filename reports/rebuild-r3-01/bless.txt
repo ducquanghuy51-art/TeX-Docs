@@ -1,5 +1,5 @@
 status: failure
-sha: 49dcd14553bd9a051717bdbf5a2b7cc058e6eb0b
+sha: e33535063f8ac29a7e9139118cbdd7dbdd5798e5
 job: bless
 
-[T7] page-01.png: ảnh trống (425x550, chỉ 0.02% khác nền)
+[T7] page-01.png: ảnh trống (178x79, chỉ 0.28% khác nền)
