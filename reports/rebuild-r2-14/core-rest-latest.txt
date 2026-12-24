@@ -1,5 +1,5 @@
-status: failure
-sha: 9cf34c6b532478fd39bb694a7b8c1956c7ff2ac1
+status: cancelled
+sha: cdff836884e3cf13834328e5c0c9869c12d86349
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -19,19 +19,4 @@ tầng nhanh: 0 lỗi, 1 gói
 [G6] core: tccore.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 638--638
 [G6] core: tccore.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 638--638
 [G6] core: tccore.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 707--707
-[ctan] core: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Running checks on
-  bigint-01 (1/17)
-  command-01 (2/17)
-  contract-load-01 (3/17)
-  contract-load-02 (4/17)
-  draw-01 (5/17)
-Error: failed to find any reference or expectation file for draw-01!
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 10 lỗi
+HỎNG: 9 lỗi
