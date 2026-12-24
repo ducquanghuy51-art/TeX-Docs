@@ -1,5 +1,5 @@
 status: failure
-sha: c0a0e396d9cc7b1df978bf1c1618993fd55a785f
+sha: 003f2bebdbaee1960c5c522e18bb95cea17af41e
 job: SampleCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -16,6 +16,7 @@ Running checks on
           --> failed
 
   pair-01 (7/8)
-Error: failed to find any reference or expectation file for pair-01!
+  pair-draw-01 (8/8)
+Error: failed to find any reference or expectation file for pair-draw-01!
 
 HỎNG: 1 lỗi
