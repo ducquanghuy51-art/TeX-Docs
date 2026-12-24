@@ -13,6 +13,78 @@ o1.min-value=
 o1.min-point=
 o1.min-unique=
 o1.vertex-values=0, 12, 8
+! Undefined control sequence.
+<write> DBG~ineq=\tl 
+                     _to_str:V \l _fastlinalg_obj_ineq_tl
+l. ...}
+      ^^M
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+DBG~ineq=_to_str:V \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_ineq_tl
+! Undefined control sequence.
+<write> DBG~rows=\seq 
+                      _count:N \l _fastlinalg_obj_rows_seq~ turn=\seq _count...
+l. ...}
+      ^^M
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+<write> ...\l _fastlinalg_obj_rows_seq~ turn=\seq 
+                                                  _count:N \l _fastlinalg_ob...
+l. ...}
+      ^^M
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+<write> ... \l _fastlinalg_obj_turn_seq~ pos=\seq 
+                                                  _count:N \l _fastlinalg_ob...
+l. ...}
+      ^^M
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+<write> ...N \l _fastlinalg_obj_pos_seq~ neg=\seq 
+                                                  _count:N \l _fastlinalg_ob...
+l. ...}
+      ^^M
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+<write> ...t:N \l _fastlinalg_obj_neg_seq~ lo=\tl 
+                                                  _to_str:V \l _fastlinalg_o...
+l. ...}
+      ^^M
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+<write> ...str:V \l _fastlinalg_obj_lo_tl~ hi=\tl 
+                                                  _to_str:V \l _fastlinalg_o...
+l. ...}
+      ^^M
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+DBG~rows=_count:N \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_rows_seq~ turn=_count:N \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_turn_seq~ pos=_count:N \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_pos_seq~ neg=_count:N \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_neg_seq~ lo=_to_str:V \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_lo_tl~ hi=_to_str:V \unhbox \voidb@x \bgroup \@xxxii l\egroup _fastlinalg_obj_hi_tl
 ============================================================
 ============================================================
 TEST 2: objective-multiple
