@@ -13,6 +13,7 @@
   \SampleDefinePair{ id = p1, a = 3/4, b = -2 }
   \SampleSolvePair{ id = p1 }
   \SampleShow{ id = p1 }
+  $\SamplePrint{ from = p1.sum }, \SamplePrint{ from = p1.product }, \SamplePrint{ from = p1.quotient }$
 }
 \TEST{pair-solve-with-input}{
   \SampleSolvePair{ id = p2, b = 0.5, a = 7 }

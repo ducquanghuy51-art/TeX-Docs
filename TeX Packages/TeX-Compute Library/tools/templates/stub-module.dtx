@@ -18,15 +18,22 @@
 %
 % |b = 0| raises |no-solution|, and the object is not written.
 %
-% \begin{function}{\fastsample_pair_define:, \fastsample_pair_solve:}
+% \begin{function}{\fastsample_pair_define:}
 %   \begin{syntax}
 %     \cs{fastsample_pair_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Copies the keys |a| and |b| into the object.
+%   Not expandable. Constant time.
+% \end{function}
+%
+% \begin{function}{\fastsample_pair_solve:}
+%   \begin{syntax}
 %     \cs{fastsample_pair_solve:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   \cs{fastsample_pair_define:} copies the keys |a| and |b| into the
-%   object; \cs{fastsample_pair_solve:} writes |sum|, |product| and
-%   |quotient|. Not expandable. Constant time.
+%   Writes |sum|, |product| and |quotient|.
+%   Not expandable. Constant time.
 % \end{function}
 %
 % \end{documentation}
@@ -38,7 +45,7 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastsample>
-\tl_new:N \l_@@_pair_a_tl % LẶP: một biến cho mỗi khóa, trường dùng
+\tl_new:N \l_@@_pair_a_tl
 \tl_new:N \l_@@_pair_b_tl
 %    \end{macrocode}
 %
@@ -47,10 +54,16 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \fastsample_pair_define:
   {
-    \tc_key_get:nN { a } \l_@@_pair_a_tl % LẶP: mỗi khóa nhập
+    \tc_key_get:nN { a } \l_@@_pair_a_tl
     \tc_key_get:nN { b } \l_@@_pair_b_tl
-    \tc_object_put:nV { a } \l_@@_pair_a_tl
-    \tc_object_put:nV { b } \l_@@_pair_b_tl
+    \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_pair_a_tl
+      \l_@@_pair_a_tl
+      { \tc_object_put:nV { a } \l_@@_pair_a_tl }
+      { \tc_object_fail:nn { bad-input } { a } }
+    \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_pair_b_tl
+      \l_@@_pair_b_tl
+      { \tc_object_put:nV { b } \l_@@_pair_b_tl }
+      { \tc_object_fail:nn { bad-input } { b } }
   }
 %    \end{macrocode}
 %
@@ -61,7 +74,6 @@
   {
     \tc_object_get:nN { a } \l_@@_pair_a_tl
     \tc_object_get:nN { b } \l_@@_pair_b_tl
-    % THUẬT TOÁN: từ đây
     \tc_object_put:ne { sum }
       { \tc_rat_add:VV \l_@@_pair_a_tl \l_@@_pair_b_tl }
     \tc_object_put:ne { product }
@@ -72,7 +84,6 @@
         \tc_object_put:ne { quotient }
           { \tc_rat_div:VV \l_@@_pair_a_tl \l_@@_pair_b_tl }
       }
-    % THUẬT TOÁN: tới đây
   }
 %</code>
 %    \end{macrocode}

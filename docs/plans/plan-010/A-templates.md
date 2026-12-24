@@ -115,15 +115,22 @@ dofile(dir .. "/build-common.lua")
 %
 % |b = 0| raises |no-solution|, and the object is not written.
 %
-% \begin{function}{\fastsample_pair_define:, \fastsample_pair_solve:}
+% \begin{function}{\fastsample_pair_define:}
 %   \begin{syntax}
 %     \cs{fastsample_pair_define:}
+%   \end{syntax}
+%   Called inside a transaction opened by the generated commands.
+%   Copies the keys |a| and |b| into the object.
+%   Not expandable. Constant time.
+% \end{function}
+%
+% \begin{function}{\fastsample_pair_solve:}
+%   \begin{syntax}
 %     \cs{fastsample_pair_solve:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   \cs{fastsample_pair_define:} copies the keys |a| and |b| into the
-%   object; \cs{fastsample_pair_solve:} writes |sum|, |product| and
-%   |quotient|. Not expandable. Constant time.
+%   Writes |sum|, |product| and |quotient|.
+%   Not expandable. Constant time.
 % \end{function}
 %
 % \end{documentation}
@@ -146,8 +153,14 @@ dofile(dir .. "/build-common.lua")
   {
     \tc_key_get:nN { a } \l_@@_pair_a_tl % LẶP: mỗi khóa nhập
     \tc_key_get:nN { b } \l_@@_pair_b_tl
-    \tc_object_put:nV { a } \l_@@_pair_a_tl
-    \tc_object_put:nV { b } \l_@@_pair_b_tl
+    \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_pair_a_tl
+      \l_@@_pair_a_tl
+      { \tc_object_put:nV { a } \l_@@_pair_a_tl }
+      { \tc_object_fail:nn { bad-input } { a } }
+    \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_pair_b_tl
+      \l_@@_pair_b_tl
+      { \tc_object_put:nV { b } \l_@@_pair_b_tl }
+      { \tc_object_fail:nn { bad-input } { b } }
   }
 %    \end{macrocode}
 %
@@ -204,6 +217,7 @@ Luật khi điền phần THUẬT TOÁN:
   \SampleDefinePair{ id = p1, a = 3/4, b = -2 }
   \SampleSolvePair{ id = p1 }
   \SampleShow{ id = p1 }
+  $\SamplePrint{ from = p1.sum }, \SamplePrint{ from = p1.product }, \SamplePrint{ from = p1.quotient }$
 }
 \TEST{pair-solve-with-input}{
   \SampleSolvePair{ id = p2, b = 0.5, a = 7 }
@@ -328,8 +342,10 @@ if __name__ == "__main__":
       { \tc_value_fp:nV { rat } \l_@@_pair_b_tl }
     \tc_draw_begin:e
       {
-        \fp_eval:n { min ( \l_@@_pair_xa_fp , \l_@@_pair_xb_fp ) - 1 } ,
-        \fp_eval:n { max ( \l_@@_pair_xa_fp , \l_@@_pair_xb_fp ) + 1 } ,
+        \fp_eval:n
+          { min(\l_@@_pair_xa_fp,\l_@@_pair_xb_fp) - 1 } ,
+        \fp_eval:n
+          { max(\l_@@_pair_xa_fp,\l_@@_pair_xb_fp) + 1 } ,
         -1 , 1
       }
     \tc_draw_axes:n { x }
@@ -355,7 +371,7 @@ Test vẽ `testfiles/pair-draw-01.lvt`: như A5, nạp `\usepackage[draw]{fastsa
 \ExplSyntaxOff
 ```
 
-Trong phần thân, mỗi `TEST` giải rồi vẽ: `\SampleSolvePair{...}` rồi `\SampleDrawPair{ id = p1 }`. Có thêm một `TEST` `pair-draw-not-solved` (thông báo `not-solved`). Dòng `draw ...` trong log là kết quả được so.
+Trong phần thân, mỗi `TEST` giải rồi vẽ: `\par\SampleSolvePair{...}\SampleDrawPair{ id = p1 }\par` (bọc `\par` để các hình không xếp ngang gây `Overfull \hbox`). Có thêm một `TEST` `pair-draw-not-solved` (thông báo `not-solved`). Dòng `draw ...` trong log là kết quả được so.
 
 ---
 

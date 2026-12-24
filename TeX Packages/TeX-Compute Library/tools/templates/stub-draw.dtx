@@ -37,8 +37,10 @@
       { \tc_value_fp:nV { rat } \l_@@_pair_b_tl }
     \tc_draw_begin:e
       {
-        \fp_eval:n { min ( \l_@@_pair_xa_fp , \l_@@_pair_xb_fp ) - 1 } ,
-        \fp_eval:n { max ( \l_@@_pair_xa_fp , \l_@@_pair_xb_fp ) + 1 } ,
+        \fp_eval:n
+          { min(\l_@@_pair_xa_fp,\l_@@_pair_xb_fp) - 1 } ,
+        \fp_eval:n
+          { max(\l_@@_pair_xa_fp,\l_@@_pair_xb_fp) + 1 } ,
         -1 , 1
       }
     \tc_draw_axes:n { x }
