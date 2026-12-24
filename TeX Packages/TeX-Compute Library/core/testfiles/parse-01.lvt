@@ -1,0 +1,67 @@
+% B8: input readers for all key types, active semicolon (babel French).
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\tl_set:Nn \l_tc_msg_on_error_tl { warning }
+\tl_new:N \l_test_tl
+\tl_new:N \l_test_field_tl
+\seq_new:N \l_test_seq
+\prop_new:N \l_test_prop
+\cs_new_protected:Npn \Show #1 { \iow_log:e {#1} }
+\cs_new_protected:Npn \Key #1#2#3
+  {
+    \tc_parse_key:nnnN {#1} {#2} {#3} \l_test_tl
+    \Show { #1=[ \exp_not:V \l_test_tl ] }
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST { parse-key-valid }
+  {
+    \Key { int } { } { -42 }
+    \Key { rat } { } { -6/8 }
+    \Key { real } { } { 1.5e-2 }
+    \Key { bool } { } { true }
+    \Key { choice } { gauss,cramer } { gauss }
+    \Key { id } { } { u1 }
+    \Key { ref } { } { u1.probability }
+    \Key { macro } { } { \l_test_field_tl }
+    \Key { text } { } { hello }
+    \Key { point } { } { (1, -2) }
+    \Key { list<int> } { } { 1, 2, 3 }
+  }
+\TEST { parse-key-invalid }
+  {
+    \Key { int } { } { 1.5 }
+    \Key { rat } { } { 1/0 }
+    \Key { bool } { } { maybe }
+    \Key { choice } { gauss,cramer } { euler }
+    \Key { id } { } { bad.id }
+    \Key { ref } { } { nodot }
+    \Key { macro } { } { notamacro }
+    \Key { point } { } { (1) }
+  }
+\TEST { parse-map }
+  {
+    \tc_parse_map:nnN { int } { red = 5, blue = 3 } \l_test_prop
+    \Show { r=\prop_item:Nn \l_test_prop { red } ;
+      b=\prop_item:Nn \l_test_prop { blue } }
+    \tc_parse_map:nnN { int } { a = 1, a = 2 } \l_test_prop
+  }
+\TEST { parse-active-semicolon }
+  {
+    \group_begin:
+    \char_set_catcode_active:N \;
+    \tc_parse_point:nN { (1,5; 2) } \l_test_seq
+    \Show { [ \seq_use:Nn \l_test_seq { | } ] }
+    \group_end:
+  }
+\ExplSyntaxOff
+\END
