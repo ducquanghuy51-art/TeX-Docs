@@ -1,0 +1,404 @@
+status: success
+sha: 6477e656ec8453d45db4a78f1657194256cd268e
+job: bless
+
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   e
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   i
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   i
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   p
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   p
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   n
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   a
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   t
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   t
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   l
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   *
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   }
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   }
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   }
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   }
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   }
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   }
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   :
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   :
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   e
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   i
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   i
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   l
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   =
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   =
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   p
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   p
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   n
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   a
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   t
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   t
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   l
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   }
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   }
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   {
+l.17 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   {
+l.17 }
+      
+(That makes 100 errors; please try again.)
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on matrix-01.log.
