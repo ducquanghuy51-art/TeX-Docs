@@ -1,5 +1,5 @@
 status: failure
-sha: 2cad41fe070332636a9660d3ea3664a7745c0f5c
+sha: 66ead024ae3bbaa68ed6e758583b3bd97c3d7b6d
 job: LinAlgCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -11,8 +11,6 @@ Running checks on
           --> failed
 
   contract-groups-01 (2/14)
-          --> failed
-
   contract-keys-01 (3/14)
           --> failed
 
@@ -40,7 +38,6 @@ Running checks on
 
   Check failed with difference files
   - ./build/test/contract-atomic-01.luatex.diff
-  - ./build/test/contract-groups-01.luatex.diff
   - ./build/test/contract-keys-01.luatex.diff
   - ./build/test/contract-order-01.luatex.diff
   - ./build/test/reaction-01.luatex.diff
