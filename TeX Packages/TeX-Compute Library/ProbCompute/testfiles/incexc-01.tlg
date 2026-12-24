@@ -1,8 +1,46 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: incexc-stub
+TEST 1: incexc-two-universe
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+universe=100
+union=63
+neither=37
+prob-union=63/100
+prob-neither=37/100
+at-least=63, 12
+exactly=51, 12
+exactly-zero=37
+============================================================
+============================================================
+TEST 2: incexc-two-no-universe
+============================================================
+universe=
+union=63
+neither=
+prob-union=
+prob-neither=
+at-least=63, 12
+exactly=51, 12
+exactly-zero=
+============================================================
+============================================================
+TEST 3: incexc-three-universe
+============================================================
+universe=80
+union=61
+neither=19
+prob-union=61/80
+prob-neither=19/80
+at-least=61, 19, 3
+exactly=42, 16, 3
+exactly-zero=19
+============================================================
+============================================================
+TEST 4: incexc-errors
+============================================================
+Package tccore Info: Invalid value 'A:10, B:10, A&B:15'. Expected another value of this key.
+Package tccore Info: Invalid value '50'. Expected an integer above 0.
+Package tccore Info: Invalid value '0'. Expected an integer above 0.
+Package tccore Info: Invalid value 'A:10, B:10'. Expected another value of this key.
 ============================================================

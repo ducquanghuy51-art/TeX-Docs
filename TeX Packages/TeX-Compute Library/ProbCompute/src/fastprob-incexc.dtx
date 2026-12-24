@@ -6,13 +6,13 @@
 %
 % \section{IncExc}
 %
-% Stub for |IncExc| (to be implemented in P-Prob-O-incexc).
+% Principle of inclusion--exclusion for 2 or 3 finite sets.
 %
 % \begin{function}{\fastprob_incexc_define:}
 %   \begin{syntax}
 %     \cs{fastprob_incexc_define:}
 %   \end{syntax}
-%   Called inside a transaction opened by the generated commands.
+%   Stores |sets| and optional |universe| in the transaction buffer.
 %   Not expandable.
 % \end{function}
 %
@@ -20,9 +20,8 @@
 %   \begin{syntax}
 %     \cs{fastprob_incexc_solve:}
 %   \end{syntax}
-%   Called inside a transaction opened by the generated commands.
-%   Stub (not implemented yet).
-%   Not expandable.
+%   Computes all 8 fields of |IncExc| using exact \pkg{tccore} bigint
+%   and rational arithmetic. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -34,14 +33,371 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
+\cs_generate_variant:Nn \prop_item:Nn { Ne }
+\cs_generate_variant:Nn \prop_put:Nnn { Nee }
+\cs_generate_variant:Nn \prop_if_in:NnTF { NeTF }
+\cs_generate_variant:Nn \regex_match:NnTF { NVTF }
+\cs_generate_variant:Nn \regex_match:nnTF { nVTF }
+\cs_generate_variant:Nn \regex_split:nnN { nVN }
+\cs_generate_variant:Nn \str_if_eq:nnT { VnT }
+\cs_generate_variant:Nn \seq_if_in:NnTF { NVTF }
+\cs_generate_variant:Nn \seq_put_right:Nn { NV }
+\cs_generate_variant:Nn \tc_bigint_norm:n { V }
+\cs_generate_variant:Nn \tc_object_fail:nnn { nVn }
+\prop_new:N \l_@@_ie_cn_prop
+\prop_new:N \l_@@_ie_ex_prop
+\seq_new:N \l_@@_ie_nm_seq
+\seq_new:N \l_@@_ie_item_seq
+\seq_new:N \l_@@_ie_match_seq
+\seq_new:N \l_@@_ie_parts_seq
+\tl_new:N \l_@@_ie_sets_tl
+\tl_new:N \l_@@_ie_k_tl
+\tl_new:N \l_@@_ie_z_tl
+\tl_new:N \l_@@_ie_a_tl
+\tl_new:N \l_@@_ie_un_tl
+\tl_new:N \l_@@_ie_ac_tl
+\tl_new:N \l_@@_ie_u_tl
+\tl_new:N \l_@@_ie_t_tl
+\tl_new:N \l_@@_ie_at_tl
+\tl_new:N \l_@@_ie_el_tl
+\int_new:N \l_@@_ie_n_int
+\int_new:N \l_@@_ie_bt_int
+\int_new:N \l_@@_ie_m_int
+\int_new:N \l_@@_ie_p_int
+\int_new:N \l_@@_ie_c_int
+\bool_new:N \l_@@_ie_ok_bool
+\regex_const:Nn \c_@@_ie_item_regex
+  {
+    \A \s* ( [A-Za-z] [A-Za-z0-9\-]*
+      (?: \s* & \s* [A-Za-z] [A-Za-z0-9\-]* )* )
+    \s* : \s* ( \d+ ) \s* \Z
+  }
+\cs_new:Npn \@@_ie_pow:n #1
+  {
+    \int_case:nn {#1}
+      { { 1 } { 1 } { 2 } { 2 } { 3 } { 4 } { 4 } { 8 } }
+  }
+\cs_new:Npn \@@_ie_bit:nn #1#2
+  {
+    \int_mod:nn
+      { \int_div_truncate:nn {#1} { \@@_ie_pow:n {#2} } } { 2 }
+  }
+\cs_new:Npn \@@_ie_neg_p:N #1
+  { \int_compare_p:n { \tc_bigint_sign:n {#1} < 0 } }
+\cs_new_protected:Npn \@@_ie_fail:n #1
+  {
+    \bool_set_false:N \l_@@_ie_ok_bool
+    \tc_object_fail:nnn { bad-input } {#1} { sets }
+  }
+\cs_new_protected:Npn \@@_ie_fail:V #1
+  {
+    \bool_set_false:N \l_@@_ie_ok_bool
+    \tc_object_fail:nVn { bad-input } #1 { sets }
+  }
+\cs_new_protected:Npn \@@_ie_add:Nn #1#2
+  { \tl_set:Ne #1 { \tc_bigint_add:nn {#1} {#2} } }
+\cs_generate_variant:Nn \@@_ie_add:Nn { NV }
+%    \end{macrocode}
+%
+% \subsection{Define and Solve entry points}
+%
+%    \begin{macrocode}
 \cs_new_protected:Npn \fastprob_incexc_define:
   {
-    \prg_do_nothing:
+    \tc_key_get:nN { sets } \l_@@_ie_sets_tl
+    \tl_if_blank:VTF \l_@@_ie_sets_tl
+      { \tc_object_fail:nnn { bad-input } { } { sets } }
+      { \tc_object_put:nV { sets } \l_@@_ie_sets_tl }
+    \tc_key_if_given:nT { universe }
+      {
+        \tc_key_get:nN { universe } \l_@@_ie_u_tl
+        \tc_object_put:nV { universe } \l_@@_ie_u_tl
+      }
   }
 \cs_new_protected:Npn \fastprob_incexc_solve:
   {
-    \tc_object_fail:nn { not-implemented } { ProbSolveIncExc }
+    \bool_set_true:N \l_@@_ie_ok_bool
+    \tl_set:Ne \l_@@_ie_sets_tl { \tc_object_item:n { sets } }
+    \tl_set:Ne \l_@@_ie_u_tl { \tc_object_item:n { universe } }
+    \@@_ie_read:V \l_@@_ie_sets_tl
+    \bool_if:NT \l_@@_ie_ok_bool { \@@_ie_need: }
+    \bool_if:NT \l_@@_ie_ok_bool { \@@_ie_invert: }
+    \bool_if:NT \l_@@_ie_ok_bool { \@@_ie_universe: }
+    \bool_if:NT \l_@@_ie_ok_bool { \@@_ie_fields: }
   }
+%    \end{macrocode}
+%
+% \subsection{Reading the sets}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ie_split:
+  {
+    \tl_set:Ne \l_@@_ie_k_tl
+      { \tl_to_str:e { \seq_item:Nn \l_@@_ie_match_seq { 2 } } }
+    \regex_replace_all:nnN { \s+ } { } \l_@@_ie_k_tl
+    \tl_set:Ne \l_@@_ie_z_tl
+      { \tc_bigint_norm:n { \seq_item:Nn \l_@@_ie_match_seq { 3 } } }
+  }
+\cs_new_protected:Npn \@@_ie_read:n #1
+  {
+    \prop_clear:N \l_@@_ie_cn_prop
+    \seq_clear:N \l_@@_ie_nm_seq
+    \seq_set_split:Nnn \l_@@_ie_item_seq { , } {#1}
+    \seq_remove_all:Nn \l_@@_ie_item_seq { }
+    \seq_map_inline:Nn \l_@@_ie_item_seq
+      { \@@_ie_name:n {##1} }
+    \bool_if:NT \l_@@_ie_ok_bool
+      {
+        \int_compare:nF
+          { 2 <= \seq_count:N \l_@@_ie_nm_seq <= 3 }
+          { \@@_ie_fail:V \l_@@_ie_sets_tl }
+      }
+    \bool_if:NT \l_@@_ie_ok_bool
+      {
+        \int_set:Nn \l_@@_ie_n_int
+          { \seq_count:N \l_@@_ie_nm_seq }
+        \int_set:Nn \l_@@_ie_bt_int
+          { \@@_ie_pow:n { \l_@@_ie_n_int + 1 } - 1 }
+        \seq_map_inline:Nn \l_@@_ie_item_seq
+          { \@@_ie_entry:n {##1} }
+      }
+  }
+\cs_generate_variant:Nn \@@_ie_read:n { V }
+\cs_new_protected:Npn \@@_ie_name:n #1
+  {
+    \bool_if:NT \l_@@_ie_ok_bool
+      {
+        \regex_extract_once:NnNTF \c_@@_ie_item_regex {#1}
+          \l_@@_ie_match_seq
+          {
+            \@@_ie_split:
+            \regex_match:nVF { & } \l_@@_ie_k_tl
+              {
+                \seq_if_in:NVTF \l_@@_ie_nm_seq \l_@@_ie_k_tl
+                  { \@@_ie_fail:V \l_@@_ie_k_tl }
+                  { \seq_put_right:NV \l_@@_ie_nm_seq \l_@@_ie_k_tl }
+              }
+          }
+          { \@@_ie_fail:n {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_entry:n #1
+  {
+    \bool_if:NT \l_@@_ie_ok_bool
+      {
+        \regex_extract_once:NnN \c_@@_ie_item_regex {#1}
+          \l_@@_ie_match_seq
+        \@@_ie_split:
+        \regex_split:nVN { & } \l_@@_ie_k_tl \l_@@_ie_parts_seq
+        \seq_remove_duplicates:N \l_@@_ie_parts_seq
+        \int_zero:N \l_@@_ie_m_int
+        \seq_map_inline:Nn \l_@@_ie_parts_seq
+          { \@@_ie_bit_of:n {##1} }
+        \bool_if:NT \l_@@_ie_ok_bool { \@@_ie_store: }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_bit_of:n #1
+  {
+    \bool_if:NT \l_@@_ie_ok_bool
+      {
+        \seq_if_in:NnTF \l_@@_ie_nm_seq {#1}
+          {
+            \seq_map_indexed_inline:Nn \l_@@_ie_nm_seq
+              {
+                \str_if_eq:nnT {#1} {##2}
+                  {
+                    \int_add:Nn \l_@@_ie_m_int
+                      { \@@_ie_pow:n {##1} }
+                  }
+              }
+          }
+          { \@@_ie_fail:V \l_@@_ie_k_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_store:
+  {
+    \prop_if_in:NeTF \l_@@_ie_cn_prop
+      { \int_use:N \l_@@_ie_m_int }
+      { \@@_ie_fail:V \l_@@_ie_k_tl }
+      {
+        \prop_put:Nee \l_@@_ie_cn_prop
+          { \int_use:N \l_@@_ie_m_int } { \l_@@_ie_z_tl }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Inclusion--exclusion inversion}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ie_need:
+  {
+    \int_step_inline:nn { \l_@@_ie_bt_int }
+      {
+        \bool_if:NT \l_@@_ie_ok_bool
+          {
+            \prop_if_in:NnF \l_@@_ie_cn_prop {##1}
+              { \@@_ie_fail:V \l_@@_ie_sets_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_invert:
+  {
+    \int_step_inline:nn { \l_@@_ie_n_int }
+      { \@@_ie_stage:n {##1} }
+    \tl_set:Nn \l_@@_ie_un_tl { 0 }
+    \prop_clear:N \l_@@_ie_ex_prop
+    \int_step_inline:nn { \l_@@_ie_n_int }
+      { \prop_put:Nnn \l_@@_ie_ex_prop {##1} { 0 } }
+    \int_step_inline:nn { \l_@@_ie_bt_int }
+      { \@@_ie_atom:n {##1} }
+  }
+\cs_new_protected:Npn \@@_ie_stage:n #1
+  {
+    \int_set:Nn \l_@@_ie_p_int { \@@_ie_pow:n {#1} }
+    \int_step_inline:nn { \l_@@_ie_bt_int }
+      {
+        \int_compare:nT { \@@_ie_bit:nn {##1} {#1} = 0 }
+          { \@@_ie_take:nn {##1} { \l_@@_ie_p_int } }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_take:nn #1#2
+  {
+    \tl_set:Ne \l_@@_ie_a_tl
+      {
+        \prop_item:Ne \l_@@_ie_cn_prop
+          { \int_eval:n { #1 + #2 } }
+      }
+    \prop_put:Nee \l_@@_ie_cn_prop {#1}
+      {
+        \tc_bigint_sub:nn
+          { \prop_item:Nn \l_@@_ie_cn_prop {#1} }
+          { \l_@@_ie_a_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_atom:n #1
+  {
+    \tl_set:Ne \l_@@_ie_a_tl
+      { \prop_item:Nn \l_@@_ie_cn_prop {#1} }
+    \bool_if:nTF { \@@_ie_neg_p:N \l_@@_ie_a_tl }
+      {
+        \bool_if:NT \l_@@_ie_ok_bool
+          { \@@_ie_fail:V \l_@@_ie_sets_tl }
+      }
+      {
+        \@@_ie_add:NV \l_@@_ie_un_tl \l_@@_ie_a_tl
+        \@@_ie_card:n {#1}
+        \tl_set:Ne \l_@@_ie_ac_tl
+          {
+            \prop_item:Ne \l_@@_ie_ex_prop
+              { \int_use:N \l_@@_ie_c_int }
+          }
+        \@@_ie_add:NV \l_@@_ie_ac_tl \l_@@_ie_a_tl
+        \prop_put:Nee \l_@@_ie_ex_prop
+          { \int_use:N \l_@@_ie_c_int } { \l_@@_ie_ac_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_card:n #1
+  {
+    \int_zero:N \l_@@_ie_c_int
+    \int_step_inline:nn { \l_@@_ie_n_int }
+      {
+        \int_add:Nn \l_@@_ie_c_int
+          { \@@_ie_bit:nn {#1} {##1} }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Universe and output fields}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_ie_universe:
+  {
+    \tl_if_blank:VF \l_@@_ie_u_tl
+      {
+        \regex_match:nVTF { \A \s* \d+ \s* \Z } \l_@@_ie_u_tl
+          {
+            \tl_set:Ne \l_@@_ie_u_tl
+              { \tc_bigint_norm:V \l_@@_ie_u_tl }
+            \str_if_eq:VnT \l_@@_ie_u_tl { 0 }
+              {
+                \bool_set_false:N \l_@@_ie_ok_bool
+                \tc_object_fail:nVn { bad-input }
+                  \l_@@_ie_u_tl { positive~integer }
+              }
+            \bool_if:NT \l_@@_ie_ok_bool
+              {
+                \tl_set:Ne \l_@@_ie_t_tl
+                  {
+                    \tc_bigint_sub:nn
+                      { \l_@@_ie_u_tl } { \l_@@_ie_un_tl }
+                  }
+                \bool_if:nT { \@@_ie_neg_p:N \l_@@_ie_t_tl }
+                  {
+                    \bool_set_false:N \l_@@_ie_ok_bool
+                    \tc_object_fail:nVn { bad-input }
+                      \l_@@_ie_u_tl { positive~integer }
+                  }
+              }
+          }
+          {
+            \bool_set_false:N \l_@@_ie_ok_bool
+            \tc_object_fail:nVn { bad-input }
+              \l_@@_ie_u_tl { positive~integer }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_fields:
+  {
+    \tc_object_put:nV { union } \l_@@_ie_un_tl
+    \tl_clear:N \l_@@_ie_el_tl
+    \tl_clear:N \l_@@_ie_at_tl
+    \int_step_inline:nn { \l_@@_ie_n_int }
+      { \@@_ie_build_level:n {##1} }
+    \tc_object_put:nV { exactly } \l_@@_ie_el_tl
+    \tc_object_put:nV { at-least } \l_@@_ie_at_tl
+    \tl_if_blank:VTF \l_@@_ie_u_tl
+      {
+        \tc_object_put:nn { universe } { }
+        \tc_object_put:nn { neither } { }
+        \tc_object_put:nn { exactly-zero } { }
+        \tc_object_put:nn { prob-union } { }
+        \tc_object_put:nn { prob-neither } { }
+      }
+      {
+        \tc_object_put:nV { universe } \l_@@_ie_u_tl
+        \tc_object_put:nV { neither } \l_@@_ie_t_tl
+        \tc_object_put:nV { exactly-zero } \l_@@_ie_t_tl
+        \tc_object_put:ne { prob-union }
+          {
+            \exp_args:NVV \tc_rat_norm:nn
+              \l_@@_ie_un_tl \l_@@_ie_u_tl
+          }
+        \tc_object_put:ne { prob-neither }
+          {
+            \exp_args:NVV \tc_rat_norm:nn
+              \l_@@_ie_t_tl \l_@@_ie_u_tl
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_ie_build_level:n #1
+  {
+    \tl_set:Ne \l_@@_ie_a_tl
+      { \prop_item:Nn \l_@@_ie_ex_prop {#1} }
+    \int_compare:nNnT {#1} > { 1 }
+      {
+        \tl_put_right:Nn \l_@@_ie_el_tl { ,~ }
+        \tl_put_right:Nn \l_@@_ie_at_tl { ,~ }
+      }
+    \tl_put_right:NV \l_@@_ie_el_tl \l_@@_ie_a_tl
+    \tl_set:Nn \l_@@_ie_ac_tl { 0 }
+    \int_step_inline:nnn {#1} { \l_@@_ie_n_int }
+      {
+        \@@_ie_add:Ne \l_@@_ie_ac_tl
+          { \prop_item:Nn \l_@@_ie_ex_prop {##1} }
+      }
+    \tl_put_right:NV \l_@@_ie_at_tl \l_@@_ie_ac_tl
+  }
+\cs_generate_variant:Nn \@@_ie_add:Nn { Ne }
 %</code>
 %    \end{macrocode}
 %

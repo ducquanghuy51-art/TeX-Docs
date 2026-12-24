@@ -4,10 +4,11 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a IncExc}
+% \section{Drawing an IncExc}
 %
-% \cs{ProbDrawIncExc} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{ProbDrawIncExc} draws a 2-set or 3-set Venn diagram using only
+% \cs{tc_draw_*} primitives. Roles: |venn.universe|, |venn.set|, and
+% |label|.
 %
 % \begin{function}{\fastprob_incexc_draw:}
 %   \begin{syntax}
@@ -20,16 +21,85 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a IncExc}
+% \section{Drawing an IncExc}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\fp_new:N \l_@@_incexc_xa_fp
-\fp_new:N \l_@@_incexc_xb_fp
+\cs_new_protected:Npn \@@_ie_draw_atom:nn #1#2
+  {
+    \exp_args:Nnnne \tc_draw_label:nnnn { label } {#1} { anchor=center }
+      { \prop_item:Nn \l_@@_ie_cn_prop {#2} }
+  }
+\cs_new_protected:Npn \@@_ie_draw_name:nn #1#2
+  {
+    \exp_args:Nnnne \tc_draw_label:nnnn { label } {#1} { anchor=center }
+      { \seq_item:Nn \l_@@_ie_nm_seq {#2} }
+  }
+\cs_new_protected:Npn \@@_ie_draw_two:
+  {
+    \tc_draw_circle:nnn { curve } { (-1.1,0.2) } { 1.7 }
+    \tc_draw_circle:nnn { curve } { (1.1,0.2) } { 1.7 }
+    \@@_ie_draw_name:nn { (-1.9,2.2) } { 1 }
+    \@@_ie_draw_name:nn { (1.9,2.2) } { 2 }
+    \@@_ie_draw_atom:nn { (-1.6,0.2) } { 1 }
+    \@@_ie_draw_atom:nn { (1.6,0.2) } { 2 }
+    \@@_ie_draw_atom:nn { (0,0.2) } { 3 }
+  }
+\cs_new_protected:Npn \@@_ie_draw_three:
+  {
+    \tc_draw_circle:nnn { curve } { (-0.95,0.65) } { 1.45 }
+    \tc_draw_circle:nnn { curve } { (0.95,0.65) } { 1.45 }
+    \tc_draw_circle:nnn { curve } { (0,-0.75) } { 1.45 }
+    \@@_ie_draw_name:nn { (-2.0,2.15) } { 1 }
+    \@@_ie_draw_name:nn { (2.0,2.15) } { 2 }
+    \@@_ie_draw_name:nn { (0,-2.25) } { 3 }
+    \@@_ie_draw_atom:nn { (-1.45,0.9) } { 1 }
+    \@@_ie_draw_atom:nn { (1.45,0.9) } { 2 }
+    \@@_ie_draw_atom:nn { (0,1.05) } { 3 }
+    \@@_ie_draw_atom:nn { (0,-1.35) } { 4 }
+    \@@_ie_draw_atom:nn { (-0.85,-0.25) } { 5 }
+    \@@_ie_draw_atom:nn { (0.85,-0.25) } { 6 }
+    \@@_ie_draw_atom:nn { (0,0.18) } { 7 }
+  }
+\cs_new_protected:Npn \@@_ie_draw_universe:
+  {
+    \tc_draw_polygon:nn { line }
+      { (-4.2,-2.6);(4.2,-2.6);(4.2,2.8);(-4.2,2.8) }
+    \tl_set:Ne \l_@@_ie_u_tl { \tc_object_item:n { universe } }
+    \tl_if_blank:VF \l_@@_ie_u_tl
+      {
+        \tl_set:Ne \l_@@_ie_t_tl { \tc_object_item:n { neither } }
+        \tl_if_blank:VT \l_@@_ie_t_tl
+          {
+            \tl_set:Ne \l_@@_ie_t_tl
+              {
+                \tc_bigint_sub:nn
+                  { \l_@@_ie_u_tl } { \l_@@_ie_un_tl }
+              }
+          }
+        \exp_args:Nnnne \tc_draw_label:nnnn { label } { (-3.8,2.4) }
+          { right } { U=\l_@@_ie_u_tl }
+        \exp_args:Nnnne \tc_draw_label:nnnn { label } { (3.6,-2.2) }
+          { left } { \l_@@_ie_t_tl }
+      }
+  }
 \cs_new_protected:Npn \fastprob_incexc_draw:
   {
-    \tc_object_fail:nn { not-implemented } { ProbDrawIncExc }
+    \bool_set_true:N \l_@@_ie_ok_bool
+    \tl_set:Ne \l_@@_ie_sets_tl { \tc_object_item:n { sets } }
+    \@@_ie_read:V \l_@@_ie_sets_tl
+    \bool_if:NT \l_@@_ie_ok_bool { \@@_ie_need: }
+    \bool_if:NT \l_@@_ie_ok_bool { \@@_ie_invert: }
+    \bool_if:NT \l_@@_ie_ok_bool
+      {
+        \tc_draw_begin:n { -4.4, 4.4, -2.8, 3.0 }
+        \@@_ie_draw_universe:
+        \int_compare:nNnTF { \l_@@_ie_n_int } = { 2 }
+          { \@@_ie_draw_two: }
+          { \@@_ie_draw_three: }
+        \tc_draw_end:
+      }
   }
 %</code>
 %    \end{macrocode}

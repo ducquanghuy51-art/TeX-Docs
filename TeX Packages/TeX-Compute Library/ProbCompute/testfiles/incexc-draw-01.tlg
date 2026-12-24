@@ -1,8 +1,40 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: incexc-draw-stub
+TEST 1: incexc-draw-two
 ============================================================
-Package tccore Info: The key 'sets' is required.
-Package tccore Info: There is no object 'd1'. Create it before reading it.
+draw begin window -4.4,4.4,-2.8,3
+draw polygon line ...(-4.2,-2.6);(4.2,-2.6);(4.2,2.8);(-4.2,2.8);
+draw label label (-3.8,2.4) right U=100
+draw label label (3.6,-2.2) left 37
+draw circle curve (-1.1,0.2) r=1.7
+draw circle curve (1.1,0.2) r=1.7
+draw label label (-1.9,2.2) anchor=center A
+draw label label (1.9,2.2) anchor=center B
+draw label label (-1.6,0.2) anchor=center 28
+draw label label (1.6,0.2) anchor=center 23
+draw label label (0,0.2) anchor=center 12
+draw end window 
+============================================================
+============================================================
+TEST 2: incexc-draw-three
+============================================================
+draw begin window -4.4,4.4,-2.8,3
+draw polygon line ...(-4.2,-2.6);(4.2,-2.6);(4.2,2.8);(-4.2,2.8);
+draw label label (-3.8,2.4) right U=80
+draw label label (3.6,-2.2) left 19
+draw circle curve (-0.95,0.65) r=1.45
+draw circle curve (0.95,0.65) r=1.45
+draw circle curve (0,-0.75) r=1.45
+draw label label (-2,2.15) anchor=center A
+draw label label (2,2.15) anchor=center B
+draw label label (0,-2.25) anchor=center C
+draw label label (-1.45,0.9) anchor=center 15
+draw label label (1.45,0.9) anchor=center 14
+draw label label (0,1.05) anchor=center 7
+draw label label (0,-1.35) anchor=center 13
+draw label label (-0.85,-0.25) anchor=center 5
+draw label label (0.85,-0.25) anchor=center 4
+draw label label (0,0.18) anchor=center 3
+draw end window 
 ============================================================

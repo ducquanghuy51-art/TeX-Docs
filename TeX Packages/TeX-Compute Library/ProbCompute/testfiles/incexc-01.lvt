@@ -1,5 +1,4 @@
-% T1: IncExc (stub); messages raised here: not-implemented
-% Planned fields: universe, union, neither, prob-union, prob-neither, at-least, exactly, exactly-zero
+% T1: IncExc (2 sets, 3 sets, with/without universe, errors)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -10,8 +9,59 @@
 \ProbSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{incexc-stub}{
-  \ProbSolveIncExc{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{incexc-two-universe}{
+  \ProbSolveIncExc{
+    id = s2u,
+    sets = {A:40, B:35, A&B:12},
+    universe = 100
+  }
+  \TYPE{universe=\ProbVal{s2u.universe}}
+  \TYPE{union=\ProbVal{s2u.union}}
+  \TYPE{neither=\ProbVal{s2u.neither}}
+  \TYPE{prob-union=\ProbVal{s2u.prob-union}}
+  \TYPE{prob-neither=\ProbVal{s2u.prob-neither}}
+  \TYPE{at-least=\ProbVal{s2u.at-least}}
+  \TYPE{exactly=\ProbVal{s2u.exactly}}
+  \TYPE{exactly-zero=\ProbVal{s2u.exactly-zero}}
+}
+\TEST{incexc-two-no-universe}{
+  \ProbSolveIncExc{
+    id = s2n,
+    sets = {A:40, B:35, A&B:12}
+  }
+  \TYPE{universe=\ProbVal{s2n.universe}}
+  \TYPE{union=\ProbVal{s2n.union}}
+  \TYPE{neither=\ProbVal{s2n.neither}}
+  \TYPE{prob-union=\ProbVal{s2n.prob-union}}
+  \TYPE{prob-neither=\ProbVal{s2n.prob-neither}}
+  \TYPE{at-least=\ProbVal{s2n.at-least}}
+  \TYPE{exactly=\ProbVal{s2n.exactly}}
+  \TYPE{exactly-zero=\ProbVal{s2n.exactly-zero}}
+}
+\TEST{incexc-three-universe}{
+  \ProbDefineIncExc{
+    id = s3u,
+    sets = {A:30, B:28, C:25, B&A:10, A&C:8, B&C:7, C&B&A:3},
+    universe = 80
+  }
+  \ProbSolveIncExc{ id = s3u }
+  \TYPE{universe=\ProbVal{s3u.universe}}
+  \TYPE{union=\ProbVal{s3u.union}}
+  \TYPE{neither=\ProbVal{s3u.neither}}
+  \TYPE{prob-union=\ProbVal{s3u.prob-union}}
+  \TYPE{prob-neither=\ProbVal{s3u.prob-neither}}
+  \TYPE{at-least=\ProbVal{s3u.at-least}}
+  \TYPE{exactly=\ProbVal{s3u.exactly}}
+  \TYPE{exactly-zero=\ProbVal{s3u.exactly-zero}}
+}
+\TEST{incexc-errors}{
+  \ProbSolveIncExc{ id = e1, sets = {A:10, B:10, A&B:15} }
+  \ProbSolveIncExc{
+    id = e2, sets = {A:40, B:35, A&B:12}, universe = 50
+  }
+  \ProbSolveIncExc{
+    id = e3, sets = {A:10, B:10, A&B:5}, universe = 0
+  }
+  \ProbSolveIncExc{ id = e4, sets = {A:10, B:10} }
 }
 \END
