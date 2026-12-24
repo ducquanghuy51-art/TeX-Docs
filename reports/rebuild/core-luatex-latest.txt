@@ -1,5 +1,5 @@
 status: success
-sha: a3f22e9dd9da31e45f5a05ece208c193cca5faf6
+sha: 339c4ec156fe939afa2449c0399404e9ae21a1cb
 job: core-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
