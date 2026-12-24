@@ -1,5 +1,5 @@
-status: cancelled
-sha: 1544e343090c898235d97383bc335f728038b7ca
+status: failure
+sha: 7e68ca896fe338eafc2049c46dff1f92db83aa90
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,70 +10,94 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: oracle count --self-test
   ProbCompute: bỏ qua stub oracle distribution --self-test
   ProbCompute: bỏ qua stub oracle events --self-test
-  ProbCompute: bỏ qua stub oracle incexc --self-test
+  ProbCompute: oracle incexc --self-test
   ProbCompute: bỏ qua stub oracle newton --self-test
   ProbCompute: bỏ qua stub oracle rv --self-test
-  ProbCompute: bỏ qua stub oracle table --self-test
+  ProbCompute: oracle table --self-test
   ProbCompute: bỏ qua stub oracle tree --self-test
   ProbCompute: bỏ qua stub oracle urn --self-test
   ProbCompute: oracle.py
   ProbCompute: bỏ qua stub oracle classical
   ProbCompute: bỏ qua stub oracle distribution
   ProbCompute: bỏ qua stub oracle events
-  ProbCompute: bỏ qua stub oracle incexc
   ProbCompute: bỏ qua stub oracle newton
   ProbCompute: bỏ qua stub oracle rv
-  ProbCompute: bỏ qua stub oracle table
   ProbCompute: bỏ qua stub oracle tree
   ProbCompute: bỏ qua stub oracle urn
-  ProbCompute: bỏ qua images.py (stub)
-[G6] ProbCompute: fastprob.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 502--502
-[G6] ProbCompute: fastprob.log: Overfull \hbox (54.16261pt too wide) in paragraph at lines 502--502
-[ctan] ProbCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  classical-01 (1/24)
-  classical-draw-01 (2/24)
-  contract-atomic-01 (3/24)
-  contract-groups-01 (4/24)
-          --> failed
+  ProbCompute: images.py
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in <module>
+    main()
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 878, in main
+    errors += run_rest_checks(packages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 823, in run_rest_checks
+    errors += images.check_package(root)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/images.py", line 150, in check_package
+    def_ppms, def_pngs = _render_figures(figures_tex, work, env, "def", probe=False)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/images.py", line 124, in _render_figures
+    compile_tex(work, source, env, engine="pdflatex", recorder=False)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 52, in compile_tex
+    run([*command, "job.tex"], work, env)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 43, in run
+    raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
+RuntimeError: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
+r/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-urn.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-incexc.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-events.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-tree.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-table.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-distribution.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-rv.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-api.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw.code.tex
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw-newton.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw-classical.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw-urn.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw-incexc.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw-events.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw-tree.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw-distribution.code.tex)
+(/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompu
+te/build/unpacked/fastprob-draw-rv.code.tex)))
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kerne
+l/l3backend-pdftex.def)
+No file job.aux.
 
-  contract-keys-01 (5/24)
-  contract-load-01 (6/24)
-  contract-load-02 (7/24)
-  contract-order-01 (8/24)
-          --> failed
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/
+mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopd
+f-pkg/epstopdf-base.sty
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexco
+nfig/epstopdf-sys.cfg))
 
-  count-01 (9/24)
-  distribution-01 (10/24)
-  distribution-draw-01 (11/24)
-  events-01 (12/24)
-  events-draw-01 (13/24)
-  incexc-01 (14/24)
-  incexc-draw-01 (15/24)
-  newton-01 (16/24)
-  newton-draw-01 (17/24)
-  rv-01 (18/24)
-  rv-draw-01 (19/24)
-  table-01 (20/24)
-  tree-01 (21/24)
-  tree-draw-01 (22/24)
-  urn-01 (23/24)
-  urn-draw-01 (24/24)
+! Package tccore Error: Lệnh 'ProbSolveNewton' chưa được cài đặt.
 
-  Check failed with difference files
-  - ./build/test/contract-groups-01.luatex.diff
-  - ./build/test/contract-groups-01.pdftex.diff
-  - ./build/test/contract-groups-01.xetex.diff
-  - ./build/test/contract-order-01.luatex.diff
-  - ./build/test/contract-order-01.pdftex.diff
-  - ./build/test/contract-order-01.xetex.diff
+Type <return> to continue.
+ ...                                              
+                                                  
+l.12 ...= 3, find-max-coeff = false, order = desc}
+                                                  
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on job.log.
 
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 3 lỗi
