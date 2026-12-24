@@ -1,0 +1,404 @@
+status: success
+sha: 102fe2b62686b70bacc7df7ac0805d06042084af
+job: bless
+
+Transcript written on contract-load-01.log.
+Creating and copying contract-load-02.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-load-02.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastsample.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastsample-msg.code.tex) (./fastsample-pair.code.tex) (./fastsample-api.code.tex) (./fastsample-draw.code.tex
+! Undefined control sequence.
+l.10 \tc_draw_load:
+                   
+(./fastsample-draw-pair.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file contract-load-02.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: loads-with-draw
+============================================================
+LOADED-DRAW
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on contract-load-02.log.
+Creating and copying contract-order-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-order-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastsample.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastsample-msg.code.tex) (./fastsample-pair.code.tex) (./fastsample-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file contract-order-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: order-pair
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
+Transcript written on contract-order-01.log.
+Creating and copying pair-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./pair-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastsample.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastsample-msg.code.tex) (./fastsample-pair.code.tex) (./fastsample-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file pair-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: pair-define-then-solve
+============================================================
+! Missing number, treated as zero.
+<to be read again> 
+                   /
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \__int_eval_end: 
+l.17 }
+      
+! Arithmetic overflow.
+<recently read> \__int_eval_end: 
+                                 
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   /
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   *
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \__int_eval_end: 
+l.17 }
+      
+! Arithmetic overflow.
+<recently read> \__int_eval_end: 
+                                 
+l.17 }
+      
+! Arithmetic overflow.
+\int_eval:n ...l:w {}\int_eval:n \__int_eval_end: 
+                                                  
+l.17 }
+      
+! Arithmetic overflow.
+\int_eval:n ...l:w {}\int_eval:n \__int_eval_end: 
+                                                  
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   /
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   *
+l.17 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \__int_eval_end: 
+l.17 }
+      
+! Arithmetic overflow.
+<recently read> \__int_eval_end: 
+                                 
+l.17 }
+      
+
+! Package tccore Error: No solution: b = 0.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.17 }
+      
+
+! Package tccore Error: Object 'p1' has no field 'sum'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.17 }
+      
+
+! Package tccore Error: Object 'p1' has no field 'product'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.17 }
+      
+
+! Package tccore Error: Object 'p1' has no field 'quotient'.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.17 }
+      
+============================================================
+
+============================================================
+TEST 2: pair-solve-with-input
+============================================================
+! Missing number, treated as zero.
+<to be read again> 
+                   .
+l.21 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   .
+l.21 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   .
+l.21 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   .
+l.21 }
+      
+! Arithmetic overflow.
+<to be read again> 
+                   .
+l.21 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Division by zero.
+l.21 }
+      
+============================================================
+
+============================================================
+TEST 3: pair-no-solution
+============================================================
+! Argument of \__tc_rat_add:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.26 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_add:nnnn was complete.
+<to be read again> 
+                   \par 
+l.26 }
+      
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l.26 }
+      
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l.26 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \__int_eval:w 
+l.26 }
+      
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on pair-01.log.
+Creating and copying pair-draw-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./pair-draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastsample.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastsample-msg.code.tex) (./fastsample-pair.code.tex) (./fastsample-api.code.tex) (./fastsample-draw.code.tex
+! Undefined control sequence.
+l.10 \tc_draw_load:
+                   
+(./fastsample-draw-pair.code.tex)))
+! Undefined control sequence.
+l.10 \tc_draw_trace:n
+                      { on }
+
+! LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.10 \tc_draw_trace:n { o
+                         n }
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file pair-draw-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: pair-draw-basic
+============================================================
+! Missing number, treated as zero.
+<to be read again> 
+                   /
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \__int_eval_end: 
+l.20 }
+      
+! Arithmetic overflow.
+<recently read> \__int_eval_end: 
+                                 
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   /
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   *
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \__int_eval_end: 
+l.20 }
+      
+! Arithmetic overflow.
+<recently read> \__int_eval_end: 
+                                 
+l.20 }
+      
+! Arithmetic overflow.
+\int_eval:n ...l:w {}\int_eval:n \__int_eval_end: 
+                                                  
+l.20 }
+      
+! Arithmetic overflow.
+\int_eval:n ...l:w {}\int_eval:n \__int_eval_end: 
+                                                  
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   /
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   *
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \__int_eval_end: 
+l.20 }
+      
+! Arithmetic overflow.
+<recently read> \__int_eval_end: 
+                                 
+l.20 }
+      
+
+! Package tccore Error: No solution: b = 0.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.20 }
+      
+
+! Package tccore Error: Command 'SampleDrawPair' requires package option [draw].
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.20 }
+      
+============================================================
+
+============================================================
+TEST 2: pair-draw-not-solved
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on pair-draw-01.log.
