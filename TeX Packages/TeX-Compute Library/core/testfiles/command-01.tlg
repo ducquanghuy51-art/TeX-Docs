@@ -1,0 +1,54 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: priority-k8
+============================================================
+id=a
+dec=;given=N
+form=auto
+id=b
+dec=1;given=N
+form=auto
+id=c
+dec=2;given=N
+form=auto
+id=d
+dec=3;given=N
+form=auto
+id=e
+dec=0;given=Y
+form=auto
+id=f
+dec=1;given=N
+form=auto
+============================================================
+============================================================
+TEST 2: order-independence
+============================================================
+id=g
+dec=4;given=Y
+form=auto
+id=h
+dec=4;given=Y
+form=auto
+============================================================
+============================================================
+TEST 3: errors-warning-mode
+============================================================
+Package tccore Info: Unknown key 'decimal'. Did you mean 'decimals'?
+Package tccore Info: The key 'id' is required.
+Package tccore Info: Key 'id' is given twice.
+Package tccore Info: Invalid value 'abc'. Expected an integer that is not negative.
+Package tccore Info: Invalid value 'nothing'. Expected the name of a defined preset.
+============================================================
+============================================================
+TEST 4: show-command
+============================================================
+command TestEcho
+ id (required)
+ decimals
+ form
+ locale
+ preset
+ on-error
+============================================================
