@@ -47,6 +47,7 @@
 \bool_new:N \l_@@_d_has_pt_bool
 \cs_generate_variant:Nn \seq_set_from_clist:Nn { NV }
 \cs_generate_variant:Nn \seq_set_split:Nnn { Nne }
+\cs_generate_variant:Nn \tc_draw_point:nnn { nVV }
 \cs_new_protected:Npn \@@_d_eval:nN #1#2
   {
     \prop_get:NnN \l_@@_parse_prop {#1} \l_@@_cell_tl
@@ -64,12 +65,12 @@
     \fastlinalg_common_parse_eq:n {#1}
     \bool_if:NT \l_@@_ok_bool
       {
-        \@@_d_eval:eN { \l_@@_xname_tl } \l_@@_d_a_fp
-        \@@_d_eval:eN { \l_@@_yname_tl } \l_@@_d_b_fp
+        \@@_d_eval:eN { \l_@@_d_xname_tl } \l_@@_d_a_fp
+        \@@_d_eval:eN { \l_@@_d_yname_tl } \l_@@_d_b_fp
         \@@_d_eval:nN { const } \l_@@_d_c_fp
         \fp_compare:nNnF { abs(\l_@@_d_a_fp) + abs(\l_@@_d_b_fp) } = 0
           {
-            \seq_put_right:Ne \l_@@_lines_seq
+            \seq_put_right:Ne \l_@@_d_lines_seq
               {
                 \fp_eval:n { round(\l_@@_d_a_fp, 4) } ,
                 \fp_eval:n { round(\l_@@_d_b_fp, 4) } ,
@@ -107,12 +108,12 @@
 \cs_new_protected:Npn \@@_d_find_inter:
   {
     \bool_set_false:N \l_@@_d_has_pt_bool
-    \int_compare:nNnT { \seq_count:N \l_@@_lines_seq } = 2
+    \int_compare:nNnT { \seq_count:N \l_@@_d_lines_seq } = 2
       {
         \seq_set_split:Nne \l_@@_tmp_seq { , }
-          { \seq_item:Nn \l_@@_lines_seq { 1 } }
+          { \seq_item:Nn \l_@@_d_lines_seq { 1 } }
         \seq_set_split:Nne \l_@@_parts_seq { , }
-          { \seq_item:Nn \l_@@_lines_seq { 2 } }
+          { \seq_item:Nn \l_@@_d_lines_seq { 2 } }
         \fp_set:Nn \l_@@_d_det_fp
           {
             \seq_item:Nn \l_@@_tmp_seq { 1 }
@@ -152,7 +153,7 @@
       }
     \tc_draw_grid:n { 1 }
     \tc_draw_axes:n { xy }
-    \seq_map_inline:Nn \l_@@_lines_seq
+    \seq_map_inline:Nn \l_@@_d_lines_seq
       { \tc_draw_line:nn { line } {##1} }
     \bool_if:NT \l_@@_d_has_pt_bool
       {
@@ -162,8 +163,7 @@
         \tl_set:Ne \l_@@_d_vals_tl
           { ( \fp_eval:n { round(\l_@@_d_ix_fp, 2) } ,
               \fp_eval:n { round(\l_@@_d_iy_fp, 2) } ) }
-        \exp_args:NnVV \tc_draw_point:nnn { point }
-          \l_@@_d_win_tl \l_@@_d_vals_tl
+        \tc_draw_point:nVV { point } \l_@@_d_win_tl \l_@@_d_vals_tl
       }
     \tc_draw_end:
   }
@@ -181,9 +181,9 @@
       { \fastlinalg_common_set_vars:N \l_@@_vars_tl }
     \int_compare:nNnTF { \seq_count:N \l_@@_names_seq } = 2
       {
-        \tl_set:Ne \l_@@_xname_tl { \seq_item:Nn \l_@@_names_seq { 1 } }
-        \tl_set:Ne \l_@@_yname_tl { \seq_item:Nn \l_@@_names_seq { 2 } }
-        \seq_clear:N \l_@@_lines_seq
+        \tl_set:Ne \l_@@_d_xname_tl { \seq_item:Nn \l_@@_names_seq { 1 } }
+        \tl_set:Ne \l_@@_d_yname_tl { \seq_item:Nn \l_@@_names_seq { 2 } }
+        \seq_clear:N \l_@@_d_lines_seq
         \str_if_empty:NTF \l_@@_param_str
           {
             \fp_zero:N \l_@@_d_m_fp
@@ -205,7 +205,7 @@
                   }
                   { \fastlinalg_common_fail:nn { bad-input } { values } }
               }
-            \seq_remove_duplicates:N \l_@@_lines_seq
+            \seq_remove_duplicates:N \l_@@_d_lines_seq
           }
         \bool_if:NT \l_@@_ok_bool
           {

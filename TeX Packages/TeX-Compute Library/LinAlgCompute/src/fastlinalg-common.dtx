@@ -153,9 +153,9 @@
               { \tl_set:Ne #1 { \tc_rat_sub:VV #1 \l_@@_va_tl } }
               { \tl_set:Ne #1 { \tc_rat_add:VV #1 \l_@@_va_tl } }
           }
-          { \fastlinalg_common_fail:nn { bad-input } { eq:rat } }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
       }
-      { \fastlinalg_common_fail:nn { bad-input } { eq:pa } }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
   }
 \cs_new_protected:Npn \@@_parse_part:n #1
   {
@@ -168,7 +168,7 @@
           {#1} \l_@@_tmp_seq
           { \@@_parse_part_add:Nn \l_@@_pb_tl
               { \seq_item:Nn \l_@@_tmp_seq { 4 } } }
-          { \fastlinalg_common_fail:nn { bad-input } { eq:part } }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
       }
   }
 \cs_new_protected:Npn \@@_parse_coeff:n #1
@@ -182,7 +182,7 @@
       \l_@@_tmpb_str \l_@@_inner_seq
     \str_if_eq:eVTF { \seq_use:Nn \l_@@_inner_seq { } } \l_@@_tmpb_str
       { \seq_map_function:NN \l_@@_inner_seq \@@_parse_part:n }
-      { \fastlinalg_common_fail:nn { bad-input } { eq:coeff } }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
   }
 \cs_new_protected:Npn \@@_parse_letter:
   {
@@ -195,7 +195,7 @@
       {
         \str_if_eq:VnTF \l_@@_pb_tl { { 0 } { 1 } }
           { \@@_parse_add:nN { const.p } \l_@@_pa_tl }
-          { \fastlinalg_common_fail:nn { bad-input } { eq:par } }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
       }
       {
         \seq_if_in:NVTF \l_@@_names_seq \l_@@_tmp_str
@@ -205,7 +205,7 @@
               { \exp_args:Ne \@@_parse_add:nN
                   { \l_@@_tmp_str .p } \l_@@_pb_tl }
           }
-          { \fastlinalg_common_fail:nn { bad-input } { eq:var } }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
       }
   }
 \cs_new_protected:Npn \@@_parse_term:n #1
@@ -229,7 +229,7 @@
             \str_if_empty:NF \l_@@_param_str
               { \@@_parse_add:nN { const.p } \l_@@_pb_tl }
           }
-          { \fastlinalg_common_fail:nn { bad-input } { eq:term } }
+          { \fastlinalg_common_fail:nn { bad-input } { eq } }
       }
   }
 \cs_new_protected:Npn \@@_parse_side:n #1
@@ -238,7 +238,7 @@
       { [\+\-]? (?: \( [^()]* \) | [^\+\-()] )+ } {#1} \l_@@_terms_seq
     \str_if_eq:eeTF { \seq_use:Nn \l_@@_terms_seq { } } {#1}
       { \seq_map_function:NN \l_@@_terms_seq \@@_parse_term:n }
-      { \fastlinalg_common_fail:nn { bad-input } { eq:side } }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
   }
 \cs_new_protected:Npn \fastlinalg_common_parse_eq:n #1
   {
@@ -255,7 +255,7 @@
         \int_set:Nn \l_@@_side_int { -1 }
         \exp_args:Ne \@@_parse_side:n { \seq_item:Nn \l_@@_parts_seq { 3 } }
       }
-      { \fastlinalg_common_fail:nn { bad-input } { eq:eq } }
+      { \fastlinalg_common_fail:nn { bad-input } { eq } }
   }
 \cs_new_protected:Npn \fastlinalg_common_set_vars:N #1
   {

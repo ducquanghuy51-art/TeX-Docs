@@ -231,6 +231,18 @@
       }
     \tc_object_put:nV { general-solution } \l_@@_row_tl
   }
+\cs_new_protected:Npn \@@_init_fields:
+  {
+    \tc_object_put:nn { rank } { 0 }
+    \tc_object_put:nn { rank-augmented } { 0 }
+    \tc_object_put:nV { det } \c_@@_zero_tl
+    \clist_map_inline:nn
+      {
+        solution , cramer-dets , inverse , free-vars ,
+        general-solution , det-polys , generic-status , cases
+      }
+      { \tc_object_put:nn {##1} { } }
+  }
 \cs_new_protected:Npn \@@_solve_numeric:
   {
     \prop_clear:N \l_@@_grid_prop
@@ -478,10 +490,10 @@
 \cs_new_protected:Npn \@@_load_param_row:nNNN #1#2#3#4
   {
     \fastlinalg_common_parse_eq:n {#1}
-    \exp_args:Ne \@@_read_pair:nnN
+    \exp_args:Nee \@@_read_pair:nnN
       { \seq_item:Nn \l_@@_names_seq { 1 } }
       { \seq_item:Nn \l_@@_names_seq { 1 } .p } #2
-    \exp_args:Ne \@@_read_pair:nnN
+    \exp_args:Nee \@@_read_pair:nnN
       { \seq_item:Nn \l_@@_names_seq { 2 } }
       { \seq_item:Nn \l_@@_names_seq { 2 } .p } #3
     \@@_read_pair:nnN { const } { const.p } #4
@@ -599,6 +611,7 @@
       { \fastlinalg_common_fail:nn { bad-input } { vars } }
     \bool_if:NT \l_@@_ok_bool
       {
+        \@@_init_fields:
         \str_if_empty:NTF \l_@@_param_str
           { \@@_solve_numeric: }
           { \@@_solve_param: }

@@ -229,9 +229,16 @@ def _solve_numeric(parsed, vars_list, method):
         "status": status,
         "rank": str(rank),
         "rank-augmented": str(rank_aug),
+        "det": rat_val(det) if m == n else "0",
+        "solution": "",
+        "cramer-dets": "",
+        "inverse": "",
+        "free-vars": "",
+        "general-solution": "",
+        "det-polys": "",
+        "generic-status": "",
+        "cases": "",
     }
-    if m == n:
-        out["det"] = rat_val(det)
     if status == "unique":
         sol = [rows[i][n] for i in range(n)]
         out["solution"] = list_val(rat_val(x) for x in sol)
@@ -395,6 +402,14 @@ def _solve_parametric(parsed, vars_list, param):
 
     return {
         "status": "parametric",
+        "rank": "0",
+        "rank-augmented": "0",
+        "det": "0",
+        "solution": "",
+        "cramer-dets": "",
+        "inverse": "",
+        "free-vars": "",
+        "general-solution": "",
         "det-polys": list_val([_fmt_poly(pd, param), _fmt_poly(px, param), _fmt_poly(py, param)]),
         "generic-status": gen_status,
         "cases": list_val(special),
@@ -456,14 +471,30 @@ EDGE = [
     {"eq": "0x+0y=0, 0x+0y=0", "vars": "x, y", "method": "gauss"},
 ]
 
+_EMPTY = {
+    "status": "",
+    "rank": "0",
+    "rank-augmented": "0",
+    "det": "0",
+    "solution": "",
+    "cramer-dets": "",
+    "inverse": "",
+    "free-vars": "",
+    "general-solution": "",
+    "det-polys": "",
+    "generic-status": "",
+    "cases": "",
+}
+
 EXAMPLES = [
     (
         {"eq": "2x+y=5, x-y=1", "vars": "x, y", "method": "gauss"},
-        {"status": "unique", "rank": "2", "rank-augmented": "2", "det": "-3", "solution": "2, 1"},
+        {**_EMPTY, "status": "unique", "rank": "2", "rank-augmented": "2", "det": "-3", "solution": "2, 1"},
     ),
     (
         {"eq": "2x+y=5, x-y=1", "vars": "x, y", "method": "cramer"},
         {
+            **_EMPTY,
             "status": "unique",
             "rank": "2",
             "rank-augmented": "2",
@@ -474,11 +505,12 @@ EXAMPLES = [
     ),
     (
         {"eq": "x+y=2, 2x+2y=5", "vars": "x, y", "method": "gauss"},
-        {"status": "none", "rank": "1", "rank-augmented": "2", "det": "0"},
+        {**_EMPTY, "status": "none", "rank": "1", "rank-augmented": "2", "det": "0"},
     ),
     (
         {"eq": "x+y=2, 2x+2y=4", "vars": "x, y", "method": "gauss"},
         {
+            **_EMPTY,
             "status": "infinite",
             "rank": "1",
             "rank-augmented": "1",
@@ -490,6 +522,7 @@ EXAMPLES = [
     (
         {"eq": "mx+y=2, x+my=2", "vars": "x, y", "param": "m"},
         {
+            **_EMPTY,
             "status": "parametric",
             "det-polys": "-1 + m^2, -2 + 2*m, -2 + 2*m",
             "generic-status": "unique",
