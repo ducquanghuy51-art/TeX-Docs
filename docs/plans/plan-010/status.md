@@ -32,7 +32,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R2-09 | R2-08 |  | đang làm | rebuild-r2-09 | |  |
 | R2-10 | R2-09 | M | chưa làm | | |  |
 | R2-11 | R2-07 |  | xong | rebuild-r2-11 | 2a3f03c | 6/6 job xanh (ci-report) |
-| R2-12 | R2-11 |  | đang làm | rebuild-r2-12 | |  |
+| R2-12 | R2-11 |  | xong | rebuild-r2-12 | 3ff83a3 | 6/6 job xanh (ci-report) |
 | R2-13 | R2-09 |  | chưa làm | | |  |
 | R2-14 | R2-10, R2-13 | M | chưa làm | | |  |
 | R2-15 | R2-14 |  | chưa làm | | | Một thợ một theme được |
