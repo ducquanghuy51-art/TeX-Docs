@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild-p-linalg-o-matrix` (job `LinAlgCompute-rest-latest`, sha `6477e65`).
+Cập nhật từ nhánh `rebuild-p-linalg-o-matrix` (job `LinAlgCompute-rest-latest`, sha `36896a3`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)

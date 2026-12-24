@@ -1,5 +1,5 @@
 status: failure
-sha: 6477e656ec8453d45db4a78f1657194256cd268e
+sha: 36896a303c43724d711e4a143f36f1a6fbd6d6ab
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -12,36 +12,110 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: bỏ qua stub oracle region --self-test
   LinAlgCompute: bỏ qua stub oracle system --self-test
   LinAlgCompute: oracle.py
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 878, in main
-    errors += run_rest_checks(packages)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 812, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 246, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 213, in check_object
-    found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 162, in compare_batch
-    log = compile_tex(Path(tmp), source, env, engine=engine)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 52, in compile_tex
-    run([*command, "job.tex"], work, env)
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 43, in run
-    raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
-RuntimeError: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-ocs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-command.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-system.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-matrix.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-region.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-objective.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-reaction.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file job.aux.
-! Undefined control sequence.
-<argument> \tl_item:Vn 
-                       \l__fastlinalg_mat_row_tl {1}
-l.7 \LPSolveMatrix{id = c0, entries = {0}}
-                                          
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
+  LinAlgCompute: bỏ qua stub oracle objective
+  LinAlgCompute: bỏ qua stub oracle reaction
+  LinAlgCompute: bỏ qua stub oracle region
+  LinAlgCompute: bỏ qua stub oracle system
+  LinAlgCompute: bỏ qua images.py (stub)
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (36.00165pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (2.92671pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (92.70154pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (50.17662pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (40.72664pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (50.17662pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (36.00165pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (36.00165pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (92.70154pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (97.42653pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (64.3516pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (45.45163pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (7.6517pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (59.6266pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (17.10168pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (12.3767pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (36.00165pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (21.82668pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (31.27666pt too wide) in paragraph at lines 608--608
+[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (59.6266pt too wide) in paragraph at lines 608--608
+[ctan] LinAlgCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+          --> failed
 
+  contract-groups-01 (2/14)
+  contract-keys-01 (3/14)
+  contract-load-01 (4/14)
+  contract-load-02 (5/14)
+  contract-order-01 (6/14)
+          --> failed
+
+  matrix-01 (7/14)
+          --> failed
+
+  objective-01 (8/14)
+  objective-draw-01 (9/14)
+  reaction-01 (10/14)
+  region-01 (11/14)
+  region-draw-01 (12/14)
+  system-01 (13/14)
+  system-draw-01 (14/14)
+
+  Check failed with difference files
+  - ./build/test/contract-atomic-01.luatex.diff
+  - ./build/test/contract-atomic-01.pdftex.diff
+  - ./build/test/contract-atomic-01.xetex.diff
+  - ./build/test/contract-order-01.luatex.diff
+  - ./build/test/contract-order-01.pdftex.diff
+  - ./build/test/contract-order-01.xetex.diff
+  - ./build/test/matrix-01.luatex.diff
+  - ./build/test/matrix-01.pdftex.diff
+  - ./build/test/matrix-01.xetex.diff
+
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[G1] LinAlgCompute/Matrix (pdflatex) c0.entries: mong đợi '0', nhận '{{{0}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c1.entries: mong đợi '-7/3', nhận '{{{-7}{3}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c2.entries: mong đợi '1, 0, 0, 1', nhận '{{{1}{1}}{{0}{1}}}{{{0}{1}}{{1}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c3.entries: mong đợi '1, 2, 2, 4', nhận '{{{1}{1}}{{2}{1}}}{{{2}{1}}{{4}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c4.entries: mong đợi '0, 1, 1, 0', nhận '{{{0}{1}}{{1}{1}}}{{{1}{1}}{{0}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c5.entries: mong đợi '0, 0, 1, 1, 0, 0, 0, 1, 0', nhận '{{{0}{1}}{{0}{1}}{{1}{1}}}{{{1}{1}}{{0}{1}}{{0}{1}}}{{{0}{1}}{{1}{1}}{{0}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c6.entries: mong đợi '1, 2, 3, 4, 5, 6, 7, 8, 9', nhận '{{{1}{1}}{{2}{1}}{{3}{1}}}{{{4}{1}}{{5}{1}}{{6}{1}}}{{{7}{1}}{{8}{1}}{{9}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c7.entries: mong đợi '1/2, -1/3, 0, 2/3, 0, -5/4, 0, 3/2, 1/5', nhận '{{{1}{2}}{{-1}{3}}{{0}{1}}}{{{2}{3}}{{0}{1}}{{-5}{4}}}{{{0}{1}}{{3}{2}}{{1}{5}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c8.entries: mong đợi '1000000, 0, 0, 1/1000000', nhận '{{{1000000}{1}}{{0}{1}}}{{{0}{1}}{{1}{1000000}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c9.entries: mong đợi '2, -1, 0, 0, -1, 2, -1, 0, 0, -1, 2, -1, 0, 0, -1, 2', nhận '{{{2}{1}}{{-1}{1}}{{0}{1}}{{0}{1}}}{{{-1}{1}}{{2}{1}}{{-1}{1}}{{0}{1}}}{{{0}{1}}{{-1}{1}}{{2}{1}}{{-1}{1}}}{{{0}{1}}{{0}{1}}{{-1}{1}}{{2}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c10.entries: mong đợi '-6, 2, 3/5, 5/2, 2, -3/2, -7/3, 7/2, 9/4', nhận '{{{-6}{1}}{{2}{1}}{{3}{5}}}{{{5}{2}}{{2}{1}}{{-3}{2}}}{{{-7}{3}}{{7}{2}}{{9}{4}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c11.entries: mong đợi '10, -11/4, -9/2, 7/2', nhận '{{{10}{1}}{{-11}{4}}}{{{-9}{2}}{{7}{2}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c12.entries: mong đợi '11/2', nhận '{{{11}{2}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c13.entries: mong đợi '2, 1/2, -2/3, 11, -5/3, -12/5, 12, -11, 4', nhận '{{{2}{1}}{{1}{2}}{{-2}{3}}}{{{11}{1}}{{-5}{3}}{{-12}{5}}}{{{12}{1}}{{-11}{1}}{{4}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c14.entries: mong đợi '-3/2, -2, 1, 1/6, -5/4, -1, 1/5, 5, -10', nhận '{{{-3}{2}}{{-2}{1}}{{1}{1}}}{{{1}{6}}{{-5}{4}}{{-1}{1}}}{{{1}{5}}{{5}{1}}{{-10}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c15.entries: mong đợi '-12, 2, 4/3, -7/5', nhận '{{{-12}{1}}{{2}{1}}}{{{4}{3}}{{-7}{5}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c16.entries: mong đợi '2, 7/6, 11/4, -3/2, -10, 2/3, 11, 3, 1/2', nhận '{{{2}{1}}{{7}{6}}{{11}{4}}}{{{-3}{2}}{{-10}{1}}{{2}{3}}}{{{11}{1}}{{3}{1}}{{1}{2}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c17.entries: mong đợi '6, -5/2, 7/4, 0, -1, -3, -5/3, -7/4, 6', nhận '{{{6}{1}}{{-5}{2}}{{7}{4}}}{{{0}{1}}{{-1}{1}}{{-3}{1}}}{{{-5}{3}}{{-7}{4}}{{6}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c18.entries: mong đợi '-1', nhận '{{{-1}{1}}}'
+[G1] LinAlgCompute/Matrix (pdflatex) c19.entries: mong đợi '4, 2, -4, -3/2', nhận '{{{4}{1}}{{2}{1}}}{{{-4}{1}}{{-3}{2}}}'
+[G1] LinAlgCompute/matrix: còn 180 sai khác nữa
+HỎNG: 60 lỗi
