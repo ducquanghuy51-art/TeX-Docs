@@ -1,7 +1,4 @@
-status: success
-sha: 7abd8972434f281f55d4aecbe9f40f0171385de3
+status: cancelled
+sha: 06d431d76c9176ede0bb9aab53705d36561a06f6
 job: SampleCompute-luatex-latest
 
-tầng nhanh: 0 lỗi, 1 gói
-  SampleCompute: l3build check
-ĐẠT
