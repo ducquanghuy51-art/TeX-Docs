@@ -198,6 +198,30 @@ def _sample_interval(lo, lo_open, hi, hi_open):
     return Fraction(0)
 
 
+def _order_vertices(pts):
+    if not pts:
+        return []
+    pts = sorted(set(pts), key=lambda p: (p[0], p[1]))
+    if len(pts) > 2:
+        from functools import cmp_to_key
+
+        p0 = pts[0]
+
+        def cmp_turn(p1, p2):
+            c1 = (p1[0] - p0[0]) * (p2[1] - p0[1])
+            c2 = (p1[1] - p0[1]) * (p2[0] - p0[0])
+            if c1 < c2:
+                return 1
+            if c1 > c2:
+                return -1
+            d1 = (p1[0] - p0[0]) ** 2 + (p1[1] - p0[1]) ** 2
+            d2 = (p2[0] - p0[0]) ** 2 + (p2[1] - p0[1]) ** 2
+            return (d1 > d2) - (d1 < d2)
+
+        pts = [p0] + sorted(pts[1:], key=cmp_to_key(cmp_turn))
+    return pts
+
+
 def _find_vertices(rows):
     """Tìm các đỉnh (giao hai đường biên thỏa mãn dạng đóng)."""
     closed = [(a, b, False, c) for a, b, _st, c in rows]
@@ -214,7 +238,7 @@ def _find_vertices(rows):
             y = (a1 * c2 - a2 * c1) / det
             if _satisfies(closed, x, y) and (x, y) not in pts:
                 pts.append((x, y))
-    return pts
+    return _order_vertices(pts)
 
 
 def _is_bounded(rows):
@@ -419,8 +443,19 @@ def solve(ineq, expr, vars=("x", "y"), goal="both", domain="real"):
     return out
 
 
+def setup(cid, inputs):
+    """Tạo và giải Region r0 trước khi gọi LPSolveObjective."""
+    ineq = inputs["ineq"]
+    ineq_str = ", ".join(ineq) if not isinstance(ineq, str) else ineq
+    parts = [f"id = r0", f"ineq = {{{ineq_str}}}"]
+    if inputs.get("vars") and tuple(inputs["vars"]) != ("x", "y"):
+        v = ", ".join(inputs["vars"])
+        parts.append(f"vars = {{{v}}}")
+    return [f"\\LPSolveRegion{{{', '.join(parts)}}}"]
+
+
 def keys(inputs):
-    """Chữ của các khóa nhập Objective (cần Region `r0` đã giải trước)."""
+    """Chữ của các khóa nhập Objective (dùng Region `r0` do setup() giải)."""
     parts = ["region = r0", f"expr = {{{inputs['expr']}}}"]
     if inputs.get("vars") and tuple(inputs["vars"]) != ("x", "y"):
         v = ", ".join(inputs["vars"])

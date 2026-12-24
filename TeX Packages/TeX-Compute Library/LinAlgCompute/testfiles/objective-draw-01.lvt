@@ -1,5 +1,4 @@
-% T1: Objective draw (independent error path while Region is stub)
-% Blocked on P-LinAlg-O-region for full traced draw test with solved Region.
+% T1: Objective draw with solved Region and tc_draw_trace enabled
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -13,11 +12,11 @@
 \LPSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{objective-draw-not-solved}{
+\TEST{objective-draw-bounded}{
   \par
-  \LPDefineRegion{ id = dr1, ineq = {x >= 0, y >= 0, x + y <= 4} }
-  \LPDefineObjective{ id = d1, region = dr1, expr = {3x + 2y} }
-  \LPDrawObjective{ id = d1 }
+  \LPSolveRegion{ id = dr1, ineq = {x >= 0, y >= 0, x + y <= 4} }
+  \LPSolveObjective{ id = d1, region = dr1, expr = {3x + 2y} }
+  \LPDrawObjective{ id = d1, window = {-1, 5, -1, 5} }
   \par
 }
 \END

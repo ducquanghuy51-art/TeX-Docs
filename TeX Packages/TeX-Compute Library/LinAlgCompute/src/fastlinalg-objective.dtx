@@ -596,19 +596,27 @@
         \tc_object_put:nn { ##1 -value } { }
         \tc_object_put:nn { ##1 -point } { }
         \tc_object_put:nn { ##1 -unique } { } }
-    \seq_clear:N \l_@@_obj_vseq_seq
-    \tl_clear:N \l_@@_obj_vvals_tl
-    \tl_map_inline:Nn \l_@@_obj_verts_tl
-      { \tl_set:Ne \l_@@_obj_tmp_tl { \tl_item:nn {##1} {1} }
-        \tl_set:Ne \l_@@_obj_tmpb_tl { \tl_item:nn {##1} {2} }
-        \seq_put_right:Ne \l_@@_obj_vseq_seq
-          { { \l_@@_obj_tmp_tl } { \l_@@_obj_tmpb_tl } }
-        \tl_put_right:Ne \l_@@_obj_vvals_tl
-          { { \@@_obj_eval:nn { \l_@@_obj_tmp_tl } { \l_@@_obj_tmpb_tl } } } }
+    \seq_clear:N \l_@@_obj_vseq_seq \tl_clear:N \l_@@_obj_vvals_tl
+    \tl_if_blank:VF \l_@@_obj_verts_tl
+      { \tl_set:Ne \l_@@_obj_rem_tl { \tl_to_str:V \l_@@_obj_verts_tl }
+        \regex_replace_all:nnN { \s+ } { } \l_@@_obj_rem_tl
+        \regex_extract_all:nVN { \( [^(),]+ , [^(),]+ \) }
+          \l_@@_obj_rem_tl \l_@@_obj_parts_seq
+        \seq_map_inline:Nn \l_@@_obj_parts_seq { \@@_obj_read_vert:n {##1} } }
     \tc_object_put:nV { vertex-values } \l_@@_obj_vvals_tl
   }
-\cs_new_protected:Npn \fastlinalg_objective_define:
-  { \prg_do_nothing: }
+\cs_new_protected:Npn \@@_obj_read_vert:n #1
+  { \regex_extract_once:nnNT { \A \( ([^,]+) , ([^)]+) \) \Z } {#1}
+      \l_@@_obj_parts_seq
+      { \exp_args:Ne \tc_number_read:nN {\seq_item:Nn \l_@@_obj_parts_seq {2}}
+          \l_@@_obj_tmp_tl
+        \exp_args:Ne \tc_number_read:nN {\seq_item:Nn \l_@@_obj_parts_seq {3}}
+          \l_@@_obj_tmpb_tl
+        \seq_put_right:Ne \l_@@_obj_vseq_seq
+          { {\l_@@_obj_tmp_tl}{\l_@@_obj_tmpb_tl} }
+        \tl_put_right:Ne \l_@@_obj_vvals_tl
+          { {\@@_obj_eval:nn {\l_@@_obj_tmp_tl}{\l_@@_obj_tmpb_tl}} } } }
+\cs_new_protected:Npn \fastlinalg_objective_define: { \prg_do_nothing: }
 \cs_new_protected:Npn \fastlinalg_objective_solve:
   {
     \bool_set_true:N \l_@@_obj_ok_bool

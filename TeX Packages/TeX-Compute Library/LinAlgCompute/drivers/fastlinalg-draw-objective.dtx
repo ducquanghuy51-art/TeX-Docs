@@ -85,20 +85,35 @@
     \tl_set:Ne \l_@@_odraw_verts_tl
       { \tc_store_item:nn { \l_@@_odraw_reg_tl } { vertices } }
     \tl_clear:N \l_@@_odraw_poly_tl
-    \tl_map_inline:Nn \l_@@_odraw_verts_tl
+    \tl_if_blank:VF \l_@@_odraw_verts_tl
       {
-        \tl_if_empty:NF \l_@@_odraw_poly_tl
-          { \tl_put_right:Nn \l_@@_odraw_poly_tl { ; } }
-        \tl_put_right:Ne \l_@@_odraw_poly_tl
+        \tl_set:Ne \l_@@_odraw_verts_tl { \tl_to_str:V \l_@@_odraw_verts_tl }
+        \regex_replace_all:nnN { \s+ } { } \l_@@_odraw_verts_tl
+        \regex_extract_all:nVN { \( [^(),]+ , [^(),]+ \) }
+          \l_@@_odraw_verts_tl \l_tmpa_seq
+        \seq_map_inline:Nn \l_tmpa_seq
           {
-            (
-            \@@_odraw_coord:n { \tl_item:nn {##1} { 1 } } ,
-            \@@_odraw_coord:n { \tl_item:nn {##1} { 2 } }
-            )
+            \regex_extract_once:nnNT { \A \( ([^,]+) , ([^)]+) \) \Z } {##1}
+              \l_tmpb_seq
+              {
+                \exp_args:Ne \tc_number_read:nN
+                  { \seq_item:Nn \l_tmpb_seq {2} } \l_@@_odraw_x_tl
+                \exp_args:Ne \tc_number_read:nN
+                  { \seq_item:Nn \l_tmpb_seq {3} } \l_@@_odraw_y_tl
+                \tl_if_empty:NF \l_@@_odraw_poly_tl
+                  { \tl_put_right:Nn \l_@@_odraw_poly_tl { ; } }
+                \tl_put_right:Ne \l_@@_odraw_poly_tl
+                  {
+                    (
+                    \@@_odraw_coord:n { \l_@@_odraw_x_tl } ,
+                    \@@_odraw_coord:n { \l_@@_odraw_y_tl }
+                    )
+                  }
+              }
           }
+        \int_compare:nNnT { \seq_count:N \l_tmpa_seq } > { 2 }
+          { \tc_draw_polygon:ne { region } { \l_@@_odraw_poly_tl } }
       }
-    \int_compare:nNnT { \tl_count:N \l_@@_odraw_verts_tl } > { 2 }
-      { \tc_draw_polygon:ne { region } { \l_@@_odraw_poly_tl } }
   }
 \cs_new_protected:Npn \fastlinalg_objective_draw:
   {
