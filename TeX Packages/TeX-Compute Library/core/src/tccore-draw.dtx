@@ -113,17 +113,13 @@
 %
 %    \begin{macrocode}
 \cs_new_protected:Npn \tc_draw_load:
-  {
-    \bool_if:NF \g_@@_draw_loaded_bool
-      { \RequirePackage{tikz} \bool_gset_true:N \g_@@_draw_loaded_bool }
-  }
-\tc_draw_load:
+  { \bool_if:NF \g_@@_draw_loaded_bool
+      { \bool_gset_true:N \g_@@_draw_loaded_bool
+        \ExplSyntaxOff \RequirePackage{tikz} \ExplSyntaxOn } }
 \cs_new_protected:Npn \tc_draw_trace:n #1
-  {
-    \str_if_eq:nnTF {#1} { on }
+  { \str_if_eq:nnTF {#1} { on }
       { \bool_set_true:N \l_@@_draw_trace_bool }
-      { \bool_set_false:N \l_@@_draw_trace_bool }
-  }
+      { \bool_set_false:N \l_@@_draw_trace_bool } }
 \cs_new_protected:Npn \tc_draw_scope:n #1
   {
     \group_begin:
@@ -709,6 +705,7 @@
           at (\@@_draw_fmt:N \l_@@_draw_xmax_fp,
               \@@_draw_fmt:N \l_@@_draw_ymax_fp) {\exp_not:n {#2}}; } }
   }
+\tc_draw_load:
 %</code>
 %    \end{macrocode}
 %
