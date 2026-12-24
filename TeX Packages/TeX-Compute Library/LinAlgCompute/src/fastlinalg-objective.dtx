@@ -77,7 +77,8 @@
 \cs_new:Npn \@@_obj_sgn:n #1 { \exp_args:Ne \tc_rat_sign:n {#1} }
 \cs_new:Npn \@@_obj_cmp:nn #1#2 { \exp_args:Nee \tc_rat_cmp:nn {#1}{#2} }
 \cs_new:Npn \@@_obj_flr:n #1 { \exp_args:Ne \tc_rat_floor:n {#1} }
-\cs_new:Npn \@@_obj_fmt_rat:n #1 { \exp_args:Ne \@@_obj_fmt_rat:nn {#1} }
+\cs_new:Npn \@@_obj_fmt_rat:n #1 { \exp_args:Ne \@@_obj_fmt_rat_i:n {#1} }
+\cs_new:Npn \@@_obj_fmt_rat_i:n #1 { \@@_obj_fmt_rat:nn #1 }
 \cs_new:Npn \@@_obj_fmt_rat:nn #1#2
   { \str_if_eq:nnTF {#2} {1} {#1} { #1/#2 } }
 \cs_new:Npn \@@_obj_eval:nn #1#2
