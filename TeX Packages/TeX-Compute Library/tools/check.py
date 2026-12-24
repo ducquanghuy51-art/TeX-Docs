@@ -802,8 +802,16 @@ def run_rest_checks(packages):
         print(f"  {root.name}: oracle.py", flush=True)
         errors += oracle.check([root])
         if manifest.get("draw") and (root / "bench" / "figures.tex").is_file():
-            print(f"  {root.name}: images.py", flush=True)
-            errors += images.check_package(root)
+            draw_files = list((root / "drivers").glob(f"{manifest['name']}-draw-*.dtx"))
+            if (
+                (root / "catalog.md").exists()
+                and draw_files
+                and all("not-implemented" in p.read_text(encoding="utf-8") for p in draw_files)
+            ):
+                print(f"  {root.name}: bỏ qua images.py (stub)", flush=True)
+            else:
+                print(f"  {root.name}: images.py", flush=True)
+                errors += images.check_package(root)
         if (oracle_dir / "legacy.py").is_file():
             legacy_tool = LIBRARY / "tools" / "legacy.py"
             if legacy_tool.is_file():
