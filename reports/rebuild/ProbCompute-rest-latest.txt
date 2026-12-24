@@ -1,0 +1,31 @@
+status: success
+sha: 46ec3d02a42691ad6020da63c5a5fb5e8690c6a9
+job: ProbCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  ProbCompute: l3build doc
+  ProbCompute: l3build ctan
+  ProbCompute: cài sạch
+  ProbCompute: bỏ qua stub oracle classical --self-test
+  ProbCompute: bỏ qua stub oracle count --self-test
+  ProbCompute: bỏ qua stub oracle distribution --self-test
+  ProbCompute: bỏ qua stub oracle events --self-test
+  ProbCompute: bỏ qua stub oracle incexc --self-test
+  ProbCompute: bỏ qua stub oracle newton --self-test
+  ProbCompute: bỏ qua stub oracle rv --self-test
+  ProbCompute: bỏ qua stub oracle table --self-test
+  ProbCompute: bỏ qua stub oracle tree --self-test
+  ProbCompute: bỏ qua stub oracle urn --self-test
+  ProbCompute: oracle.py
+  ProbCompute: bỏ qua stub oracle classical
+  ProbCompute: bỏ qua stub oracle count
+  ProbCompute: bỏ qua stub oracle distribution
+  ProbCompute: bỏ qua stub oracle events
+  ProbCompute: bỏ qua stub oracle incexc
+  ProbCompute: bỏ qua stub oracle newton
+  ProbCompute: bỏ qua stub oracle rv
+  ProbCompute: bỏ qua stub oracle table
+  ProbCompute: bỏ qua stub oracle tree
+  ProbCompute: bỏ qua stub oracle urn
+  ProbCompute: bỏ qua images.py (stub)
+ĐẠT
