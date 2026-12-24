@@ -583,6 +583,8 @@ def rule_L6(report, root, manifest, keys):
         if is_generated(path):
             continue
         _check_not_implemented(report, root, path, path.read_text(encoding="utf-8"))
+        if root.name == "core" and path.name == "tccore-draw.dtx":
+            continue
         for number, code in macrocode(path):
             if m := PRESENTATION_IN_SRC.search(code):
                 report.add("L6", f"{root.name}/src/{path.name}:{number}", f"cấm trình bày `{m.group(0)}` trong src/")

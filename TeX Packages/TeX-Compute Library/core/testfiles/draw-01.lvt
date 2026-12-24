@@ -1,0 +1,121 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage[draw]{tccore}
+\ExplSyntaxOn
+\msg_redirect_class:nn { warning } { info }
+\TCDefineTheme
+  {
+    name = default ,
+    tokens =
+      {
+        color.canvas = {HTML}{FFFFFF} ,
+        color.ink = {HTML}{111111} ,
+        color.primary = {HTML}{0055AA} ,
+        color.secondary = {HTML}{AA5500} ,
+        color.accent = {HTML}{008855} ,
+        color.highlight = {HTML}{CC0033} ,
+        color.muted = {HTML}{666666} ,
+        color.axis = {HTML}{222222} ,
+        color.grid = {HTML}{CCCCCC} ,
+        color.source = {theme} ,
+        line.thin = {0.4pt} ,
+        line.normal = {0.8pt} ,
+        line.thick = {1.4pt} ,
+        font.label = {\small} ,
+        font.title = {\normalsize\bfseries} ,
+        mark.size = {2pt} ,
+        mark.radius = {2pt} ,
+        layout.label-sep = {2pt} ,
+        layout.sep = {4pt} ,
+        layout.figure = {8cm}
+      } ,
+    roles =
+      {
+        line = {draw=tcPrimary} ,
+        axis = {draw=tcAxis} ,
+        axis.tick = {draw=tcAxis} ,
+        axis.label = {text=tcAxis} ,
+        grid = {draw=tcGrid} ,
+        point = {fill=tcPrimary} ,
+        label = {text=tcInk} ,
+        curve = {draw=tcPrimary} ,
+        node = {draw=tcInk} ,
+        edge = {draw=tcMuted} ,
+        bar = {fill=tcAccent} ,
+        region = {fill=tcSecondary} ,
+        legend = {text=tcInk}
+      }
+  }
+\TCSetup{ locale = en , on-error = warning }
+\hook_gput_code:nnn { tc/draw/point/before } { test }
+  { \iow_log:n { hook~point~before } }
+\hook_gput_code:nnn { tc/draw/point/after } { test }
+  { \iow_log:n { hook~point~after } }
+\cs_new_protected:Npn \TestAllPrimitives
+  {
+    \tc_draw_trace:n { on }
+    \tc_draw_begin:n { -2 , 2 , -2 , 2 }
+    \tc_draw_grid:n { 1 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_point:nnn { point } { (0,0) } { O }
+    \tc_draw_segment:nnn { line } { (-1,-1) } { (1,1) }
+    \tc_draw_line:nn { line } { 1 , -1 , 0 }
+    \tc_draw_path:nn { line } { (-3,0) ; (0,1) ; (3,0) }
+    \tc_draw_polygon:nn { region } { (0,0) ; (1,0) ; (0,1) }
+    \tc_draw_curve:nnnn { curve } { x^2 } { x } { -3 , 3 }
+    \tc_draw_circle:nnn { line } { (0,0) } { 1 }
+    \tc_draw_arc:nnnnn { line } { (0,0) } { 1 } { 0 } { 90 }
+    \tc_draw_label:nnnn { label } { (1,1) } { above } { P }
+    \tc_draw_node:nnnn { node } { A } { (-1,1) } { A }
+    \tc_draw_node:nnnn { node } { B } { (1,-1) } { B }
+    \tc_draw_edge:nnnn { edge } { A } { B } { e }
+    \tc_draw_bar:nnnn { bar } { 0 } { 0.5 } { 1 }
+    \tc_draw_legend:nn { legend } { line=f }
+    \tc_draw_end:
+  }
+\cs_new_protected:Npn \TestRenderer
+  {
+    \group_begin:
+    \tc_theme_renderer_set:nn { point }
+      { \iow_log:e { custom~renderer~#1 } }
+    \tc_draw_trace:n { on }
+    \tc_draw_begin:n { -1 , 1 , -1 , 1 }
+    \tc_draw_point:nnn { point } { (0.5, -0.5) } { Q }
+    \tc_draw_end:
+    \group_end:
+  }
+\cs_new_protected:Npn \TestBwAndVariants
+  {
+    \group_begin:
+    \tc_theme_mode:n { bw }
+    \tc_draw_trace:n { on }
+    \tc_draw_begin:e { -2 , 2 , -2 , 2 }
+    \tc_draw_point:nen { point } { ( 1 / 2 , 1 ) } { M }
+    \tc_draw_segment:nee { line } { (-3,0) } { (3,0) }
+    \tc_draw_end:
+    \group_end:
+  }
+\cs_new_protected:Npn \TestClipOut
+  {
+    \tc_draw_trace:n { on }
+    \tc_draw_begin:n { 0 , 1 , 0 , 1 }
+    \tc_draw_line:nn { line } { 0 , 1 , 5 }
+    \tc_draw_end:
+  }
+\ExplSyntaxOff
+\begin{document}
+\START
+\TEST{All draw primitives with trace and hooks}{
+  \TestAllPrimitives
+}
+\TEST{Replacement renderer}{
+  \TestRenderer
+}
+\TEST{Black and white mode and e variants}{
+  \TestBwAndVariants
+}
+\TEST{Line completely outside window}{
+  \TestClipOut
+}
+\END
+\end{document}
