@@ -1,5 +1,5 @@
 status: success
-sha: 32edeff18ea4db79d3b65d22448bde811106df0e
+sha: d0993912ba3ccc0b60e60cbfdd8934b06969f473
 job: bless
 
 Creating and copying object-01.tlg
@@ -35,69 +35,6 @@ TEST 2: solve-with-input
 ============================================================
 TEST 3: draw-mode-and-driver-missing
 ============================================================
-! Missing number, treated as zero.
-<to be read again> 
-                   \unhbox 
-l.147 }
-       
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\unhbox_0: 
-l.147 }
-       
-! Missing $ inserted.
-<inserted text> 
-                $
-l.147 }
-       
-! Missing { inserted.
-<to be read again> 
-                   }
-l.147 }
-       
-! Missing number, treated as zero.
-<to be read again> 
-                   \protect 
-l.147 }
-       
-! Missing number, treated as zero.
-<to be read again> 
-                   \__bool_\protect_0: 
-l.147 }
-       
-
-LaTeX Warning: Command \c invalid in math mode on input line 147.
-
-! Missing $ inserted.
-<inserted text> 
-                $
-l.147 }
-       
-! Missing { inserted.
-<to be read again> 
-                   }
-l.147 }
-       
-! Missing $ inserted.
-<inserted text> 
-                $
-l.147 }
-       
-! Missing } inserted.
-<inserted text> 
-                }
-l.147 }
-       
-! Missing $ inserted.
-<inserted text> 
-                $
-l.147 }
-       
-! Missing } inserted.
-<inserted text> 
-                }
-l.147 }
-       
 ============================================================
 
 ============================================================
@@ -119,6 +56,5 @@ TEST 6: debug-nested-readonly-missingfield
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on object-01.log.
