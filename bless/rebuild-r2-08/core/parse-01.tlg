@@ -1,0 +1,52 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: parse-key-valid
+============================================================
+int=[-42]
+rat=[{-3}{4}]
+real=[0.015]
+bool=[1]
+Package tccore Info: Invalid value 'gauss'. Expected another value of this key.
+choice=[]
+id=[u1]
+ref=[u1.probability]
+macro=[\l_test_field_tl ]
+text=[hello]
+point=[{{1}{1}}{{-2}{1}}]
+list<int>=[{1}{2}{3}]
+============================================================
+============================================================
+TEST 2: parse-key-invalid
+============================================================
+Package tccore Info: Invalid value '1.5'. Expected an integer.
+int=[]
+Package tccore Info: Invalid value '1/0'. Expected another value of this key.
+rat=[]
+Package tccore Info: Invalid value 'maybe'. Expected another value of this key.
+bool=[]
+Package tccore Info: Invalid value 'euler'. Expected another value of this key.
+choice=[]
+Package tccore Info: Invalid value 'bad.id'. Expected an id: not empty, no dot.
+id=[]
+Package tccore Info: Invalid value 'nodot'. Expected id.field.
+ref=[]
+Package tccore Info: Invalid value 'notamacro'. Expected a macro.
+macro=[]
+Package tccore Info: Invalid value '(1)'. Expected a point such as (1, 2).
+point=[]
+============================================================
+============================================================
+TEST 3: parse-map
+============================================================
+Package tccore Info: Invalid value '5'. Expected another value of this key.
+Package tccore Info: Invalid value '3'. Expected another value of this key.
+r=;b=
+Package tccore Info: Invalid value '1'. Expected another value of this key.
+Package tccore Info: Invalid value '2'. Expected another value of this key.
+============================================================
+============================================================
+TEST 4: parse-active-semicolon
+============================================================
+[1,5|2]
+============================================================
