@@ -1,5 +1,5 @@
 status: success
-sha: 8c503c802ca2fdb0b4a071be81059e19848e9d0b
+sha: 4a8bdec6325efbc8f403f6551b7e18991f6700a2
 job: bless
 
 Installing dependency: ../core
@@ -26,252 +26,51 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: incexc-two-universe
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l.26 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:40, B:35, A&
-                                        B:12
-l.26 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.26 }
-      
-universe=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.26 }
-      
-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.26 }
-      
-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.26 }
-      
-prob-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.26 }
-      
-prob-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.26 }
-      
-at-least=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.26 }
-      
-exactly=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.26 }
-      
-exactly-zero=
+universe=100
+union=63
+neither=37
+prob-union=63/100
+prob-neither=37/100
+at-least=63, 12
+exactly=51, 12
+exactly-zero=37
 ============================================================
 
 ============================================================
 TEST 2: incexc-two-no-universe
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l.40 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:40, B:35, A&
-                                        B:12
-l.40 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.40 }
-      
 universe=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.40 }
-      
-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.40 }
-      
+union=63
 neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.40 }
-      
 prob-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.40 }
-      
 prob-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.40 }
-      
-at-least=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.40 }
-      
-exactly=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.40 }
-      
+at-least=63, 12
+exactly=51, 12
 exactly-zero=
 ============================================================
 
 ============================================================
 TEST 3: incexc-three-universe
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l.56 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:30, B:28, C:25, B&
-                                              A:10, A&C:8, B&C:7, C&B&A:3
-l.56 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ... B:28, C:25, B&A:10, A&
-                                                  C:8, B&C:7, C&B&A:3
-l.56 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...C:25, B&A:10, A&C:8, B&
-                                                  C:7, C&B&A:3
-l.56 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...&A:10, A&C:8, B&C:7, C&
-                                                  B&A:3
-l.56 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...:10, A&C:8, B&C:7, C&B&
-                                                  A:3
-l.56 }
-      
 universe=80
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.56 }
-      
-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.56 }
-      
-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.56 }
-      
-prob-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.56 }
-      
-prob-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.56 }
-      
-at-least=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.56 }
-      
-exactly=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.56 }
-      
-exactly-zero=
+union=61
+neither=19
+prob-union=61/80
+prob-neither=19/80
+at-least=61, 19, 3
+exactly=42, 16, 3
+exactly-zero=19
 ============================================================
 
 ============================================================
 TEST 4: incexc-errors
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l.66 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:10, B:10, A&
-                                        B:15
-l.66 }
-      
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l.66 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:40, B:35, A&
-                                        B:12
-l.66 }
-      
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l.66 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:10, B:10, A&
-                                        B:5
-l.66 }
-      
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l.66 }
-      
 ============================================================
 
 
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on incexc-01.log.
 Creating and copying incexc-draw-01.tlg
@@ -300,49 +99,99 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: incexc-draw-two
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l.24 }
-      
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:40, B:35, A&
-                                        B:12
-l.24 }
-      
 ============================================================
 
 ============================================================
 TEST 2: incexc-draw-three
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
 l.34 }
       
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:30, B:28, C:25, A&
-                                              B:10, A&C:8, B&C:7, A&B&C:3
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
 l.34 }
       
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ... B:28, C:25, A&B:10, A&
-                                                  C:8, B&C:7, A&B&C:3
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
 l.34 }
       
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...C:25, A&B:10, A&C:8, B&
-                                                  C:7, A&B&C:3
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
 l.34 }
       
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...&B:10, A&C:8, B&C:7, A&
-                                                  B&C:3
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
 l.34 }
       
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...:10, A&C:8, B&C:7, A&B&
-                                                  C:3
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.34 }
+      
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.34 }
+      
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.34 }
+      
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.34 }
+      
+
+! Package pgfkeys Error: I do not know the key '/tikz/center' and I am going to ignore it. Perhaps you misspelled it.
+
+See the pgfkeys package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
 l.34 }
       
 ============================================================

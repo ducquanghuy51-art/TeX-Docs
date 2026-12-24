@@ -3,401 +3,44 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: incexc-two-universe
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:40, B:35, A&
-                                        B:12
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-universe=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-prob-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-prob-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-at-least=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-exactly=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-exactly-zero=
+universe=100
+union=63
+neither=37
+prob-union=63/100
+prob-neither=37/100
+at-least=63, 12
+exactly=51, 12
+exactly-zero=37
 ============================================================
 ============================================================
 TEST 2: incexc-two-no-universe
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:40, B:35, A&
-                                        B:12
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
 universe=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+union=63
 neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
 prob-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
 prob-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-at-least=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-exactly=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+at-least=63, 12
+exactly=51, 12
 exactly-zero=
 ============================================================
 ============================================================
 TEST 3: incexc-three-universe
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:30, B:28, C:25, B&
-                                              A:10, A&C:8, B&C:7, C&B&A:3
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ... B:28, C:25, B&A:10, A&
-                                                  C:8, B&C:7, C&B&A:3
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...C:25, B&A:10, A&C:8, B&
-                                                  C:7, C&B&A:3
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...&A:10, A&C:8, B&C:7, C&
-                                                  B&A:3
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ...:10, A&C:8, B&C:7, C&B&
-                                                  A:3
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-Package tccore Info: Invalid value ''. Expected another value of this key.
 universe=80
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-prob-union=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-prob-neither=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-at-least=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-exactly=
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-exactly-zero=
+union=61
+neither=19
+prob-union=61/80
+prob-neither=19/80
+at-least=61, 19, 3
+exactly=42, 16, 3
+exactly-zero=19
 ============================================================
 ============================================================
 TEST 4: incexc-errors
 ============================================================
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:10, B:10, A&
-                                        B:15
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:40, B:35, A&
-                                        B:12
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-! Misplaced alignment tab character &.
-\l__fastprob_ie_sets_tl ->A:10, B:10, A&
-                                        B:5
-l. ...}
-I can't figure out why you would want to use a tab mark
-here. If you just want an ampersand, the remedy is
-simple: Just type `I\&' now. But if some right brace
-up above has ended a previous alignment prematurely,
-you're probably due for more error messages, and you
-might try typing `S' now just to see what is salvageable.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-! Undefined control sequence.
-\fastprob_incexc_define: ...s_tl \tl_if_blank:NTF 
-                                                  \l__fastprob_ie_sets_tl {\...
-l. ...}
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-Package tccore Info: Invalid value ''. Expected another value of this key.
-Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: Invalid value 'A:10, B:10, A&B:15'. Expected another value of this key.
+Package tccore Info: Invalid value '50'. Expected an integer above 0.
+Package tccore Info: Invalid value '0'. Expected an integer above 0.
+Package tccore Info: Invalid value 'A:10, B:10'. Expected another value of this key.
 ============================================================
