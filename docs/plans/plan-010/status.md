@@ -45,16 +45,16 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-LinAlg-O-matrix | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-matrix | |  |
 | P-LinAlg-O-region | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-region | |  |
 | P-LinAlg-O-objective | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-objective | |  |
-| P-LinAlg-O-reaction | P-LinAlg-B |  | chưa làm | | |  |
+| P-LinAlg-O-reaction | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-reaction | |  |
 | P-LinAlg-C | P-LinAlg-O-system, P-LinAlg-O-matrix, P-LinAlg-O-region, P-LinAlg-O-objective, P-LinAlg-O-reaction |  | chưa làm | | |  |
 | P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
 | P-Prob-A | R3-02 | M | xong | rebuild-p-prob-a | 4dac83a | 49/49 lệnh cũ, 10 đối tượng (run 51608327152) |
 | P-Prob-B | P-Prob-A |  | xong | rebuild-p-prob-b | e8c0208 | 20/20 job xanh (run 51616908993); thêm 49 khóa fastprob, 24 .tlg |
-| P-Prob-O-count | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-count | P-Prob-B |  | đang làm | rebuild-p-prob-o-count | |  |
 | P-Prob-O-newton | P-Prob-B |  | chưa làm | | |  |
 | P-Prob-O-classical | P-Prob-B |  | chưa làm | | |  |
 | P-Prob-O-urn | P-Prob-B |  | chưa làm | | |  |
-| P-Prob-O-incexc | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-incexc | P-Prob-B |  | đang làm | rebuild-p-prob-o-incexc | |  |
 | P-Prob-O-events | P-Prob-B |  | chưa làm | | |  |
 | P-Prob-O-tree | P-Prob-B |  | chưa làm | | |  |
 | P-Prob-O-table | P-Prob-B |  | chưa làm | | |  |
