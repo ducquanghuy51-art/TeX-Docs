@@ -1,5 +1,5 @@
 status: failure
-sha: d311877d42c0a026cbe161fdc4aac906821bef92
+sha: 0e668e4424bc9b8ab504b77d35eab93ce69f752b
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
