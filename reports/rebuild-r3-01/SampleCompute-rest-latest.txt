@@ -1,5 +1,5 @@
 status: failure
-sha: f6fe67714358c474ba50d780b2a9686f7471a027
+sha: 9335780189246220fb156b94127377ffc84f613c
 job: SampleCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -9,6 +9,8 @@ tầng nhanh: 0 lỗi, 1 gói
   SampleCompute: oracle pair --self-test
   SampleCompute: oracle.py
   SampleCompute: images.py
+[G6] SampleCompute: fastsample-user.log: Underfull \hbox (badness 2698) in paragraph at lines 44--45
+[G6] SampleCompute: fastsample.log: Underfull \hbox (badness 2698) in paragraph at lines 44--45
 [G6] SampleCompute: fastsample.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 52--52
 [G6] SampleCompute: fastsample.log: Overfull \hbox (54.90161pt too wide) in paragraph at lines 52--52
 [ctan] SampleCompute: `l3build ctan` trả mã 1
@@ -40,4 +42,4 @@ Tests failed, zip stage skipped!
 [T7] page-01.png: ảnh trống (chỉ 0.02% khác nền)
 [T9] page-01.png: đổi theme probe chỉ khác 0.01% (< 1%)
 [T7] page-01.png: thiếu dòng trong figures.md5
-HỎNG: 6 lỗi
+HỎNG: 8 lỗi
