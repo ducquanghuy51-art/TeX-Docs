@@ -1,0 +1,56 @@
+status: success
+sha: 530a4d1d6eced95b957be0683ed60958729689d7
+job: bless
+
+Installing dependency: ../core
+Creating and copying count-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./count-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastprob.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastprob-msg.code.tex) (./fastprob-count.code.tex) (./fastprob-newton.code.tex) (./fastprob-classical.code.tex) (./fastprob-urn.code.tex) (./fastprob-incexc.code.tex) (./fastprob-events.code.tex) (./fastprob-tree.code.tex) (./fastprob-table.code.tex) (./fastprob-distribution.code.tex) (./fastprob-rv.code.tex) (./fastprob-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file count-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: count-define-then-solve
+============================================================
+============================================================
+
+============================================================
+TEST 2: count-fact-and-bigint
+============================================================
+============================================================
+
+============================================================
+TEST 3: count-perm-comb-combrep
+============================================================
+============================================================
+
+============================================================
+TEST 4: count-other-ops
+============================================================
+============================================================
+
+============================================================
+TEST 5: count-errors
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
+Transcript written on count-01.log.
