@@ -1,0 +1,43 @@
+status: failure
+sha: 74e5a0003a6ca6a906156d8b53d2a821847f7b71
+job: LinAlgCompute-pdftex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build check
+[check] LinAlgCompute: `l3build check -e pdftex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+          --> failed
+
+  contract-groups-01 (2/14)
+  contract-keys-01 (3/14)
+          --> failed
+
+  contract-load-01 (4/14)
+  contract-load-02 (5/14)
+  contract-order-01 (6/14)
+          --> failed
+
+  matrix-01 (7/14)
+  objective-01 (8/14)
+          --> failed
+
+  objective-draw-01 (9/14)
+          --> failed
+
+  reaction-01 (10/14)
+  region-01 (11/14)
+  region-draw-01 (12/14)
+  system-01 (13/14)
+  system-draw-01 (14/14)
+
+  Check failed with difference files
+  - ./build/test/contract-atomic-01.pdftex.diff
+  - ./build/test/contract-keys-01.pdftex.diff
+  - ./build/test/contract-order-01.pdftex.diff
+  - ./build/test/objective-01.pdftex.diff
+  - ./build/test/objective-draw-01.pdftex.diff
+
+
+HỎNG: 1 lỗi
