@@ -1,25 +1,7 @@
-status: failure
-sha: 9335780189246220fb156b94127377ffc84f613c
+status: success
+sha: ba9f6eba5a2675037ad1c2c35491866453e67aba
 job: SampleCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   SampleCompute: l3build check
-[check] SampleCompute: `l3build check -e xetex` trả mã 1
-Installing dependency: ../core
-Running checks on
-  contract-atomic-01 (1/8)
-  contract-groups-01 (2/8)
-  contract-keys-01 (3/8)
-  contract-load-01 (4/8)
-  contract-load-02 (5/8)
-  contract-order-01 (6/8)
-          --> failed
-
-  pair-01 (7/8)
-  pair-draw-01 (8/8)
-
-  Check failed with difference files
-  - ./build/test/contract-order-01.xetex.diff
-
-
-HỎNG: 1 lỗi
+ĐẠT
