@@ -1,0 +1,7 @@
+status: success
+sha: c27ea50747ccd3c89aa9a6d3639b5a437f407316
+job: core-pdftex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  core: l3build check
+ĐẠT
