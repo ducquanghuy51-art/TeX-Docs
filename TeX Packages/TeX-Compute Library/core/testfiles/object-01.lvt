@@ -115,8 +115,10 @@
     \prop_put:Nnn \l_test_wrong_prop { state } { solved }
     \tc_store_set:nN { other } \l_test_wrong_prop
   }
-\cs_new_protected:Npn \TestDrawToggle #1
-  { \bool_gset:Nn \g__tccore_draw_bool {#1} }
+\cs_new_protected:Npn \TestDrawOn
+  { \bool_gset_true:N \g__tccore_draw_bool }
+\cs_new_protected:Npn \TestDrawOff
+  { \bool_gset_false:N \g__tccore_draw_bool }
 \cs_new_protected:Npn \TestMissingField
   {
     \tc_object_begin:nnnn { Pair } { solve } { ObjSolvePair } { }
@@ -140,10 +142,10 @@
 \TEST{draw-mode-and-driver-missing}{
   \ObjDrawPair{id=p1}
   \ObjDefinePair{id=p3, alpha=1, beta=2}
-  \TestDrawToggle{\c_true_bool}
+  \TestDrawOn
   \ObjDrawPair{id=p3}
   \ObjDrawPair{id=p1}
-  \TestDrawToggle{\c_false_bool}
+  \TestDrawOff
 }
 \TEST{errors-and-rollback-o7}{
   \ObjSolvePair{id=nope}

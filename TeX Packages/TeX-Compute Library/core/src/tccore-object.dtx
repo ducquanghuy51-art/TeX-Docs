@@ -238,11 +238,16 @@
       { \@@_obj_begin_define: }
       { \@@_obj_load_store: }
   }
+\cs_new:Npn \@@_obj_draw_flag:
+  {
+    g \c_underscore_str \c_underscore_str tccore
+      \c_underscore_str draw \c_underscore_str bool
+  }
 \cs_new_protected:Npn \@@_obj_begin_draw:
   {
-    \cs_if_exist:cTF { g__tccore_draw_bool }
+    \cs_if_exist:cTF { \@@_obj_draw_flag: }
       {
-        \bool_if:cTF { g__tccore_draw_bool }
+        \bool_if:cTF { \@@_obj_draw_flag: }
           {
             \@@_obj_load_store:
             \bool_if:NT \l_@@_obj_ok_bool
