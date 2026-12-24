@@ -1,0 +1,80 @@
+% Object store: write, read, replace, clear, errors.
+% messages raised here: bad-input, unknown-id, unknown-field
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { error } { info }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage{tccore}
+\ExplSyntaxOn
+\tl_set:Nn \l_tc_locale_tl { en }
+\prop_new:N \l_test_prop
+\tl_new:N \l_test_tl
+\cs_new_protected:Npn \ShowItem #1#2
+  { \iow_log:e { #1 . #2 = [ \tc_store_item:nn {#1} {#2} ] } }
+\cs_new_protected:Npn \ShowExist #1
+  { \iow_log:e { #1 ~ exists: ~ \tc_store_if_exist:nTF {#1} {yes} {no} } }
+\ExplSyntaxOff
+\begin{document}
+\START
+\ExplSyntaxOn
+\TEST { write-and-read }
+  {
+    \prop_put:Nnn \l_test_prop { p } { 1/2 }
+    \prop_put:Nnn \l_test_prop { cell.1.2 } { \alpha }
+    \prop_put:Nnn \l_test_prop { q } { 3 }
+    \tc_store_set:nN { a } \l_test_prop
+    \ShowItem { a } { p }
+    \ShowItem { a } { cell.1.2 }
+    \ShowExist { a }
+    \ShowExist { b }
+  }
+\TEST { replace-drops-old-fields }
+  {
+    \prop_clear:N \l_test_prop
+    \prop_put:Nnn \l_test_prop { p } { 9 }
+    \tc_store_set:nN { a } \l_test_prop
+    \ShowItem { a } { p }
+    \ShowItem { a } { q }
+    \ShowItem { a } { cell.1.2 }
+  }
+\TEST { store-is-global }
+  {
+    \group_begin:
+      \prop_put:Nnn \l_test_prop { p } { 7 }
+      \tc_store_set:nN { g } \l_test_prop
+    \group_end:
+    \ShowItem { g } { p }
+  }
+\TEST { clear-one-then-all }
+  {
+    \tc_store_clear:n { a }
+    \ShowExist { a }
+    \ShowExist { g }
+    \tc_store_clear:n { never-created }
+    \tc_store_clear_all:
+    \ShowExist { g }
+  }
+\TEST { empty-list-leaves-no-object }
+  {
+    \prop_clear:N \l_test_prop
+    \tc_store_set:nN { e } \l_test_prop
+    \ShowExist { e }
+  }
+\TEST { errors-bad-input-unknown-id-unknown-field }
+  {
+    \prop_put:Nnn \l_test_prop { p } { 1 }
+    \tc_store_set:nN { x.y } \l_test_prop
+    \tc_store_set:nN { } \l_test_prop
+    \ShowExist { x.y }
+    \tc_store_get:nnN { none } { p } \l_test_tl
+    \tc_store_set:nN { a } \l_test_prop
+    \tc_store_get:nnN { a } { zz } \l_test_tl
+    \iow_log:e { value = [ \exp_not:V \l_test_tl ] }
+    \tc_store_get:nnN { a } { p } \l_test_tl
+    \iow_log:e { value = [ \exp_not:V \l_test_tl ] }
+  }
+\ExplSyntaxOff
+\END
