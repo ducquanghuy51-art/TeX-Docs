@@ -1,0 +1,364 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: define-and-solve-without-input
+============================================================
+def:p1/Pair
+p1:type=Pair state=defined a=3 sum=
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+item-sum=7;item-miss=[]
+p1:type=Pair state=solved a=3 sum=7
+============================================================
+============================================================
+TEST 2: solve-with-input
+============================================================
+item-sum=7;item-miss=[]
+p2:type=Pair state=solved a=2 sum=7
+============================================================
+============================================================
+TEST 3: draw-mode-and-driver-missing
+============================================================
+Package tccore Info: L^^e1^^bb^^87nh 'ObjDrawPair' c^^e1^^ba^^a7n t^^c3^^b9y ch^^e1^^bb^^8dn g^^c3^^b3i [draw].
+def:p3/Pair
+! Missing number, treated as zero.
+<to be read again> 
+                   \unhbox 
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   \__bool_\unhbox_0: 
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing $ inserted.
+<inserted text> 
+                $
+l. ...}
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+! Missing { inserted.
+<to be read again> 
+                   }
+l. ...}
+A left brace was mandatory here, so I've put one in.
+You might want to delete and/or insert some corrections
+so that I will find a matching right brace soon.
+(If you're confused by all this, try typing `I}' now.)
+Package tccore Info: L^^e1^^bb^^87nh 'ObjDrawPair' c^^e1^^ba^^a7n t^^c3^^b9y ch^^e1^^bb^^8dn g^^c3^^b3i [draw].
+Package tccore Info: L^^e1^^bb^^87nh 'ObjDrawPair' c^^e1^^ba^^a7n t^^c3^^b9y ch^^e1^^bb^^8dn g^^c3^^b3i [draw].
+! Missing number, treated as zero.
+<to be read again> 
+                   \protect 
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   \__bool_\protect_0: 
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+LaTeX Warning: Command \c invalid in math mode on input line ....
+! Missing $ inserted.
+<inserted text> 
+                $
+l. ...}
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+! Missing { inserted.
+<to be read again> 
+                   }
+l. ...}
+A left brace was mandatory here, so I've put one in.
+You might want to delete and/or insert some corrections
+so that I will find a matching right brace soon.
+(If you're confused by all this, try typing `I}' now.)
+! Missing $ inserted.
+<inserted text> 
+                $
+l. ...}
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+! Missing } inserted.
+<inserted text> 
+                }
+l. ...}
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+! Missing $ inserted.
+<inserted text> 
+                $
+l. ...}
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+! Missing } inserted.
+<inserted text> 
+                }
+l. ...}
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+============================================================
+============================================================
+TEST 4: errors-and-rollback-o7
+============================================================
+Package tccore Info: Kh^^c3^^b4ng c^^c3^^b3 ^^c4^^91^^e1^^bb^^91i t^^c6^^b0^^e1^^bb^^a3ng 'nope'. H^^c3^^a3y t^^e1^^ba^^a1o n^^c3^^b3 tr^^c6^^b0^^e1^^bb^^9bc khi ^^c4^^91^^e1^^bb^^8dc.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+Package tccore Info: ^^c4^^90^^e1^^bb^^91i t^^c6^^b0^^e1^^bb^^a3ng 'other' c^^c3^^b3 ki^^e1^^bb^^83u 'Other', c^^e1^^ba^^a7n 'Pair'.
+Package tccore Info: Thi^^e1^^ba^^bfu kh^^c3^^b3a b^^e1^^ba^^aft bu^^e1^^bb^^99c 'beta'.
+Package tccore Info: B^^c3^^a0i to^^c3^^a1n v^^c3^^b4 nghi^^e1^^bb^^87m: test-fail.
+p1:type=Pair state=solved a=3 sum=7
+============================================================
+============================================================
+TEST 5: limit-and-override
+============================================================
+Package tccore Info: 'alpha' qu^^c3^^a1 l^^e1^^bb^^9bn ^^c4^^91^^e1^^bb^^83 t^^c3^^adnh ch^^c3^^adnh x^^c3^^a1c.
+lim1:type= state= a= sum=
+item-sum=16;item-miss=[]
+lim2:type=Pair state=solved a=15 sum=16
+============================================================
+============================================================
+TEST 6: debug-nested-readonly-missingfield
+============================================================
+Package tccore Info: Field 'ghost' is not declared for object type 'Pair'.
+Package tccore Info: Object transaction opened while another is already open.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+Package tccore Info: Cannot write field 'alpha' during a read-only draw transaction.
+p1:type=Pair state=solved a=3 sum=7
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+item-sum=7;item-miss=[]
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+! Undefined control sequence.
+\__seq_item:n #1->\exp_args:NVn 
+                                \tc_store_get:nnN \l__tc_obj_id_tl {#1}\l__t...
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+Package tccore Info: Object 'p1' has no field 'missing'.
+============================================================
