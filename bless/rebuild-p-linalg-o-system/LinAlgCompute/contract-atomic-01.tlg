@@ -1,0 +1,32 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: atomic-system
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 2: atomic-matrix
+============================================================
+Package tccore Info: Command 'LPSolveMatrix' is not implemented yet.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 3: atomic-region
+============================================================
+Package tccore Info: Command 'LPSolveRegion' is not implemented yet.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 4: atomic-objective
+============================================================
+Package tccore Info: The key 'region' is required.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 5: atomic-reaction
+============================================================
+Package tccore Info: Command 'LPSolveReaction' is not implemented yet.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================

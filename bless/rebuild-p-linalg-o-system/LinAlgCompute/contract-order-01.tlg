@@ -1,0 +1,58 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-system
+============================================================
+object oa
+ type = System
+ state = defined
+ eq = x+y=3, x-y=1
+ vars = x, y
+ param = m
+object ob
+ type = System
+ state = defined
+ eq = x+y=3, x-y=1
+ vars = x, y
+ param = m
+============================================================
+============================================================
+TEST 2: order-matrix
+============================================================
+object oa
+ type = Matrix
+ state = defined
+object ob
+ type = Matrix
+ state = defined
+============================================================
+============================================================
+TEST 3: order-region
+============================================================
+object oa
+ type = Region
+ state = defined
+object ob
+ type = Region
+ state = defined
+============================================================
+============================================================
+TEST 4: order-objective
+============================================================
+object oa
+ type = Objective
+ state = defined
+object ob
+ type = Objective
+ state = defined
+============================================================
+============================================================
+TEST 5: order-reaction
+============================================================
+object oa
+ type = Reaction
+ state = defined
+object ob
+ type = Reaction
+ state = defined
+============================================================
