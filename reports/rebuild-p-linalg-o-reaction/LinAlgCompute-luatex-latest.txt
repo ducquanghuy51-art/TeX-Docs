@@ -1,5 +1,5 @@
 status: failure
-sha: 66ead024ae3bbaa68ed6e758583b3bd97c3d7b6d
+sha: cc3df30546e94e7b12db735b638c46766601f5b1
 job: LinAlgCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -23,8 +23,6 @@ Running checks on
   objective-01 (8/14)
   objective-draw-01 (9/14)
   reaction-01 (10/14)
-          --> failed
-
   region-01 (11/14)
   region-draw-01 (12/14)
           --> failed
@@ -40,7 +38,6 @@ Running checks on
   - ./build/test/contract-atomic-01.luatex.diff
   - ./build/test/contract-keys-01.luatex.diff
   - ./build/test/contract-order-01.luatex.diff
-  - ./build/test/reaction-01.luatex.diff
   - ./build/test/region-draw-01.luatex.diff
   - ./build/test/system-01.luatex.diff
   - ./build/test/system-draw-01.luatex.diff
