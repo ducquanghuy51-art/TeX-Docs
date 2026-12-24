@@ -1,5 +1,5 @@
 status: failure
-sha: f9ad65734f2dfdb5d7fe00a4ee9dcad13876e194
+sha: c266800cd73d34291ddf01a9ff996373f2564cde
 job: core-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -10,21 +10,5 @@ tầng nhanh: 0 lỗi, 1 gói
   core: oracle rat --self-test
   core: oracle value --self-test
   core: oracle.py
-[ctan] core: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Running checks on
-  bigint-01 (1/9)
-  contract-load-01 (2/9)
-  contract-load-02 (3/9)
-  msg-01 (4/9)
-  number-01 (5/9)
-  parse-01 (6/9)
-Error: failed to find any reference or expectation file for parse-01!
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
 [install] core: cảnh báo khi cài sạch: job.log: LaTeX Warning: Invalid end-point for range '_-\]' in character class.
-HỎNG: 2 lỗi
+HỎNG: 1 lỗi
