@@ -311,7 +311,7 @@
     \str_if_eq:nnTF {#1} { * }
       {
         \tl_set:Ne \l_@@_nw_coef_tl
-          { \tc_rat_mul:Vn \l_@@_nw_coef_tl \l_@@_nw_tmp_tl }
+          { \tc_rat_mul:VV \l_@@_nw_coef_tl \l_@@_nw_tmp_tl }
       }
       {
         \exp_args:NV \tc_rat_if_zero:nTF \l_@@_nw_tmp_tl
