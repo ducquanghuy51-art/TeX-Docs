@@ -1,0 +1,13 @@
+status: failure
+sha: 3b16db65690f99d332c9cbb265c38080a25c9389
+job: FuncCompute-pdftex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  FuncCompute: l3build check
+[check] FuncCompute: `l3build check -e pdftex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  calculus-01 (1/14)
+Error: failed to find any reference or expectation file for calculus-01!
+
+HỎNG: 1 lỗi
