@@ -1,5 +1,5 @@
 status: success
-sha: 2cccfc6a09cd3aab8e8e08f76921891fa43a4be8
+sha: bb125589a8f29bc19c794b7dc70fabbc17863a3c
 job: SampleCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
