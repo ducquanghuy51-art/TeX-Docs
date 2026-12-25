@@ -1,403 +1,403 @@
 status: success
-sha: f34b09cfbdf85466dd7dc081839999eaa366c8c2
+sha: 2c5112d0cf3ce0e4258dfac11fb057a02a4aa6b7
 job: bless
 
-                   \__int_eval:w 
-l.22 }
-      
-! Argument of \__tc_rat_invert:nn has an extra }.
-<inserted text> 
-                \par 
-l.22 }
-      
-Runaway argument?
-! Paragraph ended before \__tc_rat_invert:nn was complete.
-<to be read again> 
-                   \par 
-l.22 }
-      
-! Argument of \__tc_rat_mul:nnnn has an extra }.
-<inserted text> 
-                \par 
-l.22 }
-      
-Runaway argument?
-! Paragraph ended before \__tc_rat_mul:nnnn was complete.
-<to be read again> 
-                   \par 
-l.22 }
-      
-! Argument of \__tc_rat_pow_ii:nnn has an extra }.
-<inserted text> 
-                \par 
-l.22 }
-      
-Runaway argument?
-! Paragraph ended before \__tc_rat_pow_ii:nnn was complete.
-<to be read again> 
-                   \par 
-l.22 }
-      
-! Argument of \__tc_rat_add:nnnn has an extra }.
-<inserted text> 
-                \par 
-l.22 }
-      
-Runaway argument?
-! Paragraph ended before \__tc_rat_add:nnnn was complete.
-<to be read again> 
-                   \par 
-l.22 }
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
-                   \scan_stop: 
-l.22 }
+                   _
+l.38 }
       
 ! Missing ) inserted for expression.
 <to be read again> 
-                   \scan_stop: 
-l.22 }
+                   _
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   :
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   :
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   e
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   i
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   i
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   e
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   v
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   v
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   n
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.38 }
       
 ! Missing = inserted for \ifnum.
 <to be read again> 
-                   \__int_eval:w 
-l.22 }
+                   \
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
                    \
-l.22 }
+l.38 }
       
 ! Missing = inserted for \ifnum.
 <to be read again> 
                    \
-l.22 }
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
                    \
-l.22 }
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   n
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
-                   _
-l.22 }
+                   n
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   v
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   v
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   e
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   i
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   i
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   e
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.38 }
       
 ! Missing = inserted for \ifnum.
 <to be read again> 
                    _
-l.22 }
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
                    _
-l.22 }
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   :
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
-                   d
-l.22 }
+                   :
+l.38 }
       
-! Missing ) inserted for expression.
+! Missing = inserted for \ifnum.
 <to be read again> 
-                   d
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   d
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   d
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   l
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   l
-l.22 }
+                   _
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
                    _
-l.22 }
+l.38 }
       
-! Missing ) inserted for expression.
+! Missing = inserted for \ifnum.
 <to be read again> 
-                   _
-l.22 }
+                   t
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
-                   _
-l.22 }
+                   t
+l.38 }
       
-! Missing ) inserted for expression.
+! Missing = inserted for \ifnum.
 <to be read again> 
-                   _
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l.22 }
+                   a
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
                    a
-l.22 }
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   l
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   d
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   d
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l.38 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   a
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   n
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l.38 }
       
 ! Missing ) inserted for expression.
 <to be read again> 
                    a
-l.22 }
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
                    t
-l.22 }
+l.38 }
       
 ! Missing ) inserted for expression.
 <to be read again> 
                    t
-l.22 }
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
                    _
-l.22 }
+l.38 }
       
 ! Missing ) inserted for expression.
 <to be read again> 
                    _
-l.22 }
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   )
+l.38 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.38 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.38 }
       
 ! Missing number, treated as zero.
 <to be read again> 
                    :
-l.22 }
+l.38 }
       
 ! Missing ) inserted for expression.
 <to be read again> 
                    :
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   e
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   i
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   i
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   e
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   v
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   v
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   n
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   n
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   n
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   n
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   v
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   v
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   e
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   i
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   i
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   e
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   _
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   :
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   :
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   _
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.22 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   t
-l.22 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   t
-l.22 }
+l.38 }
       
 (That makes 100 errors; please try again.)
 !  ==> Fatal error occurred, no output PDF file produced!

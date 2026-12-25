@@ -3,249 +3,67 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: distribution-binomial
 ============================================================
-! Missing number, treated as zero.
-<to be read again> 
-                   <
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   <
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \c_zero_int 
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   >
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   >
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \c_zero_int 
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Argument of \__tc_rat_neg:nn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_neg:nn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__tc_rat_add:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_add:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__tc_rat_mul:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_mul:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__tc_rat_mul:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_mul:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Missing number, treated as zero.
-<to be read again> 
-                   =
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   =
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \__int_eval:w 
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   =
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   =
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \__int_eval:w 
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Argument of \__tc_rat_invert:nn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_invert:nn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__tc_rat_mul:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_mul:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__tc_rat_pow_ii:nnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_pow_ii:nnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__tc_rat_add:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_add:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Missing number, treated as zero.
-<to be read again> 
-                   \scan_stop: 
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   \scan_stop: 
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \__int_eval:w 
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
+object b1
+ type = Distribution
+ state = solved
+ kind = binomial
+ n = 4
+ p = {1}{2}
+ var = X
+ support = {0}{1}{2}{3}{4}
+ pmf = {{1}{16}}{{1}{4}}{{3}{8}}{{1}{4}}{{1}{16}}
+ cdf = {{1}{16}}{{5}{16}}{{11}{16}}{{15}{16}}{{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {2}{1}
+ variance = {1}{1}
+ median = {2}{1}
+ mode = 2
+ pmf-at = {3}{8}
+ cdf-at = {11}{16}
+ sf-at = {5}{16}
+object b2
+ type = Distribution
+ state = solved
+ kind = binomial
+ n = 2
+ p = {0}{1}
+ var = X
+ support = {0}{1}{2}
+ pmf = {{1}{1}}{{0}{1}}{{0}{1}}
+ cdf = {{1}{1}}{{1}{1}}{{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {0}{1}
+ variance = {0}{1}
+ median = {0}{1}
+ mode = 0
+ pmf-at = {1}{1}
+ cdf-at = {1}{1}
+ sf-at = {0}{1}
+object b3
+ type = Distribution
+ state = solved
+ kind = binomial
+ n = 2
+ p = {1}{1}
+ var = X
+ support = {0}{1}{2}
+ pmf = {{0}{1}}{{0}{1}}{{1}{1}}
+ cdf = {{0}{1}}{{0}{1}}{{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {2}{1}
+ variance = {0}{1}
+ median = {2}{1}
+ mode = 2
+ pmf-at = {0}{1}
+ cdf-at = {1}{1}
+ sf-at = {0}{1}
+============================================================
+============================================================
+TEST 2: distribution-hypergeom
+============================================================
 ! Missing number, treated as zero.
 <to be read again> 
                    \
@@ -267,19 +85,19 @@ A number should have been here; I inserted `0'.
 look up `weird error' in the index to The TeXbook.)
 ! Missing number, treated as zero.
 <to be read again> 
-                   _
+                   l
 l. ...}
 A number should have been here; I inserted `0'.
 (If you can't figure out why I needed to see a number,
 look up `weird error' in the index to The TeXbook.)
 ! Missing = inserted for \ifnum.
 <to be read again> 
-                   _
+                   l
 l. ...}
 I was expecting to see `<', `=', or `>'. Didn't.
 ! Missing number, treated as zero.
 <to be read again> 
-                   _
+                   l
 l. ...}
 A number should have been here; I inserted `0'.
 (If you can't figure out why I needed to see a number,
@@ -645,5 +463,206 @@ I was expecting to see `<', `=', or `>'. Didn't.
 ! Missing number, treated as zero.
 <to be read again> 
                    t
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   a
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   l
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   a
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   n
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   a
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   t
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   t
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   )
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   :
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   :
 l. ...}
 (That makes 100 errors; please try again.) 
