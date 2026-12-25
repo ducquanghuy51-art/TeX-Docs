@@ -47,6 +47,7 @@ Package tccore Info: The key 'ineq' is required.
 ============================================================
 TEST 10: keys-bad-region
 ============================================================
+Package tccore Info: Invalid value 'ineq'. Expected another value of this key.
 ============================================================
 ============================================================
 TEST 11: keys-unknown-objective
@@ -86,4 +87,5 @@ Package tccore Info: The key 'reaction' is required.
 ============================================================
 TEST 18: keys-bad-reaction
 ============================================================
+Package tccore Info: Invalid value 'reaction'. Expected another value of this key.
 ============================================================

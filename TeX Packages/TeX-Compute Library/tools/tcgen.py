@@ -499,19 +499,21 @@ def render_draw_dtx(manifest, root=None):
     return _clean_text("\n".join(lines))
 
 
-def _load_oracle_example_keys(root, module_name):
+def _load_oracle_example_keys(root, module_name, cid="f1"):
     path = root / "oracle" / f"{module_name}.py"
     if not path.is_file():
-        return None
+        return None, []
     try:
         spec = importlib.util.spec_from_file_location(f"oracle_{module_name}", path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         if getattr(mod, "EXAMPLES", None) and callable(getattr(mod, "keys", None)):
-            return mod.keys(mod.EXAMPLES[0][0])
+            inp = mod.EXAMPLES[0][0]
+            setup_lines = list(mod.setup(cid, inp)) if callable(getattr(mod, "setup", None)) else []
+            return mod.keys(inp), setup_lines
     except Exception:
-        return None
-    return None
+        return None, []
+    return None, []
 
 
 def render_figures_tex(root, manifest, keys):
@@ -537,12 +539,13 @@ def render_figures_tex(root, manifest, keys):
         if not spec.get("draw"):
             continue
         idx += 1
-        key_str = _load_oracle_example_keys(root, spec["module"])
+        key_str, setup_lines = _load_oracle_example_keys(root, spec["module"], f"f{idx}")
         if key_str is None:
             all_in, _req, _rb, _opt = _split_inputs(spec.get("input", []))
             key_str = ", ".join(f"{k} = {_key_example(keys, k)}" for k in all_in)
         if idx > 1:
             lines.append(r"\newpage")
+        lines.extend(setup_lines)
         lines.append(rf"\{prefix}Solve{obj}{{id = f{idx}, {key_str}}}")
         lines.append(rf"\{prefix}Draw{obj}{{id = f{idx}}}")
     lines.append(r"\end{document}")

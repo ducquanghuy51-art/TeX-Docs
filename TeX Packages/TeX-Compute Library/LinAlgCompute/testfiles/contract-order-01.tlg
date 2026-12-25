@@ -6,9 +6,15 @@ TEST 1: order-system
 object oa
  type = System
  state = defined
+ eq = x+y=3, x-y=1
+ vars = x, y
+ param = m
 object ob
  type = System
  state = defined
+ eq = x+y=3, x-y=1
+ vars = x, y
+ param = m
 ============================================================
 ============================================================
 TEST 2: order-matrix
@@ -16,9 +22,15 @@ TEST 2: order-matrix
 object oa
  type = Matrix
  state = defined
+ op = add
+ left = m1
+ right = m2
 object ob
  type = Matrix
  state = defined
+ op = add
+ left = m1
+ right = m2
 ============================================================
 ============================================================
 TEST 3: order-region
@@ -26,9 +38,15 @@ TEST 3: order-region
 object oa
  type = Region
  state = defined
+ ineq = x>=0, y>=0, x+y<=4
+ vars = x, y
+ points = (1,1), (5,5)
 object ob
  type = Region
  state = defined
+ ineq = x>=0, y>=0, x+y<=4
+ vars = x, y
+ points = (1,1), (5,5)
 ============================================================
 ============================================================
 TEST 4: order-objective
@@ -36,9 +54,19 @@ TEST 4: order-objective
 object oa
  type = Objective
  state = defined
+ expr = 2x+3y
+ region = r1
+ vars = x, y
+ goal = both
+ domain = real
 object ob
  type = Objective
  state = defined
+ expr = 2x+3y
+ region = r1
+ vars = x, y
+ goal = both
+ domain = real
 ============================================================
 ============================================================
 TEST 5: order-reaction
@@ -46,7 +74,9 @@ TEST 5: order-reaction
 object oa
  type = Reaction
  state = defined
+ reaction = H2 + O2 -> H2O
 object ob
  type = Reaction
  state = defined
+ reaction = H2 + O2 -> H2O
 ============================================================

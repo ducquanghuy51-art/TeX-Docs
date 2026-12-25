@@ -193,8 +193,8 @@
             \tc_key_if_given:nTF { values }
               { \tc_key_get:nN { values } \l_@@_d_vals_tl }
               { \tl_set:Nn \l_@@_d_vals_tl { 0 } }
-            \seq_set_from_clist:NV \l_@@_vals_seq \l_@@_d_vals_tl
-            \seq_map_inline:Nn \l_@@_vals_seq
+            \seq_set_from_clist:NV \l_@@_d_vals_seq \l_@@_d_vals_tl
+            \seq_map_inline:Nn \l_@@_d_vals_seq
               {
                 \tc_value_read:nnNTF { rat } {##1} \l_@@_va_tl
                   {
