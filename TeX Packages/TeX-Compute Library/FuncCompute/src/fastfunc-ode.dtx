@@ -52,6 +52,7 @@
 \regex_const:Nn \c_@@_od_pt_regex
   { \( \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* ,
     \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* \) }
+\cs_generate_variant:Nn \tc_expr_fp:nnN { VeN }
 \cs_new_protected:Npn \fastfunc_ode_define:
   {
     \tc_key_get:nN { eq } \l_@@_od_eq_tl
@@ -117,20 +118,20 @@
       }
     \int_step_inline:nn { \l_@@_od_stp_int }
       {
-        \tc_expr_fp:nnN { \l_@@_od_rhs_tl }
+        \tc_expr_fp:VeN \l_@@_od_rhs_tl
           { x = \fp_use:N \l_@@_od_x_fp ,
             y = \fp_use:N \l_@@_od_y_fp } \l_@@_od_ka_tl
-        \tc_expr_fp:nnN { \l_@@_od_rhs_tl }
+        \tc_expr_fp:VeN \l_@@_od_rhs_tl
           { x = \fp_eval:n { \l_@@_od_x_fp + \l_@@_od_h_fp / 2 } ,
             y = \fp_eval:n { \l_@@_od_y_fp
                 + \l_@@_od_h_fp * \l_@@_od_ka_tl / 2 } }
           \l_@@_od_kb_tl
-        \tc_expr_fp:nnN { \l_@@_od_rhs_tl }
+        \tc_expr_fp:VeN \l_@@_od_rhs_tl
           { x = \fp_eval:n { \l_@@_od_x_fp + \l_@@_od_h_fp / 2 } ,
             y = \fp_eval:n { \l_@@_od_y_fp
                 + \l_@@_od_h_fp * \l_@@_od_kb_tl / 2 } }
           \l_@@_od_kc_tl
-        \tc_expr_fp:nnN { \l_@@_od_rhs_tl }
+        \tc_expr_fp:VeN \l_@@_od_rhs_tl
           { x = \fp_eval:n { \l_@@_od_x_fp + \l_@@_od_h_fp } ,
             y = \fp_eval:n { \l_@@_od_y_fp
                 + \l_@@_od_h_fp * \l_@@_od_kc_tl } }

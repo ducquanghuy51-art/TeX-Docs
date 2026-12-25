@@ -44,6 +44,7 @@
 \int_new:N \l_@@_sm_b_int
 \int_new:N \l_@@_sm_f_int
 \bool_new:N \l_@@_sm_has_t_bool
+\cs_generate_variant:Nn \tc_expr_rat:nnN { VeN }
 \cs_new_protected:Npn \fastseq_sum_define:
   {
     \tc_key_get:nN { expr } \l_@@_sm_expr_tl
@@ -92,7 +93,7 @@
         \seq_clear:N \l_@@_sm_ps_seq
         \int_step_inline:nnn { \l_@@_sm_a_int } { \l_@@_sm_b_int }
           {
-            \tc_expr_rat:nnN { \l_@@_sm_expr_tl } { n = ##1 }
+            \tc_expr_rat:VeN \l_@@_sm_expr_tl { n = ##1 }
               \l_@@_sm_val_tl
             \tl_set:Ne \l_@@_sm_tot_tl
               { \tc_rat_add:VV \l_@@_sm_tot_tl \l_@@_sm_val_tl }

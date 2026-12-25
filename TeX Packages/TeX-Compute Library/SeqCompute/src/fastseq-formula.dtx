@@ -40,6 +40,7 @@
 \seq_new:N \l_@@_fm_ts_seq
 \seq_new:N \l_@@_fm_df_seq
 \int_new:N \l_@@_fm_n_int
+\cs_generate_variant:Nn \tc_expr_rat:nnN { VeN }
 \cs_new_protected:Npn \fastseq_formula_define:
   {
     \tc_key_if_given:nT { expr }
@@ -67,7 +68,7 @@
         \seq_clear:N \l_@@_fm_df_seq
         \int_step_inline:nn { \l_@@_fm_n_int }
           {
-            \tc_expr_rat:nnN { \l_@@_fm_expr_tl } { n = ##1 }
+            \tc_expr_rat:VeN \l_@@_fm_expr_tl { n = ##1 }
               \l_@@_fm_val_tl
             \seq_put_right:NV \l_@@_fm_ts_seq \l_@@_fm_val_tl
             \int_compare:nNnT {##1} > { 1 }

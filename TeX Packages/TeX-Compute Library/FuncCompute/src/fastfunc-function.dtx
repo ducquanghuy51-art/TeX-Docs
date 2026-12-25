@@ -42,6 +42,7 @@
 \tl_new:N \l_@@_fn_sym_tl
 \bool_new:N \l_@@_fn_even_bool
 \bool_new:N \l_@@_fn_odd_bool
+\cs_generate_variant:Nn \tc_expr_fp:nnN { VeN }
 \cs_new_protected:Npn \fastfunc_function_define:
   {
     \tc_key_get:nN { expr } \l_@@_fn_expr_tl
@@ -57,14 +58,14 @@
     \tl_set:Ne \l_@@_fn_expr_tl { \tc_object_item:n { expr } }
     \tl_set:Ne \l_@@_fn_pm_tl { \tc_object_item:n { param } }
     \tl_if_blank:VT \l_@@_fn_pm_tl { \tl_set:Nn \l_@@_fn_pm_tl { 0 } }
-    \tc_expr_fp:nnN { \l_@@_fn_expr_tl } { x = \l_@@_fn_pm_tl }
+    \tc_expr_fp:VeN \l_@@_fn_expr_tl { x = \l_@@_fn_pm_tl }
       \l_@@_fn_val_tl
     \bool_set_true:N \l_@@_fn_even_bool
     \bool_set_true:N \l_@@_fn_odd_bool
     \clist_map_inline:nn { 0.5, 1, 2 }
       {
-        \tc_expr_fp:nnN { \l_@@_fn_expr_tl } { x = ##1 } \l_@@_fn_vp_tl
-        \tc_expr_fp:nnN { \l_@@_fn_expr_tl } { x = -##1 } \l_@@_fn_vm_tl
+        \tc_expr_fp:VeN \l_@@_fn_expr_tl { x = ##1 } \l_@@_fn_vp_tl
+        \tc_expr_fp:VeN \l_@@_fn_expr_tl { x = -##1 } \l_@@_fn_vm_tl
         \fp_compare:nNnT
           { abs ( \l_@@_fn_vp_tl - \l_@@_fn_vm_tl ) } > { 1e-6 }
           { \bool_set_false:N \l_@@_fn_even_bool }

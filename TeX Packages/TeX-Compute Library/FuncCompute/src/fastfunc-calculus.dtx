@@ -47,6 +47,7 @@
 \fp_new:N \l_@@_cl_b_fp
 \fp_new:N \l_@@_cl_s_fp
 \fp_new:N \l_@@_cl_x_fp
+\cs_generate_variant:Nn \tc_expr_fp:nnN { VeN }
 \cs_new_protected:Npn \fastfunc_calculus_define:
   {
     \tc_key_get:nN { func } \l_@@_cl_fn_tl
@@ -78,10 +79,10 @@
     \tl_if_blank:VT \l_@@_cl_at_tl { \tl_set:Nn \l_@@_cl_at_tl { 0 } }
     \fp_set:Nn \l_@@_cl_x_fp { \l_@@_cl_at_tl }
     \fp_set:Nn \l_@@_cl_h_fp { 0.0001 }
-    \tc_expr_fp:nnN { \l_@@_cl_fn_tl }
+    \tc_expr_fp:VeN \l_@@_cl_fn_tl
       { x = \fp_eval:n { \l_@@_cl_x_fp + \l_@@_cl_h_fp } }
       \l_@@_cl_va_tl
-    \tc_expr_fp:nnN { \l_@@_cl_fn_tl }
+    \tc_expr_fp:VeN \l_@@_cl_fn_tl
       { x = \fp_eval:n { \l_@@_cl_x_fp - \l_@@_cl_h_fp } }
       \l_@@_cl_vb_tl
     \tl_set:Ne \l_@@_cl_res_tl
@@ -101,16 +102,16 @@
     \fp_set:Nn \l_@@_cl_b_fp { \l_@@_cl_hi_tl }
     \fp_set:Nn \l_@@_cl_h_fp
       { ( \l_@@_cl_b_fp - \l_@@_cl_a_fp ) / 20 }
-    \tc_expr_fp:nnN { \l_@@_cl_fn_tl } { x = \fp_use:N \l_@@_cl_a_fp }
+    \tc_expr_fp:VeN \l_@@_cl_fn_tl { x = \fp_use:N \l_@@_cl_a_fp }
       \l_@@_cl_va_tl
-    \tc_expr_fp:nnN { \l_@@_cl_fn_tl } { x = \fp_use:N \l_@@_cl_b_fp }
+    \tc_expr_fp:VeN \l_@@_cl_fn_tl { x = \fp_use:N \l_@@_cl_b_fp }
       \l_@@_cl_vb_tl
     \fp_set:Nn \l_@@_cl_s_fp { \l_@@_cl_va_tl + \l_@@_cl_vb_tl }
     \int_step_inline:nn { 19 }
       {
         \fp_set:Nn \l_@@_cl_x_fp
           { \l_@@_cl_a_fp + ##1 * \l_@@_cl_h_fp }
-        \tc_expr_fp:nnN { \l_@@_cl_fn_tl }
+        \tc_expr_fp:VeN \l_@@_cl_fn_tl
           { x = \fp_use:N \l_@@_cl_x_fp } \l_@@_cl_va_tl
         \int_compare:nNnTF { \int_mod:nn {##1} { 2 } } = { 1 }
           { \fp_add:Nn \l_@@_cl_s_fp { 4 * \l_@@_cl_va_tl } }
@@ -136,7 +137,7 @@
             \tl_set:Ne \l_@@_cl_at_tl { \tc_object_item:n { eval-at } }
             \tl_if_blank:VT \l_@@_cl_at_tl
               { \tl_set:Nn \l_@@_cl_at_tl { 0 } }
-            \tc_expr_fp:nnN { \l_@@_cl_fn_tl } { x = \l_@@_cl_at_tl }
+            \tc_expr_fp:VeN \l_@@_cl_fn_tl { x = \l_@@_cl_at_tl }
               \l_@@_cl_va_tl
             \tl_set:Ne \l_@@_cl_res_tl
               { \fp_eval:n { round ( \l_@@_cl_va_tl , 6 ) } }
