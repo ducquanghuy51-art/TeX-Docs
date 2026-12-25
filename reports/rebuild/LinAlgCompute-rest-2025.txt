@@ -1,5 +1,5 @@
 status: failure
-sha: 403cb6a613fd51330145c8c22077efcb8fc889cc
+sha: 9fc3924b7bfe54e3ea8aabcd38787665441384d2
 job: LinAlgCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -15,15 +15,26 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: images.py
   LinAlgCompute: legacy.py
 [legacy] LinAlgCompute: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py LinAlgCompute` trả mã 1
-/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-common.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-system.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-matrix.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-region.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-objective.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-reaction.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
-No file job.aux.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Không có giá trị 'c0.status'.
-l.7 ...:e { ORACLE~c0.status~=~\LPVal{c0.status} }
-                                                  
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
-
+[T8] system:0.det: cũ='' khác mới='-13'
+[T8] system:1.det: cũ='' khác mới='16'
+[T8] system:2.det: cũ='' khác mới='-14'
+[T8] system:3.det: cũ='' khác mới='-30'
+[T8] system:4.det: cũ='' khác mới='41'
+[T8] system:5.det: cũ='' khác mới='23'
+[T8] system:6.det: cũ='' khác mới='18'
+[T8] system:7.det: cũ='' khác mới='-10'
+[T8] system:8.det: cũ='' khác mới='-3'
+[T8] system:9.det: cũ='' khác mới='-6'
+[T8] system:10.det: cũ='' khác mới='18'
+[T8] system:11.det: cũ='' khác mới='2'
+[T8] system:12.det: cũ='' khác mới='-20'
+[T8] system:13.det: cũ='' khác mới='6'
+[T8] system:14.det: cũ='' khác mới='-15'
+[T8] system:15.det: cũ='' khác mới='20'
+[T8] system:16.det: cũ='' khác mới='-18'
+[T8] system:17.det: cũ='' khác mới='16'
+[T8] system:18.det: cũ='' khác mới='-20'
+[T8] system:19.det: cũ='' khác mới='-11'
+Tổng sai khác chưa giải thích: 200
 
 HỎNG: 1 lỗi
