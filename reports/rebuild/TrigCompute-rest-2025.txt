@@ -1,5 +1,5 @@
 status: failure
-sha: 41c89e3c5109febb351e7310b75b9f65cb580d96
+sha: c422e0fbe5f629ceecfbc788f80873c8e116ec86
 job: TrigCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
