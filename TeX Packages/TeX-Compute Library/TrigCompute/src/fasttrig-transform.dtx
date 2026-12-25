@@ -42,7 +42,7 @@
   {
     \tl_set:Ne \l_@@_tf_expr_tl { \tc_object_item:n { expr } }
     \tl_set:Ne \l_@@_tf_key_tl
-      { \str_lowercase:V \l_@@_tf_expr_tl }
+      { \exp_args:NV \str_lowercase:n \l_@@_tf_expr_tl }
     \regex_replace_all:nnN { \s+ } { } \l_@@_tf_key_tl
     \str_case:VnF \l_@@_tf_key_tl
       {

@@ -60,7 +60,7 @@
   {
     \tl_clear:N \l_@@_ag_pm_tl
     \tl_set:Ne \l_@@_ag_ang_tl
-      { \str_lowercase:V \l_@@_ag_ang_tl }
+      { \exp_args:NV \str_lowercase:n \l_@@_ag_ang_tl }
     \regex_replace_all:nnN { \s+ } { } \l_@@_ag_ang_tl
     \str_case:VnF \l_@@_ag_ang_tl
       {
