@@ -62,15 +62,15 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-O-rv | P-Prob-B |  | đang làm | rebuild-p-prob-o-rv | |  |
 | P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | chưa làm | | |  |
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
-| P-Set-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Set-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 5 đối tượng (Finite, RealSet, Venn, Logic, Karnaugh) |
 | P-Set-B | P-Set-A |  | chưa làm | | |  |
 | P-Set-C | P-Set-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Set-D | P-Set-C |  | chưa làm | | |  |
-| P-Seq-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Seq-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 4 đối tượng (Progression, Formula, Sum, Finance) |
 | P-Seq-B | P-Seq-A |  | chưa làm | | |  |
 | P-Seq-C | P-Seq-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Seq-D | P-Seq-C |  | chưa làm | | |  |
-| P-Trig-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Trig-A | P-LinAlg-D | M | xong | rebuild | local | 53/53 lệnh cũ, 5 đối tượng (Angle, Equation, Transform, Wave, Triangle) |
 | P-Trig-B | P-Trig-A |  | chưa làm | | |  |
 | P-Trig-C | P-Trig-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Trig-D | P-Trig-C |  | chưa làm | | |  |
@@ -78,7 +78,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Stat-B | P-Stat-A |  | chưa làm | | |  |
 | P-Stat-C | P-Stat-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Stat-D | P-Stat-C |  | chưa làm | | |  |
-| P-Graph-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Graph-A | P-LinAlg-D | M | xong | rebuild | local | 54/54 lệnh cũ, 4 đối tượng (Graph, Path, Tree, Lattice) |
 | P-Graph-B | P-Graph-A |  | chưa làm | | |  |
 | P-Graph-C | P-Graph-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Graph-D | P-Graph-C |  | chưa làm | | |  |
