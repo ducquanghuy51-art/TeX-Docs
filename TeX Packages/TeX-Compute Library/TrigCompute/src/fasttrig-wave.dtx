@@ -59,6 +59,7 @@
       }
       { \fp_set:Nn #2 {#1} }
   }
+\cs_generate_variant:Nn \@@_wv_num:nNN { eNN }
 \cs_new_protected:Npn \fasttrig_wave_define:
   {
     \tc_key_get:nN { expr } \l_@@_wv_expr_tl
@@ -71,13 +72,13 @@
     \regex_extract_once:NVNTF \c_@@_wv_regex
       \l_@@_wv_expr_tl \l_@@_wv_mt_seq
       {
-        \@@_wv_num:nNN { \seq_item:Nn \l_@@_wv_mt_seq { 2 } }
+        \@@_wv_num:eNN { \seq_item:Nn \l_@@_wv_mt_seq { 2 } }
           \l_@@_wv_a_fp { 1 }
-        \@@_wv_num:nNN { \seq_item:Nn \l_@@_wv_mt_seq { 3 } }
+        \@@_wv_num:eNN { \seq_item:Nn \l_@@_wv_mt_seq { 3 } }
           \l_@@_wv_w_fp { 1 }
-        \@@_wv_num:nNN { \seq_item:Nn \l_@@_wv_mt_seq { 4 } }
+        \@@_wv_num:eNN { \seq_item:Nn \l_@@_wv_mt_seq { 4 } }
           \l_@@_wv_ph_fp { 0 }
-        \@@_wv_num:nNN { \seq_item:Nn \l_@@_wv_mt_seq { 5 } }
+        \@@_wv_num:eNN { \seq_item:Nn \l_@@_wv_mt_seq { 5 } }
           \l_@@_wv_c_fp { 0 }
         \fp_compare:nNnTF { \l_@@_wv_w_fp } = { 0 }
           { \tc_object_fail:nnn { bad-input } { } { expr } }

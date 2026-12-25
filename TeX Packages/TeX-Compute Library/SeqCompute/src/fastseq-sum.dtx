@@ -98,15 +98,16 @@
             \tl_set:Ne \l_@@_sm_tot_tl
               { \tc_rat_add:VV \l_@@_sm_tot_tl \l_@@_sm_val_tl }
             \seq_put_right:NV \l_@@_sm_ps_seq \l_@@_sm_tot_tl
-            \bool_if:nT
+            \bool_if:NT \l_@@_sm_has_t_bool
               {
-                \l_@@_sm_has_t_bool
-                && \int_compare_p:n { \l_@@_sm_f_int = 0 }
-                && \int_compare_p:n
-                  { \tc_rat_cmp:VV \l_@@_sm_tot_tl \l_@@_sm_tgt_tl
-                    >= 0 }
+                \int_compare:nNnT { \l_@@_sm_f_int } = { 0 }
+                  {
+                    \int_compare:nT
+                      { \tc_rat_cmp:VV \l_@@_sm_tot_tl \l_@@_sm_tgt_tl
+                        >= 0 }
+                      { \int_set:Nn \l_@@_sm_f_int {##1} }
+                  }
               }
-              { \int_set:Nn \l_@@_sm_f_int {##1} }
           }
         \tc_object_put:nV { total } \l_@@_sm_tot_tl
         \tc_object_put:ne { partials }
