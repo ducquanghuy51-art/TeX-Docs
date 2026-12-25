@@ -5,7 +5,7 @@
 \debug_on:n { check-declarations, deprecation }
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
-\usepackage[draw]{fastcalc}
+\usepackage[draw]{fastfunc}
 \ExplSyntaxOn
 \tc_draw_trace:n { on }
 \ExplSyntaxOff
