@@ -1,5 +1,5 @@
 status: failure
-sha: 86101a87c1ff1b1bd71173b6e7a55a9904e827e9
+sha: 0b91c2d86e428d7f69fd8de279d19e8e8d39937d
 job: ProbCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -33,11 +33,7 @@ Running checks on
   newton-01 (16/24)
   newton-draw-01 (17/24)
   rv-01 (18/24)
-          --> failed
-
   rv-draw-01 (19/24)
-          --> failed
-
   table-01 (20/24)
   tree-01 (21/24)
   tree-draw-01 (22/24)
@@ -49,8 +45,6 @@ Running checks on
   - ./build/test/contract-groups-01.xetex.diff
   - ./build/test/contract-keys-01.xetex.diff
   - ./build/test/contract-order-01.xetex.diff
-  - ./build/test/rv-01.xetex.diff
-  - ./build/test/rv-draw-01.xetex.diff
 
 
 HỎNG: 1 lỗi
