@@ -1,0 +1,108 @@
+status: failure
+sha: f34b09cfbdf85466dd7dc081839999eaa366c8c2
+job: LinAlgCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  LinAlgCompute: l3build doc
+  LinAlgCompute: cài sạch
+  LinAlgCompute: oracle matrix --self-test
+  LinAlgCompute: oracle objective --self-test
+  LinAlgCompute: oracle reaction --self-test
+  LinAlgCompute: oracle region --self-test
+  LinAlgCompute: oracle system --self-test
+  LinAlgCompute: oracle.py
+  LinAlgCompute: images.py
+[doc] LinAlgCompute: `l3build doc` trả mã 1
+9159pt too wide) in paragraph at lines 240--240
+ [][]            \T5/lmtt/m/n/9 { \int_set:Nn \l__fastlinalg_rdraw_step_int { \
+l__fastlinalg_rdraw_step_tl } } 
+
+Overfull \hbox (3.66599pt too wide) in paragraph at lines 240--240
+ [][]          \T5/lmtt/m/n/9 \__fastlinalg_rdraw_lines:n { \seq_count:N \l__fa
+stlinalg_reg_hp_seq } 
+[71]
+Overfull \hbox (13.11597pt too wide) in paragraph at lines 240--240
+ [][]    \T5/lmtt/m/n/9 \tl_set:Ne \l__fastlinalg_rdraw_nstr_tl { \tc_object_it
+em:n { vertex-names } } 
+
+Overfull \hbox (22.56595pt too wide) in paragraph at lines 240--240
+ [][]    \T5/lmtt/m/n/9 \fastlinalg_region_load:VV \l__fastlinalg_reg_ineq_tl \
+l__fastlinalg_reg_vars_tl 
+) (./fastlinalg-draw-objective.dtx [72] [73] [74]) [75] (./fastlinalg.aux)
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `fastlinalg.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+
+Package rerunfilecheck Warning: File `fastlinalg.hd' has changed. Rerun.
+
+ )
+(see the transcript file for additional information)</home/runner/work/_temp/se
+tup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></home/runn
+er/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmmi9.
+pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/p
+ublic/lm/lmr10.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dis
+t/fonts/type1/public/lm/lmr12.pfb></home/runner/work/_temp/setup-texlive-action
+/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb></home/runner/work/_temp/setup
+-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb></home/runner/wo
+rk/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb></
+home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/
+lm/lmss10.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fon
+ts/type1/public/lm/lmss17.pfb></home/runner/work/_temp/setup-texlive-action/202
+6/texmf-dist/fonts/type1/public/lm/lmss8.pfb></home/runner/work/_temp/setup-tex
+live-action/2026/texmf-dist/fonts/type1/public/lm/lmss9.pfb></home/runner/work/
+_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmsso8.pfb></h
+ome/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/l
+m/lmsy10.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/font
+s/type1/public/lm/lmsy9.pfb></home/runner/work/_temp/setup-texlive-action/2026/
+texmf-dist/fonts/type1/public/lm/lmtt10.pfb></home/runner/work/_temp/setup-texl
+ive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
+temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
+e/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/
+lmtti10.pfb>
+Output written on fastlinalg.pdf (75 pages, 549391 bytes).
+Transcript written on fastlinalg.log.
+ ! Compilation failed
+
+[install] LinAlgCompute: [T7] page-01.png: thiếu dòng trong figures.md5; [T7] page-02.png: thiếu dòng trong figures.md5; [T7] page-03.png: thiếu dòng trong figures.md5
+[oracle-self-test] LinAlgCompute/objective: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py --self-test` trả mã 1
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py", line 706, in <module>
+    cli(sys.modules[__name__])
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 120, in cli
+    _self_test(module)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 103, in _self_test
+    raise AssertionError(f"EXAMPLE[{idx}]: mong đợi {expected!r}, nhận {got!r}")
+AssertionError: EXAMPLE[0]: mong đợi {'coeffs': '3, 2, 0', 'max-status': 'attained', 'max-value': '12', 'max-point': '(4, 0)', 'max-unique': 'true', 'min-status': 'attained', 'min-value': '0', 'min-point': '(0, 0)', 'min-unique': 'true', 'vertex-values': '0, 8, 12'}, nhận {'coeffs': '3, 2, 0', 'max-status': 'attained', 'max-value': '12', 'max-point': '(4, 0)', 'max-unique': 'true', 'min-status': 'attained', 'min-value': '0', 'min-point': '(0, 0)', 'min-unique': 'true', 'vertex-values': '0, 12, 8'}
+
+[G1] LinAlgCompute/Objective (pdflatex) c2.max-point: mong đợi '(0, 0)', nhận '(1, 3/2)'
+[G1] LinAlgCompute/Objective (pdflatex) c2.min-point: mong đợi '(0, 0)', nhận '(1, 3/2)'
+[G1] LinAlgCompute/Objective (pdflatex) c6.max-point: mong đợi '(1, 0)', nhận '(7/3, 1)'
+[G1] LinAlgCompute/Objective (pdflatex) c19.max-status: mong đợi 'infeasible', nhận 'unbounded'
+[G1] LinAlgCompute/Objective (pdflatex) c19.min-status: mong đợi 'infeasible', nhận 'attained'
+[G1] LinAlgCompute/Objective (pdflatex) c19.min-value: mong đợi '', nhận '3'
+[G1] LinAlgCompute/Objective (pdflatex) c19.min-point: mong đợi '', nhận '(1, 0)'
+[G1] LinAlgCompute/Objective (pdflatex) c19.min-unique: mong đợi '', nhận 'false'
+[G1] LinAlgCompute/Objective (pdflatex) c19.vertex-values: mong đợi '', nhận '-30, -24, -21, -27'
+[G1] LinAlgCompute/Objective (pdflatex) c21.max-point: mong đợi '(5/2, 0)', nhận '(23/4, 13/12)'
+[G1] LinAlgCompute/Objective (pdflatex) c28.min-point: mong đợi '(4, 0)', nhận '(10/3, 5/6)'
+[G1] LinAlgCompute/Objective (pdflatex) c32.min-point: mong đợi '(10, 0)', nhận '(85/14, 33/14)'
+[G1] LinAlgCompute/Objective (pdflatex) c47.min-status: mong đợi 'infeasible', nhận 'attained'
+[G1] LinAlgCompute/Objective (pdflatex) c47.min-value: mong đợi '', nhận '-6'
+[G1] LinAlgCompute/Objective (pdflatex) c47.min-point: mong đợi '', nhận '(0, -3)'
+[G1] LinAlgCompute/Objective (pdflatex) c47.min-unique: mong đợi '', nhận 'false'
+[G1] LinAlgCompute/Objective (pdflatex) c47.vertex-values: mong đợi '', nhận '-6, -6, -1, -1'
+[G1] LinAlgCompute/Objective (pdflatex) c53.max-status: mong đợi 'infeasible', nhận 'attained'
+[G1] LinAlgCompute/Objective (pdflatex) c53.max-value: mong đợi '', nhận '-2'
+[G1] LinAlgCompute/Objective (pdflatex) c53.max-point: mong đợi '', nhận '(1/2, 3/2)'
+[G1] LinAlgCompute/objective: còn 130 sai khác nữa
+[G1] LinAlgCompute/Reaction (pdflatex) c13.coefficients: mong đợi '1, 1', nhận '1'
+[G1] LinAlgCompute/Reaction (pdflatex) c92.coefficients: mong đợi '2, 1', nhận '2'
+[T7] page-01.png: thiếu dòng trong figures.md5
+[T7] page-02.png: thiếu dòng trong figures.md5
+[T7] page-03.png: thiếu dòng trong figures.md5
+HỎNG: 29 lỗi
