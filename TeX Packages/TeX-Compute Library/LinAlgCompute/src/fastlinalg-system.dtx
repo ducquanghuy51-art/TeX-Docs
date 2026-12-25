@@ -7,7 +7,7 @@
 % \section{System}
 %
 % Exact solver for linear systems (numeric and 2x2 one-parameter).
-% Supports |method = gauss| (default), |cramer| and |inverse|.
+% Supports |method| (|gauss| by default, |cramer|, |inverse|).
 % All calculations are exact rational or pure surd; no floating-point
 % arithmetic is used.
 %
@@ -523,9 +523,12 @@
   }
 \cs_new_protected:Npn \@@_discuss:
   {
-    \@@_pdet:NNNNN \l_@@_ai_tl \l_@@_bii_tl \l_@@_aii_tl \l_@@_bi_tl \l_@@_pd_tl
-    \@@_pdet:NNNNN \l_@@_ci_tl \l_@@_bii_tl \l_@@_cii_tl \l_@@_bi_tl \l_@@_px_tl
-    \@@_pdet:NNNNN \l_@@_ai_tl \l_@@_cii_tl \l_@@_aii_tl \l_@@_ci_tl \l_@@_py_tl
+    \@@_pdet:NNNNN \l_@@_ai_tl \l_@@_bii_tl
+      \l_@@_aii_tl \l_@@_bi_tl \l_@@_pd_tl
+    \@@_pdet:NNNNN \l_@@_ci_tl \l_@@_bii_tl
+      \l_@@_cii_tl \l_@@_bi_tl \l_@@_px_tl
+    \@@_pdet:NNNNN \l_@@_ai_tl \l_@@_cii_tl
+      \l_@@_aii_tl \l_@@_ci_tl \l_@@_py_tl
     \seq_clear:N \l_@@_roots_seq
     \prop_clear:N \l_@@_seen_prop
     \str_if_eq:VnTF \l_@@_pd_tl
