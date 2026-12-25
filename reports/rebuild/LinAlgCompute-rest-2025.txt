@@ -1,5 +1,5 @@
 status: failure
-sha: 7fdf9f6cf5127feb63d7541621b6bb83837584a2
+sha: 96fa3734951745a451e77a602214caee3c0cf3ae
 job: LinAlgCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,19 +13,20 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
 [doc] LinAlgCompute: `l3build doc` trả mã 1
-l \hbox (36.74092pt too wide) in paragraph at lines 423--423
- [][]            \T5/lmtt/m/n/9 \prop_get:NnN \l__fastlinalg_rxn_coef_prop {##1
-} \l__fastlinalg_rxn_cell_tl 
-) (./fastlinalg-api.dtx [60] [61] [62] [63]) (./fastlinalg-draw.dtx)
-(./fastlinalg-draw-system.dtx [64]
-Overfull \hbox (3.66599pt too wide) in paragraph at lines 240--240
- [][]        \T5/lmtt/m/n/9 \prop_get:NnN \l__fastlinalg_parse_prop { #1 .p } \
-l__fastlinalg_cell_tl 
+29094pt too wide) in paragraph at lines 425--425
+ [][]              \T5/lmtt/m/n/9 { \tc_rat_mul:VV \l__fastlinalg_rxn_lcm_tl \l
+__fastlinalg_rxn_cell_tl } 
 
-Overfull \hbox (22.56595pt too wide) in paragraph at lines 240--240
- [][]          \T5/lmtt/m/n/9 { \tc_value_fp:nV { rat } \l__fastlinalg_cell_tl 
-* \l__fastlinalg_d_m_fp } 
-[65] [66] [67]) (./fastlinalg-draw-region.dtx [68] [69] [70] [71])
+Overfull \hbox (36.74092pt too wide) in paragraph at lines 425--425
+ [][]            \T5/lmtt/m/n/9 \prop_put:NnV \l__fastlinalg_rxn_coef_prop {##1
+} \l__fastlinalg_rxn_cell_tl 
+
+Overfull \hbox (27.29094pt too wide) in paragraph at lines 425--425
+ [][]    \T5/lmtt/m/n/9 \int_set:Nn \l__fastlinalg_rxn_m_int { \seq_count:N \l_
+_fastlinalg_rxn_elem_seq } 
+[59]) (./fastlinalg-api.dtx [60] [61] [62] [63]) (./fastlinalg-draw.dtx)
+(./fastlinalg-draw-system.dtx [64] [65] [66] [67])
+(./fastlinalg-draw-region.dtx [68] [69] [70] [71])
 (./fastlinalg-draw-objective.dtx [72] [73] [74]) [75] (./fastlinalg.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
@@ -62,11 +63,8 @@ ive-action/2025/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
 temp/setup-texlive-action/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
 e/runner/work/_temp/setup-texlive-action/2025/texmf-dist/fonts/type1/public/lm/
 lmtti10.pfb>
-Output written on fastlinalg.pdf (75 pages, 550636 bytes).
+Output written on fastlinalg.pdf (75 pages, 550714 bytes).
 Transcript written on fastlinalg.log.
  ! Compilation failed
 
-[install] LinAlgCompute: [T7] page-02.png: MD5 8fc098abd91bda11f7e67c5d9203b6d9 khác chuẩn b7149fa917409518a95f7fac7f8a9e1f; [T7] page-03.png: MD5 b6e19f7e015ac863a12cf29f7ee1c398 khác chuẩn d14c057ac8325797ee91141f8a9df3a1
-[T7] page-02.png: MD5 8fc098abd91bda11f7e67c5d9203b6d9 khác chuẩn b7149fa917409518a95f7fac7f8a9e1f
-[T7] page-03.png: MD5 b6e19f7e015ac863a12cf29f7ee1c398 khác chuẩn d14c057ac8325797ee91141f8a9df3a1
-HỎNG: 4 lỗi
+HỎNG: 1 lỗi
