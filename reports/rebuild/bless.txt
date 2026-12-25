@@ -1,5 +1,5 @@
 status: success
-sha: 19a13a9c590ea4256484c78c1b9bece425156721
+sha: 8eceff7e0ccc5e75bd7a638d1559732320e3c263
 job: bless
 
 === IMAGES SeqCompute ===
@@ -7,5 +7,23 @@ job: bless
 [T9] page-01.png: đổi theme probe (197x158, chỉ khác 0.00% < 1%)
 [T7] page-03.png: ảnh trống (197x158, chỉ 0.09% khác nền)
 IMAGES_FAILED=SeqCompute
-=== IMAGES StatCompute ===
-ảnh đạt
+d/unpacked/tccore.sty
+Package: tccore 2026-12-22 v0.1.0 Lõi chung của TeX-Compute Library
+d/unpacked/tccore-msg.code.tex)
+d/unpacked/tccore-bigint.code.tex)
+d/unpacked/tccore-rat.code.tex)
+d/unpacked/tccore-number.code.tex)
+d/unpacked/tccore-surd.code.tex)
+d/unpacked/tccore-value.code.tex)
+d/unpacked/tccore-parse.code.tex)
+d/unpacked/tccore-setup.code.tex)
+d/unpacked/tccore-command.code.tex
+d/unpacked/tccore-store.code.tex)
+d/unpacked/tccore-object.code.tex
+d/unpacked/tccore-expr.code.tex
+d/unpacked/tccore-eval.code.tex
+d/unpacked/tccore-lua.code.tex)
+d/unpacked/tccore-theme.code.tex
+d/unpacked/tccore-keys.code.tex)
+d/unpacked/tccore-api.code.tex)
+d/unpacked/tccore-draw.code.tex
