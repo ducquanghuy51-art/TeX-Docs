@@ -413,7 +413,8 @@
 \cs_new_protected:Npn \fastlinalg_region_scan:n #1
   { \@@_reg_project:N \l_@@_reg_hp_seq
     \@@_reg_int_range:NN \l_@@_reg_first_int \l_@@_reg_last_int
-    \int_compare:nNnT { \l_@@_reg_last_int - \l_@@_reg_first_int } > 1000
+    \int_compare:nNnT
+      { \l_@@_reg_last_int - \l_@@_reg_first_int } > { 1000 }
       { \bool_set_false:N \l_@@_reg_small_bool }
     \bool_if:NT \l_@@_reg_small_bool
       { \int_step_inline:nnn { \l_@@_reg_first_int } { \l_@@_reg_last_int }

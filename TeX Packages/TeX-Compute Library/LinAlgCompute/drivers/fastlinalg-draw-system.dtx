@@ -65,10 +65,13 @@
     \fastlinalg_common_parse_eq:n {#1}
     \bool_if:NT \l_@@_ok_bool
       {
-        \@@_d_eval:eN { \l_@@_d_xname_tl } \l_@@_d_a_fp
-        \@@_d_eval:eN { \l_@@_d_yname_tl } \l_@@_d_b_fp
+        \@@_d_eval:eN { \l_@@_d_xname_tl }
+          \l_@@_d_a_fp
+        \@@_d_eval:eN { \l_@@_d_yname_tl }
+          \l_@@_d_b_fp
         \@@_d_eval:nN { const } \l_@@_d_c_fp
-        \fp_compare:nNnF { abs(\l_@@_d_a_fp) + abs(\l_@@_d_b_fp) } = 0
+        \fp_compare:nNnF
+          { abs(\l_@@_d_a_fp) + abs(\l_@@_d_b_fp) } = 0
           {
             \seq_put_right:Ne \l_@@_d_lines_seq
               {
@@ -99,7 +102,8 @@
     \tc_key_if_given:nT { window }
       {
         \tc_key_get:nN { window } \l_@@_d_win_tl
-        \seq_set_split:NnV \l_@@_d_win_seq { , } \l_@@_d_win_tl
+        \seq_set_split:NnV \l_@@_d_win_seq
+          { , } \l_@@_d_win_tl
         \int_compare:nNnT { \seq_count:N \l_@@_d_win_seq } = 4
           {
             \fp_set:Nn \l_@@_d_xmin_fp
