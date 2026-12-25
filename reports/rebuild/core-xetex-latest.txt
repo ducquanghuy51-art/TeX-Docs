@@ -1,5 +1,5 @@
 status: success
-sha: 019d380820936f017ba6fd6b9644ec17d18a25a2
+sha: ca2e0aff822a743416a75aff268b35bc2da5c8d6
 job: core-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
