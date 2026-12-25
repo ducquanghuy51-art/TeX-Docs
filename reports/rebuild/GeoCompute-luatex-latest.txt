@@ -1,5 +1,5 @@
 status: failure
-sha: 05a99e726feb8318d1652a269c54b3d264ec9fa5
+sha: f2cd459cd38fcd6eee0785135654c232b550b707
 job: GeoCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -8,6 +8,7 @@ tầng nhanh: 0 lỗi, 1 gói
 Installing dependency: ../core
 Running checks on
   circle-01 (1/22)
-Error: failed to find any reference or expectation file for circle-01!
+  circle-draw-01 (2/22)
+Error: failed to find any reference or expectation file for circle-draw-01!
 
 HỎNG: 1 lỗi
