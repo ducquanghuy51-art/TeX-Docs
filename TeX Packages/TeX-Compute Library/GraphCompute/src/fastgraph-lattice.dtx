@@ -70,11 +70,16 @@
         * ( \l_@@_lt_xc_int - \l_@@_lt_xa_int )
       }
   }
+\bool_new:N \l_@@_lt_go_bool
 \cs_new_protected:Npn \@@_lt_push:Nn #1#2
   {
     \@@_lt_xy:nNN {#2} \l_@@_lt_xc_int \l_@@_lt_yc_int
+    \bool_set_true:N \l_@@_lt_go_bool
     \bool_do_while:nn
-      { \int_compare_p:n { \seq_count:N #1 >= 2 } }
+      {
+        \l_@@_lt_go_bool
+        && \int_compare_p:n { \seq_count:N #1 >= 2 }
+      }
       {
         \exp_args:Nf \@@_lt_xy:nNN { \seq_item:Nn #1 { -2 } }
           \l_@@_lt_xa_int \l_@@_lt_ya_int
@@ -82,9 +87,8 @@
           \l_@@_lt_xb_int \l_@@_lt_yb_int
         \int_compare:nTF { \@@_lt_cross: <= 0 }
           { \seq_pop_right:NN #1 \l_@@_lt_tmp_tl }
-          { \prg_break: }
+          { \bool_set_false:N \l_@@_lt_go_bool }
       }
-    \prg_break_point:
     \seq_put_right:Nn #1 {#2}
   }
 \cs_new_protected:Npn \@@_lt_gcd:nnN #1#2#3

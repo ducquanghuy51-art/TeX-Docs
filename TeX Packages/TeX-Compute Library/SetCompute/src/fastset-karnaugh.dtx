@@ -201,16 +201,20 @@
           }
         \tl_if_empty:NT \l_@@_km_best_p_tl
           { \@@_km_pick_best: }
-        \seq_put_right:NV \l_@@_km_ch_seq \l_@@_km_best_p_tl
-        \seq_clear:N \l_@@_km_nxt_seq
-        \seq_map_inline:Nn \l_@@_km_unc_seq
+        \tl_if_empty:NTF \l_@@_km_best_p_tl
+          { \seq_clear:N \l_@@_km_unc_seq }
           {
-            \@@_km_covers:nnN
-              { \l_@@_km_best_p_tl } {##1} \l_@@_km_cov_bool
-            \bool_if:NF \l_@@_km_cov_bool
-              { \seq_put_right:Nn \l_@@_km_nxt_seq {##1} }
+            \seq_put_right:NV \l_@@_km_ch_seq \l_@@_km_best_p_tl
+            \seq_clear:N \l_@@_km_nxt_seq
+            \seq_map_inline:Nn \l_@@_km_unc_seq
+              {
+                \@@_km_covers:nnN
+                  { \l_@@_km_best_p_tl } {##1} \l_@@_km_cov_bool
+                \bool_if:NF \l_@@_km_cov_bool
+                  { \seq_put_right:Nn \l_@@_km_nxt_seq {##1} }
+              }
+            \seq_set_eq:NN \l_@@_km_unc_seq \l_@@_km_nxt_seq
           }
-        \seq_set_eq:NN \l_@@_km_unc_seq \l_@@_km_nxt_seq
       }
   }
 \cs_new_protected:Npn \@@_km_pick_best:
