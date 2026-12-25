@@ -60,7 +60,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-O-table | P-Prob-B |  | đang làm | rebuild-p-prob-o-table | |  |
 | P-Prob-O-distribution | P-Prob-B |  | đang làm | rebuild-p-prob-o-distribution | |  |
 | P-Prob-O-rv | P-Prob-B |  | đang làm | rebuild-p-prob-o-rv | |  |
-| P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | chưa làm | | |  |
+| P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | đang làm | rebuild | | `17071844`; `oracle/legacy.py` 800 ca (8/10 đối tượng) |
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
 | P-Set-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 5 đối tượng (Finite, RealSet, Venn, Logic, Karnaugh) |
 | P-Set-B | P-Set-A |  | đang làm | rebuild | | `5a46b35f`; thêm 2 khóa fastset, 5 đối tượng |
@@ -72,28 +72,57 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Set-C | P-Set-O-finite, P-Set-O-realset, P-Set-O-venn, P-Set-O-logic, P-Set-O-karnaugh |  | chưa làm | | |  |
 | P-Set-D | P-Set-C |  | chưa làm | | |  |
 | P-Seq-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 4 đối tượng (Progression, Formula, Sum, Finance) |
-| P-Seq-B | P-Seq-A |  | chưa làm | | |  |
-| P-Seq-C | P-Seq-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Seq-B | P-Seq-A |  | đang làm | rebuild | | `866f1ce8`; bộ khung 4 đối tượng fastseq (`check.py fast` đạt) |
+| P-Seq-O-progression | P-Seq-B |  | chưa làm | | |  |
+| P-Seq-O-formula | P-Seq-B |  | chưa làm | | |  |
+| P-Seq-O-sum | P-Seq-B |  | chưa làm | | |  |
+| P-Seq-O-finance | P-Seq-B |  | chưa làm | | |  |
+| P-Seq-C | P-Seq-O-progression, P-Seq-O-formula, P-Seq-O-sum, P-Seq-O-finance |  | chưa làm | | |  |
 | P-Seq-D | P-Seq-C |  | chưa làm | | |  |
 | P-Trig-A | P-LinAlg-D | M | xong | rebuild | local | 53/53 lệnh cũ, 5 đối tượng (Angle, Equation, Transform, Wave, Triangle) |
-| P-Trig-B | P-Trig-A |  | chưa làm | | |  |
-| P-Trig-C | P-Trig-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Trig-B | P-Trig-A |  | đang làm | rebuild | | `0f53240a`; bộ khung 5 đối tượng fasttrig (`check.py fast` đạt) |
+| P-Trig-O-angle | P-Trig-B |  | chưa làm | | |  |
+| P-Trig-O-equation | P-Trig-B |  | chưa làm | | |  |
+| P-Trig-O-transform | P-Trig-B |  | chưa làm | | |  |
+| P-Trig-O-wave | P-Trig-B |  | chưa làm | | |  |
+| P-Trig-O-triangle | P-Trig-B |  | chưa làm | | |  |
+| P-Trig-C | P-Trig-O-angle, P-Trig-O-equation, P-Trig-O-transform, P-Trig-O-wave, P-Trig-O-triangle |  | chưa làm | | |  |
 | P-Trig-D | P-Trig-C |  | chưa làm | | |  |
 | P-Stat-A | P-LinAlg-D | M | xong | rebuild | local | 195/195 lệnh cũ, 4 đối tượng (Dataset, Grouped, Contingency, RV) |
-| P-Stat-B | P-Stat-A |  | chưa làm | | |  |
-| P-Stat-C | P-Stat-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Stat-B | P-Stat-A |  | đang làm | rebuild | | `dc9149ed`; bộ khung 4 đối tượng faststat (`check.py fast` đạt) |
+| P-Stat-O-dataset | P-Stat-B |  | chưa làm | | |  |
+| P-Stat-O-grouped | P-Stat-B |  | chưa làm | | |  |
+| P-Stat-O-contingency | P-Stat-B |  | chưa làm | | |  |
+| P-Stat-O-rv | P-Stat-B |  | chưa làm | | |  |
+| P-Stat-C | P-Stat-O-dataset, P-Stat-O-grouped, P-Stat-O-contingency, P-Stat-O-rv |  | chưa làm | | |  |
 | P-Stat-D | P-Stat-C |  | chưa làm | | |  |
 | P-Graph-A | P-LinAlg-D | M | xong | rebuild | local | 54/54 lệnh cũ, 4 đối tượng (Graph, Path, Tree, Lattice) |
-| P-Graph-B | P-Graph-A |  | chưa làm | | |  |
-| P-Graph-C | P-Graph-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Graph-B | P-Graph-A |  | đang làm | rebuild | | `8bbd3d6b`; bộ khung 4 đối tượng fastgraph (`check.py fast` đạt) |
+| P-Graph-O-graph | P-Graph-B |  | chưa làm | | |  |
+| P-Graph-O-path | P-Graph-B |  | chưa làm | | |  |
+| P-Graph-O-tree | P-Graph-B |  | chưa làm | | |  |
+| P-Graph-O-lattice | P-Graph-B |  | chưa làm | | |  |
+| P-Graph-C | P-Graph-O-graph, P-Graph-O-path, P-Graph-O-tree, P-Graph-O-lattice |  | chưa làm | | |  |
 | P-Graph-D | P-Graph-C |  | chưa làm | | |  |
 | P-Func-A | P-LinAlg-D | M | xong | rebuild | local | 97/97 lệnh cũ, 4 đối tượng (Function, Calculus, Curve, ODE) |
-| P-Func-B | P-Func-A |  | chưa làm | | |  |
-| P-Func-C | P-Func-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Func-B | P-Func-A |  | đang làm | rebuild | | `618e4abd`; bộ khung 4 đối tượng fastfunc (`check.py fast` đạt) |
+| P-Func-O-function | P-Func-B |  | chưa làm | | |  |
+| P-Func-O-calculus | P-Func-B |  | chưa làm | | |  |
+| P-Func-O-curve | P-Func-B |  | chưa làm | | |  |
+| P-Func-O-ode | P-Func-B |  | chưa làm | | |  |
+| P-Func-C | P-Func-O-function, P-Func-O-calculus, P-Func-O-curve, P-Func-O-ode |  | chưa làm | | |  |
 | P-Func-D | P-Func-C |  | chưa làm | | |  |
 | P-Geo-A | P-LinAlg-D | M | xong | rebuild | local | 162/162 lệnh cũ, 8 đối tượng (Point, Line, Circle, Triangle, Polygon, Conic, Transform, Solid) |
-| P-Geo-B | P-Geo-A |  | chưa làm | | |  |
-| P-Geo-C | P-Geo-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Geo-B | P-Geo-A |  | đang làm | rebuild | | `04d1d20e`; bộ khung 8 đối tượng fastgeo (`check.py fast` đạt) |
+| P-Geo-O-point | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-O-line | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-O-circle | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-O-triangle | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-O-polygon | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-O-conic | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-O-transform | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-O-solid | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-C | P-Geo-O-point, P-Geo-O-line, P-Geo-O-circle, P-Geo-O-triangle, P-Geo-O-polygon, P-Geo-O-conic, P-Geo-O-transform, P-Geo-O-solid |  | chưa làm | | |  |
 | P-Geo-D | P-Geo-C |  | chưa làm | | |  |
 | R5-01 | mọi P-*-D |  | chưa làm | | |  |
 | R5-02 | R5-01 |  | chưa làm | | |  |
