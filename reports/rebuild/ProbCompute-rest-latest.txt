@@ -1,5 +1,5 @@
 status: cancelled
-sha: 9bb859ab2980358f821b8bd1567d39578271a08c
+sha: a049ed77689705ecf4868d6e474507941ebef973
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -17,3 +17,5 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: oracle tree --self-test
   ProbCompute: oracle urn --self-test
   ProbCompute: oracle.py
+  ProbCompute: images.py
+  ProbCompute: legacy.py
