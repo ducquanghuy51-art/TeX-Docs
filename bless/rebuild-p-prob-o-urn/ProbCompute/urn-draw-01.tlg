@@ -16,7 +16,7 @@ draw label label (0.5357,1)  $A$
 draw bar region x=1.0714 w=8.9286 h=2
 draw label label (5.5357,1)  $\bar {A}$
 draw label label (10,2) above left $\Omega $
-draw label label (5,-0.35) below $r=2$(red:3, blue:5)
+draw label label (5,-0.35) below $r=2$ (red:3, blue:5)
 draw end window 
 ============================================================
 ============================================================
@@ -27,7 +27,7 @@ draw polygon region (0,0);(10,0);(10,2);(0,2);
 draw bar region x=0 w=10 h=2
 draw label label (5,1)  $\bar {A}$
 draw label label (10,2) above left $\Omega $
-draw label label (5,-0.35) below $r=0$(red:4, blue:4)
+draw label label (5,-0.35) below $r=0$ (red:4, blue:4)
 draw end window 
 ============================================================
 ============================================================
@@ -38,6 +38,6 @@ draw polygon region (0,0);(10,0);(10,2);(0,2);
 draw bar bar x=0 w=10 h=2
 draw label label (5,1)  $A$
 draw label label (10,2) above left $\Omega $
-draw label label (5,-0.35) below $r=0$(red:4, blue:4)
+draw label label (5,-0.35) below $r=0$ (red:4, blue:4)
 draw end window 
 ============================================================

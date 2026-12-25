@@ -9,8 +9,8 @@ object u1
  items = red:3, blue:5
  draw = 2
  event = red=2
- replace = false
- ordered = false
+ replace = 0
+ ordered = 0
  n-a = 3
  n-omega = 28
  prob = {3}{28}
@@ -26,12 +26,12 @@ object u2
  items = red:3, blue:5
  draw = 2
  event = red=1
- replace = false
+ replace = 0
  ordered = 1
- n-a = 15
- n-omega = 28
+ n-a = 30
+ n-omega = 56
  prob = {15}{28}
- complement-count = 13
+ complement-count = 26
  complement-prob = {13}{28}
 object u3
  type = Urn
@@ -40,12 +40,12 @@ object u3
  draw = 2
  event = red>=1
  replace = 1
- ordered = false
- n-a = 18
- n-omega = 28
- prob = {9}{14}
- complement-count = 10
- complement-prob = {5}{14}
+ ordered = 0
+ n-a = 39
+ n-omega = 64
+ prob = {39}{64}
+ complement-count = 25
+ complement-prob = {25}{64}
 object u4
  type = Urn
  state = solved
@@ -54,11 +54,11 @@ object u4
  event = red=2 and blue=1
  replace = 1
  ordered = 1
- n-a = 15
- n-omega = 56
- prob = {15}{56}
- complement-count = 41
- complement-prob = {41}{56}
+ n-a = 135
+ n-omega = 512
+ prob = {135}{512}
+ complement-count = 377
+ complement-prob = {377}{512}
 ============================================================
 ============================================================
 TEST 3: urn-boolean-events
@@ -69,8 +69,8 @@ object b1
  items = red:2, blue:3, green:4
  draw = 2
  event = red=1 or green=2
- replace = false
- ordered = false
+ replace = 0
+ ordered = 0
  n-a = 20
  n-omega = 36
  prob = {5}{9}
@@ -82,8 +82,8 @@ object b2
  items = red:3, blue:2, green:4
  draw = 3
  event = not green=0
- replace = false
- ordered = false
+ replace = 0
+ ordered = 0
  n-a = 74
  n-omega = 84
  prob = {37}{42}
@@ -95,8 +95,8 @@ object b3
  items = red:3, blue:2, green:4
  draw = 3
  event = (red>=1 and blue>=1) or green=3
- replace = false
- ordered = false
+ replace = 0
+ ordered = 0
  n-a = 37
  n-omega = 84
  prob = {37}{84}
@@ -108,8 +108,8 @@ object b4
  items = a:2, b:3
  draw = 2
  event = a<2 and b!=0 and a<=1 and b>0
- replace = false
- ordered = false
+ replace = 0
+ ordered = 0
  n-a = 9
  n-omega = 10
  prob = {9}{10}
@@ -125,8 +125,8 @@ object z1
  items = red:4, blue:4
  draw = 0
  event = red=0
- replace = false
- ordered = false
+ replace = 0
+ ordered = 0
  n-a = 1
  n-omega = 1
  prob = {1}{1}
@@ -138,8 +138,8 @@ object z2
  items = red:4, blue:4
  draw = 0
  event = red=1
- replace = false
- ordered = false
+ replace = 0
+ ordered = 0
  n-a = 0
  n-omega = 1
  prob = {0}{1}
@@ -151,8 +151,8 @@ object f1
  items = red:4, blue:4
  draw = 8
  event = red=4
- replace = false
- ordered = false
+ replace = 0
+ ordered = 0
  n-a = 1
  n-omega = 1
  prob = {1}{1}
@@ -163,7 +163,7 @@ object f1
 TEST 5: urn-errors
 ============================================================
 Package tccore Info: There is no object 'e1'. Create it before reading it.
-Package tccore Info: Invalid value '\int_use:N \l__fastprob_urn_d_int '. Expected another value of this key.
+Package tccore Info: Invalid value '5'. Expected another value of this key.
 Package tccore Info: Invalid value 'and'. Expected another value of this key.
 Package tccore Info: Invalid value 'red'. Expected another value of this key.
 Package tccore Info: Invalid value '0'. Expected another value of this key.
