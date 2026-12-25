@@ -1,5 +1,5 @@
 status: failure
-sha: 1c5c16f2fa050dd71953f77071ced54c6a0071f8
+sha: 7fdf9f6cf5127feb63d7541621b6bb83837584a2
 job: ProbCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -9,7 +9,7 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: oracle classical --self-test
   ProbCompute: oracle count --self-test
   ProbCompute: oracle distribution --self-test
-  ProbCompute: bỏ qua stub oracle events --self-test
+  ProbCompute: oracle events --self-test
   ProbCompute: oracle incexc --self-test
   ProbCompute: oracle newton --self-test
   ProbCompute: oracle rv --self-test
@@ -17,7 +17,6 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: oracle tree --self-test
   ProbCompute: oracle urn --self-test
   ProbCompute: oracle.py
-  ProbCompute: bỏ qua stub oracle events
 Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in <module>
     main()
