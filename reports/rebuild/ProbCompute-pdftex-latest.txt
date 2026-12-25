@@ -1,5 +1,5 @@
 status: failure
-sha: 804f43bcef2339038686e2a64f30b4a67e2d034c
+sha: 0f3a8864e696717cd9c3497f9f791647bcb61ccc
 job: ProbCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -31,7 +31,11 @@ Running checks on
   incexc-01 (14/24)
   incexc-draw-01 (15/24)
   newton-01 (16/24)
+          --> failed
+
   newton-draw-01 (17/24)
+          --> failed
+
   rv-01 (18/24)
   rv-draw-01 (19/24)
   table-01 (20/24)
@@ -45,6 +49,8 @@ Running checks on
   - ./build/test/contract-groups-01.pdftex.diff
   - ./build/test/contract-keys-01.pdftex.diff
   - ./build/test/contract-order-01.pdftex.diff
+  - ./build/test/newton-01.pdftex.diff
+  - ./build/test/newton-draw-01.pdftex.diff
 
 
 HỎNG: 1 lỗi
