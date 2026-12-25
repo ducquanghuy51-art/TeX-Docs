@@ -31,7 +31,11 @@ for package in "${pkg_list[@]}"; do
         tmpd="$(mktemp -d)"
         TEXINPUTS=".:$(pwd)/$lib/$package/build/unpacked:$(pwd)/$lib/core/build/unpacked:" \
           pdflatex -interaction=nonstopmode -output-directory="$tmpd" "$lib/$package/bench/figures.tex" >/dev/null 2>&1 || true
-        grep -E '^!|Package tccore (Error|Warning|Info)|Undefined|LaTeX Error' "$tmpd/figures.log" | head -n 40 || true
+        grep -E '^!|Package tccore (Error|Warning|Info)|Undefined|LaTeX Error|Output written' "$tmpd/figures.log" | head -n 40 || true
+        echo "--- tail figures.log ---"
+        tail -n 25 "$tmpd/figures.log" || true
+        echo "--- trace with pdflatex ---"
+        cat "$lib/$package/build/unpacked/"*-draw-progression.code.tex 2>/dev/null | head -n 20 || true
         rm -rf "$tmpd"
       )
     fi
