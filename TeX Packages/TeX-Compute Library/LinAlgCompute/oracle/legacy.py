@@ -118,7 +118,7 @@ def normalize(field, text):
     s = text.strip().replace("$", "")
     s = re.sub(r"\\frac\{([^}]+)\}\{([^}]+)\}", r"\1/\2", s)
     if field == "coefficients":
-        return ", ".join(p.strip() for p in s.split(","))
+        return "".join(f"{{{p.strip()}}}" for p in s.split(","))
     return s.replace(" ", "")
 
 
