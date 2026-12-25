@@ -1,0 +1,106 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-point
+============================================================
+object oa
+ type = Point
+ state = defined
+ coords = (1, 2)
+object ob
+ type = Point
+ state = defined
+ coords = (1, 2)
+============================================================
+============================================================
+TEST 2: order-line
+============================================================
+object oa
+ type = Line
+ state = defined
+ points = (0,0), (3,4)
+object ob
+ type = Line
+ state = defined
+ points = (0,0), (3,4)
+============================================================
+============================================================
+TEST 3: order-circle
+============================================================
+object oa
+ type = Circle
+ state = defined
+ center = (0, 0)
+ radius = 5
+object ob
+ type = Circle
+ state = defined
+ center = (0, 0)
+ radius = 5
+============================================================
+============================================================
+TEST 4: order-triangle
+============================================================
+object oa
+ type = Triangle
+ state = defined
+ points = (0,0), (3,0), (0,4)
+object ob
+ type = Triangle
+ state = defined
+ points = (0,0), (3,0), (0,4)
+============================================================
+============================================================
+TEST 5: order-polygon
+============================================================
+object oa
+ type = Polygon
+ state = defined
+ points = (0,0), (2,0), (2,2), (0,2)
+object ob
+ type = Polygon
+ state = defined
+ points = (0,0), (2,0), (2,2), (0,2)
+============================================================
+============================================================
+TEST 6: order-conic
+============================================================
+object oa
+ type = Conic
+ state = defined
+ center = (0, 0)
+ geo-params = 3, 2
+object ob
+ type = Conic
+ state = defined
+ center = (0, 0)
+ geo-params = 3, 2
+============================================================
+============================================================
+TEST 7: order-transform
+============================================================
+object oa
+ type = Transform
+ state = defined
+ target-obj = (1, 2)
+ geo-params = 2, 3
+object ob
+ type = Transform
+ state = defined
+ target-obj = (1, 2)
+ geo-params = 2, 3
+============================================================
+============================================================
+TEST 8: order-solid
+============================================================
+object oa
+ type = Solid
+ state = defined
+ center-3d = 0, 0, 0
+ radius = 3
+object ob
+ type = Solid
+ state = defined
+ center-3d = 0, 0, 0
+ radius = 3
+============================================================

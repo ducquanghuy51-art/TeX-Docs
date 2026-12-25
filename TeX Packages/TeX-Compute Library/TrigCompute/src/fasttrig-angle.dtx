@@ -196,7 +196,7 @@
 \cs_new_protected:Npn \@@_ag_finish:
   {
     \tl_set_eq:NN \l_@@_ag_norm_tl \l_@@_ag_pm_tl
-    \bool_do_while:nn
+    \bool_while_do:nn
       {
         \int_compare_p:n
           { \tc_rat_cmp:VV \l_@@_ag_norm_tl \l_@@_ag_zero_tl < 0 }
@@ -205,7 +205,7 @@
         \tl_set:Ne \l_@@_ag_norm_tl
           { \tc_rat_add:VV \l_@@_ag_norm_tl \l_@@_ag_two_tl }
       }
-    \bool_do_while:nn
+    \bool_while_do:nn
       {
         \int_compare_p:n
           { \tc_rat_cmp:VV \l_@@_ag_norm_tl \l_@@_ag_two_tl >= 0 }

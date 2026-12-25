@@ -1,0 +1,56 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-graph
+============================================================
+object oa
+ type = Graph
+ state = defined
+ vertices = A, B, C
+ edges = A-B:2, B-C:3
+object ob
+ type = Graph
+ state = defined
+ vertices = A, B, C
+ edges = A-B:2, B-C:3
+============================================================
+============================================================
+TEST 2: order-path
+============================================================
+object oa
+ type = Path
+ state = defined
+ graph = A-B:2, B-C:3
+ source = A
+ target-node = C
+object ob
+ type = Path
+ state = defined
+ graph = A-B:2, B-C:3
+ source = A
+ target-node = C
+============================================================
+============================================================
+TEST 3: order-tree
+============================================================
+object oa
+ type = Tree
+ state = defined
+ graph = A-B:2, B-C:3
+object ob
+ type = Tree
+ state = defined
+ graph = A-B:2, B-C:3
+============================================================
+============================================================
+TEST 4: order-lattice
+============================================================
+object oa
+ type = Lattice
+ state = defined
+ points = (0,0), (2,0), (0,2)
+object ob
+ type = Lattice
+ state = defined
+ points = (0,0), (2,0), (0,2)
+============================================================

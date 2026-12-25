@@ -21,7 +21,7 @@ input   = ["eq!", "range-spec", "param", "op"]
 solve   = { keys = [], fields = { status = "text", roots = "list<real>", count = "int", general = "text" } }
 limits  = {}
 uses    = []
-order_example = { eq = "sin(x) = 1/2" }
+order_example = { eq = "{sin(x) = 1/2}" }
 
 [objects.Transform]
 module  = "transform"

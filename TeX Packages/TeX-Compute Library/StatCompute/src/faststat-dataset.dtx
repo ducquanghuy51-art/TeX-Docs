@@ -152,7 +152,12 @@
       {
         \tl_set:Ne \l_@@_ds_tmp_tl { \tl_trim_spaces:n {##1} }
         \tl_if_blank:VF \l_@@_ds_tmp_tl
-          { \seq_put_right:NV \l_@@_ds_xs_seq \l_@@_ds_tmp_tl }
+          {
+            \regex_match:nVTF
+              { \A [+\-]? \d+ (?: \. \d+ )? \Z } \l_@@_ds_tmp_tl
+              { \seq_put_right:NV \l_@@_ds_xs_seq \l_@@_ds_tmp_tl }
+              { \seq_clear:N \l_@@_ds_xs_seq }
+          }
       }
     \seq_if_empty:NTF \l_@@_ds_xs_seq
       { \tc_object_fail:nnn { bad-input } { } { data } }

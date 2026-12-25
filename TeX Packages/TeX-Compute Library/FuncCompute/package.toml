@@ -32,7 +32,7 @@ solve   = { keys = [], fields = { path = "list<point>", conic-type = "text", int
 draw    = { keys = [], reads = ["path", "conic-type"] }
 limits  = {}
 uses    = []
-order_example = { eq = "x^2 + y^2 = 1" }
+order_example = { eq = "{x^2 + y^2 = 1}" }
 
 [objects.ODE]
 module  = "ode"
@@ -42,4 +42,4 @@ solve   = { keys = [], fields = { points = "list<point>", final-value = "real", 
 draw    = { keys = [], reads = ["points", "final-value"] }
 limits  = {}
 uses    = []
-order_example = { eq = "y' = y", init-point = "{(0, 1)}", lower-bound = "0", upper-bound = "1", step-size = "0.1" }
+order_example = { eq = "{y' = y}", init-point = "{(0, 1)}", lower-bound = "0", upper-bound = "1", step-size = "0.1" }

@@ -23,14 +23,14 @@
   \CalcShow{ id = ob }
 }
 \TEST{order-curve}{
-  \CalcDefineCurve{ id = oa, eq = x^2 + y^2 = 1 }
-  \CalcDefineCurve{ id = ob, eq = x^2 + y^2 = 1 }
+  \CalcDefineCurve{ id = oa, eq = {x^2 + y^2 = 1} }
+  \CalcDefineCurve{ id = ob, eq = {x^2 + y^2 = 1} }
   \CalcShow{ id = oa }
   \CalcShow{ id = ob }
 }
 \TEST{order-ode}{
-  \CalcDefineODE{ id = oa, eq = y' = y, init-point = {(0, 1)}, lower-bound = 0, upper-bound = 1, step-size = 0.1 }
-  \CalcDefineODE{ id = ob, step-size = 0.1, upper-bound = 1, lower-bound = 0, init-point = {(0, 1)}, eq = y' = y }
+  \CalcDefineODE{ id = oa, eq = {y' = y}, init-point = {(0, 1)}, lower-bound = 0, upper-bound = 1, step-size = 0.1 }
+  \CalcDefineODE{ id = ob, step-size = 0.1, upper-bound = 1, lower-bound = 0, init-point = {(0, 1)}, eq = {y' = y} }
   \CalcShow{ id = oa }
   \CalcShow{ id = ob }
 }

@@ -17,8 +17,8 @@
   \TrigShow{ id = ob }
 }
 \TEST{order-equation}{
-  \TrigDefineEquation{ id = oa, eq = sin(x) = 1/2 }
-  \TrigDefineEquation{ id = ob, eq = sin(x) = 1/2 }
+  \TrigDefineEquation{ id = oa, eq = {sin(x) = 1/2} }
+  \TrigDefineEquation{ id = ob, eq = {sin(x) = 1/2} }
   \TrigShow{ id = oa }
   \TrigShow{ id = ob }
 }

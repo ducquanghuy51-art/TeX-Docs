@@ -278,8 +278,15 @@
         \tl_set:Ne \l_@@_km_tmp_tl { \tl_trim_spaces:n {##1} }
         \tl_if_blank:VF \l_@@_km_tmp_tl
           {
-            \seq_if_in:NVF \l_@@_km_ms_seq \l_@@_km_tmp_tl
-              { \seq_put_right:NV \l_@@_km_ms_seq \l_@@_km_tmp_tl }
+            \regex_match:nVTF { \A \d+ \Z } \l_@@_km_tmp_tl
+              {
+                \seq_if_in:NVF \l_@@_km_ms_seq \l_@@_km_tmp_tl
+                  { \seq_put_right:NV \l_@@_km_ms_seq \l_@@_km_tmp_tl }
+              }
+              {
+                \bool_set_false:N \l_@@_km_ok_bool
+                \tc_object_fail:nnn { bad-input } { } { minterms }
+              }
           }
       }
     \seq_clear:N \l_@@_km_vs_seq
