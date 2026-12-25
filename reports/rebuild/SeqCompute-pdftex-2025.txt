@@ -1,5 +1,5 @@
 status: failure
-sha: e124fc2f8c117902666ceb8eb72bec285eaa3b0d
+sha: 4b0d9b2742ddb62de2f79bf0a0e0120d399fca3e
 job: SeqCompute-pdftex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
