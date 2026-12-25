@@ -39,6 +39,7 @@
 \cs_generate_variant:Nn \prop_item:Nn { Ne }
 \cs_generate_variant:Nn \prop_get:NnNTF { NeNTF }
 \cs_generate_variant:Nn \regex_match:NnTF { NVTF }
+\cs_generate_variant:Nn \regex_match:nnTF { nVTF }
 \cs_generate_variant:Nn \regex_extract_all:NnN { NVN }
 \cs_generate_variant:Nn \regex_split:nnN { nVN }
 \cs_generate_variant:Nn \str_case:nnF { VnF }
@@ -174,7 +175,8 @@
     \@@_ev_set:nnn { \l_@@_ev_r_int } { \l_@@_ev_c_int } {#4} }
 \cs_new_protected:Npn \@@_ev_parse_item:n #1 {
     \bool_if:NT \l_@@_ev_ok_bool {
-        \seq_set_split:Nnn \l_@@_ev_parts_seq { : } {#1}
+        \tl_set:Nn \l_@@_ev_tmp_tl {#1}
+        \regex_split:nVN { : } \l_@@_ev_tmp_tl \l_@@_ev_parts_seq
         \int_compare:nNnTF { \seq_count:N \l_@@_ev_parts_seq } = { 2 } {
             \tl_set:Ne \l_@@_ev_k_tl { \seq_item:Nn \l_@@_ev_parts_seq { 1 } }
             \regex_replace_all:nnN { \s+ } { } \l_@@_ev_k_tl
@@ -185,7 +187,7 @@
 \cs_new_protected:Npn \@@_ev_item_row: {
     \str_if_eq:VnTF \l_@@_ev_k_tl { union }
       { \@@_ev_add_row:nnnn { -1 } { 0 } { {0}{1} } { \l_@@_ev_v_tl } } {
-        \tl_if_in:NnTF \l_@@_ev_k_tl { | }
+        \regex_match:nVTF { \| } \l_@@_ev_k_tl
           { \@@_ev_cond_row: } {
             \exp_args:NV \@@_ev_mask:nN \l_@@_ev_k_tl \l_@@_ev_m_int
             \bool_if:NT \l_@@_ev_ok_bool {
@@ -196,7 +198,7 @@
                     { 2 } { \@@_ev_sin:n {2} }
                     { 4 } { \@@_ev_sin:n {4} } } } } } }
 \cs_new_protected:Npn \@@_ev_cond_row: {
-    \seq_set_split:NnV \l_@@_ev_parts_seq { | } \l_@@_ev_k_tl
+    \regex_split:nVN { \| } \l_@@_ev_k_tl \l_@@_ev_parts_seq
     \int_compare:nNnTF { \seq_count:N \l_@@_ev_parts_seq } = { 2 } {
         \tl_set:Ne \l_@@_ev_a_tl { \seq_item:Nn \l_@@_ev_parts_seq { 1 } }
         \tl_set:Ne \l_@@_ev_b_tl { \seq_item:Nn \l_@@_ev_parts_seq { 2 } }
