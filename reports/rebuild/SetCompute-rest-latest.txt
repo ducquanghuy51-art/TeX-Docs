@@ -1,5 +1,5 @@
 status: failure
-sha: 43bc939ea13a57cbef64fceb0ebe9890d501212d
+sha: 705957b995b3a2f6f5dc4381ea0210ddfaf7e9d8
 job: SetCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -12,29 +12,70 @@ tầng nhanh: 0 lỗi, 1 gói
   SetCompute: oracle realset --self-test
   SetCompute: oracle venn --self-test
   SetCompute: oracle.py
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 894, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in main
-    errors += run_rest_checks(packages)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 820, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 354, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 320, in check_object
-    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
-RuntimeError: SetCompute/Venn (pdflatex):
-`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-ked/tccore-setup.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-command.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-finite.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-realset.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-venn.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-logic.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-karnaugh.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file job.aux.
-! Missing ) inserted for expression.
-<to be read again> 
-                   >
-l.6 ..., sets = {A:10, B:8, A&B:3}, universe = 20}
-                                                  
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
+  SetCompute: bỏ qua images.py (stub)
+[ctan] SetCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/15)
+Error: failed to find any reference or expectation file for contract-atomic-01!
 
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[oracle-self-test] SetCompute/karnaugh: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/oracle/karnaugh.py --self-test` trả mã 1
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/oracle/karnaugh.py", line 179, in <module>
+    cli(sys.modules[__name__])
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 121, in cli
+    _self_test(module)
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 104, in _self_test
+    raise AssertionError(f"EXAMPLE[{idx}]: mong đợi {expected!r}, nhận {got!r}")
+AssertionError: EXAMPLE[0]: mong đợi {'simplified': "a' + b'", 'implicants': "a',b'", 'literal-count': '2'}, nhận {'simplified': "b' + a'", 'implicants': "b',a'", 'literal-count': '2'}
+
+[G1] SetCompute/Finite (pdflatex) c0.elements: mong đợi '1,2,3', nhận '1,2'
+[G1] SetCompute/Finite (pdflatex) c0.size: mong đợi '3', nhận '2'
+[G1] SetCompute/Finite (pdflatex) c0.is-subset: mong đợi 'false', nhận 'true'
+[G1] SetCompute/Finite (pdflatex) c0.power-count: mong đợi '8', nhận '4'
+[G1] SetCompute/Finite (pdflatex) c1.elements: mong đợi '2', nhận '1,2'
+[G1] SetCompute/Finite (pdflatex) c1.size: mong đợi '1', nhận '2'
+[G1] SetCompute/Finite (pdflatex) c1.is-subset: mong đợi 'false', nhận 'true'
+[G1] SetCompute/Finite (pdflatex) c1.power-count: mong đợi '2', nhận '4'
+[G1] SetCompute/Finite (pdflatex) c2.elements: mong đợi '1', nhận ''
+[G1] SetCompute/Finite (pdflatex) c2.size: mong đợi '1', nhận '0'
+[G1] SetCompute/Finite (pdflatex) c2.is-empty: mong đợi 'false', nhận 'true'
+[G1] SetCompute/Finite (pdflatex) c2.is-subset: mong đợi 'false', nhận 'true'
+[G1] SetCompute/Finite (pdflatex) c2.power-count: mong đợi '2', nhận '1'
+[G1] SetCompute/Finite (pdflatex) c3.elements: mong đợi '1,3', nhận ''
+[G1] SetCompute/Finite (pdflatex) c3.size: mong đợi '2', nhận '0'
+[G1] SetCompute/Finite (pdflatex) c3.is-empty: mong đợi 'false', nhận 'true'
+[G1] SetCompute/Finite (pdflatex) c3.is-subset: mong đợi 'false', nhận 'true'
+[G1] SetCompute/Finite (pdflatex) c3.power-count: mong đợi '4', nhận '1'
+[G1] SetCompute/Finite (pdflatex) c4.is-subset: mong đợi 'false', nhận 'true'
+[G1] SetCompute/Finite (pdflatex) c4.pairs: mong đợi '(1,2),(1,3),(2,2),(2,3)', nhận '(1,1),(1,2),(2,1),(2,2)'
+[G1] SetCompute/finite: còn 687 sai khác nữa
+[G1] SetCompute/Logic (pdflatex) batch@0: TIMEOUT after 120s
+[G1] SetCompute/RealSet (pdflatex) c0.normalized: mong đợi '[0,2]', nhận '[{0}{1},{2}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c1.normalized: mong đợi '(0,2)', nhận '({0}{1},{2}{1})'
+[G1] SetCompute/RealSet (pdflatex) c2.normalized: mong đợi '[1,1]', nhận '[{1}{1},{1}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c5.normalized: mong đợi '(-inf,3]', nhận '(-inf,{3}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c7.normalized: mong đợi '(-8/3,-2]', nhận '({-8}{3},{-2}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c9.normalized: mong đợi '(-8,3]', nhận '({-8}{1},{3}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c10.normalized: mong đợi '[-5/3,5]', nhận '[{-5}{3},{5}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c12.normalized: mong đợi '[-8/3,3]', nhận '[{-8}{3},{3}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c13.normalized: mong đợi '[-4/3,1)', nhận '[{-4}{3},{1}{1})'
+[G1] SetCompute/RealSet (pdflatex) c14.normalized: mong đợi '[-5,-3]', nhận '[{-5}{1},{-3}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c15.normalized: mong đợi '(3,10/3]', nhận '({3}{1},{10}{3}]'
+[G1] SetCompute/RealSet (pdflatex) c17.normalized: mong đợi '(-6,2/3)', nhận '({-6}{1},{2}{3})'
+[G1] SetCompute/RealSet (pdflatex) c18.normalized: mong đợi '[-5,-8/3]', nhận '[{-5}{1},{-8}{3}]'
+[G1] SetCompute/RealSet (pdflatex) c20.normalized: mong đợi '[-3,1]', nhận '[{-3}{1},{1}{1}]'
+[G1] SetCompute/RealSet (pdflatex) c21.normalized: mong đợi '(5/3,2)', nhận '({5}{3},{2}{1})'
+[G1] SetCompute/RealSet (pdflatex) c23.normalized: mong đợi '[-8,0)', nhận '[{-8}{1},{0}{1})'
+[G1] SetCompute/RealSet (pdflatex) c28.normalized: mong đợi '(-9,-5/2]', nhận '({-9}{1},{-5}{2}]'
+[G1] SetCompute/RealSet (pdflatex) c31.normalized: mong đợi '(2/3,4)', nhận '({2}{3},{4}{1})'
+[G1] SetCompute/RealSet (pdflatex) c36.normalized: mong đợi '(-1,3/2)', nhận '({-1}{1},{3}{2})'
+[G1] SetCompute/RealSet (pdflatex) c38.normalized: mong đợi '(-1/2,10/3)', nhận '({-1}{2},{10}{3})'
+[G1] SetCompute/realset: còn 76 sai khác nữa
+HỎNG: 45 lỗi
