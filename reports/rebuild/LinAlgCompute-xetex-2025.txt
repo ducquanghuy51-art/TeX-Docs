@@ -1,5 +1,5 @@
 status: failure
-sha: 7e68ca896fe338eafc2049c46dff1f92db83aa90
+sha: f17acf85a73c05cb14bf499d99fb194f96c2c426
 job: LinAlgCompute-xetex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -8,20 +8,18 @@ tầng nhanh: 0 lỗi, 1 gói
 Installing dependency: ../core
 Running checks on
   contract-atomic-01 (1/14)
-          --> failed
-
   contract-groups-01 (2/14)
   contract-keys-01 (3/14)
-          --> failed
-
   contract-load-01 (4/14)
   contract-load-02 (5/14)
   contract-order-01 (6/14)
-          --> failed
-
   matrix-01 (7/14)
   objective-01 (8/14)
+          --> failed
+
   objective-draw-01 (9/14)
+          --> failed
+
   reaction-01 (10/14)
   region-01 (11/14)
   region-draw-01 (12/14)
@@ -35,9 +33,8 @@ Running checks on
 
 
   Check failed with difference files
-  - ./build/test/contract-atomic-01.xetex.diff
-  - ./build/test/contract-keys-01.xetex.diff
-  - ./build/test/contract-order-01.xetex.diff
+  - ./build/test/objective-01.xetex.diff
+  - ./build/test/objective-draw-01.xetex.diff
   - ./build/test/region-draw-01.xetex.diff
   - ./build/test/system-01.xetex.diff
   - ./build/test/system-draw-01.xetex.diff
