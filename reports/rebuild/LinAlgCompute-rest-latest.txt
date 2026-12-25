@@ -1,17 +1,4 @@
-status: success
-sha: d47a3c090b08dde886d46ea3076101423133a1a7
+status: cancelled
+sha: 222f53730f94a374c4e92cda5df01a7286d64b36
 job: LinAlgCompute-rest-latest
 
-tầng nhanh: 0 lỗi, 1 gói
-  LinAlgCompute: l3build doc
-  LinAlgCompute: l3build ctan
-  LinAlgCompute: cài sạch
-  LinAlgCompute: oracle matrix --self-test
-  LinAlgCompute: oracle objective --self-test
-  LinAlgCompute: oracle reaction --self-test
-  LinAlgCompute: oracle region --self-test
-  LinAlgCompute: oracle system --self-test
-  LinAlgCompute: oracle.py
-  LinAlgCompute: images.py
-  LinAlgCompute: legacy.py
-ĐẠT
