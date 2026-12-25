@@ -1,9 +1,10 @@
-status: failure
-sha: 503b034927166b92be306e1d575bfa263d8aa2f5
+status: success
+sha: ff470a717cce74604711e7a58cf9cf8c93b1a0c7
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: l3build doc
+  LinAlgCompute: l3build ctan
   LinAlgCompute: cài sạch
   LinAlgCompute: oracle matrix --self-test
   LinAlgCompute: oracle objective --self-test
@@ -13,55 +14,4 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
   LinAlgCompute: legacy.py
-[doc] LinAlgCompute: `l3build doc` trả mã 1
-nc/dvips/lm/lm
--rm.enc}{/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/enc
-/dvips/lm/lm-mathit.enc}] [6] [7] [8]) (./fastlinalg-system.dtx [9] [10]
-[11] [12] [13] [14] [15]) (./fastlinalg-matrix.dtx [16] [17] [18] [19] [20]
-[21] [22] [23]) (./fastlinalg-region.dtx [24] [25] [26] [27] [28] [29])
-(./fastlinalg-objective.dtx [30] [31] [32] [33] [34] [35] [36] [37] [38])
-(./fastlinalg-reaction.dtx [39] [40] [41] [42] [43]) (./fastlinalg-api.dtx
-[44] [45]) (./fastlinalg-draw.dtx) (./fastlinalg-draw-system.dtx [46] [47]
-[48]) (./fastlinalg-draw-region.dtx [49] [50] [51] [52])
-(./fastlinalg-draw-objective.dtx [53] [54]) [55] (./fastlinalg.aux)
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `fastlinalg.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-
-Package rerunfilecheck Warning: File `fastlinalg.hd' has changed. Rerun.
-
- )
-(see the transcript file for additional information)</home/runner/work/_temp/se
-tup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></home/runn
-er/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmmi10
-.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/
-public/lm/lmmi6.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-di
-st/fonts/type1/public/lm/lmr10.pfb></home/runner/work/_temp/setup-texlive-actio
-n/2026/texmf-dist/fonts/type1/public/lm/lmr12.pfb></home/runner/work/_temp/setu
-p-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb></home/runner/
-work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb>
-</home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/publi
-c/lm/lmr8.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fon
-ts/type1/public/lm/lmss10.pfb></home/runner/work/_temp/setup-texlive-action/202
-6/texmf-dist/fonts/type1/public/lm/lmss17.pfb></home/runner/work/_temp/setup-te
-xlive-action/2026/texmf-dist/fonts/type1/public/lm/lmss8.pfb></home/runner/work
-/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmsso8.pfb></
-home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/
-lm/lmsy10.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fon
-ts/type1/public/lm/lmsy6.pfb></home/runner/work/_temp/setup-texlive-action/2026
-/texmf-dist/fonts/type1/public/lm/lmsy9.pfb></home/runner/work/_temp/setup-texl
-ive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></home/runner/work/
-_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></ho
-me/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm
-/lmtt9.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/
-type1/public/lm/lmtti10.pfb>
-Output written on fastlinalg.pdf (55 pages, 554190 bytes).
-Transcript written on fastlinalg.log.
- ! Compilation failed
-
-HỎNG: 1 lỗi
+ĐẠT
