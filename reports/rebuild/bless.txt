@@ -1,5 +1,5 @@
 status: success
-sha: fc6a3a9734c0b405df40c757a33dc3d22d1bc8d6
+sha: 8d297f21e7c5c38215ba4a87e6713bcd2631f21a
 job: bless
 
 === Blessing TrigCompute (pdftex): contract-atomic-01 ===
@@ -27,11 +27,6 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: atomic-angle
 ============================================================
-! Undefined control sequence.
-<argument> \str_lowercase:V 
-                            \l__fasttrig_ag_ang_tl 
-l.16 }
-      
 ============================================================
 
 ============================================================
@@ -42,11 +37,6 @@ TEST 2: atomic-equation
 ============================================================
 TEST 3: atomic-transform
 ============================================================
-! Undefined control sequence.
-<argument> \str_lowercase:V 
-                            \l__fasttrig_tf_expr_tl 
-l.24 }
-      
 ============================================================
 
 ============================================================
@@ -63,6 +53,5 @@ TEST 5: atomic-triangle
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on contract-atomic-01.log.
