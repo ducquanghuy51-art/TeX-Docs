@@ -1,5 +1,5 @@
-status: failure
-sha: 109278ae8a01b440b59d43bfc3bd3c0ec5a90594
+status: success
+sha: ca2e0aff822a743416a75aff268b35bc2da5c8d6
 job: GraphCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -11,17 +11,5 @@ tầng nhanh: 0 lỗi, 1 gói
   GraphCompute: oracle path --self-test
   GraphCompute: oracle tree --self-test
   GraphCompute: oracle.py
-  GraphCompute: bỏ qua images.py (stub)
-[ctan] GraphCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  contract-atomic-01 (1/14)
-Error: failed to find any reference or expectation file for contract-atomic-01!
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 1 lỗi
+  GraphCompute: images.py
+ĐẠT
