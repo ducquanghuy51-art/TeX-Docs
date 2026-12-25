@@ -821,3 +821,15 @@ type    = "list<real>"
 meaning = "Tâm trong không gian 3D"
 owner   = "fastgeo"
 example = "{0, 0, 0}"
+
+[keys.show-projections]
+type    = "bool"
+meaning = "Vẽ nét đứt chiếu đỉnh xuống trục tọa độ"
+owner   = "fastlinalg"
+example = "true"
+
+[keys.beamer]
+type    = "bool"
+meaning = "Bọc từng bước vẽ trong overlay beamer \\only<k>"
+owner   = "fastlinalg"
+example = "true"

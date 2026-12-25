@@ -26,7 +26,7 @@ module  = "region"
 meaning = "Miền nghiệm trong mặt phẳng của hệ bất phương trình tuyến tính 2 ẩn"
 input   = ["ineq!", "vars", "points"]
 solve   = { keys = [], fields = { status = "text", vertex-count = "int", vertices = "list<point>", vertex-names = "list<text>", vertex-in = "list<bool>", area = "rat", lattice = "int", points-inside = "list<bool>" } }
-draw    = { keys = ["window", "step", "show"], reads = ["ineq", "status", "vertices", "vertex-names", "vertex-in"] }
+draw    = { keys = ["window", "step", "show", "show-projections", "beamer"], reads = ["ineq", "status", "vertices", "vertex-names", "vertex-in"] }
 limits  = {}
 uses    = []
 

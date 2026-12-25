@@ -45,7 +45,11 @@
 \seq_new:N \l_@@_rdraw_iseq_seq
 \int_new:N \l_@@_rdraw_idx_int
 \int_new:N \l_@@_rdraw_step_int
+\tl_new:N \l_@@_rdraw_proj_tl
+\tl_new:N \l_@@_rdraw_bmr_tl
 \bool_new:N \l_@@_rdraw_first_bool
+\bool_new:N \l_@@_rdraw_proj_bool
+\bool_new:N \l_@@_rdraw_bmr_bool
 \cs_new:Npn \@@_rdraw_fp:n #1
   { \fp_eval:n { \@@_rdraw_fp_aux:nn #1 } }
 \cs_new:Npn \@@_rdraw_fp_aux:nn #1#2 { (#1)/(#2) }
@@ -141,8 +145,29 @@
         \@@_rdraw_vert:nn ##1
       }
   }
+\cs_new_protected:Npn \@@_rdraw_proj:nn #1#2
+  {
+    \bool_if:NT \l_@@_rdraw_proj_bool
+      {
+        \fp_set:Nn \l_@@_rdraw_x_fp { \@@_rdraw_fp:n {#1} }
+        \fp_set:Nn \l_@@_rdraw_y_fp { \@@_rdraw_fp:n {#2} }
+        \fp_compare:nNnF { \l_@@_rdraw_x_fp } = { 0 }
+          {
+            \tc_draw_segment:nee { grid }
+              { ( \fp_use:N \l_@@_rdraw_x_fp , \fp_use:N \l_@@_rdraw_y_fp ) }
+              { ( \fp_use:N \l_@@_rdraw_x_fp , 0 ) }
+          }
+        \fp_compare:nNnF { \l_@@_rdraw_y_fp } = { 0 }
+          {
+            \tc_draw_segment:nee { grid }
+              { ( \fp_use:N \l_@@_rdraw_x_fp , \fp_use:N \l_@@_rdraw_y_fp ) }
+              { ( 0 , \fp_use:N \l_@@_rdraw_y_fp ) }
+          }
+      }
+  }
 \cs_new_protected:Npn \@@_rdraw_vert:nn #1#2
   {
+    \@@_rdraw_proj:nn {#1} {#2}
     \use:e
       {
         \exp_not:N \tc_draw_point:nnn
@@ -158,14 +183,37 @@
             { \l_@@_rdraw_idx_int } }
       }
   }
+\cs_new_protected:Npn \@@_rdraw_unbounded:
+  {
+    \str_if_eq:VnT \l_@@_rdraw_stat_tl { unbounded }
+      {
+        \tc_draw_label:nnnn { label }
+          { ( 0.8 , 0.8 ) } { above~right } { $\nearrow$ }
+      }
+  }
 \cs_new_protected:Npn \@@_rdraw_lines:n #1
   {
     \int_step_inline:nn {#1}
       {
-        \use:e
+        \bool_lazy_and:nnTF
+          { \l_@@_rdraw_bmr_bool }
+          { \cs_if_exist_p:N \only }
           {
-            \exp_not:N \@@_rdraw_line:nnnn
-            \seq_item:Nn \l_@@_reg_hp_seq {##1}
+            \only<##1->
+              {
+                \use:e
+                  {
+                    \exp_not:N \@@_rdraw_line:nnnn
+                    \seq_item:Nn \l_@@_reg_hp_seq {##1}
+                  }
+              }
+          }
+          {
+            \use:e
+              {
+                \exp_not:N \@@_rdraw_line:nnnn
+                \seq_item:Nn \l_@@_reg_hp_seq {##1}
+              }
           }
       }
   }
@@ -238,10 +286,19 @@
     \tc_key_get:nN { show } \l_@@_rdraw_show_tl
     \tl_if_empty:NT \l_@@_rdraw_show_tl
       { \tl_set:Nn \l_@@_rdraw_show_tl { region } }
+    \tc_key_get:nN { show-projections } \l_@@_rdraw_proj_tl
+    \str_if_eq:VnTF \l_@@_rdraw_proj_tl { true }
+      { \bool_set_true:N \l_@@_rdraw_proj_bool }
+      { \bool_set_false:N \l_@@_rdraw_proj_bool }
+    \tc_key_get:nN { beamer } \l_@@_rdraw_bmr_tl
+    \str_if_eq:VnTF \l_@@_rdraw_bmr_tl { true }
+      { \bool_set_true:N \l_@@_rdraw_bmr_bool }
+      { \bool_set_false:N \l_@@_rdraw_bmr_bool }
     \@@_rdraw_window:
     \tc_draw_begin:e { \l_@@_rdraw_win_tl }
     \tc_draw_axes:n { xy }
     \@@_rdraw_body:
+    \@@_rdraw_unbounded:
     \tc_draw_end:
   }
 %</code>

@@ -42,7 +42,7 @@
 % \cs{LPSolveMatrix} & N3 & id!, entries, op, left, right, scalar, power, limit, locale, on-error, preset \\
 % \cs{LPDefineRegion} & N2 & id!, ineq!, vars, points, locale, on-error, preset \\
 % \cs{LPSolveRegion} & N3 & id!, ineq, vars, points, limit, locale, on-error, preset \\
-% \cs{LPDrawRegion} & N5 & id!, theme, style, window, step, show, locale, on-error, preset \\
+% \cs{LPDrawRegion} & N5 & id!, theme, style, window, step, show, show-projections, beamer, locale, on-error, preset \\
 % \cs{LPDefineObjective} & N2 & id!, expr!, region!, vars, goal, domain, locale, on-error, preset \\
 % \cs{LPSolveObjective} & N3 & id!, expr, vars, region, goal, domain, limit, locale, on-error, preset \\
 % \cs{LPDrawObjective} & N5 & id!, theme, style, window, locale, on-error, preset \\
@@ -53,6 +53,7 @@
 % \section{Keys}
 % {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}
 % Key & Type & Default & Meaning \\
+% beamer & bool &  & Bọc từng bước vẽ trong overlay beamer \only<k> \\
 % domain & choice & real & Miền giá trị của biến tối ưu \\
 % entries & text &  & Các phần tử của ma trận theo hàng \\
 % eq & list<text> &  & Danh sách phương trình tuyến tính \\
@@ -72,13 +73,14 @@
 % preset & text &  & Tên bộ thiết lập khóa đặt trước \\
 % reaction & text &  & Phương trình phản ứng hóa học cần cân bằng \\
 % region & ref &  & Mã đối tượng miền nghiệm Region \\
-% right & ref &  & Đối tượng bên phải trong phép toán hai ngôi \\
 % \end{tabular}}\par\medskip
 %
 % {\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{3.4cm}@{}}
 % Key & Type & Default & Meaning \\
+% right & ref &  & Đối tượng bên phải trong phép toán hai ngôi \\
 % scalar & rat &  & Hệ số nhân vô hướng \\
 % show & choice & region & Chế độ hiển thị khi vẽ miền nghiệm \\
+% show-projections & bool &  & Vẽ nét đứt chiếu đỉnh xuống trục tọa độ \\
 % step & int &  & Số bước hiển thị khi vẽ từng bất phương trình \\
 % style & map<text> &  & Ghi đè kiểu theo vai trò: {vai-trò = {khóa TikZ}} \\
 % theme & text &  & Tên theme dùng khi vẽ \\

@@ -108,7 +108,7 @@
     \tc_object_commit:
   }
 \tc_command_new:nnn { LPDrawRegion }
-  { id! , theme , style , window , step , show , locale , on-error , preset }
+  { id! , theme , style , window , step , show , show-projections , beamer , locale , on-error , preset }
   {
     \tc_object_begin:nnnn { Region } { draw } { LPDrawRegion } { }
     \tc_object_if_ok:T { \tc_draw_scope:n { \fastlinalg_region_draw: } }
