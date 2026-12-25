@@ -1,13 +1,7 @@
-status: failure
-sha: 7b79724d17e3ca52d16af579896842b8a89f306f
+status: success
+sha: ca2e0aff822a743416a75aff268b35bc2da5c8d6
 job: FuncCompute-luatex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
   FuncCompute: l3build check
-[check] FuncCompute: `l3build check -e luatex` trả mã 1
-Installing dependency: ../core
-Running checks on
-  calculus-01 (1/14)
-Error: failed to find any reference or expectation file for calculus-01!
-
-HỎNG: 1 lỗi
+ĐẠT
