@@ -52,8 +52,8 @@
 \cs_generate_variant:Nn \tc_rat_cmp:nn { Vn }
 \cs_generate_variant:Nn \tc_rat_sign:n { V }
 \cs_generate_variant:Nn \tc_object_fail:nnn { nVn }
-\tl_const:Nn \c_@@_ev_z_tl { { 0 } { 1 } }
-\tl_const:Nn \c_@@_ev_o_tl { { 1 } { 1 } }
+\tl_const:Nn \c_@@_ev_z_tl { {0}{1} }
+\tl_const:Nn \c_@@_ev_o_tl { {1}{1} }
 \prop_new:N \l_@@_ev_mat_prop
 \prop_new:N \l_@@_ev_sin_prop
 \prop_new:N \l_@@_ev_ps_prop
@@ -261,7 +261,7 @@
     \str_if_eq:VVF \l_@@_ev_f_tl \c_@@_ev_z_tl {
         \int_step_inline:nn { \l_@@_ev_c_int } {
             \tl_set:Ne \l_@@_ev_a_tl {
-                \exp_args:NVe \tc_rat_mul:nn \l_@@_ev_f_tl
+                \exp_args:Nee \tc_rat_mul:nn { \l_@@_ev_f_tl }
                   { \@@_ev_get:nn {#2} {##1} } }
             \@@_ev_set:nnn {#1} {##1} {
                 \exp_args:Nee \tc_rat_sub:nn
@@ -278,8 +278,8 @@
         \tl_set:Ne \l_@@_ev_f_tl { \@@_ev_get:nn {#1} {#1} }
         \int_step_inline:nn { \l_@@_ev_c_int } {
             \@@_ev_set:nnn {#1} {##1} {
-                \exp_args:NeV \tc_rat_div:nn
-                  { \@@_ev_get:nn {#1} {##1} } \l_@@_ev_f_tl
+                \exp_args:Nee \tc_rat_div:nn
+                  { \@@_ev_get:nn {#1} {##1} } { \l_@@_ev_f_tl }
               } }
         \int_step_inline:nn { \l_@@_ev_r_int }
           { \int_compare:nF { ##1 = #1 } { \@@_ev_clear:nn {##1} {#1} } } } }
@@ -397,7 +397,7 @@
     \int_step_inline:nn { 3 } {
         \int_compare:nT { \@@_ev_bit:nn {#1} {##1} = 1 } {
             \tl_set:Ne \l_@@_ev_d_tl {
-                \exp_args:NVe \tc_rat_mul:nn \l_@@_ev_d_tl
+                \exp_args:Nee \tc_rat_mul:nn { \l_@@_ev_d_tl }
                   { \prop_item:Ne \l_@@_ev_ps_prop { \@@_ev_pow:n {##1} } } } }
       }
     \str_if_eq:VVF \l_@@_ev_u_tl \l_@@_ev_d_tl
