@@ -1,8 +1,26 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: system-draw-stub
+TEST 1: system-draw-numeric
 ============================================================
-Package tccore Info: The key 'eq' is required.
-Package tccore Info: There is no object 'd1'. Create it before reading it.
+draw begin window -5,5,-5,5
+draw grid grid 1
+draw axes axis xy
+draw line line (0,-5)--(-5,5)
+draw line line (-5,-4)--(4,5)
+draw point point (2,1) (2,1)
+draw end window 
+============================================================
+============================================================
+TEST 2: system-draw-param
+============================================================
+draw begin window -4,4,-4,4
+draw grid grid 1
+draw axes axis xy
+draw line line (-2,-4)--(4,2)
+draw line line (-4,-2)--(2,4)
+draw line line (-4,-2)--(4,-2)
+draw line line (-2,-4)--(-2,4)
+draw line line (2,-4)--(-4,2)
+draw end window 
 ============================================================

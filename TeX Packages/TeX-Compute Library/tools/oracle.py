@@ -137,6 +137,79 @@ def _load_oracle(path):
     return mod
 
 
+def _split_groups(text):
+    """Tách chuỗi {g1}{g2}... thành list [g1, g2, ...]."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        while i < n and text[i].isspace():
+            i += 1
+        if i >= n:
+            break
+        if text[i] != "{":
+            return None
+        depth, start = 0, i
+        while i < n:
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    out.append(text[start + 1 : i].strip())
+                    i += 1
+                    break
+            i += 1
+        else:
+            return None
+    return out
+
+
+def _fmt_rat_pair(pair_text):
+    parts = _split_groups(pair_text)
+    if parts and len(parts) == 2 and all(re.fullmatch(r"-?\d+", x) for x in parts):
+        p, q = parts
+        return p if q == "1" else f"{p}/{q}"
+    return None
+
+
+def _fmt_surd_triple(triple_text):
+    parts = _split_groups(triple_text)
+    if parts and len(parts) == 3 and all(re.fullmatch(r"-?\d+", x) for x in parts):
+        p, q, r = parts
+        if r == "1":
+            return p if q == "1" else f"{p}/{q}"
+        coeff = p if q == "1" else f"{p}/{q}"
+        return f"{coeff}*sqrt({r})"
+    return None
+
+
+def _normalize_braced_val(got, field_type):
+    groups = _split_groups(got)
+    if not groups:
+        return None
+    if field_type in ("list<text>", "list<int>", "list<expr>"):
+        return ", ".join(groups)
+    if field_type == "list<rat>":
+        items = [_fmt_rat_pair(g) for g in groups]
+        if all(x is not None for x in items):
+            return ", ".join(items)
+    if field_type == "list<list<rat>>":
+        rows = []
+        for g in groups:
+            inner = _split_groups(g)
+            if inner is None:
+                return None
+            items = [_fmt_rat_pair(x) for x in inner]
+            if not all(x is not None for x in items):
+                return None
+            rows.extend(items)
+        return ", ".join(rows)
+    if field_type == "list<surd>":
+        items = [_fmt_surd_triple(g) for g in groups]
+        if all(x is not None for x in items):
+            return ", ".join(items)
+    return None
+
+
 def _values_match(expected, got, field_type, tolerance):
     if got is None:
         return False
@@ -146,7 +219,13 @@ def _values_match(expected, got, field_type, tolerance):
             return abs(a - b) <= tolerance * max(1.0, abs(b))
         except ValueError:
             return False
-    return str(got).strip() == str(expected).strip()
+    got_s, exp_s = str(got).strip(), str(expected).strip()
+    if got_s == exp_s:
+        return True
+    norm = _normalize_braced_val(got_s, field_type)
+    if norm is not None and norm == exp_s:
+        return True
+    return False
 
 
 def compare_batch(batch_tex, env, engine="pdflatex"):

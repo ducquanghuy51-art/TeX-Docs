@@ -99,7 +99,8 @@
     \tl_clear:N \l_@@_odraw_poly_tl
     \tl_if_blank:VF \l_@@_odraw_verts_tl
       {
-        \tl_set:Ne \l_@@_odraw_verts_tl { \tl_to_str:V \l_@@_odraw_verts_tl }
+        \tl_set:Ne \l_@@_odraw_verts_tl
+          { \tl_to_str:V \l_@@_odraw_verts_tl }
         \regex_replace_all:nnN { \s+ } { } \l_@@_odraw_verts_tl
         \regex_extract_all:nVN { \( [^(),]+ , [^(),]+ \) }
           \l_@@_odraw_verts_tl \l_tmpa_seq
@@ -135,11 +136,14 @@
       { \tc_object_fail:nn { not-solved } { \tc_object_id: } }
       {
         \exp_args:Ne \tc_number_read:nN
-          { \clist_item:Nn \l_@@_odraw_cf_tl {1} } \l_@@_odraw_oa_tl
+          { \clist_item:Nn \l_@@_odraw_cf_tl {1} }
+          \l_@@_odraw_oa_tl
         \exp_args:Ne \tc_number_read:nN
-          { \clist_item:Nn \l_@@_odraw_cf_tl {2} } \l_@@_odraw_ob_tl
+          { \clist_item:Nn \l_@@_odraw_cf_tl {2} }
+          \l_@@_odraw_ob_tl
         \exp_args:Ne \tc_number_read:nN
-          { \clist_item:Nn \l_@@_odraw_cf_tl {3} } \l_@@_odraw_oc_tl
+          { \clist_item:Nn \l_@@_odraw_cf_tl {3} }
+          \l_@@_odraw_oc_tl
         \tc_key_get:nN { window } \l_@@_odraw_win_tl
         \tl_if_empty:NT \l_@@_odraw_win_tl
           { \tl_set:Nn \l_@@_odraw_win_tl { -5 , 5 , -5 , 5 } }
