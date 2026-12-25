@@ -3,8 +3,8 @@
 \usepackage{fastset}
 \begin{document}
 \START
-\TEST{RealSet stub}{
-  \SetSolveRealSet{id=r1, expr={[0, 2]}}
+\TEST{RealSet closed contains}{
+  \SetSolveRealSet{id=r1, expr={[0, 2]}, param=1}
   \SetVal{from=r1.normalized, into=\res}\TYPE{\res}
   \SetVal{from=r1.kind, into=\res}\TYPE{\res}
   \SetVal{from=r1.lower, into=\res}\TYPE{\res}
@@ -12,5 +12,17 @@
   \SetVal{from=r1.is-empty, into=\res}\TYPE{\res}
   \SetVal{from=r1.is-bounded, into=\res}\TYPE{\res}
   \SetVal{from=r1.contains, into=\res}\TYPE{\res}
+}
+\TEST{RealSet empty}{
+  \SetSolveRealSet{id=r2, expr={(3, 1)}}
+  \SetVal{from=r2.kind, into=\res}\TYPE{\res}
+  \SetVal{from=r2.is-empty, into=\res}\TYPE{\res}
+}
+\TEST{RealSet ray}{
+  \SetSolveRealSet{id=r3, expr={(-inf, 3]}, param=2}
+  \SetVal{from=r3.normalized, into=\res}\TYPE{\res}
+  \SetVal{from=r3.kind, into=\res}\TYPE{\res}
+  \SetVal{from=r3.is-bounded, into=\res}\TYPE{\res}
+  \SetVal{from=r3.contains, into=\res}\TYPE{\res}
 }
 \END

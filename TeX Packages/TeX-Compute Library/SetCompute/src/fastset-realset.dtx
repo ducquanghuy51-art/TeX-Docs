@@ -6,14 +6,14 @@
 %
 % \section{RealSet: subsets of the real line}
 %
-% A |RealSet| represents intervals, unions, intersections, and
-% inequalities over $\mathbb{R}$.
+% A |RealSet| parses and normalizes real intervals and rays,
+% classifying emptiness, boundedness, kind, and point membership.
 %
 % \begin{function}{\fastset_realset_define:}
 %   \begin{syntax}
 %     \cs{fastset_realset_define:}
 %   \end{syntax}
-%   Stores |expr|, |param|, and |op|. Not expandable.
+%   Stores |expr|, optional |param|, and optional |op|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastset_realset_solve:}
@@ -33,31 +33,203 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastset>
-\tl_new:N \l_@@_realset_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_rs_expr_tl
+\tl_new:N \l_@@_rs_pm_tl
+\tl_new:N \l_@@_rs_lb_tl
+\tl_new:N \l_@@_rs_rb_tl
+\tl_new:N \l_@@_rs_lo_tl
+\tl_new:N \l_@@_rs_hi_tl
+\tl_new:N \l_@@_rs_lk_tl
+\tl_new:N \l_@@_rs_uk_tl
+\tl_new:N \l_@@_rs_lv_tl
+\tl_new:N \l_@@_rs_uv_tl
+\tl_new:N \l_@@_rs_pv_tl
+\tl_new:N \l_@@_rs_kind_tl
+\seq_new:N \l_@@_rs_mt_seq
+\bool_new:N \l_@@_rs_ok_bool
+\bool_new:N \l_@@_rs_empty_bool
+\bool_new:N \l_@@_rs_bnd_bool
+\bool_new:N \l_@@_rs_in_bool
+\regex_const:Nn \c_@@_rs_int_regex
+  {
+    \A \s* ( [\(\[] ) \s* ( [^,]+? ) \s* , \s*
+    ( [^\)\]]+? ) \s* ( [\)\]] ) \s* \Z
+  }
+\cs_new_protected:Npn \@@_rs_parse_bnd:nNN #1#2#3
+  {
+    \tl_set:Ne #3 { \tl_lower_case:n { \tl_trim_spaces:n {#1} } }
+    \str_case:VnF #3
+      {
+        { -inf } { \tl_set:Nn #2 { -inf } }
+        { -infinity } { \tl_set:Nn #2 { -inf } \tl_set:Nn #3 { -inf } }
+        { inf } { \tl_set:Nn #2 { +inf } \tl_set:Nn #3 { +inf } }
+        { +inf } { \tl_set:Nn #2 { +inf } }
+        { infinity } { \tl_set:Nn #2 { +inf } \tl_set:Nn #3 { +inf } }
+        { +infinity } { \tl_set:Nn #2 { +inf } \tl_set:Nn #3 { +inf } }
+      }
+      {
+        \tl_set:Nn #2 { fin }
+        \exp_args:NnV \tc_value_read:nnNTF { rat } #3 #3
+          { }
+          {
+            \bool_set_false:N \l_@@_rs_ok_bool
+            \tc_object_fail:nnn { bad-input } {#1} { expr }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_rs_check_contains:
+  {
+    \bool_set_false:N \l_@@_rs_in_bool
+    \tl_set:Ne \l_@@_rs_pm_tl { \tc_object_item:n { param } }
+    \tl_if_blank:VF \l_@@_rs_pm_tl
+      {
+        \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_rs_pm_tl
+          \l_@@_rs_pv_tl
+          {
+            \bool_set_true:N \l_@@_rs_in_bool
+            \str_if_eq:VnT \l_@@_rs_lk_tl { fin }
+              {
+                \str_if_eq:VnTF \l_@@_rs_lb_tl { [ }
+                  {
+                    \int_compare:nNnT
+                      { \tc_rat_compare:VV \l_@@_rs_pv_tl \l_@@_rs_lv_tl }
+                      < { 0 }
+                      { \bool_set_false:N \l_@@_rs_in_bool }
+                  }
+                  {
+                    \int_compare:nNnT
+                      { \tc_rat_compare:VV \l_@@_rs_pv_tl \l_@@_rs_lv_tl }
+                      <= { 0 }
+                      { \bool_set_false:N \l_@@_rs_in_bool }
+                  }
+              }
+            \str_if_eq:VnT \l_@@_rs_uk_tl { fin }
+              {
+                \str_if_eq:VnTF \l_@@_rs_rb_tl { ] }
+                  {
+                    \int_compare:nNnT
+                      { \tc_rat_compare:VV \l_@@_rs_pv_tl \l_@@_rs_uv_tl }
+                      > { 0 }
+                      { \bool_set_false:N \l_@@_rs_in_bool }
+                  }
+                  {
+                    \int_compare:nNnT
+                      { \tc_rat_compare:VV \l_@@_rs_pv_tl \l_@@_rs_uv_tl }
+                      >= { 0 }
+                      { \bool_set_false:N \l_@@_rs_in_bool }
+                  }
+              }
+          }
+          { }
+      }
+  }
 \cs_new_protected:Npn \fastset_realset_define:
   {
-    \tc_key_get:nN { expr } \l_@@_realset_tmp_tl
-    \tc_object_put:nV { expr } \l_@@_realset_tmp_tl
+    \tc_key_get:nN { expr } \l_@@_rs_expr_tl
+    \tl_if_blank:VTF \l_@@_rs_expr_tl
+      { \tc_object_fail:nnn { bad-input } { } { expr } }
+      { \tc_object_put:nV { expr } \l_@@_rs_expr_tl }
+    \tc_key_if_given:nT { param }
+      {
+        \tc_key_get:nN { param } \l_@@_rs_pm_tl
+        \tc_object_put:nV { param } \l_@@_rs_pm_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastset_realset_solve:
   {
-    \tc_object_put:nn { normalized } { }
-    \tc_object_put:nn { kind } { interval }
-    \tc_object_put:nn { lower } { 0 }
-    \tc_object_put:nn { upper } { 0 }
-    \tc_object_put:nn { is-empty } { true }
-    \tc_object_put:nn { is-bounded } { true }
-    \tc_object_put:nn { contains } { false }
+    \bool_set_true:N \l_@@_rs_ok_bool
+    \tl_set:Ne \l_@@_rs_expr_tl { \tc_object_item:n { expr } }
+    \regex_extract_once:NVNTF \c_@@_rs_int_regex
+      \l_@@_rs_expr_tl \l_@@_rs_mt_seq
+      {
+        \tl_set:Ne \l_@@_rs_lb_tl { \seq_item:Nn \l_@@_rs_mt_seq { 2 } }
+        \tl_set:Ne \l_@@_rs_lo_tl { \seq_item:Nn \l_@@_rs_mt_seq { 3 } }
+        \tl_set:Ne \l_@@_rs_hi_tl { \seq_item:Nn \l_@@_rs_mt_seq { 4 } }
+        \tl_set:Ne \l_@@_rs_rb_tl { \seq_item:Nn \l_@@_rs_mt_seq { 5 } }
+        \@@_rs_parse_bnd:nNN { \l_@@_rs_lo_tl }
+          \l_@@_rs_lk_tl \l_@@_rs_lv_tl
+        \@@_rs_parse_bnd:nNN { \l_@@_rs_hi_tl }
+          \l_@@_rs_uk_tl \l_@@_rs_uv_tl
+        \bool_if:NT \l_@@_rs_ok_bool { \@@_rs_finish: }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { expr } }
+  }
+\cs_new_protected:Npn \@@_rs_finish:
+  {
+    \str_if_eq:VnT \l_@@_rs_lk_tl { -inf } { \tl_set:Nn \l_@@_rs_lb_tl { ( } }
+    \str_if_eq:VnT \l_@@_rs_uk_tl { +inf } { \tl_set:Nn \l_@@_rs_rb_tl { ) } }
+    \bool_set_false:N \l_@@_rs_empty_bool
+    \bool_set_false:N \l_@@_rs_bnd_bool
+    \bool_if:nT
+      { \str_if_eq_p:Vn \l_@@_rs_lk_tl { fin }
+        && \str_if_eq_p:Vn \l_@@_rs_uk_tl { fin } }
+      {
+        \bool_set_true:N \l_@@_rs_bnd_bool
+        \int_compare:nNnT
+          { \tc_rat_compare:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl } > { 0 }
+          { \bool_set_true:N \l_@@_rs_empty_bool }
+        \bool_if:nT
+          {
+            \int_compare_p:n
+              { \tc_rat_compare:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl = 0 }
+            && ! ( \str_if_eq_p:Vn \l_@@_rs_lb_tl { [ }
+                   && \str_if_eq_p:Vn \l_@@_rs_rb_tl { ] } )
+          }
+          { \bool_set_true:N \l_@@_rs_empty_bool }
+      }
+    \bool_if:NTF \l_@@_rs_empty_bool
+      {
+        \tc_object_put:nn { normalized } { empty }
+        \tc_object_put:nn { kind } { empty }
+        \tc_object_put:nn { lower } { 0 }
+        \tc_object_put:nn { upper } { 0 }
+        \tc_object_put:nn { is-empty } { true }
+        \tc_object_put:nn { is-bounded } { true }
+        \tc_object_put:nn { contains } { false }
+      }
+      {
+        \@@_rs_check_contains:
+        \@@_rs_put_nonempty:
+      }
+  }
+\cs_new_protected:Npn \@@_rs_put_nonempty:
+  {
+    \bool_if:NTF \l_@@_rs_bnd_bool
+      {
+        \int_compare:nNnTF
+          { \tc_rat_compare:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl } = { 0 }
+          { \tl_set:Nn \l_@@_rs_kind_tl { singleton } }
+          {
+            \bool_if:nTF
+              { \str_if_eq_p:Vn \l_@@_rs_lb_tl { [ }
+                && \str_if_eq_p:Vn \l_@@_rs_rb_tl { ] } }
+              { \tl_set:Nn \l_@@_rs_kind_tl { closed } }
+              {
+                \bool_if:nTF
+                  { \str_if_eq_p:Vn \l_@@_rs_lb_tl { ( }
+                    && \str_if_eq_p:Vn \l_@@_rs_rb_tl { ) } }
+                  { \tl_set:Nn \l_@@_rs_kind_tl { open } }
+                  { \tl_set:Nn \l_@@_rs_kind_tl { half-open } }
+              }
+          }
+      }
+      {
+        \bool_if:nTF
+          { \str_if_eq_p:Vn \l_@@_rs_lk_tl { -inf }
+            && \str_if_eq_p:Vn \l_@@_rs_uk_tl { +inf } }
+          { \tl_set:Nn \l_@@_rs_kind_tl { line } }
+          { \tl_set:Nn \l_@@_rs_kind_tl { ray } }
+      }
+    \tc_object_put:ne { normalized }
+      { \l_@@_rs_lb_tl \l_@@_rs_lv_tl , \l_@@_rs_uv_tl \l_@@_rs_rb_tl }
+    \tc_object_put:nV { kind } \l_@@_rs_kind_tl
+    \tc_object_put:nV { lower } \l_@@_rs_lv_tl
+    \tc_object_put:nV { upper } \l_@@_rs_uv_tl
+    \tc_object_put:nn { is-empty } { false }
+    \tc_object_put:ne { is-bounded }
+      { \bool_if:NTF \l_@@_rs_bnd_bool { true } { false } }
+    \tc_object_put:ne { contains }
+      { \bool_if:NTF \l_@@_rs_in_bool { true } { false } }
   }
 %</code>
 %    \end{macrocode}
