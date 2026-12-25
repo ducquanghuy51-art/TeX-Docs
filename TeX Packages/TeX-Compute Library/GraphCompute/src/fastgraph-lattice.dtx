@@ -109,10 +109,12 @@
         \tc_object_put:nV { points } \l_@@_lt_pts_tl
       }
   }
+\regex_const:Nn \c_@@_lt_all_regex
+  { \( [^\(\)]+ \) }
 \cs_new_protected:Npn \fastgraph_lattice_solve:
   {
     \tl_set:Ne \l_@@_lt_pts_tl { \tc_object_item:n { points } }
-    \regex_extract_all:NVN \c_@@_lt_pt_regex
+    \regex_extract_all:NVN \c_@@_lt_all_regex
       \l_@@_lt_pts_tl \l_@@_lt_raw_seq
     \seq_clear:N \l_@@_lt_pts_seq
     \seq_map_inline:Nn \l_@@_lt_raw_seq

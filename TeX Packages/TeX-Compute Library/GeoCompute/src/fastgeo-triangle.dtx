@@ -47,6 +47,8 @@
 \regex_const:Nn \c_@@_tr_pt_regex
   { \( \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* ,
     \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* \) }
+\regex_const:Nn \c_@@_tr_all_regex
+  { \( [^\(\)]+ \) }
 \cs_new_protected:Npn \fastgeo_triangle_define:
   {
     \tc_key_get:nN { points } \l_@@_tr_pts_tl
@@ -55,7 +57,7 @@
 \cs_new_protected:Npn \fastgeo_triangle_solve:
   {
     \tl_set:Ne \l_@@_tr_pts_tl { \tc_object_item:n { points } }
-    \regex_extract_all:NVN \c_@@_tr_pt_regex
+    \regex_extract_all:NVN \c_@@_tr_all_regex
       \l_@@_tr_pts_tl \l_@@_tr_raw_seq
     \int_compare:nNnTF { \seq_count:N \l_@@_tr_raw_seq } = { 3 }
       { \@@_tr_compute: }

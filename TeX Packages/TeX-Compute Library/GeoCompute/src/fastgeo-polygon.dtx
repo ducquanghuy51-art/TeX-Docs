@@ -46,6 +46,8 @@
 \regex_const:Nn \c_@@_pg_pt_regex
   { \( \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* ,
     \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* \) }
+\regex_const:Nn \c_@@_pg_all_regex
+  { \( [^\(\)]+ \) }
 \cs_new_protected:Npn \fastgeo_polygon_define:
   {
     \tc_key_get:nN { points } \l_@@_pg_pts_tl
@@ -54,7 +56,7 @@
 \cs_new_protected:Npn \fastgeo_polygon_solve:
   {
     \tl_set:Ne \l_@@_pg_pts_tl { \tc_object_item:n { points } }
-    \regex_extract_all:NVN \c_@@_pg_pt_regex
+    \regex_extract_all:NVN \c_@@_pg_all_regex
       \l_@@_pg_pts_tl \l_@@_pg_raw_seq
     \int_set:Nn \l_@@_pg_n_int { \seq_count:N \l_@@_pg_raw_seq }
     \int_compare:nTF { \l_@@_pg_n_int >= 3 }

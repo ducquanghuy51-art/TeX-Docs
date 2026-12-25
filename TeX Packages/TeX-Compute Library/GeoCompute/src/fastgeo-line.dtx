@@ -47,6 +47,8 @@
 \regex_const:Nn \c_@@_ln_pt_regex
   { \( \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* ,
     \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* \) }
+\regex_const:Nn \c_@@_ln_all_regex
+  { \( [^\(\)]+ \) }
 \cs_new_protected:Npn \fastgeo_line_define:
   {
     \tc_key_if_given:nT { points }
@@ -63,7 +65,7 @@
 \cs_new_protected:Npn \fastgeo_line_solve:
   {
     \tl_set:Ne \l_@@_ln_pts_tl { \tc_object_item:n { points } }
-    \regex_extract_all:NVN \c_@@_ln_pt_regex
+    \regex_extract_all:NVN \c_@@_ln_all_regex
       \l_@@_ln_pts_tl \l_@@_ln_raw_seq
     \int_compare:nTF { \seq_count:N \l_@@_ln_raw_seq >= 2 }
       {
