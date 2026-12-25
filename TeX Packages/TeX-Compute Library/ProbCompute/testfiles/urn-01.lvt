@@ -1,5 +1,4 @@
-% T1: Urn (stub); messages raised here: not-implemented
-% Planned fields: n-a, n-omega, prob, complement-count, complement-prob
+% T1: Urn; messages raised here: bad-input, missing-key
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -7,11 +6,121 @@
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
 \usepackage{fastprob}
-\ProbSetup{ locale = en, on-error = warning }
+\ProbSetup{ locale = en }
 \begin{document}
 \START
-\TEST{urn-stub}{
-  \ProbSolveUrn{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{urn-define-then-solve}{
+  \ProbDefineUrn{
+    id = u1, items = {red:3, blue:5}, draw = 2,
+    event = {red=2}
+  }
+  \ProbSolveUrn{ id = u1 }
+  \ProbShow{ id = u1 }
+  \ProbVal{u1.n-a}
+  \ProbVal{u1.n-omega}
+  \ProbVal{u1.prob}
+  \ProbVal{u1.complement-count}
+  \ProbVal{u1.complement-prob}
+}
+\TEST{urn-modes}{
+  \ProbSolveUrn{
+    id = u2, items = {red:3, blue:5}, draw = 2,
+    ordered = true, event = {red=1}
+  }
+  \ProbShow{ id = u2 }
+  \ProbSolveUrn{
+    id = u3, items = {red:3, blue:5}, draw = 2,
+    replace = true, event = {red>=1}
+  }
+  \ProbShow{ id = u3 }
+  \ProbSolveUrn{
+    id = u4, items = {red:3, blue:5}, draw = 3,
+    replace = true, ordered = true,
+    event = {red=2 and blue=1}
+  }
+  \ProbShow{ id = u4 }
+}
+\TEST{urn-boolean-events}{
+  \ProbSolveUrn{
+    id = b1, items = {red:2, blue:3, green:4}, draw = 2,
+    event = {red=1 or green=2}
+  }
+  \ProbShow{ id = b1 }
+  \ProbSolveUrn{
+    id = b2, items = {red:3, blue:2, green:4}, draw = 3,
+    event = {not green=0}
+  }
+  \ProbShow{ id = b2 }
+  \ProbSolveUrn{
+    id = b3, items = {red:3, blue:2, green:4}, draw = 3,
+    event = {(red>=1 and blue>=1) or green=3}
+  }
+  \ProbShow{ id = b3 }
+  \ProbSolveUrn{
+    id = b4, items = {a:2, b:3}, draw = 2,
+    event = {a<2 and b!=0 and a<=1 and b>0}
+  }
+  \ProbShow{ id = b4 }
+}
+\TEST{urn-edges}{
+  \ProbSolveUrn{
+    id = z1, items = {red:4, blue:4}, draw = 0,
+    event = {red=0}
+  }
+  \ProbShow{ id = z1 }
+  \ProbSolveUrn{
+    id = z2, items = {red:4, blue:4}, draw = 0,
+    event = {red=1}
+  }
+  \ProbShow{ id = z2 }
+  \ProbSolveUrn{
+    id = f1, items = {red:4, blue:4}, draw = 8,
+    event = {red=4}
+  }
+  \ProbShow{ id = f1 }
+}
+\TEST{urn-errors}{
+  \ProbSetup{ on-error = warning }
+  \ProbSolveUrn{ id = e1 }
+  \ProbSolveUrn{
+    id = e2, items = {red:2, blue:2}, draw = 5,
+    event = {red=1}
+  }
+  \ProbSolveUrn{
+    id = e3, items = {and:2, blue:2}, draw = 1,
+    event = {blue=1}
+  }
+  \ProbSolveUrn{
+    id = e4, items = {red:2, red:3}, draw = 1,
+    event = {red=1}
+  }
+  \ProbSolveUrn{
+    id = e5, items = {red:0, blue:2}, draw = 1,
+    event = {blue=1}
+  }
+  \ProbSolveUrn{
+    id = e6, items = {red:2, blue:2}, draw = 1,
+    event = {yellow=1}
+  }
+  \ProbSolveUrn{
+    id = e7, items = {red:2, blue:2}, draw = 1,
+    event = {red=1 and}
+  }
+  \ProbSolveUrn{
+    id = e8, items = {red:2, blue:2}, draw = 1,
+    event = {(red=1}
+  }
+  \ProbSolveUrn{
+    id = e9, items = {red:2, blue:2}, draw = 1,
+    event = {red==1}
+  }
+  \ProbSolveUrn{
+    id = e10, items = {red:2, blue:2}, draw = -1,
+    event = {red=0}
+  }
+  \ProbSolveUrn{
+    id = e11, items = {red:2, blue:2}, draw = 1,
+    replace = maybe, event = {red=1}
+  }
 }
 \END
