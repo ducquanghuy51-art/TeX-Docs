@@ -135,16 +135,6 @@ object s6
 ============================================================
 TEST 7: system-param-surd
 ============================================================
-! LaTeX Error: The variable \l__fastlinalg_tmp_tl has not been declared on line ....
-For immediate help type H <return>.
- ...                                              
-l. ...}
-This is a coding error.
-Checking is active, and you have tried do so something like:
-  \tl_set:Nn \l__fastlinalg_tmp_tl { ... }
-without first having:
-  \tl_new:N \l__fastlinalg_tmp_tl
-LaTeX will continue, creating the variable where it is the one being set.
 object s7
  type = System
  state = solved

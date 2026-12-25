@@ -14,16 +14,6 @@ draw end window
 ============================================================
 TEST 2: system-draw-param
 ============================================================
-! LaTeX Error: The variable \l__fastlinalg_vals_seq has not been declared on line ....
-For immediate help type H <return>.
- ...                                              
-l. ...}
-This is a coding error.
-Checking is active, and you have tried do so something like:
-  \tl_set:Nn \l__fastlinalg_vals_seq { ... }
-without first having:
-  \tl_new:N \l__fastlinalg_vals_seq
-LaTeX will continue, creating the variable where it is the one being set.
 draw begin window -4,4,-4,4
 draw grid grid 1
 draw axes axis xy
