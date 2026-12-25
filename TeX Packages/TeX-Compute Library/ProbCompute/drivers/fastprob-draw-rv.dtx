@@ -6,8 +6,9 @@
 %
 % \section{Drawing a RV}
 %
-% \cs{ProbDrawRV} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{ProbDrawRV} draws the discrete probability distribution bars and
+% the cumulative distribution step function using only \cs{tc_draw_*}
+% primitives. Roles: |bar|, |axis|, |line|, and |label|.
 %
 % \begin{function}{\fastprob_rv_draw:}
 %   \begin{syntax}
@@ -25,11 +26,161 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\fp_new:N \l_@@_rv_xa_fp
-\fp_new:N \l_@@_rv_xb_fp
+\seq_new:N \l_@@_rvd_x_seq
+\seq_new:N \l_@@_rvd_p_seq
+\seq_new:N \l_@@_rvd_cdf_seq
+\tl_new:N \l_@@_rvd_var_tl
+\tl_new:N \l_@@_rvd_tmp_tl
+\tl_new:N \l_@@_rvd_x_tl
+\tl_new:N \l_@@_rvd_p_tl
+\tl_new:N \l_@@_rvd_c_tl
+\tl_new:N \l_@@_rvd_nx_tl
+\tl_new:N \l_@@_rvd_pc_tl
+\int_new:N \l_@@_rvd_n_int
+\fp_new:N \l_@@_rvd_xmin_fp
+\fp_new:N \l_@@_rvd_xmax_fp
+\fp_new:N \l_@@_rvd_cur_fp
+\fp_new:N \l_@@_rvd_nxt_fp
+\fp_new:N \l_@@_rvd_w_fp
+\fp_new:N \l_@@_rvd_pad_fp
+\fp_new:N \l_@@_rvd_gap_fp
+\cs_generate_variant:Nn \seq_set_split:Nnn { NnV }
+\cs_new_protected:Npn \@@_rvd_bar:nnnn #1#2#3#4
+  { \tc_draw_bar:nnnn {#1} {#2} {#3} {#4} }
+\cs_generate_variant:Nn \@@_rvd_bar:nnnn { neee }
+\cs_new_protected:Npn \@@_rvd_seg:nnn #1#2#3
+  { \tc_draw_segment:nnn {#1} {#2} {#3} }
+\cs_generate_variant:Nn \@@_rvd_seg:nnn { nee }
+\cs_new_protected:Npn \@@_rvd_label:nnnn #1#2#3#4
+  { \tc_draw_label:nnnn {#1} {#2} {#3} {#4} }
+\cs_generate_variant:Nn \@@_rvd_label:nnnn { nene }
+\cs_new_protected:Npn \@@_rvd_split:nN #1#2
+  {
+    \tl_set:Ne \l_@@_rvd_tmp_tl { \tc_object_item:n {#1} }
+    \seq_set_split:NnV #2 { , } \l_@@_rvd_tmp_tl
+    \seq_remove_all:Nn #2 { }
+  }
+\cs_new_protected:Npn \@@_rvd_bounds:
+  {
+    \fp_set:Nn \l_@@_rvd_xmin_fp
+      { \seq_item:Nn \l_@@_rvd_x_seq { 1 } }
+    \fp_set_eq:NN \l_@@_rvd_xmax_fp \l_@@_rvd_xmin_fp
+    \int_step_inline:nn { \l_@@_rvd_n_int }
+      {
+        \fp_set:Nn \l_@@_rvd_cur_fp
+          { \seq_item:Nn \l_@@_rvd_x_seq {##1} }
+        \fp_set:Nn \l_@@_rvd_xmin_fp
+          { min ( \l_@@_rvd_xmin_fp , \l_@@_rvd_cur_fp ) }
+        \fp_set:Nn \l_@@_rvd_xmax_fp
+          { max ( \l_@@_rvd_xmax_fp , \l_@@_rvd_cur_fp ) }
+      }
+    \fp_compare:nNnTF \l_@@_rvd_xmin_fp = \l_@@_rvd_xmax_fp
+      {
+        \fp_set:Nn \l_@@_rvd_w_fp { 0.6 }
+        \fp_set:Nn \l_@@_rvd_pad_fp { 1.0 }
+      }
+      {
+        \fp_set:Nn \l_@@_rvd_gap_fp
+          {
+            ( \l_@@_rvd_xmax_fp - \l_@@_rvd_xmin_fp ) /
+            ( \l_@@_rvd_n_int - 1 )
+          }
+        \fp_set:Nn \l_@@_rvd_w_fp
+          { min ( 0.6 , 0.6 * \l_@@_rvd_gap_fp ) }
+        \fp_set:Nn \l_@@_rvd_pad_fp { 0.8 * \l_@@_rvd_gap_fp }
+      }
+  }
+\cs_new_protected:Npn \@@_rvd_draw_bars:
+  {
+    \int_step_inline:nn { \l_@@_rvd_n_int }
+      {
+        \tl_set:Ne \l_@@_rvd_x_tl
+          { \tl_trim_spaces:e { \seq_item:Nn \l_@@_rvd_x_seq {##1} } }
+        \tl_set:Ne \l_@@_rvd_p_tl
+          { \tl_trim_spaces:e { \seq_item:Nn \l_@@_rvd_p_seq {##1} } }
+        \@@_rvd_bar:neee { bar }
+          {
+            \fp_eval:n
+              { ( \l_@@_rvd_x_tl ) - 0.5 * \l_@@_rvd_w_fp }
+          }
+          { \fp_use:N \l_@@_rvd_w_fp }
+          { \fp_eval:n { \l_@@_rvd_p_tl } }
+        \@@_rvd_label:nene { label }
+          { ( \fp_eval:n { \l_@@_rvd_x_tl } , 0 ) }
+          { below } { \l_@@_rvd_x_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_rvd_draw_cdf:
+  {
+    \tl_set:Nn \l_@@_rvd_pc_tl { 0 }
+    \int_step_inline:nn { \l_@@_rvd_n_int }
+      {
+        \tl_set:Ne \l_@@_rvd_x_tl
+          { \tl_trim_spaces:e { \seq_item:Nn \l_@@_rvd_x_seq {##1} } }
+        \tl_set:Ne \l_@@_rvd_c_tl
+          { \tl_trim_spaces:e { \seq_item:Nn \l_@@_rvd_cdf_seq {##1} } }
+        \fp_set:Nn \l_@@_rvd_cur_fp { \l_@@_rvd_x_tl }
+        \int_compare:nNnTF {##1} < { \l_@@_rvd_n_int }
+          {
+            \tl_set:Ne \l_@@_rvd_nx_tl
+              {
+                \tl_trim_spaces:e
+                  { \seq_item:Nn \l_@@_rvd_x_seq { ##1 + 1 } }
+              }
+            \fp_set:Nn \l_@@_rvd_nxt_fp { \l_@@_rvd_nx_tl }
+          }
+          {
+            \fp_set:Nn \l_@@_rvd_nxt_fp
+              { \l_@@_rvd_xmax_fp + \l_@@_rvd_pad_fp }
+          }
+        \@@_rvd_seg:nee { line }
+          {
+            ( \fp_eval:n { \l_@@_rvd_cur_fp } ,
+              \fp_eval:n { \l_@@_rvd_pc_tl } )
+          }
+          {
+            ( \fp_eval:n { \l_@@_rvd_cur_fp } ,
+              \fp_eval:n { \l_@@_rvd_c_tl } )
+          }
+        \@@_rvd_seg:nee { line }
+          {
+            ( \fp_eval:n { \l_@@_rvd_cur_fp } ,
+              \fp_eval:n { \l_@@_rvd_c_tl } )
+          }
+          {
+            ( \fp_eval:n { \l_@@_rvd_nxt_fp } ,
+              \fp_eval:n { \l_@@_rvd_c_tl } )
+          }
+        \tl_set_eq:NN \l_@@_rvd_pc_tl \l_@@_rvd_c_tl
+      }
+  }
 \cs_new_protected:Npn \fastprob_rv_draw:
   {
-    \tc_object_fail:nn { not-implemented } { ProbDrawRV }
+    \@@_rvd_split:nN { x } \l_@@_rvd_x_seq
+    \@@_rvd_split:nN { p } \l_@@_rvd_p_seq
+    \@@_rvd_split:nN { cdf } \l_@@_rvd_cdf_seq
+    \tl_set:Ne \l_@@_rvd_var_tl { \tc_object_item:n { var } }
+    \int_set:Nn \l_@@_rvd_n_int { \seq_count:N \l_@@_rvd_x_seq }
+    \int_compare:nNnTF \l_@@_rvd_n_int = { 0 }
+      { \tc_object_fail:nnn { bad-input } { } { x } }
+      {
+        \@@_rvd_bounds:
+        \tc_draw_begin:e
+          {
+            \fp_eval:n { \l_@@_rvd_xmin_fp - \l_@@_rvd_pad_fp } ,~
+            \fp_eval:n { \l_@@_rvd_xmax_fp + \l_@@_rvd_pad_fp } ,~
+            -0.2 ,~ 1.15
+          }
+        \tc_draw_axes:n { xy }
+        \@@_rvd_draw_bars:
+        \@@_rvd_draw_cdf:
+        \@@_rvd_label:nene { label }
+          {
+            ( \fp_eval:n { \l_@@_rvd_xmax_fp + \l_@@_rvd_pad_fp } , 0 )
+          }
+          { right } { \l_@@_rvd_var_tl }
+        \tc_draw_end:
+      }
   }
 %</code>
 %    \end{macrocode}

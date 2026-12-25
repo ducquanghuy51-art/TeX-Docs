@@ -1,4 +1,4 @@
-% T1: RV draw (stub); messages raised here: not-implemented
+% T1: RV draw (PMF bars and CDF step function via tc_draw_*)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -12,10 +12,16 @@
 \ProbSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{rv-draw-stub}{
+\TEST{rv-draw-binomial-like}{
   \par
-  \ProbDefineRV{ id = d1 }
+  \ProbSolveRV{ id = d1, dist = {0/1/4, 1/1/2, 2/1/4}, var = X }
   \ProbDrawRV{ id = d1 }
+  \par
+}
+\TEST{rv-draw-single}{
+  \par
+  \ProbSolveRV{ id = d2, dist = {3/1}, var = C }
+  \ProbDrawRV{ id = d2 }
   \par
 }
 \END
