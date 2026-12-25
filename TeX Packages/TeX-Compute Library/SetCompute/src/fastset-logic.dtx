@@ -4,15 +4,17 @@
 %
 % \begin{documentation}
 %
-% \section{Logic: propositional logic}
+% \section{Logic: propositional logic evaluator}
 %
-% A |Logic| evaluates and transforms propositional formulas.
+% A |Logic| evaluates propositional formulas using exact truth tables
+% over up to 4 variables. Supports negation, conjunction,
+% disjunction, implication, biconditional, parentheses, and |0|/|1|.
 %
 % \begin{function}{\fastset_logic_define:}
 %   \begin{syntax}
 %     \cs{fastset_logic_define:}
 %   \end{syntax}
-%   Stores |expr|, |vars|, and |op|. Not expandable.
+%   Stores |expr|, optional |vars|, and optional |op|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastset_logic_solve:}
@@ -32,29 +34,310 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastset>
-\tl_new:N \l_@@_logic_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_lg_expr_tl
+\tl_new:N \l_@@_lg_vars_tl
+\tl_new:N \l_@@_lg_tmp_tl
+\tl_new:N \l_@@_lg_tok_tl
+\tl_new:N \l_@@_lg_op_tl
+\tl_new:N \l_@@_lg_res_tl
+\seq_new:N \l_@@_lg_toks_seq
+\seq_new:N \l_@@_lg_vars_seq
+\seq_new:N \l_@@_lg_rpn_seq
+\seq_new:N \l_@@_lg_ops_seq
+\seq_new:N \l_@@_lg_stk_seq
+\seq_new:N \l_@@_lg_tv_seq
+\prop_new:N \l_@@_lg_env_prop
+\int_new:N \l_@@_lg_n_int
+\int_new:N \l_@@_lg_m_int
+\int_new:N \l_@@_lg_t_int
+\int_new:N \l_@@_lg_p_int
+\int_new:N \l_@@_lg_a_int
+\int_new:N \l_@@_lg_b_int
+\bool_new:N \l_@@_lg_ok_bool
+\bool_new:N \l_@@_lg_iff_bool
+\regex_const:Nn \c_@@_lg_tok_regex
+  { ( <-> | <=> | -> | => | [&|~()!^] | [A-Za-z][A-Za-z0-9_]* | [01] ) }
+\cs_new:Npn \@@_lg_prec:n #1
+  {
+    \str_case:nnF {#1}
+      {
+        { ! } { 5 }
+        { & } { 4 }
+        { | } { 3 }
+        { ^ } { 3 }
+        { -> } { 2 }
+        { <-> } { 1 }
+      }
+      { 0 }
+  }
+\cs_new:Npn \@@_lg_pow:n #1
+  {
+    \int_case:nn {#1}
+      { { 0 } { 1 } { 1 } { 2 } { 2 } { 4 } { 3 } { 8 } { 4 } { 16 } }
+  }
+\cs_new_protected:Npn \@@_lg_fail:n #1
+  {
+    \bool_set_false:N \l_@@_lg_ok_bool
+    \tc_object_fail:nnn { bad-input } {#1} { expr }
+  }
+\cs_new_protected:Npn \@@_lg_tokenize:
+  {
+    \seq_clear:N \l_@@_lg_toks_seq
+    \tl_set_eq:NN \l_@@_lg_tmp_tl \l_@@_lg_expr_tl
+    \regex_replace_all:nnN { \s+ } { } \l_@@_lg_tmp_tl
+    \regex_split:NnN \c_@@_lg_tok_regex \l_@@_lg_tmp_tl \l_@@_lg_rpn_seq
+    \seq_map_inline:Nn \l_@@_lg_rpn_seq
+      {
+        \tl_if_blank:nF {##1}
+          {
+            \str_case:nnF {##1}
+              {
+                { ~ } { \seq_put_right:Nn \l_@@_lg_toks_seq { ! } }
+                { not } { \seq_put_right:Nn \l_@@_lg_toks_seq { ! } }
+                { and } { \seq_put_right:Nn \l_@@_lg_toks_seq { & } }
+                { or } { \seq_put_right:Nn \l_@@_lg_toks_seq { | } }
+                { => } { \seq_put_right:Nn \l_@@_lg_toks_seq { -> } }
+                { <=> } { \seq_put_right:Nn \l_@@_lg_toks_seq { <-> } }
+                { true } { \seq_put_right:Nn \l_@@_lg_toks_seq { 1 } }
+                { false } { \seq_put_right:Nn \l_@@_lg_toks_seq { 0 } }
+              }
+              { \seq_put_right:Nn \l_@@_lg_toks_seq {##1} }
+          }
+      }
+    \seq_if_empty:NT \l_@@_lg_toks_seq { \@@_lg_fail:n { empty } }
+  }
+\cs_new_protected:Npn \@@_lg_collect_vars:
+  {
+    \seq_clear:N \l_@@_lg_vars_seq
+    \tl_set:Ne \l_@@_lg_vars_tl { \tc_object_item:n { vars } }
+    \tl_if_blank:VTF \l_@@_lg_vars_tl
+      {
+        \seq_map_inline:Nn \l_@@_lg_toks_seq
+          {
+            \regex_match:nnT { \A [A-Za-z][A-Za-z0-9_]* \Z } {##1}
+              {
+                \seq_if_in:NnF \l_@@_lg_vars_seq {##1}
+                  { \seq_put_right:Nn \l_@@_lg_vars_seq {##1} }
+              }
+          }
+      }
+      {
+        \seq_set_split:NnV \l_@@_lg_rpn_seq { , } \l_@@_lg_vars_tl
+        \seq_map_inline:Nn \l_@@_lg_rpn_seq
+          {
+            \tl_set:Ne \l_@@_lg_tmp_tl { \tl_trim_spaces:n {##1} }
+            \tl_if_blank:VF \l_@@_lg_tmp_tl
+              { \seq_put_right:NV \l_@@_lg_vars_seq \l_@@_lg_tmp_tl }
+          }
+      }
+    \int_set:Nn \l_@@_lg_n_int { \seq_count:N \l_@@_lg_vars_seq }
+    \int_compare:nNnT { \l_@@_lg_n_int } > { 4 }
+      { \@@_lg_fail:n { too-many-vars } }
+  }
+\cs_new_protected:Npn \@@_lg_pop_ops:n #1
+  {
+    \int_set:Nn \l_@@_lg_p_int { \@@_lg_prec:n {#1} }
+    \bool_do_while:nn
+      {
+        ! \seq_if_empty_p:N \l_@@_lg_ops_seq
+        && \str_compare_p:nNe
+          { \seq_item:Nn \l_@@_lg_ops_seq { -1 } } != { ( }
+        && \int_compare_p:n
+          {
+            \@@_lg_prec:n { \seq_item:Nn \l_@@_lg_ops_seq { -1 } }
+            >= \l_@@_lg_p_int
+          }
+      }
+      {
+        \seq_pop_right:NN \l_@@_lg_ops_seq \l_@@_lg_op_tl
+        \seq_put_right:NV \l_@@_lg_rpn_seq \l_@@_lg_op_tl
+      }
+  }
+\cs_new_protected:Npn \@@_lg_to_rpn:
+  {
+    \seq_clear:N \l_@@_lg_rpn_seq
+    \seq_clear:N \l_@@_lg_ops_seq
+    \seq_map_inline:Nn \l_@@_lg_toks_seq
+      {
+        \str_case:nnF {##1}
+          {
+            { ( } { \seq_put_right:Nn \l_@@_lg_ops_seq { ( } }
+            { ) }
+              {
+                \@@_lg_pop_ops:n { ) }
+                \seq_pop_right:NN \l_@@_lg_ops_seq \l_@@_lg_op_tl
+              }
+            { ! } { \seq_put_right:Nn \l_@@_lg_ops_seq { ! } }
+            { -> }
+              {
+                \int_set:Nn \l_@@_lg_p_int { \@@_lg_prec:n { -> } }
+                \bool_do_while:nn
+                  {
+                    ! \seq_if_empty_p:N \l_@@_lg_ops_seq
+                    && \int_compare_p:n
+                      {
+                        \@@_lg_prec:n
+                          { \seq_item:Nn \l_@@_lg_ops_seq { -1 } }
+                        > \l_@@_lg_p_int
+                      }
+                  }
+                  {
+                    \seq_pop_right:NN \l_@@_lg_ops_seq \l_@@_lg_op_tl
+                    \seq_put_right:NV \l_@@_lg_rpn_seq \l_@@_lg_op_tl
+                  }
+                \seq_put_right:Nn \l_@@_lg_ops_seq { -> }
+              }
+            { & } { \@@_lg_pop_ops:n { & }
+                    \seq_put_right:Nn \l_@@_lg_ops_seq { & } }
+            { | } { \@@_lg_pop_ops:n { | }
+                    \seq_put_right:Nn \l_@@_lg_ops_seq { | } }
+            { ^ } { \@@_lg_pop_ops:n { ^ }
+                    \seq_put_right:Nn \l_@@_lg_ops_seq { ^ } }
+            { <-> } { \@@_lg_pop_ops:n { <-> }
+                      \seq_put_right:Nn \l_@@_lg_ops_seq { <-> } }
+          }
+          { \seq_put_right:Nn \l_@@_lg_rpn_seq {##1} }
+      }
+    \bool_do_while:nn { ! \seq_if_empty_p:N \l_@@_lg_ops_seq }
+      {
+        \seq_pop_right:NN \l_@@_lg_ops_seq \l_@@_lg_op_tl
+        \seq_put_right:NV \l_@@_lg_rpn_seq \l_@@_lg_op_tl
+      }
+    \bool_set_false:N \l_@@_lg_iff_bool
+    \str_if_eq:eeT
+      { \seq_item:Nn \l_@@_lg_rpn_seq { -1 } } { <-> }
+      { \bool_set_true:N \l_@@_lg_iff_bool }
+  }
+\cs_new_protected:Npn \@@_lg_apply:n #1
+  {
+    \str_if_eq:nnTF {#1} { ! }
+      {
+        \seq_pop_right:NN \l_@@_lg_stk_seq \l_@@_lg_tmp_tl
+        \int_set:Nn \l_@@_lg_a_int { 1 - \l_@@_lg_tmp_tl }
+        \seq_put_right:Ne \l_@@_lg_stk_seq
+          { \int_use:N \l_@@_lg_a_int }
+      }
+      {
+        \seq_pop_right:NN \l_@@_lg_stk_seq \l_@@_lg_tmp_tl
+        \int_set:Nn \l_@@_lg_b_int { \l_@@_lg_tmp_tl }
+        \seq_pop_right:NN \l_@@_lg_stk_seq \l_@@_lg_tmp_tl
+        \int_set:Nn \l_@@_lg_a_int { \l_@@_lg_tmp_tl }
+        \str_case:nn {#1}
+          {
+            { & } { \int_set:Nn \l_@@_lg_a_int
+                      { \l_@@_lg_a_int * \l_@@_lg_b_int } }
+            { | } { \int_set:Nn \l_@@_lg_a_int
+                      { \int_max:nn { \l_@@_lg_a_int }
+                                    { \l_@@_lg_b_int } } }
+            { ^ } { \int_set:Nn \l_@@_lg_a_int
+                      { \int_compare:nNnTF
+                        { \l_@@_lg_a_int } = { \l_@@_lg_b_int }
+                        { 0 } { 1 } } }
+            { -> } { \int_set:Nn \l_@@_lg_a_int
+                       { \int_max:nn { 1 - \l_@@_lg_a_int }
+                                     { \l_@@_lg_b_int } } }
+            { <-> } { \int_set:Nn \l_@@_lg_a_int
+                        { \int_compare:nNnTF
+                          { \l_@@_lg_a_int } = { \l_@@_lg_b_int }
+                          { 1 } { 0 } } }
+          }
+        \seq_put_right:Ne \l_@@_lg_stk_seq
+          { \int_use:N \l_@@_lg_a_int }
+      }
+  }
+\cs_new_protected:Npn \@@_lg_eval_row:n #1
+  {
+    \prop_clear:N \l_@@_lg_env_prop
+    \int_step_inline:nn { \l_@@_lg_n_int }
+      {
+        \int_set:Nn \l_@@_lg_a_int
+          {
+            \int_mod:nn
+              { \int_div_truncate:nn {#1}
+                { \@@_lg_pow:n { \l_@@_lg_n_int - ##1 } } } { 2 }
+          }
+        \prop_put:Nee \l_@@_lg_env_prop
+          { \seq_item:Nn \l_@@_lg_vars_seq {##1} }
+          { \int_use:N \l_@@_lg_a_int }
+      }
+    \seq_clear:N \l_@@_lg_stk_seq
+    \seq_map_inline:Nn \l_@@_lg_rpn_seq
+      {
+        \str_case:nnF {##1}
+          {
+            { ! } { \@@_lg_apply:n { ! } }
+            { & } { \@@_lg_apply:n { & } }
+            { | } { \@@_lg_apply:n { | } }
+            { ^ } { \@@_lg_apply:n { ^ } }
+            { -> } { \@@_lg_apply:n { -> } }
+            { <-> } { \@@_lg_apply:n { <-> } }
+            { 0 } { \seq_put_right:Nn \l_@@_lg_stk_seq { 0 } }
+            { 1 } { \seq_put_right:Nn \l_@@_lg_stk_seq { 1 } }
+          }
+          {
+            \prop_get:NnNTF \l_@@_lg_env_prop {##1} \l_@@_lg_tmp_tl
+              { \seq_put_right:NV \l_@@_lg_stk_seq \l_@@_lg_tmp_tl }
+              { \@@_lg_fail:n { unknown-var } }
+          }
+      }
+    \seq_pop_right:NN \l_@@_lg_stk_seq \l_@@_lg_tmp_tl
+    \int_add:Nn \l_@@_lg_t_int { \l_@@_lg_tmp_tl }
+    \int_compare:nNnTF { \l_@@_lg_tmp_tl } = { 1 }
+      { \seq_put_right:Nn \l_@@_lg_tv_seq { true } }
+      { \seq_put_right:Nn \l_@@_lg_tv_seq { false } }
+  }
 \cs_new_protected:Npn \fastset_logic_define:
   {
-    \tc_key_get:nN { expr } \l_@@_logic_tmp_tl
-    \tc_object_put:nV { expr } \l_@@_logic_tmp_tl
+    \tc_key_get:nN { expr } \l_@@_lg_expr_tl
+    \tl_if_blank:VTF \l_@@_lg_expr_tl
+      { \tc_object_fail:nnn { bad-input } { } { expr } }
+      { \tc_object_put:nV { expr } \l_@@_lg_expr_tl }
+    \tc_key_if_given:nT { vars }
+      {
+        \tc_key_get:nN { vars } \l_@@_lg_vars_tl
+        \tc_object_put:nV { vars } \l_@@_lg_vars_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastset_logic_solve:
   {
-    \tc_object_put:nn { result } { }
-    \tc_object_put:nn { is-tautology } { false }
-    \tc_object_put:nn { is-contradiction } { false }
-    \tc_object_put:nn { is-equiv } { false }
-    \tc_object_put:nn { truth-values } { }
+    \bool_set_true:N \l_@@_lg_ok_bool
+    \tl_set:Ne \l_@@_lg_expr_tl { \tc_object_item:n { expr } }
+    \@@_lg_tokenize:
+    \bool_if:NT \l_@@_lg_ok_bool { \@@_lg_collect_vars: }
+    \bool_if:NT \l_@@_lg_ok_bool { \@@_lg_to_rpn: }
+    \bool_if:NT \l_@@_lg_ok_bool
+      {
+        \int_set:Nn \l_@@_lg_m_int { \@@_lg_pow:n { \l_@@_lg_n_int } }
+        \int_zero:N \l_@@_lg_t_int
+        \seq_clear:N \l_@@_lg_tv_seq
+        \int_step_inline:nn { \l_@@_lg_m_int }
+          { \@@_lg_eval_row:n { \int_eval:n {##1 - 1} } }
+        \int_compare:nNnTF { \l_@@_lg_t_int } = { \l_@@_lg_m_int }
+          {
+            \tc_object_put:nn { result } { tautology }
+            \tc_object_put:nn { is-tautology } { true }
+            \tc_object_put:nn { is-contradiction } { false }
+            \tc_object_put:ne { is-equiv }
+              { \bool_if:NTF \l_@@_lg_iff_bool { true } { false } }
+          }
+          {
+            \int_compare:nNnTF { \l_@@_lg_t_int } = { 0 }
+              {
+                \tc_object_put:nn { result } { contradiction }
+                \tc_object_put:nn { is-tautology } { false }
+                \tc_object_put:nn { is-contradiction } { true }
+                \tc_object_put:nn { is-equiv } { false }
+              }
+              {
+                \tc_object_put:nn { result } { contingent }
+                \tc_object_put:nn { is-tautology } { false }
+                \tc_object_put:nn { is-contradiction } { false }
+                \tc_object_put:nn { is-equiv } { false }
+              }
+          }
+        \tc_object_put:ne { truth-values }
+          { \seq_use:Nn \l_@@_lg_tv_seq { , } }
+      }
   }
 %</code>
 %    \end{macrocode}
