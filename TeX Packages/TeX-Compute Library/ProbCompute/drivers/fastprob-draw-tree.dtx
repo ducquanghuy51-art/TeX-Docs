@@ -6,8 +6,9 @@
 %
 % \section{Drawing a Tree}
 %
-% \cs{ProbDrawTree} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{ProbDrawTree} draws a two-level probability tree using only
+% \cs{tc_draw_*} primitives. Roles: |tree.node|, |tree.edge|, and
+% |label|.
 %
 % \begin{function}{\fastprob_tree_draw:}
 %   \begin{syntax}
@@ -25,11 +26,151 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\fp_new:N \l_@@_tree_xa_fp
-\fp_new:N \l_@@_tree_xb_fp
+\cs_generate_variant:Nn \str_if_eq:nnT { enT, eeT }
+\cs_new_protected:Npn \@@_trd_node:nnnn #1#2#3#4
+  { \tc_draw_node:nnnn {#1} {#2} {#3} {#4} }
+\cs_generate_variant:Nn \@@_trd_node:nnnn { neee }
+\cs_new_protected:Npn \@@_trd_edge:nnnn #1#2#3#4
+  { \tc_draw_edge:nnnn {#1} {#2} {#3} {#4} }
+\cs_generate_variant:Nn \@@_trd_edge:nnnn { neen }
+\cs_new_protected:Npn \@@_trd_label:nnnn #1#2#3#4
+  { \tc_draw_label:nnnn {#1} {#2} {#3} {#4} }
+\cs_generate_variant:Nn \@@_trd_label:nnnn { nene }
+\seq_new:N \l_@@_trd_bn_seq
+\seq_new:N \l_@@_trd_bp_seq
+\seq_new:N \l_@@_trd_cp_seq
+\seq_new:N \l_@@_trd_cn_seq
+\seq_new:N \l_@@_trd_cpr_seq
+\tl_new:N \l_@@_trd_root_tl
+\tl_new:N \l_@@_trd_tmp_tl
+\tl_new:N \l_@@_trd_bn_tl
+\tl_new:N \l_@@_trd_bp_tl
+\tl_new:N \l_@@_trd_cp_tl
+\tl_new:N \l_@@_trd_cn_tl
+\tl_new:N \l_@@_trd_cpr_tl
+\int_new:N \l_@@_trd_nb_int
+\int_new:N \l_@@_trd_nc_int
+\int_new:N \l_@@_trd_leaves_int
+\int_new:N \l_@@_trd_slot_int
+\int_new:N \l_@@_trd_cnt_int
+\int_new:N \l_@@_trd_yfirst_int
+\int_new:N \l_@@_trd_ylast_int
+\int_new:N \l_@@_trd_yb_int
+\int_new:N \l_@@_trd_yc_int
+\int_new:N \l_@@_trd_ym_int
+\int_new:N \l_@@_trd_maxy_int
+\cs_new_protected:Npn \@@_trd_split:nN #1#2
+  {
+    \tl_set:Ne \l_@@_trd_tmp_tl { \tc_object_item:n {#1} }
+    \seq_set_split:NnV #2 { , } \l_@@_trd_tmp_tl
+    \seq_remove_all:Nn #2 { }
+  }
+\cs_new_protected:Npn \@@_trd_count_for:n #1
+  {
+    \int_zero:N \l_@@_trd_cnt_int
+    \int_step_inline:nn { \l_@@_trd_nc_int }
+      {
+        \str_if_eq:enT { \seq_item:Nn \l_@@_trd_cp_seq {##1} } {#1}
+          { \int_incr:N \l_@@_trd_cnt_int }
+      }
+  }
+\cs_generate_variant:Nn \@@_trd_count_for:n { e }
+\cs_new_protected:Npn \@@_trd_count_leaves:
+  {
+    \int_zero:N \l_@@_trd_leaves_int
+    \int_step_inline:nn { \l_@@_trd_nb_int }
+      {
+        \@@_trd_count_for:e { \seq_item:Nn \l_@@_trd_bn_seq {##1} }
+        \int_add:Nn \l_@@_trd_leaves_int
+          { \int_max:nn { 1 } { \l_@@_trd_cnt_int } }
+      }
+  }
+\cs_new:Npn \@@_trd_slot_y:n #1
+  { \int_eval:n { \l_@@_trd_leaves_int + 1 - 2 * (#1) } }
+\cs_new_protected:Npn \@@_trd_draw_child:nnn #1#2#3
+  {
+    \int_incr:N \l_@@_trd_slot_int
+    \int_set:Nn \l_@@_trd_yc_int
+      { \@@_trd_slot_y:n { \l_@@_trd_slot_int } }
+    \tl_set:Ne \l_@@_trd_cn_tl { \seq_item:Nn \l_@@_trd_cn_seq {#2} }
+    \tl_set:Ne \l_@@_trd_cpr_tl { \seq_item:Nn \l_@@_trd_cpr_seq {#2} }
+    \@@_trd_node:neee { tree.node } { c#2 }
+      { (6, \int_use:N \l_@@_trd_yc_int) }
+      { \l_@@_trd_cn_tl }
+    \@@_trd_edge:neen { tree.edge } { b#1 } { c#2 } { }
+    \int_set:Nn \l_@@_trd_ym_int
+      { \int_div_truncate:nn { #3 + \l_@@_trd_yc_int } { 2 } }
+    \@@_trd_label:nene { label }
+      { (4, \int_use:N \l_@@_trd_ym_int) } { above }
+      { \l_@@_trd_cpr_tl }
+  }
+\cs_new_protected:Npn \@@_trd_draw_branch:n #1
+  {
+    \tl_set:Ne \l_@@_trd_bn_tl { \seq_item:Nn \l_@@_trd_bn_seq {#1} }
+    \tl_set:Ne \l_@@_trd_bp_tl { \seq_item:Nn \l_@@_trd_bp_seq {#1} }
+    \@@_trd_count_for:e { \l_@@_trd_bn_tl }
+    \int_set:Nn \l_@@_trd_yfirst_int
+      { \@@_trd_slot_y:n { \l_@@_trd_slot_int + 1 } }
+    \int_set:Nn \l_@@_trd_ylast_int
+      {
+        \@@_trd_slot_y:n
+          { \l_@@_trd_slot_int + \int_max:nn { 1 } { \l_@@_trd_cnt_int } }
+      }
+    \int_set:Nn \l_@@_trd_yb_int
+      {
+        \int_div_truncate:nn
+          { \l_@@_trd_yfirst_int + \l_@@_trd_ylast_int } { 2 }
+      }
+    \@@_trd_node:neee { tree.node } { b#1 }
+      { (3, \int_use:N \l_@@_trd_yb_int) }
+      { \l_@@_trd_bn_tl }
+    \@@_trd_edge:neen { tree.edge } { root } { b#1 } { }
+    \int_set:Nn \l_@@_trd_ym_int
+      { \int_div_truncate:nn { \l_@@_trd_yb_int } { 2 } }
+    \@@_trd_label:nene { label }
+      { (1, \int_use:N \l_@@_trd_ym_int) } { above }
+      { \l_@@_trd_bp_tl }
+    \int_compare:nNnTF { \l_@@_trd_cnt_int } = { 0 }
+      { \int_incr:N \l_@@_trd_slot_int }
+      {
+        \int_step_inline:nn { \l_@@_trd_nc_int }
+          {
+            \str_if_eq:eeT { \seq_item:Nn \l_@@_trd_cp_seq {##1} }
+              { \l_@@_trd_bn_tl }
+              {
+                \@@_trd_draw_child:nnn {#1} {##1}
+                  { \l_@@_trd_yb_int }
+              }
+          }
+      }
+  }
 \cs_new_protected:Npn \fastprob_tree_draw:
   {
-    \tc_object_fail:nn { not-implemented } { ProbDrawTree }
+    \tl_set:Ne \l_@@_trd_root_tl { \tc_object_item:n { root-label } }
+    \@@_trd_split:nN { branch-names } \l_@@_trd_bn_seq
+    \@@_trd_split:nN { branch-probs } \l_@@_trd_bp_seq
+    \@@_trd_split:nN { child-parents } \l_@@_trd_cp_seq
+    \@@_trd_split:nN { child-names } \l_@@_trd_cn_seq
+    \@@_trd_split:nN { child-probs } \l_@@_trd_cpr_seq
+    \int_set:Nn \l_@@_trd_nb_int { \seq_count:N \l_@@_trd_bn_seq }
+    \int_set:Nn \l_@@_trd_nc_int { \seq_count:N \l_@@_trd_cp_seq }
+    \int_compare:nNnTF { \l_@@_trd_nb_int } = { 0 }
+      { \tc_object_fail:nnn { bad-input } { } { branches } }
+      {
+        \@@_trd_count_leaves:
+        \int_set:Nn \l_@@_trd_maxy_int { \l_@@_trd_leaves_int + 1 }
+        \int_zero:N \l_@@_trd_slot_int
+        \tc_draw_begin:n
+          {
+            -1,~ 7,~ -\int_use:N \l_@@_trd_maxy_int,~
+            \int_use:N \l_@@_trd_maxy_int
+          }
+        \@@_trd_node:neee { tree.node } { root } { (0,0) }
+          { \l_@@_trd_root_tl }
+        \int_step_inline:nn { \l_@@_trd_nb_int }
+          { \@@_trd_draw_branch:n {##1} }
+        \tc_draw_end:
+      }
   }
 %</code>
 %    \end{macrocode}
