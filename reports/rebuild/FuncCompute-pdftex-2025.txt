@@ -1,5 +1,5 @@
 status: failure
-sha: 41c89e3c5109febb351e7310b75b9f65cb580d96
+sha: 05a99e726feb8318d1652a269c54b3d264ec9fa5
 job: FuncCompute-pdftex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
