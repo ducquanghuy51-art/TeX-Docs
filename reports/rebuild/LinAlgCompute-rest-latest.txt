@@ -1,5 +1,5 @@
 status: failure
-sha: 9485177f4fbfa7c124c7599a5697047ce2195548
+sha: 49efe771c24fb33c34edca2306a72a67f500861a
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,22 +13,22 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
 [doc] LinAlgCompute: `l3build doc` trả mã 1
-de) in paragraph at lines 238--238
- [][]    \T5/lmtt/m/n/9 \seq_set_from_clist:NV \l__fastlinalg_rdraw_nseq_seq \l
-__fastlinalg_rdraw_nstr_tl 
+9159pt too wide) in paragraph at lines 240--240
+ [][]            \T5/lmtt/m/n/9 { \int_set:Nn \l__fastlinalg_rdraw_step_int { \
+l__fastlinalg_rdraw_step_tl } } 
 
-Overfull \hbox (27.29094pt too wide) in paragraph at lines 238--238
- [][]    \T5/lmtt/m/n/9 \seq_set_from_clist:NV \l__fastlinalg_rdraw_iseq_seq \l
-__fastlinalg_rdraw_istr_tl 
-) (./fastlinalg-draw-objective.dtx [72]
-Overfull \hbox (74.54085pt too wide) in paragraph at lines 162--162
- [][]        \T5/lmtt/m/n/9 \exp_args:NV \tc_number_read:nN \l__fastlinalg_odra
-w_val_tl \l__fastlinalg_odraw_rhs_tl 
+Overfull \hbox (3.66599pt too wide) in paragraph at lines 240--240
+ [][]          \T5/lmtt/m/n/9 \__fastlinalg_rdraw_lines:n { \seq_count:N \l__fa
+stlinalg_reg_hp_seq } 
+[71]
+Overfull \hbox (13.11597pt too wide) in paragraph at lines 240--240
+ [][]    \T5/lmtt/m/n/9 \tl_set:Ne \l__fastlinalg_rdraw_nstr_tl { \tc_object_it
+em:n { vertex-names } } 
 
-Overfull \hbox (46.1909pt too wide) in paragraph at lines 162--162
- [][]        \T5/lmtt/m/n/9 \tl_set:Ne \l__fastlinalg_odraw_pt_tl { \tl_to_str:
-V \l__fastlinalg_odraw_pt_tl } 
-[73] [74]) [75] (./fastlinalg.aux)
+Overfull \hbox (22.56595pt too wide) in paragraph at lines 240--240
+ [][]    \T5/lmtt/m/n/9 \fastlinalg_region_load:VV \l__fastlinalg_reg_ineq_tl \
+l__fastlinalg_reg_vars_tl 
+) (./fastlinalg-draw-objective.dtx [72] [73] [74]) [75] (./fastlinalg.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -64,7 +64,7 @@ ive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
 temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
 e/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/
 lmtti10.pfb>
-Output written on fastlinalg.pdf (75 pages, 549228 bytes).
+Output written on fastlinalg.pdf (75 pages, 549391 bytes).
 Transcript written on fastlinalg.log.
  ! Compilation failed
 
@@ -77,29 +77,29 @@ Traceback (most recent call last):
     _self_test(module)
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 103, in _self_test
     raise AssertionError(f"EXAMPLE[{idx}]: mong đợi {expected!r}, nhận {got!r}")
-AssertionError: EXAMPLE[0]: mong đợi {'coeffs': '3, 2, 0', 'max-status': 'attained', 'max-value': '12', 'max-point': '(4, 0)', 'max-unique': 'true', 'min-status': 'attained', 'min-value': '0', 'min-point': '(0, 0)', 'min-unique': 'true', 'vertex-values': '0, 8, 12'}, nhận {'coeffs': '3, 2, 0', 'max-status': 'attained', 'max-value': '12', 'max-point': '(4, 0)', 'max-unique': 'true', 'min-status': 'attained', 'min-value': '0', 'min-point': '(0, 0)', 'min-unique': 'true', 'vertex-values': '0, 12, 8'}
+AssertionError: EXAMPLE[3]: mong đợi {'coeffs': '1, 0, 0', 'max-status': 'unattained', 'max-value': '3', 'max-point': '', 'max-unique': '', 'min-status': 'unattained', 'min-value': '0', 'min-point': '', 'min-unique': '', 'vertex-values': '0, 0, 3, 3'}, nhận {'coeffs': '1, 0, 0', 'max-status': 'unattained', 'max-value': '3', 'max-point': '', 'max-unique': '', 'min-status': 'unattained', 'min-value': '0', 'min-point': '', 'min-unique': '', 'vertex-values': '0, 3, 3, 0'}
 
 [G1] LinAlgCompute/Objective (pdflatex) c2.max-point: mong đợi '(0, 0)', nhận '(1, 3/2)'
 [G1] LinAlgCompute/Objective (pdflatex) c2.min-point: mong đợi '(0, 0)', nhận '(1, 3/2)'
-[G1] LinAlgCompute/Objective (pdflatex) c6.max-point: mong đợi '(1, 0)', nhận '(7/3, 1)'
-[G1] LinAlgCompute/Objective (pdflatex) c19.max-status: mong đợi 'infeasible', nhận 'unbounded'
-[G1] LinAlgCompute/Objective (pdflatex) c19.min-status: mong đợi 'infeasible', nhận 'attained'
-[G1] LinAlgCompute/Objective (pdflatex) c19.min-value: mong đợi '', nhận '3'
-[G1] LinAlgCompute/Objective (pdflatex) c19.min-point: mong đợi '', nhận '(1, 0)'
-[G1] LinAlgCompute/Objective (pdflatex) c19.min-unique: mong đợi '', nhận 'false'
-[G1] LinAlgCompute/Objective (pdflatex) c19.vertex-values: mong đợi '', nhận '-30, -24, -21, -27'
-[G1] LinAlgCompute/Objective (pdflatex) c21.max-point: mong đợi '(5/2, 0)', nhận '(23/4, 13/12)'
-[G1] LinAlgCompute/Objective (pdflatex) c28.min-point: mong đợi '(4, 0)', nhận '(10/3, 5/6)'
-[G1] LinAlgCompute/Objective (pdflatex) c32.min-point: mong đợi '(10, 0)', nhận '(85/14, 33/14)'
-[G1] LinAlgCompute/Objective (pdflatex) c47.min-status: mong đợi 'infeasible', nhận 'attained'
-[G1] LinAlgCompute/Objective (pdflatex) c47.min-value: mong đợi '', nhận '-6'
-[G1] LinAlgCompute/Objective (pdflatex) c47.min-point: mong đợi '', nhận '(0, -3)'
-[G1] LinAlgCompute/Objective (pdflatex) c47.min-unique: mong đợi '', nhận 'false'
-[G1] LinAlgCompute/Objective (pdflatex) c47.vertex-values: mong đợi '', nhận '-6, -6, -1, -1'
-[G1] LinAlgCompute/Objective (pdflatex) c53.max-status: mong đợi 'infeasible', nhận 'attained'
-[G1] LinAlgCompute/Objective (pdflatex) c53.max-value: mong đợi '', nhận '-2'
-[G1] LinAlgCompute/Objective (pdflatex) c53.max-point: mong đợi '', nhận '(1/2, 3/2)'
-[G1] LinAlgCompute/objective: còn 130 sai khác nữa
+[G1] LinAlgCompute/Objective (pdflatex) c6.max-value: mong đợi '0', nhận '8'
+[G1] LinAlgCompute/Objective (pdflatex) c6.max-point: mong đợi '(1, 2)', nhận '(7/3, 1)'
+[G1] LinAlgCompute/Objective (pdflatex) c6.max-unique: mong đợi 'true', nhận 'false'
+[G1] LinAlgCompute/Objective (pdflatex) c6.min-status: mong đợi 'attained', nhận 'unbounded'
+[G1] LinAlgCompute/Objective (pdflatex) c6.min-value: mong đợi '0', nhận ''
+[G1] LinAlgCompute/Objective (pdflatex) c6.min-point: mong đợi '(1, 2)', nhận ''
+[G1] LinAlgCompute/Objective (pdflatex) c6.min-unique: mong đợi 'true', nhận ''
+[G1] LinAlgCompute/Objective (pdflatex) c8.min-status: mong đợi 'attained', nhận 'unbounded'
+[G1] LinAlgCompute/Objective (pdflatex) c8.min-value: mong đợi '-3', nhận ''
+[G1] LinAlgCompute/Objective (pdflatex) c8.min-point: mong đợi '(0, 3)', nhận ''
+[G1] LinAlgCompute/Objective (pdflatex) c8.min-unique: mong đợi 'true', nhận ''
+[G1] LinAlgCompute/Objective (pdflatex) c11.max-value: mong đợi '14', nhận '4'
+[G1] LinAlgCompute/Objective (pdflatex) c11.max-point: mong đợi '(3, 0)', nhận '(3/4, 1)'
+[G1] LinAlgCompute/Objective (pdflatex) c11.max-unique: mong đợi 'true', nhận 'false'
+[G1] LinAlgCompute/Objective (pdflatex) c11.min-status: mong đợi 'attained', nhận 'unbounded'
+[G1] LinAlgCompute/Objective (pdflatex) c11.min-value: mong đợi '-1', nhận ''
+[G1] LinAlgCompute/Objective (pdflatex) c11.min-point: mong đợi '(0, 3)', nhận ''
+[G1] LinAlgCompute/Objective (pdflatex) c11.min-unique: mong đợi 'true', nhận ''
+[G1] LinAlgCompute/objective: còn 408 sai khác nữa
 [G1] LinAlgCompute/Reaction (pdflatex) c13.coefficients: mong đợi '1, 1', nhận '1'
 [G1] LinAlgCompute/Reaction (pdflatex) c92.coefficients: mong đợi '2, 1', nhận '2'
 [T7] page-01.png: thiếu dòng trong figures.md5
