@@ -58,7 +58,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-O-events | P-Prob-B |  | đang làm | rebuild-p-prob-o-events | |  |
 | P-Prob-O-tree | P-Prob-B |  | đang làm | rebuild-p-prob-o-tree | |  |
 | P-Prob-O-table | P-Prob-B |  | đang làm | rebuild-p-prob-o-table | |  |
-| P-Prob-O-distribution | P-Prob-B |  | chưa làm | | |  |
+| P-Prob-O-distribution | P-Prob-B |  | đang làm | rebuild-p-prob-o-distribution | |  |
 | P-Prob-O-rv | P-Prob-B |  | đang làm | rebuild-p-prob-o-rv | |  |
 | P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | chưa làm | | |  |
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
