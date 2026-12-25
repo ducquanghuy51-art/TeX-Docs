@@ -51,9 +51,9 @@ def system(rng, i):
     old = (
         rf"\LPSystem{{o{i}}}[eq={{{old_eq}}},method={method}]"
         + _old_val(rf"c{i}.status = \LPVal{{o{i}.status}}")
-        + _old_val(rf"c{i}.det = \LPVal{{o{i}.det}}")
+        + _old_val(rf"c{i}.rank = \LPVal{{o{i}.rank}}")
     )
-    return old, {"eq": ", ".join(new_eq), "vars": "x, y", "method": method}, ["status", "det"]
+    return old, {"eq": ", ".join(new_eq), "vars": "x, y", "method": method}, ["status", "rank"]
 
 
 def matrix(rng, i):
@@ -104,19 +104,22 @@ def objective(rng, i):
 def reaction(rng, i):
     """Cân bằng phản ứng hóa học."""
     rxn = _REACTIONS[i % len(_REACTIONS)]
+    n_spec = len(rxn.split("->")[0].split("+")) + len(rxn.split("->")[1].split("+"))
+    coef_expr = ", ".join(rf"\LPVal{{o{i}.coefficient.{k}}}" for k in range(1, n_spec + 1))
     old = (
         rf"\LPBalanceChemEq[reaction={{{rxn}}},style=system,into=o{i}]"
-        + _old_val(rf"c{i}.status = \LPVal{{o{i}.status}}")
+        + _old_val(rf"c{i}.coefficients = {coef_expr}")
     )
-    return old, {"reaction": rxn}, ["status"]
+    return old, {"reaction": rxn}, ["coefficients"]
 
 
-def normalize(_field, text):
+def normalize(field, text):
     """Chuẩn hóa kết quả gói cũ về dạng Val của gói mới."""
-    s = text.strip().replace(" ", "")
+    s = text.strip().replace("$", "")
     s = re.sub(r"\\frac\{([^}]+)\}\{([^}]+)\}", r"\1/\2", s)
-    s = s.replace("$", "")
-    return s
+    if field == "coefficients":
+        return ", ".join(p.strip() for p in s.split(","))
+    return s.replace(" ", "")
 
 
 CATEGORIES = {
