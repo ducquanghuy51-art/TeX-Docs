@@ -1,5 +1,5 @@
 status: failure
-sha: f2cd459cd38fcd6eee0785135654c232b550b707
+sha: 705957b995b3a2f6f5dc4381ea0210ddfaf7e9d8
 job: SeqCompute-luatex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
