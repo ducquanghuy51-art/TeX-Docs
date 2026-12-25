@@ -1,5 +1,5 @@
 status: failure
-sha: e124fc2f8c117902666ceb8eb72bec285eaa3b0d
+sha: 41c89e3c5109febb351e7310b75b9f65cb580d96
 job: SetCompute-pdftex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
