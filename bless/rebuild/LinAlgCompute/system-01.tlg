@@ -1,0 +1,172 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: system-gauss
+============================================================
+object s1
+ type = System
+ state = solved
+ eq =  2x + y = 5, x - y = 1 
+ vars =  x, y 
+ param = 
+ rank = 2
+ rank-augmented = 2
+ det = {-3}{1}
+ solution = {{2}{1}}{{1}{1}}
+ cramer-dets = 
+ inverse = 
+ free-vars = 
+ general-solution = 
+ det-polys = 
+ generic-status = 
+ cases = 
+ status = unique
+============================================================
+============================================================
+TEST 2: system-cramer
+============================================================
+object s2
+ type = System
+ state = solved
+ eq =  2x + y = 5, x - y = 1 
+ vars =  x, y 
+ param = 
+ rank = 2
+ rank-augmented = 2
+ det = {-3}{1}
+ solution = {{2}{1}}{{1}{1}}
+ cramer-dets = {{-6}{1}}{{-3}{1}}
+ inverse = 
+ free-vars = 
+ general-solution = 
+ det-polys = 
+ generic-status = 
+ cases = 
+ status = unique
+============================================================
+============================================================
+TEST 3: system-inverse
+============================================================
+object s3
+ type = System
+ state = solved
+ eq =  2x + y = 5, x - y = 1 
+ vars =  x, y 
+ param = 
+ rank = 2
+ rank-augmented = 2
+ det = {-3}{1}
+ solution = {{2}{1}}{{1}{1}}
+ cramer-dets = 
+ inverse = {{{1}{3}}{{1}{3}}}{{{1}{3}}{{-2}{3}}}
+ free-vars = 
+ general-solution = 
+ det-polys = 
+ generic-status = 
+ cases = 
+ status = unique
+============================================================
+============================================================
+TEST 4: system-none
+============================================================
+object s4
+ type = System
+ state = solved
+ eq =  x + y = 2, 2x + 2y = 5 
+ vars =  x, y 
+ param = 
+ rank = 1
+ rank-augmented = 2
+ det = {0}{1}
+ solution = 
+ cramer-dets = 
+ inverse = 
+ free-vars = 
+ general-solution = 
+ det-polys = 
+ generic-status = 
+ cases = 
+ status = none
+============================================================
+============================================================
+TEST 5: system-infinite
+============================================================
+object s5
+ type = System
+ state = solved
+ eq =  x + y = 2, 2x + 2y = 4 
+ vars =  x, y 
+ param = 
+ rank = 1
+ rank-augmented = 1
+ det = {0}{1}
+ solution = 
+ cramer-dets = 
+ inverse = 
+ free-vars = {y}
+ general-solution = {2 - y}{y}
+ det-polys = 
+ generic-status = 
+ cases = 
+ status = infinite
+============================================================
+============================================================
+TEST 6: system-param-rat
+============================================================
+object s6
+ type = System
+ state = solved
+ eq =  mx + y = 2, x + my = 2 
+ vars =  x, y 
+ param = m
+ rank = 0
+ rank-augmented = 0
+ det = {0}{1}
+ solution = 
+ cramer-dets = 
+ inverse = 
+ free-vars = 
+ general-solution = 
+ det-polys = {-1 + m^2}{-2 + 2*m}{-2 + 2*m}
+ generic-status = unique
+ cases = {{-1}{1}{1}}{{1}{1}{1}}
+ status = parametric
+============================================================
+============================================================
+TEST 7: system-param-surd
+============================================================
+! LaTeX Error: The variable \l__fastlinalg_tmp_tl has not been declared on line ....
+For immediate help type H <return>.
+ ...                                              
+l. ...}
+This is a coding error.
+Checking is active, and you have tried do so something like:
+  \tl_set:Nn \l__fastlinalg_tmp_tl { ... }
+without first having:
+  \tl_new:N \l__fastlinalg_tmp_tl
+LaTeX will continue, creating the variable where it is the one being set.
+object s7
+ type = System
+ state = solved
+ eq =  mx + 2y = 1, x + my = 1 
+ vars =  x, y 
+ param = m
+ rank = 0
+ rank-augmented = 0
+ det = {0}{1}
+ solution = 
+ cramer-dets = 
+ inverse = 
+ free-vars = 
+ general-solution = 
+ det-polys = {-2 + m^2}{-2 + m}{-1 + m}
+ generic-status = unique
+ cases = {{-1}{1}{2}}{{1}{1}{2}}
+ status = parametric
+============================================================
+============================================================
+TEST 8: system-param-sing
+============================================================
+Package tccore Info: Invalid value 'eq'. Expected another value of this key.
+Package tccore Info: There is no object 's8'. Create it before reading it.
+============================================================
