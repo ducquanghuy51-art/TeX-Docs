@@ -608,3 +608,35 @@ type    = "rat"
 meaning = "Khoản đóng hoặc trả định kỳ"
 owner   = "fastseq"
 example = "100"
+
+[keys.angle]
+type    = "text"
+meaning = "Góc lượng giác (độ hoặc bội phân số pi)"
+owner   = "fasttrig"
+example = "pi/3"
+
+[keys.unit]
+type    = "choice"
+meaning = "Đơn vị góc"
+owner   = "fasttrig"
+default = "rad"
+choices = ["rad", "deg"]
+example = "rad"
+
+[keys.sides]
+type    = "list<real>"
+meaning = "Độ dài các cạnh tam giác"
+owner   = "fasttrig"
+example = "{3, 4, 5}"
+
+[keys.angles]
+type    = "list<real>"
+meaning = "Số đo các góc tam giác"
+owner   = "fasttrig"
+example = "{30, 60, 90}"
+
+[keys.range-spec]
+type    = "text"
+meaning = "Miền giá trị hoặc khoảng nghiệm (ví dụ [0, 2pi])"
+owner   = "fasttrig"
+example = "[0, 2pi]"

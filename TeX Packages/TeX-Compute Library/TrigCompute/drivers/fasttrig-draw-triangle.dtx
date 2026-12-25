@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fasttrig. Typeset through fasttrig.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Triangle}
+%
+% \cs{TrigDrawTriangle} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fasttrig_triangle_draw:}
+%   \begin{syntax}
+%     \cs{fasttrig_triangle_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Triangle}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fasttrig>
+\fp_new:N \l_@@_triangle_xa_fp
+\fp_new:N \l_@@_triangle_xb_fp
+\cs_new_protected:Npn \fasttrig_triangle_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { TrigDrawTriangle }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

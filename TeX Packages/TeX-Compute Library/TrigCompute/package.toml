@@ -1,0 +1,53 @@
+name      = "fasttrig"
+prefix    = "Trig"
+meaning   = "Góc, phương trình, đồng nhất thức, hàm sóng và giải tam giác lượng giác"
+draw      = true
+tolerance = 1e-9
+
+[objects.Angle]
+module  = "angle"
+meaning = "Góc lượng giác (độ/radian) và giá trị lượng giác đặc biệt"
+input   = ["angle!", "unit", "op"]
+solve   = { keys = [], fields = { rad = "rat", deg = "real", sin = "text", cos = "text", tan = "text", cot = "text", quadrant = "int" } }
+draw    = { keys = [], reads = ["rad", "deg"] }
+limits  = {}
+uses    = []
+order_example = { angle = "pi/3", unit = "rad" }
+
+[objects.Equation]
+module  = "equation"
+meaning = "Phương trình và bất phương trình lượng giác"
+input   = ["eq!", "range-spec", "param", "op"]
+solve   = { keys = [], fields = { status = "text", roots = "list<text>", count = "int", general = "text" } }
+limits  = {}
+uses    = []
+order_example = { eq = "sin(x) = 1/2" }
+
+[objects.Transform]
+module  = "transform"
+meaning = "Đồng nhất thức lượng giác, rút gọn và hạ bậc"
+input   = ["expr!", "op"]
+solve   = { keys = [], fields = { result = "text", is-valid = "bool" } }
+limits  = {}
+uses    = []
+order_example = { expr = "sin(x)^2 + cos(x)^2", op = "simplify" }
+
+[objects.Wave]
+module  = "wave"
+meaning = "Hàm điều hòa/sóng và cực trị lượng giác"
+input   = ["expr!", "range-spec"]
+solve   = { keys = [], fields = { amplitude = "real", period = "real", phase = "real", min-val = "real", max-val = "real" } }
+draw    = { keys = [], reads = ["amplitude", "period", "phase"] }
+limits  = {}
+uses    = []
+order_example = { expr = "2*sin(x)" }
+
+[objects.Triangle]
+module  = "triangle"
+meaning = "Giải tam giác bằng định lý sin và cosin"
+input   = ["sides", "angles"]
+solve   = { keys = [], fields = { a = "real", b = "real", c = "real", angle-a = "real", angle-b = "real", angle-c = "real", area = "real", circumradius = "real", inradius = "real" } }
+draw    = { keys = [], reads = ["a", "b", "c", "area"] }
+limits  = {}
+uses    = []
+order_example = { sides = "{3, 4, 5}" }

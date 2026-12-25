@@ -1,0 +1,13 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fasttrig}
+\begin{document}
+\START
+\TEST{Equation stub}{
+  \TrigSolveEquation{id=e1, eq={sin(x) = 1/2}}
+  \TrigVal{from=e1.status, into=\res}\TYPE{\res}
+  \TrigVal{from=e1.roots, into=\res}\TYPE{\res}
+  \TrigVal{from=e1.count, into=\res}\TYPE{\res}
+  \TrigVal{from=e1.general, into=\res}\TYPE{\res}
+}
+\END

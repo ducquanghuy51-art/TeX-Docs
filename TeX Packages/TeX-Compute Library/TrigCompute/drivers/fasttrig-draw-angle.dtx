@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fasttrig. Typeset through fasttrig.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Angle}
+%
+% \cs{TrigDrawAngle} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fasttrig_angle_draw:}
+%   \begin{syntax}
+%     \cs{fasttrig_angle_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Angle}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fasttrig>
+\fp_new:N \l_@@_angle_xa_fp
+\fp_new:N \l_@@_angle_xb_fp
+\cs_new_protected:Npn \fasttrig_angle_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { TrigDrawAngle }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

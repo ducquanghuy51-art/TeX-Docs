@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fasttrig. Typeset through fasttrig.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Wave}
+%
+% \cs{TrigDrawWave} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fasttrig_wave_draw:}
+%   \begin{syntax}
+%     \cs{fasttrig_wave_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Wave}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fasttrig>
+\fp_new:N \l_@@_wave_xa_fp
+\fp_new:N \l_@@_wave_xb_fp
+\cs_new_protected:Npn \fasttrig_wave_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { TrigDrawWave }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

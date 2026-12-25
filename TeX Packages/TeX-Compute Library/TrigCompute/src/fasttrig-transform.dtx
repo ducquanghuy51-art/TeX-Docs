@@ -1,0 +1,58 @@
+% \iffalse meta-comment
+% Part of fasttrig. Typeset through fasttrig.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Transform: trigonometric identities and reduction}
+%
+% A |Transform| simplifies, reduces, and verifies trigonometric expressions.
+%
+% \begin{function}{\fasttrig_transform_define:}
+%   \begin{syntax}
+%     \cs{fasttrig_transform_define:}
+%   \end{syntax}
+%   Stores |expr| and |op|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fasttrig_transform_solve:}
+%   \begin{syntax}
+%     \cs{fasttrig_transform_solve:}
+%   \end{syntax}
+%   Computes |result| and |is-valid|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Transform}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fasttrig>
+\tl_new:N \l_@@_transform_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fasttrig_transform_define:
+  {
+    \tc_key_get:nN { expr } \l_@@_transform_tmp_tl
+    \tc_object_put:nV { expr } \l_@@_transform_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fasttrig_transform_solve:
+  {
+    \tc_object_put:nn { result } { }
+    \tc_object_put:nn { is-valid } { false }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

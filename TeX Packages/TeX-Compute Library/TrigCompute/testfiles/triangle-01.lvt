@@ -1,0 +1,18 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fasttrig}
+\begin{document}
+\START
+\TEST{Triangle stub}{
+  \TrigSolveTriangle{id=r1, sides={3, 4, 5}}
+  \TrigVal{from=r1.a, into=\res}\TYPE{\res}
+  \TrigVal{from=r1.b, into=\res}\TYPE{\res}
+  \TrigVal{from=r1.c, into=\res}\TYPE{\res}
+  \TrigVal{from=r1.angle-a, into=\res}\TYPE{\res}
+  \TrigVal{from=r1.angle-b, into=\res}\TYPE{\res}
+  \TrigVal{from=r1.angle-c, into=\res}\TYPE{\res}
+  \TrigVal{from=r1.area, into=\res}\TYPE{\res}
+  \TrigVal{from=r1.circumradius, into=\res}\TYPE{\res}
+  \TrigVal{from=r1.inradius, into=\res}\TYPE{\res}
+}
+\END
