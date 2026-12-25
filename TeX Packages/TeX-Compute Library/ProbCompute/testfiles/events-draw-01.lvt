@@ -9,7 +9,7 @@
 \ExplSyntaxOn
 \tc_draw_trace:n { on }
 \ExplSyntaxOff
-\ProbSetup{ locale = en, on-error = warning }
+\ProbSetup{ locale = en, on-error = error }
 \begin{document}
 \START
 \TEST{events-draw-two}{
