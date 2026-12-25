@@ -1,5 +1,5 @@
 status: failure
-sha: 2308e153a36aa1932f23e12d1e0e79688a2f4cb6
+sha: ca2e0aff822a743416a75aff268b35bc2da5c8d6
 job: FuncCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -11,17 +11,8 @@ tầng nhanh: 0 lỗi, 1 gói
   FuncCompute: oracle function --self-test
   FuncCompute: oracle ode --self-test
   FuncCompute: oracle.py
-  FuncCompute: bỏ qua images.py (stub)
-[ctan] FuncCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  calculus-01 (1/14)
-Error: failed to find any reference or expectation file for calculus-01!
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 1 lỗi
+  FuncCompute: images.py
+[T7] page-01.png: MD5 23a75f396de6b168ca98eccfb03f5551 khác chuẩn ['97b9135da976a5353f21e36f744cce46']
+[T7] page-02.png: MD5 a34a2d2f2e47706db37fa0e900000fe6 khác chuẩn ['097f452c08f767ccb7408d5a1a6d972d']
+[T7] page-03.png: MD5 c7697debc7e810c1b6b97ca1253c21fa khác chuẩn ['3a5ce286c56cedb36986aa1af5743922']
+HỎNG: 3 lỗi
