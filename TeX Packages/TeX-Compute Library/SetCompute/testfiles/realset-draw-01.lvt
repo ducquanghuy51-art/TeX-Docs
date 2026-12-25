@@ -14,13 +14,13 @@
 \START
 \TEST{realset-draw-basic}{
   \par
-  \SetSolveRealSet{ id = p1, a = 3/4, b = -2 }
-  \SetDrawRealSet{ id = p1 }
+  \SetSolveRealSet{id=r1, expr={[0, 2]}, param=1}
+  \SetDrawRealSet{ id = r1 }
   \par
 }
 \TEST{realset-draw-not-solved}{
   \SetSetup{ on-error = warning }
-  \SetDefineRealSet{ id = p2, a = 1, b = 2 }
+  \SetDefineRealSet{id = p2, expr={[0, 2]}, param=1}
   \SetDrawRealSet{ id = p2 }
 }
 \END

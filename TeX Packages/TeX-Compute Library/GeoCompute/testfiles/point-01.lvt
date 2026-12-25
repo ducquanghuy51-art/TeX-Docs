@@ -5,10 +5,10 @@
 \START
 \TEST{Point stub}{
   \GeoSolvePoint{id=g1, coords={(1, 2)}}
-  \GeoVal{from=g1.x, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.y, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.distance, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.midpoint, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.barycentric, into=\res}\TYPE{\res}
+  \TYPE{\GeoVal{g1.x}}
+  \TYPE{\GeoVal{g1.y}}
+  \TYPE{\GeoVal{g1.distance}}
+  \TYPE{\GeoVal{g1.midpoint}}
+  \TYPE{\GeoVal{g1.barycentric}}
 }
 \END

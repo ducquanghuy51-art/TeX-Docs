@@ -5,7 +5,7 @@
 \START
 \TEST{Transform stub}{
   \TrigSolveTransform{id=t1, expr={sin(x)^2 + cos(x)^2}, op=simplify}
-  \TrigVal{from=t1.result, into=\res}\TYPE{\res}
-  \TrigVal{from=t1.is-valid, into=\res}\TYPE{\res}
+  \TYPE{\TrigVal{t1.result}}
+  \TYPE{\TrigVal{t1.is-valid}}
 }
 \END

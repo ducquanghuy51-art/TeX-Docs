@@ -5,15 +5,15 @@
 \START
 \TEST{Function stub}{
   \CalcSolveFunction{id=f1, expr={x^2 - 2*x}}
-  \CalcVal{from=f1.value, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.domain, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.symmetry, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.inverse, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.continuity, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.differentiability, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.roots, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.extrema, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.asymptotes, into=\res}\TYPE{\res}
-  \CalcVal{from=f1.param-condition, into=\res}\TYPE{\res}
+  \TYPE{\CalcVal{f1.value}}
+  \TYPE{\CalcVal{f1.domain}}
+  \TYPE{\CalcVal{f1.symmetry}}
+  \TYPE{\CalcVal{f1.inverse}}
+  \TYPE{\CalcVal{f1.continuity}}
+  \TYPE{\CalcVal{f1.differentiability}}
+  \TYPE{\CalcVal{f1.roots}}
+  \TYPE{\CalcVal{f1.extrema}}
+  \TYPE{\CalcVal{f1.asymptotes}}
+  \TYPE{\CalcVal{f1.param-condition}}
 }
 \END

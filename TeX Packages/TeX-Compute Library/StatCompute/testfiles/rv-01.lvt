@@ -5,10 +5,10 @@
 \START
 \TEST{RV stub}{
   \StatSolveRV{id=r1, kind=binomial, n=5, prob=0.5}
-  \StatVal{from=r1.mean, into=\res}\TYPE{\res}
-  \StatVal{from=r1.variance, into=\res}\TYPE{\res}
-  \StatVal{from=r1.sd, into=\res}\TYPE{\res}
-  \StatVal{from=r1.cdf, into=\res}\TYPE{\res}
-  \StatVal{from=r1.query-prob, into=\res}\TYPE{\res}
+  \TYPE{\StatVal{r1.mean}}
+  \TYPE{\StatVal{r1.variance}}
+  \TYPE{\StatVal{r1.sd}}
+  \TYPE{\StatVal{r1.cdf}}
+  \TYPE{\StatVal{r1.query-prob}}
 }
 \END

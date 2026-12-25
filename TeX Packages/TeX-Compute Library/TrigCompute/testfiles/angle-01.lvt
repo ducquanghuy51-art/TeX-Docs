@@ -5,12 +5,12 @@
 \START
 \TEST{Angle stub}{
   \TrigSolveAngle{id=a1, angle=pi/3, unit=rad}
-  \TrigVal{from=a1.rad, into=\res}\TYPE{\res}
-  \TrigVal{from=a1.deg, into=\res}\TYPE{\res}
-  \TrigVal{from=a1.sin, into=\res}\TYPE{\res}
-  \TrigVal{from=a1.cos, into=\res}\TYPE{\res}
-  \TrigVal{from=a1.tan, into=\res}\TYPE{\res}
-  \TrigVal{from=a1.cot, into=\res}\TYPE{\res}
-  \TrigVal{from=a1.quadrant, into=\res}\TYPE{\res}
+  \TYPE{\TrigVal{a1.rad}}
+  \TYPE{\TrigVal{a1.deg}}
+  \TYPE{\TrigVal{a1.sin}}
+  \TYPE{\TrigVal{a1.cos}}
+  \TYPE{\TrigVal{a1.tan}}
+  \TYPE{\TrigVal{a1.cot}}
+  \TYPE{\TrigVal{a1.quadrant}}
 }
 \END

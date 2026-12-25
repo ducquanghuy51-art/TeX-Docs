@@ -14,13 +14,13 @@
 \START
 \TEST{formula-draw-basic}{
   \par
-  \SeqSolveFormula{ id = p1, a = 3/4, b = -2 }
-  \SeqDrawFormula{ id = p1 }
+  \SeqSolveFormula{id=f1, expr={2*n+1}, n=5}
+  \SeqDrawFormula{ id = f1 }
   \par
 }
 \TEST{formula-draw-not-solved}{
   \SeqSetup{ on-error = warning }
-  \SeqDefineFormula{ id = p2, a = 1, b = 2 }
+  \SeqDefineFormula{id = p2, expr={2*n+1}, n=5}
   \SeqDrawFormula{ id = p2 }
 }
 \END

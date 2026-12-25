@@ -5,15 +5,15 @@
 \START
 \TEST{Contingency stub}{
   \StatSolveContingency{id=c1, x-vals={1, 2, 3}, y-vals={2, 4, 5}}
-  \StatVal{from=c1.total, into=\res}\TYPE{\res}
-  \StatVal{from=c1.row-totals, into=\res}\TYPE{\res}
-  \StatVal{from=c1.col-totals, into=\res}\TYPE{\res}
-  \StatVal{from=c1.mean-x, into=\res}\TYPE{\res}
-  \StatVal{from=c1.mean-y, into=\res}\TYPE{\res}
-  \StatVal{from=c1.sd-x, into=\res}\TYPE{\res}
-  \StatVal{from=c1.sd-y, into=\res}\TYPE{\res}
-  \StatVal{from=c1.corr, into=\res}\TYPE{\res}
-  \StatVal{from=c1.slope, into=\res}\TYPE{\res}
-  \StatVal{from=c1.intercept, into=\res}\TYPE{\res}
+  \TYPE{\StatVal{c1.total}}
+  \TYPE{\StatVal{c1.row-totals}}
+  \TYPE{\StatVal{c1.col-totals}}
+  \TYPE{\StatVal{c1.mean-x}}
+  \TYPE{\StatVal{c1.mean-y}}
+  \TYPE{\StatVal{c1.sd-x}}
+  \TYPE{\StatVal{c1.sd-y}}
+  \TYPE{\StatVal{c1.corr}}
+  \TYPE{\StatVal{c1.slope}}
+  \TYPE{\StatVal{c1.intercept}}
 }
 \END

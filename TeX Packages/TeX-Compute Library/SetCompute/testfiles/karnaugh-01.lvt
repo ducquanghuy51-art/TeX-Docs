@@ -5,19 +5,19 @@
 \START
 \TEST{Karnaugh 2-var}{
   \SetSolveKarnaugh{id=k1, minterms={0, 1, 2}, vars={a, b}}
-  \SetVal{from=k1.simplified, into=\res}\TYPE{\res}
-  \SetVal{from=k1.implicants, into=\res}\TYPE{\res}
-  \SetVal{from=k1.literal-count, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{k1.simplified}}
+  \TYPE{\SetVal{k1.implicants}}
+  \TYPE{\SetVal{k1.literal-count}}
 }
 \TEST{Karnaugh 3-var}{
   \SetSolveKarnaugh{id=k2, minterms={0, 2, 5, 7}, vars={a, b, c}}
-  \SetVal{from=k2.simplified, into=\res}\TYPE{\res}
-  \SetVal{from=k2.implicants, into=\res}\TYPE{\res}
-  \SetVal{from=k2.literal-count, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{k2.simplified}}
+  \TYPE{\SetVal{k2.implicants}}
+  \TYPE{\SetVal{k2.literal-count}}
 }
 \TEST{Karnaugh tautology}{
   \SetSolveKarnaugh{id=k3, minterms={0, 1, 2, 3}, vars={a, b}}
-  \SetVal{from=k3.simplified, into=\res}\TYPE{\res}
-  \SetVal{from=k3.literal-count, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{k3.simplified}}
+  \TYPE{\SetVal{k3.literal-count}}
 }
 \END

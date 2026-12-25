@@ -14,13 +14,13 @@
 \START
 \TEST{karnaugh-draw-basic}{
   \par
-  \SetSolveKarnaugh{ id = p1, a = 3/4, b = -2 }
-  \SetDrawKarnaugh{ id = p1 }
+  \SetSolveKarnaugh{id=k1, minterms={0, 1, 2}, vars={a, b}}
+  \SetDrawKarnaugh{ id = k1 }
   \par
 }
 \TEST{karnaugh-draw-not-solved}{
   \SetSetup{ on-error = warning }
-  \SetDefineKarnaugh{ id = p2, a = 1, b = 2 }
+  \SetDefineKarnaugh{id = p2, minterms={0, 1, 2}, vars={a, b}}
   \SetDrawKarnaugh{ id = p2 }
 }
 \END

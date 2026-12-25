@@ -5,13 +5,13 @@
 \START
 \TEST{Sum basic}{
   \SeqSolveSum{id=s1, expr={n}, lo=1, hi=5}
-  \SeqVal{from=s1.total, into=\res}\TYPE{\res}
-  \SeqVal{from=s1.partials, into=\res}\TYPE{\res}
-  \SeqVal{from=s1.found-index, into=\res}\TYPE{\res}
+  \TYPE{\SeqVal{s1.total}}
+  \TYPE{\SeqVal{s1.partials}}
+  \TYPE{\SeqVal{s1.found-index}}
 }
 \TEST{Sum target}{
   \SeqSolveSum{id=s2, expr={n^2}, lo=1, hi=5, target=20}
-  \SeqVal{from=s2.total, into=\res}\TYPE{\res}
-  \SeqVal{from=s2.found-index, into=\res}\TYPE{\res}
+  \TYPE{\SeqVal{s2.total}}
+  \TYPE{\SeqVal{s2.found-index}}
 }
 \END

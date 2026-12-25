@@ -5,7 +5,7 @@
 \debug_on:n { check-declarations, deprecation }
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
-\usepackage[draw]{fastfunc}
+\usepackage[draw]{fastcalc}
 \ExplSyntaxOn
 \tc_draw_trace:n { on }
 \ExplSyntaxOff
@@ -14,13 +14,13 @@
 \START
 \TEST{calculus-draw-basic}{
   \par
-  \CalcSolveCalculus{ id = p1, a = 3/4, b = -2 }
-  \CalcDrawCalculus{ id = p1 }
+  \CalcSolveCalculus{id=c1, func={x^2}, op=deriv, eval-at=1}
+  \CalcDrawCalculus{ id = c1 }
   \par
 }
 \TEST{calculus-draw-not-solved}{
   \CalcSetup{ on-error = warning }
-  \CalcDefineCalculus{ id = p2, a = 1, b = 2 }
+  \CalcDefineCalculus{id = p2, func={x^2}, op=deriv, eval-at=1}
   \CalcDrawCalculus{ id = p2 }
 }
 \END

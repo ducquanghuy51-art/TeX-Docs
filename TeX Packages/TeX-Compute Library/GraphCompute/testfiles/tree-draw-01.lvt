@@ -14,13 +14,13 @@
 \START
 \TEST{tree-draw-basic}{
   \par
-  \GraphSolveTree{ id = p1, a = 3/4, b = -2 }
-  \GraphDrawTree{ id = p1 }
+  \GraphSolveTree{id=t1, graph={A-B:2, B-C:3}}
+  \GraphDrawTree{ id = t1 }
   \par
 }
 \TEST{tree-draw-not-solved}{
   \GraphSetup{ on-error = warning }
-  \GraphDefineTree{ id = p2, a = 1, b = 2 }
+  \GraphDefineTree{id = p2, graph={A-B:2, B-C:3}}
   \GraphDrawTree{ id = p2 }
 }
 \END

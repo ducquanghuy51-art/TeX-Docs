@@ -5,7 +5,7 @@
 \debug_on:n { check-declarations, deprecation }
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
-\usepackage[draw]{fastfunc}
+\usepackage[draw]{fastcalc}
 \ExplSyntaxOn
 \tc_draw_trace:n { on }
 \ExplSyntaxOff
@@ -14,13 +14,13 @@
 \START
 \TEST{ode-draw-basic}{
   \par
-  \CalcSolveODE{ id = p1, a = 3/4, b = -2 }
-  \CalcDrawODE{ id = p1 }
+  \CalcSolveODE{id=o1, eq={y' = y}, init-point={(0, 1)}, lower-bound=0, upper-bound=1, step-size=0.1}
+  \CalcDrawODE{ id = o1 }
   \par
 }
 \TEST{ode-draw-not-solved}{
   \CalcSetup{ on-error = warning }
-  \CalcDefineODE{ id = p2, a = 1, b = 2 }
+  \CalcDefineODE{id = p2, eq={y' = y}, init-point={(0, 1)}, lower-bound=0, upper-bound=1, step-size=0.1}
   \CalcDrawODE{ id = p2 }
 }
 \END

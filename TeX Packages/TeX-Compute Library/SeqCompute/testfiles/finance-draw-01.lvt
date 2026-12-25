@@ -14,13 +14,13 @@
 \START
 \TEST{finance-draw-basic}{
   \par
-  \SeqSolveFinance{ id = p1, a = 3/4, b = -2 }
-  \SeqDrawFinance{ id = p1 }
+  \SeqSolveFinance{id=m1, kind=compound, principal=1000, rate=1/10, periods=3}
+  \SeqDrawFinance{ id = m1 }
   \par
 }
 \TEST{finance-draw-not-solved}{
   \SeqSetup{ on-error = warning }
-  \SeqDefineFinance{ id = p2, a = 1, b = 2 }
+  \SeqDefineFinance{id = p2, kind=compound, principal=1000, rate=1/10, periods=3}
   \SeqDrawFinance{ id = p2 }
 }
 \END

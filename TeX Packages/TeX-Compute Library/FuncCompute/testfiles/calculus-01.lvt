@@ -5,10 +5,10 @@
 \START
 \TEST{Calculus stub}{
   \CalcSolveCalculus{id=c1, func={x^2}, op=deriv, eval-at=1}
-  \CalcVal{from=c1.result, into=\res}\TYPE{\res}
-  \CalcVal{from=c1.expr, into=\res}\TYPE{\res}
-  \CalcVal{from=c1.points, into=\res}\TYPE{\res}
-  \CalcVal{from=c1.line, into=\res}\TYPE{\res}
-  \CalcVal{from=c1.inflections, into=\res}\TYPE{\res}
+  \TYPE{\CalcVal{c1.result}}
+  \TYPE{\CalcVal{c1.expr}}
+  \TYPE{\CalcVal{c1.points}}
+  \TYPE{\CalcVal{c1.line}}
+  \TYPE{\CalcVal{c1.inflections}}
 }
 \END

@@ -14,13 +14,13 @@
 \START
 \TEST{polygon-draw-basic}{
   \par
-  \GeoSolvePolygon{ id = p1, a = 3/4, b = -2 }
-  \GeoDrawPolygon{ id = p1 }
+  \GeoSolvePolygon{id=g1, points={{(0,0), (2,0), (2,2), (0,2)}}}
+  \GeoDrawPolygon{ id = g1 }
   \par
 }
 \TEST{polygon-draw-not-solved}{
   \GeoSetup{ on-error = warning }
-  \GeoDefinePolygon{ id = p2, a = 1, b = 2 }
+  \GeoDefinePolygon{id = p2, points={{(0,0), (2,0), (2,2), (0,2)}}}
   \GeoDrawPolygon{ id = p2 }
 }
 \END

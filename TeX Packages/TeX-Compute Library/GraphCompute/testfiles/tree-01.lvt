@@ -5,12 +5,12 @@
 \START
 \TEST{Tree stub}{
   \GraphSolveTree{id=t1, graph={A-B:2, B-C:3}}
-  \GraphVal{from=t1.weight, into=\res}\TYPE{\res}
-  \GraphVal{from=t1.edges, into=\res}\TYPE{\res}
-  \GraphVal{from=t1.has-euler, into=\res}\TYPE{\res}
-  \GraphVal{from=t1.has-hamilton, into=\res}\TYPE{\res}
-  \GraphVal{from=t1.cycle, into=\res}\TYPE{\res}
-  \GraphVal{from=t1.chromatic, into=\res}\TYPE{\res}
-  \GraphVal{from=t1.colors, into=\res}\TYPE{\res}
+  \TYPE{\GraphVal{t1.weight}}
+  \TYPE{\GraphVal{t1.edges}}
+  \TYPE{\GraphVal{t1.has-euler}}
+  \TYPE{\GraphVal{t1.has-hamilton}}
+  \TYPE{\GraphVal{t1.cycle}}
+  \TYPE{\GraphVal{t1.chromatic}}
+  \TYPE{\GraphVal{t1.colors}}
 }
 \END

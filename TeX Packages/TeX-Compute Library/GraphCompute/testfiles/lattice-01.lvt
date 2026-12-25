@@ -5,10 +5,10 @@
 \START
 \TEST{Lattice stub}{
   \GraphSolveLattice{id=l1, points={(0,0), (2,0), (0,2)}}
-  \GraphVal{from=l1.hull, into=\res}\TYPE{\res}
-  \GraphVal{from=l1.area, into=\res}\TYPE{\res}
-  \GraphVal{from=l1.interior, into=\res}\TYPE{\res}
-  \GraphVal{from=l1.boundary, into=\res}\TYPE{\res}
-  \GraphVal{from=l1.count, into=\res}\TYPE{\res}
+  \TYPE{\GraphVal{l1.hull}}
+  \TYPE{\GraphVal{l1.area}}
+  \TYPE{\GraphVal{l1.interior}}
+  \TYPE{\GraphVal{l1.boundary}}
+  \TYPE{\GraphVal{l1.count}}
 }
 \END

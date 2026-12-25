@@ -5,21 +5,21 @@
 \START
 \TEST{Logic conjunction}{
   \SetSolveLogic{id=l1, expr={p & q}, vars={p, q}}
-  \SetVal{from=l1.result, into=\res}\TYPE{\res}
-  \SetVal{from=l1.is-tautology, into=\res}\TYPE{\res}
-  \SetVal{from=l1.is-contradiction, into=\res}\TYPE{\res}
-  \SetVal{from=l1.is-equiv, into=\res}\TYPE{\res}
-  \SetVal{from=l1.truth-values, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{l1.result}}
+  \TYPE{\SetVal{l1.is-tautology}}
+  \TYPE{\SetVal{l1.is-contradiction}}
+  \TYPE{\SetVal{l1.is-equiv}}
+  \TYPE{\SetVal{l1.truth-values}}
 }
 \TEST{Logic tautology equiv}{
   \SetSolveLogic{id=l2, expr={(p -> q) <-> (!p | q)}, vars={p, q}}
-  \SetVal{from=l2.result, into=\res}\TYPE{\res}
-  \SetVal{from=l2.is-tautology, into=\res}\TYPE{\res}
-  \SetVal{from=l2.is-equiv, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{l2.result}}
+  \TYPE{\SetVal{l2.is-tautology}}
+  \TYPE{\SetVal{l2.is-equiv}}
 }
 \TEST{Logic contradiction}{
   \SetSolveLogic{id=l3, expr={p & !p}, vars={p}}
-  \SetVal{from=l3.result, into=\res}\TYPE{\res}
-  \SetVal{from=l3.is-contradiction, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{l3.result}}
+  \TYPE{\SetVal{l3.is-contradiction}}
 }
 \END

@@ -14,13 +14,13 @@
 \START
 \TEST{finite-draw-basic}{
   \par
-  \SetSolveFinite{ id = p1, a = 3/4, b = -2 }
-  \SetDrawFinite{ id = p1 }
+  \SetSolveFinite{id=f1, sets={A={1,2}, B={2,3}}, op=union}
+  \SetDrawFinite{ id = f1 }
   \par
 }
 \TEST{finite-draw-not-solved}{
   \SetSetup{ on-error = warning }
-  \SetDefineFinite{ id = p2, a = 1, b = 2 }
+  \SetDefineFinite{id = p2, sets={A={1,2}, B={2,3}}, op=union}
   \SetDrawFinite{ id = p2 }
 }
 \END

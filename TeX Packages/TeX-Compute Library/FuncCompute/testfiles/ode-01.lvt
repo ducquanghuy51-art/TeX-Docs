@@ -5,8 +5,8 @@
 \START
 \TEST{ODE stub}{
   \CalcSolveODE{id=o1, eq={y' = y}, init-point={(0, 1)}, lower-bound=0, upper-bound=1, step-size=0.1}
-  \CalcVal{from=o1.points, into=\res}\TYPE{\res}
-  \CalcVal{from=o1.final-value, into=\res}\TYPE{\res}
-  \CalcVal{from=o1.status, into=\res}\TYPE{\res}
+  \TYPE{\CalcVal{o1.points}}
+  \TYPE{\CalcVal{o1.final-value}}
+  \TYPE{\CalcVal{o1.status}}
 }
 \END

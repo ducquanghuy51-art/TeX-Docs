@@ -14,13 +14,13 @@
 \START
 \TEST{sum-draw-basic}{
   \par
-  \SeqSolveSum{ id = p1, a = 3/4, b = -2 }
-  \SeqDrawSum{ id = p1 }
+  \SeqSolveSum{id=s1, expr={n}, lo=1, hi=5}
+  \SeqDrawSum{ id = s1 }
   \par
 }
 \TEST{sum-draw-not-solved}{
   \SeqSetup{ on-error = warning }
-  \SeqDefineSum{ id = p2, a = 1, b = 2 }
+  \SeqDefineSum{id = p2, expr={n}, lo=1, hi=5}
   \SeqDrawSum{ id = p2 }
 }
 \END

@@ -14,13 +14,13 @@
 \START
 \TEST{solid-draw-basic}{
   \par
-  \GeoSolveSolid{ id = p1, a = 3/4, b = -2 }
-  \GeoDrawSolid{ id = p1 }
+  \GeoSolveSolid{id=g1, center-3d={{0, 0, 0}}}
+  \GeoDrawSolid{ id = g1 }
   \par
 }
 \TEST{solid-draw-not-solved}{
   \GeoSetup{ on-error = warning }
-  \GeoDefineSolid{ id = p2, a = 1, b = 2 }
+  \GeoDefineSolid{id = p2, center-3d={{0, 0, 0}}}
   \GeoDrawSolid{ id = p2 }
 }
 \END

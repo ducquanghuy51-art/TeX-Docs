@@ -5,10 +5,10 @@
 \START
 \TEST{Wave stub}{
   \TrigSolveWave{id=w1, expr={2*sin(x)}}
-  \TrigVal{from=w1.amplitude, into=\res}\TYPE{\res}
-  \TrigVal{from=w1.period, into=\res}\TYPE{\res}
-  \TrigVal{from=w1.phase, into=\res}\TYPE{\res}
-  \TrigVal{from=w1.min-val, into=\res}\TYPE{\res}
-  \TrigVal{from=w1.max-val, into=\res}\TYPE{\res}
+  \TYPE{\TrigVal{w1.amplitude}}
+  \TYPE{\TrigVal{w1.period}}
+  \TYPE{\TrigVal{w1.phase}}
+  \TYPE{\TrigVal{w1.min-val}}
+  \TYPE{\TrigVal{w1.max-val}}
 }
 \END

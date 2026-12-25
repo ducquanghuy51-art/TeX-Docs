@@ -5,7 +5,7 @@
 \debug_on:n { check-declarations, deprecation }
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
-\usepackage[draw]{fastfunc}
+\usepackage[draw]{fastcalc}
 \ExplSyntaxOn
 \tc_draw_trace:n { on }
 \ExplSyntaxOff
@@ -14,13 +14,13 @@
 \START
 \TEST{function-draw-basic}{
   \par
-  \CalcSolveFunction{ id = p1, a = 3/4, b = -2 }
-  \CalcDrawFunction{ id = p1 }
+  \CalcSolveFunction{id=f1, expr={x^2 - 2*x}}
+  \CalcDrawFunction{ id = f1 }
   \par
 }
 \TEST{function-draw-not-solved}{
   \CalcSetup{ on-error = warning }
-  \CalcDefineFunction{ id = p2, a = 1, b = 2 }
+  \CalcDefineFunction{id = p2, expr={x^2 - 2*x}}
   \CalcDrawFunction{ id = p2 }
 }
 \END

@@ -14,13 +14,13 @@
 \START
 \TEST{triangle-draw-basic}{
   \par
-  \GeoSolveTriangle{ id = p1, a = 3/4, b = -2 }
-  \GeoDrawTriangle{ id = p1 }
+  \GeoSolveTriangle{id=g1, points={{(0,0), (3,0), (0,4)}}}
+  \GeoDrawTriangle{ id = g1 }
   \par
 }
 \TEST{triangle-draw-not-solved}{
   \GeoSetup{ on-error = warning }
-  \GeoDefineTriangle{ id = p2, a = 1, b = 2 }
+  \GeoDefineTriangle{id = p2, points={{(0,0), (3,0), (0,4)}}}
   \GeoDrawTriangle{ id = p2 }
 }
 \END

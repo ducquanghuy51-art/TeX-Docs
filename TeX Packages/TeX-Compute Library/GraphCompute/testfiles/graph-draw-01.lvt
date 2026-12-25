@@ -14,13 +14,13 @@
 \START
 \TEST{graph-draw-basic}{
   \par
-  \GraphSolveGraph{ id = p1, a = 3/4, b = -2 }
-  \GraphDrawGraph{ id = p1 }
+  \GraphSolveGraph{id=g1, vertices={A, B, C}, edges={A-B:2, B-C:3}}
+  \GraphDrawGraph{ id = g1 }
   \par
 }
 \TEST{graph-draw-not-solved}{
   \GraphSetup{ on-error = warning }
-  \GraphDefineGraph{ id = p2, a = 1, b = 2 }
+  \GraphDefineGraph{id = p2, vertices={A, B, C}, edges={A-B:2, B-C:3}}
   \GraphDrawGraph{ id = p2 }
 }
 \END

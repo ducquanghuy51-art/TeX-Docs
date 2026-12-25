@@ -14,13 +14,13 @@
 \START
 \TEST{line-draw-basic}{
   \par
-  \GeoSolveLine{ id = p1, a = 3/4, b = -2 }
-  \GeoDrawLine{ id = p1 }
+  \GeoSolveLine{id=g1, eq={x + y = 1}}
+  \GeoDrawLine{ id = g1 }
   \par
 }
 \TEST{line-draw-not-solved}{
   \GeoSetup{ on-error = warning }
-  \GeoDefineLine{ id = p2, a = 1, b = 2 }
+  \GeoDefineLine{id = p2, eq={x + y = 1}}
   \GeoDrawLine{ id = p2 }
 }
 \END

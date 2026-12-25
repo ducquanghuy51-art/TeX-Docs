@@ -5,14 +5,14 @@
 \START
 \TEST{Triangle stub}{
   \TrigSolveTriangle{id=r1, sides={3, 4, 5}}
-  \TrigVal{from=r1.a, into=\res}\TYPE{\res}
-  \TrigVal{from=r1.b, into=\res}\TYPE{\res}
-  \TrigVal{from=r1.c, into=\res}\TYPE{\res}
-  \TrigVal{from=r1.angle-a, into=\res}\TYPE{\res}
-  \TrigVal{from=r1.angle-b, into=\res}\TYPE{\res}
-  \TrigVal{from=r1.angle-c, into=\res}\TYPE{\res}
-  \TrigVal{from=r1.area, into=\res}\TYPE{\res}
-  \TrigVal{from=r1.circumradius, into=\res}\TYPE{\res}
-  \TrigVal{from=r1.inradius, into=\res}\TYPE{\res}
+  \TYPE{\TrigVal{r1.a}}
+  \TYPE{\TrigVal{r1.b}}
+  \TYPE{\TrigVal{r1.c}}
+  \TYPE{\TrigVal{r1.angle-a}}
+  \TYPE{\TrigVal{r1.angle-b}}
+  \TYPE{\TrigVal{r1.angle-c}}
+  \TYPE{\TrigVal{r1.area}}
+  \TYPE{\TrigVal{r1.circumradius}}
+  \TYPE{\TrigVal{r1.inradius}}
 }
 \END

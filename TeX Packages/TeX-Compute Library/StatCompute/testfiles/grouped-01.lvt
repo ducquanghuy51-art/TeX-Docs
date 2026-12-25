@@ -5,13 +5,13 @@
 \START
 \TEST{Grouped stub}{
   \StatSolveGrouped{id=g1, bins={[0,10), [10,20)}, freqs={5, 8}}
-  \StatVal{from=g1.n, into=\res}\TYPE{\res}
-  \StatVal{from=g1.midpoints, into=\res}\TYPE{\res}
-  \StatVal{from=g1.widths, into=\res}\TYPE{\res}
-  \StatVal{from=g1.mean, into=\res}\TYPE{\res}
-  \StatVal{from=g1.median, into=\res}\TYPE{\res}
-  \StatVal{from=g1.modal-class, into=\res}\TYPE{\res}
-  \StatVal{from=g1.variance, into=\res}\TYPE{\res}
-  \StatVal{from=g1.sd, into=\res}\TYPE{\res}
+  \TYPE{\StatVal{g1.n}}
+  \TYPE{\StatVal{g1.midpoints}}
+  \TYPE{\StatVal{g1.widths}}
+  \TYPE{\StatVal{g1.mean}}
+  \TYPE{\StatVal{g1.median}}
+  \TYPE{\StatVal{g1.modal-class}}
+  \TYPE{\StatVal{g1.variance}}
+  \TYPE{\StatVal{g1.sd}}
 }
 \END

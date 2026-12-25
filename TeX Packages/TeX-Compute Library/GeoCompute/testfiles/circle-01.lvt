@@ -5,10 +5,10 @@
 \START
 \TEST{Circle stub}{
   \GeoSolveCircle{id=g1, center={(0, 0)}}
-  \GeoVal{from=g1.center, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.radius, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.area, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.circumference, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.power, into=\res}\TYPE{\res}
+  \TYPE{\GeoVal{g1.center}}
+  \TYPE{\GeoVal{g1.radius}}
+  \TYPE{\GeoVal{g1.area}}
+  \TYPE{\GeoVal{g1.circumference}}
+  \TYPE{\GeoVal{g1.power}}
 }
 \END

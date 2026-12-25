@@ -5,9 +5,9 @@
 \START
 \TEST{Equation stub}{
   \TrigSolveEquation{id=e1, eq={sin(x) = 1/2}}
-  \TrigVal{from=e1.status, into=\res}\TYPE{\res}
-  \TrigVal{from=e1.roots, into=\res}\TYPE{\res}
-  \TrigVal{from=e1.count, into=\res}\TYPE{\res}
-  \TrigVal{from=e1.general, into=\res}\TYPE{\res}
+  \TYPE{\TrigVal{e1.status}}
+  \TYPE{\TrigVal{e1.roots}}
+  \TYPE{\TrigVal{e1.count}}
+  \TYPE{\TrigVal{e1.general}}
 }
 \END

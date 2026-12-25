@@ -5,15 +5,15 @@
 \START
 \TEST{Formula linear}{
   \SeqSolveFormula{id=f1, expr={2*n+1}, n=5}
-  \SeqVal{from=f1.terms, into=\res}\TYPE{\res}
-  \SeqVal{from=f1.diffs, into=\res}\TYPE{\res}
-  \SeqVal{from=f1.limit, into=\res}\TYPE{\res}
-  \SeqVal{from=f1.converges, into=\res}\TYPE{\res}
-  \SeqVal{from=f1.closed-form, into=\res}\TYPE{\res}
+  \TYPE{\SeqVal{f1.terms}}
+  \TYPE{\SeqVal{f1.diffs}}
+  \TYPE{\SeqVal{f1.limit}}
+  \TYPE{\SeqVal{f1.converges}}
+  \TYPE{\SeqVal{f1.closed-form}}
 }
 \TEST{Formula quadratic}{
   \SeqSolveFormula{id=f2, expr={n^2}, n=4}
-  \SeqVal{from=f2.terms, into=\res}\TYPE{\res}
-  \SeqVal{from=f2.diffs, into=\res}\TYPE{\res}
+  \TYPE{\SeqVal{f2.terms}}
+  \TYPE{\SeqVal{f2.diffs}}
 }
 \END

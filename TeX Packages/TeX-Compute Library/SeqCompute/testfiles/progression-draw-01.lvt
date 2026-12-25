@@ -14,13 +14,13 @@
 \START
 \TEST{progression-draw-basic}{
   \par
-  \SeqSolveProgression{ id = p1, a = 3/4, b = -2 }
+  \SeqSolveProgression{id=p1, kind=ap, first-term=1, diff=2, n=5}
   \SeqDrawProgression{ id = p1 }
   \par
 }
 \TEST{progression-draw-not-solved}{
   \SeqSetup{ on-error = warning }
-  \SeqDefineProgression{ id = p2, a = 1, b = 2 }
+  \SeqDefineProgression{id = p2, kind=ap, first-term=1, diff=2, n=5}
   \SeqDrawProgression{ id = p2 }
 }
 \END

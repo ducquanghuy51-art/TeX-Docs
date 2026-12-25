@@ -14,13 +14,13 @@
 \START
 \TEST{triangle-draw-basic}{
   \par
-  \TrigSolveTriangle{ id = p1, a = 3/4, b = -2 }
-  \TrigDrawTriangle{ id = p1 }
+  \TrigSolveTriangle{id=r1, sides={3, 4, 5}}
+  \TrigDrawTriangle{ id = r1 }
   \par
 }
 \TEST{triangle-draw-not-solved}{
   \TrigSetup{ on-error = warning }
-  \TrigDefineTriangle{ id = p2, a = 1, b = 2 }
+  \TrigDefineTriangle{id = p2, sides={3, 4, 5}}
   \TrigDrawTriangle{ id = p2 }
 }
 \END

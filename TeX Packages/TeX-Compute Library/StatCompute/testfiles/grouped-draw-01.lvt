@@ -14,13 +14,13 @@
 \START
 \TEST{grouped-draw-basic}{
   \par
-  \StatSolveGrouped{ id = p1, a = 3/4, b = -2 }
-  \StatDrawGrouped{ id = p1 }
+  \StatSolveGrouped{id=g1, bins={[0,10), [10,20)}, freqs={5, 8}}
+  \StatDrawGrouped{ id = g1 }
   \par
 }
 \TEST{grouped-draw-not-solved}{
   \StatSetup{ on-error = warning }
-  \StatDefineGrouped{ id = p2, a = 1, b = 2 }
+  \StatDefineGrouped{id = p2, bins={[0,10), [10,20)}, freqs={5, 8}}
   \StatDrawGrouped{ id = p2 }
 }
 \END

@@ -5,7 +5,7 @@
 \START
 \TEST{Transform stub}{
   \GeoSolveTransform{id=g1, target-obj={(1, 2)}}
-  \GeoVal{from=g1.image, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.matrix, into=\res}\TYPE{\res}
+  \TYPE{\GeoVal{g1.image}}
+  \TYPE{\GeoVal{g1.matrix}}
 }
 \END

@@ -14,13 +14,13 @@
 \START
 \TEST{point-draw-basic}{
   \par
-  \GeoSolvePoint{ id = p1, a = 3/4, b = -2 }
-  \GeoDrawPoint{ id = p1 }
+  \GeoSolvePoint{id=g1, coords={(1, 2)}}
+  \GeoDrawPoint{ id = g1 }
   \par
 }
 \TEST{point-draw-not-solved}{
   \GeoSetup{ on-error = warning }
-  \GeoDefinePoint{ id = p2, a = 1, b = 2 }
+  \GeoDefinePoint{id = p2, coords={(1, 2)}}
   \GeoDrawPoint{ id = p2 }
 }
 \END

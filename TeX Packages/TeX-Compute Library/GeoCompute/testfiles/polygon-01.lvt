@@ -5,9 +5,9 @@
 \START
 \TEST{Polygon stub}{
   \GeoSolvePolygon{id=g1, points={{(0,0), (2,0), (2,2), (0,2)}}}
-  \GeoVal{from=g1.area, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.signed-area, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.perimeter, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.is-convex, into=\res}\TYPE{\res}
+  \TYPE{\GeoVal{g1.area}}
+  \TYPE{\GeoVal{g1.signed-area}}
+  \TYPE{\GeoVal{g1.perimeter}}
+  \TYPE{\GeoVal{g1.is-convex}}
 }
 \END

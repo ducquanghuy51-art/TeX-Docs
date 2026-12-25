@@ -14,13 +14,13 @@
 \START
 \TEST{venn-draw-basic}{
   \par
-  \SetSolveVenn{ id = p1, a = 3/4, b = -2 }
-  \SetDrawVenn{ id = p1 }
+  \SetSolveVenn{id=v1, sets={A:10, B:8, A&B:3}, universe=20}
+  \SetDrawVenn{ id = v1 }
   \par
 }
 \TEST{venn-draw-not-solved}{
   \SetSetup{ on-error = warning }
-  \SetDefineVenn{ id = p2, a = 1, b = 2 }
+  \SetDefineVenn{id = p2, sets={A:10, B:8, A&B:3}, universe=20}
   \SetDrawVenn{ id = p2 }
 }
 \END

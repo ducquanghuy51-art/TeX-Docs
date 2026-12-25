@@ -14,13 +14,13 @@
 \START
 \TEST{path-draw-basic}{
   \par
-  \GraphSolvePath{ id = p1, a = 3/4, b = -2 }
+  \GraphSolvePath{id=p1, graph={A-B:2, B-C:3}, source=A, target-node=C}
   \GraphDrawPath{ id = p1 }
   \par
 }
 \TEST{path-draw-not-solved}{
   \GraphSetup{ on-error = warning }
-  \GraphDefinePath{ id = p2, a = 1, b = 2 }
+  \GraphDefinePath{id = p2, graph={A-B:2, B-C:3}, source=A, target-node=C}
   \GraphDrawPath{ id = p2 }
 }
 \END

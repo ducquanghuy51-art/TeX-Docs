@@ -14,13 +14,13 @@
 \START
 \TEST{dataset-draw-basic}{
   \par
-  \StatSolveDataset{ id = p1, a = 3/4, b = -2 }
-  \StatDrawDataset{ id = p1 }
+  \StatSolveDataset{id=d1, data={1, 2, 3, 4, 5}}
+  \StatDrawDataset{ id = d1 }
   \par
 }
 \TEST{dataset-draw-not-solved}{
   \StatSetup{ on-error = warning }
-  \StatDefineDataset{ id = p2, a = 1, b = 2 }
+  \StatDefineDataset{id = p2, data={1, 2, 3, 4, 5}}
   \StatDrawDataset{ id = p2 }
 }
 \END

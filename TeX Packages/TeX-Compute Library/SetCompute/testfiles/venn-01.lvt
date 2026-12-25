@@ -5,23 +5,23 @@
 \START
 \TEST{Venn 2 sets}{
   \SetSolveVenn{id=v1, sets={A:10, B:8, A&B:3}, universe=20}
-  \SetVal{from=v1.universe, into=\res}\TYPE{\res}
-  \SetVal{from=v1.union, into=\res}\TYPE{\res}
-  \SetVal{from=v1.neither, into=\res}\TYPE{\res}
-  \SetVal{from=v1.regions, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{v1.universe}}
+  \TYPE{\SetVal{v1.union}}
+  \TYPE{\SetVal{v1.neither}}
+  \TYPE{\SetVal{v1.regions}}
 }
 \TEST{Venn 3 sets}{
   \SetSolveVenn{id=v2, sets={A:10, B:8, C:6, A&B:3, A&C:2, B&C:1, A&B&C:1}, universe=25}
-  \SetVal{from=v2.universe, into=\res}\TYPE{\res}
-  \SetVal{from=v2.union, into=\res}\TYPE{\res}
-  \SetVal{from=v2.neither, into=\res}\TYPE{\res}
-  \SetVal{from=v2.regions, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{v2.universe}}
+  \TYPE{\SetVal{v2.union}}
+  \TYPE{\SetVal{v2.neither}}
+  \TYPE{\SetVal{v2.regions}}
 }
 \TEST{Venn default universe}{
   \SetSolveVenn{id=v3, sets={A:5, B:4, A&B:2}}
-  \SetVal{from=v3.universe, into=\res}\TYPE{\res}
-  \SetVal{from=v3.union, into=\res}\TYPE{\res}
-  \SetVal{from=v3.neither, into=\res}\TYPE{\res}
-  \SetVal{from=v3.regions, into=\res}\TYPE{\res}
+  \TYPE{\SetVal{v3.universe}}
+  \TYPE{\SetVal{v3.union}}
+  \TYPE{\SetVal{v3.neither}}
+  \TYPE{\SetVal{v3.regions}}
 }
 \END

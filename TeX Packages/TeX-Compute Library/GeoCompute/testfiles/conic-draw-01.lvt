@@ -14,13 +14,13 @@
 \START
 \TEST{conic-draw-basic}{
   \par
-  \GeoSolveConic{ id = p1, a = 3/4, b = -2 }
-  \GeoDrawConic{ id = p1 }
+  \GeoSolveConic{id=g1, center={(0, 0)}}
+  \GeoDrawConic{ id = g1 }
   \par
 }
 \TEST{conic-draw-not-solved}{
   \GeoSetup{ on-error = warning }
-  \GeoDefineConic{ id = p2, a = 1, b = 2 }
+  \GeoDefineConic{id = p2, center={(0, 0)}}
   \GeoDrawConic{ id = p2 }
 }
 \END

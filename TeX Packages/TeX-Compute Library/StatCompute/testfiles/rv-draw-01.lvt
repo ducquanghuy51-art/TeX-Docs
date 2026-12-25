@@ -14,13 +14,13 @@
 \START
 \TEST{rv-draw-basic}{
   \par
-  \StatSolveRV{ id = p1, a = 3/4, b = -2 }
-  \StatDrawRV{ id = p1 }
+  \StatSolveRV{id=r1, kind=binomial, n=5, prob=0.5}
+  \StatDrawRV{ id = r1 }
   \par
 }
 \TEST{rv-draw-not-solved}{
   \StatSetup{ on-error = warning }
-  \StatDefineRV{ id = p2, a = 1, b = 2 }
+  \StatDefineRV{id = p2, kind=binomial, n=5, prob=0.5}
   \StatDrawRV{ id = p2 }
 }
 \END

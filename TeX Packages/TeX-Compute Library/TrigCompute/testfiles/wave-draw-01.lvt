@@ -14,13 +14,13 @@
 \START
 \TEST{wave-draw-basic}{
   \par
-  \TrigSolveWave{ id = p1, a = 3/4, b = -2 }
-  \TrigDrawWave{ id = p1 }
+  \TrigSolveWave{id=w1, expr={2*sin(x)}}
+  \TrigDrawWave{ id = w1 }
   \par
 }
 \TEST{wave-draw-not-solved}{
   \TrigSetup{ on-error = warning }
-  \TrigDefineWave{ id = p2, a = 1, b = 2 }
+  \TrigDefineWave{id = p2, expr={2*sin(x)}}
   \TrigDrawWave{ id = p2 }
 }
 \END

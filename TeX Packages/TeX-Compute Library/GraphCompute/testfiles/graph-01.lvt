@@ -5,11 +5,11 @@
 \START
 \TEST{Graph stub}{
   \GraphSolveGraph{id=g1, vertices={A, B, C}, edges={A-B:2, B-C:3}}
-  \GraphVal{from=g1.num-v, into=\res}\TYPE{\res}
-  \GraphVal{from=g1.num-e, into=\res}\TYPE{\res}
-  \GraphVal{from=g1.degrees, into=\res}\TYPE{\res}
-  \GraphVal{from=g1.components, into=\res}\TYPE{\res}
-  \GraphVal{from=g1.is-connected, into=\res}\TYPE{\res}
-  \GraphVal{from=g1.order, into=\res}\TYPE{\res}
+  \TYPE{\GraphVal{g1.num-v}}
+  \TYPE{\GraphVal{g1.num-e}}
+  \TYPE{\GraphVal{g1.degrees}}
+  \TYPE{\GraphVal{g1.components}}
+  \TYPE{\GraphVal{g1.is-connected}}
+  \TYPE{\GraphVal{g1.order}}
 }
 \END

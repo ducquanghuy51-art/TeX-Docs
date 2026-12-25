@@ -14,13 +14,13 @@
 \START
 \TEST{angle-draw-basic}{
   \par
-  \TrigSolveAngle{ id = p1, a = 3/4, b = -2 }
-  \TrigDrawAngle{ id = p1 }
+  \TrigSolveAngle{id=a1, angle=pi/3, unit=rad}
+  \TrigDrawAngle{ id = a1 }
   \par
 }
 \TEST{angle-draw-not-solved}{
   \TrigSetup{ on-error = warning }
-  \TrigDefineAngle{ id = p2, a = 1, b = 2 }
+  \TrigDefineAngle{id = p2, angle=pi/3, unit=rad}
   \TrigDrawAngle{ id = p2 }
 }
 \END

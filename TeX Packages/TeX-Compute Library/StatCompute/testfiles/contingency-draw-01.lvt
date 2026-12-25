@@ -14,13 +14,13 @@
 \START
 \TEST{contingency-draw-basic}{
   \par
-  \StatSolveContingency{ id = p1, a = 3/4, b = -2 }
-  \StatDrawContingency{ id = p1 }
+  \StatSolveContingency{id=c1, x-vals={1, 2, 3}, y-vals={2, 4, 5}}
+  \StatDrawContingency{ id = c1 }
   \par
 }
 \TEST{contingency-draw-not-solved}{
   \StatSetup{ on-error = warning }
-  \StatDefineContingency{ id = p2, a = 1, b = 2 }
+  \StatDefineContingency{id = p2, x-vals={1, 2, 3}, y-vals={2, 4, 5}}
   \StatDrawContingency{ id = p2 }
 }
 \END

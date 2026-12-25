@@ -5,13 +5,13 @@
 \START
 \TEST{Triangle stub}{
   \GeoSolveTriangle{id=g1, points={{(0,0), (3,0), (0,4)}}}
-  \GeoVal{from=g1.area, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.perimeter, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.sides, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.angles, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.circumcenter, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.incenter, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.orthocenter, into=\res}\TYPE{\res}
-  \GeoVal{from=g1.centroid, into=\res}\TYPE{\res}
+  \TYPE{\GeoVal{g1.area}}
+  \TYPE{\GeoVal{g1.perimeter}}
+  \TYPE{\GeoVal{g1.sides}}
+  \TYPE{\GeoVal{g1.angles}}
+  \TYPE{\GeoVal{g1.circumcenter}}
+  \TYPE{\GeoVal{g1.incenter}}
+  \TYPE{\GeoVal{g1.orthocenter}}
+  \TYPE{\GeoVal{g1.centroid}}
 }
 \END
