@@ -145,7 +145,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_ev_read_prob:n #1 {
     \tc_value_read:nnNTF { rat } {#1} \l_@@_ev_v_tl {
-        \bool_if:NF { \@@_ev_in_unit_p:N \l_@@_ev_v_tl }
+        \bool_if:nF { \@@_ev_in_unit_p:N \l_@@_ev_v_tl }
           { \@@_ev_fail:n {#1} } }
       { \@@_ev_fail:n {#1} } }
 \cs_new_protected:Npn \@@_ev_mask:nN #1#2 {
@@ -167,7 +167,7 @@
     \int_step_inline:nn { \l_@@_ev_n_int } {
         \tl_set:Ne \l_@@_ev_a_tl { \@@_ev_ind:nn {#2} { ##1 - 1 } }
         \tl_set:Ne \l_@@_ev_b_tl
-          { \exp_args:NnV \tc_rat_mul:nn {#3} \l_@@_ev_a_tl }
+          { \exp_args:Nee \tc_rat_mul:nn {#3} { \l_@@_ev_a_tl } }
         \tl_set:Ne \l_@@_ev_a_tl { \@@_ev_ind:nn {#1} { ##1 - 1 } }
         \@@_ev_set:nnn { \l_@@_ev_r_int } {##1}
           { \tc_rat_sub:VV \l_@@_ev_a_tl \l_@@_ev_b_tl } }
@@ -289,7 +289,7 @@
           { \@@_ev_fail:n { inconsistent } } }
     \int_step_inline:nnnn { 0 } { 1 } { \l_@@_ev_n_int - 1 } {
         \tl_set:Ne \l_@@_ev_a_tl { \@@_ev_atom:n {##1} }
-        \bool_if:NF { \@@_ev_in_unit_p:N \l_@@_ev_a_tl }
+        \bool_if:nF { \@@_ev_in_unit_p:N \l_@@_ev_a_tl }
           { \@@_ev_fail:n { inconsistent } } } }
 %    \end{macrocode}
 %
@@ -402,9 +402,9 @@
       }
     \str_if_eq:VVF \l_@@_ev_u_tl \l_@@_ev_d_tl
       { \bool_set_false:N \l_@@_ev_ind_bool }
-    \bool_lazy_and:nnT { \int_compare_p:n { #1 < 7 } }
-      { ! \str_if_eq_p:VV \l_@@_ev_u_tl \c_@@_ev_z_tl }
-      { \bool_set_false:N \l_@@_ev_exc_bool } }
+    \int_compare:nT { #1 < 7 } {
+        \str_if_eq:VVF \l_@@_ev_u_tl \c_@@_ev_z_tl
+          { \bool_set_false:N \l_@@_ev_exc_bool } } }
 \cs_new_protected:Npn \@@_ev_store_out: {
     \seq_clear:N \l_@@_ev_rp_seq
     \int_step_inline:nnnn { 0 } { 1 } { \l_@@_ev_n_int - 1 } {
