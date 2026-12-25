@@ -1,5 +1,5 @@
-status: failure
-sha: 064571f087bc59b2770cbe223662e59631a897ea
+status: cancelled
+sha: 16457614a3160ed5e1e4363612ba3044fe13f225
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -17,21 +17,3 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: oracle tree --self-test
   ProbCompute: oracle urn --self-test
   ProbCompute: oracle.py
-  ProbCompute: images.py
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 22--30
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (42.24919pt too wide) in paragraph at lines 12--18
-[G6] ProbCompute: fastprob.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 22--30
-[G6] ProbCompute: fastprob.log: Overfull \hbox (42.24919pt too wide) in paragraph at lines 12--18
-[G6] ProbCompute: fastprob.log: Overfull \hbox (1.79468pt too wide) in paragraph at lines 142--142
-[G6] ProbCompute: fastprob.log: Overfull \hbox (12.95093pt too wide) in paragraph at lines 428--428
-[G6] ProbCompute: fastprob.log: Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-[G6] ProbCompute: fastprob.log: Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-[T7] page-01.png: thiếu dòng trong figures.md5
-[T7] page-02.png: thiếu dòng trong figures.md5
-[T7] page-03.png: thiếu dòng trong figures.md5
-[T7] page-04.png: thiếu dòng trong figures.md5
-[T7] page-05.png: thiếu dòng trong figures.md5
-[T7] page-06.png: thiếu dòng trong figures.md5
-[T7] page-07.png: thiếu dòng trong figures.md5
-[T7] page-08.png: thiếu dòng trong figures.md5
-HỎNG: 16 lỗi
