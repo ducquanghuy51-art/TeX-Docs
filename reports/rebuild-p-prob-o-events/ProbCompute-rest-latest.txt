@@ -1,5 +1,5 @@
 status: failure
-sha: 0eece73aa6d36ffbd280c796d70e369556df7e4a
+sha: e5db10d7983f6fbe27f5a92a1457618ca4789742
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -132,10 +132,11 @@ tầng nhanh: 0 lỗi, 1 gói
 [G6] ProbCompute: fastprob.log: Overfull \hbox (63.6126pt too wide) in paragraph at lines 435--435
 [G6] ProbCompute: fastprob.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 435--435
 [G6] ProbCompute: fastprob.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 76--76
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 96--96
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 96--96
-[G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 96--96
-[G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 96--96
+[G6] ProbCompute: fastprob.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 97--97
+[G6] ProbCompute: fastprob.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 97--97
+[G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 97--97
+[G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 97--97
+[G6] ProbCompute: fastprob.log: Overfull \hbox (63.6126pt too wide) in paragraph at lines 97--97
 [G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 176--176
 [G6] ProbCompute: fastprob.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 176--176
 [G6] ProbCompute: fastprob.log: Overfull \hbox (35.26265pt too wide) in paragraph at lines 176--176
@@ -212,4 +213,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-HỎNG: 124 lỗi
+HỎNG: 125 lỗi
