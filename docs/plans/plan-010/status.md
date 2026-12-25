@@ -64,11 +64,11 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
 | P-Set-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 5 đối tượng (Finite, RealSet, Venn, Logic, Karnaugh) |
 | P-Set-B | P-Set-A |  | đang làm | rebuild | | `5a46b35f`; thêm 2 khóa fastset, 5 đối tượng |
-| P-Set-O-finite | P-Set-B |  | chưa làm | | |  |
-| P-Set-O-realset | P-Set-B |  | chưa làm | | |  |
-| P-Set-O-venn | P-Set-B |  | chưa làm | | |  |
-| P-Set-O-logic | P-Set-B |  | chưa làm | | |  |
-| P-Set-O-karnaugh | P-Set-B |  | chưa làm | | |  |
+| P-Set-O-finite | P-Set-B |  | đang làm | rebuild | | `24b38d33`; oracle + `.dtx` + `finite-01.lvt` |
+| P-Set-O-realset | P-Set-B |  | đang làm | rebuild | | `411e2d82`; oracle + `.dtx` + `realset-01.lvt` |
+| P-Set-O-venn | P-Set-B |  | đang làm | rebuild | | `95c7d6fb`; oracle + `.dtx` + `venn-01.lvt` |
+| P-Set-O-logic | P-Set-B |  | đang làm | rebuild | | `179ec9ad`; oracle + `.dtx` + `logic-01.lvt` |
+| P-Set-O-karnaugh | P-Set-B |  | đang làm | rebuild | | `1fd82c1e`; oracle + `.dtx` + `karnaugh-01.lvt` |
 | P-Set-C | P-Set-O-finite, P-Set-O-realset, P-Set-O-venn, P-Set-O-logic, P-Set-O-karnaugh |  | chưa làm | | |  |
 | P-Set-D | P-Set-C |  | chưa làm | | |  |
 | P-Seq-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 4 đối tượng (Progression, Formula, Sum, Finance) |
