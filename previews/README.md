@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild` (job `GeoCompute-rest-latest`, sha `3b16db6`).
+Cập nhật từ nhánh `rebuild` (job `SeqCompute-rest-latest`, sha `3b16db6`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -80,6 +80,8 @@ Cập nhật từ nhánh `rebuild` (job `GeoCompute-rest-latest`, sha `3b16db6`)
 - [rebuild/ProbCompute/fastprob.pdf](rebuild/ProbCompute/fastprob.pdf)
 - [rebuild/SampleCompute/fastsample-user.pdf](rebuild/SampleCompute/fastsample-user.pdf)
 - [rebuild/SampleCompute/fastsample.pdf](rebuild/SampleCompute/fastsample.pdf)
+- [rebuild/SeqCompute/fastseq-user.pdf](rebuild/SeqCompute/fastseq-user.pdf)
+- [rebuild/SeqCompute/fastseq.pdf](rebuild/SeqCompute/fastseq.pdf)
 - [rebuild/SetCompute/fastset-user.pdf](rebuild/SetCompute/fastset-user.pdf)
 - [rebuild/SetCompute/fastset.pdf](rebuild/SetCompute/fastset.pdf)
 - [rebuild/StatCompute/faststat-user.pdf](rebuild/StatCompute/faststat-user.pdf)

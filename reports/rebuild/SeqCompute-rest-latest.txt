@@ -1,0 +1,31 @@
+status: failure
+sha: 3b16db65690f99d332c9cbb265c38080a25c9389
+job: SeqCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SeqCompute: l3build doc
+  SeqCompute: l3build ctan
+  SeqCompute: cài sạch
+  SeqCompute: bỏ qua stub oracle finance --self-test
+  SeqCompute: bỏ qua stub oracle formula --self-test
+  SeqCompute: bỏ qua stub oracle progression --self-test
+  SeqCompute: bỏ qua stub oracle sum --self-test
+  SeqCompute: oracle.py
+  SeqCompute: bỏ qua stub oracle finance
+  SeqCompute: bỏ qua stub oracle formula
+  SeqCompute: bỏ qua stub oracle progression
+  SeqCompute: bỏ qua stub oracle sum
+  SeqCompute: bỏ qua images.py (stub)
+[ctan] SeqCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+Error: failed to find any reference or expectation file for contract-atomic-01!
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+HỎNG: 1 lỗi
