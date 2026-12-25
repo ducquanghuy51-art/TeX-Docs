@@ -1,5 +1,5 @@
-status: failure
-sha: 9fc3924b7bfe54e3ea8aabcd38787665441384d2
+status: cancelled
+sha: fbf4b399ca4dad90d011efce501a1bb186dba7a5
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -14,27 +14,3 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
   LinAlgCompute: legacy.py
-[legacy] LinAlgCompute: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py LinAlgCompute` trả mã 1
-[T8] system:0.det: cũ='' khác mới='-13'
-[T8] system:1.det: cũ='' khác mới='16'
-[T8] system:2.det: cũ='' khác mới='-14'
-[T8] system:3.det: cũ='' khác mới='-30'
-[T8] system:4.det: cũ='' khác mới='41'
-[T8] system:5.det: cũ='' khác mới='23'
-[T8] system:6.det: cũ='' khác mới='18'
-[T8] system:7.det: cũ='' khác mới='-10'
-[T8] system:8.det: cũ='' khác mới='-3'
-[T8] system:9.det: cũ='' khác mới='-6'
-[T8] system:10.det: cũ='' khác mới='18'
-[T8] system:11.det: cũ='' khác mới='2'
-[T8] system:12.det: cũ='' khác mới='-20'
-[T8] system:13.det: cũ='' khác mới='6'
-[T8] system:14.det: cũ='' khác mới='-15'
-[T8] system:15.det: cũ='' khác mới='20'
-[T8] system:16.det: cũ='' khác mới='-18'
-[T8] system:17.det: cũ='' khác mới='16'
-[T8] system:18.det: cũ='' khác mới='-20'
-[T8] system:19.det: cũ='' khác mới='-11'
-Tổng sai khác chưa giải thích: 200
-
-HỎNG: 1 lỗi
