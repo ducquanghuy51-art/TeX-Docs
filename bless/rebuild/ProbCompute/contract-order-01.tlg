@@ -3,34 +3,18 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: order-count
 ============================================================
-! Package tccore Error: Invalid value 'add'. Expected another value of this key.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Invalid value 'add'. Expected another value of this key.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'oa'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'ob'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+object oa
+ type = Count
+ state = defined
+ op = comb
+ n = 5
+ k = 2
+object ob
+ type = Count
+ state = defined
+ op = comb
+ n = 5
+ k = 2
 ============================================================
 ============================================================
 TEST 2: order-newton
@@ -151,42 +135,28 @@ object ob
 ============================================================
 TEST 8: order-table
 ============================================================
-! Package tccore Error: Invalid value '1/4, 1/4; 1/4, 1/4'. Expected another value of this key.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Invalid value '1/4, 1/4; 1/4, 1/4'. Expected another value of this key.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
 object oa
- type = Tree
+ type = Table
  state = defined
- branches = A/1/3, B/2/3
- children = A/W/1/2, A/L/1/2
- root-label = S
- branch-names = A, B
- branch-probs = 1/3, 2/3
- child-parents = A, A
- child-names = W, L
- child-probs = 1/2, 1/2
+ counts = 10, 20; 30, 40
+ nrows = 2
+ ncols = 2
+ cells = 10, 20, 30, 40
+ rows = R1, R2
+ cols = C1, C2
+ row-labels = Male, Female
+ col-labels = Pass, Fail
 object ob
- type = Tree
+ type = Table
  state = defined
- branches = A/1/3, B/2/3
- children = A/W/1/2, A/L/1/2
- root-label = S
- branch-names = A, B
- branch-probs = 1/3, 2/3
- child-parents = A, A
- child-names = W, L
- child-probs = 1/2, 1/2
+ counts = 10, 20; 30, 40
+ nrows = 2
+ ncols = 2
+ cells = 10, 20, 30, 40
+ rows = R1, R2
+ cols = C1, C2
+ row-labels = Male, Female
+ col-labels = Pass, Fail
 ============================================================
 ============================================================
 TEST 9: order-distribution
