@@ -1,5 +1,5 @@
 status: failure
-sha: bb125589a8f29bc19c794b7dc70fabbc17863a3c
+sha: 403cb6a613fd51330145c8c22077efcb8fc889cc
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -22,8 +22,6 @@ tầng nhanh: 0 lỗi, 1 gói
 [G6] ProbCompute: fastprob-user.log: Overfull \hbox (42.24919pt too wide) in paragraph at lines 12--18
 [G6] ProbCompute: fastprob.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 22--30
 [G6] ProbCompute: fastprob.log: Overfull \hbox (42.24919pt too wide) in paragraph at lines 12--18
-[G6] ProbCompute: fastprob.log: Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-[G6] ProbCompute: fastprob.log: Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [T7] page-01.png: thiếu dòng trong figures.md5
 [T7] page-02.png: thiếu dòng trong figures.md5
 [T7] page-03.png: thiếu dòng trong figures.md5
@@ -32,4 +30,4 @@ tầng nhanh: 0 lỗi, 1 gói
 [T7] page-06.png: thiếu dòng trong figures.md5
 [T7] page-07.png: thiếu dòng trong figures.md5
 [T7] page-08.png: thiếu dòng trong figures.md5
-HỎNG: 14 lỗi
+HỎNG: 12 lỗi
