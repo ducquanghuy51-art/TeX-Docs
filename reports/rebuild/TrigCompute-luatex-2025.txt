@@ -1,5 +1,5 @@
 status: failure
-sha: c422e0fbe5f629ceecfbc788f80873c8e116ec86
+sha: 80619b747a8c7afe7b34f99b62b677269e8ad96e
 job: TrigCompute-luatex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
