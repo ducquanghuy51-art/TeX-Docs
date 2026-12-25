@@ -1,5 +1,5 @@
 status: failure
-sha: 43bc939ea13a57cbef64fceb0ebe9890d501212d
+sha: 705957b995b3a2f6f5dc4381ea0210ddfaf7e9d8
 job: GraphCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -11,29 +11,61 @@ tầng nhanh: 0 lỗi, 1 gói
   GraphCompute: oracle path --self-test
   GraphCompute: oracle tree --self-test
   GraphCompute: oracle.py
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 894, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in main
-    errors += run_rest_checks(packages)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 820, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 354, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 320, in check_object
-    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
-RuntimeError: GraphCompute/Lattice (pdflatex):
-`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-setup.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-command.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GraphCompute/build/unpacked/fastgraph-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GraphCompute/build/unpacked/fastgraph-graph.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GraphCompute/build/unpacked/fastgraph-path.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GraphCompute/build/unpacked/fastgraph-tree.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GraphCompute/build/unpacked/fastgraph-lattice.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GraphCompute/build/unpacked/fastgraph-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file job.aux.
-! Arithmetic overflow.
-<recently read> \__int_eval_end: 
-                                 
-l.14 ...c1, points = {(0,0), (4,0), (4,4), (0,4)}}
-                                                  
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
+  GraphCompute: bỏ qua images.py (stub)
+[ctan] GraphCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+Error: failed to find any reference or expectation file for contract-atomic-01!
 
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[G1] GraphCompute/Graph (pdflatex) batch@0: TIMEOUT after 120s
+[G1] GraphCompute/Lattice (pdflatex) c0.hull: mong đợi '(0,0),(2,0),(0,2)', nhận '(2,0),(0,2)'
+[G1] GraphCompute/Lattice (pdflatex) c0.area: mong đợi '2', nhận '0'
+[G1] GraphCompute/Lattice (pdflatex) c0.boundary: mong đợi '6', nhận '4'
+[G1] GraphCompute/Lattice (pdflatex) c0.count: mong đợi '3', nhận '2'
+[G1] GraphCompute/Lattice (pdflatex) c1.hull: mong đợi '(0,0),(4,0),(4,4),(0,4)', nhận '(4,0),(4,0),(0,4)'
+[G1] GraphCompute/Lattice (pdflatex) c1.area: mong đợi '16', nhận '0'
+[G1] GraphCompute/Lattice (pdflatex) c1.interior: mong đợi '9', nhận '0'
+[G1] GraphCompute/Lattice (pdflatex) c1.boundary: mong đợi '16', nhận '8'
+[G1] GraphCompute/Lattice (pdflatex) c1.count: mong đợi '4', nhận '3'
+[G1] GraphCompute/Lattice (pdflatex) c2.hull: mong đợi '(0,0),(3,0),(0,3)', nhận '(3,0),(0,3)'
+[G1] GraphCompute/Lattice (pdflatex) c2.area: mong đợi '9/2', nhận '0'
+[G1] GraphCompute/Lattice (pdflatex) c2.interior: mong đợi '1', nhận '0'
+[G1] GraphCompute/Lattice (pdflatex) c2.boundary: mong đợi '9', nhận '6'
+[G1] GraphCompute/Lattice (pdflatex) c2.count: mong đợi '3', nhận '2'
+[G1] GraphCompute/Lattice (pdflatex) c3.hull: mong đợi '(-2,1),(-1,-3),(2,-3),(4,-2),(4,-1),(3,4)', nhận '(-2,1),(-1,-3),(2,-3),(4,-2),(4,-2),(3,4)'
+[G1] GraphCompute/Lattice (pdflatex) c3.area: mong đợi '29', nhận '57/2'
+[G1] GraphCompute/Lattice (pdflatex) c3.boundary: mong đợi '8', nhận '7'
+[G1] GraphCompute/Lattice (pdflatex) c4.hull: mong đợi '(-3,-4),(2,-3),(3,-1),(-1,-2)', nhận '(-3,-4),(2,-3)'
+[G1] GraphCompute/Lattice (pdflatex) c4.area: mong đợi '15/2', nhận '0'
+[G1] GraphCompute/Lattice (pdflatex) c4.interior: mong đợi '6', nhận '0'
+[G1] GraphCompute/lattice: còn 730 sai khác nữa
+[G1] GraphCompute/Path (pdflatex) batch@0: TIMEOUT after 120s
+[G1] GraphCompute/Tree (pdflatex) c0.weight: mong đợi '5', nhận '2'
+[G1] GraphCompute/Tree (pdflatex) c0.edges: mong đợi 'A-B:2,B-C:3', nhận 'A-B:2:1,B-C:3:1'
+[G1] GraphCompute/Tree (pdflatex) c0.has-euler: mong đợi 'true', nhận 'false'
+[G1] GraphCompute/Tree (pdflatex) c1.edges: mong đợi 'A-B:1,B-C:2', nhận 'A-B:1:1,B-C:2:1,A-C:5:1'
+[G1] GraphCompute/Tree (pdflatex) c1.has-euler: mong đợi 'true', nhận 'false'
+[G1] GraphCompute/Tree (pdflatex) c2.weight: mong đợi '6', nhận '4'
+[G1] GraphCompute/Tree (pdflatex) c2.edges: mong đợi 'B-C:1,C-D:2,A-D:3', nhận 'A-B:4:1,B-C:1:1,C-D:2:1,A-D:3:1'
+[G1] GraphCompute/Tree (pdflatex) c2.has-euler: mong đợi 'true', nhận 'false'
+[G1] GraphCompute/Tree (pdflatex) c3.weight: mong đợi '11', nhận '7'
+[G1] GraphCompute/Tree (pdflatex) c3.edges: mong đợi 'C-D:2,D-E:2,B-C:3,A-C:4', nhận 'A-C:4:1,A-D:9:1,A-E:7:1,B-C:3:1,B-D:3:1,C-D:2:1,D-E:2:1'
+[G1] GraphCompute/Tree (pdflatex) c3.has-euler: mong đợi 'true', nhận 'false'
+[G1] GraphCompute/Tree (pdflatex) c4.edges: mong đợi 'A-B:1', nhận 'A-B:1:1'
+[G1] GraphCompute/Tree (pdflatex) c5.weight: mong đợi '6', nhận '1'
+[G1] GraphCompute/Tree (pdflatex) c5.edges: mong đợi 'B-C:6', nhận 'B-C:6:1'
+[G1] GraphCompute/Tree (pdflatex) c6.edges: mong đợi 'A-D:1,B-D:1', nhận 'A-D:1:1,B-D:1:1'
+[G1] GraphCompute/Tree (pdflatex) c7.edges: mong đợi 'A-B:1', nhận 'A-B:1:1'
+[G1] GraphCompute/Tree (pdflatex) c8.edges: mong đợi 'A-B:1', nhận 'A-B:1:1'
+[G1] GraphCompute/Tree (pdflatex) c9.weight: mong đợi '11', nhận '7'
+[G1] GraphCompute/Tree (pdflatex) c9.edges: mong đợi 'B-C:1,B-D:1,A-B:4,C-E:5', nhận 'A-B:4:1,A-C:4:1,A-E:9:1,B-C:1:1,B-D:1:1,C-E:5:1,D-E:8:1'
+[G1] GraphCompute/Tree (pdflatex) c10.weight: mong đợi '10', nhận '7'
+[G1] GraphCompute/tree: còn 424 sai khác nữa
+HỎNG: 45 lỗi
