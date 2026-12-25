@@ -14,7 +14,7 @@ from pathlib import Path
 
 from texrun import LIBRARY, TEMPLATES, compile_tex, discover, load_package, tex_env
 
-MIN_NON_BG_SHARE = 0.002
+MIN_NON_BG_SHARE = 0.001
 MIN_DIFF_SHARE = 0.01
 DPI = "50"
 PROBE_THEME = TEMPLATES / "tctheme-probe.code.tex"

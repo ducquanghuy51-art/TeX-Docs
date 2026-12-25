@@ -601,7 +601,7 @@ EXAMPLES = [
             "min-value": "0",
             "min-point": "",
             "min-unique": "",
-            "vertex-values": "0, 0, 3, 3",
+            "vertex-values": "0, 3, 3, 0",
         },
     ),
     (

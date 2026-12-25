@@ -190,7 +190,8 @@
           \tc_key_get:nN { step } \l_@@_rdraw_step_tl
           \tl_if_empty:NTF \l_@@_rdraw_step_tl
             { \int_set:Nn \l_@@_rdraw_step_int { 1 } }
-            { \int_set:Nn \l_@@_rdraw_step_int { \l_@@_rdraw_step_tl } }
+            { \int_set:Nn \l_@@_rdraw_step_int
+                { \l_@@_rdraw_step_tl } }
           \int_set:Nn \l_@@_rdraw_step_int
             {
               \int_min:nn { \l_@@_rdraw_step_int }
@@ -202,7 +203,8 @@
         { lattice }
         {
           \@@_rdraw_poly:
-          \@@_rdraw_lines:n { \seq_count:N \l_@@_reg_hp_seq }
+          \@@_rdraw_lines:n
+            { \seq_count:N \l_@@_reg_hp_seq }
           \@@_rdraw_lattice:
           \@@_rdraw_verts:
         }
@@ -219,9 +221,12 @@
     \tl_set:Ne \l_@@_reg_vars_tl { \tc_object_item:n { vars } }
     \tl_set:Ne \l_@@_rdraw_stat_tl { \tc_object_item:n { status } }
     \tl_set:Ne \l_@@_rdraw_vstr_tl { \tc_object_item:n { vertices } }
-    \tl_set:Ne \l_@@_rdraw_nstr_tl { \tc_object_item:n { vertex-names } }
-    \tl_set:Ne \l_@@_rdraw_istr_tl { \tc_object_item:n { vertex-in } }
-    \fastlinalg_region_load:VV \l_@@_reg_ineq_tl \l_@@_reg_vars_tl
+    \tl_set:Ne \l_@@_rdraw_nstr_tl
+      { \tc_object_item:n { vertex-names } }
+    \tl_set:Ne \l_@@_rdraw_istr_tl
+      { \tc_object_item:n { vertex-in } }
+    \fastlinalg_region_load:VV
+      \l_@@_reg_ineq_tl \l_@@_reg_vars_tl
     \fastlinalg_region_parse_pts:V \l_@@_rdraw_vstr_tl
     \seq_set_from_clist:NV \l_@@_rdraw_nseq_seq
       \l_@@_rdraw_nstr_tl
