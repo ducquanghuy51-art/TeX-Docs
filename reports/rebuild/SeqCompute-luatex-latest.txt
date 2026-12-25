@@ -1,0 +1,13 @@
+status: failure
+sha: c39171e1cfccb780708b6a1ea55c85c6e7de5047
+job: SeqCompute-luatex-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SeqCompute: l3build check
+[check] SeqCompute: `l3build check -e luatex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+Error: failed to find any reference or expectation file for contract-atomic-01!
+
+HỎNG: 1 lỗi
