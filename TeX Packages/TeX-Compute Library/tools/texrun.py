@@ -43,11 +43,11 @@ def run(command, cwd, env=None, timeout=1800):
         raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
 
 
-def compile_tex(work, source, env=None, engine="pdflatex", recorder=False):
+def compile_tex(work, source, env=None, engine="pdflatex", recorder=False, timeout=1800):
     """Biên dịch `source` thành job.tex trong `work`, trả nội dung log."""
     (work / "job.tex").write_text(source, encoding="utf-8")
     command = [engine, "-interaction=nonstopmode", "-halt-on-error"]
     if recorder:
         command.append("-recorder")
-    run([*command, "job.tex"], work, env)
+    run([*command, "job.tex"], work, env, timeout=timeout)
     return (work / "job.log").read_text(encoding="utf-8", errors="replace")

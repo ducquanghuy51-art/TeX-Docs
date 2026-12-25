@@ -8,6 +8,7 @@ import importlib.util
 import os
 import random
 import re
+import subprocess
 import sys
 import tempfile
 from fractions import Fraction
@@ -219,6 +220,14 @@ def _values_match(expected, got, field_type, tolerance):
             return abs(a - b) <= tolerance * max(1.0, abs(b))
         except ValueError:
             return False
+    if field_type == "list<real>":
+        gs = [s.strip() for s in str(got).split(",") if s.strip()]
+        es = [s.strip() for s in str(expected).split(",") if s.strip()]
+        if len(gs) == len(es):
+            try:
+                return all(abs(float(a) - float(b)) <= tolerance * max(1.0, abs(float(b))) for a, b in zip(gs, es))
+            except ValueError:
+                return False
     got_s, exp_s = str(got).strip(), str(expected).strip()
     if got_s == exp_s:
         return True
@@ -228,7 +237,7 @@ def _values_match(expected, got, field_type, tolerance):
     return False
 
 
-def compare_batch(batch_tex, env, engine="pdflatex"):
+def compare_batch(batch_tex, env, engine="pdflatex", timeout=120):
     """Biên dịch một tệp TeX chứa các ca oracle, trả dict các dòng ORACLE."""
     source = (
         "\\documentclass{article}\n"
@@ -238,7 +247,7 @@ def compare_batch(batch_tex, env, engine="pdflatex"):
         + "x\n\\end{document}\n"
     )
     with tempfile.TemporaryDirectory() as tmp:
-        log = compile_tex(Path(tmp), source, env, engine=engine)
+        log = compile_tex(Path(tmp), source, env, engine=engine, timeout=timeout)
     found = {}
     for key, val in re.findall(r"^ORACLE (c\d+(?:\.[a-z0-9-]+| exists)) = (.*)$", log, re.M):
         found[key] = val.strip()
@@ -301,6 +310,8 @@ def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
                     lines.append(r"\ExplSyntaxOff")
             try:
                 found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
+            except subprocess.TimeoutExpired:
+                return [f"[G1] {root.name}/{obj} ({engine}) batch@{start}: TIMEOUT after 120s"]
             except RuntimeError:
                 warn_preamble = f"\\usepackage{{{name}}}\n\\{prefix}Setup{{on-error = warning}}\n"
                 try:
