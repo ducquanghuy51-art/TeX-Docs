@@ -383,7 +383,11 @@
 \cs_new_protected:Npn \@@_dst_hyper_moments:
   {
     \tl_set:Ne \l_@@_dst_num_tl
-      { \tc_bigint_mul:nn { \l_@@_dst_drw_int } { \l_@@_dst_suc_int } }
+      {
+        \tc_bigint_mul:nn
+          { \int_use:N \l_@@_dst_drw_int }
+          { \int_use:N \l_@@_dst_suc_int }
+      }
     \tl_set:Ne \l_@@_dst_mean_tl
       {
         \tc_rat_norm:ee
@@ -407,7 +411,8 @@
             \tc_bigint_mul:nn
               {
                 \tc_bigint_mul:nn
-                  { \l_@@_dst_pop_int } { \l_@@_dst_pop_int }
+                  { \int_use:N \l_@@_dst_pop_int }
+                  { \int_use:N \l_@@_dst_pop_int }
               }
               { \int_eval:n { \l_@@_dst_pop_int - 1 } }
           }
