@@ -1,5 +1,5 @@
 status: failure
-sha: e5573083385e40acc1ca49de10d5b5fe6c4e9975
+sha: 234f170f4e10d3dbe5657a1d886671ac9eaeaf2e
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -11,60 +11,32 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle region --self-test
   LinAlgCompute: oracle system --self-test
   LinAlgCompute: oracle.py
-  LinAlgCompute: images.py
-[doc] LinAlgCompute: `l3build doc` trả mã 1
-:Ne \l__fastlinalg_obj_px_tl { \__fastli
-nalg_obj_div:nn { \__fastlinalg_obj_sub:nn 
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in <module>
+    main()
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 878, in main
+    errors += run_rest_checks(packages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 812, in run_rest_checks
+    errors += oracle.check([root])
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 343, in check
+    obj_errors = check_object(root, manifest, path, count=count)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 309, in check_object
+    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
+RuntimeError: LinAlgCompute/Matrix (pdflatex):
+`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
+cs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-setup.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-command.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-common.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-system.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-matrix.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-region.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/build/unpacked/fastlinalg-objective.code.tex
 
-Overfull \hbox (1.26047pt too wide) in paragraph at lines 544--544
- [][]                \T5/lmtt/m/n/7 { \l__fastlinalg_obj_lim_tl } { \__fastlina
-lg_obj_mul:nn { \l__fastlinalg_obj_ob_tl } 
-[38] [39]
-Overfull \hbox (8.69797pt too wide) in paragraph at lines 664--664
- [][]            \T5/lmtt/m/n/7 { \__fastlinalg_obj_eval:nn {\l__fastlinalg_obj
-_tmp_tl}{\l__fastlinalg_obj_tmpb_tl} } } } } 
-[40]) (./fastlinalg-reaction.dtx [41] [42] [43] [44] [45])
-(./fastlinalg-api.dtx [46] [47] [48]) (./fastlinalg-draw.dtx)
-(./fastlinalg-draw-system.dtx [49] [50] [51]) (./fastlinalg-draw-region.dtx
-[52] [53] [54]) (./fastlinalg-draw-objective.dtx [55] [56]) [57]
-(./fastlinalg.aux)
+! Package tccore Error: Object transaction operation called with no open
+(tccore)                transaction.
 
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+Type <return> to continue.
+ ...                                              
+                                                  
+l.400     \__fastlinalg_obj_put_side:n {#1}
+                                           
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on job.log.
 
-
-Package rerunfilecheck Warning: File `fastlinalg.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-
-Package rerunfilecheck Warning: File `fastlinalg.hd' has changed. Rerun.
-
- )
-(see the transcript file for additional information)</home/runner/work/_temp/se
-tup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></home/runn
-er/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmmi7.
-pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/p
-ublic/lm/lmr10.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dis
-t/fonts/type1/public/lm/lmr12.pfb></home/runner/work/_temp/setup-texlive-action
-/2026/texmf-dist/fonts/type1/public/lm/lmr17.pfb></home/runner/work/_temp/setup
--texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb></home/runner/wo
-rk/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb></
-home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/
-lm/lmss10.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fon
-ts/type1/public/lm/lmss17.pfb></home/runner/work/_temp/setup-texlive-action/202
-6/texmf-dist/fonts/type1/public/lm/lmss8.pfb></home/runner/work/_temp/setup-tex
-live-action/2026/texmf-dist/fonts/type1/public/lm/lmsso8.pfb></home/runner/work
-/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></
-home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/
-lm/lmsy7.pfb></home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/font
-s/type1/public/lm/lmsy9.pfb></home/runner/work/_temp/setup-texlive-action/2026/
-texmf-dist/fonts/type1/public/lm/lmtt10.pfb></home/runner/work/_temp/setup-texl
-ive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
-temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
-e/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/
-lmtti10.pfb>
-Output written on fastlinalg.pdf (57 pages, 544231 bytes).
-Transcript written on fastlinalg.log.
- ! Compilation failed
-
-HỎNG: 1 lỗi
