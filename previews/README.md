@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild` (job `StatCompute-rest-latest`, sha `c39171e`).
+Cập nhật từ nhánh `rebuild` (job `TrigCompute-rest-latest`, sha `c39171e`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -82,5 +82,7 @@ Cập nhật từ nhánh `rebuild` (job `StatCompute-rest-latest`, sha `c39171e`
 - [rebuild/SetCompute/fastset.pdf](rebuild/SetCompute/fastset.pdf)
 - [rebuild/StatCompute/faststat-user.pdf](rebuild/StatCompute/faststat-user.pdf)
 - [rebuild/StatCompute/faststat.pdf](rebuild/StatCompute/faststat.pdf)
+- [rebuild/TrigCompute/fasttrig-user.pdf](rebuild/TrigCompute/fasttrig-user.pdf)
+- [rebuild/TrigCompute/fasttrig.pdf](rebuild/TrigCompute/fasttrig.pdf)
 - [rebuild/core/tccore-user.pdf](rebuild/core/tccore-user.pdf)
 - [rebuild/core/tccore.pdf](rebuild/core/tccore.pdf)
