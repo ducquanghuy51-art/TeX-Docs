@@ -98,10 +98,10 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Stat-D | P-Stat-C |  | chưa làm | | |  |
 | P-Graph-A | P-LinAlg-D | M | xong | rebuild | local | 54/54 lệnh cũ, 4 đối tượng (Graph, Path, Tree, Lattice) |
 | P-Graph-B | P-Graph-A |  | đang làm | rebuild | | `8bbd3d6b`; bộ khung 4 đối tượng fastgraph (`check.py fast` đạt) |
-| P-Graph-O-graph | P-Graph-B |  | chưa làm | | |  |
-| P-Graph-O-path | P-Graph-B |  | chưa làm | | |  |
-| P-Graph-O-tree | P-Graph-B |  | chưa làm | | |  |
-| P-Graph-O-lattice | P-Graph-B |  | chưa làm | | |  |
+| P-Graph-O-graph | P-Graph-B |  | đang làm | rebuild | | `29902ce5`; bậc, liên thông, BFS + oracle |
+| P-Graph-O-path | P-Graph-B |  | đang làm | rebuild | | `29902ce5`; Dijkstra ngắn nhất + oracle |
+| P-Graph-O-tree | P-Graph-B |  | đang làm | rebuild | | `85d61244`; Kruskal MST, Euler + oracle |
+| P-Graph-O-lattice | P-Graph-B |  | đang làm | rebuild | | `85d61244`; bao lồi Andrew, Pick + oracle |
 | P-Graph-C | P-Graph-O-graph, P-Graph-O-path, P-Graph-O-tree, P-Graph-O-lattice |  | chưa làm | | |  |
 | P-Graph-D | P-Graph-C |  | chưa làm | | |  |
 | P-Func-A | P-LinAlg-D | M | xong | rebuild | local | 97/97 lệnh cũ, 4 đối tượng (Function, Calculus, Curve, ODE) |
