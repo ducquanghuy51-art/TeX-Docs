@@ -12,17 +12,18 @@ import { fileURLToPath } from 'node:url';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const COMPUTE_DIR = path.join(ROOT, 'TeX Packages', 'TeX-Compute Packages');
+const COMPUTE_DIR = path.join(ROOT, 'TeX Packages', 'TeX-Compute Library');
 const ENGINES = ['pdflatex', 'xelatex', 'lualatex'];
 const PACKAGES = {
-  FuncCompute: 'fastcalc',
+  core: 'tccore',
+  FuncCompute: 'fastfunc',
   GeoCompute: 'fastgeo',
   GraphCompute: 'fastgraph',
   LinAlgCompute: 'fastlinalg',
   ProbCompute: 'fastprob',
   SeqCompute: 'fastseq',
   SetCompute: 'fastset',
-  StatCompute: 'faststats',
+  StatCompute: 'faststat',
   TrigCompute: 'fasttrig',
 };
 

@@ -12,6 +12,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 const TEX_EXTS = new Set(['.sty', '.cls', '.def', '.lua']);
 const COMPUTE_PACKAGES = [
+  'core',
   'FuncCompute',
   'GeoCompute',
   'GraphCompute',
@@ -79,7 +80,7 @@ function listPackageFiles(dir) {
 }
 
 function collectComputePackages(buildFirst, runGate) {
-  const baseDir = path.join(ROOT_DIR, 'TeX Packages', 'TeX-Compute Packages');
+  const baseDir = path.join(ROOT_DIR, 'TeX Packages', 'TeX-Compute Library');
   const entries = [];
 
   for (const pkg of COMPUTE_PACKAGES) {

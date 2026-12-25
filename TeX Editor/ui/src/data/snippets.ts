@@ -103,13 +103,13 @@ export const SNIPPET_GROUPS: SnippetGroup[] = [
     items: [
       {
         id: 'calc-val',
-        label: 'Tính giá trị (fastcalc)',
+        label: 'Tính giá trị (fastfunc)',
         hint: '\\CalcVal (FuncCompute)',
         code: '\\CalcVal{x^2 + 2*x - 3}{x=2}\n',
       },
       {
         id: 'calc-print',
-        label: 'In biểu thức (fastcalc)',
+        label: 'In biểu thức (fastfunc)',
         hint: '\\CalcPrint (FuncCompute)',
         code: '\\CalcPrint{sin(pi/6) + cos(pi/3)}\n',
       },
@@ -151,7 +151,7 @@ export const SNIPPET_GROUPS: SnippetGroup[] = [
       },
       {
         id: 'stat-val',
-        label: 'Thống kê (faststats)',
+        label: 'Thống kê (faststat)',
         hint: '\\StatVal (StatCompute)',
         code: '\\StatVal{mean({2, 4, 6, 8, 10})}\n',
       },

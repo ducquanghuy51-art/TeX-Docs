@@ -187,9 +187,9 @@ export function checkLibrary(library = DEFAULT_LIBRARY) {
 
   // ID-4: installed names are unique over the whole repository, Compute packages included.
   const owners = new Map();
-  const computeDir = path.join(ROOT, 'TeX Packages', 'TeX-Compute Packages');
+  const computeDir = path.join(ROOT, 'TeX Packages', 'TeX-Compute Library');
   const compute = fs.readdirSync(computeDir, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && d.name.endsWith('Compute'))
+    .filter((d) => d.isDirectory() && (d.name === 'core' || d.name.endsWith('Compute')))
     .flatMap((d) => [...new Set(['src', 'drivers']
       .flatMap((s) => walk(path.join(computeDir, d.name, s)))
       .filter((f) => isRuntimeFile(path.basename(f)))

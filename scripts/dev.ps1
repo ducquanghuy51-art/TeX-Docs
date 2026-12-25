@@ -9,11 +9,11 @@ $ErrorActionPreference = "Stop"
 $rootDir = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $editorDir = Join-Path $rootDir "TeX Editor"
 $uiDir = Join-Path $editorDir "ui"
-$computeDir = Join-Path $rootDir "TeX Packages\TeX-Compute Packages"
+$computeDir = Join-Path $rootDir "TeX Packages\TeX-Compute Library"
 
 function Invoke-ComputeGates {
     $pkgs = @(
-        "FuncCompute", "GeoCompute", "GraphCompute",
+        "core", "FuncCompute", "GeoCompute", "GraphCompute",
         "LinAlgCompute", "ProbCompute", "SeqCompute",
         "SetCompute", "StatCompute", "TrigCompute"
     )
@@ -149,7 +149,7 @@ Commands:
   test-demos     Sync packages and compile TeX Editor/demos (optional: -Demo <id>)
   test-install   Install and sync into empty folders, load all Compute packages
   verify-all     Run Compute gates, clean-install test, sync, Rust unit tests, UI tests & build
-  status         Show git status for TeX Editor and TeX-Compute Packages
+  status         Show git status for TeX Editor and TeX-Compute Library
 "@
         exit 0
     }
