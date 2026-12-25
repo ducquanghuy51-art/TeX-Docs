@@ -1,5 +1,5 @@
 status: failure
-sha: 660ecbdd2b724fd02cbe2aa25c042a1327da012b
+sha: 0f3a8864e696717cd9c3497f9f791647bcb61ccc
 job: ProbCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -28,10 +28,10 @@ Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 812, in run_rest_checks
     errors += oracle.check([root])
               ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 327, in check
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 331, in check
     obj_errors = check_object(root, manifest, path, count=count)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 294, in check_object
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 298, in check_object
     found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 241, in compare_batch
