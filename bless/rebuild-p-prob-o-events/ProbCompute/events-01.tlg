@@ -1,0 +1,300 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: events-two-basic
+============================================================
+Package tccore Info: Invalid value 'A:1/2'. Expected another value of this key.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+names=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+regions=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+region-probs=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+is-independent=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+is-exclusive=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-union=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-neither=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-given=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+query-prob=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+query-regions=
+============================================================
+============================================================
+TEST 2: events-two-exclusive-query
+============================================================
+Package tccore Info: Invalid value 'A:2/5'. Expected another value of this key.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+region-probs=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+is-independent=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+is-exclusive=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-union=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-neither=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+query-prob=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+query-regions=
+============================================================
+============================================================
+TEST 3: events-two-given-cond
+============================================================
+Package tccore Info: Invalid value 'A:3/5'. Expected another value of this key.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+region-probs=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-given=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+query-prob=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+query-regions=
+============================================================
+============================================================
+TEST 4: events-three-indep
+============================================================
+Package tccore Info: Invalid value 'A:1/2'. Expected another value of this key.
+names=X, Y, Z
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+regions=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+region-probs=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+is-independent=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+is-exclusive=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-union=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-neither=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+p-given=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+query-prob=
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+query-regions=
+============================================================
+============================================================
+TEST 5: events-errors
+============================================================
+Package tccore Info: Invalid value 'A:1/2'. Expected another value of this key.
+Package tccore Info: Invalid value 'A:1/2'. Expected another value of this key.
+Package tccore Info: Invalid value 'A:1'. Expected another value of this key.
+============================================================
