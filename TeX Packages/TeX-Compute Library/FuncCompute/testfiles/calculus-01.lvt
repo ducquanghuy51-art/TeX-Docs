@@ -1,0 +1,14 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastfunc}
+\begin{document}
+\START
+\TEST{Calculus stub}{
+  \CalcSolveCalculus{id=c1, func={x^2}, op=deriv, eval-at=1}
+  \CalcVal{from=c1.result, into=\res}\TYPE{\res}
+  \CalcVal{from=c1.expr, into=\res}\TYPE{\res}
+  \CalcVal{from=c1.points, into=\res}\TYPE{\res}
+  \CalcVal{from=c1.line, into=\res}\TYPE{\res}
+  \CalcVal{from=c1.inflections, into=\res}\TYPE{\res}
+}
+\END

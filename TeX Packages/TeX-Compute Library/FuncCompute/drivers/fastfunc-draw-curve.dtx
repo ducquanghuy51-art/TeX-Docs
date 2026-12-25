@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastfunc. Typeset through fastfunc.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Curve}
+%
+% \cs{CalcDrawCurve} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastfunc_curve_draw:}
+%   \begin{syntax}
+%     \cs{fastfunc_curve_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Curve}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastfunc>
+\fp_new:N \l_@@_curve_xa_fp
+\fp_new:N \l_@@_curve_xb_fp
+\cs_new_protected:Npn \fastfunc_curve_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { CalcDrawCurve }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

@@ -1,0 +1,14 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastfunc}
+\begin{document}
+\START
+\TEST{Curve stub}{
+  \CalcSolveCurve{id=u1, eq={x^2 + y^2 = 1}}
+  \CalcVal{from=u1.path, into=\res}\TYPE{\res}
+  \CalcVal{from=u1.conic-type, into=\res}\TYPE{\res}
+  \CalcVal{from=u1.intersections, into=\res}\TYPE{\res}
+  \CalcVal{from=u1.line-relation, into=\res}\TYPE{\res}
+  \CalcVal{from=u1.analysis, into=\res}\TYPE{\res}
+}
+\END

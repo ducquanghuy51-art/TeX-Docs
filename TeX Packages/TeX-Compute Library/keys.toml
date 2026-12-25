@@ -131,7 +131,7 @@ example = "{1, 2; 3, 4}"
 type    = "choice"
 meaning = "Phép toán cần thực hiện"
 owner   = "tccore"
-choices = ["add", "sub", "mul", "smul", "power", "transpose", "inv", "fact", "perm", "comb", "comb-rep", "multinomial", "derangement", "stirling2", "catalan", "union", "inter", "diff", "comp", "symdiff", "cartesian", "powerset", "between", "eval", "relation", "simplify", "negate", "cnf", "dnf", "equiv", "tautology"]
+choices = ["add", "sub", "mul", "smul", "power", "transpose", "inv", "fact", "perm", "comb", "comb-rep", "multinomial", "derangement", "stirling2", "catalan", "union", "inter", "diff", "comp", "symdiff", "cartesian", "powerset", "between", "eval", "relation", "simplify", "negate", "cnf", "dnf", "equiv", "tautology", "limit", "deriv", "tangent", "normal", "taylor", "concavity", "area", "arc-length", "centroid", "surface-area", "solid", "riemann", "optimum", "kinematics", "accumulation"]
 example = "add"
 
 [keys.left]
@@ -683,3 +683,57 @@ type    = "list<int>"
 meaning = "Mã Prüfer của cây"
 owner   = "fastgraph"
 example = "{1, 2}"
+
+[keys.func]
+type    = "text"
+meaning = "Tên hoặc biểu thức hàm số cần khảo sát"
+owner   = "fastfunc"
+example = "x^2 - 2*x"
+
+[keys.x-expr]
+type    = "expr"
+meaning = "Biểu thức tọa độ x(t)"
+owner   = "fastfunc"
+example = "cos(t)"
+
+[keys.y-expr]
+type    = "expr"
+meaning = "Biểu thức tọa độ y(t)"
+owner   = "fastfunc"
+example = "sin(t)"
+
+[keys.t-range]
+type    = "text"
+meaning = "Khoảng tham số t"
+owner   = "fastfunc"
+example = "[0, 6.28]"
+
+[keys.init-point]
+type    = "point"
+meaning = "Điểm điều kiện ban đầu (x0, y0) cho PTVP"
+owner   = "fastfunc"
+example = "(0, 1)"
+
+[keys.step-size]
+type    = "real"
+meaning = "Bước tính số cho PTVP"
+owner   = "fastfunc"
+example = "0.1"
+
+[keys.lower-bound]
+type    = "real"
+meaning = "Cận dưới thực"
+owner   = "fastfunc"
+example = "0"
+
+[keys.upper-bound]
+type    = "real"
+meaning = "Cận trên thực"
+owner   = "fastfunc"
+example = "1"
+
+[keys.eval-at]
+type    = "real"
+meaning = "Điểm thực cần đánh giá đạo hàm/giới hạn/tiếp tuyến"
+owner   = "fastfunc"
+example = "1"

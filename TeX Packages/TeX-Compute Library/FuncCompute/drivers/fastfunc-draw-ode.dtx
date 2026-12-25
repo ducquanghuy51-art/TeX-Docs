@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastfunc. Typeset through fastfunc.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a ODE}
+%
+% \cs{CalcDrawODE} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastfunc_ode_draw:}
+%   \begin{syntax}
+%     \cs{fastfunc_ode_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a ODE}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastfunc>
+\fp_new:N \l_@@_ode_xa_fp
+\fp_new:N \l_@@_ode_xb_fp
+\cs_new_protected:Npn \fastfunc_ode_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { CalcDrawODE }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

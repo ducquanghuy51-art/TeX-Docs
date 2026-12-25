@@ -1,0 +1,64 @@
+% \iffalse meta-comment
+% Part of fastfunc. Typeset through fastfunc.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Calculus: limits, derivatives, integrals, and Taylor}
+%
+% A |Calculus| computes limits, derivatives, tangents, integrals,
+% and extrema for a function expression.
+%
+% \begin{function}{\fastfunc_calculus_define:}
+%   \begin{syntax}
+%     \cs{fastfunc_calculus_define:}
+%   \end{syntax}
+%   Stores |func|, |op|, |eval-at|, |lower-bound|, |upper-bound|,
+%   and |order|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastfunc_calculus_solve:}
+%   \begin{syntax}
+%     \cs{fastfunc_calculus_solve:}
+%   \end{syntax}
+%   Computes |result|, |expr|, |points|, |line|, and |inflections|.
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Calculus}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastfunc>
+\tl_new:N \l_@@_calculus_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastfunc_calculus_define:
+  {
+    \tc_key_get:nN { func } \l_@@_calculus_tmp_tl
+    \tc_object_put:nV { func } \l_@@_calculus_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastfunc_calculus_solve:
+  {
+    \tc_object_put:nn { result } { 0 }
+    \tc_object_put:nn { expr } { }
+    \tc_object_put:nn { points } { }
+    \tc_object_put:nn { line } { }
+    \tc_object_put:nn { inflections } { }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

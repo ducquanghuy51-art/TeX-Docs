@@ -1,0 +1,45 @@
+name      = "fastfunc"
+prefix    = "Calc"
+meaning   = "Hàm số, giải tích, đường cong và phương trình vi phân thường"
+draw      = true
+tolerance = 1e-6
+
+[objects.Function]
+module  = "function"
+meaning = "Hàm số một biến, miền xác định, đối xứng, tiệm cận và cực trị"
+input   = ["expr!", "range-spec", "param"]
+solve   = { keys = [], fields = { value = "real", domain = "text", symmetry = "text", inverse = "text", continuity = "text", differentiability = "text", roots = "list<real>", extrema = "list<point>", asymptotes = "list<text>", param-condition = "text" } }
+draw    = { keys = [], reads = ["domain", "roots", "extrema"] }
+limits  = {}
+uses    = []
+order_example = { expr = "x^2 - 2*x" }
+
+[objects.Calculus]
+module  = "calculus"
+meaning = "Giới hạn, đạo hàm, tiếp tuyến, Taylor, tích phân và cực trị"
+input   = ["func!", "op", "eval-at", "lower-bound", "upper-bound", "order"]
+solve   = { keys = [], fields = { result = "real", expr = "text", points = "list<point>", line = "text", inflections = "list<point>" } }
+draw    = { keys = [], reads = ["result", "points"] }
+limits  = {}
+uses    = []
+order_example = { func = "x^2", op = "deriv", eval-at = "1" }
+
+[objects.Curve]
+module  = "curve"
+meaning = "Đường cong tham số, cực, hàm ẩn, conic và spline"
+input   = ["eq!", "x-expr", "y-expr", "t-range"]
+solve   = { keys = [], fields = { path = "list<point>", conic-type = "text", intersections = "list<point>", line-relation = "text", analysis = "text" } }
+draw    = { keys = [], reads = ["path", "conic-type"] }
+limits  = {}
+uses    = []
+order_example = { eq = "x^2 + y^2 = 1" }
+
+[objects.ODE]
+module  = "ode"
+meaning = "Phương trình vi phân thường (Euler / Runge-Kutta)"
+input   = ["eq!", "init-point", "lower-bound", "upper-bound", "step-size"]
+solve   = { keys = [], fields = { points = "list<point>", final-value = "real", status = "text" } }
+draw    = { keys = [], reads = ["points", "final-value"] }
+limits  = {}
+uses    = []
+order_example = { eq = "y' = y", init-point = "(0, 1)", lower-bound = "0", upper-bound = "1", step-size = "0.1" }
