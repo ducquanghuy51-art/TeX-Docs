@@ -4,7 +4,7 @@
 \begin{document}
 \START
 \TEST{Line stub}{
-  \GeoSolveLine{id=g1, eq={x + y = 1}}
+  \GeoSolveLine{id=g1, points={(0,0), (3,4)}}
   \TYPE{\GeoVal{g1.a}}
   \TYPE{\GeoVal{g1.b}}
   \TYPE{\GeoVal{g1.c}}

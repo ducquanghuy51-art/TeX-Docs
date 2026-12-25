@@ -4,7 +4,7 @@
 \begin{document}
 \START
 \TEST{Transform stub}{
-  \GeoSolveTransform{id=g1, target-obj={(1, 2)}}
+  \GeoSolveTransform{id=g1, target-obj={(1, 2)}, geo-params={2, 3}}
   \TYPE{\GeoVal{g1.image}}
   \TYPE{\GeoVal{g1.matrix}}
 }

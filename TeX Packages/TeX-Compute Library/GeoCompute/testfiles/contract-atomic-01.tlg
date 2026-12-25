@@ -1,0 +1,54 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: atomic-point
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 2: atomic-line
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 3: atomic-circle
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 4: atomic-triangle
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 5: atomic-polygon
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 6: atomic-conic
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 7: atomic-transform
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 8: atomic-solid
+============================================================
+object at
+ type = Solid
+ state = solved
+ center-3d = @@bad@@
+ volume = 4.18879
+ surface-area = 12.566371
+============================================================
