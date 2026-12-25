@@ -1,5 +1,5 @@
-status: failure
-sha: 2cccfc6a09cd3aab8e8e08f76921891fa43a4be8
+status: success
+sha: d40f1fa86f40f1904f45f84b7d7e49f90cc1a7f0
 job: LinAlgCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,9 +13,4 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle system --self-test
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
-[G6] LinAlgCompute: fastlinalg-user.log: Overfull \hbox (12.0742pt too wide) in paragraph at lines 9--13
-[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (12.0742pt too wide) in paragraph at lines 9--13
-[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (63.95093pt too wide) in paragraph at lines 622--622
-[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (63.95093pt too wide) in paragraph at lines 622--622
-[G6] LinAlgCompute: fastlinalg.log: Overfull \hbox (63.95093pt too wide) in paragraph at lines 622--622
-HỎNG: 5 lỗi
+ĐẠT
