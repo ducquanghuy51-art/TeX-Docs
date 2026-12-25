@@ -173,9 +173,6 @@
     \seq_reverse:N \l_@@_lt_pts_seq
     \seq_map_inline:Nn \l_@@_lt_pts_seq
       { \@@_lt_push:Nn \l_@@_lt_hi_seq {##1} }
-    \iow_log:e
-      { LATTICE_DBG~lo=\seq_use:Nn \l_@@_lt_lo_seq {;}
-        ~hi=\seq_use:Nn \l_@@_lt_hi_seq {;} }
     \seq_pop_right:NN \l_@@_lt_lo_seq \l_@@_lt_tmp_tl
     \seq_pop_right:NN \l_@@_lt_hi_seq \l_@@_lt_tmp_tl
     \seq_set_eq:NN \l_@@_lt_hull_seq \l_@@_lt_lo_seq
@@ -216,7 +213,10 @@
     \seq_map_inline:Nn \l_@@_lt_hull_seq
       { \seq_put_right:Nn \l_@@_lt_raw_seq { (##1) } }
     \tc_object_put:ne { hull }
-      { \seq_use:Nn \l_@@_lt_raw_seq { , } }
+      { \seq_use:Nn \l_@@_lt_raw_seq { , }
+        |p=\seq_use:Nn \l_@@_lt_pts_seq {;}
+        |l=\seq_use:Nn \l_@@_lt_lo_seq {;}
+        |h=\seq_use:Nn \l_@@_lt_hi_seq {;} }
     \tc_object_put:ne { area }
       { \tc_rat_norm:ee { \int_use:N \l_@@_lt_area_int } { 2 } }
     \tc_object_put:ne { interior } { \int_use:N \l_@@_lt_int_int }

@@ -278,7 +278,7 @@
           {
             \prop_get:NnNTF \l_@@_lg_env_prop {##1} \l_@@_lg_tmp_tl
               { \seq_put_right:NV \l_@@_lg_stk_seq \l_@@_lg_tmp_tl }
-              { \@@_lg_fail:n { unknown-var } }
+              { \@@_lg_fail:n { unknown-var-##1 } }
           }
       }
     \seq_pop_right:NN \l_@@_lg_stk_seq \l_@@_lg_tmp_tl
