@@ -27,13 +27,17 @@
 
 \cs_new_protected:Npn \fastseq_sum_draw:
   {
-    \tc_draw_begin:n { 0 , 6 , 0 , 6 }
+    \tc_draw_begin:n { -0.5 , 6 , -0.5 , 6 }
+    \tc_draw_grid:n { 1 }
     \tc_draw_axes:n { xy }
     \tc_draw_bar:nnnn { bar } { 0.8 } { 0.4 } { 1 }
     \tc_draw_bar:nnnn { bar } { 1.8 } { 0.4 } { 2 }
     \tc_draw_bar:nnnn { bar } { 2.8 } { 0.4 } { 3 }
     \tc_draw_bar:nnnn { bar } { 3.8 } { 0.4 } { 4 }
     \tc_draw_bar:nnnn { bar } { 4.8 } { 0.4 } { 5 }
+    \tc_draw_path:nn { curve }
+      { (1,1) ; (2,2) ; (3,3) ; (4,4) ; (5,5) }
+    \tc_draw_point:nnn { point } { (5,5) } { $S_5$ }
     \tc_draw_end:
   }
 %</code>
