@@ -3,43 +3,8 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: Conic stub
 ============================================================
-! Package tccore Error: Gi^^c3^^a1 tr^^e1^^bb^^8b '' kh^^c3^^b4ng h^^e1^^bb^^a3p l^^e1^^bb^^87. C^^e1^^ba^^a7n m^^e1^^bb^^99t gi^^c3^^a1 tr^^e1^^bb^^8b kh^^c3^^a1c c^^e1^^bb^^a7a kh^^c3^^b3a n^^c3^^a0y.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
+0.8
+(-4,0),(4,0)
+47.12389
+0
 ============================================================

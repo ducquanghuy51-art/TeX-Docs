@@ -1,0 +1,50 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: atomic-progression
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 2: atomic-formula
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '@@bad@@'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '@@bad@@'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '@@bad@@'. Expected an expression such as 2x+3sin(x).
+Package tccore Info: Invalid value '@@bad@@'. Expected an expression such as 2x+3sin(x).
+object at
+ type = Formula
+ state = solved
+ expr = @@bad@@
+ terms = 0,0,0,0,0
+ diffs = 0,0,0,0
+ limit = 0
+ converges = false
+ closed-form = @@bad@@
+============================================================
+============================================================
+TEST 3: atomic-sum
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected an expression such as 2x+3sin(x).
+object at
+ type = Sum
+ state = solved
+ expr = @@bad@@
+ total = {0}{1}
+ partials = 0
+ found-index = 0
+============================================================
+============================================================
+TEST 4: atomic-finance
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+object at
+ type = Sum
+ state = solved
+ expr = @@bad@@
+ total = {0}{1}
+ partials = 0
+ found-index = 0
+============================================================

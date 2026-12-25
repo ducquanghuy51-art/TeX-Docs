@@ -1,0 +1,84 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-graph
+============================================================
+object oa
+ type = Graph
+ state = defined
+ vertices = A, B, C
+ edges = A-B:2, B-C:3
+object ob
+ type = Graph
+ state = defined
+ vertices = A, B, C
+ edges = A-B:2, B-C:3
+============================================================
+============================================================
+TEST 2: order-path
+============================================================
+! Package tccore Error: Unknown key 'B-C:3'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Unknown key 'B-C:3'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+object oa
+ type = Graph
+ state = defined
+ vertices = A, B, C
+ edges = A-B:2, B-C:3
+object ob
+ type = Graph
+ state = defined
+ vertices = A, B, C
+ edges = A-B:2, B-C:3
+============================================================
+============================================================
+TEST 3: order-tree
+============================================================
+! Package tccore Error: Unknown key 'B-C:3'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Package tccore Error: Unknown key 'B-C:3'.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+object oa
+ type = Graph
+ state = defined
+ vertices = A, B, C
+ edges = A-B:2, B-C:3
+object ob
+ type = Graph
+ state = defined
+ vertices = A, B, C
+ edges = A-B:2, B-C:3
+============================================================
+============================================================
+TEST 4: order-lattice
+============================================================
+object oa
+ type = Lattice
+ state = defined
+ points = (0,0), (2,0), (0,2)
+object ob
+ type = Lattice
+ state = defined
+ points = (0,0), (2,0), (0,2)
+============================================================

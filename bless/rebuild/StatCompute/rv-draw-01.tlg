@@ -3,21 +3,7 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: rv-draw-basic
 ============================================================
-! Package tccore Error: Unknown key 'a'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Unknown key 'b'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'p1'. Create it before reading it.
+! Package tccore Error: Command 'StatDrawRV' is not implemented yet.
 Type <return> to continue.
  ...                                              
 l. ...}
@@ -28,8 +14,5 @@ If that doesn't work, type X <return> to quit.
 ============================================================
 TEST 2: rv-draw-not-solved
 ============================================================
-Package tccore Info: Unknown key 'a'.
-Package tccore Info: Unknown key 'b'.
-Package tccore Info: The key 'kind' is required.
-Package tccore Info: There is no object 'p2'. Create it before reading it.
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
 ============================================================

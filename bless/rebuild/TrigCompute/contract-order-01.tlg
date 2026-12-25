@@ -1,0 +1,96 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-angle
+============================================================
+object oa
+ type = Angle
+ state = defined
+ angle = pi/3
+ unit = rad
+object ob
+ type = Angle
+ state = defined
+ angle = pi/3
+ unit = rad
+============================================================
+============================================================
+TEST 2: order-equation
+============================================================
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+! Package tccore Error: The key 'eq' is required.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+! Package tccore Error: The key 'eq' is required.
+Type <return> to continue.
+ ...                                              
+l. ...}
+LaTeX does not know anything more about this error, sorry.
+Try typing <return> to proceed.
+If that doesn't work, type X <return> to quit.
+object oa
+ type = Angle
+ state = defined
+ angle = pi/3
+ unit = rad
+object ob
+ type = Angle
+ state = defined
+ angle = pi/3
+ unit = rad
+============================================================
+============================================================
+TEST 3: order-transform
+============================================================
+object oa
+ type = Transform
+ state = defined
+ expr = sin(x)^2 + cos(x)^2
+object ob
+ type = Transform
+ state = defined
+ expr = sin(x)^2 + cos(x)^2
+============================================================
+============================================================
+TEST 4: order-wave
+============================================================
+object oa
+ type = Wave
+ state = defined
+ expr = 2*sin(x)
+object ob
+ type = Wave
+ state = defined
+ expr = 2*sin(x)
+============================================================
+============================================================
+TEST 5: order-triangle
+============================================================
+object oa
+ type = Triangle
+ state = defined
+ sides = 3, 4, 5
+object ob
+ type = Triangle
+ state = defined
+ sides = 3, 4, 5
+============================================================
