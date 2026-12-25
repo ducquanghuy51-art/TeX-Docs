@@ -90,10 +90,10 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Trig-D | P-Trig-C |  | chưa làm | | |  |
 | P-Stat-A | P-LinAlg-D | M | xong | rebuild | local | 195/195 lệnh cũ, 4 đối tượng (Dataset, Grouped, Contingency, RV) |
 | P-Stat-B | P-Stat-A |  | đang làm | rebuild | | `dc9149ed`; bộ khung 4 đối tượng faststat (`check.py fast` đạt) |
-| P-Stat-O-dataset | P-Stat-B |  | chưa làm | | |  |
-| P-Stat-O-grouped | P-Stat-B |  | chưa làm | | |  |
-| P-Stat-O-contingency | P-Stat-B |  | chưa làm | | |  |
-| P-Stat-O-rv | P-Stat-B |  | chưa làm | | |  |
+| P-Stat-O-dataset | P-Stat-B |  | đang làm | rebuild | | `bfcca7d8`; thống kê mô tả, phân vị, outlier + oracle |
+| P-Stat-O-grouped | P-Stat-B |  | đang làm | rebuild | | `bfcca7d8`; trung điểm, trung vị nội suy, lớp mốt + oracle |
+| P-Stat-O-contingency | P-Stat-B |  | đang làm | rebuild | | `bfcca7d8`; tương quan Pearson, hồi quy OLS + oracle |
+| P-Stat-O-rv | P-Stat-B |  | đang làm | rebuild | | `bfcca7d8`; phân phối nhị thức + CDF + oracle |
 | P-Stat-C | P-Stat-O-dataset, P-Stat-O-grouped, P-Stat-O-contingency, P-Stat-O-rv |  | chưa làm | | |  |
 | P-Stat-D | P-Stat-C |  | chưa làm | | |  |
 | P-Graph-A | P-LinAlg-D | M | xong | rebuild | local | 54/54 lệnh cũ, 4 đối tượng (Graph, Path, Tree, Lattice) |
