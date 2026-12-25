@@ -283,8 +283,12 @@ def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
                     expected = mod.solve(**ca)
                     expectations.append((cid, False, expected))
                     for field in fields:
+                        if obj_fields.get(field) == "list<int>":
+                            val_expr = f"\\tc_store_item:nn {{{cid}}} {{{field}}}"
+                        else:
+                            val_expr = f"\\{prefix}Val{{{cid}.{field}}}"
                         lines.append(
-                            f"\\iow_log:e {{ ORACLE~{cid}.{field}~=~\\{prefix}Val{{{cid}.{field}}} }}"
+                            f"\\iow_log:e {{ ORACLE~{cid}.{field}~=~{val_expr} }}"
                         )
                 except Fail as exc:
                     expectations.append((cid, True, exc.args[0] if exc.args else "fail"))

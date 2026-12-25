@@ -285,8 +285,6 @@ def _solve_side_real(side, rows, oa, ob, oc, vertices):
         lo_y, lo_yo, hi_y, hi_yo, _ = _slice_second(rows, px)
         py = _sample_interval(lo_y, lo_yo, hi_y, hi_yo)
         unique = unique and _is_singleton(lo_y, lo_yo, hi_y, hi_yo)
-        if vertices and _satisfies(rows, vertices[0][0], vertices[0][1]):
-            px, py = vertices[0]
         return "attained", oc, (px, py), unique
 
     turned = _turn_rows(rows, oa, ob)
