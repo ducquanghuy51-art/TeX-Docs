@@ -22,7 +22,7 @@ solve   = { keys = [], fields = { distance = "rat", path = "list<text>", max-flo
 draw    = { keys = [], reads = ["distance", "path"] }
 limits  = {}
 uses    = []
-order_example = { graph = "A-B:2, B-C:3", source = "A", target-node = "C" }
+order_example = { graph = "{A-B:2, B-C:3}", source = "A", target-node = "C" }
 
 [objects.Tree]
 module  = "tree"
@@ -32,7 +32,7 @@ solve   = { keys = [], fields = { weight = "rat", edges = "list<text>", has-eule
 draw    = { keys = [], reads = ["weight", "edges"] }
 limits  = {}
 uses    = []
-order_example = { graph = "A-B:2, B-C:3" }
+order_example = { graph = "{A-B:2, B-C:3}" }
 
 [objects.Lattice]
 module  = "lattice"

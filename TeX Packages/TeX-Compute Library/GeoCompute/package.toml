@@ -12,7 +12,7 @@ solve   = { keys = [], fields = { x = "real", y = "real", distance = "real", mid
 draw    = { keys = [], reads = ["x", "y"] }
 limits  = {}
 uses    = []
-order_example = { coords = "(1, 2)" }
+order_example = { coords = "{(1, 2)}" }
 
 [objects.Line]
 module  = "line"
@@ -22,7 +22,7 @@ solve   = { keys = [], fields = { a = "real", b = "real", c = "real", slope = "r
 draw    = { keys = [], reads = ["a", "b", "c"] }
 limits  = {}
 uses    = []
-order_example = { eq = "x + y = 1" }
+order_example = { points = "{(0,0), (3,4)}" }
 
 [objects.Circle]
 module  = "circle"
@@ -32,7 +32,7 @@ solve   = { keys = [], fields = { center = "point", radius = "real", area = "rea
 draw    = { keys = [], reads = ["center", "radius"] }
 limits  = {}
 uses    = []
-order_example = { center = "(0, 0)", radius = "5" }
+order_example = { center = "{(0, 0)}", radius = "5" }
 
 [objects.Triangle]
 module  = "triangle"
@@ -62,7 +62,7 @@ solve   = { keys = [], fields = { eccentricity = "real", foci = "list<point>", a
 draw    = { keys = [], reads = ["eccentricity", "area"] }
 limits  = {}
 uses    = []
-order_example = { center = "(0, 0)", geo-params = "{3, 2}" }
+order_example = { center = "{(0, 0)}", geo-params = "{3, 2}" }
 
 [objects.Transform]
 module  = "transform"
@@ -72,7 +72,7 @@ solve   = { keys = [], fields = { image = "point", matrix = "list<real>" } }
 draw    = { keys = [], reads = ["image"] }
 limits  = {}
 uses    = []
-order_example = { target-obj = "(1, 2)", geo-params = "{2, 3}" }
+order_example = { target-obj = "{(1, 2)}", geo-params = "{2, 3}" }
 
 [objects.Solid]
 module  = "solid"

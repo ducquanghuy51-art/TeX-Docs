@@ -14,13 +14,13 @@
 \START
 \TEST{transform-draw-basic}{
   \par
-  \GeoSolveTransform{id=g1, target-obj={(1, 2)}}
+  \GeoSolveTransform{id=g1, target-obj={(1, 2)}, geo-params={2, 3}}
   \GeoDrawTransform{ id = g1 }
   \par
 }
 \TEST{transform-draw-not-solved}{
   \GeoSetup{ on-error = warning }
-  \GeoDefineTransform{id = p2, target-obj={(1, 2)}}
+  \GeoDefineTransform{id = p2, target-obj={(1, 2)}, geo-params={2, 3}}
   \GeoDrawTransform{ id = p2 }
 }
 \END

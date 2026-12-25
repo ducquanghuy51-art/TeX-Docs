@@ -11,20 +11,20 @@
 \START
 \GeoSetup{ locale = en }
 \TEST{order-point}{
-  \GeoDefinePoint{ id = oa, coords = (1, 2) }
-  \GeoDefinePoint{ id = ob, coords = (1, 2) }
+  \GeoDefinePoint{ id = oa, coords = {(1, 2)} }
+  \GeoDefinePoint{ id = ob, coords = {(1, 2)} }
   \GeoShow{ id = oa }
   \GeoShow{ id = ob }
 }
 \TEST{order-line}{
-  \GeoDefineLine{ id = oa, eq = x + y = 1 }
-  \GeoDefineLine{ id = ob, eq = x + y = 1 }
+  \GeoDefineLine{ id = oa, points = {(0,0), (3,4)} }
+  \GeoDefineLine{ id = ob, points = {(0,0), (3,4)} }
   \GeoShow{ id = oa }
   \GeoShow{ id = ob }
 }
 \TEST{order-circle}{
-  \GeoDefineCircle{ id = oa, center = (0, 0), radius = 5 }
-  \GeoDefineCircle{ id = ob, radius = 5, center = (0, 0) }
+  \GeoDefineCircle{ id = oa, center = {(0, 0)}, radius = 5 }
+  \GeoDefineCircle{ id = ob, radius = 5, center = {(0, 0)} }
   \GeoShow{ id = oa }
   \GeoShow{ id = ob }
 }
@@ -41,14 +41,14 @@
   \GeoShow{ id = ob }
 }
 \TEST{order-conic}{
-  \GeoDefineConic{ id = oa, center = (0, 0), geo-params = {3, 2} }
-  \GeoDefineConic{ id = ob, geo-params = {3, 2}, center = (0, 0) }
+  \GeoDefineConic{ id = oa, center = {(0, 0)}, geo-params = {3, 2} }
+  \GeoDefineConic{ id = ob, geo-params = {3, 2}, center = {(0, 0)} }
   \GeoShow{ id = oa }
   \GeoShow{ id = ob }
 }
 \TEST{order-transform}{
-  \GeoDefineTransform{ id = oa, target-obj = (1, 2), geo-params = {2, 3} }
-  \GeoDefineTransform{ id = ob, geo-params = {2, 3}, target-obj = (1, 2) }
+  \GeoDefineTransform{ id = oa, target-obj = {(1, 2)}, geo-params = {2, 3} }
+  \GeoDefineTransform{ id = ob, geo-params = {2, 3}, target-obj = {(1, 2)} }
   \GeoShow{ id = oa }
   \GeoShow{ id = ob }
 }

@@ -29,8 +29,8 @@
   \CalcShow{ id = ob }
 }
 \TEST{order-ode}{
-  \CalcDefineODE{ id = oa, eq = y' = y, init-point = (0, 1), lower-bound = 0, upper-bound = 1, step-size = 0.1 }
-  \CalcDefineODE{ id = ob, step-size = 0.1, upper-bound = 1, lower-bound = 0, init-point = (0, 1), eq = y' = y }
+  \CalcDefineODE{ id = oa, eq = y' = y, init-point = {(0, 1)}, lower-bound = 0, upper-bound = 1, step-size = 0.1 }
+  \CalcDefineODE{ id = ob, step-size = 0.1, upper-bound = 1, lower-bound = 0, init-point = {(0, 1)}, eq = y' = y }
   \CalcShow{ id = oa }
   \CalcShow{ id = ob }
 }

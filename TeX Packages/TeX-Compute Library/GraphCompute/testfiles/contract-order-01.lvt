@@ -17,14 +17,14 @@
   \GraphShow{ id = ob }
 }
 \TEST{order-path}{
-  \GraphDefinePath{ id = oa, graph = A-B:2, B-C:3, source = A, target-node = C }
-  \GraphDefinePath{ id = ob, target-node = C, source = A, graph = A-B:2, B-C:3 }
+  \GraphDefinePath{ id = oa, graph = {A-B:2, B-C:3}, source = A, target-node = C }
+  \GraphDefinePath{ id = ob, target-node = C, source = A, graph = {A-B:2, B-C:3} }
   \GraphShow{ id = oa }
   \GraphShow{ id = ob }
 }
 \TEST{order-tree}{
-  \GraphDefineTree{ id = oa, graph = A-B:2, B-C:3 }
-  \GraphDefineTree{ id = ob, graph = A-B:2, B-C:3 }
+  \GraphDefineTree{ id = oa, graph = {A-B:2, B-C:3} }
+  \GraphDefineTree{ id = ob, graph = {A-B:2, B-C:3} }
   \GraphShow{ id = oa }
   \GraphShow{ id = ob }
 }

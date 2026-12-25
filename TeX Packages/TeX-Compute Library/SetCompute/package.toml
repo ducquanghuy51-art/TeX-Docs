@@ -22,7 +22,7 @@ solve   = { keys = [], fields = { normalized = "text", kind = "text", lower = "r
 draw    = { keys = [], reads = ["lower", "upper", "kind"] }
 limits  = {}
 uses    = []
-order_example = { expr = "[0, 2]" }
+order_example = { expr = "{[0, 2]}" }
 
 [objects.Venn]
 module  = "venn"

@@ -17,8 +17,8 @@
   \SetShow{ id = ob }
 }
 \TEST{order-realset}{
-  \SetDefineRealSet{ id = oa, expr = [0, 2] }
-  \SetDefineRealSet{ id = ob, expr = [0, 2] }
+  \SetDefineRealSet{ id = oa, expr = {[0, 2]} }
+  \SetDefineRealSet{ id = ob, expr = {[0, 2]} }
   \SetShow{ id = oa }
   \SetShow{ id = ob }
 }
