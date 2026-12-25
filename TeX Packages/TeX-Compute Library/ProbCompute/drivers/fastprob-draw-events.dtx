@@ -72,6 +72,7 @@
     \regex_split:nVN { \s* , \s* } \l_@@_evd_tmp_tl \l_@@_evd_nm_seq
     \tc_object_get:nN { region-probs } \l_@@_evd_tmp_tl
     \regex_split:nVN { \s* , \s* } \l_@@_evd_tmp_tl \l_@@_evd_rp_seq
+    \iow_log:e { EVD~cnt=\seq_count:N \l_@@_evd_rp_seq~raw=\l_@@_evd_tmp_tl }
     \int_compare:nNnTF { \seq_count:N \l_@@_evd_rp_seq } = { 4 }
       {
         \tc_draw_begin:n { -4.4, 4.4, -2.8, 3.0 }
