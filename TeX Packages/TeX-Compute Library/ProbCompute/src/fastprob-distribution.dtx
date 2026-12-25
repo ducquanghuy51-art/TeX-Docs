@@ -362,11 +362,14 @@
         \tl_set:Ne \l_@@_dst_num_tl
           {
             \tc_bigint_mul:nn
-              { \fastprob_count_comb:nn { \l_@@_dst_suc_int } {##1} }
               {
                 \fastprob_count_comb:nn
-                  { \l_@@_dst_pop_int - \l_@@_dst_suc_int }
-                  { \l_@@_dst_drw_int - ##1 }
+                  { \int_use:N \l_@@_dst_suc_int } {##1}
+              }
+              {
+                \fastprob_count_comb:nn
+                  { \int_eval:n { \l_@@_dst_pop_int - \l_@@_dst_suc_int } }
+                  { \int_eval:n { \l_@@_dst_drw_int - ##1 } }
               }
           }
         \tl_set:Ne \l_@@_dst_curr_tl
