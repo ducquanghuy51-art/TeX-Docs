@@ -9,15 +9,15 @@
 \begin{document}
 \paperwidth=10cm\paperheight=8cm
 \ifdefined\pdfpagewidth\pdfpagewidth=10cm\pdfpageheight=8cm\fi
-\CalcSolveFunction{id = f1, a = 3/4, b = -2}
+\CalcSolveFunction{id = f1, expr = {x^2 - 2*x}, param = 3}
 \CalcDrawFunction{id = f1}
 \newpage
-\CalcSolveCalculus{id = f2, a = 3/4, b = -2}
+\CalcSolveCalculus{id = f2, func = {x^2}, op = deriv, eval-at = 1}
 \CalcDrawCalculus{id = f2}
 \newpage
-\CalcSolveCurve{id = f3, a = 3/4, b = -2}
+\CalcSolveCurve{id = f3, eq = {x^2 + y^2 = 1}}
 \CalcDrawCurve{id = f3}
 \newpage
-\CalcSolveODE{id = f4, a = 3/4, b = -2}
+\CalcSolveODE{id = f4, eq = {y' = y}, init-point = {(0, 1)}, lower-bound = 0, upper-bound = 1, step-size = 0.5}
 \CalcDrawODE{id = f4}
 \end{document}

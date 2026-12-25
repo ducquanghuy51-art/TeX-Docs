@@ -4,17 +4,17 @@
 %
 % \begin{documentation}
 %
-% \section{Calculus: limits, derivatives, integrals, and Taylor}
+% \section{Calculus: numerical derivative, integral, and limit}
 %
-% A |Calculus| computes limits, derivatives, tangents, integrals,
-% and extrema for a function expression.
+% A |Calculus| computes numerical derivatives (central difference),
+% definite integrals (Simpson's rule via \pkg{tccore}), and point limits.
 %
 % \begin{function}{\fastfunc_calculus_define:}
 %   \begin{syntax}
 %     \cs{fastfunc_calculus_define:}
 %   \end{syntax}
-%   Stores |func|, |op|, |eval-at|, |lower-bound|, |upper-bound|,
-%   and |order|. Not expandable.
+%   Stores |func|, |op|, |eval-at|, |lower-bound|, and |upper-bound|.
+%   Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastfunc_calculus_solve:}
@@ -34,26 +34,117 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastfunc>
-\tl_new:N \l_@@_calculus_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_cl_fn_tl
+\tl_new:N \l_@@_cl_op_tl
+\tl_new:N \l_@@_cl_at_tl
+\tl_new:N \l_@@_cl_lo_tl
+\tl_new:N \l_@@_cl_hi_tl
+\tl_new:N \l_@@_cl_va_tl
+\tl_new:N \l_@@_cl_vb_tl
+\tl_new:N \l_@@_cl_res_tl
+\fp_new:N \l_@@_cl_h_fp
+\fp_new:N \l_@@_cl_a_fp
+\fp_new:N \l_@@_cl_b_fp
+\fp_new:N \l_@@_cl_s_fp
+\fp_new:N \l_@@_cl_x_fp
 \cs_new_protected:Npn \fastfunc_calculus_define:
   {
-    \tc_key_get:nN { func } \l_@@_calculus_tmp_tl
-    \tc_object_put:nV { func } \l_@@_calculus_tmp_tl
+    \tc_key_get:nN { func } \l_@@_cl_fn_tl
+    \tc_object_put:nV { func } \l_@@_cl_fn_tl
+    \tc_key_if_given:nT { op }
+      {
+        \tc_key_get:nN { op } \l_@@_cl_op_tl
+        \tc_object_put:nV { op } \l_@@_cl_op_tl
+      }
+    \tc_key_if_given:nT { eval-at }
+      {
+        \tc_key_get:nN { eval-at } \l_@@_cl_at_tl
+        \tc_object_put:nV { eval-at } \l_@@_cl_at_tl
+      }
+    \tc_key_if_given:nT { lower-bound }
+      {
+        \tc_key_get:nN { lower-bound } \l_@@_cl_lo_tl
+        \tc_object_put:nV { lower-bound } \l_@@_cl_lo_tl
+      }
+    \tc_key_if_given:nT { upper-bound }
+      {
+        \tc_key_get:nN { upper-bound } \l_@@_cl_hi_tl
+        \tc_object_put:nV { upper-bound } \l_@@_cl_hi_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cl_deriv:
+  {
+    \tl_set:Ne \l_@@_cl_at_tl { \tc_object_item:n { eval-at } }
+    \tl_if_blank:VT \l_@@_cl_at_tl { \tl_set:Nn \l_@@_cl_at_tl { 0 } }
+    \fp_set:Nn \l_@@_cl_x_fp { \l_@@_cl_at_tl }
+    \fp_set:Nn \l_@@_cl_h_fp { 0.0001 }
+    \tc_expr_fp:nnN { \l_@@_cl_fn_tl }
+      { x = \fp_eval:n { \l_@@_cl_x_fp + \l_@@_cl_h_fp } }
+      \l_@@_cl_va_tl
+    \tc_expr_fp:nnN { \l_@@_cl_fn_tl }
+      { x = \fp_eval:n { \l_@@_cl_x_fp - \l_@@_cl_h_fp } }
+      \l_@@_cl_vb_tl
+    \tl_set:Ne \l_@@_cl_res_tl
+      {
+        \fp_eval:n
+          { round ( ( \l_@@_cl_va_tl - \l_@@_cl_vb_tl )
+                    / ( 2 * \l_@@_cl_h_fp ) , 6 ) }
+      }
+  }
+\cs_new_protected:Npn \@@_cl_area:
+  {
+    \tl_set:Ne \l_@@_cl_lo_tl { \tc_object_item:n { lower-bound } }
+    \tl_set:Ne \l_@@_cl_hi_tl { \tc_object_item:n { upper-bound } }
+    \tl_if_blank:VT \l_@@_cl_lo_tl { \tl_set:Nn \l_@@_cl_lo_tl { 0 } }
+    \tl_if_blank:VT \l_@@_cl_hi_tl { \tl_set:Nn \l_@@_cl_hi_tl { 1 } }
+    \fp_set:Nn \l_@@_cl_a_fp { \l_@@_cl_lo_tl }
+    \fp_set:Nn \l_@@_cl_b_fp { \l_@@_cl_hi_tl }
+    \fp_set:Nn \l_@@_cl_h_fp
+      { ( \l_@@_cl_b_fp - \l_@@_cl_a_fp ) / 20 }
+    \tc_expr_fp:nnN { \l_@@_cl_fn_tl } { x = \fp_use:N \l_@@_cl_a_fp }
+      \l_@@_cl_va_tl
+    \tc_expr_fp:nnN { \l_@@_cl_fn_tl } { x = \fp_use:N \l_@@_cl_b_fp }
+      \l_@@_cl_vb_tl
+    \fp_set:Nn \l_@@_cl_s_fp { \l_@@_cl_va_tl + \l_@@_cl_vb_tl }
+    \int_step_inline:nn { 19 }
+      {
+        \fp_set:Nn \l_@@_cl_x_fp
+          { \l_@@_cl_a_fp + ##1 * \l_@@_cl_h_fp }
+        \tc_expr_fp:nnN { \l_@@_cl_fn_tl }
+          { x = \fp_use:N \l_@@_cl_x_fp } \l_@@_cl_va_tl
+        \int_compare:nNnTF { \int_mod:nn {##1} { 2 } } = { 1 }
+          { \fp_add:Nn \l_@@_cl_s_fp { 4 * \l_@@_cl_va_tl } }
+          { \fp_add:Nn \l_@@_cl_s_fp { 2 * \l_@@_cl_va_tl } }
+      }
+    \tl_set:Ne \l_@@_cl_res_tl
+      {
+        \fp_eval:n
+          { round ( \l_@@_cl_s_fp * \l_@@_cl_h_fp / 3 , 6 ) }
+      }
+  }
 \cs_new_protected:Npn \fastfunc_calculus_solve:
   {
-    \tc_object_put:nn { result } { 0 }
-    \tc_object_put:nn { expr } { }
+    \tl_set:Ne \l_@@_cl_fn_tl { \tc_object_item:n { func } }
+    \tl_set:Ne \l_@@_cl_op_tl { \tc_object_item:n { op } }
+    \tl_if_blank:VT \l_@@_cl_op_tl { \tl_set:Nn \l_@@_cl_op_tl { deriv } }
+    \str_case:VnF \l_@@_cl_op_tl
+      {
+        { deriv } { \@@_cl_deriv: }
+        { area } { \@@_cl_area: }
+        { limit }
+          {
+            \tl_set:Ne \l_@@_cl_at_tl { \tc_object_item:n { eval-at } }
+            \tl_if_blank:VT \l_@@_cl_at_tl
+              { \tl_set:Nn \l_@@_cl_at_tl { 0 } }
+            \tc_expr_fp:nnN { \l_@@_cl_fn_tl } { x = \l_@@_cl_at_tl }
+              \l_@@_cl_va_tl
+            \tl_set:Ne \l_@@_cl_res_tl
+              { \fp_eval:n { round ( \l_@@_cl_va_tl , 6 ) } }
+          }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { op } }
+    \tc_object_put:nV { result } \l_@@_cl_res_tl
+    \tc_object_put:nV { expr } \l_@@_cl_fn_tl
     \tc_object_put:nn { points } { }
     \tc_object_put:nn { line } { }
     \tc_object_put:nn { inflections } { }

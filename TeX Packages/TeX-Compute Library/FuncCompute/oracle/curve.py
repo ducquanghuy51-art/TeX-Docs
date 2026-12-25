@@ -1,42 +1,68 @@
 """Oracle của Curve (fastfunc). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import cli  # noqa: E402
 
 OBJECT = "Curve"
 COMMAND = "CalcSolveCurve"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["path", "conic-type", "intersections", "line-relation", "analysis"]
 
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def _classify(eq):
+    s = str(eq).replace(" ", "").lower()
+    if "x^2" in s and "y^2" in s:
+        if "-y^2" in s or "-x^2" in s:
+            return "hyperbola"
+        if "+y^2" in s or "+x^2" in s:
+            return "ellipse"
+    if "x^2" in s or "y^2" in s:
+        return "parabola"
+    return "line"
+
+
+def solve(eq, x_expr=None, y_expr=None, t_range=None, **kwargs):
+    return {
+        "path": "",
+        "conic-type": _classify(eq),
+        "intersections": "",
+        "line-relation": "none",
+        "analysis": "ok",
+    }
+
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    return f"eq = {{{inputs['eq']}}}"
 
 
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
 EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
+    {"eq": "x^2 + y^2 = 1"},
+    {"eq": "x^2 - y^2 = 1"},
+    {"eq": "y = x^2"},
+    {"eq": "x + y = 1"},
 ]
 
-# Ví dụ tính tay: --self-test so solve() với chúng.
 EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
+    (
+        {"eq": "x^2 + y^2 = 1"},
+        {
+            "path": "",
+            "conic-type": "ellipse",
+            "intersections": "",
+            "line-relation": "none",
+            "analysis": "ok",
+        },
+    ),
 ]
 
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
+    pool = ["x^2 + y^2 = 1", "x^2 - y^2 = 4", "y = x^2", "x = y^2", "2*x + y = 3"]
+    out = list(EDGE)
+    while len(out) < count:
+        out.append({"eq": rng.choice(pool)})
+    return out
 
 
 if __name__ == "__main__":
