@@ -1,5 +1,5 @@
 status: success
-sha: e5573083385e40acc1ca49de10d5b5fe6c4e9975
+sha: 234f170f4e10d3dbe5657a1d886671ac9eaeaf2e
 job: SampleCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
