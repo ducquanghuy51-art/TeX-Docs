@@ -88,7 +88,7 @@
   }
 \cs_new_protected:Npn \@@_pt_parse_edge:n #1
   {
-    \seq_set_split:Nnn \l_@@_pt_tmp_seq { : } {#1}
+    \regex_split:nnN { : } {#1} \l_@@_pt_tmp_seq
     \tl_set:Ne \l_@@_pt_tmp_tl
       { \seq_item:Nn \l_@@_pt_tmp_seq { 1 } }
     \int_compare:nNnTF { \seq_count:N \l_@@_pt_tmp_seq } > { 1 }

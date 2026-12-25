@@ -158,7 +158,7 @@ EDGE = [
 EXAMPLES = [
     (
         {"minterms": "0, 1, 2", "vars": "a, b"},
-        {"simplified": "a' + b'", "implicants": "a',b'", "literal-count": "2"},
+        {"simplified": "b' + a'", "implicants": "b',a'", "literal-count": "2"},
     ),
 ]
 

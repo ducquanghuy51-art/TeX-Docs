@@ -220,7 +220,17 @@
           { \tl_set:Nn \l_@@_rs_kind_tl { ray } }
       }
     \tc_object_put:ne { normalized }
-      { \l_@@_rs_lb_tl \l_@@_rs_lv_tl , \l_@@_rs_uv_tl \l_@@_rs_rb_tl }
+      {
+        \l_@@_rs_lb_tl
+        \str_if_eq:VnTF \l_@@_rs_lk_tl { fin }
+          { \exp_args:NnV \tc_value_val:nn { rat } \l_@@_rs_lv_tl }
+          { \l_@@_rs_lv_tl }
+        ,
+        \str_if_eq:VnTF \l_@@_rs_uk_tl { fin }
+          { \exp_args:NnV \tc_value_val:nn { rat } \l_@@_rs_uv_tl }
+          { \l_@@_rs_uv_tl }
+        \l_@@_rs_rb_tl
+      }
     \tc_object_put:nV { kind } \l_@@_rs_kind_tl
     \tc_object_put:nV { lower } \l_@@_rs_lv_tl
     \tc_object_put:nV { upper } \l_@@_rs_uv_tl
