@@ -103,15 +103,24 @@
   {
     \int_set:Nn \l_@@_lt_xa_int { \int_abs:n {#1} }
     \int_set:Nn \l_@@_lt_ya_int { \int_abs:n {#2} }
-    \bool_do_while:nn
-      { \int_compare_p:n { \l_@@_lt_ya_int > 0 } }
+    \int_compare:nNnTF { \l_@@_lt_ya_int } = { 0 }
+      { \int_set_eq:NN #3 \l_@@_lt_xa_int }
       {
-        \int_set:Nn \l_@@_lt_xb_int
-          { \int_mod:nn { \l_@@_lt_xa_int } { \l_@@_lt_ya_int } }
-        \int_set_eq:NN \l_@@_lt_xa_int \l_@@_lt_ya_int
-        \int_set_eq:NN \l_@@_lt_ya_int \l_@@_lt_xb_int
+        \bool_do_while:nn
+          { \int_compare_p:n { \l_@@_lt_ya_int > 0 } }
+          {
+            \int_set:Nn \l_@@_lt_xb_int
+              {
+                \l_@@_lt_xa_int
+                - \int_div_truncate:nn
+                    { \l_@@_lt_xa_int } { \l_@@_lt_ya_int }
+                  * \l_@@_lt_ya_int
+              }
+            \int_set_eq:NN \l_@@_lt_xa_int \l_@@_lt_ya_int
+            \int_set_eq:NN \l_@@_lt_ya_int \l_@@_lt_xb_int
+          }
+        \int_set_eq:NN #3 \l_@@_lt_xa_int
       }
-    \int_set_eq:NN #3 \l_@@_lt_xa_int
   }
 \cs_generate_variant:Nn \@@_lt_gcd:nnN { eeN }
 \cs_new_protected:Npn \fastgraph_lattice_define:
