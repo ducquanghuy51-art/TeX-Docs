@@ -1,5 +1,5 @@
-status: failure
-sha: 804f43bcef2339038686e2a64f30b4a67e2d034c
+status: success
+sha: 660ecbdd2b724fd02cbe2aa25c042a1327da012b
 job: SampleCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -9,5 +9,4 @@ tầng nhanh: 0 lỗi, 1 gói
   SampleCompute: oracle pair --self-test
   SampleCompute: oracle.py
   SampleCompute: images.py
-[T7] page-01.png: MD5 1d0142ab979f5945201ea81210c6e4db khác chuẩn aaf3c39241136ec245e4d3b1ce30869b
-HỎNG: 1 lỗi
+ĐẠT
