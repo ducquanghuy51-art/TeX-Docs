@@ -122,7 +122,7 @@ def _measure(source, env, runs=TIME_RUNS):
 
 def check_package(pkg_root, categories=None, time_mode=False):
     """Chạy so gói cũ cho một gói; trả (errors, explained, timings)."""
-    pkg_root = Path(pkg_root)
+    pkg_root = Path(pkg_root).resolve()
     profile = load_profile(pkg_root)
     manifest = load_package(pkg_root)
     name = manifest["name"]
