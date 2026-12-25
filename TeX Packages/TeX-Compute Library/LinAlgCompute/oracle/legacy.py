@@ -53,7 +53,7 @@ def system(rng, i):
         + _old_val(rf"c{i}.status = \LPVal{{o{i}.status}}")
         + _old_val(rf"c{i}.det = \LPVal{{o{i}.det}}")
     )
-    return old, {"eq": new_eq, "vars": ["x", "y"], "method": method}, ["status", "det"]
+    return old, {"eq": ", ".join(new_eq), "vars": "x, y", "method": method}, ["status", "det"]
 
 
 def matrix(rng, i):
