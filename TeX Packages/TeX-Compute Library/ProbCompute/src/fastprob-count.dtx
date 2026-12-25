@@ -133,7 +133,7 @@
       {
         \@@_cnt_comb_start:ee
           { \int_eval:n {#1} }
-          { \int_eval:n { \int_min:nn {#2} { #1 - #2 } } }
+          { \int_eval:n { \int_min:nn {#2} { (#1) - (#2) } } }
       }
   }
 \cs_new:Npn \@@_cnt_comb_start:nn #1#2
