@@ -1,0 +1,58 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-dataset
+============================================================
+object oa
+ type = Dataset
+ state = defined
+ data = 1, 2, 3, 4, 5
+object ob
+ type = Dataset
+ state = defined
+ data = 1, 2, 3, 4, 5
+============================================================
+============================================================
+TEST 2: order-grouped
+============================================================
+object oa
+ type = Grouped
+ state = defined
+ bins = [0,10), [10,20)
+ freqs = 5, 8
+object ob
+ type = Grouped
+ state = defined
+ bins = [0,10), [10,20)
+ freqs = 5, 8
+============================================================
+============================================================
+TEST 3: order-contingency
+============================================================
+object oa
+ type = Contingency
+ state = defined
+ x-vals = 1, 2, 3
+ y-vals = 2, 4, 5
+object ob
+ type = Contingency
+ state = defined
+ x-vals = 1, 2, 3
+ y-vals = 2, 4, 5
+============================================================
+============================================================
+TEST 4: order-rv
+============================================================
+object oa
+ type = RV
+ state = defined
+ kind = binomial
+ n = 5
+ prob = 0.5
+object ob
+ type = RV
+ state = defined
+ kind = binomial
+ n = 5
+ prob = 0.5
+============================================================
