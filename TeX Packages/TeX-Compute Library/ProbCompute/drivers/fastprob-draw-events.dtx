@@ -68,12 +68,10 @@
   }
 \cs_new_protected:Npn \fastprob_events_draw:
   {
-    \tl_set:Ne \l_@@_evd_tmp_tl { \tc_object_item:n { names } }
-    \seq_set_split:NnV \l_@@_evd_nm_seq { , } \l_@@_evd_tmp_tl
-    \seq_remove_all:Nn \l_@@_evd_nm_seq { }
-    \tl_set:Ne \l_@@_evd_tmp_tl { \tc_object_item:n { region-probs } }
-    \seq_set_split:NnV \l_@@_evd_rp_seq { , } \l_@@_evd_tmp_tl
-    \seq_remove_all:Nn \l_@@_evd_rp_seq { }
+    \tc_object_get:nN { names } \l_@@_evd_tmp_tl
+    \regex_split:nVN { \s* , \s* } \l_@@_evd_tmp_tl \l_@@_evd_nm_seq
+    \tc_object_get:nN { region-probs } \l_@@_evd_tmp_tl
+    \regex_split:nVN { \s* , \s* } \l_@@_evd_tmp_tl \l_@@_evd_rp_seq
     \int_compare:nNnTF { \seq_count:N \l_@@_evd_rp_seq } = { 4 }
       {
         \tc_draw_begin:n { -4.4, 4.4, -2.8, 3.0 }

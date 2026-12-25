@@ -1,8 +1,53 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: events-stub
+TEST 1: events-two-basic
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+names=A, B
+regions=4
+region-probs=1/3, 1/3, 1/6, 1/6
+is-independent=true
+is-exclusive=false
+p-union=2/3
+p-neither=1/3
+p-given=
+query-prob=
+query-regions=
+============================================================
+============================================================
+TEST 2: events-two-exclusive-query
+============================================================
+region-probs=7/20, 2/5, 1/4, 0
+is-independent=false
+is-exclusive=true
+p-union=13/20
+p-neither=7/20
+query-prob=13/20
+query-regions=10, 01, 11
+============================================================
+============================================================
+TEST 3: events-two-given-cond
+============================================================
+region-probs=1/10, 2/5, 3/10, 1/5
+p-given=9/10
+query-prob=2/3
+query-regions=10, 11
+============================================================
+============================================================
+TEST 4: events-three-indep
+============================================================
+names=X, Y, Z
+regions=8
+region-probs=1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8, 1/8
+is-independent=true
+is-exclusive=false
+p-union=7/8
+p-neither=1/8
+p-given=1/2
+query-prob=3/4
+query-regions=100, 010, 110
+============================================================
+============================================================
+TEST 5: events-errors
+============================================================
 ============================================================
