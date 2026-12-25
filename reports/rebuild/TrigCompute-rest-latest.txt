@@ -1,5 +1,5 @@
 status: failure
-sha: 80619b747a8c7afe7b34f99b62b677269e8ad96e
+sha: 4b0d9b2742ddb62de2f79bf0a0e0120d399fca3e
 job: TrigCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -12,29 +12,25 @@ tầng nhanh: 0 lỗi, 1 gói
   TrigCompute: oracle triangle --self-test
   TrigCompute: oracle wave --self-test
   TrigCompute: oracle.py
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 894, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in main
-    errors += run_rest_checks(packages)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 820, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 343, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 309, in check_object
-    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
-RuntimeError: TrigCompute/Wave (pdflatex):
-`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-cs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-command.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/TrigCompute/build/unpacked/fasttrig-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/TrigCompute/build/unpacked/fasttrig-angle.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/TrigCompute/build/unpacked/fasttrig-equation.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/TrigCompute/build/unpacked/fasttrig-transform.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/TrigCompute/build/unpacked/fasttrig-wave.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/TrigCompute/build/unpacked/fasttrig-triangle.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/TrigCompute/build/unpacked/fasttrig-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file job.aux.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation abs(())
-l.6 \TrigSolveWave{id = c0, expr = {2*sin(x)}}
-                                              
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
+  TrigCompute: bỏ qua images.py (stub)
+[ctan] TrigCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  angle-01 (1/14)
+Error: failed to find any reference or expectation file for angle-01!
 
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[G1] TrigCompute/Equation (pdflatex) c1.roots: mong đợi '0', nhận '0,-0'
+[G1] TrigCompute/Equation (pdflatex) c1.count: mong đợi '1', nhận '2'
+[G1] TrigCompute/Equation (pdflatex) c50.roots: mong đợi '0', nhận '0,-0'
+[G1] TrigCompute/Equation (pdflatex) c50.count: mong đợi '1', nhận '2'
+[G1] TrigCompute/Equation (pdflatex) c126.roots: mong đợi '0', nhận '0,-0'
+[G1] TrigCompute/Equation (pdflatex) c126.count: mong đợi '1', nhận '2'
+[G1] TrigCompute/Equation (pdflatex) c156.roots: mong đợi '0', nhận '0,-0'
+[G1] TrigCompute/Equation (pdflatex) c156.count: mong đợi '1', nhận '2'
+HỎNG: 9 lỗi
