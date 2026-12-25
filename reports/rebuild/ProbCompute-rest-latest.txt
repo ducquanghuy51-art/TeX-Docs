@@ -1,19 +1,7 @@
 status: cancelled
-sha: 16457614a3160ed5e1e4363612ba3044fe13f225
+sha: 723c0589952bdda4f954486036d86940fbb0b7bc
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: l3build doc
   ProbCompute: l3build ctan
-  ProbCompute: cài sạch
-  ProbCompute: oracle classical --self-test
-  ProbCompute: oracle count --self-test
-  ProbCompute: oracle distribution --self-test
-  ProbCompute: oracle events --self-test
-  ProbCompute: oracle incexc --self-test
-  ProbCompute: oracle newton --self-test
-  ProbCompute: oracle rv --self-test
-  ProbCompute: oracle table --self-test
-  ProbCompute: oracle tree --self-test
-  ProbCompute: oracle urn --self-test
-  ProbCompute: oracle.py
