@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild` (job `GraphCompute-rest-latest`, sha `c39171e`).
+Cập nhật từ nhánh `rebuild` (job `FuncCompute-rest-latest`, sha `c39171e`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -68,6 +68,8 @@ Cập nhật từ nhánh `rebuild` (job `GraphCompute-rest-latest`, sha `c39171e
 - [rebuild-r3-02/SampleCompute/fastsample.pdf](rebuild-r3-02/SampleCompute/fastsample.pdf)
 - [rebuild-r3-02/core/tccore-user.pdf](rebuild-r3-02/core/tccore-user.pdf)
 - [rebuild-r3-02/core/tccore.pdf](rebuild-r3-02/core/tccore.pdf)
+- [rebuild/FuncCompute/fastfunc-user.pdf](rebuild/FuncCompute/fastfunc-user.pdf)
+- [rebuild/FuncCompute/fastfunc.pdf](rebuild/FuncCompute/fastfunc.pdf)
 - [rebuild/GraphCompute/fastgraph-user.pdf](rebuild/GraphCompute/fastgraph-user.pdf)
 - [rebuild/GraphCompute/fastgraph.pdf](rebuild/GraphCompute/fastgraph.pdf)
 - [rebuild/LinAlgCompute/fastlinalg-user.pdf](rebuild/LinAlgCompute/fastlinalg-user.pdf)
