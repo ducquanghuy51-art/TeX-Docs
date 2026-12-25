@@ -1,5 +1,5 @@
 status: failure
-sha: 2308e153a36aa1932f23e12d1e0e79688a2f4cb6
+sha: ca2e0aff822a743416a75aff268b35bc2da5c8d6
 job: GeoCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -15,18 +15,8 @@ tầng nhanh: 0 lỗi, 1 gói
   GeoCompute: oracle transform --self-test
   GeoCompute: oracle triangle --self-test
   GeoCompute: oracle.py
-  GeoCompute: bỏ qua images.py (stub)
-[ctan] GeoCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  circle-01 (1/22)
-  circle-draw-01 (2/22)
-Error: failed to find any reference or expectation file for circle-draw-01!
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 1 lỗi
+  GeoCompute: images.py
+[T7] page-03.png: MD5 b5e9ce80b7cc620cdb19c31411368f15 khác chuẩn ['d9ab5dd4a4407ab21a689d5f2811349c']
+[T7] page-06.png: MD5 9179313fb68a967b024697346ae8d6a5 khác chuẩn ['b9ba1befe1f9db498c0895e088c3b72d']
+[T7] page-08.png: MD5 9e5b87b7d1205b566606328ac06413d2 khác chuẩn ['4d97dfd5bc1f0c48061af6429604087e']
+HỎNG: 3 lỗi
