@@ -1,31 +1,4 @@
-status: failure
-sha: 3b16db65690f99d332c9cbb265c38080a25c9389
+status: cancelled
+sha: 9bb859ab2980358f821b8bd1567d39578271a08c
 job: StatCompute-rest-latest
 
-tầng nhanh: 0 lỗi, 1 gói
-  StatCompute: l3build doc
-  StatCompute: l3build ctan
-  StatCompute: cài sạch
-  StatCompute: bỏ qua stub oracle contingency --self-test
-  StatCompute: bỏ qua stub oracle dataset --self-test
-  StatCompute: bỏ qua stub oracle grouped --self-test
-  StatCompute: bỏ qua stub oracle rv --self-test
-  StatCompute: oracle.py
-  StatCompute: bỏ qua stub oracle contingency
-  StatCompute: bỏ qua stub oracle dataset
-  StatCompute: bỏ qua stub oracle grouped
-  StatCompute: bỏ qua stub oracle rv
-  StatCompute: bỏ qua images.py (stub)
-[ctan] StatCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  contingency-01 (1/14)
-Error: failed to find any reference or expectation file for contingency-01!
-
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 1 lỗi
