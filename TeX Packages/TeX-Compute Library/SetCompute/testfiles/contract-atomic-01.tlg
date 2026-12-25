@@ -1,0 +1,73 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: atomic-finite
+============================================================
+object at
+ type = Finite
+ state = solved
+ sets = @@bad@@
+ elements = 
+ pairs = 
+ power-count = 1
+ size = 0
+ is-empty = true
+ is-subset = true
+============================================================
+============================================================
+TEST 2: atomic-realset
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+object at
+ type = Finite
+ state = solved
+ sets = @@bad@@
+ elements = 
+ pairs = 
+ power-count = 1
+ size = 0
+ is-empty = true
+ is-subset = true
+============================================================
+============================================================
+TEST 3: atomic-venn
+============================================================
+Package tccore Info: Invalid value 'bad-entry'. Expected another value of this key.
+object at
+ type = Finite
+ state = solved
+ sets = @@bad@@
+ elements = 
+ pairs = 
+ power-count = 1
+ size = 0
+ is-empty = true
+ is-subset = true
+============================================================
+============================================================
+TEST 4: atomic-logic
+============================================================
+object at
+ type = Logic
+ state = solved
+ expr = @@bad@@
+ result = contingent
+ is-tautology = false
+ is-contradiction = false
+ is-equiv = false
+ truth-values = false,true
+============================================================
+============================================================
+TEST 5: atomic-karnaugh
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+object at
+ type = Logic
+ state = solved
+ expr = @@bad@@
+ result = contingent
+ is-tautology = false
+ is-contradiction = false
+ is-equiv = false
+ truth-values = false,true
+============================================================

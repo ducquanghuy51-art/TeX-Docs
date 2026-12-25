@@ -1,0 +1,64 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-angle
+============================================================
+object oa
+ type = Angle
+ state = defined
+ angle = pi/3
+ unit = rad
+object ob
+ type = Angle
+ state = defined
+ angle = pi/3
+ unit = rad
+============================================================
+============================================================
+TEST 2: order-equation
+============================================================
+object oa
+ type = Equation
+ state = defined
+ eq = sin(x) = 1/2
+object ob
+ type = Equation
+ state = defined
+ eq = sin(x) = 1/2
+============================================================
+============================================================
+TEST 3: order-transform
+============================================================
+object oa
+ type = Transform
+ state = defined
+ expr = sin(x)^2 + cos(x)^2
+object ob
+ type = Transform
+ state = defined
+ expr = sin(x)^2 + cos(x)^2
+============================================================
+============================================================
+TEST 4: order-wave
+============================================================
+object oa
+ type = Wave
+ state = defined
+ expr = 2*sin(x)
+object ob
+ type = Wave
+ state = defined
+ expr = 2*sin(x)
+============================================================
+============================================================
+TEST 5: order-triangle
+============================================================
+object oa
+ type = Triangle
+ state = defined
+ sides = 3, 4, 5
+object ob
+ type = Triangle
+ state = defined
+ sides = 3, 4, 5
+============================================================

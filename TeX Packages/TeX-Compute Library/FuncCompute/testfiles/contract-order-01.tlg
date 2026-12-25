@@ -1,0 +1,62 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-function
+============================================================
+object oa
+ type = Function
+ state = defined
+ expr = x^2 - 2*x
+object ob
+ type = Function
+ state = defined
+ expr = x^2 - 2*x
+============================================================
+============================================================
+TEST 2: order-calculus
+============================================================
+object oa
+ type = Calculus
+ state = defined
+ func = x^2
+ op = deriv
+ eval-at = 1
+object ob
+ type = Calculus
+ state = defined
+ func = x^2
+ op = deriv
+ eval-at = 1
+============================================================
+============================================================
+TEST 3: order-curve
+============================================================
+object oa
+ type = Curve
+ state = defined
+ eq = x^2 + y^2 = 1
+object ob
+ type = Curve
+ state = defined
+ eq = x^2 + y^2 = 1
+============================================================
+============================================================
+TEST 4: order-ode
+============================================================
+object oa
+ type = ODE
+ state = defined
+ eq = y' = y
+ init-point = (0, 1)
+ lower-bound = 0
+ upper-bound = 1
+ step-size = 0.1
+object ob
+ type = ODE
+ state = defined
+ eq = y' = y
+ init-point = (0, 1)
+ lower-bound = 0
+ upper-bound = 1
+ step-size = 0.1
+============================================================

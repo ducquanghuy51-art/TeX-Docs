@@ -58,8 +58,9 @@
 \cs_new:Npn \@@_ag_rat_fp:nn #1#2 { ( #1 ) / ( #2 ) }
 \cs_new_protected:Npn \@@_ag_parse_pi:
   {
+    \tl_clear:N \l_@@_ag_pm_tl
     \tl_set:Ne \l_@@_ag_ang_tl
-      { \tl_lower_case:n { \l_@@_ag_ang_tl } }
+      { \str_lowercase:V \l_@@_ag_ang_tl }
     \regex_replace_all:nnN { \s+ } { } \l_@@_ag_ang_tl
     \str_case:VnF \l_@@_ag_ang_tl
       {
@@ -187,8 +188,15 @@
         \@@_ag_parse_pi:
         \bool_if:NT \l_@@_ag_ok_bool
           {
-            \tl_set:Ne \l_@@_ag_deg_tl
-              { \tc_rat_mul:VV \l_@@_ag_pm_tl \l_@@_ag_hr_tl }
+            \tl_if_empty:NTF \l_@@_ag_pm_tl
+              {
+                \bool_set_false:N \l_@@_ag_ok_bool
+                \tc_object_fail:nnn { bad-input } { } { angle }
+              }
+              {
+                \tl_set:Ne \l_@@_ag_deg_tl
+                  { \tc_rat_mul:VV \l_@@_ag_pm_tl \l_@@_ag_hr_tl }
+              }
           }
       }
     \bool_if:NT \l_@@_ag_ok_bool { \@@_ag_finish: }
