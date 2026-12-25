@@ -55,13 +55,28 @@ jobs:
       - id: list
         env:
           BEFORE: ${{ github.event.before }}
+          MSG: ${{ github.event.head_commit.message }}
         run: |
           base=""
           if [ "$GITHUB_REF_NAME" != "rebuild" ]; then
             git fetch -q origin rebuild || true
             base=$(git merge-base HEAD origin/rebuild 2>/dev/null || true)
           fi
-          echo "matrix=$(python "$LIBRARY/tools/check.py" matrix --ref "$GITHUB_REF_NAME" ${base:+--base $base})" >> "$GITHUB_OUTPUT"
+          raw=$(python "$LIBRARY/tools/check.py" matrix --ref "$GITHUB_REF_NAME" ${base:+--base $base})
+          filtered=$(RAW="$raw" MSG="$MSG" python -c '
+          import json, os, re
+          data = json.loads(os.environ["RAW"])
+          msg = os.environ.get("MSG", "")
+          inc = data.get("include", [])
+          m = re.search(r"\[only\s+([A-Za-z0-9_,-]+)\]", msg)
+          if m:
+              pkgs = {p.strip() for p in m.group(1).split(",") if p.strip()}
+              inc = [x for x in inc if x.get("package") in pkgs]
+          if "[rest-only]" in msg:
+              inc = [x for x in inc if x.get("part") == "rest" and x.get("texlive") == "latest"]
+          print(json.dumps({"include": inc}))
+          ')
+          echo "matrix=$filtered" >> "$GITHUB_OUTPUT"
 
   full:
     needs: plan

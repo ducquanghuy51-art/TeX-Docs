@@ -110,6 +110,7 @@
   {
     \seq_clear:N \l_@@_lg_vars_seq
     \tl_set:Ne \l_@@_lg_vars_tl { \tc_object_item:n { vars } }
+    \regex_replace_all:nnN { [\{\}\s+] } { } \l_@@_lg_vars_tl
     \tl_if_blank:VTF \l_@@_lg_vars_tl
       {
         \seq_map_inline:Nn \l_@@_lg_toks_seq
