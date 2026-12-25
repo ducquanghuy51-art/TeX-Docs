@@ -1,5 +1,5 @@
 status: failure
-sha: b50caadd437dc5b222ec7c30e1165418a6f646dd
+sha: 09d61936036f54a860ad193b2f3200919818d5b9
 job: ProbCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -20,7 +20,4 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: images.py
 [G6] ProbCompute: fastprob-user.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 23--31
 [G6] ProbCompute: fastprob.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 23--31
-[T7] page-04.png: MD5 a647445e8dc3380b112d510362a9b786 khác chuẩn 6cd400b74aea6552fb91c4fa8eea2927
-[T7] page-05.png: MD5 aaa08512d1c30b2ddd942b0fd6940c41 khác chuẩn 92dafcbc8e6023236616c768e6089835
-[T7] page-06.png: MD5 612bf57dbecfe80841b5b3b158a6c614 khác chuẩn 2a79ffa40b4e098bfb2c109764e7cadf
-HỎNG: 5 lỗi
+HỎNG: 2 lỗi
