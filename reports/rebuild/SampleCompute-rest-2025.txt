@@ -1,5 +1,5 @@
-status: success
-sha: f17acf85a73c05cb14bf499d99fb194f96c2c426
+status: failure
+sha: 9485177f4fbfa7c124c7599a5697047ce2195548
 job: SampleCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -9,4 +9,6 @@ tầng nhanh: 0 lỗi, 1 gói
   SampleCompute: oracle pair --self-test
   SampleCompute: oracle.py
   SampleCompute: images.py
-ĐẠT
+[T7] page-01.png: ảnh trống (197x158, chỉ 0.13% khác nền)
+[T7] page-01.png: MD5 1d0142ab979f5945201ea81210c6e4db khác chuẩn aaf3c39241136ec245e4d3b1ce30869b
+HỎNG: 2 lỗi
