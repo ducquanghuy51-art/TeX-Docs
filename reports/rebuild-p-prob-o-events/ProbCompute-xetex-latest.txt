@@ -1,5 +1,5 @@
 status: failure
-sha: e5db10d7983f6fbe27f5a92a1457618ca4789742
+sha: 5d9a5be4068f17e9d4b5b45aac008d6af53abf70
 job: ProbCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -27,11 +27,7 @@ Running checks on
   distribution-01 (10/24)
   distribution-draw-01 (11/24)
   events-01 (12/24)
-          --> failed
-
   events-draw-01 (13/24)
-          --> failed
-
   incexc-01 (14/24)
   incexc-draw-01 (15/24)
   newton-01 (16/24)
@@ -49,8 +45,6 @@ Running checks on
   - ./build/test/contract-groups-01.xetex.diff
   - ./build/test/contract-keys-01.xetex.diff
   - ./build/test/contract-order-01.xetex.diff
-  - ./build/test/events-01.xetex.diff
-  - ./build/test/events-draw-01.xetex.diff
 
 
 HỎNG: 1 lỗi
