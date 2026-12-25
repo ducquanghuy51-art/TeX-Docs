@@ -3,6 +3,7 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: silent-count
 ============================================================
+Package tccore Info: Invalid value 'add'. Expected another value of this key.
 WD=0.0pt
 ============================================================
 ============================================================
@@ -68,6 +69,7 @@ Package tccore Info: Command 'ProbDrawTree' requires package option [draw].
 ============================================================
 TEST 14: silent-table
 ============================================================
+Package tccore Info: Invalid value '1/4, 1/4; 1/4, 1/4'. Expected another value of this key.
 WD=0.0pt
 ============================================================
 ============================================================

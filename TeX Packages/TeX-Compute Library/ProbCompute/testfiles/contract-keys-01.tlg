@@ -136,6 +136,7 @@ Package tccore Info: The key 'branches' is required.
 ============================================================
 TEST 28: keys-bad-tree
 ============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
 ============================================================
 ============================================================
 TEST 29: keys-unknown-table

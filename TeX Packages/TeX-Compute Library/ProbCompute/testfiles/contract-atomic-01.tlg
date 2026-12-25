@@ -9,7 +9,7 @@ Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 TEST 2: atomic-newton
 ============================================================
-Package tccore Info: Command 'ProbSolveNewton' is not implemented yet.
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
 Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 ============================================================
@@ -28,25 +28,25 @@ Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 TEST 5: atomic-incexc
 ============================================================
-Package tccore Info: Command 'ProbSolveIncExc' is not implemented yet.
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
 Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 ============================================================
 TEST 6: atomic-events
 ============================================================
-Package tccore Info: Command 'ProbSolveEvents' is not implemented yet.
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
 Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 ============================================================
 TEST 7: atomic-tree
 ============================================================
-Package tccore Info: Command 'ProbSolveTree' is not implemented yet.
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
 Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 ============================================================
 TEST 8: atomic-table
 ============================================================
-Package tccore Info: Command 'ProbSolveTable' is not implemented yet.
+Package tccore Info: Invalid value '@@bad@@'. Expected an integer.
 Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 ============================================================
@@ -58,6 +58,6 @@ Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 TEST 10: atomic-rv
 ============================================================
-Package tccore Info: Command 'ProbSolveRV' is not implemented yet.
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
 Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
