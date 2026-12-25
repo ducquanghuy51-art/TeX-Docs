@@ -303,7 +303,8 @@
   { \int_case:nn { \@@_reg_cmp:nn { \l_@@_reg_lo_tl } { \l_@@_reg_hi_tl } }
       { { 1 } { \bool_set_true:N \l_@@_reg_empty_bool }
         { 0 } { \bool_lazy_or:nnT
-                  { \l_@@_reg_lo_open_bool } { \l_@@_reg_hi_open_bool }
+                  { \bool_if_p:N \l_@@_reg_lo_open_bool }
+                  { \bool_if_p:N \l_@@_reg_hi_open_bool }
                   { \bool_set_true:N \l_@@_reg_empty_bool } } } }
 \cs_new_protected:Npn \@@_reg_swap:NN #1#2
   { \seq_clear:N #2

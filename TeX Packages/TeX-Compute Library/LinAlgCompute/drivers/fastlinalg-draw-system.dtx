@@ -148,8 +148,10 @@
     \@@_d_check_window:
     \tc_draw_begin:e
       {
-        \fp_use:N \l_@@_d_xmin_fp , \fp_use:N \l_@@_d_xmax_fp ,
-        \fp_use:N \l_@@_d_ymin_fp , \fp_use:N \l_@@_d_ymax_fp
+        \fp_use:N \l_@@_d_xmin_fp ,
+        \fp_use:N \l_@@_d_xmax_fp ,
+        \fp_use:N \l_@@_d_ymin_fp ,
+        \fp_use:N \l_@@_d_ymax_fp
       }
     \tc_draw_grid:n { 1 }
     \tc_draw_axes:n { xy }
@@ -163,7 +165,8 @@
         \tl_set:Ne \l_@@_d_vals_tl
           { ( \fp_eval:n { round(\l_@@_d_ix_fp, 2) } ,
               \fp_eval:n { round(\l_@@_d_iy_fp, 2) } ) }
-        \tc_draw_point:nVV { point } \l_@@_d_win_tl \l_@@_d_vals_tl
+        \tc_draw_point:nVV { point }
+          \l_@@_d_win_tl \l_@@_d_vals_tl
       }
     \tc_draw_end:
   }
