@@ -50,16 +50,16 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-LinAlg-D | P-LinAlg-C |  | xong | rebuild | 272c7b76 | perf xanh; bench/solve.tex, README.md, CHANGELOG.md, xóa catalog.md (mở khóa 7 gói) |
 | P-Prob-A | R3-02 | M | xong | rebuild-p-prob-a | 4dac83a | 49/49 lệnh cũ, 10 đối tượng (run 51608327152) |
 | P-Prob-B | P-Prob-A |  | xong | rebuild-p-prob-b | e8c0208 | 20/20 job xanh (run 51616908993); thêm 49 khóa fastprob, 24 .tlg |
-| P-Prob-O-count | P-Prob-B |  | đang làm | rebuild-p-prob-o-count | |  |
-| P-Prob-O-newton | P-Prob-B |  | đang làm | rebuild-p-prob-o-newton | |  |
-| P-Prob-O-classical | P-Prob-B |  | đang làm | rebuild-p-prob-o-classical | |  |
-| P-Prob-O-urn | P-Prob-B |  | đang làm | rebuild-p-prob-o-urn | |  |
-| P-Prob-O-incexc | P-Prob-B |  | đang làm | rebuild-p-prob-o-incexc | |  |
-| P-Prob-O-events | P-Prob-B |  | đang làm | rebuild-p-prob-o-events | |  |
-| P-Prob-O-tree | P-Prob-B |  | đang làm | rebuild-p-prob-o-tree | |  |
-| P-Prob-O-table | P-Prob-B |  | đang làm | rebuild-p-prob-o-table | |  |
-| P-Prob-O-distribution | P-Prob-B |  | đang làm | rebuild-p-prob-o-distribution | |  |
-| P-Prob-O-rv | P-Prob-B |  | đang làm | rebuild-p-prob-o-rv | |  |
+| P-Prob-O-count | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-newton | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-classical | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-urn | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-incexc | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-events | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-tree | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-table | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-distribution | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
+| P-Prob-O-rv | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
 | P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | đang làm | rebuild | | `17071844`; `oracle/legacy.py` 800 ca (8/10 đối tượng) |
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
 | P-Set-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 5 đối tượng (Finite, RealSet, Venn, Logic, Karnaugh) |
