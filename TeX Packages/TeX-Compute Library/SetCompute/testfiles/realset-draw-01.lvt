@@ -1,0 +1,26 @@
+% T1: RealSet draw; messages raised here: not-solved
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{fastset}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\SetSetup{ locale = en }
+\begin{document}
+\START
+\TEST{realset-draw-basic}{
+  \par
+  \SetSolveRealSet{ id = p1, a = 3/4, b = -2 }
+  \SetDrawRealSet{ id = p1 }
+  \par
+}
+\TEST{realset-draw-not-solved}{
+  \SetSetup{ on-error = warning }
+  \SetDefineRealSet{ id = p2, a = 1, b = 2 }
+  \SetDrawRealSet{ id = p2 }
+}
+\END

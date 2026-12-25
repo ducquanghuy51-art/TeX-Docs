@@ -1,0 +1,14 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastset}
+\begin{document}
+\START
+\TEST{Logic stub}{
+  \SetSolveLogic{id=l1, expr={p & q}, vars={p, q}}
+  \SetVal{from=l1.result, into=\res}\TYPE{\res}
+  \SetVal{from=l1.is-tautology, into=\res}\TYPE{\res}
+  \SetVal{from=l1.is-contradiction, into=\res}\TYPE{\res}
+  \SetVal{from=l1.is-equiv, into=\res}\TYPE{\res}
+  \SetVal{from=l1.truth-values, into=\res}\TYPE{\res}
+}
+\END

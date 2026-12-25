@@ -131,7 +131,7 @@ example = "{1, 2; 3, 4}"
 type    = "choice"
 meaning = "Phép toán cần thực hiện"
 owner   = "tccore"
-choices = ["add", "sub", "mul", "smul", "power", "transpose", "inv", "fact", "perm", "comb", "comb-rep", "multinomial", "derangement", "stirling2", "catalan"]
+choices = ["add", "sub", "mul", "smul", "power", "transpose", "inv", "fact", "perm", "comb", "comb-rep", "multinomial", "derangement", "stirling2", "catalan", "union", "inter", "diff", "comp", "symdiff", "cartesian", "powerset", "between", "eval", "relation", "simplify", "negate", "cnf", "dnf", "equiv", "tautology"]
 example = "add"
 
 [keys.left]
@@ -524,3 +524,15 @@ type    = "rat"
 meaning = "Hệ số k trong bất đẳng thức Chebyshev"
 owner   = "fastprob"
 example = "2"
+
+[keys.universe-set]
+type    = "text"
+meaning = "Tập vũ trụ dạng liệt kê phần tử"
+owner   = "fastset"
+example = "{1,2,3,4,5}"
+
+[keys.minterms]
+type    = "list<int>"
+meaning = "Danh sách minterm cho bìa Karnaugh"
+owner   = "fastset"
+example = "{0, 1, 2}"

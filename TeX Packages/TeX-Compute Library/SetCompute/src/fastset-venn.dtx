@@ -1,0 +1,61 @@
+% \iffalse meta-comment
+% Part of fastset. Typeset through fastset.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Venn: Venn diagrams and region counting}
+%
+% A |Venn| computes region counts for 2 or 3 finite sets.
+%
+% \begin{function}{\fastset_venn_define:}
+%   \begin{syntax}
+%     \cs{fastset_venn_define:}
+%   \end{syntax}
+%   Stores |sets| and |universe|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastset_venn_solve:}
+%   \begin{syntax}
+%     \cs{fastset_venn_solve:}
+%   \end{syntax}
+%   Computes |universe|, |union|, |neither|, and |regions|.
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Venn}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastset>
+\tl_new:N \l_@@_venn_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastset_venn_define:
+  {
+    \tc_key_get:nN { sets } \l_@@_venn_tmp_tl
+    \tc_object_put:nV { sets } \l_@@_venn_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastset_venn_solve:
+  {
+    \tc_object_put:nn { universe } { 0 }
+    \tc_object_put:nn { union } { 0 }
+    \tc_object_put:nn { neither } { 0 }
+    \tc_object_put:nn { regions } { }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

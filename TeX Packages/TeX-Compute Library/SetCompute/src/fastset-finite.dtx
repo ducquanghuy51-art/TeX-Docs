@@ -1,0 +1,64 @@
+% \iffalse meta-comment
+% Part of fastset. Typeset through fastset.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Finite: finite sets and set operations}
+%
+% A |Finite| stores finite sets and evaluates set operations (union,
+% intersection, difference, complement, Cartesian product, power set).
+%
+% \begin{function}{\fastset_finite_define:}
+%   \begin{syntax}
+%     \cs{fastset_finite_define:}
+%   \end{syntax}
+%   Stores |sets|, |universe-set|, and |op|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastset_finite_solve:}
+%   \begin{syntax}
+%     \cs{fastset_finite_solve:}
+%   \end{syntax}
+%   Computes |elements|, |size|, |is-empty|, |is-subset|, |pairs|,
+%   and |power-count|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Finite}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastset>
+\tl_new:N \l_@@_finite_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastset_finite_define:
+  {
+    \tc_key_get:nN { sets } \l_@@_finite_tmp_tl
+    \tc_object_put:nV { sets } \l_@@_finite_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastset_finite_solve:
+  {
+    \tc_object_put:nn { elements } { }
+    \tc_object_put:nn { size } { 0 }
+    \tc_object_put:nn { is-empty } { true }
+    \tc_object_put:nn { is-subset } { false }
+    \tc_object_put:nn { pairs } { }
+    \tc_object_put:nn { power-count } { 1 }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

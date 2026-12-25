@@ -1,0 +1,16 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastset}
+\begin{document}
+\START
+\TEST{RealSet stub}{
+  \SetSolveRealSet{id=r1, expr={[0, 2]}}
+  \SetVal{from=r1.normalized, into=\res}\TYPE{\res}
+  \SetVal{from=r1.kind, into=\res}\TYPE{\res}
+  \SetVal{from=r1.lower, into=\res}\TYPE{\res}
+  \SetVal{from=r1.upper, into=\res}\TYPE{\res}
+  \SetVal{from=r1.is-empty, into=\res}\TYPE{\res}
+  \SetVal{from=r1.is-bounded, into=\res}\TYPE{\res}
+  \SetVal{from=r1.contains, into=\res}\TYPE{\res}
+}
+\END

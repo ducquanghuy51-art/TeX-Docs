@@ -1,0 +1,12 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastset}
+\begin{document}
+\START
+\TEST{Karnaugh stub}{
+  \SetSolveKarnaugh{id=k1, minterms={0, 1, 2}, vars={a, b}}
+  \SetVal{from=k1.simplified, into=\res}\TYPE{\res}
+  \SetVal{from=k1.implicants, into=\res}\TYPE{\res}
+  \SetVal{from=k1.literal-count, into=\res}\TYPE{\res}
+}
+\END

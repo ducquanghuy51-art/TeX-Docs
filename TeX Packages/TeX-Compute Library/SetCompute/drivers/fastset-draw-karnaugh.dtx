@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastset. Typeset through fastset.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Karnaugh}
+%
+% \cs{SetDrawKarnaugh} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastset_karnaugh_draw:}
+%   \begin{syntax}
+%     \cs{fastset_karnaugh_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Karnaugh}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastset>
+\fp_new:N \l_@@_karnaugh_xa_fp
+\fp_new:N \l_@@_karnaugh_xb_fp
+\cs_new_protected:Npn \fastset_karnaugh_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { SetDrawKarnaugh }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

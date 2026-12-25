@@ -1,0 +1,62 @@
+% \iffalse meta-comment
+% Part of fastset. Typeset through fastset.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Logic: propositional logic}
+%
+% A |Logic| evaluates and transforms propositional formulas.
+%
+% \begin{function}{\fastset_logic_define:}
+%   \begin{syntax}
+%     \cs{fastset_logic_define:}
+%   \end{syntax}
+%   Stores |expr|, |vars|, and |op|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastset_logic_solve:}
+%   \begin{syntax}
+%     \cs{fastset_logic_solve:}
+%   \end{syntax}
+%   Computes |result|, |is-tautology|, |is-contradiction|,
+%   |is-equiv|, and |truth-values|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Logic}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastset>
+\tl_new:N \l_@@_logic_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastset_logic_define:
+  {
+    \tc_key_get:nN { expr } \l_@@_logic_tmp_tl
+    \tc_object_put:nV { expr } \l_@@_logic_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastset_logic_solve:
+  {
+    \tc_object_put:nn { result } { }
+    \tc_object_put:nn { is-tautology } { false }
+    \tc_object_put:nn { is-contradiction } { false }
+    \tc_object_put:nn { is-equiv } { false }
+    \tc_object_put:nn { truth-values } { }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

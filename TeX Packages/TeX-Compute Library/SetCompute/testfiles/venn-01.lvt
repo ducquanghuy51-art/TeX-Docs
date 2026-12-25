@@ -1,0 +1,13 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastset}
+\begin{document}
+\START
+\TEST{Venn stub}{
+  \SetSolveVenn{id=v1, sets={A:10, B:8, A&B:3}, universe=20}
+  \SetVal{from=v1.universe, into=\res}\TYPE{\res}
+  \SetVal{from=v1.union, into=\res}\TYPE{\res}
+  \SetVal{from=v1.neither, into=\res}\TYPE{\res}
+  \SetVal{from=v1.regions, into=\res}\TYPE{\res}
+}
+\END

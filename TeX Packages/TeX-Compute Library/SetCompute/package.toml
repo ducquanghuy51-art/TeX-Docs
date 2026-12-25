@@ -1,0 +1,54 @@
+name      = "fastset"
+prefix    = "Set"
+meaning   = "Tập hợp hữu hạn, tập con của R, biểu đồ Venn, logic mệnh đề và bìa Karnaugh"
+draw      = true
+tolerance = 1e-9
+
+[objects.Finite]
+module  = "finite"
+meaning = "Tập hữu hạn và các phép toán tập hợp"
+input   = ["sets!", "universe-set", "op"]
+solve   = { keys = [], fields = { elements = "list<text>", size = "int", is-empty = "bool", is-subset = "bool", pairs = "list<text>", power-count = "int" } }
+draw    = { keys = [], reads = ["elements", "pairs"] }
+limits  = {}
+uses    = []
+order_example = { sets = "{A={1,2}, B={2,3}}", op = "union" }
+
+[objects.RealSet]
+module  = "realset"
+meaning = "Tập con của R (khoảng, đoạn, nửa khoảng, bất phương trình)"
+input   = ["expr!", "param", "op"]
+solve   = { keys = [], fields = { normalized = "text", kind = "text", lower = "rat", upper = "rat", is-empty = "bool", is-bounded = "bool", contains = "bool" } }
+draw    = { keys = [], reads = ["lower", "upper", "kind"] }
+limits  = {}
+uses    = []
+order_example = { expr = "[0, 2]" }
+
+[objects.Venn]
+module  = "venn"
+meaning = "Biểu đồ Venn và đếm phần tử 2-3 tập hợp"
+input   = ["sets!", "universe"]
+solve   = { keys = [], fields = { universe = "int", union = "int", neither = "int", regions = "list<int>" } }
+draw    = { keys = [], reads = ["universe", "regions"] }
+limits  = {}
+uses    = []
+order_example = { sets = "{A:10, B:8, A&B:3}", universe = "20" }
+
+[objects.Logic]
+module  = "logic"
+meaning = "Mệnh đề logic, biến đổi tương đương, lượng từ và điều kiện"
+input   = ["expr!", "vars", "op"]
+solve   = { keys = [], fields = { result = "text", is-tautology = "bool", is-contradiction = "bool", is-equiv = "bool", truth-values = "list<bool>" } }
+limits  = {}
+uses    = []
+order_example = { expr = "p & q", vars = "{p, q}" }
+
+[objects.Karnaugh]
+module  = "karnaugh"
+meaning = "Rút gọn hàm Boole bằng bìa Karnaugh (2-4 biến)"
+input   = ["minterms!", "vars"]
+solve   = { keys = [], fields = { simplified = "text", implicants = "list<text>", literal-count = "int" } }
+draw    = { keys = [], reads = ["minterms", "simplified"] }
+limits  = {}
+uses    = []
+order_example = { minterms = "{0, 1, 2}", vars = "{a, b}" }

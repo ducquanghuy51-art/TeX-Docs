@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastset. Typeset through fastset.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Finite}
+%
+% \cs{SetDrawFinite} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastset_finite_draw:}
+%   \begin{syntax}
+%     \cs{fastset_finite_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Finite}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastset>
+\fp_new:N \l_@@_finite_xa_fp
+\fp_new:N \l_@@_finite_xb_fp
+\cs_new_protected:Npn \fastset_finite_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { SetDrawFinite }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

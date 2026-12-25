@@ -1,0 +1,15 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastset}
+\begin{document}
+\START
+\TEST{Finite stub}{
+  \SetSolveFinite{id=f1, sets={A={1,2}, B={2,3}}, op=union}
+  \SetVal{from=f1.elements, into=\res}\TYPE{\res}
+  \SetVal{from=f1.size, into=\res}\TYPE{\res}
+  \SetVal{from=f1.is-empty, into=\res}\TYPE{\res}
+  \SetVal{from=f1.is-subset, into=\res}\TYPE{\res}
+  \SetVal{from=f1.pairs, into=\res}\TYPE{\res}
+  \SetVal{from=f1.power-count, into=\res}\TYPE{\res}
+}
+\END
