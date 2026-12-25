@@ -1,0 +1,15 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: finite-draw-basic
+============================================================
+draw begin window 0,6,0,2
+draw polygon region (0.2,0.2);(5.8,0.2);(5.8,1.8);(0.2,1.8);
+draw label label (3,1)  Finite Set
+draw end window 
+============================================================
+============================================================
+TEST 2: finite-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================

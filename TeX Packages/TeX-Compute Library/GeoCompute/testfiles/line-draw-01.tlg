@@ -1,0 +1,21 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: line-draw-basic
+============================================================
+draw begin window -1,5,-1,5
+draw axes axis xy
+draw segment line (0,0)--(3,4)
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (0,0) $A$
+draw point point (3,4) $B$
+draw end window 
+============================================================
+============================================================
+TEST 2: line-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================

@@ -1,0 +1,17 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: contingency-draw-basic
+============================================================
+draw begin window 0,5,0,6
+draw axes axis xy
+draw point point (1,2) 
+draw point point (2,4) 
+draw point point (3,5) 
+draw end window 
+============================================================
+============================================================
+TEST 2: contingency-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================

@@ -1,0 +1,18 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: finance-draw-basic
+============================================================
+draw begin window 0,5,0,5
+draw axes axis xy
+draw bar bar x=0.7 w=0.5 h=2
+draw bar bar x=1.7 w=0.5 h=2.5
+draw bar bar x=2.7 w=0.5 h=3.1
+draw bar bar x=3.7 w=0.5 h=3.8
+draw end window 
+============================================================
+============================================================
+TEST 2: finance-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================

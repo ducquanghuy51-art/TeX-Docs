@@ -1,0 +1,22 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: path-draw-basic
+============================================================
+draw begin window -1,5,-1,1
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw node point p1 (0,0) $A$
+draw node point p2 (2,0) $B$
+draw node point p3 (4,0) $C$
+draw edge curve p1--p2 
+draw edge curve p2--p3 
+draw end window 
+============================================================
+============================================================
+TEST 2: path-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================

@@ -1,0 +1,25 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: venn-draw-basic
+============================================================
+draw begin window -2.5,2.5,-1.8,1.8
+draw polygon line ...(-2.2,-1.5);(2.2,-1.5);(2.2,1.5);(-2.2,1.5);
+draw circle region (-0.6,0) r=1.1
+draw circle region (0.6,0) r=1.1
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw label label (-1,0)  $A$
+draw label label (1,0)  $B$
+draw label label (2.1,1.4) below left $U$
+draw end window 
+============================================================
+============================================================
+TEST 2: venn-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================

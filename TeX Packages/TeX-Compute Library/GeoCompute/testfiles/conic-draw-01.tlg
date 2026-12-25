@@ -1,0 +1,20 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: conic-draw-basic
+============================================================
+draw begin window -6,6,-4,4
+draw axes axis xy
+draw circle curve (0,0) r=3
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (0,0) $O$
+draw end window 
+============================================================
+============================================================
+TEST 2: conic-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================

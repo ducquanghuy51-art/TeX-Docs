@@ -1,0 +1,21 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: transform-draw-basic
+============================================================
+draw begin window -1,5,-1,6
+draw axes axis xy
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (1,2) $P$
+draw point point (3,5) $P'$
+draw segment line (1,2)--(3,5)
+draw end window 
+============================================================
+============================================================
+TEST 2: transform-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================
