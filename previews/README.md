@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild` (job `FuncCompute-rest-latest`, sha `41c89e3`).
+Cập nhật từ nhánh `rebuild` (job `StatCompute-rest-latest`, sha `41c89e3`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
