@@ -1,7 +1,4 @@
-status: success
-sha: 40cd6775bf034cbc9232c9dbf4fae2345a21b1be
+status: cancelled
+sha: 222f53730f94a374c4e92cda5df01a7286d64b36
 job: ProbCompute-luatex-latest
 
-tầng nhanh: 0 lỗi, 1 gói
-  ProbCompute: l3build check
-ĐẠT
