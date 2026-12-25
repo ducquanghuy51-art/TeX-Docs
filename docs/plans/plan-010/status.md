@@ -81,11 +81,11 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Seq-D | P-Seq-C |  | chưa làm | | |  |
 | P-Trig-A | P-LinAlg-D | M | xong | rebuild | local | 53/53 lệnh cũ, 5 đối tượng (Angle, Equation, Transform, Wave, Triangle) |
 | P-Trig-B | P-Trig-A |  | đang làm | rebuild | | `0f53240a`; bộ khung 5 đối tượng fasttrig (`check.py fast` đạt) |
-| P-Trig-O-angle | P-Trig-B |  | chưa làm | | |  |
-| P-Trig-O-equation | P-Trig-B |  | chưa làm | | |  |
-| P-Trig-O-transform | P-Trig-B |  | chưa làm | | |  |
-| P-Trig-O-wave | P-Trig-B |  | chưa làm | | |  |
-| P-Trig-O-triangle | P-Trig-B |  | chưa làm | | |  |
+| P-Trig-O-angle | P-Trig-B |  | đang làm | rebuild | | `96e36717`; góc đặc biệt surd + oracle |
+| P-Trig-O-equation | P-Trig-B |  | đang làm | rebuild | | `f3ba6689`; `sin`/`cos`/`tan` cơ bản + oracle |
+| P-Trig-O-transform | P-Trig-B |  | đang làm | rebuild | | `f3ba6689`; đồng nhất thức chuẩn + oracle |
+| P-Trig-O-wave | P-Trig-B |  | đang làm | rebuild | | `f3ba6689`; biên độ/chu kỳ/pha/cực trị + oracle |
+| P-Trig-O-triangle | P-Trig-B |  | đang làm | rebuild | | `96e36717`; SSS Heron/$R$/$r$ + oracle |
 | P-Trig-C | P-Trig-O-angle, P-Trig-O-equation, P-Trig-O-transform, P-Trig-O-wave, P-Trig-O-triangle |  | chưa làm | | |  |
 | P-Trig-D | P-Trig-C |  | chưa làm | | |  |
 | P-Stat-A | P-LinAlg-D | M | xong | rebuild | local | 195/195 lệnh cũ, 4 đối tượng (Dataset, Grouped, Contingency, RV) |
