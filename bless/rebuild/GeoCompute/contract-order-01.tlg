@@ -3,84 +3,40 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: order-point
 ============================================================
-! Package tccore Error: Unknown key '2)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Unknown key '2)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'oa'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'ob'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+object oa
+ type = Point
+ state = defined
+ coords = (1, 2)
+object ob
+ type = Point
+ state = defined
+ coords = (1, 2)
 ============================================================
 ============================================================
 TEST 2: order-line
 ============================================================
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line ...
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
 object oa
  type = Line
  state = defined
+ points = (0,0), (3,4)
 object ob
  type = Line
  state = defined
+ points = (0,0), (3,4)
 ============================================================
 ============================================================
 TEST 3: order-circle
 ============================================================
-! Package tccore Error: Unknown key '0)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Unknown key '0)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
 object oa
- type = Line
+ type = Circle
  state = defined
+ center = (0, 0)
+ radius = 5
 object ob
- type = Line
+ type = Circle
  state = defined
+ center = (0, 0)
+ radius = 5
 ============================================================
 ============================================================
 TEST 4: order-triangle
@@ -109,54 +65,30 @@ object ob
 ============================================================
 TEST 6: order-conic
 ============================================================
-! Package tccore Error: Unknown key '0)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Unknown key '0)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
 object oa
- type = Polygon
+ type = Conic
  state = defined
- points = (0,0), (2,0), (2,2), (0,2)
+ center = (0, 0)
+ geo-params = 3, 2
 object ob
- type = Polygon
+ type = Conic
  state = defined
- points = (0,0), (2,0), (2,2), (0,2)
+ center = (0, 0)
+ geo-params = 3, 2
 ============================================================
 ============================================================
 TEST 7: order-transform
 ============================================================
-! Package tccore Error: Unknown key '2)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: Unknown key '2)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
 object oa
- type = Polygon
+ type = Transform
  state = defined
- points = (0,0), (2,0), (2,2), (0,2)
+ target-obj = (1, 2)
+ geo-params = 2, 3
 object ob
- type = Polygon
+ type = Transform
  state = defined
- points = (0,0), (2,0), (2,2), (0,2)
+ target-obj = (1, 2)
+ geo-params = 2, 3
 ============================================================
 ============================================================
 TEST 8: order-solid

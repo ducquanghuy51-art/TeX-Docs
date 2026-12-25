@@ -85,13 +85,6 @@ If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are
 made up of letters only. The macro here has not been
 followed by the required stuff, so I'm ignoring it.
-! Package tccore Error: Unknown key '1)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
 ! Package tccore Error: The key 'eq' is required.
 Type <return> to continue.
  ...                                              
@@ -107,13 +100,6 @@ If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are
 made up of letters only. The macro here has not been
 followed by the required stuff, so I'm ignoring it.
-! Package tccore Error: Unknown key '1)'.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
 ! Package tccore Error: The key 'eq' is required.
 Type <return> to continue.
  ...                                              
