@@ -21,34 +21,16 @@ l. ...}
 I suspect you've forgotten a `}', causing me to apply this
 control sequence to too much text. How can we recover?
 My plan is to forget the whole thing and hope for the best.
-! Argument of \__tc_rat_add:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_add:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
 ! Missing number, treated as zero.
 <to be read again> 
-                   \scan_stop: 
+                   <
 l. ...}
 A number should have been here; I inserted `0'.
 (If you can't figure out why I needed to see a number,
 look up `weird error' in the index to The TeXbook.)
 ! Missing ) inserted for expression.
 <to be read again> 
-                   \scan_stop: 
+                   <
 l. ...}
 I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
 ! Missing = inserted for \ifnum.
@@ -63,36 +45,42 @@ l. ...}
 A number should have been here; I inserted `0'.
 (If you can't figure out why I needed to see a number,
 look up `weird error' in the index to The TeXbook.)
-! Argument of \__tc_rat_add:nnnn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_add:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
 ! Missing number, treated as zero.
 <to be read again> 
-                   \scan_stop: 
+                   =
 l. ...}
 A number should have been here; I inserted `0'.
 (If you can't figure out why I needed to see a number,
 look up `weird error' in the index to The TeXbook.)
 ! Missing ) inserted for expression.
 <to be read again> 
-                   \scan_stop: 
+                   =
 l. ...}
 I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   >
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   >
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \c_zero_int 
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
 ! Argument of \__fasttrig_ag_rat_key:nn has an extra }.
 <inserted text> 
                 \par 
@@ -113,19 +101,31 @@ control sequence to too much text. How can we recover?
 My plan is to forget the whole thing and hope for the best.
 ! Use of \??? doesn't match its definition.
 <argument> \???  
-                 ! LaTeX Error: Erroneous variable \scan_stop: used!
+                 ! LaTeX Error: Missing number before '*'.
 l. ...}
 If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are
 made up of letters only. The macro here has not been
 followed by the required stuff, so I'm ignoring it.
-! You can't use `\par' after \the.
-<argument> \tex_par:D 
-l. ...}
-I'm forgetting what you said and using zero instead.
 ! Use of \??? doesn't match its definition.
 <argument> \???  
-                 ! LaTeX Error: Invalid operation (nan)/(())
+                 ! LaTeX Error: Missing number before ')'.
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing * inserted.
+l. ...}
+If you say, e.g., `\def\a1{...}', then you must always
+put `1' after `\a', since control sequence names are
+made up of letters only. The macro here has not been
+followed by the required stuff, so I'm ignoring it.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Arguments in floor((),) are invalid.
 l. ...}
 If you say, e.g., `\def\a1{...}', then you must always
 put `1' after `\a', since control sequence names are
@@ -388,7 +388,7 @@ object at
  type = Angle
  state = solved
  angle = @@bad@@
- rad = \par 
+ rad = 
  deg = \par 
  sin = 0
  cos = 0
@@ -404,7 +404,7 @@ object at
  type = Angle
  state = solved
  angle = @@bad@@
- rad = \par 
+ rad = 
  deg = \par 
  sin = 0
  cos = 0

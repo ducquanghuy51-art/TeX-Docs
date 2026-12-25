@@ -1,74 +1,27 @@
 status: success
-sha: 38102f930827a984b26858c41e90b76d2b85a8c8
+sha: 7ab0f9357ee360163fa3671a5baed5927016a405
 job: bless
 
-                }
-l.34     \tl_set:Ne #3 { \tl_lower_case:n
-                                          { \tl_trim_spaces:n {#1} } }
-Runaway definition?
-#1#2#3->\tl_set:Ne #3{ }
-! Forbidden control sequence found while scanning definition of \__fastset_rs_parse_bnd:nNN.
-<inserted text> 
-                }
-l.34     \tl_set:Ne #3 { \tl_lower_case:n
-                                          { \tl_trim_spaces:n {#1} } }
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Use \text_lowercase:n not \tl_lower_case:n d...
-l.34     \tl_set:Ne #3 { \tl_lower_case:n
-                                          { \tl_trim_spaces:n {#1} } }
 
-! LaTeX Error: Use \text_lowercase:n not \tl_lower_case:n deprecated on 2020-01-03.
+! Package tccore Error: Object transaction operation called with no open transaction.
 
 Type <return> to continue.
  ...                                              
                                                   
-l.34     \tl_set:Ne #3 { \tl_lower_case:n
-                                          { \tl_trim_spaces:n {#1} } }
-! You can't use `macro parameter character #' in vertical mode.
-<inserted text> ##
-                  1
-l.34 ... \tl_lower_case:n { \tl_trim_spaces:n {#1}
-                                                   } }
+l.59       }
+            
 
-! LaTeX Error: Missing \begin{document}.
+! Package tccore Error: Object transaction operation called with no open transaction.
 
-See the LaTeX manual or LaTeX Companion for explanation.
-Type  H <return>  for immediate help.
+Type <return> to continue.
  ...                                              
                                                   
-l.34 ... \tl_lower_case:n { \tl_trim_spaces:n {#1}
-                                                   } }
+l.59       }
+            
 ! Too many }'s.
-l.34 ..._lower_case:n { \tl_trim_spaces:n {#1} } }
-                                                  
-! You can't use `macro parameter character #' after \the.
-<argument> ##
-             
-l.35     \str_case:VnF #
-                        3
-! Argument of \__str_case:nw has an extra }.
-<inserted text> 
-                \par 
-l.53   }
+l.60   }
         
-Runaway argument?
-! Paragraph ended before \__str_case:nw was complete.
-<to be read again> 
-                   \par 
-l.53   }
-        
-! Missing number, treated as zero.
-<to be read again> 
-                   \scan_stop: 
-l.53   }
-        
-! Too many }'s.
-<recently read> }
-                 
-l.53   }
-        
-) (./fastset-venn.code.tex) (./fastset-logic.code.tex) (./fastset-karnaugh.code.tex) (./fastset-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+) (./fasttrig-wave.code.tex) (./fasttrig-triangle.code.tex) (./fasttrig-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
 No file contract-order-01.aux.
 
 START-TEST-LOG
@@ -80,27 +33,27 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: order-finite
+TEST 1: order-angle
 ============================================================
 ============================================================
 
 ============================================================
-TEST 2: order-realset
+TEST 2: order-equation
 ============================================================
 ============================================================
 
 ============================================================
-TEST 3: order-venn
+TEST 3: order-transform
 ============================================================
 ============================================================
 
 ============================================================
-TEST 4: order-logic
+TEST 4: order-wave
 ============================================================
 ============================================================
 
 ============================================================
-TEST 5: order-karnaugh
+TEST 5: order-triangle
 ============================================================
 ============================================================
 
@@ -111,8 +64,54 @@ END-TEST-LOG
 (see the transcript file for additional information)
 No pages of output.
 Transcript written on contract-order-01.log.
-=== Blessing GraphCompute (pdftex): contract-order-01 ===
+=== Blessing StatCompute (pdftex): contract-atomic-01 contract-order-01 ===
 Installing dependency: ../core
+Creating and copying contract-atomic-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./contract-atomic-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./faststat.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./faststat-msg.code.tex) (./faststat-dataset.code.tex) (./faststat-grouped.code.tex) (./faststat-contingency.code.tex) (./faststat-rv.code.tex) (./faststat-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file contract-atomic-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: atomic-dataset
+============================================================
+============================================================
+
+============================================================
+TEST 2: atomic-grouped
+============================================================
+============================================================
+
+============================================================
+TEST 3: atomic-contingency
+============================================================
+============================================================
+
+============================================================
+TEST 4: atomic-rv
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
+Transcript written on contract-atomic-01.log.
 Creating and copying contract-order-01.tlg
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
  restricted \write18 enabled.
@@ -122,7 +121,7 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
 (./contract-order-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastgraph.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastgraph-msg.code.tex) (./fastgraph-graph.code.tex) (./fastgraph-path.code.tex) (./fastgraph-tree.code.tex) (./fastgraph-lattice.code.tex) (./fastgraph-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./faststat.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./faststat-msg.code.tex) (./faststat-dataset.code.tex) (./faststat-grouped.code.tex) (./faststat-contingency.code.tex) (./faststat-rv.code.tex) (./faststat-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
 No file contract-order-01.aux.
 
 START-TEST-LOG
@@ -134,22 +133,22 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: order-graph
+TEST 1: order-dataset
 ============================================================
 ============================================================
 
 ============================================================
-TEST 2: order-path
+TEST 2: order-grouped
 ============================================================
 ============================================================
 
 ============================================================
-TEST 3: order-tree
+TEST 3: order-contingency
 ============================================================
 ============================================================
 
 ============================================================
-TEST 4: order-lattice
+TEST 4: order-rv
 ============================================================
 ============================================================
 
@@ -159,19 +158,93 @@ END-TEST-LOG
  )
 No pages of output.
 Transcript written on contract-order-01.log.
-=== Blessing GeoCompute (pdftex): contract-order-01 ===
+=== Blessing FuncCompute (pdftex): contract-atomic-01 contract-order-01 ===
 Installing dependency: ../core
-Creating and copying contract-order-01.tlg
+Creating and copying contract-atomic-01.tlg
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
  restricted \write18 enabled.
  (./ascii.tcx)
 entering extended mode
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./contract-order-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+(./contract-atomic-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file contract-order-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastfunc.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastfunc-msg.code.tex) (./fastfunc-function.code.tex) (./fastfunc-calculus.code.tex) (./fastfunc-curve.code.tex
+Runaway definition?
+->\tl_set:Ne \l__fastfunc_cv_eq_tl {\tc_object_item:n {eq}}\tl_set:Ne \ETC.
+! Forbidden control sequence found while scanning definition of \fastfunc_curve_solve:.
+<inserted text> 
+                }
+l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
+                                                   { \l__fastfunc_cv_eq_tl } }
+Runaway definition?
+->\tl_set:Ne \l__fastfunc_cv_eq_tl {\tc_object_item:n {eq}}\tl_set:Ne \ETC.
+! Forbidden control sequence found while scanning definition of \fastfunc_curve_solve:.
+<inserted text> 
+                }
+l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
+                                                   { \l__fastfunc_cv_eq_tl } }
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Use \text_lowercase:n not \tl_lower_case:n d...
+l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
+                                                   { \l__fastfunc_cv_eq_tl } }
+
+! LaTeX Error: Use \text_lowercase:n not \tl_lower_case:n deprecated on 2020-01-03.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
+                                                   { \l__fastfunc_cv_eq_tl } }
+! Too many }'s.
+l.23 ...l_lower_case:n { \l__fastfunc_cv_eq_tl } }
+                                                  
+
+! Package tccore Error: Object transaction operation called with no open transaction.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.42     \tc_object_put:nn { path } { }
+                                       
+
+! Package tccore Error: Object transaction operation called with no open transaction.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.43 ...ut:nV { conic-type } \l__fastfunc_cv_tp_tl
+                                                  
+
+! Package tccore Error: Object transaction operation called with no open transaction.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.44     \tc_object_put:nn { intersections } { }
+                                                
+
+! Package tccore Error: Object transaction operation called with no open transaction.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.45 ...c_object_put:nn { line-relation } { none }
+                                                  
+
+! Package tccore Error: Object transaction operation called with no open transaction.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.46     \tc_object_put:nn { analysis } { ok }
+                                              
+! Too many }'s.
+l.47   }
+        
+) (./fastfunc-ode.code.tex) (./fastfunc-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file contract-atomic-01.aux.
 
 START-TEST-LOG
 
@@ -182,42 +255,22 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: order-point
+TEST 1: atomic-function
 ============================================================
 ============================================================
 
 ============================================================
-TEST 2: order-line
+TEST 2: atomic-calculus
 ============================================================
 ============================================================
 
 ============================================================
-TEST 3: order-circle
+TEST 3: atomic-curve
 ============================================================
 ============================================================
 
 ============================================================
-TEST 4: order-triangle
-============================================================
-============================================================
-
-============================================================
-TEST 5: order-polygon
-============================================================
-============================================================
-
-============================================================
-TEST 6: order-conic
-============================================================
-============================================================
-
-============================================================
-TEST 7: order-transform
-============================================================
-============================================================
-
-============================================================
-TEST 8: order-solid
+TEST 4: atomic-ode
 ============================================================
 ============================================================
 
@@ -225,10 +278,9 @@ TEST 8: order-solid
 END-TEST-LOG
 
  )
+(see the transcript file for additional information)
 No pages of output.
-Transcript written on contract-order-01.log.
-=== Blessing FuncCompute (pdftex): contract-order-01 ===
-Installing dependency: ../core
+Transcript written on contract-atomic-01.log.
 Creating and copying contract-order-01.tlg
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
  restricted \write18 enabled.
@@ -336,63 +388,11 @@ TEST 2: order-calculus
 ============================================================
 TEST 3: order-curve
 ============================================================
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line 30
-l.30 }
-      
-
-! Package tccore Error: The key 'eq' is required.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.30 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line 30
-l.30 }
-      
-
-! Package tccore Error: The key 'eq' is required.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.30 }
-      
 ============================================================
 
 ============================================================
 TEST 4: order-ode
 ============================================================
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line 36
-l.36 }
-      
-
-! Package tccore Error: The key 'eq' is required.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.36 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Misplaced '=' in key-value input on line 36
-l.36 }
-      
-
-! Package tccore Error: The key 'eq' is required.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.36 }
-      
 ============================================================
 
 
