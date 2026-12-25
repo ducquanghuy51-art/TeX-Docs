@@ -9,12 +9,12 @@
 \begin{document}
 \paperwidth=10cm\paperheight=8cm
 \ifdefined\pdfpagewidth\pdfpagewidth=10cm\pdfpageheight=8cm\fi
-\TrigSolveAngle{id = f1, a = 3/4, b = -2}
+\TrigSolveAngle{id = f1, angle = {pi/3}, unit = rad}
 \TrigDrawAngle{id = f1}
 \newpage
 \TrigSolveWave{id = f2, a = 3/4, b = -2}
 \TrigDrawWave{id = f2}
 \newpage
-\TrigSolveTriangle{id = f3, a = 3/4, b = -2}
+\TrigSolveTriangle{id = f3, sides = {3, 4, 5}}
 \TrigDrawTriangle{id = f3}
 \end{document}

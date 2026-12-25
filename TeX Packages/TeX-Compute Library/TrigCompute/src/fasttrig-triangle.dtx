@@ -6,13 +6,14 @@
 %
 % \section{Triangle: solving triangles}
 %
-% A |Triangle| solves sides, angles, area, and circum/inradius.
+% A |Triangle| solves SSS triangles using the law of cosines and
+% Heron's formula, computing angles, area, and radii $R$, $r$.
 %
 % \begin{function}{\fasttrig_triangle_define:}
 %   \begin{syntax}
 %     \cs{fasttrig_triangle_define:}
 %   \end{syntax}
-%   Stores |sides| and |angles|. Not expandable.
+%   Stores |sides| and optional |angles|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fasttrig_triangle_solve:}
@@ -32,33 +33,84 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fasttrig>
-\tl_new:N \l_@@_triangle_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_tr_sides_tl
+\seq_new:N \l_@@_tr_seq
+\fp_new:N \l_@@_tr_a_fp
+\fp_new:N \l_@@_tr_b_fp
+\fp_new:N \l_@@_tr_c_fp
+\fp_new:N \l_@@_tr_aa_fp
+\fp_new:N \l_@@_tr_ab_fp
+\fp_new:N \l_@@_tr_ac_fp
+\fp_new:N \l_@@_tr_s_fp
+\fp_new:N \l_@@_tr_area_fp
 \cs_new_protected:Npn \fasttrig_triangle_define:
   {
-    \tc_key_get:nN { sides } \l_@@_triangle_tmp_tl
-    \tc_object_put:nV { sides } \l_@@_triangle_tmp_tl
+    \tc_key_if_given:nT { sides }
+      {
+        \tc_key_get:nN { sides } \l_@@_tr_sides_tl
+        \tc_object_put:nV { sides } \l_@@_tr_sides_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fasttrig_triangle_solve:
   {
-    \tc_object_put:nn { a } { 0 }
-    \tc_object_put:nn { b } { 0 }
-    \tc_object_put:nn { c } { 0 }
-    \tc_object_put:nn { angle-a } { 0 }
-    \tc_object_put:nn { angle-b } { 0 }
-    \tc_object_put:nn { angle-c } { 0 }
-    \tc_object_put:nn { area } { 0 }
-    \tc_object_put:nn { circumradius } { 0 }
-    \tc_object_put:nn { inradius } { 0 }
+    \tl_set:Ne \l_@@_tr_sides_tl { \tc_object_item:n { sides } }
+    \seq_set_split:NnV \l_@@_tr_seq { , } \l_@@_tr_sides_tl
+    \int_compare:nNnTF { \seq_count:N \l_@@_tr_seq } = { 3 }
+      {
+        \fp_set:Nn \l_@@_tr_a_fp { \seq_item:Nn \l_@@_tr_seq { 1 } }
+        \fp_set:Nn \l_@@_tr_b_fp { \seq_item:Nn \l_@@_tr_seq { 2 } }
+        \fp_set:Nn \l_@@_tr_c_fp { \seq_item:Nn \l_@@_tr_seq { 3 } }
+        \fp_compare:nNnTF
+          { \l_@@_tr_a_fp + \l_@@_tr_b_fp } > { \l_@@_tr_c_fp }
+          { \@@_tr_compute: }
+          { \tc_object_fail:nnn { bad-input } { } { sides } }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { sides } }
+  }
+\cs_new_protected:Npn \@@_tr_compute:
+  {
+    \fp_set:Nn \l_@@_tr_aa_fp
+      {
+        acosd ( ( \l_@@_tr_b_fp^2 + \l_@@_tr_c_fp^2 - \l_@@_tr_a_fp^2 )
+                / ( 2 * \l_@@_tr_b_fp * \l_@@_tr_c_fp ) )
+      }
+    \fp_set:Nn \l_@@_tr_ab_fp
+      {
+        acosd ( ( \l_@@_tr_a_fp^2 + \l_@@_tr_c_fp^2 - \l_@@_tr_b_fp^2 )
+                / ( 2 * \l_@@_tr_a_fp * \l_@@_tr_c_fp ) )
+      }
+    \fp_set:Nn \l_@@_tr_ac_fp
+      { 180 - \l_@@_tr_aa_fp - \l_@@_tr_ab_fp }
+    \fp_set:Nn \l_@@_tr_s_fp
+      { ( \l_@@_tr_a_fp + \l_@@_tr_b_fp + \l_@@_tr_c_fp ) / 2 }
+    \fp_set:Nn \l_@@_tr_area_fp
+      {
+        sqrt ( \l_@@_tr_s_fp * ( \l_@@_tr_s_fp - \l_@@_tr_a_fp )
+               * ( \l_@@_tr_s_fp - \l_@@_tr_b_fp )
+               * ( \l_@@_tr_s_fp - \l_@@_tr_c_fp ) )
+      }
+    \tc_object_put:ne { a } { \fp_eval:n { round ( \l_@@_tr_a_fp , 6 ) } }
+    \tc_object_put:ne { b } { \fp_eval:n { round ( \l_@@_tr_b_fp , 6 ) } }
+    \tc_object_put:ne { c } { \fp_eval:n { round ( \l_@@_tr_c_fp , 6 ) } }
+    \tc_object_put:ne { angle-a }
+      { \fp_eval:n { round ( \l_@@_tr_aa_fp , 6 ) } }
+    \tc_object_put:ne { angle-b }
+      { \fp_eval:n { round ( \l_@@_tr_ab_fp , 6 ) } }
+    \tc_object_put:ne { angle-c }
+      { \fp_eval:n { round ( \l_@@_tr_ac_fp , 6 ) } }
+    \tc_object_put:ne { area }
+      { \fp_eval:n { round ( \l_@@_tr_area_fp , 6 ) } }
+    \tc_object_put:ne { circumradius }
+      {
+        \fp_eval:n
+          { round ( ( \l_@@_tr_a_fp * \l_@@_tr_b_fp * \l_@@_tr_c_fp )
+                    / ( 4 * \l_@@_tr_area_fp ) , 6 ) }
+      }
+    \tc_object_put:ne { inradius }
+      {
+        \fp_eval:n
+          { round ( \l_@@_tr_area_fp / \l_@@_tr_s_fp , 6 ) }
+      }
   }
 %</code>
 %    \end{macrocode}
