@@ -1,5 +1,5 @@
 status: failure
-sha: 05a99e726feb8318d1652a269c54b3d264ec9fa5
+sha: 650efa5eb8ee8839f0a32d53264cd7c3772b6843
 job: SeqCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
