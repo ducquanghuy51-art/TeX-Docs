@@ -82,10 +82,10 @@
 \cs_new:Npn \@@_obj_fmt_rat:nn #1#2
   { \str_if_eq:nnTF {#2} {1} {#1} { #1/#2 } }
 \cs_new:Npn \@@_obj_eval:nn #1#2
-  { \@@_obj_add:nn { \@@_obj_add:nn { \@@_obj_mul:nn {\l_@@_obj_oa_tl} {#1} }
-      { \@@_obj_mul:nn {\l_@@_obj_ob_tl} {#2} } } {\l_@@_obj_oc_tl} }
+  {\@@_obj_add:nn {\@@_obj_add:nn {\@@_obj_mul:nn {\l_@@_obj_oa_tl}{#1}}
+      {\@@_obj_mul:nn {\l_@@_obj_ob_tl} {#2}}} {\l_@@_obj_oc_tl}}
 \cs_new_protected:Npn \@@_obj_set_ceil:Nn #1#2
-  { \tl_set:Ne \l_@@_obj_tmp_tl { \@@_obj_flr:n { \@@_obj_neg:n {#2} } }
+  {\tl_set:Ne \l_@@_obj_tmp_tl {\@@_obj_flr:n {\@@_obj_neg:n {#2}}}
     \int_set:Nn #1 { - \l_@@_obj_tmp_tl } }
 \cs_new_protected:Npn \@@_obj_upd_bound:NNnnn #1#2#3#4#5
   {
@@ -94,7 +94,7 @@
       { \tl_set_eq:NN #1 \l_@@_obj_tmp_tl
         \bool_set:Nn #2 { \int_compare_p:nNn {#4} = {1} } }
       {
-        \int_set:Nn \l_@@_obj_cmp_int { \@@_obj_cmp:nn {\l_@@_obj_tmp_tl} {#1} }
+    \int_set:Nn \l_@@_obj_cmp_int {\@@_obj_cmp:nn {\l_@@_obj_tmp_tl}{#1}}
         \int_compare:nNnTF \l_@@_obj_cmp_int = {#5}
           { \tl_set_eq:NN #1 \l_@@_obj_tmp_tl
             \bool_set:Nn #2 { \int_compare_p:nNn {#4} = {1} } }
@@ -157,18 +157,18 @@
       { \tl_set:Nn \l_@@_obj_tmp_tl { { 1 } { 1 } } }
       { \exp_args:NV \tc_number_read:nN \l_@@_obj_num_tl \l_@@_obj_tmp_tl }
     \str_if_eq:VnT \l_@@_obj_sign_tl { - }
-      { \tl_set:Ne \l_@@_obj_tmp_tl { \@@_obj_neg:n { \l_@@_obj_tmp_tl } } }
+  {\tl_set:Ne \l_@@_obj_tmp_tl {\@@_obj_neg:n {\l_@@_obj_tmp_tl}}}
     \tl_if_empty:NTF \l_@@_obj_var_tl
       { \tl_set:Ne \l_@@_obj_pc_tl
-          { \@@_obj_add:nn { \l_@@_obj_pc_tl } { \l_@@_obj_tmp_tl } } }
+          {\@@_obj_add:nn {\l_@@_obj_pc_tl} {\l_@@_obj_tmp_tl}}}
       {
         \str_if_eq:VVTF \l_@@_obj_var_tl \l_@@_obj_vone_tl
           { \tl_set:Ne \l_@@_obj_pa_tl
-              { \@@_obj_add:nn { \l_@@_obj_pa_tl } { \l_@@_obj_tmp_tl } } }
+              {\@@_obj_add:nn {\l_@@_obj_pa_tl} {\l_@@_obj_tmp_tl}}}
           {
             \str_if_eq:VVTF \l_@@_obj_var_tl \l_@@_obj_vtwo_tl
               { \tl_set:Ne \l_@@_obj_pb_tl
-                  { \@@_obj_add:nn { \l_@@_obj_pb_tl } { \l_@@_obj_tmp_tl } } }
+              {\@@_obj_add:nn {\l_@@_obj_pb_tl}{\l_@@_obj_tmp_tl}}}
               {
                 \bool_set_false:N \l_@@_obj_ok_bool
                 \tc_object_fail:nVn { bad-input } \l_@@_obj_var_tl { vars }
@@ -204,11 +204,11 @@
     \bool_if:NT \l_@@_obj_ok_bool
       {
         \tl_set:Ne \l_@@_obj_pa_tl
-          { \@@_obj_sub:nn { \l_@@_obj_lhs_tl } { \l_@@_obj_pa_tl } }
+          {\@@_obj_sub:nn {\l_@@_obj_lhs_tl} {\l_@@_obj_pa_tl}}
         \tl_set:Ne \l_@@_obj_pb_tl
           { \@@_obj_sub:nn { \l_@@_obj_du_tl } { \l_@@_obj_pb_tl } }
         \tl_set:Ne \l_@@_obj_pc_tl
-          { \@@_obj_sub:nn { \l_@@_obj_pc_tl } { \l_@@_obj_cell_tl } }
+          {\@@_obj_sub:nn {\l_@@_obj_pc_tl} {\l_@@_obj_cell_tl}}
         \str_case:Vn \l_@@_obj_op_tl
           {
             { <= } { \tl_set:Nn \l_@@_obj_st_tl { 0 } }
@@ -267,7 +267,7 @@
     \tl_set:Ne \l_@@_obj_st_tl
       { \bool_lazy_or:nnTF { \int_compare_p:nNn {#3} = {1} }
           { \int_compare_p:nNn {#6} = {1} } { 1 } { 0 } }
-    \@@_obj_bound_u:VVV \l_@@_obj_du_tl \l_@@_obj_st_tl \l_@@_obj_dc_tl
+\@@_obj_bound_u:VVV \l_@@_obj_du_tl \l_@@_obj_st_tl \l_@@_obj_dc_tl
   }
 \cs_new_protected:Npn \@@_obj_bound_u:nnn #1#2#3
   {
@@ -283,9 +283,9 @@
       }
       {
         \int_compare:nNnTF \l_@@_obj_cmp_int > { 0 }
-          { \@@_obj_upd_bound:NNnnn \l_@@_obj_hi_tl \l_@@_obj_hi_open_bool
+      {\@@_obj_upd_bound:NNnnn \l_@@_obj_hi_tl \l_@@_obj_hi_open_bool
               { \@@_obj_div:nn {#3} {#1} } {#2} { -1 } }
-          { \@@_obj_upd_bound:NNnnn \l_@@_obj_lo_tl \l_@@_obj_lo_open_bool
+      {\@@_obj_upd_bound:NNnnn \l_@@_obj_lo_tl \l_@@_obj_lo_open_bool
               { \@@_obj_div:nn {#3} {#1} } {#2} { 1 } }
       }
   }
@@ -332,7 +332,7 @@
         && ! \tl_if_empty_p:N \l_@@_obj_hi_tl }
       {
         \int_compare_p:nNn
-          { \@@_obj_cmp:nn { \l_@@_obj_lo_tl } { \l_@@_obj_hi_tl } } = {0}
+          {\@@_obj_cmp:nn {\l_@@_obj_lo_tl} {\l_@@_obj_hi_tl}} = {0}
         && ! \l_@@_obj_lo_open_bool && ! \l_@@_obj_hi_open_bool
       }
       { \prg_return_true: } { \prg_return_false: }
@@ -394,7 +394,7 @@
   }
 \cs_new_protected:Npn \@@_obj_put_side:n #1
   { \tc_object_put:nn { #1 -status } { attained }
-    \tc_object_put:ne { #1 -value } { \@@_obj_fmt_rat:n { \l_@@_obj_best_tl } }
+    \tc_object_put:ne {#1 -value} {\@@_obj_fmt_rat:n {\l_@@_obj_best_tl}}
     \tc_object_put:ne { #1 -point }
       { ( \@@_obj_fmt_rat:n { \l_@@_obj_px_tl } ,~
           \@@_obj_fmt_rat:n { \l_@@_obj_py_tl } ) }
@@ -479,7 +479,7 @@
   }
 \cs_new_protected:Npn \@@_obj_int_bounds:NN #1#2
   { \@@_obj_set_ceil:Nn #1 { \l_@@_obj_lo_tl }
-    \tl_set:Ne \l_@@_obj_tmp_tl { \@@_obj_flr:n { \l_@@_obj_hi_tl } }
+    \tl_set:Ne \l_@@_obj_tmp_tl {\@@_obj_flr:n {\l_@@_obj_hi_tl}}
     \int_set:Nn #2 { \l_@@_obj_tmp_tl }
     \bool_lazy_and:nnT { \l_@@_obj_lo_open_bool }
       { \exp_args:Ne \tc_rat_if_integer_p:n { \l_@@_obj_lo_tl } }
@@ -530,7 +530,7 @@
           { \l_@@_obj_top_int - \l_@@_obj_bot_int + 1 } { 1 } }
     \int_set:Nn \l_@@_obj_cmp_int
       { \int_compare:nNnTF \l_@@_obj_ties_int = {0} { 1 }
-          { \@@_obj_cmp:nn { \l_@@_obj_cell_tl } { \l_@@_obj_best_tl }
+          {\@@_obj_cmp:nn {\l_@@_obj_cell_tl} {\l_@@_obj_best_tl}
             \str_if_eq:nnT {#1} { min } { * -1 } } }
     \int_case:nn \l_@@_obj_cmp_int
       {
@@ -591,7 +591,7 @@
         \regex_replace_all:nnN { \s+ } { } \l_@@_obj_rem_tl
         \regex_extract_all:nVN { \( [^(),]+ , [^(),]+ \) }
           \l_@@_obj_rem_tl \l_@@_obj_parts_seq
-        \seq_map_inline:Nn \l_@@_obj_parts_seq { \@@_obj_read_vert:n {##1} } }
+        \seq_map_inline:Nn \l_@@_obj_parts_seq {\@@_obj_read_vert:n {##1}}}
     \tc_object_put:nV { vertex-values } \l_@@_obj_vvals_tl
   }
 \cs_new_protected:Npn \@@_obj_read_vert:n #1
