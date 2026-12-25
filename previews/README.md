@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild-p-prob-o-distribution` (job `SampleCompute-rest-latest`, sha `f34b09c`).
+Cập nhật từ nhánh `rebuild-p-prob-o-distribution` (job `core-rest-latest`, sha `f34b09c`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -31,6 +31,8 @@ Cập nhật từ nhánh `rebuild-p-prob-o-distribution` (job `SampleCompute-res
 - [rebuild-p-prob-o-count/ProbCompute/fastprob.pdf](rebuild-p-prob-o-count/ProbCompute/fastprob.pdf)
 - [rebuild-p-prob-o-distribution/SampleCompute/fastsample-user.pdf](rebuild-p-prob-o-distribution/SampleCompute/fastsample-user.pdf)
 - [rebuild-p-prob-o-distribution/SampleCompute/fastsample.pdf](rebuild-p-prob-o-distribution/SampleCompute/fastsample.pdf)
+- [rebuild-p-prob-o-distribution/core/tccore-user.pdf](rebuild-p-prob-o-distribution/core/tccore-user.pdf)
+- [rebuild-p-prob-o-distribution/core/tccore.pdf](rebuild-p-prob-o-distribution/core/tccore.pdf)
 - [rebuild-p-prob-o-events/ProbCompute/fastprob-user.pdf](rebuild-p-prob-o-events/ProbCompute/fastprob-user.pdf)
 - [rebuild-p-prob-o-events/ProbCompute/fastprob.pdf](rebuild-p-prob-o-events/ProbCompute/fastprob.pdf)
 - [rebuild-p-prob-o-incexc/ProbCompute/fastprob-user.pdf](rebuild-p-prob-o-incexc/ProbCompute/fastprob-user.pdf)
