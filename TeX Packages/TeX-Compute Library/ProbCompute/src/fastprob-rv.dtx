@@ -84,6 +84,7 @@
 \cs_generate_variant:Nn \tc_rat_mul:nn { VV }
 \cs_generate_variant:Nn \tc_rat_cmp:nn { VV }
 \cs_generate_variant:Nn \tc_rat_sign:n { V }
+\cs_generate_variant:Nn \tc_value_read:nnNTF { nVNTF }
 \cs_generate_variant:Nn \tl_trim_spaces:n { e }
 %    \end{macrocode}
 %
@@ -115,11 +116,11 @@
   {
     \tl_set:Ne \l_@@_rv_tmp_tl
       { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
-    \tc_value_read:nnNTF { rat } { \l_@@_rv_tmp_tl } #2
+    \tc_value_read:nVNTF { rat } \l_@@_rv_tmp_tl #2
       { }
       { \@@_rv_bad:Vn \l_@@_rv_tmp_tl { rat } }
   }
-\cs_generate_variant:Nn \@@_rv_parse_rat:nN { VN }
+\cs_generate_variant:Nn \@@_rv_parse_rat:nN { VN, eN }
 \cs_new_protected:Npn \@@_rv_parse_prob:nN #1#2
   {
     \@@_rv_parse_rat:nN {#1} #2
@@ -134,6 +135,7 @@
           { \@@_rv_bad:nn {#1} { prob } }
       }
   }
+\cs_generate_variant:Nn \@@_rv_parse_prob:nN { VN }
 %    \end{macrocode}
 %
 % \subsection{Parsing \texttt{dist}}
@@ -179,7 +181,7 @@
       { \tl_trim_spaces:e { \tl_to_str:n {#1} } }
     \regex_match:NVTF \c_@@_rv_dec_regex \l_@@_rv_tmp_tl
       {
-        \tc_value_read:nnNTF { rat } { \l_@@_rv_tmp_tl } \l_@@_rv_x_tl
+        \tc_value_read:nVNTF { rat } \l_@@_rv_tmp_tl \l_@@_rv_x_tl
           {
             \prop_put:NeV \l_@@_rv_x_prop
               { \int_use:N \l_@@_rv_n_int } \l_@@_rv_x_tl
@@ -200,7 +202,7 @@
           { \int_set_eq:NN \l_@@_rv_auto_int \l_@@_rv_n_int }
       }
       {
-        \@@_rv_parse_prob:nN { \l_@@_rv_tmp_tl } \l_@@_rv_p_tl
+        \@@_rv_parse_prob:VN \l_@@_rv_tmp_tl \l_@@_rv_p_tl
         \tc_object_if_ok:T
           {
             \prop_put:NeV \l_@@_rv_p_prop
@@ -247,11 +249,11 @@
     \seq_set_split:NnV \l_@@_rv_items_seq { , } \l_@@_rv_tmp_tl
     \int_compare:nNnTF { \seq_count:N \l_@@_rv_items_seq } = { 2 }
       {
-        \@@_rv_parse_rat:nN
+        \@@_rv_parse_rat:eN
           { \seq_item:Nn \l_@@_rv_items_seq { 1 } } \l_@@_rv_a_tl
         \tc_object_if_ok:T
           {
-            \@@_rv_parse_rat:nN
+            \@@_rv_parse_rat:eN
               { \seq_item:Nn \l_@@_rv_items_seq { 2 } } \l_@@_rv_b_tl
           }
         \tc_object_if_ok:T { \@@_rv_linear_apply: }
@@ -330,7 +332,7 @@
     \tc_key_get:nN { sum } \l_@@_rv_tmp_tl
     \tl_set:Ne \l_@@_rv_tmp_tl
       { \tl_trim_spaces:e { \tl_to_str:N \l_@@_rv_tmp_tl } }
-    \tc_value_read:nnNTF { int } { \l_@@_rv_tmp_tl } \l_@@_rv_m_tl
+    \tc_value_read:nVNTF { int } \l_@@_rv_tmp_tl \l_@@_rv_m_tl
       {
         \int_set:Nn \l_@@_rv_m_int { \l_@@_rv_m_tl }
         \bool_lazy_or:nnTF
