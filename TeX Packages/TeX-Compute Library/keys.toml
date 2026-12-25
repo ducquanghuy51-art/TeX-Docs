@@ -830,6 +830,6 @@ example = "true"
 
 [keys.beamer]
 type    = "bool"
-meaning = "Bọc từng bước vẽ trong overlay beamer \\only<k>"
+meaning = "Bọc từng bước vẽ trong overlay beamer (only<k>)"
 owner   = "fastlinalg"
 example = "true"
