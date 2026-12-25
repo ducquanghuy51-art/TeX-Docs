@@ -104,9 +104,10 @@
           { \tc_rat_sub:VV \l_@@_pr_one_tl \l_@@_pr_qn_tl }
         \tl_set:Ne \l_@@_pr_tmp_tl
           { \tc_rat_mul:VV \l_@@_pr_ua_tl \l_@@_pr_tmp_tl }
+        \tl_set:Ne \l_@@_pr_d_tl
+          { \tc_rat_sub:VV \l_@@_pr_one_tl \l_@@_pr_q_tl }
         \tl_set:Ne \l_@@_pr_sn_tl
-          { \tc_rat_div:VV \l_@@_pr_tmp_tl
-            { \tc_rat_sub:VV \l_@@_pr_one_tl \l_@@_pr_q_tl } }
+          { \tc_rat_div:VV \l_@@_pr_tmp_tl \l_@@_pr_d_tl }
         \tc_rat_if_zero:VTF \l_@@_pr_ua_tl
           { \bool_set_true:N \l_@@_pr_ap_bool }
           { \bool_set_false:N \l_@@_pr_ap_bool }
