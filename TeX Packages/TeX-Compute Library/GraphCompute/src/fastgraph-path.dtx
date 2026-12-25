@@ -4,15 +4,16 @@
 %
 % \begin{documentation}
 %
-% \section{Path: shortest paths, max flow, and matching}
+% \section{Path: shortest paths via Dijkstra}
 %
-% A |Path| computes Dijkstra, Floyd-Warshall, max flow, and matching.
+% A |Path| computes the shortest path and distance between |source|
+% and |target-node| in an undirected graph with non-negative integer weights.
 %
 % \begin{function}{\fastgraph_path_define:}
 %   \begin{syntax}
 %     \cs{fastgraph_path_define:}
 %   \end{syntax}
-%   Stores |graph|, |source|, |target-node|, and |op|. Not expandable.
+%   Stores |graph|, |source|, and |target-node|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastgraph_path_solve:}
@@ -32,28 +33,196 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgraph>
-\tl_new:N \l_@@_path_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_pt_gr_tl
+\tl_new:N \l_@@_pt_src_tl
+\tl_new:N \l_@@_pt_dst_tl
+\tl_new:N \l_@@_pt_tmp_tl
+\tl_new:N \l_@@_pt_u_tl
+\tl_new:N \l_@@_pt_v_tl
+\tl_new:N \l_@@_pt_w_tl
+\tl_new:N \l_@@_pt_cur_tl
+\tl_new:N \l_@@_pt_best_tl
+\seq_new:N \l_@@_pt_vs_seq
+\seq_new:N \l_@@_pt_es_seq
+\seq_new:N \l_@@_pt_tmp_seq
+\seq_new:N \l_@@_pt_vis_seq
+\seq_new:N \l_@@_pt_pth_seq
+\prop_new:N \l_@@_pt_adj_prop
+\prop_new:N \l_@@_pt_dst_prop
+\prop_new:N \l_@@_pt_prv_prop
+\int_new:N \l_@@_pt_best_int
+\int_new:N \l_@@_pt_d_int
+\int_new:N \l_@@_pt_nd_int
+\int_const:Nn \c_@@_pt_inf_int { 100000000 }
+\cs_new_protected:Npn \@@_pt_add_v:n #1
+  {
+    \seq_if_in:NnF \l_@@_pt_vs_seq {#1}
+      {
+        \seq_put_right:Nn \l_@@_pt_vs_seq {#1}
+        \prop_put:Nnn \l_@@_pt_adj_prop {#1} { }
+        \prop_put:Nne \l_@@_pt_dst_prop {#1}
+          { \int_use:N \c_@@_pt_inf_int }
+      }
+  }
+\cs_new_protected:Npn \@@_pt_app_adj:nnn #1#2#3
+  {
+    \prop_get:NnN \l_@@_pt_adj_prop {#1} \l_@@_pt_tmp_tl
+    \tl_if_empty:NTF \l_@@_pt_tmp_tl
+      { \prop_put:Nnn \l_@@_pt_adj_prop {#1} { #2 : #3 } }
+      { \prop_put:Nne \l_@@_pt_adj_prop {#1}
+          { \l_@@_pt_tmp_tl , #2 : #3 } }
+  }
+\cs_new_protected:Npn \@@_pt_parse:
+  {
+    \seq_clear:N \l_@@_pt_vs_seq
+    \prop_clear:N \l_@@_pt_adj_prop
+    \prop_clear:N \l_@@_pt_dst_prop
+    \prop_clear:N \l_@@_pt_prv_prop
+    \seq_set_split:NnV \l_@@_pt_es_seq { , } \l_@@_pt_gr_tl
+    \seq_map_inline:Nn \l_@@_pt_es_seq
+      {
+        \tl_set:Ne \l_@@_pt_tmp_tl { \tl_trim_spaces:n {##1} }
+        \tl_if_blank:VF \l_@@_pt_tmp_tl
+          { \@@_pt_parse_edge:V \l_@@_pt_tmp_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_pt_parse_edge:n #1
+  {
+    \seq_set_split:Nnn \l_@@_pt_tmp_seq { : } {#1}
+    \tl_set:Ne \l_@@_pt_tmp_tl
+      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_pt_tmp_seq { 1 } } }
+    \int_compare:nNnTF { \seq_count:N \l_@@_pt_tmp_seq } > { 1 }
+      { \tl_set:Ne \l_@@_pt_w_tl
+          { \tl_trim_spaces:n { \seq_item:Nn \l_@@_pt_tmp_seq { 2 } } } }
+      { \tl_set:Nn \l_@@_pt_w_tl { 1 } }
+    \seq_set_split:NnV \l_@@_pt_tmp_seq { - } \l_@@_pt_tmp_tl
+    \tl_set:Ne \l_@@_pt_u_tl
+      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_pt_tmp_seq { 1 } } }
+    \tl_set:Ne \l_@@_pt_v_tl
+      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_pt_tmp_seq { 2 } } }
+    \exp_args:NV \@@_pt_add_v:n \l_@@_pt_u_tl
+    \exp_args:NV \@@_pt_add_v:n \l_@@_pt_v_tl
+    \@@_pt_app_adj:nnn { \l_@@_pt_u_tl } { \l_@@_pt_v_tl }
+      { \l_@@_pt_w_tl }
+    \@@_pt_app_adj:nnn { \l_@@_pt_v_tl } { \l_@@_pt_u_tl }
+      { \l_@@_pt_w_tl }
+  }
+\cs_generate_variant:Nn \@@_pt_parse_edge:n { V }
+\cs_new_protected:Npn \@@_pt_relax:
+  {
+    \prop_get:NVN \l_@@_pt_dst_prop \l_@@_pt_best_tl \l_@@_pt_tmp_tl
+    \int_set:Nn \l_@@_pt_d_int { \l_@@_pt_tmp_tl }
+    \prop_get:NVN \l_@@_pt_adj_prop \l_@@_pt_best_tl \l_@@_pt_tmp_tl
+    \seq_set_split:NnV \l_@@_pt_tmp_seq { , } \l_@@_pt_tmp_tl
+    \seq_map_inline:Nn \l_@@_pt_tmp_seq
+      {
+        \tl_if_blank:nF {##1}
+          {
+            \seq_set_split:Nnn \l_@@_pt_es_seq { : } {##1}
+            \tl_set:Ne \l_@@_pt_v_tl { \seq_item:Nn \l_@@_pt_es_seq { 1 } }
+            \tl_set:Ne \l_@@_pt_w_tl { \seq_item:Nn \l_@@_pt_es_seq { 2 } }
+            \int_set:Nn \l_@@_pt_nd_int
+              { \l_@@_pt_d_int + \l_@@_pt_w_tl }
+            \prop_get:NVN \l_@@_pt_dst_prop \l_@@_pt_v_tl \l_@@_pt_tmp_tl
+            \int_compare:nNnT { \l_@@_pt_nd_int } < { \l_@@_pt_tmp_tl }
+              {
+                \prop_put:NVe \l_@@_pt_dst_prop \l_@@_pt_v_tl
+                  { \int_use:N \l_@@_pt_nd_int }
+                \prop_put:NVV \l_@@_pt_prv_prop \l_@@_pt_v_tl
+                  \l_@@_pt_best_tl
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_pt_dijkstra:
+  {
+    \prop_put:NVn \l_@@_pt_dst_prop \l_@@_pt_src_tl { 0 }
+    \seq_clear:N \l_@@_pt_vis_seq
+    \int_step_inline:nn { \seq_count:N \l_@@_pt_vs_seq }
+      {
+        \int_set_eq:NN \l_@@_pt_best_int \c_@@_pt_inf_int
+        \tl_clear:N \l_@@_pt_best_tl
+        \seq_map_inline:Nn \l_@@_pt_vs_seq
+          {
+            \seq_if_in:NnF \l_@@_pt_vis_seq {####1}
+              {
+                \prop_get:NnN \l_@@_pt_dst_prop {####1} \l_@@_pt_tmp_tl
+                \int_compare:nNnT { \l_@@_pt_tmp_tl } < { \l_@@_pt_best_int }
+                  {
+                    \int_set:Nn \l_@@_pt_best_int { \l_@@_pt_tmp_tl }
+                    \tl_set:Nn \l_@@_pt_best_tl {####1}
+                  }
+              }
+          }
+        \tl_if_empty:NF \l_@@_pt_best_tl
+          {
+            \seq_put_right:NV \l_@@_pt_vis_seq \l_@@_pt_best_tl
+            \@@_pt_relax:
+          }
+      }
+  }
 \cs_new_protected:Npn \fastgraph_path_define:
   {
-    \tc_key_get:nN { graph } \l_@@_path_tmp_tl
-    \tc_object_put:nV { graph } \l_@@_path_tmp_tl
+    \tc_key_get:nN { graph } \l_@@_pt_gr_tl
+    \tc_object_put:nV { graph } \l_@@_pt_gr_tl
+    \tc_key_if_given:nT { source }
+      {
+        \tc_key_get:nN { source } \l_@@_pt_src_tl
+        \tc_object_put:nV { source } \l_@@_pt_src_tl
+      }
+    \tc_key_if_given:nT { target-node }
+      {
+        \tc_key_get:nN { target-node } \l_@@_pt_dst_tl
+        \tc_object_put:nV { target-node } \l_@@_pt_dst_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastgraph_path_solve:
   {
-    \tc_object_put:nn { distance } { 0 }
+    \tl_set:Ne \l_@@_pt_gr_tl { \tc_object_item:n { graph } }
+    \@@_pt_parse:
+    \tl_set:Ne \l_@@_pt_src_tl { \tc_object_item:n { source } }
+    \tl_set:Ne \l_@@_pt_dst_tl { \tc_object_item:n { target-node } }
+    \seq_if_in:NVTF \l_@@_pt_vs_seq \l_@@_pt_src_tl
+      {
+        \seq_if_in:NVTF \l_@@_pt_vs_seq \l_@@_pt_dst_tl
+          {
+            \@@_pt_dijkstra:
+            \@@_pt_emit:
+          }
+          { \@@_pt_emit_none: }
+      }
+      { \@@_pt_emit_none: }
+  }
+\cs_new_protected:Npn \@@_pt_emit_none:
+  {
+    \tc_object_put:nn { distance } { { -1 } { 1 } }
     \tc_object_put:nn { path } { }
-    \tc_object_put:nn { max-flow } { 0 }
+    \tc_object_put:nn { max-flow } { { 0 } { 1 } }
     \tc_object_put:nn { matching-size } { 0 }
+  }
+\cs_new_protected:Npn \@@_pt_emit:
+  {
+    \prop_get:NVN \l_@@_pt_dst_prop \l_@@_pt_dst_tl \l_@@_pt_tmp_tl
+    \int_compare:nNnTF { \l_@@_pt_tmp_tl } = { \c_@@_pt_inf_int }
+      { \@@_pt_emit_none: }
+      {
+        \tc_object_put:ne { distance }
+          { \tc_rat_norm:ee { \l_@@_pt_tmp_tl } { 1 } }
+        \seq_clear:N \l_@@_pt_pth_seq
+        \tl_set_eq:NN \l_@@_pt_cur_tl \l_@@_pt_dst_tl
+        \bool_do_while:nn
+          { \prop_if_in_p:NV \l_@@_pt_prv_prop \l_@@_pt_cur_tl }
+          {
+            \seq_put_left:NV \l_@@_pt_pth_seq \l_@@_pt_cur_tl
+            \prop_get:NVN \l_@@_pt_prv_prop \l_@@_pt_cur_tl
+              \l_@@_pt_cur_tl
+          }
+        \seq_put_left:NV \l_@@_pt_pth_seq \l_@@_pt_src_tl
+        \tc_object_put:ne { path }
+          { \seq_use:Nn \l_@@_pt_pth_seq { , } }
+        \tc_object_put:nn { max-flow } { { 0 } { 1 } }
+        \tc_object_put:nn { matching-size } { 0 }
+      }
   }
 %</code>
 %    \end{macrocode}

@@ -9,10 +9,10 @@
 \begin{document}
 \paperwidth=10cm\paperheight=8cm
 \ifdefined\pdfpagewidth\pdfpagewidth=10cm\pdfpageheight=8cm\fi
-\GraphSolveGraph{id = f1, a = 3/4, b = -2}
+\GraphSolveGraph{id = f1, vertices = {A, B, C}, edges = {A-B:2, B-C:3}}
 \GraphDrawGraph{id = f1}
 \newpage
-\GraphSolvePath{id = f2, a = 3/4, b = -2}
+\GraphSolvePath{id = f2, graph = {A-B:2, B-C:3}, source = A, target-node = C}
 \GraphDrawPath{id = f2}
 \newpage
 \GraphSolveTree{id = f3, a = 3/4, b = -2}
