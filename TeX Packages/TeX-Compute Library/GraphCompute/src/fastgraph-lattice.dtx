@@ -4,15 +4,16 @@
 %
 % \begin{documentation}
 %
-% \section{Lattice: convex hull, Pick's theorem, Farey, and tiling}
+% \section{Lattice: convex hull and Pick's theorem}
 %
-% A |Lattice| solves geometric lattice problems from integer points.
+% A |Lattice| computes the convex hull, shoelace area, and boundary
+% and interior integer lattice points of a finite 2D point set.
 %
 % \begin{function}{\fastgraph_lattice_define:}
 %   \begin{syntax}
 %     \cs{fastgraph_lattice_define:}
 %   \end{syntax}
-%   Stores |points|, |n|, and |op|. Not expandable.
+%   Stores |points|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastgraph_lattice_solve:}
@@ -32,29 +33,168 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgraph>
-\tl_new:N \l_@@_lattice_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_lt_pts_tl
+\tl_new:N \l_@@_lt_tmp_tl
+\seq_new:N \l_@@_lt_raw_seq
+\seq_new:N \l_@@_lt_pts_seq
+\seq_new:N \l_@@_lt_lo_seq
+\seq_new:N \l_@@_lt_hi_seq
+\seq_new:N \l_@@_lt_hull_seq
+\seq_new:N \l_@@_lt_mt_seq
+\int_new:N \l_@@_lt_xa_int
+\int_new:N \l_@@_lt_ya_int
+\int_new:N \l_@@_lt_xb_int
+\int_new:N \l_@@_lt_yb_int
+\int_new:N \l_@@_lt_xc_int
+\int_new:N \l_@@_lt_yc_int
+\int_new:N \l_@@_lt_area_int
+\int_new:N \l_@@_lt_bnd_int
+\int_new:N \l_@@_lt_int_int
+\int_new:N \l_@@_lt_cnt_int
+\int_new:N \l_@@_lt_nx_int
+\regex_const:Nn \c_@@_lt_pt_regex
+  { \( \s* ( [+\-]? \d+ ) \s* , \s* ( [+\-]? \d+ ) \s* \) }
+\cs_new_protected:Npn \@@_lt_xy:nNN #1#2#3
+  {
+    \seq_set_split:Nnn \l_@@_lt_mt_seq { , } {#1}
+    \int_set:Nn #2 { \seq_item:Nn \l_@@_lt_mt_seq { 1 } }
+    \int_set:Nn #3 { \seq_item:Nn \l_@@_lt_mt_seq { 2 } }
+  }
+\cs_new:Npn \@@_lt_cross:
+  {
+    \int_eval:n
+      {
+        ( \l_@@_lt_xb_int - \l_@@_lt_xa_int )
+        * ( \l_@@_lt_yc_int - \l_@@_lt_ya_int )
+        - ( \l_@@_lt_yb_int - \l_@@_lt_ya_int )
+        * ( \l_@@_lt_xc_int - \l_@@_lt_xa_int )
+      }
+  }
+\cs_new_protected:Npn \@@_lt_push:Nn #1#2
+  {
+    \@@_lt_xy:nNN {#2} \l_@@_lt_xc_int \l_@@_lt_yc_int
+    \bool_do_while:nn
+      { \int_compare_p:n { \seq_count:N #1 >= 2 } }
+      {
+        \exp_args:Nf \@@_lt_xy:nNN { \seq_item:Nn #1 { -2 } }
+          \l_@@_lt_xa_int \l_@@_lt_ya_int
+        \exp_args:Nf \@@_lt_xy:nNN { \seq_item:Nn #1 { -1 } }
+          \l_@@_lt_xb_int \l_@@_lt_yb_int
+        \int_compare:nNnTF { \@@_lt_cross: } <= { 0 }
+          { \seq_pop_right:NN #1 \l_@@_lt_tmp_tl }
+          { \prg_break: }
+      }
+    \prg_break_point:
+    \seq_put_right:Nn #1 {#2}
+  }
+\cs_new_protected:Npn \@@_lt_gcd:nnN #1#2#3
+  {
+    \int_set:Nn \l_@@_lt_xa_int { \int_abs:n {#1} }
+    \int_set:Nn \l_@@_lt_ya_int { \int_abs:n {#2} }
+    \bool_do_while:nn
+      { \int_compare_p:n { \l_@@_lt_ya_int > 0 } }
+      {
+        \int_set:Nn \l_@@_lt_xb_int
+          { \int_mod:nn { \l_@@_lt_xa_int } { \l_@@_lt_ya_int } }
+        \int_set_eq:NN \l_@@_lt_xa_int \l_@@_lt_ya_int
+        \int_set_eq:NN \l_@@_lt_ya_int \l_@@_lt_xb_int
+      }
+    \int_set_eq:NN #3 \l_@@_lt_xa_int
+  }
 \cs_new_protected:Npn \fastgraph_lattice_define:
   {
-    \tc_key_get:nN { points } \l_@@_lattice_tmp_tl
-    \tc_object_put:nV { points } \l_@@_lattice_tmp_tl
+    \tc_key_if_given:nT { points }
+      {
+        \tc_key_get:nN { points } \l_@@_lt_pts_tl
+        \tc_object_put:nV { points } \l_@@_lt_pts_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastgraph_lattice_solve:
   {
-    \tc_object_put:nn { hull } { }
-    \tc_object_put:nn { area } { 0 }
-    \tc_object_put:nn { interior } { 0 }
-    \tc_object_put:nn { boundary } { 0 }
-    \tc_object_put:nn { count } { 0 }
+    \tl_set:Ne \l_@@_lt_pts_tl { \tc_object_item:n { points } }
+    \regex_extract_all:NVN \c_@@_lt_pt_regex
+      \l_@@_lt_pts_tl \l_@@_lt_raw_seq
+    \seq_clear:N \l_@@_lt_pts_seq
+    \seq_map_inline:Nn \l_@@_lt_raw_seq
+      {
+        \tl_set:Nn \l_@@_lt_tmp_tl {##1}
+        \regex_replace_all:nnN { [\(\)\s+] } { } \l_@@_lt_tmp_tl
+        \seq_if_in:NVF \l_@@_lt_pts_seq \l_@@_lt_tmp_tl
+          { \seq_put_right:NV \l_@@_lt_pts_seq \l_@@_lt_tmp_tl }
+      }
+    \int_compare:nNnTF { \seq_count:N \l_@@_lt_pts_seq } < { 3 }
+      { \tc_object_fail:nnn { bad-input } { } { points } }
+      { \@@_lt_compute: }
+  }
+\cs_new_protected:Npn \@@_lt_compute:
+  {
+    \seq_sort:Nn \l_@@_lt_pts_seq
+      {
+        \@@_lt_xy:nNN {##1} \l_@@_lt_xa_int \l_@@_lt_ya_int
+        \@@_lt_xy:nNN {##2} \l_@@_lt_xb_int \l_@@_lt_yb_int
+        \int_compare:nNnTF { \l_@@_lt_xa_int } = { \l_@@_lt_xb_int }
+          {
+            \int_compare:nNnTF { \l_@@_lt_ya_int } > { \l_@@_lt_yb_int }
+              { \sort_return_swapped: } { \sort_return_same: }
+          }
+          {
+            \int_compare:nNnTF { \l_@@_lt_xa_int } > { \l_@@_lt_xb_int }
+              { \sort_return_swapped: } { \sort_return_same: }
+          }
+      }
+    \seq_clear:N \l_@@_lt_lo_seq
+    \seq_map_inline:Nn \l_@@_lt_pts_seq
+      { \@@_lt_push:Nn \l_@@_lt_lo_seq {##1} }
+    \seq_clear:N \l_@@_lt_hi_seq
+    \seq_reverse:N \l_@@_lt_pts_seq
+    \seq_map_inline:Nn \l_@@_lt_pts_seq
+      { \@@_lt_push:Nn \l_@@_lt_hi_seq {##1} }
+    \seq_pop_right:NN \l_@@_lt_lo_seq \l_@@_lt_tmp_tl
+    \seq_pop_right:NN \l_@@_lt_hi_seq \l_@@_lt_tmp_tl
+    \seq_set_eq:NN \l_@@_lt_hull_seq \l_@@_lt_lo_seq
+    \seq_concat:NNN \l_@@_lt_hull_seq \l_@@_lt_hull_seq \l_@@_lt_hi_seq
+    \@@_lt_pick:
+  }
+\cs_new_protected:Npn \@@_lt_pick:
+  {
+    \int_set:Nn \l_@@_lt_cnt_int { \seq_count:N \l_@@_lt_hull_seq }
+    \int_zero:N \l_@@_lt_area_int
+    \int_zero:N \l_@@_lt_bnd_int
+    \int_step_inline:nn { \l_@@_lt_cnt_int }
+      {
+        \int_set:Nn \l_@@_lt_nx_int
+          { \int_compare:nNnTF {##1} = { \l_@@_lt_cnt_int }
+              { 1 } { ##1 + 1 } }
+        \exp_args:Nf \@@_lt_xy:nNN
+          { \seq_item:Nn \l_@@_lt_hull_seq {##1} }
+          \l_@@_lt_xa_int \l_@@_lt_ya_int
+        \exp_args:Nf \@@_lt_xy:nNN
+          { \seq_item:Nn \l_@@_lt_hull_seq { \l_@@_lt_nx_int } }
+          \l_@@_lt_xb_int \l_@@_lt_yb_int
+        \int_add:Nn \l_@@_lt_area_int
+          { \l_@@_lt_xa_int * \l_@@_lt_yb_int
+            - \l_@@_lt_xb_int * \l_@@_lt_ya_int }
+        \@@_lt_gcd:nnN
+          { \l_@@_lt_xb_int - \l_@@_lt_xa_int }
+          { \l_@@_lt_yb_int - \l_@@_lt_ya_int }
+          \l_@@_lt_xc_int
+        \int_add:Nn \l_@@_lt_bnd_int { \l_@@_lt_xc_int }
+      }
+    \int_set:Nn \l_@@_lt_area_int { \int_abs:n { \l_@@_lt_area_int } }
+    \int_set:Nn \l_@@_lt_int_int
+      { ( \l_@@_lt_area_int - \l_@@_lt_bnd_int + 2 ) / 2 }
+    \int_compare:nNnT { \l_@@_lt_int_int } < { 0 }
+      { \int_zero:N \l_@@_lt_int_int }
+    \seq_clear:N \l_@@_lt_raw_seq
+    \seq_map_inline:Nn \l_@@_lt_hull_seq
+      { \seq_put_right:Nn \l_@@_lt_raw_seq { (##1) } }
+    \tc_object_put:ne { hull }
+      { \seq_use:Nn \l_@@_lt_raw_seq { , } }
+    \tc_object_put:ne { area }
+      { \tc_rat_norm:ee { \int_use:N \l_@@_lt_area_int } { 2 } }
+    \tc_object_put:ne { interior } { \int_use:N \l_@@_lt_int_int }
+    \tc_object_put:ne { boundary } { \int_use:N \l_@@_lt_bnd_int }
+    \tc_object_put:ne { count } { \int_use:N \l_@@_lt_cnt_int }
   }
 %</code>
 %    \end{macrocode}
