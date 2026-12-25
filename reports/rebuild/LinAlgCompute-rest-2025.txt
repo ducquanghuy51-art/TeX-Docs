@@ -1,5 +1,5 @@
 status: failure
-sha: 9485177f4fbfa7c124c7599a5697047ce2195548
+sha: 6849c65fe92243030fc67397f83e5caa8eefd393
 job: LinAlgCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,22 +13,22 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
 [doc] LinAlgCompute: `l3build doc` trả mã 1
-de) in paragraph at lines 238--238
- [][]    \T5/lmtt/m/n/9 \seq_set_from_clist:NV \l__fastlinalg_rdraw_nseq_seq \l
-__fastlinalg_rdraw_nstr_tl 
+9159pt too wide) in paragraph at lines 240--240
+ [][]            \T5/lmtt/m/n/9 { \int_set:Nn \l__fastlinalg_rdraw_step_int { \
+l__fastlinalg_rdraw_step_tl } } 
 
-Overfull \hbox (27.29094pt too wide) in paragraph at lines 238--238
- [][]    \T5/lmtt/m/n/9 \seq_set_from_clist:NV \l__fastlinalg_rdraw_iseq_seq \l
-__fastlinalg_rdraw_istr_tl 
-) (./fastlinalg-draw-objective.dtx [72]
-Overfull \hbox (74.54085pt too wide) in paragraph at lines 162--162
- [][]        \T5/lmtt/m/n/9 \exp_args:NV \tc_number_read:nN \l__fastlinalg_odra
-w_val_tl \l__fastlinalg_odraw_rhs_tl 
+Overfull \hbox (3.66599pt too wide) in paragraph at lines 240--240
+ [][]          \T5/lmtt/m/n/9 \__fastlinalg_rdraw_lines:n { \seq_count:N \l__fa
+stlinalg_reg_hp_seq } 
+[71]
+Overfull \hbox (13.11597pt too wide) in paragraph at lines 240--240
+ [][]    \T5/lmtt/m/n/9 \tl_set:Ne \l__fastlinalg_rdraw_nstr_tl { \tc_object_it
+em:n { vertex-names } } 
 
-Overfull \hbox (46.1909pt too wide) in paragraph at lines 162--162
- [][]        \T5/lmtt/m/n/9 \tl_set:Ne \l__fastlinalg_odraw_pt_tl { \tl_to_str:
-V \l__fastlinalg_odraw_pt_tl } 
-[73] [74]) [75] (./fastlinalg.aux)
+Overfull \hbox (22.56595pt too wide) in paragraph at lines 240--240
+ [][]    \T5/lmtt/m/n/9 \fastlinalg_region_load:VV \l__fastlinalg_reg_ineq_tl \
+l__fastlinalg_reg_vars_tl 
+) (./fastlinalg-draw-objective.dtx [72] [73] [74]) [75] (./fastlinalg.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -64,7 +64,7 @@ ive-action/2025/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
 temp/setup-texlive-action/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
 e/runner/work/_temp/setup-texlive-action/2025/texmf-dist/fonts/type1/public/lm/
 lmtti10.pfb>
-Output written on fastlinalg.pdf (75 pages, 549283 bytes).
+Output written on fastlinalg.pdf (75 pages, 549446 bytes).
 Transcript written on fastlinalg.log.
  ! Compilation failed
 
