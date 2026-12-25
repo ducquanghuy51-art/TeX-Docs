@@ -223,8 +223,10 @@
     \tl_set:Ne \l_@@_rdraw_istr_tl { \tc_object_item:n { vertex-in } }
     \fastlinalg_region_load:VV \l_@@_reg_ineq_tl \l_@@_reg_vars_tl
     \fastlinalg_region_parse_pts:V \l_@@_rdraw_vstr_tl
-    \seq_set_from_clist:NV \l_@@_rdraw_nseq_seq \l_@@_rdraw_nstr_tl
-    \seq_set_from_clist:NV \l_@@_rdraw_iseq_seq \l_@@_rdraw_istr_tl
+    \seq_set_from_clist:NV \l_@@_rdraw_nseq_seq
+      \l_@@_rdraw_nstr_tl
+    \seq_set_from_clist:NV \l_@@_rdraw_iseq_seq
+      \l_@@_rdraw_istr_tl
     \tc_key_get:nN { show } \l_@@_rdraw_show_tl
     \tl_if_empty:NT \l_@@_rdraw_show_tl
       { \tl_set:Nn \l_@@_rdraw_show_tl { region } }

@@ -52,7 +52,8 @@
           { ! \exp_args:Ne \tc_rat_if_zero_p:n { \l_@@_odraw_ob_tl } }
       }
       {
-        \exp_args:NV \tc_number_read:nN \l_@@_odraw_val_tl \l_@@_odraw_rhs_tl
+        \exp_args:NV \tc_number_read:nN
+          \l_@@_odraw_val_tl \l_@@_odraw_rhs_tl
         \tl_set:Ne \l_@@_odraw_rhs_tl
           {
             \exp_args:Nee \tc_rat_sub:nn
@@ -72,7 +73,8 @@
     \tl_set:Ne \l_@@_odraw_pt_tl { \tc_object_item:n { #1 -point } }
     \tl_if_blank:VF \l_@@_odraw_pt_tl
       {
-        \tl_set:Ne \l_@@_odraw_pt_tl { \tl_to_str:V \l_@@_odraw_pt_tl }
+        \tl_set:Ne \l_@@_odraw_pt_tl
+          { \tl_to_str:V \l_@@_odraw_pt_tl }
         \regex_replace_all:nnN { \s+ } { } \l_@@_odraw_pt_tl
         \regex_extract_once:nVNT { \A \( ([^,]+) , ([^)]+) \) \Z }
           \l_@@_odraw_pt_tl \l_tmpb_seq
