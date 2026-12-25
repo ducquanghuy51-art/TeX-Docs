@@ -356,7 +356,7 @@
           { \@@_obj_sub:nn
               { \@@_obj_add:nn { \@@_obj_mul:nn {#1}{#5} }
                 { \@@_obj_mul:nn {#2}{#6} } } {#4} }
-        \int_set:Nn \l_@@_obj_cmp_int { \@@_obj_sgn:n { \l_@@_obj_dc_tl } }
+        \int_set:Nn \l_@@_obj_cmp_int {\@@_obj_sgn:n{\l_@@_obj_dc_tl}}
         \int_compare:nNnT \l_@@_obj_cmp_int > { 0 }
           { \bool_set_false:N \l_@@_obj_found_bool }
         \bool_lazy_and:nnT { \int_compare_p:nNn \l_@@_obj_cmp_int = {0} }
@@ -383,7 +383,7 @@
       {
         { \@@_obj_div:nn {#1} { \l_@@_obj_oa_tl } }
         { \@@_obj_sub:nn {#2} { \@@_obj_div:nn
-            { \@@_obj_mul:nn {#1} { \l_@@_obj_ob_tl } } { \l_@@_obj_oa_tl } } }
+            {\@@_obj_mul:nn{#1}{\l_@@_obj_ob_tl}}{\l_@@_obj_oa_tl}}}
         {#3} {#4}
       }
   }
@@ -417,7 +417,7 @@
           { \tc_object_put:nn { #1 -status } { unbounded } }
           {
             \tl_set:Ne \l_@@_obj_best_tl
-              { \@@_obj_add:nn { \l_@@_obj_lim_tl } { \l_@@_obj_oc_tl } }
+              {\@@_obj_add:nn{\l_@@_obj_lim_tl}{\l_@@_obj_oc_tl}}
             \bool_if:NTF \l_tmpa_bool
               { \tc_object_put:nn { #1 -status } { unattained }
                 \tc_object_put:ne { #1 -value }
