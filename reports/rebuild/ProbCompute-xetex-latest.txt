@@ -1,5 +1,5 @@
 status: failure
-sha: 65f65a657c3210f32d0d4bf3352e1c059626de15
+sha: f80194053ba1ef2e455606ebe2398e35da972652
 job: ProbCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -16,6 +16,8 @@ Running checks on
           --> failed
 
   contract-keys-01 (5/24)
+          --> failed
+
   contract-load-01 (6/24)
   contract-load-02 (7/24)
   contract-order-01 (8/24)
@@ -41,6 +43,7 @@ Running checks on
   Check failed with difference files
   - ./build/test/contract-atomic-01.xetex.diff
   - ./build/test/contract-groups-01.xetex.diff
+  - ./build/test/contract-keys-01.xetex.diff
   - ./build/test/contract-order-01.xetex.diff
 
 
