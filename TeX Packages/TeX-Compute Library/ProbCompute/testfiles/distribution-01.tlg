@@ -1,8 +1,242 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: distribution-stub
+TEST 1: distribution-binomial
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+object b1
+ type = Distribution
+ state = solved
+ kind = binomial
+ n = 4
+ p = {1}{2}
+ var = X
+ support = {0}{1}{2}{3}{4}
+ pmf = {{1}{16}}{{1}{4}}{{3}{8}}{{1}{4}}{{1}{16}}
+ cdf = {{1}{16}}{{5}{16}}{{11}{16}}{{15}{16}}{{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {2}{1}
+ variance = {1}{1}
+ median = {2}{1}
+ mode = 2
+ pmf-at = {3}{8}
+ cdf-at = {11}{16}
+ sf-at = {5}{16}
+object b2
+ type = Distribution
+ state = solved
+ kind = binomial
+ n = 2
+ p = {0}{1}
+ var = X
+ support = {0}{1}{2}
+ pmf = {{1}{1}}{{0}{1}}{{0}{1}}
+ cdf = {{1}{1}}{{1}{1}}{{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {0}{1}
+ variance = {0}{1}
+ median = {0}{1}
+ mode = 0
+ pmf-at = {1}{1}
+ cdf-at = {1}{1}
+ sf-at = {0}{1}
+object b3
+ type = Distribution
+ state = solved
+ kind = binomial
+ n = 2
+ p = {1}{1}
+ var = X
+ support = {0}{1}{2}
+ pmf = {{0}{1}}{{0}{1}}{{1}{1}}
+ cdf = {{0}{1}}{{0}{1}}{{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {2}{1}
+ variance = {0}{1}
+ median = {2}{1}
+ mode = 2
+ pmf-at = {0}{1}
+ cdf-at = {1}{1}
+ sf-at = {0}{1}
+============================================================
+============================================================
+TEST 2: distribution-hypergeom
+============================================================
+object h1
+ type = Distribution
+ state = solved
+ kind = hypergeom
+ pop = 4
+ success = 2
+ draw = 2
+ var = X
+ support = {0}{1}{2}
+ pmf = {{1}{6}}{{2}{3}}{{1}{6}}
+ cdf = {{1}{6}}{{5}{6}}{{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {1}{1}
+ variance = {1}{3}
+ median = {1}{1}
+ mode = 1
+ pmf-at = {2}{3}
+ cdf-at = {5}{6}
+ sf-at = {1}{6}
+object h2
+ type = Distribution
+ state = solved
+ kind = hypergeom
+ pop = 5
+ success = 0
+ draw = 2
+ var = X
+ support = {0}
+ pmf = {{1}{1}}
+ cdf = {{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {0}{1}
+ variance = {0}{1}
+ median = {0}{1}
+ mode = 0
+ pmf-at = {1}{1}
+ cdf-at = {1}{1}
+ sf-at = {0}{1}
+object h3
+ type = Distribution
+ state = solved
+ kind = hypergeom
+ pop = 1
+ success = 1
+ draw = 0
+ var = X
+ support = {0}
+ pmf = {{1}{1}}
+ cdf = {{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {0}{1}
+ variance = {0}{1}
+ median = {0}{1}
+ mode = 0
+ pmf-at = {0}{1}
+ cdf-at = {1}{1}
+ sf-at = {0}{1}
+============================================================
+============================================================
+TEST 3: distribution-geometric
+============================================================
+object g1
+ type = Distribution
+ state = solved
+ kind = geometric
+ p = {1}{2}
+ max-k = 3
+ var = X
+ support = {1}{2}{3}
+ pmf = {{1}{2}}{{1}{4}}{{1}{8}}
+ cdf = {{1}{2}}{{3}{4}}{{7}{8}}
+ mass = {7}{8}
+ tail = {1}{8}
+ mean = {2}{1}
+ variance = {2}{1}
+ median = {1}{1}
+ mode = 1
+ pmf-at = {1}{4}
+ cdf-at = {3}{4}
+ sf-at = {1}{4}
+object g2
+ type = Distribution
+ state = solved
+ kind = geometric
+ p = {1}{2}
+ max-k = 2
+ var = X
+ support = {1}{2}
+ pmf = {{1}{2}}{{1}{4}}
+ cdf = {{1}{2}}{{3}{4}}
+ mass = {3}{4}
+ tail = {1}{4}
+ mean = {2}{1}
+ variance = {2}{1}
+ median = {1}{1}
+ mode = 1
+ pmf-at = {1}{16}
+ cdf-at = {15}{16}
+ sf-at = {1}{16}
+object g3
+ type = Distribution
+ state = solved
+ kind = geometric
+ p = {1}{1}
+ max-k = 3
+ var = X
+ support = {1}{2}{3}
+ pmf = {{1}{1}}{{0}{1}}{{0}{1}}
+ cdf = {{1}{1}}{{1}{1}}{{1}{1}}
+ mass = {1}{1}
+ tail = {0}{1}
+ mean = {1}{1}
+ variance = {0}{1}
+ median = {1}{1}
+ mode = 1
+ pmf-at = {0}{1}
+ cdf-at = {0}{1}
+ sf-at = {1}{1}
+============================================================
+============================================================
+TEST 4: distribution-poisson
+============================================================
+object p1
+ type = Distribution
+ state = solved
+ kind = poisson
+ lambda = {1}{1}
+ max-k = 3
+ var = X
+ support = {0}{1}{2}{3}
+ pmf = {{4598493}{12500000}}{{4598493}{12500000}}{{4598493}{25000000}}{{1532831}{25000000}}
+ cdf = {{4598493}{12500000}}{{4598493}{6250000}}{{4598493}{5000000}}{{1532831}{1562500}}
+ mass = {1532831}{1562500}
+ tail = {29669}{1562500}
+ mean = {1}{1}
+ variance = {1}{1}
+ median = {1}{1}
+ mode = 0
+ pmf-at = {4598493}{25000000}
+ cdf-at = {4598493}{5000000}
+ sf-at = {401507}{5000000}
+object p2
+ type = Distribution
+ state = solved
+ kind = poisson
+ lambda = {2}{1}
+ max-k = 0
+ var = X
+ support = {0}
+ pmf = {{1691691}{12500000}}
+ cdf = {{1691691}{12500000}}
+ mass = {1691691}{12500000}
+ tail = {10808309}{12500000}
+ mean = {2}{1}
+ variance = {2}{1}
+ median = {0}{1}
+ mode = 0
+ pmf-at = {1691691}{6250000}
+ cdf-at = {5075073}{12500000}
+ sf-at = {7424927}{12500000}
+============================================================
+============================================================
+TEST 5: distribution-errors
+============================================================
+Package tccore Info: There is no object 'e1'. Create it before reading it.
+Package tccore Info: Invalid value 'unknown'. Expected another value of this key.
+Package tccore Info: Invalid value '0'. Expected an integer.
+Package tccore Info: Invalid value '3/2'. Expected another value of this key.
+Package tccore Info: Invalid value '6'. Expected an integer.
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: Invalid value '-1'. Expected an integer.
 ============================================================
