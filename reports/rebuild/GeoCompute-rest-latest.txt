@@ -1,5 +1,5 @@
 status: failure
-sha: 4b0d9b2742ddb62de2f79bf0a0e0120d399fca3e
+sha: 05a99e726feb8318d1652a269c54b3d264ec9fa5
 job: GeoCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -28,25 +28,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-[G1] GeoCompute/Conic (pdflatex) c1.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c3.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c6.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c7.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c9.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c11.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c14.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c15.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c16.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c21.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c22.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c29.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c30.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c40.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c41.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c42.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c45.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c46.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c51.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/Conic (pdflatex) c55.foci: mong đợi '(0,0),(0,0)', nhận '(-0,0),(0,0)'
-[G1] GeoCompute/conic: còn 37 sai khác nữa
-HỎNG: 22 lỗi
+HỎNG: 1 lỗi
