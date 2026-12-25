@@ -1,5 +1,5 @@
 status: failure
-sha: 804f43bcef2339038686e2a64f30b4a67e2d034c
+sha: 660ecbdd2b724fd02cbe2aa25c042a1327da012b
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,21 +13,22 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
 [doc] LinAlgCompute: `l3build doc` trả mã 1
-m/n/9 \seq_set_from_clist:NV \l__fastlinalg_d_vals_se
-q \l__fastlinalg_d_vals_tl 
-[67]) (./fastlinalg-draw-region.dtx [68] [69]
-Overfull \hbox (65.09087pt too wide) in paragraph at lines 245--245
- [][]              \T5/lmtt/m/n/9 { \seq_item:Nn \l__fastlinalg_rdraw_iseq_seq 
-{ \l__fastlinalg_rdraw_idx_int } } 
+tl_set:Ne \l__fastlinalg_d_xname_tl { \seq_item:Nn
+ \l__fastlinalg_names_seq { 1 } } 
 
-Overfull \hbox (46.1909pt too wide) in paragraph at lines 245--245
- [][]          \T5/lmtt/m/n/9 { \seq_item:Nn \l__fastlinalg_rdraw_nseq_seq { \l
-__fastlinalg_rdraw_idx_int } } 
-[70]
-Overfull \hbox (69.81586pt too wide) in paragraph at lines 245--245
- [][]            \T5/lmtt/m/n/9 \int_step_inline:nnn { \l__fastlinalg_reg_bot_i
-nt } { \l__fastlinalg_reg_top_int } 
-[71]) (./fastlinalg-draw-objective.dtx [72] [73] [74]) [75] (./fastlinalg.aux)
+Overfull \hbox (60.36588pt too wide) in paragraph at lines 221--221
+ [][]        \T5/lmtt/m/n/9 \tl_set:Ne \l__fastlinalg_d_yname_tl { \seq_item:Nn
+ \l__fastlinalg_names_seq { 2 } } 
+
+Overfull \hbox (60.36588pt too wide) in paragraph at lines 221--221
+ [][]            \T5/lmtt/m/n/9 \seq_map_inline:Nn \l__fastlinalg_eqs_seq { \__
+fastlinalg_d_collect_eq:n {##1} } 
+
+Overfull \hbox (27.29094pt too wide) in paragraph at lines 221--221
+ [][]            \T5/lmtt/m/n/9 \seq_set_from_clist:NV \l__fastlinalg_d_vals_se
+q \l__fastlinalg_d_vals_tl 
+[67]) (./fastlinalg-draw-region.dtx [68] [69] [70] [71])
+(./fastlinalg-draw-objective.dtx [72] [73] [74]) [75] (./fastlinalg.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -63,27 +64,13 @@ ive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
 temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
 e/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/
 lmtti10.pfb>
-Output written on fastlinalg.pdf (75 pages, 549592 bytes).
+Output written on fastlinalg.pdf (75 pages, 549750 bytes).
 Transcript written on fastlinalg.log.
  ! Compilation failed
-
-[install] LinAlgCompute: [T7] page-01.png: thiếu dòng trong figures.md5; [T7] page-02.png: thiếu dòng trong figures.md5; [T7] page-03.png: thiếu dòng trong figures.md5
-[oracle-self-test] LinAlgCompute/objective: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py --self-test` trả mã 1
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py", line 706, in <module>
-    cli(sys.modules[__name__])
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 120, in cli
-    _self_test(module)
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 103, in _self_test
-    raise AssertionError(f"EXAMPLE[{idx}]: mong đợi {expected!r}, nhận {got!r}")
-AssertionError: EXAMPLE[4]: mong đợi {'coeffs': '1, 1, 0', 'max-status': 'attained', 'max-value': '3', 'max-point': '(3, 0)', 'max-unique': 'false', 'min-status': 'attained', 'min-value': '0', 'min-point': '(0, 0)', 'min-unique': 'true', 'vertex-values': '0, 7/3, 7/2'}, nhận {'coeffs': '1, 1, 0', 'max-status': 'attained', 'max-value': '3', 'max-point': '(2, 1)', 'max-unique': 'false', 'min-status': 'attained', 'min-value': '0', 'min-point': '(0, 0)', 'min-unique': 'true', 'vertex-values': '0, 7/2, 7/3'}
 
 [G1] LinAlgCompute/Objective (pdflatex) c2.max-point: mong đợi '(0, 0)', nhận '(1, 3/2)'
 [G1] LinAlgCompute/Objective (pdflatex) c2.min-point: mong đợi '(0, 0)', nhận '(1, 3/2)'
 [G1] LinAlgCompute/Objective (pdflatex) c141.max-point: mong đợi '(0, 0)', nhận '(3/2, 5/8)'
 [G1] LinAlgCompute/Reaction (pdflatex) c13.coefficients: mong đợi '1, 1', nhận '1'
 [G1] LinAlgCompute/Reaction (pdflatex) c92.coefficients: mong đợi '2, 1', nhận '2'
-[T7] page-01.png: thiếu dòng trong figures.md5
-[T7] page-02.png: thiếu dòng trong figures.md5
-[T7] page-03.png: thiếu dòng trong figures.md5
-HỎNG: 11 lỗi
+HỎNG: 6 lỗi
