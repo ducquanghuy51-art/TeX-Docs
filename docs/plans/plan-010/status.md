@@ -73,10 +73,10 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Set-D | P-Set-C |  | chưa làm | | |  |
 | P-Seq-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 4 đối tượng (Progression, Formula, Sum, Finance) |
 | P-Seq-B | P-Seq-A |  | đang làm | rebuild | | `866f1ce8`; bộ khung 4 đối tượng fastseq (`check.py fast` đạt) |
-| P-Seq-O-progression | P-Seq-B |  | chưa làm | | |  |
-| P-Seq-O-formula | P-Seq-B |  | chưa làm | | |  |
-| P-Seq-O-sum | P-Seq-B |  | chưa làm | | |  |
-| P-Seq-O-finance | P-Seq-B |  | chưa làm | | |  |
+| P-Seq-O-progression | P-Seq-B |  | đang làm | rebuild | | `cc072b67`; AP/GP chính xác + oracle + test |
+| P-Seq-O-formula | P-Seq-B |  | đang làm | rebuild | | `539841cb`; `tc_expr_rat:nnN` + oracle + test |
+| P-Seq-O-sum | P-Seq-B |  | đang làm | rebuild | | `539841cb`; `tc_expr_rat:nnN` + oracle + test |
+| P-Seq-O-finance | P-Seq-B |  | đang làm | rebuild | | `cc072b67`; simple/compound/annuity/loan + oracle + test |
 | P-Seq-C | P-Seq-O-progression, P-Seq-O-formula, P-Seq-O-sum, P-Seq-O-finance |  | chưa làm | | |  |
 | P-Seq-D | P-Seq-C |  | chưa làm | | |  |
 | P-Trig-A | P-LinAlg-D | M | xong | rebuild | local | 53/53 lệnh cũ, 5 đối tượng (Angle, Equation, Transform, Wave, Triangle) |
