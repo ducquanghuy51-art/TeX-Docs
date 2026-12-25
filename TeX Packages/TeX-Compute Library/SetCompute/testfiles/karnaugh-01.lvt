@@ -3,10 +3,21 @@
 \usepackage{fastset}
 \begin{document}
 \START
-\TEST{Karnaugh stub}{
+\TEST{Karnaugh 2-var}{
   \SetSolveKarnaugh{id=k1, minterms={0, 1, 2}, vars={a, b}}
   \SetVal{from=k1.simplified, into=\res}\TYPE{\res}
   \SetVal{from=k1.implicants, into=\res}\TYPE{\res}
   \SetVal{from=k1.literal-count, into=\res}\TYPE{\res}
+}
+\TEST{Karnaugh 3-var}{
+  \SetSolveKarnaugh{id=k2, minterms={0, 2, 5, 7}, vars={a, b, c}}
+  \SetVal{from=k2.simplified, into=\res}\TYPE{\res}
+  \SetVal{from=k2.implicants, into=\res}\TYPE{\res}
+  \SetVal{from=k2.literal-count, into=\res}\TYPE{\res}
+}
+\TEST{Karnaugh tautology}{
+  \SetSolveKarnaugh{id=k3, minterms={0, 1, 2, 3}, vars={a, b}}
+  \SetVal{from=k3.simplified, into=\res}\TYPE{\res}
+  \SetVal{from=k3.literal-count, into=\res}\TYPE{\res}
 }
 \END
