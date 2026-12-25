@@ -6,9 +6,15 @@ TEST 1: order-count
 object oa
  type = Count
  state = defined
+ op = comb
+ n = 5
+ k = 2
 object ob
  type = Count
  state = defined
+ op = comb
+ n = 5
+ k = 2
 ============================================================
 ============================================================
 TEST 2: order-newton
@@ -16,9 +22,19 @@ TEST 2: order-newton
 object oa
  type = Newton
  state = defined
+ expr = 2x+3y
+ var = x
+ find-power = 3
+ find-max-coeff = false
+ order = desc
 object ob
  type = Newton
  state = defined
+ expr = 2x+3y
+ var = x
+ find-power = 3
+ find-max-coeff = false
+ order = desc
 ============================================================
 ============================================================
 TEST 3: order-classical
@@ -26,9 +42,15 @@ TEST 3: order-classical
 object oa
  type = Classical
  state = defined
+ favorable = C(5,2)
+ omega = C(10,2)
+ complement = 0
 object ob
  type = Classical
  state = defined
+ favorable = C(5,2)
+ omega = C(10,2)
+ complement = 0
 ============================================================
 ============================================================
 TEST 4: order-urn
@@ -36,9 +58,19 @@ TEST 4: order-urn
 object oa
  type = Urn
  state = defined
+ items = red:3, blue:2
+ draw = 2
+ event = red=2
+ replace = 0
+ ordered = 0
 object ob
  type = Urn
  state = defined
+ items = red:3, blue:2
+ draw = 2
+ event = red=2
+ replace = 0
+ ordered = 0
 ============================================================
 ============================================================
 TEST 5: order-incexc
@@ -46,9 +78,13 @@ TEST 5: order-incexc
 object oa
  type = IncExc
  state = defined
+ sets = A:40, B:30, A&B:12
+ universe = 100
 object ob
  type = IncExc
  state = defined
+ sets = A:40, B:30, A&B:12
+ universe = 100
 ============================================================
 ============================================================
 TEST 6: order-events
@@ -56,9 +92,19 @@ TEST 6: order-events
 object oa
  type = Events
  state = defined
+ event-probs = A:1/2, B:1/3, A&B:1/6
+ count = 2
+ names = A, B
+ independent = false
+ mutually-exclusive = false
 object ob
  type = Events
  state = defined
+ event-probs = A:1/2, B:1/3, A&B:1/6
+ count = 2
+ names = A, B
+ independent = false
+ mutually-exclusive = false
 ============================================================
 ============================================================
 TEST 7: order-tree
@@ -66,9 +112,25 @@ TEST 7: order-tree
 object oa
  type = Tree
  state = defined
+ branches = A/1/3, B/2/3
+ children = A/W/1/2, A/L/1/2
+ root-label = S
+ branch-names = A, B
+ branch-probs = 1/3, 2/3
+ child-parents = A, A
+ child-names = W, L
+ child-probs = 1/2, 1/2
 object ob
  type = Tree
  state = defined
+ branches = A/1/3, B/2/3
+ children = A/W/1/2, A/L/1/2
+ root-label = S
+ branch-names = A, B
+ branch-probs = 1/3, 2/3
+ child-parents = A, A
+ child-names = W, L
+ child-probs = 1/2, 1/2
 ============================================================
 ============================================================
 TEST 8: order-table
@@ -76,9 +138,25 @@ TEST 8: order-table
 object oa
  type = Table
  state = defined
+ counts = 10, 20; 30, 40
+ nrows = 2
+ ncols = 2
+ cells = 10, 20, 30, 40
+ rows = R1, R2
+ cols = C1, C2
+ row-labels = Male, Female
+ col-labels = Pass, Fail
 object ob
  type = Table
  state = defined
+ counts = 10, 20; 30, 40
+ nrows = 2
+ ncols = 2
+ cells = 10, 20, 30, 40
+ rows = R1, R2
+ cols = C1, C2
+ row-labels = Male, Female
+ col-labels = Pass, Fail
 ============================================================
 ============================================================
 TEST 9: order-distribution
@@ -86,9 +164,17 @@ TEST 9: order-distribution
 object oa
  type = Distribution
  state = defined
+ kind = binomial
+ n = 5
+ p = {1}{2}
+ var = x
 object ob
  type = Distribution
  state = defined
+ kind = binomial
+ n = 5
+ p = {1}{2}
+ var = x
 ============================================================
 ============================================================
 TEST 10: order-rv
@@ -96,7 +182,11 @@ TEST 10: order-rv
 object oa
  type = RV
  state = defined
+ dist = 0/1/4, 1/1/2, 2/1/4
+ var = x
 object ob
  type = RV
  state = defined
+ dist = 0/1/4, 1/1/2, 2/1/4
+ var = x
 ============================================================
