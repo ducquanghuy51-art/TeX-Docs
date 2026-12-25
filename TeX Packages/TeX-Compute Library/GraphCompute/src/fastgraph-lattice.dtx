@@ -80,7 +80,7 @@
           \l_@@_lt_xa_int \l_@@_lt_ya_int
         \exp_args:Nf \@@_lt_xy:nNN { \seq_item:Nn #1 { -1 } }
           \l_@@_lt_xb_int \l_@@_lt_yb_int
-        \int_compare:nNnTF { \@@_lt_cross: } <= { 0 }
+        \int_compare:nTF { \@@_lt_cross: <= 0 }
           { \seq_pop_right:NN #1 \l_@@_lt_tmp_tl }
           { \prg_break: }
       }

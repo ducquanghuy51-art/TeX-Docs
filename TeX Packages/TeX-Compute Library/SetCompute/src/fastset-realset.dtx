@@ -97,9 +97,8 @@
                       { \bool_set_false:N \l_@@_rs_in_bool }
                   }
                   {
-                    \int_compare:nNnT
-                      { \tc_rat_cmp:VV \l_@@_rs_pv_tl \l_@@_rs_lv_tl }
-                      <= { 0 }
+                    \int_compare:nT
+                      { \tc_rat_cmp:VV \l_@@_rs_pv_tl \l_@@_rs_lv_tl <= 0 }
                       { \bool_set_false:N \l_@@_rs_in_bool }
                   }
               }
@@ -113,9 +112,8 @@
                       { \bool_set_false:N \l_@@_rs_in_bool }
                   }
                   {
-                    \int_compare:nNnT
-                      { \tc_rat_cmp:VV \l_@@_rs_pv_tl \l_@@_rs_uv_tl }
-                      >= { 0 }
+                    \int_compare:nT
+                      { \tc_rat_cmp:VV \l_@@_rs_pv_tl \l_@@_rs_uv_tl >= 0 }
                       { \bool_set_false:N \l_@@_rs_in_bool }
                   }
               }

@@ -114,14 +114,14 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Func-D | P-Func-C |  | chưa làm | | |  |
 | P-Geo-A | P-LinAlg-D | M | xong | rebuild | local | 162/162 lệnh cũ, 8 đối tượng (Point, Line, Circle, Triangle, Polygon, Conic, Transform, Solid) |
 | P-Geo-B | P-Geo-A |  | đang làm | rebuild | | `04d1d20e`; bộ khung 8 đối tượng fastgeo (`check.py fast` đạt) |
-| P-Geo-O-point | P-Geo-B |  | chưa làm | | |  |
-| P-Geo-O-line | P-Geo-B |  | chưa làm | | |  |
-| P-Geo-O-circle | P-Geo-B |  | chưa làm | | |  |
-| P-Geo-O-triangle | P-Geo-B |  | chưa làm | | |  |
-| P-Geo-O-polygon | P-Geo-B |  | chưa làm | | |  |
-| P-Geo-O-conic | P-Geo-B |  | chưa làm | | |  |
-| P-Geo-O-transform | P-Geo-B |  | chưa làm | | |  |
-| P-Geo-O-solid | P-Geo-B |  | chưa làm | | |  |
+| P-Geo-O-point | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; khoảng cách/trung điểm + oracle |
+| P-Geo-O-line | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; đường qua 2 điểm + oracle |
+| P-Geo-O-circle | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; diện tích/chu vi/phương tích + oracle |
+| P-Geo-O-triangle | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; diện tích/chu vi/trọng tâm + oracle |
+| P-Geo-O-polygon | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; shoelace/chu vi + oracle |
+| P-Geo-O-conic | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; elip (tâm sai/tiêu điểm/diện tích) + oracle |
+| P-Geo-O-transform | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; tịnh tiến + oracle |
+| P-Geo-O-solid | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; hình cầu (thể tích/diện tích) + oracle |
 | P-Geo-C | P-Geo-O-point, P-Geo-O-line, P-Geo-O-circle, P-Geo-O-triangle, P-Geo-O-polygon, P-Geo-O-conic, P-Geo-O-transform, P-Geo-O-solid |  | chưa làm | | |  |
 | P-Geo-D | P-Geo-C |  | chưa làm | | |  |
 | R5-01 | mọi P-*-D |  | chưa làm | | |  |

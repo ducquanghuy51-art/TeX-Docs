@@ -99,13 +99,13 @@
 \cs_new_protected:Npn \@@_ds_quartiles:
   {
     \int_set:Nn \l_@@_ds_n_int { \seq_count:N \l_@@_ds_xs_seq }
-    \int_compare:nNnTF { \l_@@_ds_n_int } >= { 2 }
+    \int_compare:nTF { \l_@@_ds_n_int >= 2 }
       {
         \seq_clear:N \l_@@_ds_lo_seq
         \seq_clear:N \l_@@_ds_hi_seq
         \int_step_inline:nn { \l_@@_ds_n_int }
           {
-            \int_compare:nNnT {##1} <= { \int_div_truncate:nn
+            \int_compare:nT { ##1 <= \int_div_truncate:nn
                 { \l_@@_ds_n_int } { 2 } }
               { \seq_put_right:Ne \l_@@_ds_lo_seq
                   { \seq_item:Nn \l_@@_ds_xs_seq {##1} } }

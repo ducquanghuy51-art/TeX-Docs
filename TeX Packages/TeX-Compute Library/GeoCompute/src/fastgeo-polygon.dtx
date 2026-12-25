@@ -57,7 +57,7 @@
     \regex_extract_all:NVN \c_@@_pg_pt_regex
       \l_@@_pg_pts_tl \l_@@_pg_raw_seq
     \int_set:Nn \l_@@_pg_n_int { \seq_count:N \l_@@_pg_raw_seq }
-    \int_compare:nNnTF { \l_@@_pg_n_int } >= { 3 }
+    \int_compare:nTF { \l_@@_pg_n_int >= 3 }
       { \@@_pg_compute: }
       { \tc_object_fail:nnn { bad-input } { } { points } }
   }

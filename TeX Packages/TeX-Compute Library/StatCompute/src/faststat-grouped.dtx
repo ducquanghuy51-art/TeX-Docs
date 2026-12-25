@@ -134,9 +134,8 @@
           { \l_@@_gp_f_fp * ( \l_@@_gp_hi_fp - \l_@@_gp_mn_fp )^2 }
         \bool_if:NF \l_@@_gp_done_bool
           {
-            \fp_compare:nNnT
-              { \l_@@_gp_cum_fp + \l_@@_gp_f_fp }
-              >= { \l_@@_gp_n_fp / 2 }
+            \fp_compare:nT
+              { \l_@@_gp_cum_fp + \l_@@_gp_f_fp >= \l_@@_gp_n_fp / 2 }
               {
                 \fp_set:Nn \l_@@_gp_med_fp
                   {
