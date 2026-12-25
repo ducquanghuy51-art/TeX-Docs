@@ -6,14 +6,30 @@
 %
 % \section{Urn}
 %
-% Stub for |Urn| (to be implemented in P-Prob-O-urn).
+% Exact urn-draw probability using \pkg{tccore} arbitrary-precision
+% integers (\cs{tc_bigint_*}) and rationals (\cs{tc_rat_*}), reusing
+% \cs{fastprob_count_fact:n}, \cs{fastprob_count_perm:nn}, and
+% \cs{fastprob_count_comb:nn}. No floating-point arithmetic is used.
+%
+% For a draw of $r$ items from $N = \sum_{i=1}^m c_i$ items:
+% \begin{itemize}
+%   \item Without replacement, unordered: $n(\Omega) = C(N,r)$, weight
+%     $\prod C(c_i, k_i)$.
+%   \item Without replacement, ordered: $n(\Omega) = A(N,r)$, weight
+%     $r! \prod C(c_i, k_i)$.
+%   \item With replacement (both ordered and unordered):
+%     $n(\Omega) = N^r$, multinomial weight
+%     $\binom{r}{k_1,\dots,k_m} \prod c_i^{k_i}$, giving the exact
+%     i.i.d.\ probability model.
+% \end{itemize}
 %
 % \begin{function}{\fastprob_urn_define:}
 %   \begin{syntax}
 %     \cs{fastprob_urn_define:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   Not expandable.
+%   Validates and stores |items|, |draw|, |event|, |replace|, and
+%   |ordered|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastprob_urn_solve:}
@@ -21,8 +37,8 @@
 %     \cs{fastprob_urn_solve:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   Stub (not implemented yet).
-%   Not expandable.
+%   Computes |n-a|, |n-omega|, |prob|, |complement-count|, and
+%   |complement-prob|. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -34,13 +50,544 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
+\cs_generate_variant:Nn \prop_item:Nn { Ne }
+\cs_generate_variant:Nn \prop_put:Nnn { Nee, NVe, NVn }
+\cs_generate_variant:Nn \prop_if_in:NnTF { NVTF }
+\cs_generate_variant:Nn \regex_match:nnTF { nVTF }
+\cs_generate_variant:Nn \regex_match:NnTF { NVTF }
+\cs_generate_variant:Nn \regex_extract_all:NnN { NVN }
+\cs_generate_variant:Nn \str_if_eq:nnT { VnT }
+\cs_generate_variant:Nn \str_if_eq:nnTF { VnTF }
+\cs_generate_variant:Nn \str_case:nnF { VnF }
+\cs_generate_variant:Nn \tc_object_fail:nnn { nVn }
+\prop_new:N \l_@@_urn_cap_prop
+\prop_new:N \l_@@_urn_suf_prop
+\prop_new:N \l_@@_urn_cur_prop
+\seq_new:N \l_@@_urn_nm_seq
+\seq_new:N \l_@@_urn_tok_seq
+\seq_new:N \l_@@_urn_match_seq
+\clist_new:N \l_@@_urn_items_clist
+\tl_new:N \l_@@_urn_tmp_tl
+\tl_new:N \l_@@_urn_val_tl
+\tl_new:N \l_@@_urn_nm_tl
+\tl_new:N \l_@@_urn_ct_tl
+\tl_new:N \l_@@_urn_tok_tl
+\tl_new:N \l_@@_urn_op_tl
+\tl_new:N \l_@@_urn_rhs_tl
+\tl_new:N \l_@@_urn_ev_tl
+\tl_new:N \l_@@_urn_acc_tl
+\tl_new:N \l_@@_urn_num_tl
+\tl_new:N \l_@@_urn_den_tl
+\tl_new:N \l_@@_urn_w_tl
+\tl_new:N \l_@@_urn_t_tl
+\tl_new:N \l_@@_urn_p_tl
+\str_new:N \l_@@_urn_ev_str
+\int_new:N \l_@@_urn_m_int
+\int_new:N \l_@@_urn_tot_int
+\int_new:N \l_@@_urn_d_int
+\int_new:N \l_@@_urn_i_int
+\int_new:N \l_@@_urn_n_int
+\int_new:N \l_@@_urn_s_int
+\int_new:N \l_@@_urn_c_int
+\bool_new:N \l_@@_urn_rep_bool
+\bool_new:N \l_@@_urn_ord_bool
+\regex_const:Nn \c_@@_urn_item_regex
+  { \A \s* ( [A-Za-z][A-Za-z0-9\-]* ) \s* : \s* ( \d+ ) \s* \Z }
+\regex_const:Nn \c_@@_urn_tok_regex
+  {
+    [A-Za-z][A-Za-z0-9\-]* | >= | <= | != | = | > | < |
+    \d+ | \( | \) | \S
+  }
+\regex_const:Nn \c_@@_urn_rel_regex
+  { \A (?: >= | <= | != | = | > | < ) \Z }
+\regex_const:Nn \c_@@_urn_num_regex { \A \d+ \Z }
+%    \end{macrocode}
+%
+% \subsection{Expandable comparison helper}
+%
+%    \begin{macrocode}
+\prg_new_conditional:Npnn \@@_urn_cmp:nnn #1#2#3 { p }
+  {
+    \str_case:nnF {#2}
+      {
+        { = }  { \@@_urn_cmp_eq:nn {#1} {#3} }
+        { != } { \@@_urn_cmp_ne:nn {#1} {#3} }
+        { < }  { \@@_urn_cmp_lt:nn {#1} {#3} }
+        { <= } { \@@_urn_cmp_le:nn {#1} {#3} }
+        { > }  { \@@_urn_cmp_gt:nn {#1} {#3} }
+        { >= } { \@@_urn_cmp_ge:nn {#1} {#3} }
+      }
+      { \prg_return_false: }
+  }
+\cs_new:Npn \@@_urn_cmp_eq:nn #1#2
+  {
+    \int_compare:nNnTF { \prop_item:Nn \l_@@_urn_cur_prop {#1} } = {#2}
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\cs_new:Npn \@@_urn_cmp_ne:nn #1#2
+  {
+    \int_compare:nNnTF { \prop_item:Nn \l_@@_urn_cur_prop {#1} } = {#2}
+      { \prg_return_false: } { \prg_return_true: }
+  }
+\cs_new:Npn \@@_urn_cmp_lt:nn #1#2
+  {
+    \int_compare:nNnTF { \prop_item:Nn \l_@@_urn_cur_prop {#1} } < {#2}
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\cs_new:Npn \@@_urn_cmp_le:nn #1#2
+  {
+    \int_compare:nNnTF { \prop_item:Nn \l_@@_urn_cur_prop {#1} } > {#2}
+      { \prg_return_false: } { \prg_return_true: }
+  }
+\cs_new:Npn \@@_urn_cmp_gt:nn #1#2
+  {
+    \int_compare:nNnTF { \prop_item:Nn \l_@@_urn_cur_prop {#1} } > {#2}
+      { \prg_return_true: } { \prg_return_false: }
+  }
+\cs_new:Npn \@@_urn_cmp_ge:nn #1#2
+  {
+    \int_compare:nNnTF { \prop_item:Nn \l_@@_urn_cur_prop {#1} } < {#2}
+      { \prg_return_false: } { \prg_return_true: }
+  }
+%    \end{macrocode}
+%
+% \subsection{Validation and define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_urn_fail:nn #1#2
+  {
+    \tc_object_if_ok:T
+      { \tc_object_fail:nnn { bad-input } {#1} {#2} }
+  }
+\cs_generate_variant:Nn \@@_urn_fail:nn { Vn, en }
+\cs_new_protected:Npn \@@_urn_read_bool:n #1
+  {
+    \tc_key_if_given:nTF {#1}
+      {
+        \tc_key_get:nN {#1} \l_@@_urn_tmp_tl
+        \exp_args:NnV \tc_value_read:nnNTF
+          { bool } \l_@@_urn_tmp_tl \l_@@_urn_val_tl
+          { \tc_object_put:nV {#1} \l_@@_urn_val_tl }
+          { \@@_urn_fail:Vn \l_@@_urn_tmp_tl { bool } }
+      }
+      { \tc_object_put:nn {#1} { 0 } }
+  }
+\cs_new_protected:Npn \@@_urn_read_draw:
+  {
+    \tc_key_get:nN { draw } \l_@@_urn_tmp_tl
+    \exp_args:NnV \tc_value_read:nnNTF
+      { int } \l_@@_urn_tmp_tl \l_@@_urn_val_tl
+      {
+        \int_compare:nNnTF
+          { \tc_bigint_sign:n { \l_@@_urn_val_tl } } < { 0 }
+          { \@@_urn_fail:Vn \l_@@_urn_tmp_tl { int } }
+          { \tc_object_put:nV { draw } \l_@@_urn_val_tl }
+      }
+      { \@@_urn_fail:Vn \l_@@_urn_tmp_tl { int } }
+  }
 \cs_new_protected:Npn \fastprob_urn_define:
   {
-    \prg_do_nothing:
+    \tc_key_get:nN { items } \l_@@_urn_tmp_tl
+    \tl_if_blank:VTF \l_@@_urn_tmp_tl
+      { \@@_urn_fail:nn { } { items } }
+      { \tc_object_put:nV { items } \l_@@_urn_tmp_tl }
+    \tc_object_if_ok:T { \@@_urn_read_draw: }
+    \tc_object_if_ok:T
+      {
+        \tc_key_get:nN { event } \l_@@_urn_tmp_tl
+        \tl_if_blank:VTF \l_@@_urn_tmp_tl
+          { \@@_urn_fail:nn { } { event } }
+          { \tc_object_put:nV { event } \l_@@_urn_tmp_tl }
+      }
+    \tc_object_if_ok:T { \@@_urn_read_bool:n { replace } }
+    \tc_object_if_ok:T { \@@_urn_read_bool:n { ordered } }
+  }
+%    \end{macrocode}
+%
+% \subsection{Parsing items}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_urn_parse_items:
+  {
+    \prop_clear:N \l_@@_urn_cap_prop
+    \prop_clear:N \l_@@_urn_suf_prop
+    \prop_clear:N \l_@@_urn_cur_prop
+    \seq_clear:N \l_@@_urn_nm_seq
+    \int_zero:N \l_@@_urn_tot_int
+    \tl_set:Ne \l_@@_urn_tmp_tl { \tc_object_item:n { items } }
+    \clist_set:NV \l_@@_urn_items_clist \l_@@_urn_tmp_tl
+    \int_compare:nNnTF { \clist_count:N \l_@@_urn_items_clist } = { 0 }
+      { \@@_urn_fail:nn { } { items } }
+      {
+        \clist_map_inline:Nn \l_@@_urn_items_clist
+          { \@@_urn_add_item:n {##1} }
+      }
+    \tc_object_if_ok:T { \@@_urn_build_suffix: }
+  }
+\cs_new_protected:Npn \@@_urn_add_item:n #1
+  {
+    \tc_object_if_ok:T
+      {
+        \regex_extract_once:NnNTF \c_@@_urn_item_regex {#1}
+          \l_@@_urn_match_seq
+          {
+            \tl_set:Ne \l_@@_urn_nm_tl
+              { \seq_item:Nn \l_@@_urn_match_seq { 2 } }
+            \tl_set:Ne \l_@@_urn_ct_tl
+              { \seq_item:Nn \l_@@_urn_match_seq { 3 } }
+            \@@_urn_check_item:
+          }
+          { \@@_urn_fail:nn {#1} { items } }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_check_item:
+  {
+    \str_case:VnF \l_@@_urn_nm_tl
+      {
+        { and } { \@@_urn_fail:Vn \l_@@_urn_nm_tl { items } }
+        { or }  { \@@_urn_fail:Vn \l_@@_urn_nm_tl { items } }
+        { not } { \@@_urn_fail:Vn \l_@@_urn_nm_tl { items } }
+      }
+      {
+        \prop_if_in:NVTF \l_@@_urn_cap_prop \l_@@_urn_nm_tl
+          { \@@_urn_fail:Vn \l_@@_urn_nm_tl { items } }
+          { \@@_urn_store_item: }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_store_item:
+  {
+    \int_set:Nn \l_@@_urn_c_int { \l_@@_urn_ct_tl }
+    \int_compare:nNnTF { \l_@@_urn_c_int } < { 1 }
+      { \@@_urn_fail:Vn \l_@@_urn_ct_tl { items } }
+      {
+        \seq_put_right:NV \l_@@_urn_nm_seq \l_@@_urn_nm_tl
+        \prop_put:NVe \l_@@_urn_cap_prop \l_@@_urn_nm_tl
+          { \int_use:N \l_@@_urn_c_int }
+        \prop_put:NVn \l_@@_urn_cur_prop \l_@@_urn_nm_tl { 0 }
+        \int_add:Nn \l_@@_urn_tot_int { \l_@@_urn_c_int }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_build_suffix:
+  {
+    \int_set:Nn \l_@@_urn_m_int { \seq_count:N \l_@@_urn_nm_seq }
+    \int_zero:N \l_@@_urn_s_int
+    \int_step_inline:nnnn { \l_@@_urn_m_int } { -1 } { 1 }
+      {
+        \prop_put:Nee \l_@@_urn_suf_prop {##1}
+          { \int_use:N \l_@@_urn_s_int }
+        \tl_set:Ne \l_@@_urn_nm_tl
+          { \seq_item:Nn \l_@@_urn_nm_seq {##1} }
+        \int_add:Nn \l_@@_urn_s_int
+          { \prop_item:Ne \l_@@_urn_cap_prop { \l_@@_urn_nm_tl } }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Event recursive-descent parser}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_urn_ev_fail:
+  { \@@_urn_fail:Vn \l_@@_urn_ev_str { event } }
+\cs_new_protected:Npn \@@_urn_peek:
+  {
+    \int_compare:nNnTF { \l_@@_urn_i_int } > { \l_@@_urn_n_int }
+      { \tl_clear:N \l_@@_urn_tok_tl }
+      {
+        \tl_set:Ne \l_@@_urn_tok_tl
+          { \seq_item:Nn \l_@@_urn_tok_seq { \l_@@_urn_i_int } }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_parse_ev:
+  {
+    \str_set:Ne \l_@@_urn_ev_str { \tc_object_item:n { event } }
+    \tl_clear:N \l_@@_urn_ev_tl
+    \regex_extract_all:NVN \c_@@_urn_tok_regex
+      \l_@@_urn_ev_str \l_@@_urn_tok_seq
+    \int_set:Nn \l_@@_urn_n_int { \seq_count:N \l_@@_urn_tok_seq }
+    \int_set:Nn \l_@@_urn_i_int { 1 }
+    \int_compare:nNnTF { \l_@@_urn_n_int } = { 0 }
+      { \@@_urn_ev_fail: }
+      { \@@_urn_ev_or: }
+    \tc_object_if_ok:T
+      {
+        \int_compare:nNnF { \l_@@_urn_i_int } > { \l_@@_urn_n_int }
+          { \@@_urn_ev_fail: }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_ev_or:
+  {
+    \@@_urn_ev_and:
+    \tc_object_if_ok:T { \@@_urn_ev_or_loop: }
+  }
+\cs_new_protected:Npn \@@_urn_ev_or_loop:
+  {
+    \tc_object_if_ok:T
+      {
+        \@@_urn_peek:
+        \str_if_eq:VnT \l_@@_urn_tok_tl { or }
+          {
+            \int_incr:N \l_@@_urn_i_int
+            \tl_put_right:Nn \l_@@_urn_ev_tl { || }
+            \@@_urn_ev_and:
+            \@@_urn_ev_or_loop:
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_ev_and:
+  {
+    \@@_urn_ev_not:
+    \tc_object_if_ok:T { \@@_urn_ev_and_loop: }
+  }
+\cs_new_protected:Npn \@@_urn_ev_and_loop:
+  {
+    \tc_object_if_ok:T
+      {
+        \@@_urn_peek:
+        \str_if_eq:VnT \l_@@_urn_tok_tl { and }
+          {
+            \int_incr:N \l_@@_urn_i_int
+            \tl_put_right:Nn \l_@@_urn_ev_tl { && }
+            \@@_urn_ev_not:
+            \@@_urn_ev_and_loop:
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_ev_not:
+  {
+    \tc_object_if_ok:T
+      {
+        \@@_urn_peek:
+        \str_if_eq:VnTF \l_@@_urn_tok_tl { not }
+          {
+            \int_incr:N \l_@@_urn_i_int
+            \tl_put_right:Nn \l_@@_urn_ev_tl { ! }
+            \@@_urn_ev_not:
+          }
+          { \@@_urn_ev_atom: }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_ev_atom:
+  {
+    \@@_urn_peek:
+    \str_if_eq:VnTF \l_@@_urn_tok_tl { ( }
+      {
+        \int_incr:N \l_@@_urn_i_int
+        \tl_put_right:Nn \l_@@_urn_ev_tl { ( }
+        \@@_urn_ev_or:
+        \tc_object_if_ok:T
+          {
+            \@@_urn_peek:
+            \str_if_eq:VnTF \l_@@_urn_tok_tl { ) }
+              {
+                \int_incr:N \l_@@_urn_i_int
+                \tl_put_right:Nn \l_@@_urn_ev_tl { ) }
+              }
+              { \@@_urn_ev_fail: }
+          }
+      }
+      { \@@_urn_ev_cond: }
+  }
+\cs_new_protected:Npn \@@_urn_ev_cond:
+  {
+    \tl_set_eq:NN \l_@@_urn_nm_tl \l_@@_urn_tok_tl
+    \prop_if_in:NVTF \l_@@_urn_cap_prop \l_@@_urn_nm_tl
+      {
+        \int_incr:N \l_@@_urn_i_int
+        \@@_urn_peek:
+        \tl_set_eq:NN \l_@@_urn_op_tl \l_@@_urn_tok_tl
+        \regex_match:NVTF \c_@@_urn_rel_regex \l_@@_urn_op_tl
+          { \@@_urn_ev_cond_rhs: }
+          { \@@_urn_ev_fail: }
+      }
+      { \@@_urn_ev_fail: }
+  }
+\cs_new_protected:Npn \@@_urn_ev_cond_rhs:
+  {
+    \int_incr:N \l_@@_urn_i_int
+    \@@_urn_peek:
+    \tl_set_eq:NN \l_@@_urn_rhs_tl \l_@@_urn_tok_tl
+    \regex_match:NVTF \c_@@_urn_num_regex \l_@@_urn_rhs_tl
+      {
+        \int_incr:N \l_@@_urn_i_int
+        \tl_put_right:Ne \l_@@_urn_ev_tl
+          {
+            \exp_not:N \@@_urn_cmp_p:nnn
+              { \l_@@_urn_nm_tl }
+              { \l_@@_urn_op_tl }
+              { \l_@@_urn_rhs_tl }
+          }
+      }
+      { \@@_urn_ev_fail: }
+  }
+%    \end{macrocode}
+%
+% \subsection{Exact counting and solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_urn_compute_den:
+  {
+    \bool_if:NTF \l_@@_urn_rep_bool
+      {
+        \tl_set:Ne \l_@@_urn_den_tl
+          {
+            \tc_bigint_pow:nn
+              { \int_use:N \l_@@_urn_tot_int }
+              { \int_use:N \l_@@_urn_d_int }
+          }
+      }
+      {
+        \bool_if:NTF \l_@@_urn_ord_bool
+          {
+            \tl_set:Ne \l_@@_urn_den_tl
+              {
+                \fastprob_count_perm:nn
+                  { \l_@@_urn_tot_int } { \l_@@_urn_d_int }
+              }
+          }
+          {
+            \tl_set:Ne \l_@@_urn_den_tl
+              {
+                \fastprob_count_comb:nn
+                  { \l_@@_urn_tot_int } { \l_@@_urn_d_int }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_count:
+  {
+    \tl_set:Nn \l_@@_urn_acc_tl { 0 }
+    \exp_args:Nnee \@@_urn_walk:nnn { 1 }
+      { \int_use:N \l_@@_urn_d_int } { 1 }
+    \tl_set_eq:NN \l_@@_urn_num_tl \l_@@_urn_acc_tl
+    \bool_lazy_and:nnT
+      { \bool_if_p:N \l_@@_urn_ord_bool }
+      { ! \bool_if_p:N \l_@@_urn_rep_bool }
+      {
+        \tl_set:Ne \l_@@_urn_t_tl
+          { \fastprob_count_fact:n { \l_@@_urn_d_int } }
+        \tl_set:Ne \l_@@_urn_num_tl
+          { \tc_bigint_mul:nn { \l_@@_urn_num_tl } { \l_@@_urn_t_tl } }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_walk:nnn #1#2#3
+  {
+    \int_compare:nNnTF {#1} > { \l_@@_urn_m_int }
+      { \int_compare:nNnT {#2} = { 0 } { \@@_urn_leaf:n {#3} } }
+      { \@@_urn_kind:nnn {#1} {#2} {#3} }
+  }
+\cs_new_protected:Npn \@@_urn_leaf:n #1
+  {
+    \exp_args:NV \bool_if:nT \l_@@_urn_ev_tl
+      {
+        \tl_set:Ne \l_@@_urn_acc_tl
+          { \tc_bigint_add:nn { \l_@@_urn_acc_tl } {#1} }
+      }
+  }
+\cs_new:Npn \@@_urn_lo:nn #1#2
+  {
+    \bool_if:NTF \l_@@_urn_rep_bool
+      { \int_compare:nNnTF {#1} = { \l_@@_urn_m_int } {#2} { 0 } }
+      {
+        \int_max:nn { 0 }
+          { #2 - \prop_item:Ne \l_@@_urn_suf_prop {#1} }
+      }
+  }
+\cs_new:Npn \@@_urn_hi:nn #1#2
+  {
+    \bool_if:NTF \l_@@_urn_rep_bool
+      {#2}
+      {
+        \int_min:nn {#2}
+          {
+            \prop_item:Ne \l_@@_urn_cap_prop
+              { \seq_item:Nn \l_@@_urn_nm_seq {#1} }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_kind:nnn #1#2#3
+  {
+    \int_step_inline:nnn
+      { \@@_urn_lo:nn {#1} {#2} }
+      { \@@_urn_hi:nn {#1} {#2} }
+      {
+        \prop_put:Nee \l_@@_urn_cur_prop
+          { \seq_item:Nn \l_@@_urn_nm_seq {#1} } {##1}
+        \@@_urn_weight:nnnn {#1} {##1} {#2} {#3}
+        \exp_args:Neee \@@_urn_walk:nnn { \int_eval:n { #1 + 1 } }
+          { \int_eval:n { #2 - ##1 } } { \l_@@_urn_w_tl }
+      }
+  }
+\cs_new_protected:Npn \@@_urn_weight:nnnn #1#2#3#4
+  {
+    \int_set:Nn \l_@@_urn_c_int
+      {
+        \prop_item:Ne \l_@@_urn_cap_prop
+          { \seq_item:Nn \l_@@_urn_nm_seq {#1} }
+      }
+    \bool_if:NTF \l_@@_urn_rep_bool
+      {
+        \tl_set:Ne \l_@@_urn_p_tl
+          { \tc_bigint_pow:nn { \int_use:N \l_@@_urn_c_int } {#2} }
+        \tl_set:Ne \l_@@_urn_t_tl
+          {
+            \tc_bigint_mul:nn
+              { \fastprob_count_comb:nn {#3} {#2} }
+              { \l_@@_urn_p_tl }
+          }
+      }
+      {
+        \tl_set:Ne \l_@@_urn_t_tl
+          { \fastprob_count_comb:nn { \l_@@_urn_c_int } {#2} }
+      }
+    \tl_set:Ne \l_@@_urn_w_tl
+      { \tc_bigint_mul:nn {#4} { \l_@@_urn_t_tl } }
+  }
+\cs_new_protected:Npn \@@_urn_store:
+  {
+    \tc_object_put:nV { n-a } \l_@@_urn_num_tl
+    \tc_object_put:nV { n-omega } \l_@@_urn_den_tl
+    \tl_set:Ne \l_@@_urn_t_tl
+      {
+        \exp_args:NVV \tc_rat_norm:nn
+          \l_@@_urn_num_tl \l_@@_urn_den_tl
+      }
+    \tc_object_put:nV { prob } \l_@@_urn_t_tl
+    \tl_set:Ne \l_@@_urn_p_tl
+      { \tc_bigint_sub:nn { \l_@@_urn_den_tl } { \l_@@_urn_num_tl } }
+    \tc_object_put:nV { complement-count } \l_@@_urn_p_tl
+    \tl_set:Ne \l_@@_urn_t_tl
+      {
+        \exp_args:NVV \tc_rat_norm:nn
+          \l_@@_urn_p_tl \l_@@_urn_den_tl
+      }
+    \tc_object_put:nV { complement-prob } \l_@@_urn_t_tl
   }
 \cs_new_protected:Npn \fastprob_urn_solve:
   {
-    \tc_object_fail:nn { not-implemented } { ProbSolveUrn }
+    \bool_set:Nn \l_@@_urn_rep_bool
+      { \str_if_eq_p:ee { \tc_object_item:n { replace } } { 1 } }
+    \bool_set:Nn \l_@@_urn_ord_bool
+      { \str_if_eq_p:ee { \tc_object_item:n { ordered } } { 1 } }
+    \int_set:Nn \l_@@_urn_d_int { \tc_object_item:n { draw } }
+    \@@_urn_parse_items:
+    \tc_object_if_ok:T
+      {
+        \bool_if:NF \l_@@_urn_rep_bool
+          {
+            \int_compare:nNnT
+              { \l_@@_urn_d_int } > { \l_@@_urn_tot_int }
+              {
+                \@@_urn_fail:en { \int_use:N \l_@@_urn_d_int } { draw }
+              }
+          }
+      }
+    \tc_object_if_ok:T { \@@_urn_parse_ev: }
+    \tc_object_if_ok:T
+      {
+        \@@_urn_compute_den:
+        \@@_urn_count:
+        \@@_urn_store:
+      }
   }
 %</code>
 %    \end{macrocode}

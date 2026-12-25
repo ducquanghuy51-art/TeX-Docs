@@ -1,8 +1,176 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: urn-stub
+TEST 1: urn-define-then-solve
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+object u1
+ type = Urn
+ state = solved
+ items = red:3, blue:5
+ draw = 2
+ event = red=2
+ replace = 0
+ ordered = 0
+ n-a = 3
+ n-omega = 28
+ prob = {3}{28}
+ complement-count = 25
+ complement-prob = {25}{28}
+============================================================
+============================================================
+TEST 2: urn-modes
+============================================================
+object u2
+ type = Urn
+ state = solved
+ items = red:3, blue:5
+ draw = 2
+ event = red=1
+ replace = 0
+ ordered = 1
+ n-a = 30
+ n-omega = 56
+ prob = {15}{28}
+ complement-count = 26
+ complement-prob = {13}{28}
+object u3
+ type = Urn
+ state = solved
+ items = red:3, blue:5
+ draw = 2
+ event = red>=1
+ replace = 1
+ ordered = 0
+ n-a = 39
+ n-omega = 64
+ prob = {39}{64}
+ complement-count = 25
+ complement-prob = {25}{64}
+object u4
+ type = Urn
+ state = solved
+ items = red:3, blue:5
+ draw = 3
+ event = red=2 and blue=1
+ replace = 1
+ ordered = 1
+ n-a = 135
+ n-omega = 512
+ prob = {135}{512}
+ complement-count = 377
+ complement-prob = {377}{512}
+============================================================
+============================================================
+TEST 3: urn-boolean-events
+============================================================
+object b1
+ type = Urn
+ state = solved
+ items = red:2, blue:3, green:4
+ draw = 2
+ event = red=1 or green=2
+ replace = 0
+ ordered = 0
+ n-a = 20
+ n-omega = 36
+ prob = {5}{9}
+ complement-count = 16
+ complement-prob = {4}{9}
+object b2
+ type = Urn
+ state = solved
+ items = red:3, blue:2, green:4
+ draw = 3
+ event = not green=0
+ replace = 0
+ ordered = 0
+ n-a = 74
+ n-omega = 84
+ prob = {37}{42}
+ complement-count = 10
+ complement-prob = {5}{42}
+object b3
+ type = Urn
+ state = solved
+ items = red:3, blue:2, green:4
+ draw = 3
+ event = (red>=1 and blue>=1) or green=3
+ replace = 0
+ ordered = 0
+ n-a = 37
+ n-omega = 84
+ prob = {37}{84}
+ complement-count = 47
+ complement-prob = {47}{84}
+object b4
+ type = Urn
+ state = solved
+ items = a:2, b:3
+ draw = 2
+ event = a<2 and b!=0 and a<=1 and b>0
+ replace = 0
+ ordered = 0
+ n-a = 9
+ n-omega = 10
+ prob = {9}{10}
+ complement-count = 1
+ complement-prob = {1}{10}
+============================================================
+============================================================
+TEST 4: urn-edges
+============================================================
+object z1
+ type = Urn
+ state = solved
+ items = red:4, blue:4
+ draw = 0
+ event = red=0
+ replace = 0
+ ordered = 0
+ n-a = 1
+ n-omega = 1
+ prob = {1}{1}
+ complement-count = 0
+ complement-prob = {0}{1}
+object z2
+ type = Urn
+ state = solved
+ items = red:4, blue:4
+ draw = 0
+ event = red=1
+ replace = 0
+ ordered = 0
+ n-a = 0
+ n-omega = 1
+ prob = {0}{1}
+ complement-count = 1
+ complement-prob = {1}{1}
+object f1
+ type = Urn
+ state = solved
+ items = red:4, blue:4
+ draw = 8
+ event = red=4
+ replace = 0
+ ordered = 0
+ n-a = 1
+ n-omega = 1
+ prob = {1}{1}
+ complement-count = 0
+ complement-prob = {0}{1}
+============================================================
+============================================================
+TEST 5: urn-errors
+============================================================
+Package tccore Info: There is no object 'e1'. Create it before reading it.
+Package tccore Info: Invalid value '5'. Expected another value of this key.
+Package tccore Info: Invalid value 'and'. Expected another value of this key.
+Package tccore Info: Invalid value 'red'. Expected another value of this key.
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: Invalid value 'yellow=1'. Expected another value of this key.
+Package tccore Info: Invalid value 'red=1 and'. Expected another value of this key.
+Package tccore Info: Invalid value '(red=1'. Expected another value of this key.
+Package tccore Info: Invalid value 'red==1'. Expected another value of this key.
+Package tccore Info: Invalid value '-1'. Expected an integer.
+Package tccore Info: Invalid value 'maybe'. Expected another value of this key.
 ============================================================

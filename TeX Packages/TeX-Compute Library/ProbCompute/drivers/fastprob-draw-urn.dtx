@@ -4,10 +4,12 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Urn}
+% \section{Drawing an Urn sample space}
 %
-% \cs{ProbDrawUrn} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{ProbDrawUrn} draws the sample space $\Omega$ as a horizontal
+% bar partitioned into the favorable event $A$ and its complement
+% $\bar{A}$, annotated with the urn composition and draw size.
+% Uses only \cs{tc_draw_*} primitives.
 %
 % \begin{function}{\fastprob_urn_draw:}
 %   \begin{syntax}
@@ -20,16 +22,63 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Urn}
+% \section{Drawing an Urn sample space}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\fp_new:N \l_@@_urn_xa_fp
-\fp_new:N \l_@@_urn_xb_fp
+\tl_new:N \l_@@_urn_di_tl
+\tl_new:N \l_@@_urn_dd_tl
+\tl_new:N \l_@@_urn_da_tl
+\tl_new:N \l_@@_urn_dw_tl
+\tl_new:N \l_@@_urn_dr_tl
+\fp_new:N \l_@@_urn_dp_fp
+\fp_new:N \l_@@_urn_dwa_fp
+\fp_new:N \l_@@_urn_dwb_fp
 \cs_new_protected:Npn \fastprob_urn_draw:
   {
-    \tc_object_fail:nn { not-implemented } { ProbDrawUrn }
+    \tc_object_get:nN { items } \l_@@_urn_di_tl
+    \tc_object_get:nN { draw } \l_@@_urn_dd_tl
+    \tc_object_get:nN { n-a } \l_@@_urn_da_tl
+    \tc_object_get:nN { n-omega } \l_@@_urn_dw_tl
+    \tl_set:Ne \l_@@_urn_dr_tl
+      { \exp_args:NVV \tc_rat_norm:nn \l_@@_urn_da_tl \l_@@_urn_dw_tl }
+    \fp_set:Nn \l_@@_urn_dp_fp
+      { \tc_value_fp:nV { rat } \l_@@_urn_dr_tl }
+    \fp_set:Nn \l_@@_urn_dwa_fp { 10 * \l_@@_urn_dp_fp }
+    \fp_set:Nn \l_@@_urn_dwb_fp { 10 - \l_@@_urn_dwa_fp }
+    \tc_draw_begin:n { 0 , 10 , -0.8 , 2.8 }
+    \tc_draw_polygon:nn { region }
+      { (0,0) ; (10,0) ; (10,2) ; (0,2) }
+    \fp_compare:nNnT { \l_@@_urn_dwa_fp } > { 0 }
+      {
+        \tc_draw_bar:neee { bar }
+          { 0 } { \fp_use:N \l_@@_urn_dwa_fp } { 2 }
+        \tc_draw_label:nenn { label }
+          { ( \fp_eval:n { \l_@@_urn_dwa_fp / 2 } , 1 ) }
+          { } { $A$ }
+      }
+    \fp_compare:nNnT { \l_@@_urn_dwb_fp } > { 0 }
+      {
+        \tc_draw_bar:neee { region }
+          { \fp_use:N \l_@@_urn_dwa_fp }
+          { \fp_use:N \l_@@_urn_dwb_fp } { 2 }
+        \tc_draw_label:nenn { label }
+          {
+            (
+              \fp_eval:n
+                { \l_@@_urn_dwa_fp + \l_@@_urn_dwb_fp / 2 }
+              , 1
+            )
+          }
+          { } { $\bar{A}$ }
+      }
+    \tc_draw_label:nnnn { label } { (10,2) }
+      { above~left } { $\Omega$ }
+    \exp_args:Nnnne \tc_draw_label:nnnn { label } { (5,-0.35) }
+      { below }
+      { $r=\l_@@_urn_dd_tl$~(\l_@@_urn_di_tl) }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}
