@@ -233,9 +233,9 @@ def compare_batch(batch_tex, env, engine="pdflatex"):
     source = (
         "\\documentclass{article}\n"
         + batch_tex["preamble"]
-        + "\n\\begin{document}\n\\ExplSyntaxOn\n"
+        + "\n\\begin{document}\n"
         + batch_tex["body"]
-        + "\\ExplSyntaxOff\nx\n\\end{document}\n"
+        + "x\n\\end{document}\n"
     )
     with tempfile.TemporaryDirectory() as tmp:
         log = compile_tex(Path(tmp), source, env, engine=engine)
@@ -259,7 +259,7 @@ def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
     core = (LIBRARY / "core" / "build" / "unpacked").as_posix()
     paths = os.pathsep.join([".", unpacked, core, ""])
     env = tex_env(max_print_line="10000", TEXINPUTS=paths)
-    preamble = f"\\usepackage{{{name}}}\n\\{prefix}Setup{{on-error = warning}}\n"
+    preamble = f"\\usepackage{{{name}}}\n\\{prefix}Setup{{on-error = silent}}\n"
 
     all_cases = mod.cases(random.Random(seed), count)
     engines = ["pdflatex"]
@@ -282,6 +282,7 @@ def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
                 try:
                     expected = mod.solve(**ca)
                     expectations.append((cid, False, expected))
+                    lines.append(r"\ExplSyntaxOn")
                     for field in fields:
                         if obj_fields.get(field) == "list<int>":
                             val_expr = f"\\tc_store_item:nn {{{cid}}} {{{field}}}"
@@ -290,11 +291,14 @@ def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
                         lines.append(
                             f"\\iow_log:e {{ ORACLE~{cid}.{field}~=~{val_expr} }}"
                         )
+                    lines.append(r"\ExplSyntaxOff")
                 except Fail as exc:
                     expectations.append((cid, True, exc.args[0] if exc.args else "fail"))
+                    lines.append(r"\ExplSyntaxOn")
                     lines.append(
                         f"\\iow_log:e {{ ORACLE~{cid}~exists~=~\\tc_store_if_exist:nTF {{{cid}}} {{yes}} {{no}} }}"
                     )
+                    lines.append(r"\ExplSyntaxOff")
             found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
             for cid, is_fail, expected in expectations:
                 if is_fail:
