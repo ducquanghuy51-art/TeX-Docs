@@ -299,7 +299,15 @@ def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
                         f"\\iow_log:e {{ ORACLE~{cid}~exists~=~\\tc_store_if_exist:nTF {{{cid}}} {{yes}} {{no}} }}"
                     )
                     lines.append(r"\ExplSyntaxOff")
-            found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
+            try:
+                found = compare_batch({"preamble": preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
+            except RuntimeError:
+                warn_preamble = f"\\usepackage{{{name}}}\n\\{prefix}Setup{{on-error = warning}}\n"
+                try:
+                    compare_batch({"preamble": warn_preamble, "body": "\n".join(lines) + "\n"}, env, engine=engine)
+                except RuntimeError as warn_exc:
+                    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
+                raise
             for cid, is_fail, expected in expectations:
                 if is_fail:
                     got = found.get(f"{cid} exists")
