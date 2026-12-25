@@ -1,43 +1,37 @@
 """Oracle của Solid (fastgeo). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
+import math
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli  # noqa: E402
 
 OBJECT = "Solid"
 COMMAND = "GeoSolveSolid"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["volume", "surface-area"]
 
+def _fmt(x):
+    return f"{round(x, 6):.6g}"
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def solve(center_3d=None, radius=None, **kwargs):
+    r = float(str(radius).strip()) if radius is not None else 1.0
+    if r < 0:
+        raise Fail("bad-input")
+    vol = (4.0 / 3.0) * math.pi * (r ** 3)
+    sa = 4.0 * math.pi * (r ** 2)
+    return {"volume": _fmt(vol), "surface-area": _fmt(sa)}
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    return f"center-3d = {{{inputs['center-3d']}}}, radius = {inputs['radius']}"
 
-
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
-EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
-]
-
-# Ví dụ tính tay: --self-test so solve() với chúng.
-EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
-]
-
+EDGE = [{"center-3d": "0, 0, 0", "radius": "3"}, {"center-3d": "0, 0, 0", "radius": "0"}]
+EXAMPLES = [({"center-3d": "0, 0, 0", "radius": "3"}, {"volume": "113.097", "surface-area": "113.097"})]
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
-
+    out = list(EDGE)
+    while len(out) < count:
+        out.append({"center-3d": "0, 0, 0", "radius": str(rng.randint(1, 10))})
+    return out
 
 if __name__ == "__main__":
     cli(sys.modules[__name__])

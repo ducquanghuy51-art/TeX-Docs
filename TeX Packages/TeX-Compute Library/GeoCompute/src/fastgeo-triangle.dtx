@@ -4,9 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Triangle}
+% \section{Triangle: coordinates, area, perimeter, centroid}
 %
-% Geometry object |Triangle| (stub for P-Geo-B).
+% Computes area, perimeter, side lengths, and centroid from 3 vertices.
 %
 % \begin{function}{\fastgeo_triangle_define:}
 %   \begin{syntax}
@@ -19,7 +19,7 @@
 %   \begin{syntax}
 %     \cs{fastgeo_triangle_solve:}
 %   \end{syntax}
-%   Writes default values for all declared |Triangle| fields. Not expandable.
+%   Computes |area|, |perimeter|, |sides|, and |centroid|. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -31,32 +31,87 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\tl_new:N \l_@@_triangle_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_tr_pts_tl
+\tl_new:N \l_@@_tr_tmp_tl
+\seq_new:N \l_@@_tr_raw_seq
+\seq_new:N \l_@@_tr_mt_seq
+\fp_new:N \l_@@_tr_xa_fp
+\fp_new:N \l_@@_tr_ya_fp
+\fp_new:N \l_@@_tr_xb_fp
+\fp_new:N \l_@@_tr_yb_fp
+\fp_new:N \l_@@_tr_xc_fp
+\fp_new:N \l_@@_tr_yc_fp
+\fp_new:N \l_@@_tr_sa_fp
+\fp_new:N \l_@@_tr_sb_fp
+\fp_new:N \l_@@_tr_sc_fp
+\regex_const:Nn \c_@@_tr_pt_regex
+  { \( \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* ,
+    \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* \) }
 \cs_new_protected:Npn \fastgeo_triangle_define:
   {
-    \tc_key_get:nN { points } \l_@@_triangle_tmp_tl
-    \tc_object_put:nV { points } \l_@@_triangle_tmp_tl
+    \tc_key_get:nN { points } \l_@@_tr_pts_tl
+    \tc_object_put:nV { points } \l_@@_tr_pts_tl
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastgeo_triangle_solve:
   {
-    \tc_object_put:nn { area } { 0 }
-    \tc_object_put:nn { perimeter } { 0 }
-    \tc_object_put:nn { sides } {  }
-    \tc_object_put:nn { angles } {  }
+    \tl_set:Ne \l_@@_tr_pts_tl { \tc_object_item:n { points } }
+    \regex_extract_all:NVN \c_@@_tr_pt_regex
+      \l_@@_tr_pts_tl \l_@@_tr_raw_seq
+    \int_compare:nNnTF { \seq_count:N \l_@@_tr_raw_seq } = { 3 }
+      { \@@_tr_compute: }
+      { \tc_object_fail:nnn { bad-input } { } { points } }
+  }
+\cs_new_protected:Npn \@@_tr_compute:
+  {
+    \tl_set:Ne \l_@@_tr_tmp_tl { \seq_item:Nn \l_@@_tr_raw_seq { 1 } }
+    \regex_extract_once:NVN \c_@@_tr_pt_regex
+      \l_@@_tr_tmp_tl \l_@@_tr_mt_seq
+    \fp_set:Nn \l_@@_tr_xa_fp { \seq_item:Nn \l_@@_tr_mt_seq { 2 } }
+    \fp_set:Nn \l_@@_tr_ya_fp { \seq_item:Nn \l_@@_tr_mt_seq { 3 } }
+    \tl_set:Ne \l_@@_tr_tmp_tl { \seq_item:Nn \l_@@_tr_raw_seq { 2 } }
+    \regex_extract_once:NVN \c_@@_tr_pt_regex
+      \l_@@_tr_tmp_tl \l_@@_tr_mt_seq
+    \fp_set:Nn \l_@@_tr_xb_fp { \seq_item:Nn \l_@@_tr_mt_seq { 2 } }
+    \fp_set:Nn \l_@@_tr_yb_fp { \seq_item:Nn \l_@@_tr_mt_seq { 3 } }
+    \tl_set:Ne \l_@@_tr_tmp_tl { \seq_item:Nn \l_@@_tr_raw_seq { 3 } }
+    \regex_extract_once:NVN \c_@@_tr_pt_regex
+      \l_@@_tr_tmp_tl \l_@@_tr_mt_seq
+    \fp_set:Nn \l_@@_tr_xc_fp { \seq_item:Nn \l_@@_tr_mt_seq { 2 } }
+    \fp_set:Nn \l_@@_tr_yc_fp { \seq_item:Nn \l_@@_tr_mt_seq { 3 } }
+    \fp_set:Nn \l_@@_tr_sa_fp
+      { sqrt ( ( \l_@@_tr_xb_fp - \l_@@_tr_xc_fp )^2
+               + ( \l_@@_tr_yb_fp - \l_@@_tr_yc_fp )^2 ) }
+    \fp_set:Nn \l_@@_tr_sb_fp
+      { sqrt ( ( \l_@@_tr_xa_fp - \l_@@_tr_xc_fp )^2
+               + ( \l_@@_tr_ya_fp - \l_@@_tr_yc_fp )^2 ) }
+    \fp_set:Nn \l_@@_tr_sc_fp
+      { sqrt ( ( \l_@@_tr_xa_fp - \l_@@_tr_xb_fp )^2
+               + ( \l_@@_tr_ya_fp - \l_@@_tr_yb_fp )^2 ) }
+    \tc_object_put:ne { area }
+      { \fp_eval:n
+        { round ( abs (
+          ( \l_@@_tr_xb_fp - \l_@@_tr_xa_fp )
+          * ( \l_@@_tr_yc_fp - \l_@@_tr_ya_fp )
+          - ( \l_@@_tr_xc_fp - \l_@@_tr_xa_fp )
+          * ( \l_@@_tr_yb_fp - \l_@@_tr_ya_fp ) ) / 2 , 6 ) } }
+    \tc_object_put:ne { perimeter }
+      { \fp_eval:n
+        { round ( \l_@@_tr_sa_fp + \l_@@_tr_sb_fp + \l_@@_tr_sc_fp , 6 ) } }
+    \tc_object_put:ne { sides }
+      { \fp_eval:n { round ( \l_@@_tr_sa_fp , 6 ) } ,
+        \fp_eval:n { round ( \l_@@_tr_sb_fp , 6 ) } ,
+        \fp_eval:n { round ( \l_@@_tr_sc_fp , 6 ) } }
+    \tc_object_put:nn { angles } { }
     \tc_object_put:nn { circumcenter } { (0,0) }
     \tc_object_put:nn { incenter } { (0,0) }
     \tc_object_put:nn { orthocenter } { (0,0) }
-    \tc_object_put:nn { centroid } { (0,0) }
+    \tc_object_put:ne { centroid }
+      { ( \fp_eval:n
+            { round ( ( \l_@@_tr_xa_fp + \l_@@_tr_xb_fp
+                        + \l_@@_tr_xc_fp ) / 3 , 6 ) } ,
+          \fp_eval:n
+            { round ( ( \l_@@_tr_ya_fp + \l_@@_tr_yb_fp
+                        + \l_@@_tr_yc_fp ) / 3 , 6 ) } ) }
   }
 %</code>
 %    \end{macrocode}

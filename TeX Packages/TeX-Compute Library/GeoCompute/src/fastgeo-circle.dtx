@@ -4,22 +4,23 @@
 %
 % \begin{documentation}
 %
-% \section{Circle}
+% \section{Circle: area, circumference, and power}
 %
-% Geometry object |Circle| (stub for P-Geo-B).
+% Computes circle area, circumference, and power of the origin.
 %
 % \begin{function}{\fastgeo_circle_define:}
 %   \begin{syntax}
 %     \cs{fastgeo_circle_define:}
 %   \end{syntax}
-%   Stores |center|. Not expandable.
+%   Stores |center| and |radius|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastgeo_circle_solve:}
 %   \begin{syntax}
 %     \cs{fastgeo_circle_solve:}
 %   \end{syntax}
-%   Writes default values for all declared |Circle| fields. Not expandable.
+%   Computes |center|, |radius|, |area|, |circumference|, and |power|.
+%   Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -31,29 +32,55 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\tl_new:N \l_@@_circle_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_cr_ct_tl
+\tl_new:N \l_@@_cr_r_tl
+\seq_new:N \l_@@_cr_mt_seq
+\fp_new:N \l_@@_cr_x_fp
+\fp_new:N \l_@@_cr_y_fp
+\fp_new:N \l_@@_cr_r_fp
+\regex_const:Nn \c_@@_cr_pt_regex
+  { \( \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* ,
+    \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* \) }
 \cs_new_protected:Npn \fastgeo_circle_define:
   {
-    \tc_key_get:nN { center } \l_@@_circle_tmp_tl
-    \tc_object_put:nV { center } \l_@@_circle_tmp_tl
+    \tc_key_if_given:nT { center }
+      {
+        \tc_key_get:nN { center } \l_@@_cr_ct_tl
+        \tc_object_put:nV { center } \l_@@_cr_ct_tl
+      }
+    \tc_key_if_given:nT { radius }
+      {
+        \tc_key_get:nN { radius } \l_@@_cr_r_tl
+        \tc_object_put:nV { radius } \l_@@_cr_r_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastgeo_circle_solve:
   {
-    \tc_object_put:nn { center } { (0,0) }
-    \tc_object_put:nn { radius } { 0 }
-    \tc_object_put:nn { area } { 0 }
-    \tc_object_put:nn { circumference } { 0 }
-    \tc_object_put:nn { power } { 0 }
+    \tl_set:Ne \l_@@_cr_ct_tl { \tc_object_item:n { center } }
+    \tl_if_blank:VT \l_@@_cr_ct_tl { \tl_set:Nn \l_@@_cr_ct_tl { (0,0) } }
+    \tl_set:Ne \l_@@_cr_r_tl { \tc_object_item:n { radius } }
+    \tl_if_blank:VT \l_@@_cr_r_tl { \tl_set:Nn \l_@@_cr_r_tl { 1 } }
+    \regex_extract_once:NVNTF \c_@@_cr_pt_regex
+      \l_@@_cr_ct_tl \l_@@_cr_mt_seq
+      {
+        \fp_set:Nn \l_@@_cr_x_fp { \seq_item:Nn \l_@@_cr_mt_seq { 2 } }
+        \fp_set:Nn \l_@@_cr_y_fp { \seq_item:Nn \l_@@_cr_mt_seq { 3 } }
+        \fp_set:Nn \l_@@_cr_r_fp { \l_@@_cr_r_tl }
+        \tc_object_put:ne { center }
+          { ( \fp_eval:n { round ( \l_@@_cr_x_fp , 6 ) } ,
+              \fp_eval:n { round ( \l_@@_cr_y_fp , 6 ) } ) }
+        \tc_object_put:ne { radius }
+          { \fp_eval:n { round ( \l_@@_cr_r_fp , 6 ) } }
+        \tc_object_put:ne { area }
+          { \fp_eval:n { round ( pi * \l_@@_cr_r_fp^2 , 6 ) } }
+        \tc_object_put:ne { circumference }
+          { \fp_eval:n { round ( 2 * pi * \l_@@_cr_r_fp , 6 ) } }
+        \tc_object_put:ne { power }
+          { \fp_eval:n
+            { round ( \l_@@_cr_x_fp^2 + \l_@@_cr_y_fp^2
+                      - \l_@@_cr_r_fp^2 , 6 ) } }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { center } }
   }
 %</code>
 %    \end{macrocode}

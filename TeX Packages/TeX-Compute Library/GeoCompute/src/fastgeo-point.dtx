@@ -4,9 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Point}
+% \section{Point: planar coordinates}
 %
-% Geometry object |Point| (stub for P-Geo-B).
+% Computes coordinates, distance to origin, and midpoint to origin.
 %
 % \begin{function}{\fastgeo_point_define:}
 %   \begin{syntax}
@@ -19,7 +19,8 @@
 %   \begin{syntax}
 %     \cs{fastgeo_point_solve:}
 %   \end{syntax}
-%   Writes default values for all declared |Point| fields. Not expandable.
+%   Computes |x|, |y|, |distance|, |midpoint|, and |barycentric|.
+%   Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -31,29 +32,40 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\tl_new:N \l_@@_point_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_pt_tl
+\seq_new:N \l_@@_pt_mt_seq
+\fp_new:N \l_@@_pt_x_fp
+\fp_new:N \l_@@_pt_y_fp
+\regex_const:Nn \c_@@_pt_regex
+  { \( \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* ,
+    \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* \) }
 \cs_new_protected:Npn \fastgeo_point_define:
   {
-    \tc_key_get:nN { coords } \l_@@_point_tmp_tl
-    \tc_object_put:nV { coords } \l_@@_point_tmp_tl
+    \tc_key_get:nN { coords } \l_@@_pt_tl
+    \tc_object_put:nV { coords } \l_@@_pt_tl
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastgeo_point_solve:
   {
-    \tc_object_put:nn { x } { 0 }
-    \tc_object_put:nn { y } { 0 }
-    \tc_object_put:nn { distance } { 0 }
-    \tc_object_put:nn { midpoint } { (0,0) }
-    \tc_object_put:nn { barycentric } {  }
+    \tl_set:Ne \l_@@_pt_tl { \tc_object_item:n { coords } }
+    \regex_extract_once:NVNTF \c_@@_pt_regex \l_@@_pt_tl \l_@@_pt_mt_seq
+      {
+        \fp_set:Nn \l_@@_pt_x_fp { \seq_item:Nn \l_@@_pt_mt_seq { 2 } }
+        \fp_set:Nn \l_@@_pt_y_fp { \seq_item:Nn \l_@@_pt_mt_seq { 3 } }
+        \tc_object_put:ne { x }
+          { \fp_eval:n { round ( \l_@@_pt_x_fp , 6 ) } }
+        \tc_object_put:ne { y }
+          { \fp_eval:n { round ( \l_@@_pt_y_fp , 6 ) } }
+        \tc_object_put:ne { distance }
+          { \fp_eval:n
+            { round ( sqrt ( \l_@@_pt_x_fp^2 + \l_@@_pt_y_fp^2 ) , 6 ) } }
+        \tc_object_put:ne { midpoint }
+          {
+            ( \fp_eval:n { round ( \l_@@_pt_x_fp / 2 , 6 ) } ,
+              \fp_eval:n { round ( \l_@@_pt_y_fp / 2 , 6 ) } )
+          }
+        \tc_object_put:nn { barycentric } { }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { coords } }
   }
 %</code>
 %    \end{macrocode}

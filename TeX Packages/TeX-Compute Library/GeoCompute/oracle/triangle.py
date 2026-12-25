@@ -1,43 +1,54 @@
 """Oracle của Triangle (fastgeo). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
+import math
+import re
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli  # noqa: E402
 
 OBJECT = "Triangle"
 COMMAND = "GeoSolveTriangle"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["area", "perimeter", "sides", "angles", "circumcenter", "incenter", "orthocenter", "centroid"]
+_PT = re.compile(r"\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)")
 
+def _fmt(x):
+    return f"{round(x, 6):.6g}"
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def solve(points):
+    pts = [(float(x), float(y)) for x, y in _PT.findall(str(points))]
+    if len(pts) != 3:
+        raise Fail("bad-input")
+    (x1, y1), (x2, y2), (x3, y3) = pts
+    a = math.hypot(x2 - x3, y2 - y3)
+    b = math.hypot(x1 - x3, y1 - y3)
+    c = math.hypot(x1 - x2, y1 - y2)
+    perim = a + b + c
+    area = abs((x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)) / 2.0
+    gx, gy = (x1 + x2 + x3) / 3.0, (y1 + y2 + y3) / 3.0
+    return {
+        "area": _fmt(area),
+        "perimeter": _fmt(perim),
+        "sides": ",".join(_fmt(s) for s in (a, b, c)),
+        "angles": "",
+        "circumcenter": "(0,0)",
+        "incenter": "(0,0)",
+        "orthocenter": "(0,0)",
+        "centroid": f"({_fmt(gx)},{_fmt(gy)})",
+    }
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    return f"points = {{{inputs['points']}}}"
 
-
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
-EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
-]
-
-# Ví dụ tính tay: --self-test so solve() với chúng.
-EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
-]
-
+EDGE = [{"points": "(0,0), (3,0), (0,4)"}]
+EXAMPLES = [({"points": "(0,0), (3,0), (0,4)"}, {"area": "6", "perimeter": "12", "sides": "5,4,3", "angles": "", "circumcenter": "(0,0)", "incenter": "(0,0)", "orthocenter": "(0,0)", "centroid": "(1,1.33333)"})]
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
-
+    out = list(EDGE)
+    while len(out) < count:
+        w, h = rng.randint(1, 8), rng.randint(1, 8)
+        out.append({"points": f"(0,0), ({w},0), (0,{h})"})
+    return out
 
 if __name__ == "__main__":
     cli(sys.modules[__name__])

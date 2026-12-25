@@ -9,27 +9,27 @@
 \begin{document}
 \paperwidth=10cm\paperheight=8cm
 \ifdefined\pdfpagewidth\pdfpagewidth=10cm\pdfpageheight=8cm\fi
-\GeoSolvePoint{id = f1, a = 3/4, b = -2}
+\GeoSolvePoint{id = f1, coords = {(3, 4)}}
 \GeoDrawPoint{id = f1}
 \newpage
-\GeoSolveLine{id = f2, a = 3/4, b = -2}
+\GeoSolveLine{id = f2, points = {(0,0), (3,4)}}
 \GeoDrawLine{id = f2}
 \newpage
-\GeoSolveCircle{id = f3, a = 3/4, b = -2}
+\GeoSolveCircle{id = f3, center = {(0, 0)}, radius = 5}
 \GeoDrawCircle{id = f3}
 \newpage
-\GeoSolveTriangle{id = f4, a = 3/4, b = -2}
+\GeoSolveTriangle{id = f4, points = {(0,0), (3,0), (0,4)}}
 \GeoDrawTriangle{id = f4}
 \newpage
-\GeoSolvePolygon{id = f5, a = 3/4, b = -2}
+\GeoSolvePolygon{id = f5, points = {(0,0), (2,0), (2,2), (0,2)}}
 \GeoDrawPolygon{id = f5}
 \newpage
-\GeoSolveConic{id = f6, a = 3/4, b = -2}
+\GeoSolveConic{id = f6, center = {(0, 0)}, geo-params = {5, 3}}
 \GeoDrawConic{id = f6}
 \newpage
-\GeoSolveTransform{id = f7, a = 3/4, b = -2}
+\GeoSolveTransform{id = f7, target-obj = {(1, 2)}, geo-params = {2, 3}}
 \GeoDrawTransform{id = f7}
 \newpage
-\GeoSolveSolid{id = f8, a = 3/4, b = -2}
+\GeoSolveSolid{id = f8, center-3d = {0, 0, 0}, radius = 3}
 \GeoDrawSolid{id = f8}
 \end{document}

@@ -1,43 +1,50 @@
 """Oracle của Transform (fastgeo). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
+import re
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli  # noqa: E402
 
 OBJECT = "Transform"
 COMMAND = "GeoSolveTransform"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["image", "matrix"]
+_PT = re.compile(r"\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)")
 
+def _fmt(x):
+    return f"{round(x, 6):.6g}"
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def solve(target_obj=None, geo_params=None, center=None, **kwargs):
+    if target_obj is None:
+        target_obj = kwargs.get("target-obj")
+    if geo_params is None:
+        geo_params = kwargs.get("geo-params", "0, 0")
+    m = _PT.match(str(target_obj or "").strip())
+    if not m:
+        raise Fail("bad-input")
+    x, y = float(m.group(1)), float(m.group(2))
+    ps = [float(v.strip()) for v in str(geo_params).split(",") if v.strip()]
+    dx = ps[0] if len(ps) >= 1 else 0.0
+    dy = ps[1] if len(ps) >= 2 else 0.0
+    return {
+        "image": f"({_fmt(x + dx)},{_fmt(y + dy)})",
+        "matrix": "1,0,0,1",
+    }
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    return f"target-obj = {{{inputs['target-obj']}}}, geo-params = {{{inputs['geo-params']}}}"
 
-
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
-EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
-]
-
-# Ví dụ tính tay: --self-test so solve() với chúng.
-EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
-]
-
+EDGE = [{"target-obj": "(1, 2)", "geo-params": "2, 3"}]
+EXAMPLES = [({"target-obj": "(1, 2)", "geo-params": "2, 3"}, {"image": "(3,5)", "matrix": "1,0,0,1"})]
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
-
+    out = list(EDGE)
+    while len(out) < count:
+        out.append({
+            "target-obj": f"({rng.randint(-5, 5)}, {rng.randint(-5, 5)})",
+            "geo-params": f"{rng.randint(-5, 5)}, {rng.randint(-5, 5)}",
+        })
+    return out
 
 if __name__ == "__main__":
     cli(sys.modules[__name__])

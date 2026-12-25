@@ -1,43 +1,45 @@
 """Oracle của Point (fastgeo). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
+import math
+import re
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli  # noqa: E402
 
 OBJECT = "Point"
 COMMAND = "GeoSolvePoint"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["x", "y", "distance", "midpoint", "barycentric"]
+_PT = re.compile(r"\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)")
 
+def _fmt(x):
+    return f"{round(x, 6):.6g}"
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def solve(coords, refs=None):
+    m = _PT.match(str(coords).strip())
+    if not m:
+        raise Fail("bad-input")
+    x, y = float(m.group(1)), float(m.group(2))
+    dist = math.hypot(x, y)
+    return {
+        "x": _fmt(x),
+        "y": _fmt(y),
+        "distance": _fmt(dist),
+        "midpoint": f"({_fmt(x / 2)},{_fmt(y / 2)})",
+        "barycentric": "",
+    }
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    return f"coords = {{{inputs['coords']}}}"
 
-
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
-EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
-]
-
-# Ví dụ tính tay: --self-test so solve() với chúng.
-EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
-]
-
+EDGE = [{"coords": "(0, 0)"}, {"coords": "(3, 4)"}, {"coords": "(-6, 8)"}]
+EXAMPLES = [({"coords": "(3, 4)"}, {"x": "3", "y": "4", "distance": "5", "midpoint": "(1.5,2)", "barycentric": ""})]
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
-
+    out = list(EDGE)
+    while len(out) < count:
+        out.append({"coords": f"({rng.randint(-10, 10)}, {rng.randint(-10, 10)})"})
+    return out
 
 if __name__ == "__main__":
     cli(sys.modules[__name__])

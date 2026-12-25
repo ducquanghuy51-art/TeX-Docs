@@ -4,22 +4,22 @@
 %
 % \begin{documentation}
 %
-% \section{Solid}
+% \section{Solid: sphere volume and surface area}
 %
-% Geometry object |Solid| (stub for P-Geo-B).
+% Computes sphere volume and surface area from |radius|.
 %
 % \begin{function}{\fastgeo_solid_define:}
 %   \begin{syntax}
 %     \cs{fastgeo_solid_define:}
 %   \end{syntax}
-%   Stores |center-3d|. Not expandable.
+%   Stores |center-3d| and |radius|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastgeo_solid_solve:}
 %   \begin{syntax}
 %     \cs{fastgeo_solid_solve:}
 %   \end{syntax}
-%   Writes default values for all declared |Solid| fields. Not expandable.
+%   Computes |volume| and |surface-area|. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -31,26 +31,31 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\tl_new:N \l_@@_solid_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_sl_c_tl
+\tl_new:N \l_@@_sl_r_tl
+\fp_new:N \l_@@_sl_r_fp
 \cs_new_protected:Npn \fastgeo_solid_define:
   {
-    \tc_key_get:nN { center-3d } \l_@@_solid_tmp_tl
-    \tc_object_put:nV { center-3d } \l_@@_solid_tmp_tl
+    \tc_key_if_given:nT { center-3d }
+      {
+        \tc_key_get:nN { center-3d } \l_@@_sl_c_tl
+        \tc_object_put:nV { center-3d } \l_@@_sl_c_tl
+      }
+    \tc_key_if_given:nT { radius }
+      {
+        \tc_key_get:nN { radius } \l_@@_sl_r_tl
+        \tc_object_put:nV { radius } \l_@@_sl_r_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastgeo_solid_solve:
   {
-    \tc_object_put:nn { volume } { 0 }
-    \tc_object_put:nn { surface-area } { 0 }
+    \tl_set:Ne \l_@@_sl_r_tl { \tc_object_item:n { radius } }
+    \tl_if_blank:VT \l_@@_sl_r_tl { \tl_set:Nn \l_@@_sl_r_tl { 1 } }
+    \fp_set:Nn \l_@@_sl_r_fp { \l_@@_sl_r_tl }
+    \tc_object_put:ne { volume }
+      { \fp_eval:n { round ( ( 4 / 3 ) * pi * \l_@@_sl_r_fp^3 , 6 ) } }
+    \tc_object_put:ne { surface-area }
+      { \fp_eval:n { round ( 4 * pi * \l_@@_sl_r_fp^2 , 6 ) } }
   }
 %</code>
 %    \end{macrocode}

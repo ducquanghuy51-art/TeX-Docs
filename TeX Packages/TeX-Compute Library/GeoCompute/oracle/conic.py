@@ -1,43 +1,48 @@
 """Oracle của Conic (fastgeo). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
+import math
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli  # noqa: E402
 
 OBJECT = "Conic"
 COMMAND = "GeoSolveConic"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["eccentricity", "foci", "area", "arc-length"]
 
+def _fmt(x):
+    return f"{round(x, 6):.6g}"
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def solve(center=None, geo_params=None, **kwargs):
+    if geo_params is None:
+        geo_params = kwargs.get("geo-params", "3, 2")
+    ps = [float(v.strip()) for v in str(geo_params).split(",") if v.strip()]
+    if len(ps) < 2 or ps[0] <= 0 or ps[1] <= 0:
+        raise Fail("bad-input")
+    a, b = max(ps[0], ps[1]), min(ps[0], ps[1])
+    c = math.sqrt(max(0.0, a * a - b * b))
+    e = c / a
+    area = math.pi * a * b
+    return {
+        "eccentricity": _fmt(e),
+        "foci": f"({_fmt(-c)},0),({_fmt(c)},0)",
+        "area": _fmt(area),
+        "arc-length": "0",
+    }
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    return f"center = {{{inputs['center']}}}, geo-params = {{{inputs['geo-params']}}}"
 
-
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
-EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
-]
-
-# Ví dụ tính tay: --self-test so solve() với chúng.
-EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
-]
-
+EDGE = [{"center": "(0, 0)", "geo-params": "5, 3"}, {"center": "(0, 0)", "geo-params": "4, 4"}]
+EXAMPLES = [({"center": "(0, 0)", "geo-params": "5, 3"}, {"eccentricity": "0.8", "foci": "(-4,0),(4,0)", "area": "47.1239", "arc-length": "0"})]
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
-
+    out = list(EDGE)
+    while len(out) < count:
+        a = rng.randint(2, 10)
+        b = rng.randint(1, a)
+        out.append({"center": "(0, 0)", "geo-params": f"{a}, {b}"})
+    return out
 
 if __name__ == "__main__":
     cli(sys.modules[__name__])

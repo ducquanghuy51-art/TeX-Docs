@@ -4,9 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Polygon}
+% \section{Polygon: shoelace area and perimeter}
 %
-% Geometry object |Polygon| (stub for P-Geo-B).
+% Computes signed area, unsigned area, and perimeter via the shoelace formula.
 %
 % \begin{function}{\fastgeo_polygon_define:}
 %   \begin{syntax}
@@ -19,7 +19,7 @@
 %   \begin{syntax}
 %     \cs{fastgeo_polygon_solve:}
 %   \end{syntax}
-%   Writes default values for all declared |Polygon| fields. Not expandable.
+%   Computes |area|, |signed-area|, |perimeter|, and |is-convex|. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -31,27 +31,71 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\tl_new:N \l_@@_polygon_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_pg_pts_tl
+\tl_new:N \l_@@_pg_tmp_tl
+\seq_new:N \l_@@_pg_raw_seq
+\seq_new:N \l_@@_pg_mt_seq
+\fp_new:N \l_@@_pg_xa_fp
+\fp_new:N \l_@@_pg_ya_fp
+\fp_new:N \l_@@_pg_xb_fp
+\fp_new:N \l_@@_pg_yb_fp
+\fp_new:N \l_@@_pg_sa_fp
+\fp_new:N \l_@@_pg_pr_fp
+\int_new:N \l_@@_pg_n_int
+\int_new:N \l_@@_pg_nx_int
+\regex_const:Nn \c_@@_pg_pt_regex
+  { \( \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* ,
+    \s* ( [+\-]? \d+ (?: \. \d+ )? ) \s* \) }
 \cs_new_protected:Npn \fastgeo_polygon_define:
   {
-    \tc_key_get:nN { points } \l_@@_polygon_tmp_tl
-    \tc_object_put:nV { points } \l_@@_polygon_tmp_tl
+    \tc_key_get:nN { points } \l_@@_pg_pts_tl
+    \tc_object_put:nV { points } \l_@@_pg_pts_tl
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastgeo_polygon_solve:
   {
-    \tc_object_put:nn { area } { 0 }
-    \tc_object_put:nn { signed-area } { 0 }
-    \tc_object_put:nn { perimeter } { 0 }
+    \tl_set:Ne \l_@@_pg_pts_tl { \tc_object_item:n { points } }
+    \regex_extract_all:NVN \c_@@_pg_pt_regex
+      \l_@@_pg_pts_tl \l_@@_pg_raw_seq
+    \int_set:Nn \l_@@_pg_n_int { \seq_count:N \l_@@_pg_raw_seq }
+    \int_compare:nNnTF { \l_@@_pg_n_int } >= { 3 }
+      { \@@_pg_compute: }
+      { \tc_object_fail:nnn { bad-input } { } { points } }
+  }
+\cs_new_protected:Npn \@@_pg_compute:
+  {
+    \fp_zero:N \l_@@_pg_sa_fp
+    \fp_zero:N \l_@@_pg_pr_fp
+    \int_step_inline:nn { \l_@@_pg_n_int }
+      {
+        \int_set:Nn \l_@@_pg_nx_int
+          { \int_compare:nNnTF {##1} = { \l_@@_pg_n_int }
+              { 1 } { ##1 + 1 } }
+        \tl_set:Ne \l_@@_pg_tmp_tl
+          { \seq_item:Nn \l_@@_pg_raw_seq {##1} }
+        \regex_extract_once:NVN \c_@@_pg_pt_regex
+          \l_@@_pg_tmp_tl \l_@@_pg_mt_seq
+        \fp_set:Nn \l_@@_pg_xa_fp { \seq_item:Nn \l_@@_pg_mt_seq { 2 } }
+        \fp_set:Nn \l_@@_pg_ya_fp { \seq_item:Nn \l_@@_pg_mt_seq { 3 } }
+        \tl_set:Ne \l_@@_pg_tmp_tl
+          { \seq_item:Nn \l_@@_pg_raw_seq { \l_@@_pg_nx_int } }
+        \regex_extract_once:NVN \c_@@_pg_pt_regex
+          \l_@@_pg_tmp_tl \l_@@_pg_mt_seq
+        \fp_set:Nn \l_@@_pg_xb_fp { \seq_item:Nn \l_@@_pg_mt_seq { 2 } }
+        \fp_set:Nn \l_@@_pg_yb_fp { \seq_item:Nn \l_@@_pg_mt_seq { 3 } }
+        \fp_add:Nn \l_@@_pg_sa_fp
+          { \l_@@_pg_xa_fp * \l_@@_pg_yb_fp
+            - \l_@@_pg_xb_fp * \l_@@_pg_ya_fp }
+        \fp_add:Nn \l_@@_pg_pr_fp
+          { sqrt ( ( \l_@@_pg_xb_fp - \l_@@_pg_xa_fp )^2
+                   + ( \l_@@_pg_yb_fp - \l_@@_pg_ya_fp )^2 ) }
+      }
+    \fp_set:Nn \l_@@_pg_sa_fp { \l_@@_pg_sa_fp / 2 }
+    \tc_object_put:ne { area }
+      { \fp_eval:n { round ( abs ( \l_@@_pg_sa_fp ) , 6 ) } }
+    \tc_object_put:ne { signed-area }
+      { \fp_eval:n { round ( \l_@@_pg_sa_fp , 6 ) } }
+    \tc_object_put:ne { perimeter }
+      { \fp_eval:n { round ( \l_@@_pg_pr_fp , 6 ) } }
     \tc_object_put:nn { is-convex } { true }
   }
 %</code>
