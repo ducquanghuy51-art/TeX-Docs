@@ -63,8 +63,13 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | chưa làm | | |  |
 | P-Prob-D | P-Prob-C |  | chưa làm | | |  |
 | P-Set-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 5 đối tượng (Finite, RealSet, Venn, Logic, Karnaugh) |
-| P-Set-B | P-Set-A |  | chưa làm | | |  |
-| P-Set-C | P-Set-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
+| P-Set-B | P-Set-A |  | đang làm | rebuild | | `5a46b35f`; thêm 2 khóa fastset, 5 đối tượng |
+| P-Set-O-finite | P-Set-B |  | chưa làm | | |  |
+| P-Set-O-realset | P-Set-B |  | chưa làm | | |  |
+| P-Set-O-venn | P-Set-B |  | chưa làm | | |  |
+| P-Set-O-logic | P-Set-B |  | chưa làm | | |  |
+| P-Set-O-karnaugh | P-Set-B |  | chưa làm | | |  |
+| P-Set-C | P-Set-O-finite, P-Set-O-realset, P-Set-O-venn, P-Set-O-logic, P-Set-O-karnaugh |  | chưa làm | | |  |
 | P-Set-D | P-Set-C |  | chưa làm | | |  |
 | P-Seq-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 4 đối tượng (Progression, Formula, Sum, Finance) |
 | P-Seq-B | P-Seq-A |  | chưa làm | | |  |
