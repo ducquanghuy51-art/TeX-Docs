@@ -1,5 +1,5 @@
 status: failure
-sha: 4b0d9b2742ddb62de2f79bf0a0e0120d399fca3e
+sha: 7b79724d17e3ca52d16af579896842b8a89f306f
 job: GeoCompute-pdftex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -8,6 +8,7 @@ tầng nhanh: 0 lỗi, 1 gói
 Installing dependency: ../core
 Running checks on
   circle-01 (1/22)
-Error: failed to find any reference or expectation file for circle-01!
+  circle-draw-01 (2/22)
+Error: failed to find any reference or expectation file for circle-draw-01!
 
 HỎNG: 1 lỗi
