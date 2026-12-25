@@ -61,7 +61,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-O-distribution | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
 | P-Prob-O-rv | P-Prob-B |  | xong | rebuild | c39171e1 | CI 6/6 engine, self-test, oracle.py, images.py, 0 [G6] |
 | P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | xong | rebuild | | `4b0d9b27`; 8/8 job CI xanh (gồm `legacy.py` 800 ca) |
-| P-Prob-D | P-Prob-C |  | đang làm | rebuild | | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md` |
+| P-Prob-D | P-Prob-C |  | xong | rebuild | 05a99e72 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `perf` xanh |
 | P-Set-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 5 đối tượng (Finite, RealSet, Venn, Logic, Karnaugh) |
 | P-Set-B | P-Set-A |  | đang làm | rebuild | | `5a46b35f`; thêm 2 khóa fastset, 5 đối tượng |
 | P-Set-O-finite | P-Set-B |  | đang làm | rebuild | | `24b38d33`; oracle + `.dtx` + `finite-01.lvt` |
