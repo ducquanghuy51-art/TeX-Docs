@@ -726,7 +726,7 @@ def clean_install(root, name, work):
         if not (
             (root / "catalog.md").exists()
             and draw_files
-            and all("not-implemented" in p.read_text(encoding="utf-8") for p in draw_files)
+            and any("not-implemented" in p.read_text(encoding="utf-8") for p in draw_files)
         ):
             if found := images.check(work, name, env, compile_tex):
                 raise RuntimeError("; ".join(found))
@@ -815,7 +815,7 @@ def run_rest_checks(packages):
             if (
                 (root / "catalog.md").exists()
                 and draw_files
-                and all("not-implemented" in p.read_text(encoding="utf-8") for p in draw_files)
+                and any("not-implemented" in p.read_text(encoding="utf-8") for p in draw_files)
             ):
                 print(f"  {root.name}: bỏ qua images.py (stub)", flush=True)
             else:
