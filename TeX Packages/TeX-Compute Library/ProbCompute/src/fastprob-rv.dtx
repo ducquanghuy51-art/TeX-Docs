@@ -72,8 +72,8 @@
   { \A \s* ( [^/]+? ) \s* / \s* ( .+? ) \s* \Z }
 \regex_const:Nn \c_@@_rv_dec_regex
   { \A \s* [+\-]? \s* \d+ (?: [.,] \d+ )? \s* \Z }
-\cs_generate_variant:Nn \prop_put:Nnn { neV, nee }
-\cs_generate_variant:Nn \prop_get:NnN { neN }
+\cs_generate_variant:Nn \prop_put:Nnn { NeV }
+\cs_generate_variant:Nn \prop_get:NnN { NeN }
 \cs_generate_variant:Nn \regex_extract_once:NnNTF { NVNTF }
 \cs_generate_variant:Nn \regex_match:NnTF { NVTF }
 \cs_generate_variant:Nn \seq_put_right:Nn { Ne }
@@ -181,7 +181,7 @@
       {
         \tc_value_read:nnNTF { rat } { \l_@@_rv_tmp_tl } \l_@@_rv_x_tl
           {
-            \prop_put:neV \l_@@_rv_x_prop
+            \prop_put:NeV \l_@@_rv_x_prop
               { \int_use:N \l_@@_rv_n_int } \l_@@_rv_x_tl
           }
           { \@@_rv_bad:Vn \l_@@_rv_tmp_tl { dist } }
@@ -203,7 +203,7 @@
         \@@_rv_parse_prob:nN { \l_@@_rv_tmp_tl } \l_@@_rv_p_tl
         \tc_object_if_ok:T
           {
-            \prop_put:neV \l_@@_rv_p_prop
+            \prop_put:NeV \l_@@_rv_p_prop
               { \int_use:N \l_@@_rv_n_int } \l_@@_rv_p_tl
             \@@_rv_add:NNN \l_@@_rv_sum_tl
               \l_@@_rv_sum_tl \l_@@_rv_p_tl
@@ -224,7 +224,7 @@
               { \tc_rat_sign:V \l_@@_rv_t_tl } < { 0 }
               { \@@_rv_bad:Vn \l_@@_rv_raw_tl { dist } }
               {
-                \prop_put:neV \l_@@_rv_p_prop
+                \prop_put:NeV \l_@@_rv_p_prop
                   { \int_use:N \l_@@_rv_auto_int } \l_@@_rv_t_tl
               }
           }
@@ -265,8 +265,8 @@
         \int_set:Nn \l_@@_rv_n_int { 1 }
         \prop_clear:N \l_@@_rv_x_prop
         \prop_clear:N \l_@@_rv_p_prop
-        \prop_put:neV \l_@@_rv_x_prop { 1 } \l_@@_rv_b_tl
-        \prop_put:neV \l_@@_rv_p_prop { 1 } \c_@@_rv_one_tl
+        \prop_put:NeV \l_@@_rv_x_prop { 1 } \l_@@_rv_b_tl
+        \prop_put:NeV \l_@@_rv_p_prop { 1 } \c_@@_rv_one_tl
       }
       {
         \int_step_inline:nn { \l_@@_rv_n_int }
@@ -276,7 +276,7 @@
               \l_@@_rv_a_tl \l_@@_rv_x_tl
             \@@_rv_add:NNN \l_@@_rv_t_tl
               \l_@@_rv_t_tl \l_@@_rv_b_tl
-            \prop_put:neV \l_@@_rv_x_prop {##1} \l_@@_rv_t_tl
+            \prop_put:NeV \l_@@_rv_x_prop {##1} \l_@@_rv_t_tl
           }
       }
   }
