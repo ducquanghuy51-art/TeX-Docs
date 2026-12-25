@@ -90,16 +90,16 @@
   {
     \seq_set_split:Nnn \l_@@_pt_tmp_seq { : } {#1}
     \tl_set:Ne \l_@@_pt_tmp_tl
-      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_pt_tmp_seq { 1 } } }
+      { \seq_item:Nn \l_@@_pt_tmp_seq { 1 } }
     \int_compare:nNnTF { \seq_count:N \l_@@_pt_tmp_seq } > { 1 }
       { \tl_set:Ne \l_@@_pt_w_tl
-          { \tl_trim_spaces:n { \seq_item:Nn \l_@@_pt_tmp_seq { 2 } } } }
+          { \seq_item:Nn \l_@@_pt_tmp_seq { 2 } } }
       { \tl_set:Nn \l_@@_pt_w_tl { 1 } }
     \seq_set_split:NnV \l_@@_pt_tmp_seq { - } \l_@@_pt_tmp_tl
     \tl_set:Ne \l_@@_pt_u_tl
-      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_pt_tmp_seq { 1 } } }
+      { \seq_item:Nn \l_@@_pt_tmp_seq { 1 } }
     \tl_set:Ne \l_@@_pt_v_tl
-      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_pt_tmp_seq { 2 } } }
+      { \seq_item:Nn \l_@@_pt_tmp_seq { 2 } }
     \exp_args:NV \@@_pt_add_v:n \l_@@_pt_u_tl
     \exp_args:NV \@@_pt_add_v:n \l_@@_pt_v_tl
     \@@_pt_app_adj:nnn { \l_@@_pt_u_tl } { \l_@@_pt_v_tl }

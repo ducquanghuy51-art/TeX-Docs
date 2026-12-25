@@ -109,6 +109,8 @@
           }
       }
   }
+\cs_generate_variant:Nn \@@_km_combine:nnN { VVN }
+\cs_generate_variant:Nn \@@_km_covers:nnN { VnN }
 \cs_new_protected:Npn \@@_km_pat_term:nN #1#2
   {
     \tl_clear:N #2
@@ -146,8 +148,8 @@
               {
                 \tl_set:Ne \l_@@_km_q_tl
                   { \seq_item:Nn \l_@@_km_cur_seq {####1} }
-                \@@_km_combine:nnN
-                  { \l_@@_km_p_tl } { \l_@@_km_q_tl } \l_@@_km_c_tl
+                \@@_km_combine:VVN
+                  \l_@@_km_p_tl \l_@@_km_q_tl \l_@@_km_c_tl
                 \tl_if_empty:NF \l_@@_km_c_tl
                   {
                     \seq_if_in:NVF \l_@@_km_used_seq \l_@@_km_p_tl
@@ -208,8 +210,8 @@
             \seq_clear:N \l_@@_km_nxt_seq
             \seq_map_inline:Nn \l_@@_km_unc_seq
               {
-                \@@_km_covers:nnN
-                  { \l_@@_km_best_p_tl } {##1} \l_@@_km_cov_bool
+                \@@_km_covers:VnN
+                  \l_@@_km_best_p_tl {##1} \l_@@_km_cov_bool
                 \bool_if:NF \l_@@_km_cov_bool
                   { \seq_put_right:Nn \l_@@_km_nxt_seq {##1} }
               }

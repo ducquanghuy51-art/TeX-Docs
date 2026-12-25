@@ -104,12 +104,12 @@
   {
     \seq_set_split:Nnn \l_@@_gr_tmp_seq { : } {#1}
     \tl_set:Ne \l_@@_gr_tmp_tl
-      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_gr_tmp_seq { 1 } } }
+      { \seq_item:Nn \l_@@_gr_tmp_seq { 1 } }
     \seq_set_split:NnV \l_@@_gr_tmp_seq { - } \l_@@_gr_tmp_tl
     \tl_set:Ne \l_@@_gr_u_tl
-      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_gr_tmp_seq { 1 } } }
+      { \seq_item:Nn \l_@@_gr_tmp_seq { 1 } }
     \tl_set:Ne \l_@@_gr_v_tl
-      { \tl_trim_spaces:n { \seq_item:Nn \l_@@_gr_tmp_seq { 2 } } }
+      { \seq_item:Nn \l_@@_gr_tmp_seq { 2 } }
     \exp_args:NV \@@_gr_add_v:n \l_@@_gr_u_tl
     \exp_args:NV \@@_gr_add_v:n \l_@@_gr_v_tl
     \int_incr:N \l_@@_gr_ne_int

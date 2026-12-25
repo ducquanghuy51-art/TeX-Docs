@@ -51,7 +51,7 @@
     \fp_compare:nT { \l_@@_eq_ra_fp >= \l_@@_eq_tp_fp }
       { \fp_sub:Nn \l_@@_eq_ra_fp { \l_@@_eq_tp_fp } }
     \tl_set:Ne \l_@@_eq_val_tl
-      { \fp_eval:n { round ( \l_@@_eq_ra_fp , 6 ) } }
+      { \fp_eval:n { round ( \l_@@_eq_ra_fp , 6 ) + 0 } }
     \seq_if_in:NVF \l_@@_eq_rs_seq \l_@@_eq_val_tl
       { \seq_put_right:NV \l_@@_eq_rs_seq \l_@@_eq_val_tl }
   }

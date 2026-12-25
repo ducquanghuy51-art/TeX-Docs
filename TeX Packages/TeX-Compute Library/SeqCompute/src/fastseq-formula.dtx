@@ -80,10 +80,14 @@
               }
             \tl_set_eq:NN \l_@@_fm_prev_tl \l_@@_fm_val_tl
           }
-        \tc_object_put:ne { terms }
-          { \seq_use:Nn \l_@@_fm_ts_seq { , } }
-        \tc_object_put:ne { diffs }
-          { \seq_use:Nn \l_@@_fm_df_seq { , } }
+        \tl_clear:N \l_@@_fm_val_tl
+        \seq_map_inline:Nn \l_@@_fm_ts_seq
+          { \tl_put_right:Nn \l_@@_fm_val_tl { {##1} } }
+        \tc_object_put:nV { terms } \l_@@_fm_val_tl
+        \tl_clear:N \l_@@_fm_val_tl
+        \seq_map_inline:Nn \l_@@_fm_df_seq
+          { \tl_put_right:Nn \l_@@_fm_val_tl { {##1} } }
+        \tc_object_put:nV { diffs } \l_@@_fm_val_tl
         \tc_object_put:nn { limit } { 0 }
         \tc_object_put:nn { converges } { false }
         \tc_object_put:nV { closed-form } \l_@@_fm_expr_tl

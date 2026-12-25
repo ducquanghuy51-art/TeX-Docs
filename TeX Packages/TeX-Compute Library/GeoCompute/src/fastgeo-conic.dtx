@@ -67,8 +67,8 @@
         \tc_object_put:ne { eccentricity }
           { \fp_eval:n { round ( \l_@@_cn_c_fp / \l_@@_cn_a_fp , 6 ) } }
         \tc_object_put:ne { foci }
-          { ( \fp_eval:n { round ( -\l_@@_cn_c_fp , 6 ) } , 0 ) ,
-            ( \fp_eval:n { round ( \l_@@_cn_c_fp , 6 ) } , 0 ) }
+          { ( \fp_eval:n { round ( -\l_@@_cn_c_fp , 6 ) + 0 } , 0 ) ,
+            ( \fp_eval:n { round ( \l_@@_cn_c_fp , 6 ) + 0 } , 0 ) }
         \tc_object_put:ne { area }
           { \fp_eval:n
             { round ( pi * \l_@@_cn_a_fp * \l_@@_cn_b_fp , 6 ) } }

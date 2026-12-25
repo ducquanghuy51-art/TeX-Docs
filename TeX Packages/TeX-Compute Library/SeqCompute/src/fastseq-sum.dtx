@@ -110,8 +110,10 @@
               }
           }
         \tc_object_put:nV { total } \l_@@_sm_tot_tl
-        \tc_object_put:ne { partials }
-          { \seq_use:Nn \l_@@_sm_ps_seq { , } }
+        \tl_clear:N \l_@@_sm_val_tl
+        \seq_map_inline:Nn \l_@@_sm_ps_seq
+          { \tl_put_right:Nn \l_@@_sm_val_tl { {##1} } }
+        \tc_object_put:nV { partials } \l_@@_sm_val_tl
         \tc_object_put:ne { found-index }
           { \int_use:N \l_@@_sm_f_int }
       }
