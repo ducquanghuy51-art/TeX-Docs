@@ -1,5 +1,5 @@
 status: failure
-sha: 875dffa08d1dd07ccd6b5fae38c68d3b29228cff
+sha: c0c4cc7e331ac4b00d2e777b1e9ceeafa8bf540d
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,17 +13,17 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
 [doc] LinAlgCompute: `l3build doc` trả mã 1
-inalg_obj_add:nn { \l__fastlinalg_o
-bj_lim_tl } { \l__fastlinalg_obj_oc_tl } } 
-[37]
-Overfull \hbox (8.69797pt too wide) in paragraph at lines 544--544
- [][]              \T5/lmtt/m/n/7 { \__fastlinalg_obj_div:nn { \l__fastlinalg_o
-bj_lim_tl } { \l__fastlinalg_obj_ob_tl } } } 
+lg_obj_cmp_int { \__fastlin
+alg_obj_sgn:n { \l__fastlinalg_obj_dc_tl } } 
+
+Overfull \hbox (23.57297pt too wide) in paragraph at lines 544--544
+ [][]            \T5/lmtt/m/n/7 { \__fastlinalg_obj_mul:nn {#1} { \l__fastlinal
+g_obj_ob_tl } } { \l__fastlinalg_obj_oa_tl } } } 
 
 Overfull \hbox (1.26047pt too wide) in paragraph at lines 544--544
- [][]            \T5/lmtt/m/n/7 \tl_set:Ne \l__fastlinalg_obj_px_tl { \__fastli
-nalg_obj_div:nn { \__fastlinalg_obj_sub:nn 
-[38] [39] [40]) (./fastlinalg-reaction.dtx [41] [42] [43] [44] [45])
+ [][]              \T5/lmtt/m/n/7 { \__fastlinalg_obj_add:nn { \l__fastlinalg_o
+bj_lim_tl } { \l__fastlinalg_obj_oc_tl } } 
+[37] [38] [39] [40]) (./fastlinalg-reaction.dtx [41] [42] [43] [44] [45])
 (./fastlinalg-api.dtx [46] [47] [48]) (./fastlinalg-draw.dtx)
 (./fastlinalg-draw-system.dtx [49] [50] [51]) (./fastlinalg-draw-region.dtx
 [52] [53] [54]) (./fastlinalg-draw-objective.dtx [55] [56]) [57]
