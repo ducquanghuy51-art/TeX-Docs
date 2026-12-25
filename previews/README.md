@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild` (job `ProbCompute-rest-latest`, sha `222f537`).
+Cập nhật từ nhánh `rebuild` (job `SetCompute-rest-latest`, sha `5a46b35`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -74,5 +74,7 @@ Cập nhật từ nhánh `rebuild` (job `ProbCompute-rest-latest`, sha `222f537`
 - [rebuild/ProbCompute/fastprob.pdf](rebuild/ProbCompute/fastprob.pdf)
 - [rebuild/SampleCompute/fastsample-user.pdf](rebuild/SampleCompute/fastsample-user.pdf)
 - [rebuild/SampleCompute/fastsample.pdf](rebuild/SampleCompute/fastsample.pdf)
+- [rebuild/SetCompute/fastset-user.pdf](rebuild/SetCompute/fastset-user.pdf)
+- [rebuild/SetCompute/fastset.pdf](rebuild/SetCompute/fastset.pdf)
 - [rebuild/core/tccore-user.pdf](rebuild/core/tccore-user.pdf)
 - [rebuild/core/tccore.pdf](rebuild/core/tccore.pdf)
