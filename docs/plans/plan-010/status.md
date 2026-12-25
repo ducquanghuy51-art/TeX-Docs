@@ -82,7 +82,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Graph-B | P-Graph-A |  | chưa làm | | |  |
 | P-Graph-C | P-Graph-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Graph-D | P-Graph-C |  | chưa làm | | |  |
-| P-Func-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Func-A | P-LinAlg-D | M | xong | rebuild | local | 97/97 lệnh cũ, 4 đối tượng (Function, Calculus, Curve, ODE) |
 | P-Func-B | P-Func-A |  | chưa làm | | |  |
 | P-Func-C | P-Func-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Func-D | P-Func-C |  | chưa làm | | |  |
