@@ -3,422 +3,42 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: atomic-angle
 ============================================================
-! Argument of \__tc_rat_mul:nnnn has an extra }.
-<inserted text> 
-                \par 
+! Undefined control sequence.
+<argument> \str_lowercase:V 
+                            \l__fasttrig_ag_ang_tl 
 l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__tc_rat_mul:nnnn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Missing number, treated as zero.
-<to be read again> 
-                   <
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   <
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \c_zero_int 
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing number, treated as zero.
-<to be read again> 
-                   =
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   =
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   >
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Missing ) inserted for expression.
-<to be read again> 
-                   >
-l. ...}
-I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \c_zero_int 
-l. ...}
-I was expecting to see `<', `=', or `>'. Didn't.
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Argument of \__fasttrig_ag_rat_key:nn has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-! Paragraph ended before \__fasttrig_ag_rat_key:nn was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Missing number before '*'.
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Missing number before ')'.
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Missing * inserted.
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Arguments in floor((),) are invalid.
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Erroneous variable \scan_stop: used!
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! You can't use `\par' after \the.
-<argument> \tex_par:D 
-l. ...}
-I'm forgetting what you said and using zero instead.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation (nan)/(())
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Erroneous variable \scan_stop: used!
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! You can't use `\par' after \the.
-<argument> \tex_par:D 
-l. ...}
-I'm forgetting what you said and using zero instead.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation (nan)/(())
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Erroneous variable \scan_stop: used!
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! You can't use `\par' after \the.
-<argument> \tex_par:D 
-l. ...}
-I'm forgetting what you said and using zero instead.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation (nan)/(())
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Erroneous variable \scan_stop: used!
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! You can't use `\par' after \the.
-<argument> \tex_par:D 
-l. ...}
-I'm forgetting what you said and using zero instead.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation (nan)/(())
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Erroneous variable \scan_stop: used!
-l. ...}
-If you say, e.g., `\def\a1{...}', then you must always
-put `1' after `\a', since control sequence names are
-made up of letters only. The macro here has not been
-followed by the required stuff, so I'm ignoring it.
-! You can't use `\par' after \the.
-<argument> \tex_par:D 
-l. ...}
-I'm forgetting what you said and using zero instead.
-! Argument of \__fp_parse_continue:NwN has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-)\c__fp_prec_tuple_int \__fp_parse_infix_end:N \s__fp_expr_stop \exp_end: 
-! Paragraph ended before \__fp_parse_continue:NwN was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__fp_parse_lparen_after:NwN has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-\scan_stop: \mode_if_horizontal:TF {\mode_if_inner:F {\tex_unskip:D \hook_use:n \ETC.
-! Paragraph ended before \__fp_parse_lparen_after:NwN was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__fp_parse_continue:NwN has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-\scan_stop: \mode_if_horizontal:TF {\mode_if_inner:F {\tex_unskip:D \hook_use:n \ETC.
-! Paragraph ended before \__fp_parse_continue:NwN was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__fp_parse_apply_binary:NwNwN has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-\mode_if_horizontal:TF {\mode_if_inner:F {\tex_unskip:D \hook_use:n {\ETC.
-! Paragraph ended before \__fp_parse_apply_binary:NwNwN was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Argument of \__fp_parse_after:ww has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-\scan_stop: \mode_if_horizontal:TF {\mode_if_inner:F {\tex_unskip:D \hook_use:n \ETC.
-! Paragraph ended before \__fp_parse_after:ww was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-! Missing number, treated as zero.
-<to be read again> 
-                   \scan_stop: 
-l. ...}
-A number should have been here; I inserted `0'.
-(If you can't figure out why I needed to see a number,
-look up `weird error' in the index to The TeXbook.)
-! Argument of \__fp_to_decimal_recover:w has an extra }.
-<inserted text> 
-                \par 
-l. ...}
-I've run across a `}' that doesn't seem to match anything.
-For example, `\def\a#1{...}' and `\a}' would produce
-this error. If you simply proceed now, the `\par' that
-I've just inserted will cause me to report a runaway
-argument that might be the root of the problem. But if
-your `}' was spurious, just type `2' and it will go away.
-Runaway argument?
-\scan_stop: \mode_if_horizontal:TF {\mode_if_inner:F {\tex_unskip:D \hook_use:n \ETC.
-! Paragraph ended before \__fp_to_decimal_recover:w was complete.
-<to be read again> 
-                   \par 
-l. ...}
-I suspect you've forgotten a `}', causing me to apply this
-control sequence to too much text. How can we recover?
-My plan is to forget the whole thing and hope for the best.
-object at
- type = Angle
- state = solved
- angle = @@bad@@
- rad = 
- deg = \par 
- sin = 0
- cos = 0
- tan = 0
- cot = 0
- quadrant = 0
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 ============================================================
 TEST 2: atomic-equation
 ============================================================
 Package tccore Info: Invalid value ''. Expected another value of this key.
-object at
- type = Angle
- state = solved
- angle = @@bad@@
- rad = 
- deg = \par 
- sin = 0
- cos = 0
- tan = 0
- cot = 0
- quadrant = 0
+Package tccore Info: There is no object 'at'. Create it before reading it.
 ============================================================
 ============================================================
 TEST 3: atomic-transform
 ============================================================
+! Undefined control sequence.
+<argument> \str_lowercase:V 
+                            \l__fasttrig_tf_expr_tl 
+l. ...}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
 object at
  type = Transform
  state = solved
  expr = @@bad@@
+ result = @@bad@@
+ is-valid = false
 ============================================================
 ============================================================
 TEST 4: atomic-wave
@@ -428,6 +48,8 @@ object at
  type = Transform
  state = solved
  expr = @@bad@@
+ result = @@bad@@
+ is-valid = false
 ============================================================
 ============================================================
 TEST 5: atomic-triangle
@@ -437,4 +59,6 @@ object at
  type = Transform
  state = solved
  expr = @@bad@@
+ result = @@bad@@
+ is-valid = false
 ============================================================

@@ -1,70 +1,8 @@
 status: success
-sha: 7ab0f9357ee360163fa3671a5baed5927016a405
+sha: fc6a3a9734c0b405df40c757a33dc3d22d1bc8d6
 job: bless
 
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.59       }
-            
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.59       }
-            
-! Too many }'s.
-l.60   }
-        
-) (./fasttrig-wave.code.tex) (./fasttrig-triangle.code.tex) (./fasttrig-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file contract-order-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: order-angle
-============================================================
-============================================================
-
-============================================================
-TEST 2: order-equation
-============================================================
-============================================================
-
-============================================================
-TEST 3: order-transform
-============================================================
-============================================================
-
-============================================================
-TEST 4: order-wave
-============================================================
-============================================================
-
-============================================================
-TEST 5: order-triangle
-============================================================
-============================================================
-
-
-END-TEST-LOG
-
- )
-(see the transcript file for additional information)
-No pages of output.
-Transcript written on contract-order-01.log.
-=== Blessing StatCompute (pdftex): contract-atomic-01 contract-order-01 ===
+=== Blessing TrigCompute (pdftex): contract-atomic-01 ===
 Installing dependency: ../core
 Creating and copying contract-atomic-01.tlg
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
@@ -75,7 +13,7 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
 (./contract-atomic-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./faststat.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./faststat-msg.code.tex) (./faststat-dataset.code.tex) (./faststat-grouped.code.tex) (./faststat-contingency.code.tex) (./faststat-rv.code.tex) (./faststat-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fasttrig.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fasttrig-msg.code.tex) (./fasttrig-angle.code.tex) (./fasttrig-equation.code.tex) (./fasttrig-transform.code.tex) (./fasttrig-wave.code.tex) (./fasttrig-triangle.code.tex) (./fasttrig-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
 No file contract-atomic-01.aux.
 
 START-TEST-LOG
@@ -87,190 +25,37 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: atomic-dataset
+TEST 1: atomic-angle
+============================================================
+! Undefined control sequence.
+<argument> \str_lowercase:V 
+                            \l__fasttrig_ag_ang_tl 
+l.16 }
+      
+============================================================
+
+============================================================
+TEST 2: atomic-equation
 ============================================================
 ============================================================
 
 ============================================================
-TEST 2: atomic-grouped
+TEST 3: atomic-transform
+============================================================
+! Undefined control sequence.
+<argument> \str_lowercase:V 
+                            \l__fasttrig_tf_expr_tl 
+l.24 }
+      
+============================================================
+
+============================================================
+TEST 4: atomic-wave
 ============================================================
 ============================================================
 
 ============================================================
-TEST 3: atomic-contingency
-============================================================
-============================================================
-
-============================================================
-TEST 4: atomic-rv
-============================================================
-============================================================
-
-
-END-TEST-LOG
-
- )
-No pages of output.
-Transcript written on contract-atomic-01.log.
-Creating and copying contract-order-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./contract-order-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./faststat.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./faststat-msg.code.tex) (./faststat-dataset.code.tex) (./faststat-grouped.code.tex) (./faststat-contingency.code.tex) (./faststat-rv.code.tex) (./faststat-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file contract-order-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: order-dataset
-============================================================
-============================================================
-
-============================================================
-TEST 2: order-grouped
-============================================================
-============================================================
-
-============================================================
-TEST 3: order-contingency
-============================================================
-============================================================
-
-============================================================
-TEST 4: order-rv
-============================================================
-============================================================
-
-
-END-TEST-LOG
-
- )
-No pages of output.
-Transcript written on contract-order-01.log.
-=== Blessing FuncCompute (pdftex): contract-atomic-01 contract-order-01 ===
-Installing dependency: ../core
-Creating and copying contract-atomic-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./contract-atomic-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastfunc.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastfunc-msg.code.tex) (./fastfunc-function.code.tex) (./fastfunc-calculus.code.tex) (./fastfunc-curve.code.tex
-Runaway definition?
-->\tl_set:Ne \l__fastfunc_cv_eq_tl {\tc_object_item:n {eq}}\tl_set:Ne \ETC.
-! Forbidden control sequence found while scanning definition of \fastfunc_curve_solve:.
-<inserted text> 
-                }
-l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
-                                                   { \l__fastfunc_cv_eq_tl } }
-Runaway definition?
-->\tl_set:Ne \l__fastfunc_cv_eq_tl {\tc_object_item:n {eq}}\tl_set:Ne \ETC.
-! Forbidden control sequence found while scanning definition of \fastfunc_curve_solve:.
-<inserted text> 
-                }
-l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
-                                                   { \l__fastfunc_cv_eq_tl } }
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Use \text_lowercase:n not \tl_lower_case:n d...
-l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
-                                                   { \l__fastfunc_cv_eq_tl } }
-
-! LaTeX Error: Use \text_lowercase:n not \tl_lower_case:n deprecated on 2020-01-03.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
-                                                   { \l__fastfunc_cv_eq_tl } }
-! Too many }'s.
-l.23 ...l_lower_case:n { \l__fastfunc_cv_eq_tl } }
-                                                  
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.42     \tc_object_put:nn { path } { }
-                                       
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.43 ...ut:nV { conic-type } \l__fastfunc_cv_tp_tl
-                                                  
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.44     \tc_object_put:nn { intersections } { }
-                                                
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.45 ...c_object_put:nn { line-relation } { none }
-                                                  
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.46     \tc_object_put:nn { analysis } { ok }
-                                              
-! Too many }'s.
-l.47   }
-        
-) (./fastfunc-ode.code.tex) (./fastfunc-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file contract-atomic-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: atomic-function
-============================================================
-============================================================
-
-============================================================
-TEST 2: atomic-calculus
-============================================================
-============================================================
-
-============================================================
-TEST 3: atomic-curve
-============================================================
-============================================================
-
-============================================================
-TEST 4: atomic-ode
+TEST 5: atomic-triangle
 ============================================================
 ============================================================
 
@@ -281,124 +66,3 @@ END-TEST-LOG
 (see the transcript file for additional information)
 No pages of output.
 Transcript written on contract-atomic-01.log.
-Creating and copying contract-order-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./contract-order-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastfunc.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastfunc-msg.code.tex) (./fastfunc-function.code.tex) (./fastfunc-calculus.code.tex) (./fastfunc-curve.code.tex
-Runaway definition?
-->\tl_set:Ne \l__fastfunc_cv_eq_tl {\tc_object_item:n {eq}}\tl_set:Ne \ETC.
-! Forbidden control sequence found while scanning definition of \fastfunc_curve_solve:.
-<inserted text> 
-                }
-l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
-                                                   { \l__fastfunc_cv_eq_tl } }
-Runaway definition?
-->\tl_set:Ne \l__fastfunc_cv_eq_tl {\tc_object_item:n {eq}}\tl_set:Ne \ETC.
-! Forbidden control sequence found while scanning definition of \fastfunc_curve_solve:.
-<inserted text> 
-                }
-l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
-                                                   { \l__fastfunc_cv_eq_tl } }
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! LaTeX Error: Use \text_lowercase:n not \tl_lower_case:n d...
-l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
-                                                   { \l__fastfunc_cv_eq_tl } }
-
-! LaTeX Error: Use \text_lowercase:n not \tl_lower_case:n deprecated on 2020-01-03.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.23 ...Ne \l__fastfunc_cv_s_tl { \tl_lower_case:n
-                                                   { \l__fastfunc_cv_eq_tl } }
-! Too many }'s.
-l.23 ...l_lower_case:n { \l__fastfunc_cv_eq_tl } }
-                                                  
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.42     \tc_object_put:nn { path } { }
-                                       
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.43 ...ut:nV { conic-type } \l__fastfunc_cv_tp_tl
-                                                  
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.44     \tc_object_put:nn { intersections } { }
-                                                
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.45 ...c_object_put:nn { line-relation } { none }
-                                                  
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.46     \tc_object_put:nn { analysis } { ok }
-                                              
-! Too many }'s.
-l.47   }
-        
-) (./fastfunc-ode.code.tex) (./fastfunc-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file contract-order-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: order-function
-============================================================
-============================================================
-
-============================================================
-TEST 2: order-calculus
-============================================================
-============================================================
-
-============================================================
-TEST 3: order-curve
-============================================================
-============================================================
-
-============================================================
-TEST 4: order-ode
-============================================================
-============================================================
-
-
-END-TEST-LOG
-
- )
-(see the transcript file for additional information)
-No pages of output.
-Transcript written on contract-order-01.log.
