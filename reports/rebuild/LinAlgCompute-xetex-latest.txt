@@ -1,5 +1,5 @@
 status: success
-sha: 43bc939ea13a57cbef64fceb0ebe9890d501212d
+sha: ca2e0aff822a743416a75aff268b35bc2da5c8d6
 job: LinAlgCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
