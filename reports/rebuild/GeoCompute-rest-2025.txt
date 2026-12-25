@@ -1,0 +1,39 @@
+status: failure
+sha: c39171e1cfccb780708b6a1ea55c85c6e7de5047
+job: GeoCompute-rest-2025
+
+tầng nhanh: 0 lỗi, 1 gói
+  GeoCompute: l3build doc
+  GeoCompute: l3build ctan
+  GeoCompute: cài sạch
+  GeoCompute: bỏ qua stub oracle circle --self-test
+  GeoCompute: bỏ qua stub oracle conic --self-test
+  GeoCompute: bỏ qua stub oracle line --self-test
+  GeoCompute: bỏ qua stub oracle point --self-test
+  GeoCompute: bỏ qua stub oracle polygon --self-test
+  GeoCompute: bỏ qua stub oracle solid --self-test
+  GeoCompute: bỏ qua stub oracle transform --self-test
+  GeoCompute: bỏ qua stub oracle triangle --self-test
+  GeoCompute: oracle.py
+  GeoCompute: bỏ qua stub oracle circle
+  GeoCompute: bỏ qua stub oracle conic
+  GeoCompute: bỏ qua stub oracle line
+  GeoCompute: bỏ qua stub oracle point
+  GeoCompute: bỏ qua stub oracle polygon
+  GeoCompute: bỏ qua stub oracle solid
+  GeoCompute: bỏ qua stub oracle transform
+  GeoCompute: bỏ qua stub oracle triangle
+  GeoCompute: bỏ qua images.py (stub)
+[ctan] GeoCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  circle-01 (1/22)
+Error: failed to find any reference or expectation file for circle-01!
+
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+HỎNG: 1 lỗi
