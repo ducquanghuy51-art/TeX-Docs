@@ -1,0 +1,13 @@
+status: failure
+sha: 3b16db65690f99d332c9cbb265c38080a25c9389
+job: GeoCompute-luatex-2025
+
+tầng nhanh: 0 lỗi, 1 gói
+  GeoCompute: l3build check
+[check] GeoCompute: `l3build check -e luatex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  circle-01 (1/22)
+Error: failed to find any reference or expectation file for circle-01!
+
+HỎNG: 1 lỗi
