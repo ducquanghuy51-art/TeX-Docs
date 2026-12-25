@@ -1,5 +1,5 @@
 status: failure
-sha: 705957b995b3a2f6f5dc4381ea0210ddfaf7e9d8
+sha: 019d380820936f017ba6fd6b9644ec17d18a25a2
 job: SetCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -25,57 +25,5 @@ Tests failed, zip stage skipped!
 ====================
 
 
-[oracle-self-test] SetCompute/karnaugh: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/oracle/karnaugh.py --self-test` trả mã 1
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/oracle/karnaugh.py", line 179, in <module>
-    cli(sys.modules[__name__])
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 121, in cli
-    _self_test(module)
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 104, in _self_test
-    raise AssertionError(f"EXAMPLE[{idx}]: mong đợi {expected!r}, nhận {got!r}")
-AssertionError: EXAMPLE[0]: mong đợi {'simplified': "a' + b'", 'implicants': "a',b'", 'literal-count': '2'}, nhận {'simplified': "b' + a'", 'implicants': "b',a'", 'literal-count': '2'}
-
-[G1] SetCompute/Finite (pdflatex) c0.elements: mong đợi '1,2,3', nhận '1,2'
-[G1] SetCompute/Finite (pdflatex) c0.size: mong đợi '3', nhận '2'
-[G1] SetCompute/Finite (pdflatex) c0.is-subset: mong đợi 'false', nhận 'true'
-[G1] SetCompute/Finite (pdflatex) c0.power-count: mong đợi '8', nhận '4'
-[G1] SetCompute/Finite (pdflatex) c1.elements: mong đợi '2', nhận '1,2'
-[G1] SetCompute/Finite (pdflatex) c1.size: mong đợi '1', nhận '2'
-[G1] SetCompute/Finite (pdflatex) c1.is-subset: mong đợi 'false', nhận 'true'
-[G1] SetCompute/Finite (pdflatex) c1.power-count: mong đợi '2', nhận '4'
-[G1] SetCompute/Finite (pdflatex) c2.elements: mong đợi '1', nhận ''
-[G1] SetCompute/Finite (pdflatex) c2.size: mong đợi '1', nhận '0'
-[G1] SetCompute/Finite (pdflatex) c2.is-empty: mong đợi 'false', nhận 'true'
-[G1] SetCompute/Finite (pdflatex) c2.is-subset: mong đợi 'false', nhận 'true'
-[G1] SetCompute/Finite (pdflatex) c2.power-count: mong đợi '2', nhận '1'
-[G1] SetCompute/Finite (pdflatex) c3.elements: mong đợi '1,3', nhận ''
-[G1] SetCompute/Finite (pdflatex) c3.size: mong đợi '2', nhận '0'
-[G1] SetCompute/Finite (pdflatex) c3.is-empty: mong đợi 'false', nhận 'true'
-[G1] SetCompute/Finite (pdflatex) c3.is-subset: mong đợi 'false', nhận 'true'
-[G1] SetCompute/Finite (pdflatex) c3.power-count: mong đợi '4', nhận '1'
-[G1] SetCompute/Finite (pdflatex) c4.is-subset: mong đợi 'false', nhận 'true'
-[G1] SetCompute/Finite (pdflatex) c4.pairs: mong đợi '(1,2),(1,3),(2,2),(2,3)', nhận '(1,1),(1,2),(2,1),(2,2)'
-[G1] SetCompute/finite: còn 687 sai khác nữa
 [G1] SetCompute/Logic (pdflatex) batch@0: TIMEOUT after 120s
-[G1] SetCompute/RealSet (pdflatex) c0.normalized: mong đợi '[0,2]', nhận '[{0}{1},{2}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c1.normalized: mong đợi '(0,2)', nhận '({0}{1},{2}{1})'
-[G1] SetCompute/RealSet (pdflatex) c2.normalized: mong đợi '[1,1]', nhận '[{1}{1},{1}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c5.normalized: mong đợi '(-inf,3]', nhận '(-inf,{3}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c7.normalized: mong đợi '(-8/3,-2]', nhận '({-8}{3},{-2}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c9.normalized: mong đợi '(-8,3]', nhận '({-8}{1},{3}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c10.normalized: mong đợi '[-5/3,5]', nhận '[{-5}{3},{5}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c12.normalized: mong đợi '[-8/3,3]', nhận '[{-8}{3},{3}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c13.normalized: mong đợi '[-4/3,1)', nhận '[{-4}{3},{1}{1})'
-[G1] SetCompute/RealSet (pdflatex) c14.normalized: mong đợi '[-5,-3]', nhận '[{-5}{1},{-3}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c15.normalized: mong đợi '(3,10/3]', nhận '({3}{1},{10}{3}]'
-[G1] SetCompute/RealSet (pdflatex) c17.normalized: mong đợi '(-6,2/3)', nhận '({-6}{1},{2}{3})'
-[G1] SetCompute/RealSet (pdflatex) c18.normalized: mong đợi '[-5,-8/3]', nhận '[{-5}{1},{-8}{3}]'
-[G1] SetCompute/RealSet (pdflatex) c20.normalized: mong đợi '[-3,1]', nhận '[{-3}{1},{1}{1}]'
-[G1] SetCompute/RealSet (pdflatex) c21.normalized: mong đợi '(5/3,2)', nhận '({5}{3},{2}{1})'
-[G1] SetCompute/RealSet (pdflatex) c23.normalized: mong đợi '[-8,0)', nhận '[{-8}{1},{0}{1})'
-[G1] SetCompute/RealSet (pdflatex) c28.normalized: mong đợi '(-9,-5/2]', nhận '({-9}{1},{-5}{2}]'
-[G1] SetCompute/RealSet (pdflatex) c31.normalized: mong đợi '(2/3,4)', nhận '({2}{3},{4}{1})'
-[G1] SetCompute/RealSet (pdflatex) c36.normalized: mong đợi '(-1,3/2)', nhận '({-1}{1},{3}{2})'
-[G1] SetCompute/RealSet (pdflatex) c38.normalized: mong đợi '(-1/2,10/3)', nhận '({-1}{2},{10}{3})'
-[G1] SetCompute/realset: còn 76 sai khác nữa
-HỎNG: 45 lỗi
+HỎNG: 2 lỗi
