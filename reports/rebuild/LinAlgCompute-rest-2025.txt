@@ -1,5 +1,5 @@
 status: failure
-sha: 0f3a8864e696717cd9c3497f9f791647bcb61ccc
+sha: ba1c6013d04e8a14c49021a69bd6ca262d6536c8
 job: LinAlgCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,21 +13,21 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
 [doc] LinAlgCompute: `l3build doc` trả mã 1
-/n/9 \fp_set:Nn \l__fastlinalg_d_ymin_fp { \seq_item
+_d_xmin_fp { \seq_item
+:Nn \l__fastlinalg_d_win_seq { 1 } } 
+
+Overfull \hbox (74.54085pt too wide) in paragraph at lines 228--228
+ [][]            \T5/lmtt/m/n/9 \fp_set:Nn \l__fastlinalg_d_xmax_fp { \seq_item
+:Nn \l__fastlinalg_d_win_seq { 2 } } 
+[65]
+Overfull \hbox (74.54085pt too wide) in paragraph at lines 228--228
+ [][]            \T5/lmtt/m/n/9 \fp_set:Nn \l__fastlinalg_d_ymin_fp { \seq_item
 :Nn \l__fastlinalg_d_win_seq { 3 } } 
 
-Overfull \hbox (74.54085pt too wide) in paragraph at lines 225--225
+Overfull \hbox (74.54085pt too wide) in paragraph at lines 228--228
  [][]            \T5/lmtt/m/n/9 \fp_set:Nn \l__fastlinalg_d_ymax_fp { \seq_item
 :Nn \l__fastlinalg_d_win_seq { 4 } } 
-
-Overfull \hbox (8.39098pt too wide) in paragraph at lines 225--225
- [][]        \T5/lmtt/m/n/9 \fp_use:N \l__fastlinalg_d_xmin_fp , \fp_use:N \l__
-fastlinalg_d_xmax_fp , 
-[66]
-Overfull \hbox (27.29094pt too wide) in paragraph at lines 225--225
- [][]        \T5/lmtt/m/n/9 \tc_draw_point:nVV { point } \l__fastlinalg_d_win_t
-l \l__fastlinalg_d_vals_tl 
-[67]) (./fastlinalg-draw-region.dtx [68] [69] [70] [71])
+[66] [67]) (./fastlinalg-draw-region.dtx [68] [69] [70] [71])
 (./fastlinalg-draw-objective.dtx [72] [73] [74]) [75] (./fastlinalg.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
@@ -64,7 +64,7 @@ ive-action/2025/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
 temp/setup-texlive-action/2025/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
 e/runner/work/_temp/setup-texlive-action/2025/texmf-dist/fonts/type1/public/lm/
 lmtti10.pfb>
-Output written on fastlinalg.pdf (75 pages, 549978 bytes).
+Output written on fastlinalg.pdf (75 pages, 549782 bytes).
 Transcript written on fastlinalg.log.
  ! Compilation failed
 
