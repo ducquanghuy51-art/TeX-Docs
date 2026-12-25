@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild` (job `SetCompute-rest-latest`, sha `80619b7`).
+Cập nhật từ nhánh `rebuild` (job `GeoCompute-rest-latest`, sha `4b0d9b2`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
