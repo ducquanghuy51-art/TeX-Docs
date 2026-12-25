@@ -4,32 +4,93 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Events}
+% \section{Drawing Events}
 %
-% \cs{ProbDrawEvents} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{ProbDrawEvents} draws a 2-event or 3-event Venn diagram using
+% only \cs{tc_draw_*} primitives. Roles: |curve|, |line|, and |label|.
 %
 % \begin{function}{\fastprob_events_draw:}
 %   \begin{syntax}
 %     \cs{fastprob_events_draw:}
 %   \end{syntax}
-%   Called inside a read-only transaction. Not expandable.
+%   Called inside a read-only transaction. Reads |names| and
+%   |region-probs|. Not expandable.
 % \end{function}
 %
 % \end{documentation}
 %
 % \begin{implementation}
 %
-% \section{Drawing a Events}
+% \section{Drawing Events}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\fp_new:N \l_@@_events_xa_fp
-\fp_new:N \l_@@_events_xb_fp
+\seq_new:N \l_@@_evd_nm_seq
+\seq_new:N \l_@@_evd_rp_seq
+\tl_new:N \l_@@_evd_tmp_tl
+\cs_new_protected:Npn \@@_evd_label:nn #1#2
+  {
+    \exp_args:Nnnne \tc_draw_label:nnnn { label } {#1}
+      { anchor=center } {#2}
+  }
+\cs_new_protected:Npn \@@_evd_name:nn #1#2
+  { \@@_evd_label:nn {#1} { \seq_item:Nn \l_@@_evd_nm_seq {#2} } }
+\cs_new_protected:Npn \@@_evd_prob:nn #1#2
+  { \@@_evd_label:nn {#1} { \seq_item:Nn \l_@@_evd_rp_seq {#2} } }
+\cs_new_protected:Npn \@@_evd_two:
+  {
+    \tc_draw_circle:nnn { curve } { (-1.1,0.2) } { 1.7 }
+    \tc_draw_circle:nnn { curve } { (1.1,0.2) } { 1.7 }
+    \@@_evd_name:nn { (-1.9,2.2) } { 1 }
+    \@@_evd_name:nn { (1.9,2.2) } { 2 }
+    \@@_evd_prob:nn { (-1.6,0.2) } { 2 }
+    \@@_evd_prob:nn { (1.6,0.2) } { 3 }
+    \@@_evd_prob:nn { (0,0.2) } { 4 }
+    \@@_evd_prob:nn { (3.5,-2.1) } { 1 }
+  }
+\cs_new_protected:Npn \@@_evd_three:
+  {
+    \tc_draw_circle:nnn { curve } { (-0.95,0.65) } { 1.45 }
+    \tc_draw_circle:nnn { curve } { (0.95,0.65) } { 1.45 }
+    \tc_draw_circle:nnn { curve } { (0,-0.75) } { 1.45 }
+    \@@_evd_name:nn { (-2.0,2.15) } { 1 }
+    \@@_evd_name:nn { (2.0,2.15) } { 2 }
+    \@@_evd_name:nn { (0,-2.25) } { 3 }
+    \@@_evd_prob:nn { (-1.45,0.9) } { 2 }
+    \@@_evd_prob:nn { (1.45,0.9) } { 3 }
+    \@@_evd_prob:nn { (0,1.05) } { 4 }
+    \@@_evd_prob:nn { (0,-1.35) } { 5 }
+    \@@_evd_prob:nn { (-0.85,-0.25) } { 6 }
+    \@@_evd_prob:nn { (0.85,-0.25) } { 7 }
+    \@@_evd_prob:nn { (0,0.18) } { 8 }
+    \@@_evd_prob:nn { (3.5,-2.1) } { 1 }
+  }
 \cs_new_protected:Npn \fastprob_events_draw:
   {
-    \tc_object_fail:nn { not-implemented } { ProbDrawEvents }
+    \tc_object_get:nN { names } \l_@@_evd_tmp_tl
+    \regex_split:nVN { \s* , \s* } \l_@@_evd_tmp_tl \l_@@_evd_nm_seq
+    \tc_object_get:nN { region-probs } \l_@@_evd_tmp_tl
+    \regex_split:nVN { \s* , \s* } \l_@@_evd_tmp_tl \l_@@_evd_rp_seq
+    \int_compare:nNnTF { \seq_count:N \l_@@_evd_rp_seq } = { 4 }
+      {
+        \tc_draw_begin:n { -4.4, 4.4, -2.8, 3.0 }
+        \tc_draw_polygon:nn { line }
+          { (-4.2,-2.6);(4.2,-2.6);(4.2,2.8);(-4.2,2.8) }
+        \@@_evd_two:
+        \tc_draw_end:
+      }
+      {
+        \int_compare:nNnTF { \seq_count:N \l_@@_evd_rp_seq } = { 8 }
+          {
+            \tc_draw_begin:n { -4.4, 4.4, -2.8, 3.0 }
+            \tc_draw_polygon:nn { line }
+              { (-4.2,-2.6);(4.2,-2.6);(4.2,2.8);(-4.2,2.8) }
+            \@@_evd_three:
+            \tc_draw_end:
+          }
+          { \tc_object_fail:nnn { bad-input } { } { region-probs } }
+      }
   }
 %</code>
 %    \end{macrocode}

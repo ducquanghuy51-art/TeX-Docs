@@ -1,4 +1,4 @@
-% T1: Events draw (stub); messages raised here: not-implemented
+% T1: Events draw (2-event and 3-event Venn diagrams via tc_draw_*)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -9,13 +9,28 @@
 \ExplSyntaxOn
 \tc_draw_trace:n { on }
 \ExplSyntaxOff
-\ProbSetup{ locale = en, on-error = warning }
+\ProbSetup{ locale = en, on-error = error }
 \begin{document}
 \START
-\TEST{events-draw-stub}{
+\TEST{events-draw-two}{
   \par
-  \ProbDefineEvents{ id = d1 }
-  \ProbDrawEvents{ id = d1 }
+  \ProbSolveEvents{
+    id = d2,
+    event-probs = {A:1/2, B:1/3, A&B:1/6}
+  }
+  \ProbDrawEvents{ id = d2 }
+  \par
+}
+\TEST{events-draw-three}{
+  \par
+  \ProbSolveEvents{
+    id = d3,
+    count = 3,
+    names = {X, Y, Z},
+    event-probs = {A:1/2, B:1/2, C:1/2},
+    independent = true
+  }
+  \ProbDrawEvents{ id = d3 }
   \par
 }
 \END

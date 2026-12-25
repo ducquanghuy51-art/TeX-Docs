@@ -1,5 +1,4 @@
-% T1: Events (stub); messages raised here: not-implemented
-% Planned fields: names, regions, region-probs, is-independent, is-exclusive, p-union, p-neither, p-given, query-prob, query-regions
+% T1: Events (2/3 events, flags, query/given, conditional, errors)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -10,8 +9,87 @@
 \ProbSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{events-stub}{
-  \ProbSolveEvents{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{events-two-basic}{
+  \ProbSolveEvents{
+    id = e2,
+    event-probs = {A:1/2, B:1/3, A&B:1/6}
+  }
+  \TYPE{names=\ProbVal{e2.names}}
+  \TYPE{regions=\ProbVal{e2.regions}}
+  \TYPE{region-probs=\ProbVal{e2.region-probs}}
+  \TYPE{is-independent=\ProbVal{e2.is-independent}}
+  \TYPE{is-exclusive=\ProbVal{e2.is-exclusive}}
+  \TYPE{p-union=\ProbVal{e2.p-union}}
+  \TYPE{p-neither=\ProbVal{e2.p-neither}}
+  \TYPE{p-given=\ProbVal{e2.p-given}}
+  \TYPE{query-prob=\ProbVal{e2.query-prob}}
+  \TYPE{query-regions=\ProbVal{e2.query-regions}}
+}
+\TEST{events-two-exclusive-query}{
+  \ProbSolveEvents{
+    id = e2x,
+    event-probs = {A:2/5, B:1/4},
+    mutually-exclusive = true,
+    query = {A or B}
+  }
+  \TYPE{region-probs=\ProbVal{e2x.region-probs}}
+  \TYPE{is-independent=\ProbVal{e2x.is-independent}}
+  \TYPE{is-exclusive=\ProbVal{e2x.is-exclusive}}
+  \TYPE{p-union=\ProbVal{e2x.p-union}}
+  \TYPE{p-neither=\ProbVal{e2x.p-neither}}
+  \TYPE{query-prob=\ProbVal{e2x.query-prob}}
+  \TYPE{query-regions=\ProbVal{e2x.query-regions}}
+}
+\TEST{events-two-given-cond}{
+  \ProbSolveEvents{
+    id = e2g,
+    event-probs = {A:3/5, B:1/2, A|B:2/5},
+    query = {A},
+    given = {A or B}
+  }
+  \TYPE{region-probs=\ProbVal{e2g.region-probs}}
+  \TYPE{p-given=\ProbVal{e2g.p-given}}
+  \TYPE{query-prob=\ProbVal{e2g.query-prob}}
+  \TYPE{query-regions=\ProbVal{e2g.query-regions}}
+}
+\TEST{events-three-indep}{
+  \ProbDefineEvents{
+    id = e3,
+    count = 3,
+    names = {X, Y, Z},
+    event-probs = {A:1/2, B:1/2, C:1/2},
+    independent = true
+  }
+  \ProbSolveEvents{
+    id = e3,
+    query = {(A or B) and not C},
+    given = {not C}
+  }
+  \TYPE{names=\ProbVal{e3.names}}
+  \TYPE{regions=\ProbVal{e3.regions}}
+  \TYPE{region-probs=\ProbVal{e3.region-probs}}
+  \TYPE{is-independent=\ProbVal{e3.is-independent}}
+  \TYPE{is-exclusive=\ProbVal{e3.is-exclusive}}
+  \TYPE{p-union=\ProbVal{e3.p-union}}
+  \TYPE{p-neither=\ProbVal{e3.p-neither}}
+  \TYPE{p-given=\ProbVal{e3.p-given}}
+  \TYPE{query-prob=\ProbVal{e3.query-prob}}
+  \TYPE{query-regions=\ProbVal{e3.query-regions}}
+}
+\TEST{events-errors}{
+  \ProbSolveEvents{
+    id = er1,
+    event-probs = {A:1/2, B:1/3, A&B:1/2}
+  }
+  \ProbSolveEvents{
+    id = er2,
+    event-probs = {A:1/2, B:1/2}
+  }
+  \ProbSolveEvents{
+    id = er3,
+    event-probs = {A:1, B:1, A&B:1},
+    query = {A},
+    given = {not A}
+  }
 }
 \END
