@@ -91,7 +91,7 @@ def incexc(rng, i):
         rf"\ProbIncExc{{o{i}}}[sets={{A:{a},B:{b},A&B:{ab}}},universe={u}]"
         + _old_val(rf"c{i}.union = \ProbVal{{o{i}.union}}")
     )
-    return old, {"sets": f"A:{a}, B:{b}, A&B:{ab}", "universe": str(u)}, ["union"]
+    return old, {"sets": {"A": a, "B": b, "A&B": ab}, "universe": str(u)}, ["union"]
 
 
 def table(rng, i):

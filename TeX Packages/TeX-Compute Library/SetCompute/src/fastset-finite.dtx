@@ -48,7 +48,7 @@
 \int_new:N \l_@@_fn_sz_int
 \bool_new:N \l_@@_fn_sub_bool
 \regex_const:Nn \c_@@_fn_set_regex
-  { [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^}]* ) \} }
+  { [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^\{\}]* ) \} }
 \cs_new:Npn \@@_fn_pow2:n #1
   { \tc_bigint_pow:nn { 2 } {#1} }
 \cs_new_protected:Npn \@@_fn_split:nN #1#2
@@ -95,7 +95,7 @@
         \tl_set:Ne \l_@@_fn_tmp_tl
           { \seq_item:Nn \l_@@_fn_mt_seq { 1 } }
         \regex_replace_once:nnN
-          { \A [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^}]* ) \} \Z }
+          { \A [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^\{\}]* ) \} \Z }
           { \1 } \l_@@_fn_tmp_tl
         \exp_args:NV \@@_fn_split:nN \l_@@_fn_tmp_tl \l_@@_fn_a_seq
       }
@@ -104,7 +104,7 @@
         \tl_set:Ne \l_@@_fn_tmp_tl
           { \seq_item:Nn \l_@@_fn_mt_seq { 2 } }
         \regex_replace_once:nnN
-          { \A [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^}]* ) \} \Z }
+          { \A [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^\{\}]* ) \} \Z }
           { \1 } \l_@@_fn_tmp_tl
         \exp_args:NV \@@_fn_split:nN \l_@@_fn_tmp_tl \l_@@_fn_b_seq
       }
