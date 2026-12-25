@@ -1,5 +1,5 @@
 status: failure
-sha: f2cd459cd38fcd6eee0785135654c232b550b707
+sha: 43bc939ea13a57cbef64fceb0ebe9890d501212d
 job: GraphCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
