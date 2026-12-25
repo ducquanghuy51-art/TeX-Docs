@@ -1,0 +1,14 @@
+status: failure
+sha: f34b09cfbdf85466dd7dc081839999eaa366c8c2
+job: SampleCompute-rest-latest
+
+tầng nhanh: 0 lỗi, 1 gói
+  SampleCompute: l3build doc
+  SampleCompute: l3build ctan
+  SampleCompute: cài sạch
+  SampleCompute: oracle pair --self-test
+  SampleCompute: oracle.py
+  SampleCompute: images.py
+[T7] page-01.png: ảnh trống (197x158, chỉ 0.13% khác nền)
+[T7] page-01.png: MD5 1d0142ab979f5945201ea81210c6e4db khác chuẩn aaf3c39241136ec245e4d3b1ce30869b
+HỎNG: 2 lỗi
