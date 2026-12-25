@@ -1,31 +1,43 @@
 status: failure
-sha: 3b16db65690f99d332c9cbb265c38080a25c9389
+sha: 9bb859ab2980358f821b8bd1567d39578271a08c
 job: SeqCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   SeqCompute: l3build doc
   SeqCompute: l3build ctan
   SeqCompute: cài sạch
-  SeqCompute: bỏ qua stub oracle finance --self-test
-  SeqCompute: bỏ qua stub oracle formula --self-test
-  SeqCompute: bỏ qua stub oracle progression --self-test
-  SeqCompute: bỏ qua stub oracle sum --self-test
+  SeqCompute: oracle finance --self-test
+  SeqCompute: oracle formula --self-test
+  SeqCompute: oracle progression --self-test
+  SeqCompute: oracle sum --self-test
   SeqCompute: oracle.py
-  SeqCompute: bỏ qua stub oracle finance
-  SeqCompute: bỏ qua stub oracle formula
-  SeqCompute: bỏ qua stub oracle progression
-  SeqCompute: bỏ qua stub oracle sum
-  SeqCompute: bỏ qua images.py (stub)
-[ctan] SeqCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  contract-atomic-01 (1/14)
-Error: failed to find any reference or expectation file for contract-atomic-01!
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 894, in <module>
+    main()
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in main
+    errors += run_rest_checks(packages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 820, in run_rest_checks
+    errors += oracle.check([root])
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 343, in check
+    obj_errors = check_object(root, manifest, path, count=count)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 309, in check_object
+    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
+RuntimeError: SeqCompute/Finance (pdflatex):
+`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
+-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-command.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-progression.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-formula.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-sum.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-finance.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file job.aux.
 
-====================
-Tests failed, zip stage skipped!
-====================
+Package tccore Warning: Giá trị 'simple' không hợp lệ. Cần một
+(tccore)                giá trị khác của khóa này.
 
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! Package tccore Error: Không có giá trị 'c0.future-va...
+l.8 ...0.future-value~=~\SeqVal{c0.future-value} }
+                                                  
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on job.log.
 
-HỎNG: 1 lỗi
