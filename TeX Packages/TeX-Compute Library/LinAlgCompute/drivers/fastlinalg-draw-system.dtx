@@ -87,10 +87,14 @@
     \fp_set:Nn \l_@@_d_ymax_fp { 5 }
     \bool_if:NT \l_@@_d_has_pt_bool
       {
-        \fp_set:Nn \l_@@_d_xmin_fp { min(-5, floor(\l_@@_d_ix_fp - 2)) }
-        \fp_set:Nn \l_@@_d_xmax_fp { max(5, ceil(\l_@@_d_ix_fp + 2)) }
-        \fp_set:Nn \l_@@_d_ymin_fp { min(-5, floor(\l_@@_d_iy_fp - 2)) }
-        \fp_set:Nn \l_@@_d_ymax_fp { max(5, ceil(\l_@@_d_iy_fp + 2)) }
+        \fp_set:Nn \l_@@_d_xmin_fp
+          { min(-5, floor(\l_@@_d_ix_fp - 2)) }
+        \fp_set:Nn \l_@@_d_xmax_fp
+          { max(5, ceil(\l_@@_d_ix_fp + 2)) }
+        \fp_set:Nn \l_@@_d_ymin_fp
+          { min(-5, floor(\l_@@_d_iy_fp - 2)) }
+        \fp_set:Nn \l_@@_d_ymax_fp
+          { max(5, ceil(\l_@@_d_iy_fp + 2)) }
       }
     \tc_key_if_given:nT { window }
       {
@@ -98,10 +102,14 @@
         \seq_set_split:NnV \l_@@_d_win_seq { , } \l_@@_d_win_tl
         \int_compare:nNnT { \seq_count:N \l_@@_d_win_seq } = 4
           {
-            \fp_set:Nn \l_@@_d_xmin_fp { \seq_item:Nn \l_@@_d_win_seq { 1 } }
-            \fp_set:Nn \l_@@_d_xmax_fp { \seq_item:Nn \l_@@_d_win_seq { 2 } }
-            \fp_set:Nn \l_@@_d_ymin_fp { \seq_item:Nn \l_@@_d_win_seq { 3 } }
-            \fp_set:Nn \l_@@_d_ymax_fp { \seq_item:Nn \l_@@_d_win_seq { 4 } }
+            \fp_set:Nn \l_@@_d_xmin_fp
+              { \seq_item:Nn \l_@@_d_win_seq { 1 } }
+            \fp_set:Nn \l_@@_d_xmax_fp
+              { \seq_item:Nn \l_@@_d_win_seq { 2 } }
+            \fp_set:Nn \l_@@_d_ymin_fp
+              { \seq_item:Nn \l_@@_d_win_seq { 3 } }
+            \fp_set:Nn \l_@@_d_ymax_fp
+              { \seq_item:Nn \l_@@_d_win_seq { 4 } }
           }
       }
   }
