@@ -1,5 +1,5 @@
 status: failure
-sha: e5db10d7983f6fbe27f5a92a1457618ca4789742
+sha: 5d9a5be4068f17e9d4b5b45aac008d6af53abf70
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -132,11 +132,10 @@ tầng nhanh: 0 lỗi, 1 gói
 [G6] ProbCompute: fastprob.log: Overfull \hbox (63.6126pt too wide) in paragraph at lines 435--435
 [G6] ProbCompute: fastprob.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 435--435
 [G6] ProbCompute: fastprob.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 76--76
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 97--97
-[G6] ProbCompute: fastprob.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 97--97
-[G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 97--97
-[G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 97--97
-[G6] ProbCompute: fastprob.log: Overfull \hbox (63.6126pt too wide) in paragraph at lines 97--97
+[G6] ProbCompute: fastprob.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 96--96
+[G6] ProbCompute: fastprob.log: Overfull \hbox (16.36269pt too wide) in paragraph at lines 96--96
+[G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 96--96
+[G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 96--96
 [G6] ProbCompute: fastprob.log: Overfull \hbox (21.08768pt too wide) in paragraph at lines 176--176
 [G6] ProbCompute: fastprob.log: Overfull \hbox (25.81267pt too wide) in paragraph at lines 176--176
 [G6] ProbCompute: fastprob.log: Overfull \hbox (35.26265pt too wide) in paragraph at lines 176--176
@@ -170,11 +169,7 @@ Running checks on
   distribution-01 (10/24)
   distribution-draw-01 (11/24)
   events-01 (12/24)
-          --> failed
-
   events-draw-01 (13/24)
-          --> failed
-
   incexc-01 (14/24)
   incexc-draw-01 (15/24)
   newton-01 (16/24)
@@ -200,12 +195,6 @@ Running checks on
   - ./build/test/contract-order-01.luatex.diff
   - ./build/test/contract-order-01.pdftex.diff
   - ./build/test/contract-order-01.xetex.diff
-  - ./build/test/events-01.luatex.diff
-  - ./build/test/events-01.pdftex.diff
-  - ./build/test/events-01.xetex.diff
-  - ./build/test/events-draw-01.luatex.diff
-  - ./build/test/events-draw-01.pdftex.diff
-  - ./build/test/events-draw-01.xetex.diff
 
 
 ====================
@@ -213,4 +202,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-HỎNG: 125 lỗi
+HỎNG: 124 lỗi
