@@ -41,11 +41,11 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | R3-02 | R3-01 |  | xong | rebuild-r3-02 | 63627e8 | 12/12 job xanh (run 51606657946) |
 | P-LinAlg-A | R3-02 | M | xong | rebuild-p-linalg-a | 12a917d | 38/38 lệnh cũ, 5 đối tượng (run 51608307771) |
 | P-LinAlg-B | P-LinAlg-A |  | xong | rebuild-p-linalg-b | a73b055 | 16/16 job xanh (run 51614378011); thêm 20 khóa fastlinalg, 14 .tlg |
-| P-LinAlg-O-system | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-system | |  |
-| P-LinAlg-O-matrix | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-matrix | |  |
-| P-LinAlg-O-region | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-region | |  |
-| P-LinAlg-O-objective | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-objective | |  |
-| P-LinAlg-O-reaction | P-LinAlg-B |  | đang làm | rebuild-p-linalg-o-reaction | |  |
+| P-LinAlg-O-system | P-LinAlg-B |  | xong | rebuild-p-linalg-o-system | d40f1fa8 | CI 8/8 xanh (oracle 200/200, system-01/draw-01) |
+| P-LinAlg-O-matrix | P-LinAlg-B |  | xong | rebuild-p-linalg-o-matrix | d40f1fa8 | CI 8/8 xanh (oracle 200/200, matrix-01) |
+| P-LinAlg-O-region | P-LinAlg-B |  | xong | rebuild-p-linalg-o-region | d40f1fa8 | CI 8/8 xanh (oracle 200/200, region-01/draw-01) |
+| P-LinAlg-O-objective | P-LinAlg-B |  | xong | rebuild-p-linalg-o-objective | d40f1fa8 | CI 8/8 xanh (oracle 200/200, objective-01/draw-01) |
+| P-LinAlg-O-reaction | P-LinAlg-B |  | xong | rebuild-p-linalg-o-reaction | d40f1fa8 | CI 8/8 xanh (oracle 200/200, reaction-01) |
 | P-LinAlg-C | P-LinAlg-O-system, P-LinAlg-O-matrix, P-LinAlg-O-region, P-LinAlg-O-objective, P-LinAlg-O-reaction |  | chưa làm | | |  |
 | P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
 | P-Prob-A | R3-02 | M | xong | rebuild-p-prob-a | 4dac83a | 49/49 lệnh cũ, 10 đối tượng (run 51608327152) |
