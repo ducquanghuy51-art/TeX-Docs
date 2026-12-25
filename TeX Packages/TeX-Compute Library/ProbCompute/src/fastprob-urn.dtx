@@ -159,7 +159,7 @@
     \tc_object_if_ok:T
       { \tc_object_fail:nnn { bad-input } {#1} {#2} }
   }
-\cs_generate_variant:Nn \@@_urn_fail:nn { Vn }
+\cs_generate_variant:Nn \@@_urn_fail:nn { Vn, en }
 \cs_new_protected:Npn \@@_urn_read_bool:n #1
   {
     \tc_key_if_given:nTF {#1}
@@ -170,7 +170,7 @@
           { \tc_object_put:nV {#1} \l_@@_urn_val_tl }
           { \@@_urn_fail:Vn \l_@@_urn_tmp_tl { bool } }
       }
-      { \tc_object_put:nn {#1} { false } }
+      { \tc_object_put:nn {#1} { 0 } }
   }
 \cs_new_protected:Npn \@@_urn_read_draw:
   {
@@ -565,9 +565,9 @@
 \cs_new_protected:Npn \fastprob_urn_solve:
   {
     \bool_set:Nn \l_@@_urn_rep_bool
-      { \str_if_eq_p:ee { \tc_object_item:n { replace } } { true } }
+      { \str_if_eq_p:ee { \tc_object_item:n { replace } } { 1 } }
     \bool_set:Nn \l_@@_urn_ord_bool
-      { \str_if_eq_p:ee { \tc_object_item:n { ordered } } { true } }
+      { \str_if_eq_p:ee { \tc_object_item:n { ordered } } { 1 } }
     \int_set:Nn \l_@@_urn_d_int { \tc_object_item:n { draw } }
     \@@_urn_parse_items:
     \tc_object_if_ok:T
@@ -577,7 +577,7 @@
             \int_compare:nNnT
               { \l_@@_urn_d_int } > { \l_@@_urn_tot_int }
               {
-                \@@_urn_fail:nn { \int_use:N \l_@@_urn_d_int } { draw }
+                \@@_urn_fail:en { \int_use:N \l_@@_urn_d_int } { draw }
               }
           }
       }
