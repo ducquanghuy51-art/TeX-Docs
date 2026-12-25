@@ -1,5 +1,5 @@
-status: failure
-sha: d47a3c090b08dde886d46ea3076101423133a1a7
+status: cancelled
+sha: 222f53730f94a374c4e92cda5df01a7286d64b36
 job: ProbCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -17,7 +17,3 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: oracle tree --self-test
   ProbCompute: oracle urn --self-test
   ProbCompute: oracle.py
-  ProbCompute: images.py
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 23--31
-[G6] ProbCompute: fastprob.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 23--31
-HỎNG: 2 lỗi
