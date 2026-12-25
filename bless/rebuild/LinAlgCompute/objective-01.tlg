@@ -1,0 +1,161 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: objective-bounded
+============================================================
+o1.coeffs=3, 2, 0
+o1.max-status=attained
+o1.max-value=12
+o1.max-point=(4, 0)
+o1.max-unique=true
+o1.min-status=attained
+o1.min-value=0
+o1.min-point=(0, 0)
+o1.min-unique=true
+o1.vertex-values=0, 12, 8
+============================================================
+============================================================
+TEST 2: objective-multiple
+============================================================
+object o2
+ type = Objective
+ state = solved
+ expr = 2x + 2y
+ region = r2
+ vars = 
+ goal = both
+ domain = real
+ coeffs = 2, 2, 0
+ max-status = attained
+ max-value = 8
+ max-point = (4, 0)
+ max-unique = false
+ min-status = attained
+ min-value = 0
+ min-point = (0, 0)
+ min-unique = true
+ vertex-values = 0, 8, 8
+============================================================
+============================================================
+TEST 3: objective-constant
+============================================================
+object o3
+ type = Objective
+ state = solved
+ expr = 5
+ region = r3
+ vars = 
+ goal = both
+ domain = real
+ coeffs = 0, 0, 5
+ max-status = attained
+ max-value = 5
+ max-point = (1, 3/2)
+ max-unique = false
+ min-status = attained
+ min-value = 5
+ min-point = (1, 3/2)
+ min-unique = false
+ vertex-values = 5, 5, 5, 5
+============================================================
+============================================================
+TEST 4: objective-infeasible
+============================================================
+object o4
+ type = Objective
+ state = solved
+ expr = x + y
+ region = r4
+ vars = 
+ goal = both
+ domain = real
+ coeffs = 1, 1, 0
+ max-status = infeasible
+ max-value = 
+ max-point = 
+ max-unique = 
+ min-status = infeasible
+ min-value = 
+ min-point = 
+ min-unique = 
+ vertex-values = 
+============================================================
+============================================================
+TEST 5: objective-unbounded
+============================================================
+object o5
+ type = Objective
+ state = solved
+ expr = x + y
+ region = r5
+ vars = 
+ goal = both
+ domain = real
+ coeffs = 1, 1, 0
+ max-status = unbounded
+ max-value = 
+ max-point = 
+ max-unique = 
+ min-status = attained
+ min-value = 0
+ min-point = (0, 0)
+ min-unique = true
+ vertex-values = 0
+============================================================
+============================================================
+TEST 6: objective-strict
+============================================================
+object o6
+ type = Objective
+ state = solved
+ expr = x
+ region = r6
+ vars = 
+ goal = both
+ domain = real
+ coeffs = 1, 0, 0
+ max-status = unattained
+ max-value = 3
+ max-point = 
+ max-unique = 
+ min-status = unattained
+ min-value = 0
+ min-point = 
+ min-unique = 
+ vertex-values = 0, 3, 3, 0
+============================================================
+============================================================
+TEST 7: objective-integer
+============================================================
+object o7
+ type = Objective
+ state = solved
+ expr = x + y
+ region = r7
+ vars = 
+ goal = both
+ domain = integer
+ coeffs = 1, 1, 0
+ max-status = attained
+ max-value = 3
+ max-point = (2, 1)
+ max-unique = false
+ min-status = attained
+ min-value = 0
+ min-point = (0, 0)
+ min-unique = true
+ vertex-values = 0, 7/2, 7/3
+============================================================
+============================================================
+TEST 8: objective-vars
+============================================================
+Package tccore Info: Invalid value 'b'. Expected another value of this key.
+Package tccore Info: There is no object 'o8'. Create it before reading it.
+============================================================
+============================================================
+TEST 9: objective-errors
+============================================================
+Package tccore Info: There is no value 'no_such'.
+Package tccore Info: Object 'rdef' is not solved yet. Run Solve first.
+Package tccore Info: Object 'm1' has type 'Region', expected ''.
+============================================================
