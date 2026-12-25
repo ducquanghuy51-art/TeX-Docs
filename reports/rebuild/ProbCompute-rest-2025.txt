@@ -1,5 +1,5 @@
-status: cancelled
-sha: 80619b747a8c7afe7b34f99b62b677269e8ad96e
+status: success
+sha: 4b0d9b2742ddb62de2f79bf0a0e0120d399fca3e
 job: ProbCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -19,3 +19,4 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: oracle.py
   ProbCompute: images.py
   ProbCompute: legacy.py
+ĐẠT
