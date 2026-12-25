@@ -38,7 +38,13 @@
   {
     add, sub, mul, smul, power, transpose, inv, fact,
     perm, comb, comb-rep, multinomial, derangement,
-    stirling2, catalan
+    stirling2, catalan, union, inter, diff, comp,
+    symdiff, cartesian, powerset, between, eval,
+    relation, simplify, negate, cnf, dnf, equiv,
+    tautology, limit, deriv, tangent, normal, taylor,
+    concavity, area, arc-length, centroid,
+    surface-area, solid, riemann, optimum,
+    kinematics, accumulation
   }
 \tc_setup_key:nnn { left } { ref } {  }
 \tc_setup_key:nnn { right } { ref } {  }
@@ -97,7 +103,12 @@
 \tc_setup_key:nnn { first } { choice } {  }
 \tc_setup_choices:nn { first } { row, col }
 \tc_setup_key:nnn { kind } { choice } {  }
-\tc_setup_choices:nn { kind } { binomial, hypergeom, geometric, poisson }
+\tc_setup_choices:nn { kind }
+  {
+    binomial, hypergeom, geometric, poisson, ap, gp,
+    simple, compound, annuity, loan, savings,
+    compare
+  }
 \tc_setup_key:nnn { p } { rat } {  }
 \tc_setup_key:nnn { pop } { int } {  }
 \tc_setup_key:nnn { success } { int } {  }
@@ -109,6 +120,56 @@
 \tc_setup_key:nnn { sum } { int } {  }
 \tc_setup_key:nnn { markov-a } { rat } {  }
 \tc_setup_key:nnn { chebyshev-k } { rat } {  }
+\tc_setup_key:nnn { universe-set } { text } {  }
+\tc_setup_key:nnn { minterms } { list<int> } {  }
+\tc_setup_key:nnn { first-term } { rat } {  }
+\tc_setup_key:nnn { diff } { rat } {  }
+\tc_setup_key:nnn { ratio } { rat } {  }
+\tc_setup_key:nnn { terms } { list<rat> } {  }
+\tc_setup_key:nnn { init } { list<rat> } {  }
+\tc_setup_key:nnn { lo } { int } {  }
+\tc_setup_key:nnn { hi } { int } {  }
+\tc_setup_key:nnn { target } { rat } {  }
+\tc_setup_key:nnn { principal } { rat } {  }
+\tc_setup_key:nnn { rate } { rat } {  }
+\tc_setup_key:nnn { periods } { int } {  }
+\tc_setup_key:nnn { payment } { rat } {  }
+\tc_setup_key:nnn { angle } { text } {  }
+\tc_setup_key:nnn { unit } { choice } { rad }
+\tc_setup_choices:nn { unit } { rad, deg }
+\tc_setup_key:nnn { sides } { list<real> } {  }
+\tc_setup_key:nnn { angles } { list<real> } {  }
+\tc_setup_key:nnn { range-spec } { text } {  }
+\tc_setup_key:nnn { vertices } { list<text> } {  }
+\tc_setup_key:nnn { edges } { list<text> } {  }
+\tc_setup_key:nnn { directed } { bool } { false }
+\tc_setup_key:nnn { graph } { text } {  }
+\tc_setup_key:nnn { source } { text } {  }
+\tc_setup_key:nnn { target-node } { text } {  }
+\tc_setup_key:nnn { prufer } { list<int> } {  }
+\tc_setup_key:nnn { func } { text } {  }
+\tc_setup_key:nnn { x-expr } { expr } {  }
+\tc_setup_key:nnn { y-expr } { expr } {  }
+\tc_setup_key:nnn { t-range } { text } {  }
+\tc_setup_key:nnn { init-point } { point } {  }
+\tc_setup_key:nnn { step-size } { real } {  }
+\tc_setup_key:nnn { lower-bound } { real } {  }
+\tc_setup_key:nnn { upper-bound } { real } {  }
+\tc_setup_key:nnn { eval-at } { real } {  }
+\tc_setup_key:nnn { data } { list<real> } {  }
+\tc_setup_key:nnn { weights } { list<real> } {  }
+\tc_setup_key:nnn { bins } { list<text> } {  }
+\tc_setup_key:nnn { freqs } { list<real> } {  }
+\tc_setup_key:nnn { x-vals } { list<real> } {  }
+\tc_setup_key:nnn { y-vals } { list<real> } {  }
+\tc_setup_key:nnn { prob } { real } {  }
+\tc_setup_key:nnn { coords } { point } {  }
+\tc_setup_key:nnn { refs } { list<text> } {  }
+\tc_setup_key:nnn { center } { point } {  }
+\tc_setup_key:nnn { radius } { real } {  }
+\tc_setup_key:nnn { geo-params } { list<real> } {  }
+\tc_setup_key:nnn { target-obj } { text } {  }
+\tc_setup_key:nnn { center-3d } { list<real> } {  }
 %</code>
 %    \end{macrocode}
 % \end{implementation}
