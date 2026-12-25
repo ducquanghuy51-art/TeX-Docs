@@ -1,5 +1,5 @@
 status: failure
-sha: 019d380820936f017ba6fd6b9644ec17d18a25a2
+sha: 196b062e8b3ad4f30ce38046048e7123f6aa542d
 job: GraphCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -24,7 +24,6 @@ Tests failed, zip stage skipped!
 ====================
 
 
-[G1] GraphCompute/Graph (pdflatex) batch@0: TIMEOUT after 120s
 [G1] GraphCompute/Lattice (pdflatex) c0.hull: mong đợi '(0,0),(2,0),(0,2)', nhận '(2,0),(0,2)'
 [G1] GraphCompute/Lattice (pdflatex) c0.area: mong đợi '2', nhận '0'
 [G1] GraphCompute/Lattice (pdflatex) c0.boundary: mong đợi '6', nhận '4'
@@ -46,5 +45,4 @@ Tests failed, zip stage skipped!
 [G1] GraphCompute/Lattice (pdflatex) c4.area: mong đợi '15/2', nhận '0'
 [G1] GraphCompute/Lattice (pdflatex) c4.interior: mong đợi '6', nhận '0'
 [G1] GraphCompute/lattice: còn 730 sai khác nữa
-[G1] GraphCompute/Path (pdflatex) batch@0: TIMEOUT after 120s
-HỎNG: 24 lỗi
+HỎNG: 22 lỗi
