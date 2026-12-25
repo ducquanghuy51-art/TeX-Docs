@@ -18,12 +18,16 @@ for package in "${pkg_list[@]}"; do
   mkdir -p "$out"
 
   if [ "$mode" = "images" ]; then
+    echo "=== IMAGES $package ==="
     (cd "$lib/core" && l3build unpack)
     if [ "$package" != "core" ]; then
       (cd "$lib/$package" && l3build unpack)
     fi
-    python "$lib/tools/images.py" --package "$package" --update --out-dir "$out"
-    cp "$lib/$package/testfiles/figures.md5" "$out/"
+    if python "$lib/tools/images.py" --package "$package" --update --out-dir "$out"; then
+      cp "$lib/$package/testfiles/figures.md5" "$out/"
+    else
+      echo "IMAGES_FAILED=$package"
+    fi
     continue
   fi
 
