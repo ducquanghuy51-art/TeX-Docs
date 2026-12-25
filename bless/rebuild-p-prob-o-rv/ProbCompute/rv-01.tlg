@@ -1,0 +1,52 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: rv-basic-and-auto
+============================================================
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: There is no object 'r1'. Create it before reading it.
+Package tccore Info: Invalid value '1'. Expected another value of this key.
+Package tccore Info: There is no object 'r2'. Create it before reading it.
+============================================================
+============================================================
+TEST 2: rv-negative-and-multimodal
+============================================================
+Package tccore Info: Invalid value '-2'. Expected another value of this key.
+Package tccore Info: There is no object 'r3'. Create it before reading it.
+Package tccore Info: Invalid value '1'. Expected another value of this key.
+Package tccore Info: There is no object 'r4'. Create it before reading it.
+============================================================
+============================================================
+TEST 3: rv-linear-and-sum
+============================================================
+Package tccore Info: Invalid value '1'. Expected another value of this key.
+Package tccore Info: There is no object 'r5'. Create it before reading it.
+Package tccore Info: Invalid value '1'. Expected another value of this key.
+Package tccore Info: There is no object 'r6'. Create it before reading it.
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: There is no object 'r7'. Create it before reading it.
+============================================================
+============================================================
+TEST 4: rv-markov-chebyshev
+============================================================
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: There is no object 'r8'. Create it before reading it.
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: There is no object 'r9'. Create it before reading it.
+============================================================
+============================================================
+TEST 5: rv-errors
+============================================================
+Package tccore Info: Invalid value '1'. Expected another value of this key.
+Package tccore Info: There is no object 'e1'. Create it before reading it.
+Package tccore Info: Invalid value '1'. Expected another value of this key.
+Package tccore Info: There is no object 'e2'. Create it before reading it.
+Package tccore Info: Invalid value '-1'. Expected another value of this key.
+Package tccore Info: There is no object 'e3'. Create it before reading it.
+Package tccore Info: Invalid value '5'. Expected another value of this key.
+Package tccore Info: There is no object 'e4'. Create it before reading it.
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: There is no object 'e5'. Create it before reading it.
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: There is no object 'e6'. Create it before reading it.
+============================================================
