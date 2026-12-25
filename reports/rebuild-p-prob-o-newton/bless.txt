@@ -1,404 +1,144 @@
 status: success
-sha: f052b96a56f71e7a04f717ba0666907f793d90d5
+sha: 4cc2daf04c9199b056caaa65bda4663c4bca407f
 job: bless
 
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   a
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   a
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   t
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   t
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   :
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   :
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   e
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   i
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   i
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   e
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   v
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   v
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   n
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   n
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   n
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   n
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   v
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   v
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   e
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   i
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   i
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   e
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   e
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   :
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   :
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   t
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   t
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   a
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   a
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   l
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   l
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   d
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   d
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   d
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   d
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   \
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   p
-l.20 }
-      
-! Missing = inserted for \ifnum.
-<to be read again> 
-                   p
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   p
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   d
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   d
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   d
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   d
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   l
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   l
-l.20 }
-      
-! Missing number, treated as zero.
-<to be read again> 
-                   _
-l.20 }
-      
-! Missing ) inserted for expression.
-<to be read again> 
-                   _
-l.20 }
-      
-(That makes 100 errors; please try again.)
-!  ==> Fatal error occurred, no output PDF file produced!
+Installing dependency: ../core
+Creating and copying newton-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./newton-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastprob.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastprob-msg.code.tex) (./fastprob-count.code.tex) (./fastprob-newton.code.tex) (./fastprob-classical.code.tex) (./fastprob-urn.code.tex) (./fastprob-incexc.code.tex) (./fastprob-events.code.tex) (./fastprob-tree.code.tex) (./fastprob-table.code.tex) (./fastprob-distribution.code.tex) (./fastprob-rv.code.tex) (./fastprob-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file newton-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: newton-basic
+============================================================
+n=3
+term-count=4
+other=
+coeffs=1, 3, 3, 1
+powers=3, 2, 1, 0
+powers2=
+found=
+found-index=
+found-coeff=
+max-coeff=
+max-coeff-index=
+max-coeff-power=
+============================================================
+
+============================================================
+TEST 2: newton-find-max
+============================================================
+n=4
+coeffs=16, -96, 216, -216, 81
+powers=4, 3, 2, 1, 0
+found=true
+found-index=3
+found-coeff=216
+max-coeff=216
+max-coeff-index=3
+max-coeff-power=2
+============================================================
+
+============================================================
+TEST 3: newton-neg-power-asc
+============================================================
+coeffs=16, 32, 24, 8, 1
+powers=-4, -2, 0, 2, 4
+found=true
+found-index=3
+found-coeff=24
+max-coeff=32
+max-coeff-index=2
+max-coeff-power=-2
+============================================================
+
+============================================================
+TEST 4: newton-two-vars
+============================================================
+other=b
+coeffs=1, 2, 1
+powers=0, 1, 2
+powers2=2, 1, 0
+============================================================
+
+============================================================
+TEST 5: newton-collapse
+============================================================
+term-count=1
+coeffs=8
+powers=3
+max-coeff=8
+zero-coeffs=0
+zero-max=0
+============================================================
+
+============================================================
+TEST 6: newton-errors
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
+Transcript written on newton-01.log.
+Creating and copying newton-draw-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./newton-draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastprob.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex) (./tccore-draw.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphicx.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphics.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/trig.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))))) (./fastprob-msg.code.tex) (./fastprob-count.code.tex) (./fastprob-newton.code.tex) (./fastprob-classical.code.tex) (./fastprob-urn.code.tex) (./fastprob-incexc.code.tex) (./fastprob-events.code.tex) (./fastprob-tree.code.tex) (./fastprob-table.code.tex) (./fastprob-distribution.code.tex) (./fastprob-rv.code.tex) (./fastprob-api.code.tex) (./fastprob-draw.code.tex (./fastprob-draw-newton.code.tex) (./fastprob-draw-classical.code.tex) (./fastprob-draw-urn.code.tex) (./fastprob-draw-incexc.code.tex) (./fastprob-draw-events.code.tex) (./fastprob-draw-tree.code.tex) (./fastprob-draw-distribution.code.tex) (./fastprob-draw-rv.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file newton-draw-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: newton-draw-pos
+============================================================
+============================================================
+
+============================================================
+TEST 2: newton-draw-neg
+============================================================
+============================================================
+
+============================================================
+TEST 3: newton-draw-unsolved
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
 Transcript written on newton-draw-01.log.
