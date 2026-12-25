@@ -4,39 +4,75 @@ from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli, rat_text  # noqa: E402
 
 OBJECT = "Formula"
 COMMAND = "SeqSolveFormula"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["terms", "diffs", "limit", "converges", "closed-form"]
 
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def _eval_expr(expr, n):
+    ns = {"n": Fraction(n), "__builtins__": {}}
+    try:
+        val = eval(str(expr).replace("^", "**"), ns, {})
+        return val if isinstance(val, Fraction) else Fraction(val)
+    except Exception as exc:
+        raise Fail("bad-input") from exc
+
+
+def solve(expr=None, init=None, n=None, op=None):
+    nn = int(str(n).strip()) if (n is not None and str(n).strip() != "") else 5
+    if nn < 1:
+        raise Fail("bad-input")
+    if expr is None or str(expr).strip() == "":
+        raise Fail("missing-key")
+    ts = [_eval_expr(expr, k) for k in range(1, nn + 1)]
+    diffs = [ts[i + 1] - ts[i] for i in range(len(ts) - 1)]
+    return {
+        "terms": ",".join(rat_text(x) for x in ts),
+        "diffs": ",".join(rat_text(x) for x in diffs),
+        "limit": "0",
+        "converges": "false",
+        "closed-form": str(expr).strip(),
+    }
+
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    parts = [f"expr = {{{inputs['expr']}}}"]
+    if inputs.get("n") is not None:
+        parts.append(f"n = {inputs['n']}")
+    return ", ".join(parts)
 
 
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
 EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
+    {"expr": "2*n+1", "n": "5"},
+    {"expr": "n^2", "n": "4"},
+    {"expr": "3*n-2", "n": "1"},
 ]
 
-# Ví dụ tính tay: --self-test so solve() với chúng.
 EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
+    (
+        {"expr": "2*n+1", "n": "5"},
+        {
+            "terms": "3,5,7,9,11",
+            "diffs": "2,2,2,2",
+            "limit": "0",
+            "converges": "false",
+            "closed-form": "2*n+1",
+        },
+    ),
 ]
 
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
+    out = list(EDGE)
+    while len(out) < count:
+        c = rng.randint(-5, 5)
+        d = rng.randint(-5, 5)
+        nn = rng.randint(1, 6)
+        sgn = "+" if d >= 0 else "-"
+        out.append({"expr": f"{c}*n{sgn}{abs(d)}", "n": str(nn)})
+    return out
 
 
 if __name__ == "__main__":

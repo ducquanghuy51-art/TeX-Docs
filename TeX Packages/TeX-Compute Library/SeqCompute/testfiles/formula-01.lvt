@@ -3,12 +3,17 @@
 \usepackage{fastseq}
 \begin{document}
 \START
-\TEST{Formula stub}{
+\TEST{Formula linear}{
   \SeqSolveFormula{id=f1, expr={2*n+1}, n=5}
   \SeqVal{from=f1.terms, into=\res}\TYPE{\res}
   \SeqVal{from=f1.diffs, into=\res}\TYPE{\res}
   \SeqVal{from=f1.limit, into=\res}\TYPE{\res}
   \SeqVal{from=f1.converges, into=\res}\TYPE{\res}
   \SeqVal{from=f1.closed-form, into=\res}\TYPE{\res}
+}
+\TEST{Formula quadratic}{
+  \SeqSolveFormula{id=f2, expr={n^2}, n=4}
+  \SeqVal{from=f2.terms, into=\res}\TYPE{\res}
+  \SeqVal{from=f2.diffs, into=\res}\TYPE{\res}
 }
 \END

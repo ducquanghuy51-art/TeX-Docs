@@ -3,10 +3,15 @@
 \usepackage{fastseq}
 \begin{document}
 \START
-\TEST{Sum stub}{
+\TEST{Sum basic}{
   \SeqSolveSum{id=s1, expr={n}, lo=1, hi=5}
   \SeqVal{from=s1.total, into=\res}\TYPE{\res}
   \SeqVal{from=s1.partials, into=\res}\TYPE{\res}
   \SeqVal{from=s1.found-index, into=\res}\TYPE{\res}
+}
+\TEST{Sum target}{
+  \SeqSolveSum{id=s2, expr={n^2}, lo=1, hi=5, target=20}
+  \SeqVal{from=s2.total, into=\res}\TYPE{\res}
+  \SeqVal{from=s2.found-index, into=\res}\TYPE{\res}
 }
 \END

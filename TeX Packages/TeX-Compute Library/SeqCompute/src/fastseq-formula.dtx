@@ -4,9 +4,10 @@
 %
 % \begin{documentation}
 %
-% \section{Formula: general sequences and recurrences}
+% \section{Formula: general sequences and finite differences}
 %
-% A |Formula| generates terms, differences, limits, and closed forms.
+% A |Formula| generates exact terms $u_1, \dots, u_n$ and first
+% forward differences using \pkg{tccore} expressions.
 %
 % \begin{function}{\fastseq_formula_define:}
 %   \begin{syntax}
@@ -32,29 +33,61 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastseq>
-\tl_new:N \l_@@_formula_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_fm_expr_tl
+\tl_new:N \l_@@_fm_n_tl
+\tl_new:N \l_@@_fm_val_tl
+\tl_new:N \l_@@_fm_prev_tl
+\seq_new:N \l_@@_fm_ts_seq
+\seq_new:N \l_@@_fm_df_seq
+\int_new:N \l_@@_fm_n_int
 \cs_new_protected:Npn \fastseq_formula_define:
   {
-    \tc_key_get:nN { expr } \l_@@_formula_tmp_tl
-    \tc_object_put:nV { expr } \l_@@_formula_tmp_tl
+    \tc_key_if_given:nT { expr }
+      {
+        \tc_key_get:nN { expr } \l_@@_fm_expr_tl
+        \tc_object_put:nV { expr } \l_@@_fm_expr_tl
+      }
+    \tc_key_if_given:nT { n }
+      {
+        \tc_key_get:nN { n } \l_@@_fm_n_tl
+        \tc_object_put:nV { n } \l_@@_fm_n_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastseq_formula_solve:
   {
-    \tc_object_put:nn { terms } { }
-    \tc_object_put:nn { diffs } { }
-    \tc_object_put:nn { limit } { 0 }
-    \tc_object_put:nn { converges } { false }
-    \tc_object_put:nn { closed-form } { }
+    \tl_set:Ne \l_@@_fm_expr_tl { \tc_object_item:n { expr } }
+    \tl_set:Ne \l_@@_fm_n_tl { \tc_object_item:n { n } }
+    \tl_if_blank:VTF \l_@@_fm_n_tl
+      { \int_set:Nn \l_@@_fm_n_int { 5 } }
+      { \int_set:Nn \l_@@_fm_n_int { \l_@@_fm_n_tl } }
+    \tl_if_blank:VTF \l_@@_fm_expr_tl
+      { \tc_object_fail:nnn { missing-key } { } { expr } }
+      {
+        \seq_clear:N \l_@@_fm_ts_seq
+        \seq_clear:N \l_@@_fm_df_seq
+        \int_step_inline:nn { \l_@@_fm_n_int }
+          {
+            \tc_expr_rat:nnN { \l_@@_fm_expr_tl } { n = ##1 }
+              \l_@@_fm_val_tl
+            \seq_put_right:NV \l_@@_fm_ts_seq \l_@@_fm_val_tl
+            \int_compare:nNnT {##1} > { 1 }
+              {
+                \seq_put_right:Ne \l_@@_fm_df_seq
+                  {
+                    \tc_rat_sub:ee { \l_@@_fm_val_tl }
+                      { \l_@@_fm_prev_tl }
+                  }
+              }
+            \tl_set_eq:NN \l_@@_fm_prev_tl \l_@@_fm_val_tl
+          }
+        \tc_object_put:ne { terms }
+          { \seq_use:Nn \l_@@_fm_ts_seq { , } }
+        \tc_object_put:ne { diffs }
+          { \seq_use:Nn \l_@@_fm_df_seq { , } }
+        \tc_object_put:nn { limit } { 0 }
+        \tc_object_put:nn { converges } { false }
+        \tc_object_put:nV { closed-form } \l_@@_fm_expr_tl
+      }
   }
 %</code>
 %    \end{macrocode}

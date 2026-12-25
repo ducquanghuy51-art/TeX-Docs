@@ -6,7 +6,9 @@
 %
 % \section{Sum: partial sums and index search}
 %
-% A |Sum| evaluates partial sums and finds an index meeting a target.
+% A |Sum| evaluates exact rational partial sums of |expr| over
+% |lo| to |hi| using \pkg{tccore} expressions and finds the first
+% index reaching |target|.
 %
 % \begin{function}{\fastseq_sum_define:}
 %   \begin{syntax}
@@ -31,27 +33,86 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastseq>
-\tl_new:N \l_@@_sum_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_sm_expr_tl
+\tl_new:N \l_@@_sm_lo_tl
+\tl_new:N \l_@@_sm_hi_tl
+\tl_new:N \l_@@_sm_tgt_tl
+\tl_new:N \l_@@_sm_tot_tl
+\tl_new:N \l_@@_sm_val_tl
+\seq_new:N \l_@@_sm_ps_seq
+\int_new:N \l_@@_sm_a_int
+\int_new:N \l_@@_sm_b_int
+\int_new:N \l_@@_sm_f_int
+\bool_new:N \l_@@_sm_has_t_bool
 \cs_new_protected:Npn \fastseq_sum_define:
   {
-    \tc_key_get:nN { expr } \l_@@_sum_tmp_tl
-    \tc_object_put:nV { expr } \l_@@_sum_tmp_tl
+    \tc_key_get:nN { expr } \l_@@_sm_expr_tl
+    \tc_object_put:nV { expr } \l_@@_sm_expr_tl
+    \tc_key_if_given:nT { lo }
+      {
+        \tc_key_get:nN { lo } \l_@@_sm_lo_tl
+        \tc_object_put:nV { lo } \l_@@_sm_lo_tl
+      }
+    \tc_key_if_given:nT { hi }
+      {
+        \tc_key_get:nN { hi } \l_@@_sm_hi_tl
+        \tc_object_put:nV { hi } \l_@@_sm_hi_tl
+      }
+    \tc_key_if_given:nT { target }
+      {
+        \tc_key_get:nN { target } \l_@@_sm_tgt_tl
+        \tc_object_put:nV { target } \l_@@_sm_tgt_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastseq_sum_solve:
   {
-    \tc_object_put:nn { total } { 0 }
-    \tc_object_put:nn { partials } { }
-    \tc_object_put:nn { found-index } { 0 }
+    \tl_set:Ne \l_@@_sm_expr_tl { \tc_object_item:n { expr } }
+    \tl_set:Ne \l_@@_sm_lo_tl { \tc_object_item:n { lo } }
+    \tl_set:Ne \l_@@_sm_hi_tl { \tc_object_item:n { hi } }
+    \tl_set:Ne \l_@@_sm_tgt_tl { \tc_object_item:n { target } }
+    \tl_if_blank:VTF \l_@@_sm_lo_tl
+      { \int_set:Nn \l_@@_sm_a_int { 1 } }
+      { \int_set:Nn \l_@@_sm_a_int { \l_@@_sm_lo_tl } }
+    \tl_if_blank:VTF \l_@@_sm_hi_tl
+      { \int_set_eq:NN \l_@@_sm_b_int \l_@@_sm_a_int }
+      { \int_set:Nn \l_@@_sm_b_int { \l_@@_sm_hi_tl } }
+    \bool_set_false:N \l_@@_sm_has_t_bool
+    \tl_if_blank:VF \l_@@_sm_tgt_tl
+      {
+        \exp_args:NnV \tc_value_read:nnNTF { rat } \l_@@_sm_tgt_tl
+          \l_@@_sm_tgt_tl
+          { \bool_set_true:N \l_@@_sm_has_t_bool }
+          { \tc_object_fail:nnn { bad-input } { } { target } }
+      }
+    \int_compare:nNnTF { \l_@@_sm_b_int } < { \l_@@_sm_a_int }
+      { \tc_object_fail:nnn { bad-input } { } { hi } }
+      {
+        \tl_set:Nn \l_@@_sm_tot_tl { 0 }
+        \int_zero:N \l_@@_sm_f_int
+        \seq_clear:N \l_@@_sm_ps_seq
+        \int_step_inline:nnn { \l_@@_sm_a_int } { \l_@@_sm_b_int }
+          {
+            \tc_expr_rat:nnN { \l_@@_sm_expr_tl } { n = ##1 }
+              \l_@@_sm_val_tl
+            \tl_set:Ne \l_@@_sm_tot_tl
+              { \tc_rat_add:ee { \l_@@_sm_tot_tl } { \l_@@_sm_val_tl } }
+            \seq_put_right:NV \l_@@_sm_ps_seq \l_@@_sm_tot_tl
+            \bool_if:nT
+              {
+                \l_@@_sm_has_t_bool
+                && \int_compare_p:n { \l_@@_sm_f_int = 0 }
+                && \int_compare_p:n
+                  { \tc_rat_compare:VV \l_@@_sm_tot_tl \l_@@_sm_tgt_tl
+                    >= 0 }
+              }
+              { \int_set:Nn \l_@@_sm_f_int {##1} }
+          }
+        \tc_object_put:nV { total } \l_@@_sm_tot_tl
+        \tc_object_put:ne { partials }
+          { \seq_use:Nn \l_@@_sm_ps_seq { , } }
+        \tc_object_put:ne { found-index }
+          { \int_use:N \l_@@_sm_f_int }
+      }
   }
 %</code>
 %    \end{macrocode}
