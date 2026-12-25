@@ -95,14 +95,17 @@ def _build_new_tex(manifest, obj_mod, cases):
         f"\\usepackage{{{name}}}",
         f"\\{prefix}Setup{{on-error = silent}}",
         "\\begin{document}",
-        "\\ExplSyntaxOn",
     ]
     for i, (_old_tex, inputs, fields) in enumerate(cases):
         key_str = obj_mod.keys(inputs)
+        if hasattr(obj_mod, "setup"):
+            lines.extend(obj_mod.setup(f"c{i}", inputs))
         lines.append(f"\\{prefix}Solve{obj}{{id = c{i}, {key_str}}}")
+        lines.append(r"\ExplSyntaxOn")
         for field in fields:
             lines.append(f"\\iow_log:e {{ ORACLE~c{i}.{field}~=~\\{prefix}Val{{c{i}.{field}}} }}")
-    lines += ["\\ExplSyntaxOff", "x", "\\end{document}", ""]
+        lines.append(r"\ExplSyntaxOff")
+    lines += ["x", "\\end{document}", ""]
     return "\n".join(lines)
 
 
