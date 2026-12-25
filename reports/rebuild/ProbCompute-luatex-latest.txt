@@ -1,5 +1,5 @@
 status: success
-sha: 723c0589952bdda4f954486036d86940fbb0b7bc
+sha: 2cccfc6a09cd3aab8e8e08f76921891fa43a4be8
 job: ProbCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
