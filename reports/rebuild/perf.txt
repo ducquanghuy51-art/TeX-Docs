@@ -1,4 +1,4 @@
-status: cancelled
-sha: 1fcbbe99e5e9ca54cd9ba30a90a4a570897b9002
+status: success
+sha: 7fdf9f6cf5127feb63d7541621b6bb83837584a2
 job: perf
 
