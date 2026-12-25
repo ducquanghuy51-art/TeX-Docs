@@ -1,0 +1,613 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: newton-draw-pos
+============================================================
+! Argument of \__tc_rat_mul:nnnn has an extra }.
+<inserted text> 
+                \par 
+l. ...}
+I've run across a `}' that doesn't seem to match anything.
+For example, `\def\a#1{...}' and `\a}' would produce
+this error. If you simply proceed now, the `\par' that
+I've just inserted will cause me to report a runaway
+argument that might be the root of the problem. But if
+your `}' was spurious, just type `2' and it will go away.
+Runaway argument?
+! Paragraph ended before \__tc_rat_mul:nnnn was complete.
+<to be read again> 
+                   \par 
+l. ...}
+I suspect you've forgotten a `}', causing me to apply this
+control sequence to too much text. How can we recover?
+My plan is to forget the whole thing and hope for the best.
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \__int_eval:w 
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \scan_stop: 
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   \scan_stop: 
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   p
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   p
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   p
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   l
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   a
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   t
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   t
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   :
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   :
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   e
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   i
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   i
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   e
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   v
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   v
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   n
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   n
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   v
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   v
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   e
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   i
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   i
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   e
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   :
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   :
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   t
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   t
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   a
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   l
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   p
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   p
+l. ...}
+I was expecting to see `<', `=', or `>'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   p
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   l
+l. ...}
+I was expecting to see `+', `-', `*', `/', or `)'. Didn't.
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l. ...}
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l. ...}
+(That makes 100 errors; please try again.) 

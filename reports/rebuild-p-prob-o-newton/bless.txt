@@ -1,0 +1,404 @@
+status: success
+sha: f052b96a56f71e7a04f717ba0666907f793d90d5
+job: bless
+
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   a
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   t
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   t
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   :
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   :
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   e
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   i
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   i
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   e
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   v
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   v
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   n
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   n
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   n
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   v
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   v
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   e
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   i
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   i
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   e
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   e
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   :
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   :
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   t
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   t
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   a
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   a
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   l
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   d
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   d
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   \
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   p
+l.20 }
+      
+! Missing = inserted for \ifnum.
+<to be read again> 
+                   p
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   p
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   d
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   d
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   l
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   l
+l.20 }
+      
+! Missing number, treated as zero.
+<to be read again> 
+                   _
+l.20 }
+      
+! Missing ) inserted for expression.
+<to be read again> 
+                   _
+l.20 }
+      
+(That makes 100 errors; please try again.)
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on newton-draw-01.log.
