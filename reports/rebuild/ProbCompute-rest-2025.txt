@@ -1,33 +1,7 @@
-status: failure
-sha: 889db19706b3cf5c9b4fa5fea3c6e39d0b542fb2
+status: cancelled
+sha: 272c7b76812f834d3ff0c59602f8d36af4ce3f83
 job: ProbCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: l3build doc
   ProbCompute: l3build ctan
-  ProbCompute: cài sạch
-  ProbCompute: oracle classical --self-test
-  ProbCompute: oracle count --self-test
-  ProbCompute: oracle distribution --self-test
-  ProbCompute: oracle events --self-test
-  ProbCompute: oracle incexc --self-test
-  ProbCompute: oracle newton --self-test
-  ProbCompute: oracle rv --self-test
-  ProbCompute: oracle table --self-test
-  ProbCompute: oracle tree --self-test
-  ProbCompute: oracle urn --self-test
-  ProbCompute: oracle.py
-  ProbCompute: images.py
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 22--30
-[G6] ProbCompute: fastprob-user.log: Overfull \hbox (42.24919pt too wide) in paragraph at lines 12--18
-[G6] ProbCompute: fastprob.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 22--30
-[G6] ProbCompute: fastprob.log: Overfull \hbox (42.24919pt too wide) in paragraph at lines 12--18
-[T7] page-01.png: thiếu dòng trong figures.md5
-[T7] page-02.png: thiếu dòng trong figures.md5
-[T7] page-03.png: thiếu dòng trong figures.md5
-[T7] page-04.png: thiếu dòng trong figures.md5
-[T7] page-05.png: thiếu dòng trong figures.md5
-[T7] page-06.png: thiếu dòng trong figures.md5
-[T7] page-07.png: thiếu dòng trong figures.md5
-[T7] page-08.png: thiếu dòng trong figures.md5
-HỎNG: 12 lỗi
