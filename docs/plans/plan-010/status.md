@@ -46,8 +46,8 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-LinAlg-O-region | P-LinAlg-B |  | xong | rebuild-p-linalg-o-region | d40f1fa8 | CI 8/8 xanh (oracle 200/200, region-01/draw-01) |
 | P-LinAlg-O-objective | P-LinAlg-B |  | xong | rebuild-p-linalg-o-objective | d40f1fa8 | CI 8/8 xanh (oracle 200/200, objective-01/draw-01) |
 | P-LinAlg-O-reaction | P-LinAlg-B |  | xong | rebuild-p-linalg-o-reaction | d40f1fa8 | CI 8/8 xanh (oracle 200/200, reaction-01) |
-| P-LinAlg-C | P-LinAlg-O-system, P-LinAlg-O-matrix, P-LinAlg-O-region, P-LinAlg-O-objective, P-LinAlg-O-reaction |  | chưa làm | | |  |
-| P-LinAlg-D | P-LinAlg-C |  | chưa làm | | |  |
+| P-LinAlg-C | P-LinAlg-O-system, P-LinAlg-O-matrix, P-LinAlg-O-region, P-LinAlg-O-objective, P-LinAlg-O-reaction |  | xong | rebuild | 889db197 | 500/500 ca legacy.py khớp, rest-latest/2025 & perf xanh |
+| P-LinAlg-D | P-LinAlg-C |  | đang làm | rebuild | | bench/solve.tex, README.md, CHANGELOG.md, xóa catalog.md |
 | P-Prob-A | R3-02 | M | xong | rebuild-p-prob-a | 4dac83a | 49/49 lệnh cũ, 10 đối tượng (run 51608327152) |
 | P-Prob-B | P-Prob-A |  | xong | rebuild-p-prob-b | e8c0208 | 20/20 job xanh (run 51616908993); thêm 49 khóa fastprob, 24 .tlg |
 | P-Prob-O-count | P-Prob-B |  | đang làm | rebuild-p-prob-o-count | |  |
