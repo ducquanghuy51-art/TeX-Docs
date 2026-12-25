@@ -1,5 +1,5 @@
 status: failure
-sha: f17acf85a73c05cb14bf499d99fb194f96c2c426
+sha: 9485177f4fbfa7c124c7599a5697047ce2195548
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,24 +13,22 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
 [doc] LinAlgCompute: `l3build doc` trả mã 1
-tl } 
+de) in paragraph at lines 238--238
+ [][]    \T5/lmtt/m/n/9 \seq_set_from_clist:NV \l__fastlinalg_rdraw_nseq_seq \l
+__fastlinalg_rdraw_nstr_tl 
 
-Overfull \hbox (74.54085pt too wide) in paragraph at lines 158--158
- [][]        \T5/lmtt/m/n/9 \tl_set:Ne \l__fastlinalg_odraw_verts_tl { \tl_to_s
-tr:V \l__fastlinalg_odraw_verts_tl } 
-[73]
-Overfull \hbox (32.01593pt too wide) in paragraph at lines 158--158
- [][]          \T5/lmtt/m/n/9 { \clist_item:Nn \l__fastlinalg_odraw_cf_tl {1} }
- \l__fastlinalg_odraw_oa_tl 
+Overfull \hbox (27.29094pt too wide) in paragraph at lines 238--238
+ [][]    \T5/lmtt/m/n/9 \seq_set_from_clist:NV \l__fastlinalg_rdraw_iseq_seq \l
+__fastlinalg_rdraw_istr_tl 
+) (./fastlinalg-draw-objective.dtx [72]
+Overfull \hbox (74.54085pt too wide) in paragraph at lines 162--162
+ [][]        \T5/lmtt/m/n/9 \exp_args:NV \tc_number_read:nN \l__fastlinalg_odra
+w_val_tl \l__fastlinalg_odraw_rhs_tl 
 
-Overfull \hbox (32.01593pt too wide) in paragraph at lines 158--158
- [][]          \T5/lmtt/m/n/9 { \clist_item:Nn \l__fastlinalg_odraw_cf_tl {2} }
- \l__fastlinalg_odraw_ob_tl 
-
-Overfull \hbox (32.01593pt too wide) in paragraph at lines 158--158
- [][]          \T5/lmtt/m/n/9 { \clist_item:Nn \l__fastlinalg_odraw_cf_tl {3} }
- \l__fastlinalg_odraw_oc_tl 
-[74]) [75] (./fastlinalg.aux)
+Overfull \hbox (46.1909pt too wide) in paragraph at lines 162--162
+ [][]        \T5/lmtt/m/n/9 \tl_set:Ne \l__fastlinalg_odraw_pt_tl { \tl_to_str:
+V \l__fastlinalg_odraw_pt_tl } 
+[73] [74]) [75] (./fastlinalg.aux)
 
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
@@ -66,11 +64,11 @@ ive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
 temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
 e/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/
 lmtti10.pfb>
-Output written on fastlinalg.pdf (75 pages, 549006 bytes).
+Output written on fastlinalg.pdf (75 pages, 549228 bytes).
 Transcript written on fastlinalg.log.
  ! Compilation failed
 
-[install] LinAlgCompute: [T7] page-01.png: ảnh trống (178x79, chỉ 0.00% khác nền); [T9] page-01.png: đổi theme probe (178x79, chỉ khác 0.00% < 1%); [T7] page-01.png: thiếu dòng trong figures.md5; [T7] page-02.png: thiếu dòng trong figures.md5; [T7] page-03.png: thiếu dòng trong figures.md5; [T7] page-04.png: thiếu dòng trong figures.md5
+[install] LinAlgCompute: [T7] page-01.png: thiếu dòng trong figures.md5; [T7] page-02.png: thiếu dòng trong figures.md5; [T7] page-03.png: thiếu dòng trong figures.md5
 [oracle-self-test] LinAlgCompute/objective: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py --self-test` trả mã 1
 Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/LinAlgCompute/oracle/objective.py", line 706, in <module>
@@ -102,52 +100,9 @@ AssertionError: EXAMPLE[0]: mong đợi {'coeffs': '3, 2, 0', 'max-status': 'att
 [G1] LinAlgCompute/Objective (pdflatex) c53.max-value: mong đợi '', nhận '-2'
 [G1] LinAlgCompute/Objective (pdflatex) c53.max-point: mong đợi '', nhận '(1/2, 3/2)'
 [G1] LinAlgCompute/objective: còn 130 sai khác nữa
-[G1] LinAlgCompute/Reaction (pdflatex) c0.species: mong đợi 'H2, O2, H2O', nhận '{H2}{O2}{H2O}'
-[G1] LinAlgCompute/Reaction (pdflatex) c0.coefficients: mong đợi '2, 1, 2', nhận '{2}{1}{2}'
-[G1] LinAlgCompute/Reaction (pdflatex) c1.species: mong đợi 'Ca(OH)2, H3PO4, Ca3(PO4)2, H2O', nhận '{Ca(OH)2}{H3PO4}{Ca3(PO4)2}{H2O}'
-[G1] LinAlgCompute/Reaction (pdflatex) c1.coefficients: mong đợi '3, 2, 1, 6', nhận '{3}{2}{1}{6}'
-[G1] LinAlgCompute/Reaction (pdflatex) c2.species: mong đợi 'Fe2(SO4)3, NH3, H2O, Fe(OH)3, (NH4)2SO4', nhận '{Fe2(SO4)3}{NH3}{H2O}{Fe(OH)3}{(NH4)2SO4}'
-[G1] LinAlgCompute/Reaction (pdflatex) c2.coefficients: mong đợi '1, 6, 6, 2, 3', nhận '{1}{6}{6}{2}{3}'
-[G1] LinAlgCompute/Reaction (pdflatex) c3.species: mong đợi 'KMnO4, HCl, KCl, MnCl2, H2O, Cl2', nhận '{KMnO4}{HCl}{KCl}{MnCl2}{H2O}{Cl2}'
-[G1] LinAlgCompute/Reaction (pdflatex) c3.coefficients: mong đợi '2, 16, 2, 2, 8, 5', nhận '{2}{16}{2}{2}{8}{5}'
-[G1] LinAlgCompute/Reaction (pdflatex) c4.species: mong đợi 'Cu, HNO3, Cu(NO3)2, NO, H2O', nhận '{Cu}{HNO3}{Cu(NO3)2}{NO}{H2O}'
-[G1] LinAlgCompute/Reaction (pdflatex) c4.coefficients: mong đợi '3, 8, 3, 2, 4', nhận '{3}{8}{3}{2}{4}'
-[G1] LinAlgCompute/Reaction (pdflatex) c5.species: mong đợi 'Fe(NO3)2, H2SO4, Fe2(SO4)3, Fe(NO3)3, NO, H2O', nhận '{Fe(NO3)2}{H2SO4}{Fe2(SO4)3}{Fe(NO3)3}{NO}{H2O}'
-[G1] LinAlgCompute/Reaction (pdflatex) c5.coefficients: mong đợi '9, 6, 2, 5, 3, 6', nhận '{9}{6}{2}{5}{3}{6}'
-[G1] LinAlgCompute/Reaction (pdflatex) c6.species: mong đợi 'Al, HCl, AlCl3, H2', nhận '{Al}{HCl}{AlCl3}{H2}'
-[G1] LinAlgCompute/Reaction (pdflatex) c6.coefficients: mong đợi '2, 6, 2, 3', nhận '{2}{6}{2}{3}'
-[G1] LinAlgCompute/Reaction (pdflatex) c7.species: mong đợi 'C6H12O6, O2, CO2, H2O', nhận '{C6H12O6}{O2}{CO2}{H2O}'
-[G1] LinAlgCompute/Reaction (pdflatex) c7.coefficients: mong đợi '1, 6, 6, 6', nhận '{1}{6}{6}{6}'
-[G1] LinAlgCompute/Reaction (pdflatex) c8.species: mong đợi 'H2, O2, CO2', nhận '{H2}{O2}{CO2}'
-[G1] LinAlgCompute/Reaction (pdflatex) c9.species: mong đợi 'H2, H2O, O2', nhận '{H2}{H2O}{O2}'
-[G1] LinAlgCompute/Reaction (pdflatex) c10.species: mong đợi 'Fe, O2, FeO, Fe2O3', nhận '{Fe}{O2}{FeO}{Fe2O3}'
-[G1] LinAlgCompute/Reaction (pdflatex) c11.species: mong đợi 'C, O2, CO, CO2', nhận '{C}{O2}{CO}{CO2}'
-[G1] LinAlgCompute/reaction: còn 236 sai khác nữa
-[G1] LinAlgCompute/System (pdflatex) c0.solution: mong đợi '2, 1', nhận '{{2}{1}}{{1}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c1.solution: mong đợi '2, 1', nhận '{{2}{1}}{{1}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c1.cramer-dets: mong đợi '-6, -3', nhận '{{-6}{1}}{{-3}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c2.solution: mong đợi '2, 1', nhận '{{2}{1}}{{1}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c2.inverse: mong đợi '1/3, 1/3, 1/3, -2/3', nhận '{{{1}{3}}{{1}{3}}}{{{1}{3}}{{-2}{3}}}'
-[G1] LinAlgCompute/System (pdflatex) c4.free-vars: mong đợi 'y', nhận '{y}'
-[G1] LinAlgCompute/System (pdflatex) c4.general-solution: mong đợi '2 - y, y', nhận '{2 - y}{y}'
-[G1] LinAlgCompute/System (pdflatex) c5.solution: mong đợi '1, 2, 3', nhận '{{1}{1}}{{2}{1}}{{3}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c6.solution: mong đợi '1, 2, 3', nhận '{{1}{1}}{{2}{1}}{{3}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c6.cramer-dets: mong đợi '7, 14, 21', nhận '{{7}{1}}{{14}{1}}{{21}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c7.solution: mong đợi '1, 2, 3', nhận '{{1}{1}}{{2}{1}}{{3}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c7.inverse: mong đợi '-1/7, 3/7, 2/7, 3/7, -2/7, 1/7, 5/7, -1/7, -3/7', nhận '{{{-1}{7}}{{3}{7}}{{2}{7}}}{{{3}{7}}{{-2}{7}}{{1}{7}}}{{{5}{7}}{{-1}{7}}{{-3}{7}}}'
-[G1] LinAlgCompute/System (pdflatex) c8.free-vars: mong đợi 'y', nhận '{y}'
-[G1] LinAlgCompute/System (pdflatex) c8.general-solution: mong đợi '3 - 2*y, y', nhận '{3 - 2*y}{y}'
-[G1] LinAlgCompute/System (pdflatex) c9.det-polys: mong đợi '-1 + m^2, -2 + 2*m, -2 + 2*m', nhận '{-1 + m^2}{-2 + 2*m}{-2 + 2*m}'
-[G1] LinAlgCompute/System (pdflatex) c9.cases: mong đợi '-1, 1', nhận '{{-1}{1}{1}}{{1}{1}{1}}'
-[G1] LinAlgCompute/System (pdflatex) c10.det-polys: mong đợi '-2 + m^2, -2 + m, -1 + m', nhận '{-2 + m^2}{-2 + m}{-1 + m}'
-[G1] LinAlgCompute/System (pdflatex) c10.cases: mong đợi '-1*sqrt(2), 1*sqrt(2)', nhận '{{-1}{1}{2}}{{1}{1}{2}}'
-[G1] LinAlgCompute/System (pdflatex) c11.det-polys: mong đợi '-1 + m, -1, -1 + 2*m', nhận '{-1 + m}{-1}{-1 + 2*m}'
-[G1] LinAlgCompute/System (pdflatex) c11.cases: mong đợi '1', nhận '{{1}{1}{1}}'
-[G1] LinAlgCompute/system: còn 269 sai khác nữa
-[T7] page-01.png: ảnh trống (178x79, chỉ 0.00% khác nền)
-[T9] page-01.png: đổi theme probe (178x79, chỉ khác 0.00% < 1%)
+[G1] LinAlgCompute/Reaction (pdflatex) c13.coefficients: mong đợi '1, 1', nhận '1'
+[G1] LinAlgCompute/Reaction (pdflatex) c92.coefficients: mong đợi '2, 1', nhận '2'
 [T7] page-01.png: thiếu dòng trong figures.md5
 [T7] page-02.png: thiếu dòng trong figures.md5
 [T7] page-03.png: thiếu dòng trong figures.md5
-[T7] page-04.png: thiếu dòng trong figures.md5
-HỎNG: 72 lỗi
+HỎNG: 29 lỗi
