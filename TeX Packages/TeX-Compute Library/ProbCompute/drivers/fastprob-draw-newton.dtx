@@ -6,8 +6,9 @@
 %
 % \section{Drawing a Newton}
 %
-% \cs{ProbDrawNewton} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{ProbDrawNewton} draws a bar chart of the binomial expansion
+% coefficients using only \cs{tc_draw_*} primitives. Roles: |axis|,
+% |bar|, and |label|.
 %
 % \begin{function}{\fastprob_newton_draw:}
 %   \begin{syntax}
@@ -25,11 +26,101 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\fp_new:N \l_@@_newton_xa_fp
-\fp_new:N \l_@@_newton_xb_fp
+\tl_new:N \l_@@_nwd_n_tl
+\tl_new:N \l_@@_nwd_cs_tl
+\tl_new:N \l_@@_nwd_tmp_tl
+\tl_new:N \l_@@_nwd_max_tl
+\tl_new:N \l_@@_nwd_abs_tl
+\tl_new:N \l_@@_nwd_item_tl
+\int_new:N \l_@@_nwd_m_int
+\bool_new:N \l_@@_nwd_ok_bool
+\bool_new:N \l_@@_nwd_neg_bool
+\seq_new:N \l_@@_nwd_raw_seq
+\seq_new:N \l_@@_nwd_rat_seq
+\cs_new:Npn \@@_nwd_expr:n #1
+  { \@@_nwd_expr_aux:nn #1 }
+\cs_new:Npn \@@_nwd_expr_aux:nn #1#2
+  { (#1)/(#2) }
+\cs_generate_variant:Nn \@@_nwd_expr:n { V }
+\cs_new_protected:Npn \@@_nwd_read:
+  {
+    \bool_set_true:N \l_@@_nwd_ok_bool
+    \bool_set_false:N \l_@@_nwd_neg_bool
+    \tl_set:Nn \l_@@_nwd_max_tl { {0}{1} }
+    \tl_set:Ne \l_@@_nwd_n_tl { \tc_object_item:n { n } }
+    \tl_set:Ne \l_@@_nwd_cs_tl { \tc_object_item:n { coeffs } }
+    \tl_if_blank:VT \l_@@_nwd_cs_tl
+      {
+        \bool_set_false:N \l_@@_nwd_ok_bool
+        \tc_object_fail:nnn { bad-input } { } { coeffs }
+      }
+    \bool_if:NT \l_@@_nwd_ok_bool
+      {
+        \seq_set_from_clist:NV \l_@@_nwd_raw_seq \l_@@_nwd_cs_tl
+        \seq_clear:N \l_@@_nwd_rat_seq
+        \seq_map_inline:Nn \l_@@_nwd_raw_seq
+          {
+            \bool_if:NT \l_@@_nwd_ok_bool
+              {
+                \tc_value_read:nnNTF { rat } {##1} \l_@@_nwd_tmp_tl
+                  {
+                    \seq_put_right:NV \l_@@_nwd_rat_seq \l_@@_nwd_tmp_tl
+                    \int_compare:nNnT
+                      { \tc_rat_sign:V \l_@@_nwd_tmp_tl } < { 0 }
+                      { \bool_set_true:N \l_@@_nwd_neg_bool }
+                    \tl_set:Ne \l_@@_nwd_abs_tl
+                      { \tc_rat_abs:V \l_@@_nwd_tmp_tl }
+                    \int_compare:nNnT
+                      { \tc_rat_cmp:VV \l_@@_nwd_abs_tl \l_@@_nwd_max_tl }
+                      > { 0 }
+                      { \tl_set_eq:NN \l_@@_nwd_max_tl \l_@@_nwd_abs_tl }
+                  }
+                  {
+                    \bool_set_false:N \l_@@_nwd_ok_bool
+                    \tc_object_fail:nnn { bad-input } {##1} { coeffs }
+                  }
+              }
+          }
+      }
+    \bool_if:NT \l_@@_nwd_ok_bool
+      {
+        \exp_args:NV \tc_rat_if_zero:nT \l_@@_nwd_max_tl
+          { \tl_set:Nn \l_@@_nwd_max_tl { {1}{1} } }
+        \int_set:Nn \l_@@_nwd_m_int { \seq_count:N \l_@@_nwd_rat_seq }
+      }
+  }
+\cs_new_protected:Npn \@@_nwd_emit:
+  {
+    \tc_draw_begin:e
+      {
+        -0.5, \int_use:N \l_@@_nwd_m_int .5,
+        \bool_if:NTF \l_@@_nwd_neg_bool { -3.6 } { -0.8 },
+        3.6
+      }
+    \tc_draw_axes:n { x }
+    \int_step_inline:nn { \l_@@_nwd_m_int }
+      {
+        \tl_set:Ne \l_@@_nwd_item_tl
+          { \seq_item:Nn \l_@@_nwd_rat_seq {##1} }
+        \exp_args:Nneee \tc_draw_bar:nnnn { bar }
+          { \int_eval:n { ##1 - 1 }.15 }
+          { 0.7 }
+          {
+            ( \@@_nwd_expr:V \l_@@_nwd_item_tl )
+            / ( \@@_nwd_expr:V \l_@@_nwd_max_tl ) * 3
+          }
+        \exp_args:Nnene \tc_draw_label:nnnn { label }
+          { ( \int_eval:n { ##1 - 1 }.5 , -0.35 ) }
+          { anchor=center }
+          { \seq_item:Nn \l_@@_nwd_raw_seq {##1} }
+      }
+    \tc_draw_end:
+  }
 \cs_new_protected:Npn \fastprob_newton_draw:
   {
-    \tc_object_fail:nn { not-implemented } { ProbDrawNewton }
+    \@@_nwd_read:
+    \bool_if:NT \l_@@_nwd_ok_bool
+      { \@@_nwd_emit: }
   }
 %</code>
 %    \end{macrocode}

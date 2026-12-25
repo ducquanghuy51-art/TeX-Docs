@@ -1,5 +1,4 @@
-% T1: Newton (stub); messages raised here: not-implemented
-% Planned fields: n, term-count, other, coeffs, powers, powers2, found, found-index, found-coeff, max-coeff, max-coeff-index, max-coeff-power
+% T1: Newton (basic, find/max, negative powers, two vars, collapse, errors)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -10,8 +9,82 @@
 \ProbSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{newton-stub}{
-  \ProbSolveNewton{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{newton-basic}{
+  \ProbSolveNewton{ id = s1, expr = {(x+1)^3} }
+  \TYPE{n=\ProbVal{s1.n}}
+  \TYPE{term-count=\ProbVal{s1.term-count}}
+  \TYPE{other=\ProbVal{s1.other}}
+  \TYPE{coeffs=\ProbVal{s1.coeffs}}
+  \TYPE{powers=\ProbVal{s1.powers}}
+  \TYPE{powers2=\ProbVal{s1.powers2}}
+  \TYPE{found=\ProbVal{s1.found}}
+  \TYPE{found-index=\ProbVal{s1.found-index}}
+  \TYPE{found-coeff=\ProbVal{s1.found-coeff}}
+  \TYPE{max-coeff=\ProbVal{s1.max-coeff}}
+  \TYPE{max-coeff-index=\ProbVal{s1.max-coeff-index}}
+  \TYPE{max-coeff-power=\ProbVal{s1.max-coeff-power}}
+}
+\TEST{newton-find-max}{
+  \ProbSolveNewton{
+    id = s2,
+    expr = {(2*x-3)^4},
+    find-power = 2,
+    find-max-coeff = true
+  }
+  \TYPE{n=\ProbVal{s2.n}}
+  \TYPE{coeffs=\ProbVal{s2.coeffs}}
+  \TYPE{powers=\ProbVal{s2.powers}}
+  \TYPE{found=\ProbVal{s2.found}}
+  \TYPE{found-index=\ProbVal{s2.found-index}}
+  \TYPE{found-coeff=\ProbVal{s2.found-coeff}}
+  \TYPE{max-coeff=\ProbVal{s2.max-coeff}}
+  \TYPE{max-coeff-index=\ProbVal{s2.max-coeff-index}}
+  \TYPE{max-coeff-power=\ProbVal{s2.max-coeff-power}}
+}
+\TEST{newton-neg-power-asc}{
+  \ProbSolveNewton{
+    id = s3,
+    expr = {(x+2/x)^4},
+    order = asc,
+    find-power = 0,
+    find-max-coeff = true
+  }
+  \TYPE{coeffs=\ProbVal{s3.coeffs}}
+  \TYPE{powers=\ProbVal{s3.powers}}
+  \TYPE{found=\ProbVal{s3.found}}
+  \TYPE{found-index=\ProbVal{s3.found-index}}
+  \TYPE{found-coeff=\ProbVal{s3.found-coeff}}
+  \TYPE{max-coeff=\ProbVal{s3.max-coeff}}
+  \TYPE{max-coeff-index=\ProbVal{s3.max-coeff-index}}
+  \TYPE{max-coeff-power=\ProbVal{s3.max-coeff-power}}
+}
+\TEST{newton-two-vars}{
+  \ProbDefineNewton{
+    id = s4,
+    expr = {(a+b)^2},
+    var = a,
+    order = asc
+  }
+  \ProbSolveNewton{ id = s4 }
+  \TYPE{other=\ProbVal{s4.other}}
+  \TYPE{coeffs=\ProbVal{s4.coeffs}}
+  \TYPE{powers=\ProbVal{s4.powers}}
+  \TYPE{powers2=\ProbVal{s4.powers2}}
+}
+\TEST{newton-collapse}{
+  \ProbSolveNewton{ id = s5, expr = {(x+x)^3}, find-max-coeff = true }
+  \TYPE{term-count=\ProbVal{s5.term-count}}
+  \TYPE{coeffs=\ProbVal{s5.coeffs}}
+  \TYPE{powers=\ProbVal{s5.powers}}
+  \TYPE{max-coeff=\ProbVal{s5.max-coeff}}
+  \ProbSolveNewton{ id = s6, expr = {(x-x)^3}, find-max-coeff = true }
+  \TYPE{zero-coeffs=\ProbVal{s6.coeffs}}
+  \TYPE{zero-max=\ProbVal{s6.max-coeff}}
+}
+\TEST{newton-errors}{
+  \ProbSolveNewton{ id = e1, expr = {(0*x+1)^3} }
+  \ProbSolveNewton{ id = e2, expr = {(x+1/0)^3} }
+  \ProbSolveNewton{ id = e3, expr = {(x+1)^201} }
+  \ProbSolveNewton{ id = e4, expr = {(a+b+c)^2} }
 }
 \END

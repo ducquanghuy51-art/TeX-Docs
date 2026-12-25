@@ -1,4 +1,4 @@
-% T1: Newton draw (stub); messages raised here: not-implemented
+% T1: Newton draw (coefficient bar charts via tc_draw_*)
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -12,10 +12,22 @@
 \ProbSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{newton-draw-stub}{
+\TEST{newton-draw-pos}{
   \par
-  \ProbDefineNewton{ id = d1 }
+  \ProbSolveNewton{ id = d1, expr = {(x+1)^3} }
   \ProbDrawNewton{ id = d1 }
+  \par
+}
+\TEST{newton-draw-neg}{
+  \par
+  \ProbSolveNewton{ id = d2, expr = {(2*x-3)^2} }
+  \ProbDrawNewton{ id = d2 }
+  \par
+}
+\TEST{newton-draw-unsolved}{
+  \par
+  \ProbDefineNewton{ id = d0, expr = {(x+1)^2} }
+  \ProbDrawNewton{ id = d0 }
   \par
 }
 \END

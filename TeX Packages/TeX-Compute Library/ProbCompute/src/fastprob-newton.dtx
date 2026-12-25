@@ -6,14 +6,17 @@
 %
 % \section{Newton}
 %
-% Stub for |Newton| (to be implemented in P-Prob-O-newton).
+% Exact binomial expansion $(T_1 + T_2)^n$ using \pkg{tccore} bigint
+% and rational arithmetic (\cs{tc_bigint_*}, \cs{tc_rat_*}) and
+% \cs{fastprob_count_comb:nn}. No floating-point arithmetic is used.
 %
 % \begin{function}{\fastprob_newton_define:}
 %   \begin{syntax}
 %     \cs{fastprob_newton_define:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   Not expandable.
+%   Validates |expr|, |var|, |find-power|, |find-max-coeff|, and
+%   |order| into the buffer. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastprob_newton_solve:}
@@ -21,8 +24,7 @@
 %     \cs{fastprob_newton_solve:}
 %   \end{syntax}
 %   Called inside a transaction opened by the generated commands.
-%   Stub (not implemented yet).
-%   Not expandable.
+%   Computes all 12 fields of |Newton|. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -34,13 +36,542 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
+\str_new:N \l_@@_nw_expr_str
+\str_new:N \l_@@_nw_var_str
+\str_new:N \l_@@_nw_other_str
+\str_new:N \l_@@_nw_part_str
+\tl_new:N \l_@@_nw_tmp_tl
+\tl_new:N \l_@@_nw_ord_tl
+\tl_new:N \l_@@_nw_find_tl
+\tl_new:N \l_@@_nw_coef_tl
+\tl_new:N \l_@@_nw_ca_tl
+\tl_new:N \l_@@_nw_cb_tl
+\tl_new:N \l_@@_nw_u_tl
+\tl_new:N \l_@@_nw_num_tl
+\tl_new:N \l_@@_nw_den_tl
+\tl_new:N \l_@@_nw_best_tl
+\tl_new:N \l_@@_nw_fcoef_tl
+\int_new:N \l_@@_nw_n_int
+\int_new:N \l_@@_nw_k_int
+\int_new:N \l_@@_nw_e_int
+\int_new:N \l_@@_nw_f_int
+\int_new:N \l_@@_nw_ea_int
+\int_new:N \l_@@_nw_fa_int
+\int_new:N \l_@@_nw_eb_int
+\int_new:N \l_@@_nw_fb_int
+\int_new:N \l_@@_nw_sign_int
+\int_new:N \l_@@_nw_pv_int
+\int_new:N \l_@@_nw_po_int
+\int_new:N \l_@@_nw_fidx_int
+\int_new:N \l_@@_nw_bidx_int
+\int_new:N \l_@@_nw_bpow_int
+\bool_new:N \l_@@_nw_ok_bool
+\bool_new:N \l_@@_nw_max_bool
+\bool_new:N \l_@@_nw_has_find_bool
+\bool_new:N \l_@@_nw_found_bool
+\bool_new:N \l_@@_nw_rev_bool
+\seq_new:N \l_@@_nw_seq
+\seq_new:N \l_@@_nw_parts_seq
+\seq_new:N \l_@@_nw_items_seq
+\seq_new:N \l_@@_nw_pa_seq
+\seq_new:N \l_@@_nw_qa_seq
+\seq_new:N \l_@@_nw_pb_seq
+\seq_new:N \l_@@_nw_qb_seq
+\seq_new:N \l_@@_nw_cs_seq
+\seq_new:N \l_@@_nw_ps_seq
+\seq_new:N \l_@@_nw_po_seq
+\cs_generate_variant:Nn \seq_put_right:Nn { NV , Ne }
+\cs_generate_variant:Nn \regex_match:NnTF { NVTF }
+\cs_generate_variant:Nn \regex_extract_once:NnNTF { NVNTF }
+\cs_generate_variant:Nn \tc_bigint_mul:nn { Vn , ee }
+\cs_generate_variant:Nn \tc_rat_mul:nn { Vn }
+\cs_generate_variant:Nn \tc_rat_div:nn { VV }
+\cs_generate_variant:Nn \tc_rat_add:nn { VV }
+\cs_generate_variant:Nn \tc_rat_cmp:nn { VV }
+\cs_generate_variant:Nn \tc_object_fail:nnn { nVn , nVV }
+\regex_const:Nn \c_@@_nw_var_regex { \A [A-Za-z] \Z }
+\regex_const:Nn \c_@@_nw_shape_regex
+  { \A \( ( [^\(\)]* ) \) \^ ( \d{1,3} ) \Z }
+\regex_const:Nn \c_@@_nw_split_regex
+  {
+    \A ( [+\-]? (?: \^[+\-] | [^+\-] )+ )
+    ( [+\-] (?: \^[+\-] | [^+\-] )+ ) \Z
+  }
+\regex_const:Nn \c_@@_nw_sign_regex { \A ( [+\-]? ) ( .+ ) \Z }
+\regex_const:Nn \c_@@_nw_chain_regex
+  { \A [\*/] [^\*/]+ (?: [\*/] [^\*/]+ )* \Z }
+\regex_const:Nn \c_@@_nw_atom_regex
+  { \A ( [A-Za-z] ) (?: \^ ( [+\-]? \d{1,3} ) )? \Z }
+%    \end{macrocode}
+%
+% \subsection{Formatting and error helpers}
+%
+%    \begin{macrocode}
+\cs_new:Npn \@@_nw_rat_str:n #1
+  { \@@_nw_rat_str_aux:nn #1 }
+\cs_new:Npn \@@_nw_rat_str_aux:nn #1#2
+  { #1 \str_if_eq:nnF {#2} { 1 } { / #2 } }
+\cs_generate_variant:Nn \@@_nw_rat_str:n { V }
+\cs_new_protected:Npn \@@_nw_fail:n #1
+  {
+    \bool_if:NT \l_@@_nw_ok_bool
+      {
+        \bool_set_false:N \l_@@_nw_ok_bool
+        \tc_object_fail:nVn { bad-input } \l_@@_nw_expr_str {#1}
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Validation callback}
+%
+%    \begin{macrocode}
 \cs_new_protected:Npn \fastprob_newton_define:
   {
-    \prg_do_nothing:
+    \bool_set_true:N \l_@@_nw_ok_bool
+    \tc_key_get:nN { expr } \l_@@_nw_tmp_tl
+    \tl_if_blank:VTF \l_@@_nw_tmp_tl
+      { \tc_object_fail:nnn { bad-input } { } { expr } }
+      { \tc_object_put:nV { expr } \l_@@_nw_tmp_tl }
+    \@@_nw_def_var:
+    \@@_nw_def_find_power:
+    \@@_nw_def_find_max:
+    \@@_nw_def_order:
+  }
+\cs_new_protected:Npn \@@_nw_def_var:
+  {
+    \tc_key_if_given:nTF { var }
+      {
+        \tc_key_get:nN { var } \l_@@_nw_tmp_tl
+        \str_set:NV \l_@@_nw_var_str \l_@@_nw_tmp_tl
+        \regex_match:NVTF \c_@@_nw_var_regex \l_@@_nw_var_str
+          { \tc_object_put:nV { var } \l_@@_nw_tmp_tl }
+          {
+            \tc_object_fail:nVn { bad-input }
+              \l_@@_nw_tmp_tl { letter }
+          }
+      }
+      { \tc_object_put:nn { var } { x } }
+  }
+\cs_new_protected:Npn \@@_nw_def_find_power:
+  {
+    \tc_key_if_given:nT { find-power }
+      {
+        \tc_key_get:nN { find-power } \l_@@_nw_tmp_tl
+        \exp_args:NnV \tc_value_read:nnNTF { int }
+          \l_@@_nw_tmp_tl \l_@@_nw_u_tl
+          { \tc_object_put:nV { find-power } \l_@@_nw_u_tl }
+          {
+            \tc_object_fail:nVn { bad-input }
+              \l_@@_nw_tmp_tl { int }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_def_find_max:
+  {
+    \tc_key_if_given:nTF { find-max-coeff }
+      {
+        \tc_key_get:nN { find-max-coeff } \l_@@_nw_tmp_tl
+        \str_case:VnF \l_@@_nw_tmp_tl
+          {
+            { true }  { \tc_object_put:nn { find-max-coeff } { true } }
+            { false } { \tc_object_put:nn { find-max-coeff } { false } }
+          }
+          {
+            \tc_object_fail:nVn { bad-input }
+              \l_@@_nw_tmp_tl { bool }
+          }
+      }
+      { \tc_object_put:nn { find-max-coeff } { false } }
+  }
+\cs_new_protected:Npn \@@_nw_def_order:
+  {
+    \tc_key_if_given:nTF { order }
+      {
+        \tc_key_get:nN { order } \l_@@_nw_tmp_tl
+        \str_case:VnF \l_@@_nw_tmp_tl
+          {
+            { asc }  { \tc_object_put:nn { order } { asc } }
+            { desc } { \tc_object_put:nn { order } { desc } }
+          }
+          {
+            \tc_object_fail:nVn { bad-input }
+              \l_@@_nw_tmp_tl { choice }
+          }
+      }
+      { \tc_object_put:nn { order } { desc } }
+  }
+%    \end{macrocode}
+%
+% \subsection{Expression parser}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_parse:
+  {
+    \str_set:Ne \l_@@_nw_expr_str { \tc_object_item:n { expr } }
+    \str_set:Ne \l_@@_nw_var_str { \tc_object_item:n { var } }
+    \str_if_empty:NT \l_@@_nw_var_str
+      { \str_set:Nn \l_@@_nw_var_str { x } }
+    \str_clear:N \l_@@_nw_other_str
+    \regex_replace_all:nnN { \s } { } \l_@@_nw_expr_str
+    \regex_extract_once:NVNTF \c_@@_nw_shape_regex
+      \l_@@_nw_expr_str \l_@@_nw_seq
+      { \@@_nw_power: }
+      { \@@_nw_fail:n { expr } }
+  }
+\cs_new_protected:Npn \@@_nw_power:
+  {
+    \int_set:Nn \l_@@_nw_n_int { \seq_item:Nn \l_@@_nw_seq { 3 } }
+    \bool_lazy_and:nnTF
+      { \int_compare_p:n { \l_@@_nw_n_int >= 0 } }
+      { \int_compare_p:n { \l_@@_nw_n_int <= 200 } }
+      { \@@_nw_split:e { \seq_item:Nn \l_@@_nw_seq { 2 } } }
+      { \@@_nw_fail:n { expr } }
+  }
+\cs_new_protected:Npn \@@_nw_split:n #1
+  {
+    \regex_extract_once:NnNTF \c_@@_nw_split_regex {#1}
+      \l_@@_nw_parts_seq
+      {
+        \@@_nw_term:e { \seq_item:Nn \l_@@_nw_parts_seq { 2 } }
+        \@@_nw_keep:
+        \bool_if:NT \l_@@_nw_ok_bool
+          { \@@_nw_term:e { \seq_item:Nn \l_@@_nw_parts_seq { 3 } } }
+      }
+      { \@@_nw_fail:n { expr } }
+  }
+\cs_generate_variant:Nn \@@_nw_split:n { e }
+\cs_new_protected:Npn \@@_nw_keep:
+  {
+    \tl_set_eq:NN \l_@@_nw_ca_tl \l_@@_nw_coef_tl
+    \int_set_eq:NN \l_@@_nw_ea_int \l_@@_nw_e_int
+    \int_set_eq:NN \l_@@_nw_fa_int \l_@@_nw_f_int
+  }
+\cs_new_protected:Npn \@@_nw_term:n #1
+  {
+    \tl_set:Nn \l_@@_nw_coef_tl { {1} {1} }
+    \int_zero:N \l_@@_nw_e_int
+    \int_zero:N \l_@@_nw_f_int
+    \regex_extract_once:NnNTF \c_@@_nw_sign_regex {#1}
+      \l_@@_nw_seq
+      {
+        \str_set:Ne \l_@@_nw_part_str
+          { * \seq_item:Nn \l_@@_nw_seq { 3 } }
+        \@@_nw_chain:e { \seq_item:Nn \l_@@_nw_seq { 2 } }
+      }
+      { \@@_nw_fail:n { expr } }
+    \bool_if:NT \l_@@_nw_ok_bool
+      {
+        \exp_args:NV \tc_rat_if_zero:nT \l_@@_nw_coef_tl
+          { \@@_nw_fail:n { expr } }
+      }
+  }
+\cs_generate_variant:Nn \@@_nw_term:n { e }
+\cs_new_protected:Npn \@@_nw_chain:n #1
+  {
+    \str_if_eq:nnT {#1} { - }
+      {
+        \tl_set:Ne \l_@@_nw_coef_tl
+          { \tc_rat_mul:Vn \l_@@_nw_coef_tl { {-1} {1} } }
+      }
+    \regex_match:NVTF \c_@@_nw_chain_regex \l_@@_nw_part_str
+      {
+        \regex_extract_all:nVN { [\*/] [^\*/]+ }
+          \l_@@_nw_part_str \l_@@_nw_items_seq
+        \seq_map_function:NN \l_@@_nw_items_seq \@@_nw_factor:n
+      }
+      { \@@_nw_fail:n { expr } }
+  }
+\cs_generate_variant:Nn \@@_nw_chain:n { e }
+\cs_new_protected:Npn \@@_nw_factor:n #1
+  {
+    \bool_if:NT \l_@@_nw_ok_bool
+      {
+        \exp_args:Nee \@@_nw_atom:nn
+          { \str_head:n {#1} } { \str_tail:n {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_atom:nn #1#2
+  {
+    \regex_match:nnTF { \A \d+ \Z } {#2}
+      { \@@_nw_num:nn {#1} {#2} }
+      {
+        \regex_extract_once:NnNTF \c_@@_nw_atom_regex {#2}
+          \l_@@_nw_seq
+          {
+            \@@_nw_letter:nee {#1}
+              { \seq_item:Nn \l_@@_nw_seq { 2 } }
+              { \seq_item:Nn \l_@@_nw_seq { 3 } }
+          }
+          { \@@_nw_fail:n { expr } }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_num:nn #1#2
+  {
+    \tl_set:Ne \l_@@_nw_tmp_tl { \tc_rat_norm:nn {#2} { 1 } }
+    \str_if_eq:nnTF {#1} { * }
+      {
+        \tl_set:Ne \l_@@_nw_coef_tl
+          { \tc_rat_mul:Vn \l_@@_nw_coef_tl \l_@@_nw_tmp_tl }
+      }
+      {
+        \exp_args:NV \tc_rat_if_zero:nTF \l_@@_nw_tmp_tl
+          { \@@_nw_fail:n { expr } }
+          {
+            \tl_set:Ne \l_@@_nw_coef_tl
+              { \tc_rat_div:VV \l_@@_nw_coef_tl \l_@@_nw_tmp_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_letter:nnn #1#2#3
+  {
+    \int_set:Nn \l_@@_nw_sign_int
+      { \str_if_eq:nnTF {#1} { * } { 1 } { -1 } }
+    \tl_set:Ne \l_@@_nw_tmp_tl
+      {
+        \int_eval:n
+          { \l_@@_nw_sign_int * \tl_if_empty:nTF {#3} { 1 } {#3} }
+      }
+    \str_if_eq:VnTF \l_@@_nw_var_str {#2}
+      { \int_add:Nn \l_@@_nw_e_int { \l_@@_nw_tmp_tl } }
+      { \@@_nw_other:n {#2} }
+  }
+\cs_generate_variant:Nn \@@_nw_letter:nnn { nee }
+\cs_new_protected:Npn \@@_nw_other:n #1
+  {
+    \str_if_empty:NT \l_@@_nw_other_str
+      { \str_set:Nn \l_@@_nw_other_str {#1} }
+    \str_if_eq:VnTF \l_@@_nw_other_str {#1}
+      { \int_add:Nn \l_@@_nw_f_int { \l_@@_nw_tmp_tl } }
+      { \@@_nw_fail:n { expr } }
+  }
+%    \end{macrocode}
+%
+% \subsection{Exact expansion and output}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_nw_pow:nN #1#2
+  {
+    \seq_clear:N #2
+    \tl_set:Nn \l_@@_nw_u_tl { 1 }
+    \seq_put_right:NV #2 \l_@@_nw_u_tl
+    \int_step_inline:nn { \l_@@_nw_n_int }
+      {
+        \tl_set:Ne \l_@@_nw_u_tl
+          { \tc_bigint_mul:Vn \l_@@_nw_u_tl {#1} }
+        \seq_put_right:NV #2 \l_@@_nw_u_tl
+      }
+  }
+\cs_new_protected:Npn \@@_nw_pow:nnNN #1#2#3#4
+  {
+    \@@_nw_pow:nN {#1} #3
+    \@@_nw_pow:nN {#2} #4
+  }
+\cs_new_protected:Npn \@@_nw_visit:nVnn #1#2#3#4
+  {
+    \seq_put_right:Ne \l_@@_nw_cs_seq { \@@_nw_rat_str:V #2 }
+    \seq_put_right:Ne \l_@@_nw_ps_seq { \int_eval:n {#3} }
+    \str_if_empty:NF \l_@@_nw_other_str
+      { \seq_put_right:Ne \l_@@_nw_po_seq { \int_eval:n {#4} } }
+    \bool_if:NT \l_@@_nw_has_find_bool
+      {
+        \bool_if:NF \l_@@_nw_found_bool
+          {
+            \int_compare:nNnT { \l_@@_nw_find_tl } = {#3}
+              {
+                \bool_set_true:N \l_@@_nw_found_bool
+                \int_set:Nn \l_@@_nw_fidx_int {#1}
+                \tl_set_eq:NN \l_@@_nw_fcoef_tl #2
+              }
+          }
+      }
+    \bool_if:NT \l_@@_nw_max_bool
+      {
+        \int_compare:nNnTF {#1} = { 1 }
+          { \@@_nw_set_best:nVn {#1} #2 {#3} }
+          {
+            \int_compare:nNnT
+              { \tc_rat_cmp:VV #2 \l_@@_nw_best_tl } > { 0 }
+              { \@@_nw_set_best:nVn {#1} #2 {#3} }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_nw_set_best:nVn #1#2#3
+  {
+    \tl_set_eq:NN \l_@@_nw_best_tl #2
+    \int_set:Nn \l_@@_nw_bidx_int {#1}
+    \int_set:Nn \l_@@_nw_bpow_int {#3}
+  }
+\cs_new_protected:Npn \@@_nw_single:
+  {
+    \int_compare:nNnTF { \l_@@_nw_n_int } = { 0 }
+      { \tl_set:Nn \l_@@_nw_u_tl { {1} {1} } }
+      {
+        \tl_set:Ne \l_@@_nw_tmp_tl
+          { \tc_rat_add:VV \l_@@_nw_ca_tl \l_@@_nw_cb_tl }
+        \exp_args:NV \tc_rat_if_zero:nTF \l_@@_nw_tmp_tl
+          { \tl_set:Nn \l_@@_nw_u_tl { {0} {1} } }
+          {
+            \exp_last_unbraced:NV \@@_nw_pow:nnNN \l_@@_nw_tmp_tl
+              \l_@@_nw_pa_seq \l_@@_nw_qa_seq
+            \tl_set:Ne \l_@@_nw_u_tl
+              {
+                { \seq_item:Nn \l_@@_nw_pa_seq { \l_@@_nw_n_int + 1 } }
+                { \seq_item:Nn \l_@@_nw_qa_seq { \l_@@_nw_n_int + 1 } }
+              }
+          }
+      }
+    \@@_nw_visit:nVnn { 1 } \l_@@_nw_u_tl
+      { \int_eval:n { \l_@@_nw_n_int * \l_@@_nw_ea_int } }
+      { \int_eval:n { \l_@@_nw_n_int * \l_@@_nw_fa_int } }
+  }
+\cs_new_protected:Npn \@@_nw_many:
+  {
+    \int_set:Nn \l_@@_nw_sign_int
+      {
+        \int_compare:nNnTF { \l_@@_nw_eb_int } = { \l_@@_nw_ea_int }
+          { \l_@@_nw_fb_int - \l_@@_nw_fa_int }
+          { \l_@@_nw_eb_int - \l_@@_nw_ea_int }
+      }
+    \bool_set:Nn \l_@@_nw_rev_bool
+      {
+        ! \bool_xor_p:nn
+          { \int_compare_p:n { \l_@@_nw_sign_int > 0 } }
+          { \str_if_eq_p:Vn \l_@@_nw_ord_tl { desc } }
+      }
+    \exp_last_unbraced:NV \@@_nw_pow:nnNN \l_@@_nw_ca_tl
+      \l_@@_nw_pa_seq \l_@@_nw_qa_seq
+    \exp_last_unbraced:NV \@@_nw_pow:nnNN \l_@@_nw_cb_tl
+      \l_@@_nw_pb_seq \l_@@_nw_qb_seq
+    \int_step_inline:nn { \l_@@_nw_n_int + 1 }
+      {
+        \int_set:Nn \l_@@_nw_k_int
+          {
+            \bool_if:NTF \l_@@_nw_rev_bool
+              { \l_@@_nw_n_int + 1 - ##1 } { ##1 - 1 }
+          }
+        \@@_nw_term_k:n {##1}
+      }
+  }
+\cs_new_protected:Npn \@@_nw_term_k:n #1
+  {
+    \tl_set:Ne \l_@@_nw_num_tl
+      {
+        \tc_bigint_mul:ee
+          {
+            \fastprob_count_comb:nn
+              { \l_@@_nw_n_int } { \l_@@_nw_k_int }
+          }
+          {
+            \tc_bigint_mul:ee
+              {
+                \seq_item:Nn \l_@@_nw_pa_seq
+                  { \l_@@_nw_n_int - \l_@@_nw_k_int + 1 }
+              }
+              { \seq_item:Nn \l_@@_nw_pb_seq { \l_@@_nw_k_int + 1 } }
+          }
+      }
+    \tl_set:Ne \l_@@_nw_den_tl
+      {
+        \tc_bigint_mul:ee
+          {
+            \seq_item:Nn \l_@@_nw_qa_seq
+              { \l_@@_nw_n_int - \l_@@_nw_k_int + 1 }
+          }
+          { \seq_item:Nn \l_@@_nw_qb_seq { \l_@@_nw_k_int + 1 } }
+      }
+    \tl_set:Ne \l_@@_nw_u_tl
+      { \exp_args:NVV \tc_rat_norm:nn \l_@@_nw_num_tl \l_@@_nw_den_tl }
+    \int_set:Nn \l_@@_nw_pv_int
+      {
+        ( \l_@@_nw_n_int - \l_@@_nw_k_int ) * \l_@@_nw_ea_int
+        + \l_@@_nw_k_int * \l_@@_nw_eb_int
+      }
+    \int_set:Nn \l_@@_nw_po_int
+      {
+        ( \l_@@_nw_n_int - \l_@@_nw_k_int ) * \l_@@_nw_fa_int
+        + \l_@@_nw_k_int * \l_@@_nw_fb_int
+      }
+    \@@_nw_visit:nVnn {#1} \l_@@_nw_u_tl
+      { \l_@@_nw_pv_int } { \l_@@_nw_po_int }
+  }
+\cs_new_protected:Npn \@@_nw_emit_fields:
+  {
+    \tc_object_put:ne { n } { \int_use:N \l_@@_nw_n_int }
+    \tc_object_put:ne { term-count }
+      { \int_eval:n { \seq_count:N \l_@@_nw_cs_seq } }
+    \tc_object_put:nV { other } \l_@@_nw_other_str
+    \tc_object_put:ne { coeffs } { \seq_use:Nn \l_@@_nw_cs_seq { ,~ } }
+    \tc_object_put:ne { powers } { \seq_use:Nn \l_@@_nw_ps_seq { ,~ } }
+    \tc_object_put:ne { powers2 }
+      {
+        \str_if_empty:NTF \l_@@_nw_other_str
+          { } { \seq_use:Nn \l_@@_nw_po_seq { ,~ } }
+      }
+    \bool_if:NTF \l_@@_nw_has_find_bool
+      {
+        \tc_object_put:ne { found }
+          { \bool_if:NTF \l_@@_nw_found_bool { true } { false } }
+        \tc_object_put:ne { found-index }
+          {
+            \bool_if:NTF \l_@@_nw_found_bool
+              { \int_use:N \l_@@_nw_fidx_int } { }
+          }
+        \tc_object_put:ne { found-coeff }
+          { \@@_nw_rat_str:V \l_@@_nw_fcoef_tl }
+      }
+      {
+        \tc_object_put:nn { found } { }
+        \tc_object_put:nn { found-index } { }
+        \tc_object_put:nn { found-coeff } { }
+      }
+    \bool_if:NTF \l_@@_nw_max_bool
+      {
+        \tc_object_put:ne { max-coeff }
+          { \@@_nw_rat_str:V \l_@@_nw_best_tl }
+        \tc_object_put:ne { max-coeff-index }
+          { \int_use:N \l_@@_nw_bidx_int }
+        \tc_object_put:ne { max-coeff-power }
+          { \int_use:N \l_@@_nw_bpow_int }
+      }
+      {
+        \tc_object_put:nn { max-coeff } { }
+        \tc_object_put:nn { max-coeff-index } { }
+        \tc_object_put:nn { max-coeff-power } { }
+      }
   }
 \cs_new_protected:Npn \fastprob_newton_solve:
   {
-    \tc_object_fail:nn { not-implemented } { ProbSolveNewton }
+    \bool_set_true:N \l_@@_nw_ok_bool
+    \@@_nw_parse:
+    \bool_if:NT \l_@@_nw_ok_bool
+      {
+        \tl_set_eq:NN \l_@@_nw_cb_tl \l_@@_nw_coef_tl
+        \int_set_eq:NN \l_@@_nw_eb_int \l_@@_nw_e_int
+        \int_set_eq:NN \l_@@_nw_fb_int \l_@@_nw_f_int
+        \tl_set:Ne \l_@@_nw_ord_tl { \tc_object_item:n { order } }
+        \tl_if_empty:NT \l_@@_nw_ord_tl
+          { \tl_set:Nn \l_@@_nw_ord_tl { desc } }
+        \tl_set:Ne \l_@@_nw_find_tl { \tc_object_item:n { find-power } }
+        \bool_set:Nn \l_@@_nw_has_find_bool
+          { ! \tl_if_empty_p:N \l_@@_nw_find_tl }
+        \bool_set_false:N \l_@@_nw_found_bool
+        \tl_set:Nn \l_@@_nw_fcoef_tl { {0} {1} }
+        \bool_set:Nn \l_@@_nw_max_bool
+          { \str_if_eq_p:ee { \tc_object_item:n { find-max-coeff } } { true } }
+        \seq_clear:N \l_@@_nw_cs_seq
+        \seq_clear:N \l_@@_nw_ps_seq
+        \seq_clear:N \l_@@_nw_po_seq
+        \bool_lazy_or:nnTF
+          { \int_compare_p:n { \l_@@_nw_n_int = 0 } }
+          {
+            \bool_lazy_and_p:nn
+              { \int_compare_p:nNn \l_@@_nw_ea_int = \l_@@_nw_eb_int }
+              { \int_compare_p:nNn \l_@@_nw_fa_int = \l_@@_nw_fb_int }
+          }
+          { \@@_nw_single: }
+          { \@@_nw_many: }
+        \@@_nw_emit_fields:
+      }
   }
 %</code>
 %    \end{macrocode}
