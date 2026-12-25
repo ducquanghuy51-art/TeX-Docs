@@ -1,0 +1,26 @@
+% T1: Formula draw; messages raised here: not-solved
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{fastseq}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\SeqSetup{ locale = en }
+\begin{document}
+\START
+\TEST{formula-draw-basic}{
+  \par
+  \SeqSolveFormula{ id = p1, a = 3/4, b = -2 }
+  \SeqDrawFormula{ id = p1 }
+  \par
+}
+\TEST{formula-draw-not-solved}{
+  \SeqSetup{ on-error = warning }
+  \SeqDefineFormula{ id = p2, a = 1, b = 2 }
+  \SeqDrawFormula{ id = p2 }
+}
+\END

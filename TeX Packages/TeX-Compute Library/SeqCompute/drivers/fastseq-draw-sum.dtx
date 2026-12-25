@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastseq. Typeset through fastseq.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Sum}
+%
+% \cs{SeqDrawSum} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastseq_sum_draw:}
+%   \begin{syntax}
+%     \cs{fastseq_sum_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Sum}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastseq>
+\fp_new:N \l_@@_sum_xa_fp
+\fp_new:N \l_@@_sum_xb_fp
+\cs_new_protected:Npn \fastseq_sum_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { SeqDrawSum }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

@@ -1,0 +1,62 @@
+% \iffalse meta-comment
+% Part of fastseq. Typeset through fastseq.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Formula: general sequences and recurrences}
+%
+% A |Formula| generates terms, differences, limits, and closed forms.
+%
+% \begin{function}{\fastseq_formula_define:}
+%   \begin{syntax}
+%     \cs{fastseq_formula_define:}
+%   \end{syntax}
+%   Stores |expr|, |init|, |n|, and |op|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastseq_formula_solve:}
+%   \begin{syntax}
+%     \cs{fastseq_formula_solve:}
+%   \end{syntax}
+%   Computes |terms|, |diffs|, |limit|, |converges|, and |closed-form|.
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Formula}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastseq>
+\tl_new:N \l_@@_formula_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastseq_formula_define:
+  {
+    \tc_key_get:nN { expr } \l_@@_formula_tmp_tl
+    \tc_object_put:nV { expr } \l_@@_formula_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastseq_formula_solve:
+  {
+    \tc_object_put:nn { terms } { }
+    \tc_object_put:nn { diffs } { }
+    \tc_object_put:nn { limit } { 0 }
+    \tc_object_put:nn { converges } { false }
+    \tc_object_put:nn { closed-form } { }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

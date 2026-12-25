@@ -1,0 +1,26 @@
+% T1: Finance draw; messages raised here: not-solved
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{fastseq}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\SeqSetup{ locale = en }
+\begin{document}
+\START
+\TEST{finance-draw-basic}{
+  \par
+  \SeqSolveFinance{ id = p1, a = 3/4, b = -2 }
+  \SeqDrawFinance{ id = p1 }
+  \par
+}
+\TEST{finance-draw-not-solved}{
+  \SeqSetup{ on-error = warning }
+  \SeqDefineFinance{ id = p2, a = 1, b = 2 }
+  \SeqDrawFinance{ id = p2 }
+}
+\END

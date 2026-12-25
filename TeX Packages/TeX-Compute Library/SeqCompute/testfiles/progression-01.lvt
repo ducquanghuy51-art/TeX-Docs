@@ -1,0 +1,15 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastseq}
+\begin{document}
+\START
+\TEST{Progression stub}{
+  \SeqSolveProgression{id=p1, kind=ap, first-term=1, diff=2, n=5}
+  \SeqVal{from=p1.term-n, into=\res}\TYPE{\res}
+  \SeqVal{from=p1.sum-n, into=\res}\TYPE{\res}
+  \SeqVal{from=p1.is-ap, into=\res}\TYPE{\res}
+  \SeqVal{from=p1.is-gp, into=\res}\TYPE{\res}
+  \SeqVal{from=p1.common, into=\res}\TYPE{\res}
+  \SeqVal{from=p1.fraction, into=\res}\TYPE{\res}
+}
+\END

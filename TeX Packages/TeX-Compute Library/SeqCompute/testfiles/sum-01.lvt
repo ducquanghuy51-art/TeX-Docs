@@ -1,0 +1,12 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastseq}
+\begin{document}
+\START
+\TEST{Sum stub}{
+  \SeqSolveSum{id=s1, expr={n}, lo=1, hi=5}
+  \SeqVal{from=s1.total, into=\res}\TYPE{\res}
+  \SeqVal{from=s1.partials, into=\res}\TYPE{\res}
+  \SeqVal{from=s1.found-index, into=\res}\TYPE{\res}
+}
+\END

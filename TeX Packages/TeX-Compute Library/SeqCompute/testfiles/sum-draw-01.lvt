@@ -1,0 +1,26 @@
+% T1: Sum draw; messages raised here: not-solved
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{fastseq}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\SeqSetup{ locale = en }
+\begin{document}
+\START
+\TEST{sum-draw-basic}{
+  \par
+  \SeqSolveSum{ id = p1, a = 3/4, b = -2 }
+  \SeqDrawSum{ id = p1 }
+  \par
+}
+\TEST{sum-draw-not-solved}{
+  \SeqSetup{ on-error = warning }
+  \SeqDefineSum{ id = p2, a = 1, b = 2 }
+  \SeqDrawSum{ id = p2 }
+}
+\END

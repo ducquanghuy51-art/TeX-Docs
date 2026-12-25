@@ -1,0 +1,14 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastseq}
+\begin{document}
+\START
+\TEST{Finance stub}{
+  \SeqSolveFinance{id=m1, kind=compound, principal=1000, rate=1/10, periods=3}
+  \SeqVal{from=m1.future-value, into=\res}\TYPE{\res}
+  \SeqVal{from=m1.present-value, into=\res}\TYPE{\res}
+  \SeqVal{from=m1.interest, into=\res}\TYPE{\res}
+  \SeqVal{from=m1.payment, into=\res}\TYPE{\res}
+  \SeqVal{from=m1.schedule, into=\res}\TYPE{\res}
+}
+\END

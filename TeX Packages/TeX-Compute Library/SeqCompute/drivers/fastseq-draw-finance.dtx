@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastseq. Typeset through fastseq.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Finance}
+%
+% \cs{SeqDrawFinance} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastseq_finance_draw:}
+%   \begin{syntax}
+%     \cs{fastseq_finance_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Finance}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastseq>
+\fp_new:N \l_@@_finance_xa_fp
+\fp_new:N \l_@@_finance_xb_fp
+\cs_new_protected:Npn \fastseq_finance_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { SeqDrawFinance }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

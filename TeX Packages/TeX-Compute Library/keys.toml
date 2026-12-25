@@ -456,7 +456,7 @@ example = "row"
 type    = "choice"
 meaning = "Loại phân phối xác suất rời rạc"
 owner   = "fastprob"
-choices = ["binomial", "hypergeom", "geometric", "poisson"]
+choices = ["binomial", "hypergeom", "geometric", "poisson", "ap", "gp", "simple", "compound", "annuity", "loan", "savings", "compare"]
 example = "binomial"
 
 [keys.p]
@@ -536,3 +536,75 @@ type    = "list<int>"
 meaning = "Danh sách minterm cho bìa Karnaugh"
 owner   = "fastset"
 example = "{0, 1, 2}"
+
+[keys.first-term]
+type    = "rat"
+meaning = "Số hạng đầu của cấp số"
+owner   = "fastseq"
+example = "1"
+
+[keys.diff]
+type    = "rat"
+meaning = "Công sai của cấp số cộng"
+owner   = "fastseq"
+example = "2"
+
+[keys.ratio]
+type    = "rat"
+meaning = "Công bội của cấp số nhân"
+owner   = "fastseq"
+example = "2"
+
+[keys.terms]
+type    = "list<rat>"
+meaning = "Danh sách số hạng đã biết của dãy"
+owner   = "fastseq"
+example = "{1, 3, 5, 7}"
+
+[keys.init]
+type    = "list<rat>"
+meaning = "Các giá trị khởi tạo của dãy truy hồi"
+owner   = "fastseq"
+example = "{0, 1}"
+
+[keys.lo]
+type    = "int"
+meaning = "Cận dưới chỉ số lấy tổng"
+owner   = "fastseq"
+example = "1"
+
+[keys.hi]
+type    = "int"
+meaning = "Cận trên chỉ số lấy tổng"
+owner   = "fastseq"
+example = "5"
+
+[keys.target]
+type    = "rat"
+meaning = "Giá trị ngưỡng cần tìm chỉ số"
+owner   = "fastseq"
+example = "10"
+
+[keys.principal]
+type    = "rat"
+meaning = "Vốn gốc trong bài toán tài chính"
+owner   = "fastseq"
+example = "1000"
+
+[keys.rate]
+type    = "rat"
+meaning = "Lãi suất mỗi kỳ"
+owner   = "fastseq"
+example = "1/10"
+
+[keys.periods]
+type    = "int"
+meaning = "Số kỳ tính lãi hoặc trả góp"
+owner   = "fastseq"
+example = "3"
+
+[keys.payment]
+type    = "rat"
+meaning = "Khoản đóng hoặc trả định kỳ"
+owner   = "fastseq"
+example = "100"

@@ -1,0 +1,45 @@
+name      = "fastseq"
+prefix    = "Seq"
+meaning   = "Cấp số, dãy số tổng quát, tổng riêng và toán tài chính"
+draw      = true
+tolerance = 1e-9
+
+[objects.Progression]
+module  = "progression"
+meaning = "Cấp số cộng (AP), cấp số nhân (GP), kiểm tra cấp số và thập phân tuần hoàn"
+input   = ["kind!", "first-term", "diff", "ratio", "n", "terms"]
+solve   = { keys = [], fields = { term-n = "rat", sum-n = "rat", is-ap = "bool", is-gp = "bool", common = "rat", fraction = "rat" } }
+draw    = { keys = [], reads = ["term-n", "sum-n", "common"] }
+limits  = {}
+uses    = []
+order_example = { kind = "ap", first-term = "1", diff = "2", n = "5" }
+
+[objects.Formula]
+module  = "formula"
+meaning = "Dãy số tổng quát, truy hồi tuyến tính, sai phân và giới hạn dãy"
+input   = ["expr", "init", "n", "op"]
+solve   = { keys = [], fields = { terms = "list<rat>", diffs = "list<rat>", limit = "rat", converges = "bool", closed-form = "text" } }
+draw    = { keys = [], reads = ["terms"] }
+limits  = {}
+uses    = []
+order_example = { expr = "2*n+1", n = "5" }
+
+[objects.Sum]
+module  = "sum"
+meaning = "Tính tổng riêng và tìm chỉ số thỏa điều kiện"
+input   = ["expr!", "lo", "hi", "target"]
+solve   = { keys = [], fields = { total = "rat", partials = "list<rat>", found-index = "int" } }
+draw    = { keys = [], reads = ["total", "partials"] }
+limits  = {}
+uses    = []
+order_example = { expr = "n", lo = "1", hi = "5" }
+
+[objects.Finance]
+module  = "finance"
+meaning = "Toán tài chính (lãi đơn, lãi kép, gửi định kỳ, vay trả góp)"
+input   = ["kind!", "principal", "rate", "periods", "payment"]
+solve   = { keys = [], fields = { future-value = "rat", present-value = "rat", interest = "rat", payment = "rat", schedule = "list<rat>" } }
+draw    = { keys = [], reads = ["future-value", "interest", "schedule"] }
+limits  = {}
+uses    = []
+order_example = { kind = "compound", principal = "1000", rate = "1/10", periods = "3" }

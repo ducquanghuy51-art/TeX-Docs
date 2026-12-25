@@ -1,0 +1,14 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastseq}
+\begin{document}
+\START
+\TEST{Formula stub}{
+  \SeqSolveFormula{id=f1, expr={2*n+1}, n=5}
+  \SeqVal{from=f1.terms, into=\res}\TYPE{\res}
+  \SeqVal{from=f1.diffs, into=\res}\TYPE{\res}
+  \SeqVal{from=f1.limit, into=\res}\TYPE{\res}
+  \SeqVal{from=f1.converges, into=\res}\TYPE{\res}
+  \SeqVal{from=f1.closed-form, into=\res}\TYPE{\res}
+}
+\END

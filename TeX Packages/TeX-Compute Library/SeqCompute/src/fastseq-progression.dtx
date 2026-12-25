@@ -1,0 +1,64 @@
+% \iffalse meta-comment
+% Part of fastseq. Typeset through fastseq.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Progression: arithmetic and geometric progressions}
+%
+% A |Progression| handles AP, GP, progression checks, and repeating decimals.
+%
+% \begin{function}{\fastseq_progression_define:}
+%   \begin{syntax}
+%     \cs{fastseq_progression_define:}
+%   \end{syntax}
+%   Stores |kind|, |first-term|, |diff|, |ratio|, |n|, and |terms|.
+%   Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastseq_progression_solve:}
+%   \begin{syntax}
+%     \cs{fastseq_progression_solve:}
+%   \end{syntax}
+%   Computes |term-n|, |sum-n|, |is-ap|, |is-gp|, |common|,
+%   and |fraction|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Progression}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastseq>
+\tl_new:N \l_@@_progression_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastseq_progression_define:
+  {
+    \tc_key_get:nN { kind } \l_@@_progression_tmp_tl
+    \tc_object_put:nV { kind } \l_@@_progression_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastseq_progression_solve:
+  {
+    \tc_object_put:nn { term-n } { 0 }
+    \tc_object_put:nn { sum-n } { 0 }
+    \tc_object_put:nn { is-ap } { false }
+    \tc_object_put:nn { is-gp } { false }
+    \tc_object_put:nn { common } { 0 }
+    \tc_object_put:nn { fraction } { 0 }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
