@@ -1,39 +1,43 @@
-status: failure
-sha: e124fc2f8c117902666ceb8eb72bec285eaa3b0d
+status: cancelled
+sha: 18f8cbf656cbb455726497485732e7296a331c9e
 job: GeoCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   GeoCompute: l3build doc
   GeoCompute: l3build ctan
   GeoCompute: cài sạch
-  GeoCompute: bỏ qua stub oracle circle --self-test
-  GeoCompute: bỏ qua stub oracle conic --self-test
-  GeoCompute: bỏ qua stub oracle line --self-test
-  GeoCompute: bỏ qua stub oracle point --self-test
-  GeoCompute: bỏ qua stub oracle polygon --self-test
-  GeoCompute: bỏ qua stub oracle solid --self-test
-  GeoCompute: bỏ qua stub oracle transform --self-test
-  GeoCompute: bỏ qua stub oracle triangle --self-test
+  GeoCompute: oracle circle --self-test
+  GeoCompute: oracle conic --self-test
+  GeoCompute: oracle line --self-test
+  GeoCompute: oracle point --self-test
+  GeoCompute: oracle polygon --self-test
+  GeoCompute: oracle solid --self-test
+  GeoCompute: oracle transform --self-test
+  GeoCompute: oracle triangle --self-test
   GeoCompute: oracle.py
-  GeoCompute: bỏ qua stub oracle circle
-  GeoCompute: bỏ qua stub oracle conic
-  GeoCompute: bỏ qua stub oracle line
-  GeoCompute: bỏ qua stub oracle point
-  GeoCompute: bỏ qua stub oracle polygon
-  GeoCompute: bỏ qua stub oracle solid
-  GeoCompute: bỏ qua stub oracle transform
-  GeoCompute: bỏ qua stub oracle triangle
-  GeoCompute: bỏ qua images.py (stub)
-[ctan] GeoCompute: `l3build ctan` trả mã 1
-Running l3build with target "check" for module "."
-Installing dependency: ../core
-Running checks on
-  circle-01 (1/22)
-Error: failed to find any reference or expectation file for circle-01!
+Traceback (most recent call last):
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 894, in <module>
+    main()
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in main
+    errors += run_rest_checks(packages)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 820, in run_rest_checks
+    errors += oracle.check([root])
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 343, in check
+    obj_errors = check_object(root, manifest, path, count=count)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 309, in check_object
+    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
+RuntimeError: GeoCompute/Line (pdflatex):
+`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
+eX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-point.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-line.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-circle.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-triangle.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-polygon.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-conic.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-transform.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-solid.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/GeoCompute/build/unpacked/fastgeo-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file job.aux.
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation (())-(0)
+l.6 ...SolveLine{id = c0, points = {(0,0), (3,4)}}
+                                                  
+!  ==> Fatal error occurred, no output PDF file produced!
+Transcript written on job.log.
 
-====================
-Tests failed, zip stage skipped!
-====================
-
-
-HỎNG: 1 lỗi
