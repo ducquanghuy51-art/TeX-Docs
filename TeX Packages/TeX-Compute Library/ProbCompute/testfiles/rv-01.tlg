@@ -1,8 +1,169 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: rv-stub
+TEST 1: rv-basic-and-auto
 ============================================================
-Package tccore Info: There is no object 's1'. Create it before reading it.
-Package tccore Info: There is no object 's1'. Create it before reading it.
+object r1
+ type = RV
+ state = solved
+ dist = 0/1/4, 1/1/2, 2/1/4
+ var = X
+ n = 3
+ x = 0, 1, 2
+ p = 1/4, 1/2, 1/4
+ cdf = 1/4, 3/4, 1
+ mean = {1}{1}
+ mean-square = {3}{2}
+ variance = {1}{2}
+ sd = 0.7071067811865475
+ median = {1}{1}
+ modes = 1
+object r2
+ type = RV
+ state = solved
+ dist = 1/1/4, 2/1/2, 3/auto
+ var = Y
+ n = 3
+ x = 1, 2, 3
+ p = 1/4, 1/2, 1/4
+ cdf = 1/4, 3/4, 1
+ mean = {2}{1}
+ mean-square = {9}{2}
+ variance = {1}{2}
+ sd = 0.7071067811865475
+ median = {2}{1}
+ modes = 2
+============================================================
+============================================================
+TEST 2: rv-negative-and-multimodal
+============================================================
+object r3
+ type = RV
+ state = solved
+ dist = -2/0.3, 0/0.4, 5/auto
+ var = X
+ n = 3
+ x = -2, 0, 5
+ p = 3/10, 2/5, 3/10
+ cdf = 3/10, 7/10, 1
+ mean = {9}{10}
+ mean-square = {87}{10}
+ variance = {789}{100}
+ sd = 2.808914381037628
+ median = {0}{1}
+ modes = 0
+object r4
+ type = RV
+ state = solved
+ dist = 1/0.4, 2/0.4, 3/0.2
+ var = X
+ n = 3
+ x = 1, 2, 3
+ p = 2/5, 2/5, 1/5
+ cdf = 2/5, 4/5, 1
+ mean = {9}{5}
+ mean-square = {19}{5}
+ variance = {14}{25}
+ sd = 0.7483314773547883
+ median = {2}{1}
+ modes = 1, 2
+============================================================
+============================================================
+TEST 3: rv-linear-and-sum
+============================================================
+object r5
+ type = RV
+ state = solved
+ dist = 1/0.5, 2/0.5
+ var = X
+ n = 2
+ x = 1, 3
+ p = 1/2, 1/2
+ cdf = 1/2, 1
+ mean = {2}{1}
+ mean-square = {5}{1}
+ variance = {1}{1}
+ sd = 1
+ median = {3}{1}
+ modes = 1, 3
+object r6
+ type = RV
+ state = solved
+ dist = 1/0.5, 2/0.5
+ var = X
+ n = 1
+ x = 7
+ p = 1
+ cdf = 1
+ mean = {7}{1}
+ mean-square = {49}{1}
+ variance = {0}{1}
+ sd = 0
+ median = {7}{1}
+ modes = 7
+object r7
+ type = RV
+ state = solved
+ dist = 0/1/3, 1/2/3
+ var = X
+ n = 2
+ x = 0, 1
+ p = 1/3, 2/3
+ cdf = 1/3, 1
+ mean = {8}{3}
+ mean-square = {8}{1}
+ variance = {8}{9}
+ sd = 0.9428090415820634
+ median = {1}{1}
+ modes = 1
+============================================================
+============================================================
+TEST 4: rv-markov-chebyshev
+============================================================
+object r8
+ type = RV
+ state = solved
+ dist = 0/1/2, 2/1/2
+ var = X
+ n = 2
+ x = 0, 2
+ p = 1/2, 1/2
+ cdf = 1/2, 1
+ mean = {1}{1}
+ mean-square = {2}{1}
+ variance = {1}{1}
+ sd = 1
+ median = {2}{1}
+ modes = 0, 2
+object r9
+ type = RV
+ state = solved
+ dist = 0/1/2, 2/1/2
+ var = X
+ n = 2
+ x = 0, 2
+ p = 1/2, 1/2
+ cdf = 1/2, 1
+ mean = {1}{1}
+ mean-square = {2}{1}
+ variance = {1}{1}
+ sd = 1
+ median = {2}{1}
+ modes = 0, 2
+============================================================
+============================================================
+TEST 5: rv-errors
+============================================================
+Package tccore Info: Invalid value '1/0.5, 2/0.3'. Expected another value of this key.
+Package tccore Info: There is no object 'e1'. Create it before reading it.
+Package tccore Info: Invalid value '1/auto, 2/auto'. Expected another value of this key.
+Package tccore Info: There is no object 'e2'. Create it before reading it.
+Package tccore Info: Invalid value 'negative-support'. Expected another value of this key.
+Package tccore Info: There is no object 'e3'. Create it before reading it.
+Package tccore Info: Invalid value 'zero-variance'. Expected another value of this key.
+Package tccore Info: There is no object 'e4'. Create it before reading it.
+Package tccore Info: Invalid value '0'. Expected another value of this key.
+Package tccore Info: There is no object 'e5'. Create it before reading it.
+Package tccore Info: Invalid value '2'. Expected another value of this key.
+Package tccore Info: There is no object 'e6'. Create it before reading it.
 ============================================================
