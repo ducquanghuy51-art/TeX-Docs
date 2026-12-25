@@ -1,5 +1,5 @@
 status: failure
-sha: 41c89e3c5109febb351e7310b75b9f65cb580d96
+sha: 80619b747a8c7afe7b34f99b62b677269e8ad96e
 job: TrigCompute-pdftex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
