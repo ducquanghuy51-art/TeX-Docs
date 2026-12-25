@@ -148,3 +148,15 @@ def normalize(field, text):
         except ValueError:
             pass
     return s
+
+
+CATEGORIES = {
+    "count": (count, 100),
+    "newton": (newton, 100),
+    "classical": (classical, 100),
+    "urn": (urn, 100),
+    "incexc": (incexc, 100),
+    "table": (table, 100),
+    "distribution": (distribution, 100),
+    "rv": (rv, 100),
+}
