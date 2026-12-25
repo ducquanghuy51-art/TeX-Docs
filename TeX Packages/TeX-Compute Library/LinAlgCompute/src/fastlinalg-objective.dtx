@@ -442,8 +442,8 @@
               { \@@_obj_div:nn { \l_@@_obj_lim_tl } { \l_@@_obj_ob_tl } } }
           { \tl_set_eq:NN \l_@@_obj_py_tl \l_@@_obj_sample_tl
             \tl_set:Ne \l_@@_obj_px_tl { \@@_obj_div:nn { \@@_obj_sub:nn
-                { \l_@@_obj_lim_tl } { \@@_obj_mul:nn { \l_@@_obj_ob_tl }
-                  { \l_@@_obj_py_tl } } } { \l_@@_obj_oa_tl } } }
+                {\l_@@_obj_lim_tl}{\@@_obj_mul:nn{\l_@@_obj_ob_tl}
+                  {\l_@@_obj_py_tl}}}{\l_@@_obj_oa_tl}}} }
       }
     \@@_obj_put_side:n {#1}
   }
@@ -607,7 +607,7 @@
           { \tl_put_right:Nn \l_@@_obj_vvals_tl { ,~ } }
         \tl_put_right:Ne \l_@@_obj_vvals_tl
           { \@@_obj_fmt_rat:n
-            { \@@_obj_eval:nn {\l_@@_obj_tmp_tl}{\l_@@_obj_tmpb_tl} } } } }
+            {\@@_obj_eval:nn{\l_@@_obj_tmp_tl}{\l_@@_obj_tmpb_tl}}}}}
 \cs_new_protected:Npn \fastlinalg_objective_define:
   { \tc_key_get:nN { expr } \l_@@_obj_expr_tl
     \tc_key_get:nN { region } \l_@@_obj_reg_tl
