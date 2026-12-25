@@ -56,7 +56,7 @@
 \bool_new:N \l_@@_lg_ok_bool
 \bool_new:N \l_@@_lg_iff_bool
 \regex_const:Nn \c_@@_lg_tok_regex
-  { ( <-> | <=> | -> | => | [&|~()!^] | [A-Za-z][A-Za-z0-9_]* | [01] ) }
+  { <-> | <=> | -> | => | [&|~()!^] | [A-Za-z][A-Za-z0-9_]* | [01] }
 \cs_new:Npn \@@_lg_prec:n #1
   {
     \str_case:enF {#1}
@@ -85,7 +85,7 @@
     \seq_clear:N \l_@@_lg_toks_seq
     \tl_set_eq:NN \l_@@_lg_tmp_tl \l_@@_lg_expr_tl
     \regex_replace_all:nnN { \s+ } { } \l_@@_lg_tmp_tl
-    \regex_split:NVN \c_@@_lg_tok_regex \l_@@_lg_tmp_tl \l_@@_lg_rpn_seq
+    \regex_extract_all:NVN \c_@@_lg_tok_regex \l_@@_lg_tmp_tl \l_@@_lg_rpn_seq
     \seq_map_inline:Nn \l_@@_lg_rpn_seq
       {
         \tl_if_blank:nF {##1}

@@ -173,6 +173,9 @@
     \seq_reverse:N \l_@@_lt_pts_seq
     \seq_map_inline:Nn \l_@@_lt_pts_seq
       { \@@_lt_push:Nn \l_@@_lt_hi_seq {##1} }
+    \iow_log:e
+      { LATTICE_DBG~lo=\seq_use:Nn \l_@@_lt_lo_seq {;}
+        ~hi=\seq_use:Nn \l_@@_lt_hi_seq {;} }
     \seq_pop_right:NN \l_@@_lt_lo_seq \l_@@_lt_tmp_tl
     \seq_pop_right:NN \l_@@_lt_hi_seq \l_@@_lt_tmp_tl
     \seq_set_eq:NN \l_@@_lt_hull_seq \l_@@_lt_lo_seq
