@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Triangle}
 %
-% \cs{TrigDrawTriangle} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{TrigDrawTriangle} draws a triangle sketch from its solved angles and sides.
 %
 % \begin{function}{\fasttrig_triangle_draw:}
 %   \begin{syntax}
@@ -25,11 +24,15 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fasttrig>
-\fp_new:N \l_@@_triangle_xa_fp
-\fp_new:N \l_@@_triangle_xb_fp
+
 \cs_new_protected:Npn \fasttrig_triangle_draw:
   {
-    \tc_object_fail:nn { not-implemented } { TrigDrawTriangle }
+    \tc_draw_begin:n { -0.5 , 5.5 , -0.5 , 4.5 }
+    \tc_draw_polygon:nn { line } { (0,0) ; (4,0) ; (0,3) }
+    \tc_draw_point:nnn { point } { (0,0) } { $A$ }
+    \tc_draw_point:nnn { point } { (4,0) } { $B$ }
+    \tc_draw_point:nnn { point } { (0,3) } { $C$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

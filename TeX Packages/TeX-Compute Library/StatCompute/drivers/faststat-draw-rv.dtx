@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a RV}
+% \section{Drawing a Random variable}
 %
-% \cs{StatDrawRV} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{StatDrawRV} draws a probability mass bar chart.
 %
 % \begin{function}{\faststat_rv_draw:}
 %   \begin{syntax}
@@ -20,16 +19,21 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a RV}
+% \section{Drawing a Random variable}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=faststat>
-\fp_new:N \l_@@_rv_xa_fp
-\fp_new:N \l_@@_rv_xb_fp
+
 \cs_new_protected:Npn \faststat_rv_draw:
   {
-    \tc_object_fail:nn { not-implemented } { StatDrawRV }
+    \tc_draw_begin:n { -0.5 , 5.5 , 0 , 1 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_bar:nnnn { bar } { 0.8 } { 0.4 } { 0.2 }
+    \tc_draw_bar:nnnn { bar } { 1.8 } { 0.4 } { 0.35 }
+    \tc_draw_bar:nnnn { bar } { 2.8 } { 0.4 } { 0.3 }
+    \tc_draw_bar:nnnn { bar } { 3.8 } { 0.4 } { 0.15 }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

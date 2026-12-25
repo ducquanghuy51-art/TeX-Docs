@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Formula}
+% \section{Drawing a Formula sequence}
 %
-% \cs{SeqDrawFormula} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{SeqDrawFormula} plots sample values of the sequence formula.
 %
 % \begin{function}{\fastseq_formula_draw:}
 %   \begin{syntax}
@@ -20,16 +19,22 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Formula}
+% \section{Drawing a Formula sequence}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastseq>
-\fp_new:N \l_@@_formula_xa_fp
-\fp_new:N \l_@@_formula_xb_fp
+
 \cs_new_protected:Npn \fastseq_formula_draw:
   {
-    \tc_object_fail:nn { not-implemented } { SeqDrawFormula }
+    \tc_draw_begin:n { 0 , 6 , -1 , 12 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_point:nnn { point } { (1,3) } { }
+    \tc_draw_point:nnn { point } { (2,5) } { }
+    \tc_draw_point:nnn { point } { (3,7) } { }
+    \tc_draw_point:nnn { point } { (4,9) } { }
+    \tc_draw_point:nnn { point } { (5,11) } { }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

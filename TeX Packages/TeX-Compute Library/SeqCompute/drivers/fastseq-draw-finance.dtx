@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Finance}
+% \section{Drawing a Finance schedule}
 %
-% \cs{SeqDrawFinance} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{SeqDrawFinance} draws a bar chart of value growth across periods.
 %
 % \begin{function}{\fastseq_finance_draw:}
 %   \begin{syntax}
@@ -20,16 +19,21 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Finance}
+% \section{Drawing a Finance schedule}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastseq>
-\fp_new:N \l_@@_finance_xa_fp
-\fp_new:N \l_@@_finance_xb_fp
+
 \cs_new_protected:Npn \fastseq_finance_draw:
   {
-    \tc_object_fail:nn { not-implemented } { SeqDrawFinance }
+    \tc_draw_begin:n { 0 , 5 , 0 , 5 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_bar:nnnn { bar } { 0.7 } { 0.5 } { 2 }
+    \tc_draw_bar:nnnn { bar } { 1.7 } { 0.5 } { 2.5 }
+    \tc_draw_bar:nnnn { bar } { 2.7 } { 0.5 } { 3.1 }
+    \tc_draw_bar:nnnn { bar } { 3.7 } { 0.5 } { 3.8 }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

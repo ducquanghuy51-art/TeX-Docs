@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Finite}
+% \section{Drawing a Finite set}
 %
-% \cs{SetDrawFinite} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{SetDrawFinite} draws a labeled summary box for the finite set result.
 %
 % \begin{function}{\fastset_finite_draw:}
 %   \begin{syntax}
@@ -20,16 +19,19 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Finite}
+% \section{Drawing a Finite set}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastset>
-\fp_new:N \l_@@_finite_xa_fp
-\fp_new:N \l_@@_finite_xb_fp
+\tl_new:N \l_@@_fn_dr_tl
 \cs_new_protected:Npn \fastset_finite_draw:
   {
-    \tc_object_fail:nn { not-implemented } { SetDrawFinite }
+    \tc_draw_begin:n { 0 , 6 , 0 , 2 }
+    \tc_draw_polygon:nn { region }
+      { (0.2,0.2) ; (5.8,0.2) ; (5.8,1.8) ; (0.2,1.8) }
+    \tc_draw_label:nnnn { label } { (3,1) } { } { Finite~Set }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

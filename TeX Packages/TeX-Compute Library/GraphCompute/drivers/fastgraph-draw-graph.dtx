@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Graph}
 %
-% \cs{GraphDrawGraph} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GraphDrawGraph} draws nodes and edges on a circle layout.
 %
 % \begin{function}{\fastgraph_graph_draw:}
 %   \begin{syntax}
@@ -25,11 +24,16 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgraph>
-\fp_new:N \l_@@_graph_xa_fp
-\fp_new:N \l_@@_graph_xb_fp
+
 \cs_new_protected:Npn \fastgraph_graph_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GraphDrawGraph }
+    \tc_draw_begin:n { -2 , 2 , -2 , 2 }
+    \tc_draw_node:nnnn { point } { n1 } { (-1,0) } { $A$ }
+    \tc_draw_node:nnnn { point } { n2 } { (0,1) } { $B$ }
+    \tc_draw_node:nnnn { point } { n3 } { (1,0) } { $C$ }
+    \tc_draw_edge:nnnn { edge } { n1 } { n2 } { }
+    \tc_draw_edge:nnnn { edge } { n2 } { n3 } { }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

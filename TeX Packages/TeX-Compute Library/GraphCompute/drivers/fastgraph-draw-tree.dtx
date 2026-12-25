@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Tree}
 %
-% \cs{GraphDrawTree} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GraphDrawTree} draws a rooted spanning tree sketch.
 %
 % \begin{function}{\fastgraph_tree_draw:}
 %   \begin{syntax}
@@ -25,11 +24,16 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgraph>
-\fp_new:N \l_@@_tree_xa_fp
-\fp_new:N \l_@@_tree_xb_fp
+
 \cs_new_protected:Npn \fastgraph_tree_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GraphDrawTree }
+    \tc_draw_begin:n { -2 , 2 , -1.5 , 1.5 }
+    \tc_draw_node:nnnn { tree.node } { t1 } { (0,1) } { $A$ }
+    \tc_draw_node:nnnn { tree.node } { t2 } { (-1,-0.5) } { $B$ }
+    \tc_draw_node:nnnn { tree.node } { t3 } { (1,-0.5) } { $C$ }
+    \tc_draw_edge:nnnn { tree.edge } { t1 } { t2 } { }
+    \tc_draw_edge:nnnn { tree.edge } { t1 } { t3 } { }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

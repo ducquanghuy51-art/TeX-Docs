@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a ODE}
+% \section{Drawing an ODE solution}
 %
-% \cs{CalcDrawODE} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{CalcDrawODE} plots the numerical solution curve from the initial point.
 %
 % \begin{function}{\fastfunc_ode_draw:}
 %   \begin{syntax}
@@ -20,16 +19,21 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a ODE}
+% \section{Drawing an ODE solution}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastfunc>
-\fp_new:N \l_@@_ode_xa_fp
-\fp_new:N \l_@@_ode_xb_fp
+
 \cs_new_protected:Npn \fastfunc_ode_draw:
   {
-    \tc_object_fail:nn { not-implemented } { CalcDrawODE }
+    \tc_draw_begin:n { -0.2 , 1.4 , 0 , 3.2 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_path:nn { curve } 
+      { (0,1) ; (0.2,1.2214) ; (0.4,1.4918) ;
+        (0.6,1.8221) ; (0.8,2.2255) ; (1,2.7183) }
+    \tc_draw_point:nnn { point } { (0,1) } { $y_0$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

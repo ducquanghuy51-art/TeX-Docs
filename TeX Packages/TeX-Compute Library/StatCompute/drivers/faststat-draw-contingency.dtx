@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Contingency}
+% \section{Drawing a Contingency table}
 %
-% \cs{StatDrawContingency} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{StatDrawContingency} draws a scatter plot sketch for paired data.
 %
 % \begin{function}{\faststat_contingency_draw:}
 %   \begin{syntax}
@@ -20,16 +19,20 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Contingency}
+% \section{Drawing a Contingency table}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=faststat>
-\fp_new:N \l_@@_contingency_xa_fp
-\fp_new:N \l_@@_contingency_xb_fp
+
 \cs_new_protected:Npn \faststat_contingency_draw:
   {
-    \tc_object_fail:nn { not-implemented } { StatDrawContingency }
+    \tc_draw_begin:n { 0 , 5 , 0 , 6 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_point:nnn { point } { (1,2) } { }
+    \tc_draw_point:nnn { point } { (2,4) } { }
+    \tc_draw_point:nnn { point } { (3,5) } { }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

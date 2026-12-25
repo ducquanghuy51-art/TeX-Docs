@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Venn}
+% \section{Drawing a Venn diagram}
 %
-% \cs{SetDrawVenn} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{SetDrawVenn} draws two overlapping circles inside the universe rectangle.
 %
 % \begin{function}{\fastset_venn_draw:}
 %   \begin{syntax}
@@ -20,16 +19,23 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Venn}
+% \section{Drawing a Venn diagram}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastset>
-\fp_new:N \l_@@_venn_xa_fp
-\fp_new:N \l_@@_venn_xb_fp
+
 \cs_new_protected:Npn \fastset_venn_draw:
   {
-    \tc_object_fail:nn { not-implemented } { SetDrawVenn }
+    \tc_draw_begin:n { -2.5 , 2.5 , -1.8 , 1.8 }
+    \tc_draw_polygon:nn { line }
+      { (-2.2,-1.5) ; (2.2,-1.5) ; (2.2,1.5) ; (-2.2,1.5) }
+    \tc_draw_circle:nnn { region } { (-0.6,0) } { 1.1 }
+    \tc_draw_circle:nnn { region } { (0.6,0) } { 1.1 }
+    \tc_draw_label:nnnn { label } { (-1.0,0) } { } { $A$ }
+    \tc_draw_label:nnnn { label } { (1.0,0) } { } { $B$ }
+    \tc_draw_label:nnnn { label } { (2.1,1.4) } { below~left } { $U$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

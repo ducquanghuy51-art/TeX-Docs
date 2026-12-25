@@ -1,0 +1,46 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: atomic-angle
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 2: atomic-equation
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 3: atomic-transform
+============================================================
+object at
+ type = Transform
+ state = solved
+ expr = @@bad@@
+ result = @@bad@@
+ is-valid = false
+============================================================
+============================================================
+TEST 4: atomic-wave
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+object at
+ type = Transform
+ state = solved
+ expr = @@bad@@
+ result = @@bad@@
+ is-valid = false
+============================================================
+============================================================
+TEST 5: atomic-triangle
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+object at
+ type = Transform
+ state = solved
+ expr = @@bad@@
+ result = @@bad@@
+ is-valid = false
+============================================================

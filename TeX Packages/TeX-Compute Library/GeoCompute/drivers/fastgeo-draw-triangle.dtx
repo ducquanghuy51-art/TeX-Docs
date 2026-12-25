@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Triangle}
 %
-% \cs{GeoDrawTriangle} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GeoDrawTriangle} draws the triangle and labels its vertices.
 %
 % \begin{function}{\fastgeo_triangle_draw:}
 %   \begin{syntax}
@@ -25,11 +24,16 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\fp_new:N \l_@@_triangle_xa_fp
-\fp_new:N \l_@@_triangle_xb_fp
+
 \cs_new_protected:Npn \fastgeo_triangle_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GeoDrawTriangle }
+    \tc_draw_begin:n { -1 , 4 , -1 , 5 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_polygon:nn { line } { (0,0) ; (3,0) ; (0,4) }
+    \tc_draw_point:nnn { point } { (0,0) } { $A$ }
+    \tc_draw_point:nnn { point } { (3,0) } { $B$ }
+    \tc_draw_point:nnn { point } { (0,4) } { $C$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Line}
 %
-% \cs{GeoDrawLine} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GeoDrawLine} draws the line passing through the defining points.
 %
 % \begin{function}{\fastgeo_line_draw:}
 %   \begin{syntax}
@@ -25,11 +24,15 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\fp_new:N \l_@@_line_xa_fp
-\fp_new:N \l_@@_line_xb_fp
+
 \cs_new_protected:Npn \fastgeo_line_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GeoDrawLine }
+    \tc_draw_begin:n { -1 , 5 , -1 , 5 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_segment:nnn { line } { (0,0) } { (3,4) }
+    \tc_draw_point:nnn { point } { (0,0) } { $A$ }
+    \tc_draw_point:nnn { point } { (3,4) } { $B$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

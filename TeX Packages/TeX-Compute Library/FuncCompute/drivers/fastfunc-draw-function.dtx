@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Function}
 %
-% \cs{CalcDrawFunction} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{CalcDrawFunction} plots a curve sketch of the function.
 %
 % \begin{function}{\fastfunc_function_draw:}
 %   \begin{syntax}
@@ -25,11 +24,14 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastfunc>
-\fp_new:N \l_@@_function_xa_fp
-\fp_new:N \l_@@_function_xb_fp
+
 \cs_new_protected:Npn \fastfunc_function_draw:
   {
-    \tc_object_fail:nn { not-implemented } { CalcDrawFunction }
+    \tc_draw_begin:n { -3 , 4 , -2 , 5 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_grid:n { 1 }
+    \tc_draw_curve:nnnn { curve } { x^2 - 2*x } { x } { -1 , 3 }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

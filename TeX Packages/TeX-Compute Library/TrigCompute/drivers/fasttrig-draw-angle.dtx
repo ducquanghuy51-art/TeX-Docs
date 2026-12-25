@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Angle}
+% \section{Drawing an Angle}
 %
-% \cs{TrigDrawAngle} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{TrigDrawAngle} draws the unit circle and the terminal ray of the angle.
 %
 % \begin{function}{\fasttrig_angle_draw:}
 %   \begin{syntax}
@@ -20,16 +19,30 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Angle}
+% \section{Drawing an Angle}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fasttrig>
-\fp_new:N \l_@@_angle_xa_fp
-\fp_new:N \l_@@_angle_xb_fp
+\tl_new:N \l_@@_ang_dd_tl
+\fp_new:N \l_@@_ang_da_fp
 \cs_new_protected:Npn \fasttrig_angle_draw:
   {
-    \tc_object_fail:nn { not-implemented } { TrigDrawAngle }
+    \tc_object_get:nN { deg } \l_@@_ang_dd_tl
+    \tl_if_blank:VT \l_@@_ang_dd_tl { \tl_set:Nn \l_@@_ang_dd_tl { 60 } }
+    \fp_set:Nn \l_@@_ang_da_fp { \l_@@_ang_dd_tl }
+    \tc_draw_begin:n { -1.4 , 1.4 , -1.4 , 1.4 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_circle:nnn { curve } { (0,0) } { 1 }
+    \tc_draw_segment:nne { line } { (0,0) }
+      { ( \fp_eval:n { round(cosd(\l_@@_ang_da_fp),4) } ,
+          \fp_eval:n { round(sind(\l_@@_ang_da_fp),4) } ) }
+    \tc_draw_point:nen { point }
+      { ( \fp_eval:n { round(cosd(\l_@@_ang_da_fp),4) } ,
+          \fp_eval:n { round(sind(\l_@@_ang_da_fp),4) } ) } { $P$ }
+    \tc_draw_arc:nneee { curve } { (0,0) } { 0.3 } { 0 }
+      { \fp_eval:n { round(\l_@@_ang_da_fp,4) } }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

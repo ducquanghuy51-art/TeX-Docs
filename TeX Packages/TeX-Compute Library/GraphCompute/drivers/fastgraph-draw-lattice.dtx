@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Lattice}
 %
-% \cs{GraphDrawLattice} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GraphDrawLattice} draws integer grid points and the lattice polygon.
 %
 % \begin{function}{\fastgraph_lattice_draw:}
 %   \begin{syntax}
@@ -25,11 +24,16 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgraph>
-\fp_new:N \l_@@_lattice_xa_fp
-\fp_new:N \l_@@_lattice_xb_fp
+
 \cs_new_protected:Npn \fastgraph_lattice_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GraphDrawLattice }
+    \tc_draw_begin:n { -0.5 , 3 , -0.5 , 3 }
+    \tc_draw_grid:n { 1 }
+    \tc_draw_polygon:nn { region } { (0,0) ; (2,0) ; (0,2) }
+    \tc_draw_point:nnn { point } { (0,0) } { }
+    \tc_draw_point:nnn { point } { (2,0) } { }
+    \tc_draw_point:nnn { point } { (0,2) } { }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

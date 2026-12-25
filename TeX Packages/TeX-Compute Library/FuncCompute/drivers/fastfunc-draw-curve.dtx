@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Curve}
 %
-% \cs{CalcDrawCurve} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{CalcDrawCurve} draws a curve sketch on the plane.
 %
 % \begin{function}{\fastfunc_curve_draw:}
 %   \begin{syntax}
@@ -25,11 +24,13 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastfunc>
-\fp_new:N \l_@@_curve_xa_fp
-\fp_new:N \l_@@_curve_xb_fp
+
 \cs_new_protected:Npn \fastfunc_curve_draw:
   {
-    \tc_object_fail:nn { not-implemented } { CalcDrawCurve }
+    \tc_draw_begin:n { -2 , 2 , -2 , 2 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_circle:nnn { curve } { (0,0) } { 1 }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

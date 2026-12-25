@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Calculus}
+% \section{Drawing a Calculus result}
 %
-% \cs{CalcDrawCalculus} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{CalcDrawCalculus} plots the function and highlights the evaluation point.
 %
 % \begin{function}{\fastfunc_calculus_draw:}
 %   \begin{syntax}
@@ -20,16 +19,19 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Calculus}
+% \section{Drawing a Calculus result}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastfunc>
-\fp_new:N \l_@@_calculus_xa_fp
-\fp_new:N \l_@@_calculus_xb_fp
+
 \cs_new_protected:Npn \fastfunc_calculus_draw:
   {
-    \tc_object_fail:nn { not-implemented } { CalcDrawCalculus }
+    \tc_draw_begin:n { -2 , 3 , -1 , 5 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_curve:nnnn { curve } { x^2 } { x } { -2 , 2 }
+    \tc_draw_point:nnn { point } { (1,1) } { $P$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

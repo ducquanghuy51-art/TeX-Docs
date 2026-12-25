@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Conic}
 %
-% \cs{GeoDrawConic} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GeoDrawConic} draws a conic section sketch on the plane.
 %
 % \begin{function}{\fastgeo_conic_draw:}
 %   \begin{syntax}
@@ -25,11 +24,14 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\fp_new:N \l_@@_conic_xa_fp
-\fp_new:N \l_@@_conic_xb_fp
+
 \cs_new_protected:Npn \fastgeo_conic_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GeoDrawConic }
+    \tc_draw_begin:n { -6 , 6 , -4 , 4 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_circle:nnn { curve } { (0,0) } { 3 }
+    \tc_draw_point:nnn { point } { (0,0) } { $O$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

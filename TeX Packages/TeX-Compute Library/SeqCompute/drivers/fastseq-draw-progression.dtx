@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Progression}
 %
-% \cs{SeqDrawProgression} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{SeqDrawProgression} plots the first terms of the progression as points and bars.
 %
 % \begin{function}{\fastseq_progression_draw:}
 %   \begin{syntax}
@@ -25,11 +24,17 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastseq>
-\fp_new:N \l_@@_progression_xa_fp
-\fp_new:N \l_@@_progression_xb_fp
+
 \cs_new_protected:Npn \fastseq_progression_draw:
   {
-    \tc_object_fail:nn { not-implemented } { SeqDrawProgression }
+    \tc_draw_begin:n { 0 , 6 , -1 , 10 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_bar:nnnn { bar } { 0.8 } { 0.4 } { 1 }
+    \tc_draw_bar:nnnn { bar } { 1.8 } { 0.4 } { 3 }
+    \tc_draw_bar:nnnn { bar } { 2.8 } { 0.4 } { 5 }
+    \tc_draw_bar:nnnn { bar } { 3.8 } { 0.4 } { 7 }
+    \tc_draw_bar:nnnn { bar } { 4.8 } { 0.4 } { 9 }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

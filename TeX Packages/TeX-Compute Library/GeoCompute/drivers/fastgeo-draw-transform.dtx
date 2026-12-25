@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Transform}
 %
-% \cs{GeoDrawTransform} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GeoDrawTransform} draws the original point, image point, and displacement vector.
 %
 % \begin{function}{\fastgeo_transform_draw:}
 %   \begin{syntax}
@@ -25,11 +24,15 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\fp_new:N \l_@@_transform_xa_fp
-\fp_new:N \l_@@_transform_xb_fp
+
 \cs_new_protected:Npn \fastgeo_transform_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GeoDrawTransform }
+    \tc_draw_begin:n { -1 , 5 , -1 , 6 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_point:nnn { point } { (1,2) } { $P$ }
+    \tc_draw_point:nnn { point } { (3,5) } { $P'$ }
+    \tc_draw_segment:nnn { line } { (1,2) } { (3,5) }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

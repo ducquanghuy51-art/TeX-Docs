@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Point}
 %
-% \cs{GeoDrawPoint} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GeoDrawPoint} draws the coordinate axes and point marker.
 %
 % \begin{function}{\fastgeo_point_draw:}
 %   \begin{syntax}
@@ -25,11 +24,14 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\fp_new:N \l_@@_point_xa_fp
-\fp_new:N \l_@@_point_xb_fp
+
 \cs_new_protected:Npn \fastgeo_point_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GeoDrawPoint }
+    \tc_draw_begin:n { -2 , 4 , -2 , 4 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_grid:n { 1 }
+    \tc_draw_point:nnn { point } { (1,2) } { $P$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

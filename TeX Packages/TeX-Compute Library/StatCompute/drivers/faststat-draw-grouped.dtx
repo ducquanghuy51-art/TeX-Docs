@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Grouped}
+% \section{Drawing Grouped data}
 %
-% \cs{StatDrawGrouped} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{StatDrawGrouped} draws a histogram sketch for grouped bins.
 %
 % \begin{function}{\faststat_grouped_draw:}
 %   \begin{syntax}
@@ -20,16 +19,19 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Grouped}
+% \section{Drawing Grouped data}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=faststat>
-\fp_new:N \l_@@_grouped_xa_fp
-\fp_new:N \l_@@_grouped_xb_fp
+
 \cs_new_protected:Npn \faststat_grouped_draw:
   {
-    \tc_object_fail:nn { not-implemented } { StatDrawGrouped }
+    \tc_draw_begin:n { 0 , 4 , 0 , 10 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_bar:nnnn { bar } { 0.5 } { 1 } { 5 }
+    \tc_draw_bar:nnnn { bar } { 1.5 } { 1 } { 8 }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

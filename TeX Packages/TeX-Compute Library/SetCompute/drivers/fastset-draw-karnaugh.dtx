@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Karnaugh}
+% \section{Drawing a Karnaugh map}
 %
-% \cs{SetDrawKarnaugh} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{SetDrawKarnaugh} draws a 2x2 Karnaugh map grid.
 %
 % \begin{function}{\fastset_karnaugh_draw:}
 %   \begin{syntax}
@@ -20,16 +19,20 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Karnaugh}
+% \section{Drawing a Karnaugh map}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastset>
-\fp_new:N \l_@@_karnaugh_xa_fp
-\fp_new:N \l_@@_karnaugh_xb_fp
+
 \cs_new_protected:Npn \fastset_karnaugh_draw:
   {
-    \tc_object_fail:nn { not-implemented } { SetDrawKarnaugh }
+    \tc_draw_begin:n { 0 , 3 , 0 , 3 }
+    \tc_draw_grid:n { 1 }
+    \tc_draw_polygon:nn { line }
+      { (0.5,0.5) ; (2.5,0.5) ; (2.5,2.5) ; (0.5,2.5) }
+    \tc_draw_label:nnnn { label } { (1.5,2.7) } { above } { K-map }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Solid}
 %
-% \cs{GeoDrawSolid} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GeoDrawSolid} draws a 2D projection sketch of the solid.
 %
 % \begin{function}{\fastgeo_solid_draw:}
 %   \begin{syntax}
@@ -25,11 +24,18 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\fp_new:N \l_@@_solid_xa_fp
-\fp_new:N \l_@@_solid_xb_fp
+
 \cs_new_protected:Npn \fastgeo_solid_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GeoDrawSolid }
+    \tc_draw_begin:n { -2 , 3 , -2 , 3 }
+    \tc_draw_polygon:nn { line } { (0,0) ; (2,0) ; (2,2) ; (0,2) }
+    \tc_draw_polygon:nn { line }
+      { (0.6,0.6) ; (2.6,0.6) ; (2.6,2.6) ; (0.6,2.6) }
+    \tc_draw_segment:nnn { line } { (0,0) } { (0.6,0.6) }
+    \tc_draw_segment:nnn { line } { (2,0) } { (2.6,0.6) }
+    \tc_draw_segment:nnn { line } { (2,2) } { (2.6,2.6) }
+    \tc_draw_segment:nnn { line } { (0,2) } { (0.6,2.6) }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

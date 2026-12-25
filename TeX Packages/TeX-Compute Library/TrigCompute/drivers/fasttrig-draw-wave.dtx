@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Wave}
 %
-% \cs{TrigDrawWave} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{TrigDrawWave} plots one period of the sinusoidal wave.
 %
 % \begin{function}{\fasttrig_wave_draw:}
 %   \begin{syntax}
@@ -25,11 +24,21 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fasttrig>
-\fp_new:N \l_@@_wave_xa_fp
-\fp_new:N \l_@@_wave_xb_fp
+\tl_new:N \l_@@_wv_da_tl
+\fp_new:N \l_@@_wv_da_fp
 \cs_new_protected:Npn \fasttrig_wave_draw:
   {
-    \tc_object_fail:nn { not-implemented } { TrigDrawWave }
+    \tc_object_get:nN { amplitude } \l_@@_wv_da_tl
+    \tl_if_blank:VT \l_@@_wv_da_tl { \tl_set:Nn \l_@@_wv_da_tl { 1 } }
+    \fp_set:Nn \l_@@_wv_da_fp { \l_@@_wv_da_tl }
+    \tc_draw_begin:e
+      { -0.5 , 6.8 , \fp_eval:n { -abs(\l_@@_wv_da_fp) - 0.5 } ,
+        \fp_eval:n { abs(\l_@@_wv_da_fp) + 0.5 } }
+    \tc_draw_axes:n { xy }
+    \tc_draw_grid:n { 1 }
+    \tc_draw_curve:nnne { curve } { sin(x r) } { x } { 0 , 6.2832 }
+    \tc_draw_label:nnnn { label } { (1.5708, 1) } { above } { $A$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

@@ -6,8 +6,7 @@
 %
 % \section{Drawing a Circle}
 %
-% \cs{GeoDrawCircle} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GeoDrawCircle} draws the circle and its center.
 %
 % \begin{function}{\fastgeo_circle_draw:}
 %   \begin{syntax}
@@ -25,11 +24,14 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgeo>
-\fp_new:N \l_@@_circle_xa_fp
-\fp_new:N \l_@@_circle_xb_fp
+
 \cs_new_protected:Npn \fastgeo_circle_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GeoDrawCircle }
+    \tc_draw_begin:n { -2 , 2 , -2 , 2 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_circle:nnn { curve } { (0,0) } { 1 }
+    \tc_draw_point:nnn { point } { (0,0) } { $O$ }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}

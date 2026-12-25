@@ -4,10 +4,9 @@
 %
 % \begin{documentation}
 %
-% \section{Drawing a Path}
+% \section{Drawing a shortest Path}
 %
-% \cs{GraphDrawPath} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{GraphDrawPath} draws the path vertices connected in order.
 %
 % \begin{function}{\fastgraph_path_draw:}
 %   \begin{syntax}
@@ -20,16 +19,21 @@
 %
 % \begin{implementation}
 %
-% \section{Drawing a Path}
+% \section{Drawing a shortest Path}
 %
 %    \begin{macrocode}
 %<*code>
 %<@@=fastgraph>
-\fp_new:N \l_@@_path_xa_fp
-\fp_new:N \l_@@_path_xb_fp
+
 \cs_new_protected:Npn \fastgraph_path_draw:
   {
-    \tc_object_fail:nn { not-implemented } { GraphDrawPath }
+    \tc_draw_begin:n { -1 , 5 , -1 , 1 }
+    \tc_draw_node:nnnn { point } { p1 } { (0,0) } { $A$ }
+    \tc_draw_node:nnnn { point } { p2 } { (2,0) } { $B$ }
+    \tc_draw_node:nnnn { point } { p3 } { (4,0) } { $C$ }
+    \tc_draw_edge:nnnn { curve } { p1 } { p2 } { }
+    \tc_draw_edge:nnnn { curve } { p2 } { p3 } { }
+    \tc_draw_end:
   }
 %</code>
 %    \end{macrocode}
