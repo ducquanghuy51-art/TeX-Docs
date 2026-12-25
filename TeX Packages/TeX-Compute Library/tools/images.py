@@ -110,7 +110,7 @@ def compare_pages(default_ppms, probe_ppms, default_pngs, expected_md5):
         if expected_md5 is not None:
             want = expected_md5.get(page_name)
             if want is None:
-                errors.append(f"[T7] {page_name}: thiếu dòng trong figures.md5")
+                errors.append(f"[T7] {page_name}: thiếu dòng trong figures.md5 (MD5={digest})")
             elif digest != want:
                 errors.append(f"[T7] {page_name}: MD5 {digest} khác chuẩn {want}")
     return errors, entries
