@@ -1,5 +1,5 @@
 status: failure
-sha: f80194053ba1ef2e455606ebe2398e35da972652
+sha: f17acf85a73c05cb14bf499d99fb194f96c2c426
 job: ProbCompute-luatex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
