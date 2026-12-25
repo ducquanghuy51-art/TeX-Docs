@@ -1,18 +1,16 @@
 status: failure
-sha: 7e68ca896fe338eafc2049c46dff1f92db83aa90
+sha: f80194053ba1ef2e455606ebe2398e35da972652
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: l3build doc
-  LinAlgCompute: l3build ctan
   LinAlgCompute: cài sạch
   LinAlgCompute: oracle matrix --self-test
-  LinAlgCompute: bỏ qua stub oracle objective --self-test
+  LinAlgCompute: oracle objective --self-test
   LinAlgCompute: oracle reaction --self-test
   LinAlgCompute: oracle region --self-test
   LinAlgCompute: oracle system --self-test
   LinAlgCompute: oracle.py
-  LinAlgCompute: bỏ qua stub oracle objective
   LinAlgCompute: images.py
 Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in <module>
@@ -33,7 +31,7 @@ Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/texrun.py", line 43, in run
     raise RuntimeError(f"`{' '.join(map(str, command))}` trả mã {done.returncode}\n{output[-3000:]}")
 RuntimeError: `pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-t/tex/generic/pgf/l
+ction/2026/texmf-dist/tex/generic/pgf/l
 ibraries/pgflibraryplothandlers.code.tex)
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/m
 odules/pgfmodulematrix.code.tex)
@@ -81,12 +79,12 @@ Overfull \vbox (108.71968pt too high) has occurred while \output is active
 Overfull \vbox (109.22664pt too high) has occurred while \output is active
 [3]
 
-! Package tccore Error: Lệnh 'LPSolveObjective' chưa được cài đặt.
+! Package tccore Error: Không có giá trị 'r0'.
 
 Type <return> to continue.
  ...                                              
                                                   
-l.18 ..., region = r1, goal = both, domain = real}
+l.18 ...ve{id = f3, region = r0, expr = {3x + 2y}}
                                                   
 !  ==> Fatal error occurred, no output PDF file produced!
 Transcript written on job.log.
