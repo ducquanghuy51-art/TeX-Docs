@@ -85,7 +85,7 @@
     \seq_clear:N \l_@@_lg_toks_seq
     \tl_set_eq:NN \l_@@_lg_tmp_tl \l_@@_lg_expr_tl
     \regex_replace_all:nnN { \s+ } { } \l_@@_lg_tmp_tl
-    \regex_split:NnN \c_@@_lg_tok_regex \l_@@_lg_tmp_tl \l_@@_lg_rpn_seq
+    \regex_split:NVN \c_@@_lg_tok_regex \l_@@_lg_tmp_tl \l_@@_lg_rpn_seq
     \seq_map_inline:Nn \l_@@_lg_rpn_seq
       {
         \tl_if_blank:nF {##1}

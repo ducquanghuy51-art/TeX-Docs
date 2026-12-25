@@ -102,11 +102,10 @@
       { \seq_item:Nn \l_@@_pt_tmp_seq { 2 } }
     \exp_args:NV \@@_pt_add_v:n \l_@@_pt_u_tl
     \exp_args:NV \@@_pt_add_v:n \l_@@_pt_v_tl
-    \@@_pt_app_adj:nnn { \l_@@_pt_u_tl } { \l_@@_pt_v_tl }
-      { \l_@@_pt_w_tl }
-    \@@_pt_app_adj:nnn { \l_@@_pt_v_tl } { \l_@@_pt_u_tl }
-      { \l_@@_pt_w_tl }
+    \@@_pt_app_adj:VVV \l_@@_pt_u_tl \l_@@_pt_v_tl \l_@@_pt_w_tl
+    \@@_pt_app_adj:VVV \l_@@_pt_v_tl \l_@@_pt_u_tl \l_@@_pt_w_tl
   }
+\cs_generate_variant:Nn \@@_pt_app_adj:nnn { VVV }
 \cs_generate_variant:Nn \@@_pt_parse_edge:n { V }
 \cs_new_protected:Npn \@@_pt_relax:
   {
@@ -118,7 +117,7 @@
       {
         \tl_if_blank:nF {##1}
           {
-            \seq_set_split:Nnn \l_@@_pt_es_seq { : } {##1}
+            \regex_split:nnN { : } {##1} \l_@@_pt_es_seq
             \tl_set:Ne \l_@@_pt_v_tl { \seq_item:Nn \l_@@_pt_es_seq { 1 } }
             \tl_set:Ne \l_@@_pt_w_tl { \seq_item:Nn \l_@@_pt_es_seq { 2 } }
             \int_set:Nn \l_@@_pt_nd_int
