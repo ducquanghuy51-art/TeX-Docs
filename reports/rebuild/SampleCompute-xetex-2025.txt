@@ -1,5 +1,5 @@
 status: success
-sha: 1c5c16f2fa050dd71953f77071ced54c6a0071f8
+sha: a6e33d59754591a44291264571f735e471114ac2
 job: SampleCompute-xetex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
