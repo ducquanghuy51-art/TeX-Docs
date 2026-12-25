@@ -1,5 +1,5 @@
 status: success
-sha: 234f170f4e10d3dbe5657a1d886671ac9eaeaf2e
+sha: 875dffa08d1dd07ccd6b5fae38c68d3b29228cff
 job: bless
 
 Installing dependency: ../core
@@ -12,65 +12,7 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
 (./objective-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastlinalg.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastlinalg-msg.code.tex) (./fastlinalg-common.code.tex) (./fastlinalg-system.code.tex) (./fastlinalg-matrix.code.tex) (./fastlinalg-region.code.tex) (./fastlinalg-objective.code.tex
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.400     \__fastlinalg_obj_put_side:n {#1}
-                                           
-! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
-<inserted text> 
-                \par 
-l.400     \__fastlinalg_obj_put_side:n {#1}
-                                           
-Runaway argument?
-! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
-<to be read again> 
-                   \par 
-l.400     \__fastlinalg_obj_put_side:n {#1}
-                                           
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.400     \__fastlinalg_obj_put_side:n {#1}
-                                           
-! Argument of \__fastlinalg_obj_fmt_rat:nn has an extra }.
-<inserted text> 
-                \par 
-l.400     \__fastlinalg_obj_put_side:n {#1}
-                                           
-Runaway argument?
-! Paragraph ended before \__fastlinalg_obj_fmt_rat:nn was complete.
-<to be read again> 
-                   \par 
-l.400     \__fastlinalg_obj_put_side:n {#1}
-                                           
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.400     \__fastlinalg_obj_put_side:n {#1}
-                                           
-
-! Package tccore Error: Object transaction operation called with no open transaction.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.400     \__fastlinalg_obj_put_side:n {#1}
-                                           
-! Too many }'s.
-l.401   }
-         
-) (./fastlinalg-reaction.code.tex) (./fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastlinalg.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastlinalg-msg.code.tex) (./fastlinalg-common.code.tex) (./fastlinalg-system.code.tex) (./fastlinalg-matrix.code.tex) (./fastlinalg-region.code.tex) (./fastlinalg-objective.code.tex) (./fastlinalg-reaction.code.tex) (./fastlinalg-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
 No file objective-01.aux.
 
 START-TEST-LOG
@@ -85,14 +27,14 @@ Don't change this file in any respect.
 TEST 1: objective-bounded
 ============================================================
 o1.coeffs=3, 2, 0
-o1.max-status=
-o1.max-value=
-o1.max-point=
-o1.max-unique=
-o1.min-status=
-o1.min-value=
-o1.min-point=
-o1.min-unique=
+o1.max-status=attained
+o1.max-value=12
+o1.max-point=(4, 0)
+o1.max-unique=true
+o1.min-status=attained
+o1.min-value=0
+o1.min-point=(0, 0)
+o1.min-unique=true
 o1.vertex-values=0, 12, 8
 ============================================================
 
@@ -140,6 +82,5 @@ TEST 9: objective-errors
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
 Transcript written on objective-01.log.

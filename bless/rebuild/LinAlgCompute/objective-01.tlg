@@ -4,14 +4,14 @@ Don't change this file in any respect.
 TEST 1: objective-bounded
 ============================================================
 o1.coeffs=3, 2, 0
-o1.max-status=
-o1.max-value=
-o1.max-point=
-o1.max-unique=
-o1.min-status=
-o1.min-value=
-o1.min-point=
-o1.min-unique=
+o1.max-status=attained
+o1.max-value=12
+o1.max-point=(4, 0)
+o1.max-unique=true
+o1.min-status=attained
+o1.min-value=0
+o1.min-point=(0, 0)
+o1.min-unique=true
 o1.vertex-values=0, 12, 8
 ============================================================
 ============================================================
@@ -26,14 +26,14 @@ object o2
  goal = both
  domain = real
  coeffs = 2, 2, 0
- max-status = 
- max-value = 
- max-point = 
- max-unique = 
- min-status = 
- min-value = 
- min-point = 
- min-unique = 
+ max-status = attained
+ max-value = 8
+ max-point = (4, 0)
+ max-unique = false
+ min-status = attained
+ min-value = 0
+ min-point = (0, 0)
+ min-unique = true
  vertex-values = 0, 8, 8
 ============================================================
 ============================================================
@@ -96,10 +96,10 @@ object o5
  max-value = 
  max-point = 
  max-unique = 
- min-status = 
- min-value = 
- min-point = 
- min-unique = 
+ min-status = attained
+ min-value = 0
+ min-point = (0, 0)
+ min-unique = true
  vertex-values = 0
 ============================================================
 ============================================================
@@ -158,10 +158,10 @@ object o8
  goal = max
  domain = real
  coeffs = 4, -1, 2
- max-status = 
- max-value = 
- max-point = 
- max-unique = 
+ max-status = attained
+ max-value = 14
+ max-point = (3, 0)
+ max-unique = true
  min-status = 
  min-value = 
  min-point = 
