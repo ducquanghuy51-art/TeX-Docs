@@ -91,6 +91,7 @@ def render_entry_dtx(root, manifest, keys):
         "%<*driver>",
         r"\documentclass{l3doc}",
         r"\usepackage[T5]{fontenc}",
+        r"\renewcommand{\MacroFont}{\fontencoding{\encodingdefault}\fontfamily{\ttdefault}\fontseries{\mddefault}\fontshape{\updefault}\scriptsize}",
         r"\ifdefined\UserDocOnly \DisableImplementation \fi",
         r"\begin{document}",
     ]

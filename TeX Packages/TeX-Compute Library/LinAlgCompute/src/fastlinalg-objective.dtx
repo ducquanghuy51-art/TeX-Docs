@@ -574,17 +574,17 @@
           { \tc_store_item:nn { \l_@@_obj_reg_tl } { vars } } }
     \tl_if_empty:NT \l_@@_obj_vars_tl { \tl_set:Nn \l_@@_obj_vars_tl {x,y} }
     \int_compare:nNnTF { \clist_count:N \l_@@_obj_vars_tl } = { 2 }
-      { \tl_set:Ne \l_@@_obj_vone_tl { \clist_item:Nn \l_@@_obj_vars_tl {1} }
-        \tl_set:Ne \l_@@_obj_vtwo_tl { \clist_item:Nn \l_@@_obj_vars_tl {2} } }
+      { \tl_set:Ne \l_@@_obj_vone_tl { \tl_trim_spaces:e
+          { \clist_item:Nn \l_@@_obj_vars_tl {1} } }
+        \tl_set:Ne \l_@@_obj_vtwo_tl { \tl_trim_spaces:e
+          { \clist_item:Nn \l_@@_obj_vars_tl {2} } } }
       { \bool_set_false:N \l_@@_obj_ok_bool
         \tc_object_fail:nVn { bad-input } \l_@@_obj_vars_tl { vars } } }
 \cs_new_protected:Npn \@@_obj_init_and_verts:
   {
     \clist_map_inline:nn { max , min }
-      { \tc_object_put:nn { ##1 -status } { }
-        \tc_object_put:nn { ##1 -value } { }
-        \tc_object_put:nn { ##1 -point } { }
-        \tc_object_put:nn { ##1 -unique } { } }
+      { \tc_object_put:nn{##1-status}{} \tc_object_put:nn{##1-value}{}
+        \tc_object_put:nn{##1-point}{} \tc_object_put:nn{##1-unique}{} }
     \seq_clear:N \l_@@_obj_vseq_seq \tl_clear:N \l_@@_obj_vvals_tl
     \tl_if_blank:VF \l_@@_obj_verts_tl
       { \tl_set:Ne \l_@@_obj_rem_tl { \tl_to_str:V \l_@@_obj_verts_tl }
