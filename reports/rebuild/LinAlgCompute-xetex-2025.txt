@@ -1,5 +1,5 @@
 status: failure
-sha: 49efe771c24fb33c34edca2306a72a67f500861a
+sha: 0f3a8864e696717cd9c3497f9f791647bcb61ccc
 job: LinAlgCompute-xetex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
