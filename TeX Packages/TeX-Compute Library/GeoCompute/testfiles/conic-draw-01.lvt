@@ -1,0 +1,26 @@
+% T1: Conic draw; messages raised here: not-solved
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{fastgeo}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\GeoSetup{ locale = en }
+\begin{document}
+\START
+\TEST{conic-draw-basic}{
+  \par
+  \GeoSolveConic{ id = p1, a = 3/4, b = -2 }
+  \GeoDrawConic{ id = p1 }
+  \par
+}
+\TEST{conic-draw-not-solved}{
+  \GeoSetup{ on-error = warning }
+  \GeoDefineConic{ id = p2, a = 1, b = 2 }
+  \GeoDrawConic{ id = p2 }
+}
+\END

@@ -779,3 +779,45 @@ type    = "real"
 meaning = "Xác suất thành công dạng số thực"
 owner   = "faststat"
 example = "0.5"
+
+[keys.coords]
+type    = "point"
+meaning = "Tọa độ điểm trong mặt phẳng"
+owner   = "fastgeo"
+example = "(1, 2)"
+
+[keys.refs]
+type    = "list<text>"
+meaning = "Danh sách tên đối tượng hình học tham chiếu"
+owner   = "fastgeo"
+example = "{A, B}"
+
+[keys.center]
+type    = "point"
+meaning = "Tâm đường tròn hoặc conic"
+owner   = "fastgeo"
+example = "(0, 0)"
+
+[keys.radius]
+type    = "real"
+meaning = "Bán kính đường tròn hoặc mặt cầu"
+owner   = "fastgeo"
+example = "5"
+
+[keys.geo-params]
+type    = "list<real>"
+meaning = "Tham số hình học (conic hoặc phép biến hình)"
+owner   = "fastgeo"
+example = "{3, 2}"
+
+[keys.target-obj]
+type    = "text"
+meaning = "Đối tượng chịu phép biến hình"
+owner   = "fastgeo"
+example = "(1, 2)"
+
+[keys.center-3d]
+type    = "list<real>"
+meaning = "Tâm trong không gian 3D"
+owner   = "fastgeo"
+example = "{0, 0, 0}"

@@ -1,0 +1,26 @@
+% T1: Line draw; messages raised here: not-solved
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{fastgeo}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\GeoSetup{ locale = en }
+\begin{document}
+\START
+\TEST{line-draw-basic}{
+  \par
+  \GeoSolveLine{ id = p1, a = 3/4, b = -2 }
+  \GeoDrawLine{ id = p1 }
+  \par
+}
+\TEST{line-draw-not-solved}{
+  \GeoSetup{ on-error = warning }
+  \GeoDefineLine{ id = p2, a = 1, b = 2 }
+  \GeoDrawLine{ id = p2 }
+}
+\END

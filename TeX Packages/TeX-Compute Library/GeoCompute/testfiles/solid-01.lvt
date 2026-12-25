@@ -1,0 +1,11 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastgeo}
+\begin{document}
+\START
+\TEST{Solid stub}{
+  \GeoSolveSolid{id=g1, center-3d={{0, 0, 0}}}
+  \GeoVal{from=g1.volume, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.surface-area, into=\res}\TYPE{\res}
+}
+\END

@@ -1,0 +1,15 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastgeo}
+\begin{document}
+\START
+\TEST{Line stub}{
+  \GeoSolveLine{id=g1, eq={x + y = 1}}
+  \GeoVal{from=g1.a, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.b, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.c, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.slope, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.length, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.angle, into=\res}\TYPE{\res}
+}
+\END

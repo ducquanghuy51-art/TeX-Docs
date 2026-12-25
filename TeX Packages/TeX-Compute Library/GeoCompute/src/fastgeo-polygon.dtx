@@ -1,0 +1,60 @@
+% \iffalse meta-comment
+% Part of fastgeo. Typeset through fastgeo.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Polygon}
+%
+% Geometry object |Polygon| (stub for P-Geo-B).
+%
+% \begin{function}{\fastgeo_polygon_define:}
+%   \begin{syntax}
+%     \cs{fastgeo_polygon_define:}
+%   \end{syntax}
+%   Stores |points|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastgeo_polygon_solve:}
+%   \begin{syntax}
+%     \cs{fastgeo_polygon_solve:}
+%   \end{syntax}
+%   Writes default values for all declared |Polygon| fields. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Polygon}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgeo>
+\tl_new:N \l_@@_polygon_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastgeo_polygon_define:
+  {
+    \tc_key_get:nN { points } \l_@@_polygon_tmp_tl
+    \tc_object_put:nV { points } \l_@@_polygon_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastgeo_polygon_solve:
+  {
+    \tc_object_put:nn { area } { 0 }
+    \tc_object_put:nn { signed-area } { 0 }
+    \tc_object_put:nn { perimeter } { 0 }
+    \tc_object_put:nn { is-convex } { true }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

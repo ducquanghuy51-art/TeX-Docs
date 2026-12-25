@@ -1,0 +1,85 @@
+name      = "fastgeo"
+prefix    = "Geo"
+meaning   = "Hình học phẳng và không gian (điểm, đường, tròn, tam giác, đa giác, conic, biến hình, khối)"
+draw      = true
+tolerance = 1e-6
+
+[objects.Point]
+module  = "point"
+meaning = "Điểm trong mặt phẳng, trung điểm, khoảng cách và tọa độ barycentric"
+input   = ["coords!", "refs"]
+solve   = { keys = [], fields = { x = "real", y = "real", distance = "real", midpoint = "point", barycentric = "list<real>" } }
+draw    = { keys = [], reads = ["x", "y"] }
+limits  = {}
+uses    = []
+order_example = { coords = "(1, 2)" }
+
+[objects.Line]
+module  = "line"
+meaning = "Đường thẳng, đoạn thẳng, tia và vectơ"
+input   = ["points", "eq"]
+solve   = { keys = [], fields = { a = "real", b = "real", c = "real", slope = "real", length = "real", angle = "real" } }
+draw    = { keys = [], reads = ["a", "b", "c"] }
+limits  = {}
+uses    = []
+order_example = { eq = "x + y = 1" }
+
+[objects.Circle]
+module  = "circle"
+meaning = "Đường tròn, tiếp tuyến, phương tích và trục đẳng phương"
+input   = ["center", "radius", "points"]
+solve   = { keys = [], fields = { center = "point", radius = "real", area = "real", circumference = "real", power = "real" } }
+draw    = { keys = [], reads = ["center", "radius"] }
+limits  = {}
+uses    = []
+order_example = { center = "(0, 0)", radius = "5" }
+
+[objects.Triangle]
+module  = "triangle"
+meaning = "Tam giác và các tâm đặc biệt"
+input   = ["points!"]
+solve   = { keys = [], fields = { area = "real", perimeter = "real", sides = "list<real>", angles = "list<real>", circumcenter = "point", incenter = "point", orthocenter = "point", centroid = "point" } }
+draw    = { keys = [], reads = ["area", "centroid"] }
+limits  = {}
+uses    = []
+order_example = { points = "{(0,0), (3,0), (0,4)}" }
+
+[objects.Polygon]
+module  = "polygon"
+meaning = "Đa giác phẳng, diện tích có dấu và tính lồi"
+input   = ["points!"]
+solve   = { keys = [], fields = { area = "real", signed-area = "real", perimeter = "real", is-convex = "bool" } }
+draw    = { keys = [], reads = ["area", "is-convex"] }
+limits  = {}
+uses    = []
+order_example = { points = "{(0,0), (2,0), (2,2), (0,2)}" }
+
+[objects.Conic]
+module  = "conic"
+meaning = "Elip, hyperbol, parabol, cung tròn và hình quạt"
+input   = ["center", "geo-params"]
+solve   = { keys = [], fields = { eccentricity = "real", foci = "list<point>", area = "real", arc-length = "real" } }
+draw    = { keys = [], reads = ["eccentricity", "area"] }
+limits  = {}
+uses    = []
+order_example = { center = "(0, 0)", geo-params = "{3, 2}" }
+
+[objects.Transform]
+module  = "transform"
+meaning = "Phép biến hình phẳng"
+input   = ["target-obj!", "geo-params", "center"]
+solve   = { keys = [], fields = { image = "point", matrix = "list<real>" } }
+draw    = { keys = [], reads = ["image"] }
+limits  = {}
+uses    = []
+order_example = { target-obj = "(1, 2)", geo-params = "{2, 3}" }
+
+[objects.Solid]
+module  = "solid"
+meaning = "Hình học không gian (mặt phẳng, mặt cầu, khối đa diện)"
+input   = ["center-3d", "radius"]
+solve   = { keys = [], fields = { volume = "real", surface-area = "real" } }
+draw    = { keys = [], reads = ["volume", "surface-area"] }
+limits  = {}
+uses    = []
+order_example = { center-3d = "{0, 0, 0}", radius = "3" }

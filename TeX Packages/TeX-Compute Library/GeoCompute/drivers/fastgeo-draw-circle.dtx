@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastgeo. Typeset through fastgeo.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Circle}
+%
+% \cs{GeoDrawCircle} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastgeo_circle_draw:}
+%   \begin{syntax}
+%     \cs{fastgeo_circle_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Circle}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgeo>
+\fp_new:N \l_@@_circle_xa_fp
+\fp_new:N \l_@@_circle_xb_fp
+\cs_new_protected:Npn \fastgeo_circle_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { GeoDrawCircle }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

@@ -1,0 +1,61 @@
+% \iffalse meta-comment
+% Part of fastgeo. Typeset through fastgeo.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Point}
+%
+% Geometry object |Point| (stub for P-Geo-B).
+%
+% \begin{function}{\fastgeo_point_define:}
+%   \begin{syntax}
+%     \cs{fastgeo_point_define:}
+%   \end{syntax}
+%   Stores |coords|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastgeo_point_solve:}
+%   \begin{syntax}
+%     \cs{fastgeo_point_solve:}
+%   \end{syntax}
+%   Writes default values for all declared |Point| fields. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Point}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgeo>
+\tl_new:N \l_@@_point_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastgeo_point_define:
+  {
+    \tc_key_get:nN { coords } \l_@@_point_tmp_tl
+    \tc_object_put:nV { coords } \l_@@_point_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastgeo_point_solve:
+  {
+    \tc_object_put:nn { x } { 0 }
+    \tc_object_put:nn { y } { 0 }
+    \tc_object_put:nn { distance } { 0 }
+    \tc_object_put:nn { midpoint } { (0,0) }
+    \tc_object_put:nn { barycentric } {  }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

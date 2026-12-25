@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastgeo. Typeset through fastgeo.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Conic}
+%
+% \cs{GeoDrawConic} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastgeo_conic_draw:}
+%   \begin{syntax}
+%     \cs{fastgeo_conic_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Conic}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgeo>
+\fp_new:N \l_@@_conic_xa_fp
+\fp_new:N \l_@@_conic_xb_fp
+\cs_new_protected:Npn \fastgeo_conic_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { GeoDrawConic }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

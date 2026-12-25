@@ -1,0 +1,13 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastgeo}
+\begin{document}
+\START
+\TEST{Conic stub}{
+  \GeoSolveConic{id=g1, center={(0, 0)}}
+  \GeoVal{from=g1.eccentricity, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.foci, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.area, into=\res}\TYPE{\res}
+  \GeoVal{from=g1.arc-length, into=\res}\TYPE{\res}
+}
+\END
