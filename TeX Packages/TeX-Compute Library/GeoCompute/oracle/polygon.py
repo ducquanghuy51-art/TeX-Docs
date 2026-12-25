@@ -13,7 +13,11 @@ FIELDS = ["area", "signed-area", "perimeter", "is-convex"]
 _PT = re.compile(r"\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)")
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 def solve(points):
     pts = [(float(x), float(y)) for x, y in _PT.findall(str(points))]

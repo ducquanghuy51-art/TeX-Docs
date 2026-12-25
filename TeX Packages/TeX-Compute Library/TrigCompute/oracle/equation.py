@@ -16,7 +16,11 @@ _EQ_RE = re.compile(r"^\s*(sin|cos|tan)\(\s*x\s*\)\s*=\s*([+-]?\d+(?:/\d+)?)\s*$
 
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 
 def solve(eq, range_spec=None, param=None, op=None, **kwargs):
@@ -68,7 +72,7 @@ EDGE = [
 EXAMPLES = [
     (
         {"eq": "sin(x) = 1/2"},
-        {"status": "ok", "roots": "0.523599,2.61799", "count": "2", "general": "x=0.523599+2k*pi"},
+        {"status": "ok", "roots": "0.523599,2.617994", "count": "2", "general": "x=0.523599+2k*pi"},
     ),
 ]
 

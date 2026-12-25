@@ -12,7 +12,11 @@ FIELDS = ["mean", "variance", "sd", "cdf", "query-prob"]
 
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 
 def solve(kind, x_vals=None, y_vals=None, n=None, prob=None, **kwargs):
@@ -58,7 +62,7 @@ EXAMPLES = [
         {
             "mean": "2.5",
             "variance": "1.25",
-            "sd": "1.11803",
+            "sd": "1.118034",
             "cdf": "0.03125,0.1875,0.5,0.8125,0.96875,1",
             "query-prob": "0",
         },

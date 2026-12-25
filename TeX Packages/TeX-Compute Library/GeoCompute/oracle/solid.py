@@ -11,7 +11,11 @@ COMMAND = "GeoSolveSolid"
 FIELDS = ["volume", "surface-area"]
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 def solve(center_3d=None, radius=None, **kwargs):
     r = float(str(radius).strip()) if radius is not None else 1.0
@@ -25,7 +29,7 @@ def keys(inputs):
     return f"center-3d = {{{inputs['center-3d']}}}, radius = {inputs['radius']}"
 
 EDGE = [{"center-3d": "0, 0, 0", "radius": "3"}, {"center-3d": "0, 0, 0", "radius": "0"}]
-EXAMPLES = [({"center-3d": "0, 0, 0", "radius": "3"}, {"volume": "113.097", "surface-area": "113.097"})]
+EXAMPLES = [({"center-3d": "0, 0, 0", "radius": "3"}, {"volume": "113.097336", "surface-area": "113.097336"})]
 
 def cases(rng, count):
     out = list(EDGE)

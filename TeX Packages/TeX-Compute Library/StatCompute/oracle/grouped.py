@@ -15,7 +15,11 @@ _BIN_RE = re.compile(r"^\s*[\[(]\s*([^,;]+?)\s*[,;]\s*([^\]\)]+?)\s*[\])]\s*$")
 
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 
 def solve(bins, freqs):
@@ -84,11 +88,11 @@ EXAMPLES = [
             "n": "13",
             "midpoints": "5,15",
             "widths": "10,10",
-            "mean": "11.1538",
+            "mean": "11.153846",
             "median": "11.875",
             "modal-class": "[10,20)",
-            "variance": "23.6686",
-            "sd": "4.86504",
+            "variance": "23.668639",
+            "sd": "4.865043",
         },
     ),
 ]

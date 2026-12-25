@@ -15,7 +15,11 @@ _PT_RE = re.compile(r"\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)"
 
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 
 def _rhs(eq, x, y):
@@ -80,8 +84,8 @@ EXAMPLES = [
     (
         {"eq": "y' = y", "init-point": "(0, 1)", "lower-bound": "0", "upper-bound": "1", "step-size": "0.5"},
         {
-            "points": "(0,1),(0.5,1.64844),(1,2.71735)",
-            "final-value": "2.71735",
+            "points": "(0,1),(0.5,1.648438),(1,2.717346)",
+            "final-value": "2.717346",
             "status": "ok",
         },
     ),

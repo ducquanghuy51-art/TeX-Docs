@@ -12,7 +12,11 @@ FIELDS = ["total", "row-totals", "col-totals", "mean-x", "mean-y", "sd-x", "sd-y
 
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 
 def _parse_floats(raw):
@@ -74,9 +78,9 @@ EXAMPLES = [
             "row-totals": "",
             "col-totals": "",
             "mean-x": "2",
-            "mean-y": "3.66667",
+            "mean-y": "3.666667",
             "sd-x": "0.816497",
-            "sd-y": "1.24722",
+            "sd-y": "1.247219",
             "corr": "0.981981",
             "slope": "1.5",
             "intercept": "0.666667",

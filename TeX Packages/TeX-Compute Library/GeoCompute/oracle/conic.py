@@ -11,7 +11,11 @@ COMMAND = "GeoSolveConic"
 FIELDS = ["eccentricity", "foci", "area", "arc-length"]
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 def solve(center=None, geo_params=None, **kwargs):
     if geo_params is None:
@@ -34,7 +38,7 @@ def keys(inputs):
     return f"center = {{{inputs['center']}}}, geo-params = {{{inputs['geo-params']}}}"
 
 EDGE = [{"center": "(0, 0)", "geo-params": "5, 3"}, {"center": "(0, 0)", "geo-params": "4, 4"}]
-EXAMPLES = [({"center": "(0, 0)", "geo-params": "5, 3"}, {"eccentricity": "0.8", "foci": "(-4,0),(4,0)", "area": "47.1239", "arc-length": "0"})]
+EXAMPLES = [({"center": "(0, 0)", "geo-params": "5, 3"}, {"eccentricity": "0.8", "foci": "(-4,0),(4,0)", "area": "47.12389", "arc-length": "0"})]
 
 def cases(rng, count):
     out = list(EDGE)

@@ -12,7 +12,11 @@ FIELDS = ["n", "mean", "median", "modes", "variance", "sd", "cv", "quartiles", "
 
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 
 def _median(vals):
@@ -89,7 +93,7 @@ EXAMPLES = [
             "median": "3",
             "modes": "1,2,3,4,5",
             "variance": "2",
-            "sd": "1.41421",
+            "sd": "1.414214",
             "cv": "0.471405",
             "quartiles": "1.5,3,4.5",
             "outliers": "",

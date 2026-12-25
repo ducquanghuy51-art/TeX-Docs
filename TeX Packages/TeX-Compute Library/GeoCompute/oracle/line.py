@@ -13,7 +13,11 @@ FIELDS = ["a", "b", "c", "slope", "length", "angle"]
 _PT = re.compile(r"\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)")
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 def solve(points=None, eq=None):
     pts = [(float(x), float(y)) for x, y in _PT.findall(str(points or ""))]
@@ -35,7 +39,7 @@ def keys(inputs):
     return f"points = {{{inputs['points']}}}"
 
 EDGE = [{"points": "(0,0), (3,4)"}, {"points": "(1,1), (4,1)"}, {"points": "(2,0), (2,5)"}]
-EXAMPLES = [({"points": "(0,0), (3,4)"}, {"a": "4", "b": "-3", "c": "0", "slope": "1.33333", "length": "5", "angle": "53.1301"})]
+EXAMPLES = [({"points": "(0,0), (3,4)"}, {"a": "4", "b": "-3", "c": "0", "slope": "1.333333", "length": "5", "angle": "53.130102"})]
 
 def cases(rng, count):
     out = list(EDGE)

@@ -12,7 +12,11 @@ FIELDS = ["a", "b", "c", "angle-a", "angle-b", "angle-c", "area", "circumradius"
 
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 
 def solve(sides, angles=None):
@@ -62,8 +66,8 @@ EXAMPLES = [
             "a": "3",
             "b": "4",
             "c": "5",
-            "angle-a": "36.8699",
-            "angle-b": "53.1301",
+            "angle-a": "36.869898",
+            "angle-b": "53.130102",
             "angle-c": "90",
             "area": "6",
             "circumradius": "2.5",

@@ -13,7 +13,11 @@ FIELDS = ["center", "radius", "area", "circumference", "power"]
 _PT = re.compile(r"\(\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*\)")
 
 def _fmt(x):
-    return f"{round(x, 6):.6g}"
+    v = round(x, 6)
+    if v == 0:
+        return "0"
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
+    return "0" if s in ("", "-0") else s
 
 def solve(center=None, radius=None, points=None):
     m = _PT.match(str(center or "(0,0)").strip())
@@ -38,7 +42,7 @@ def keys(inputs):
     return f"center = {{{inputs['center']}}}, radius = {inputs['radius']}"
 
 EDGE = [{"center": "(0, 0)", "radius": "5"}, {"center": "(3, 4)", "radius": "5"}]
-EXAMPLES = [({"center": "(0, 0)", "radius": "5"}, {"center": "(0,0)", "radius": "5", "area": "78.5398", "circumference": "31.4159", "power": "-25"})]
+EXAMPLES = [({"center": "(0, 0)", "radius": "5"}, {"center": "(0,0)", "radius": "5", "area": "78.539816", "circumference": "31.415927", "power": "-25"})]
 
 def cases(rng, count):
     out = list(EDGE)
