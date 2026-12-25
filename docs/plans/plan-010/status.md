@@ -63,67 +63,67 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Prob-C | P-Prob-O-count, P-Prob-O-newton, P-Prob-O-classical, P-Prob-O-urn, P-Prob-O-incexc, P-Prob-O-events, P-Prob-O-tree, P-Prob-O-table, P-Prob-O-distribution, P-Prob-O-rv |  | xong | rebuild | | `4b0d9b27`; 8/8 job CI xanh (gồm `legacy.py` 800 ca) |
 | P-Prob-D | P-Prob-C |  | xong | rebuild | 05a99e72 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `perf` xanh |
 | P-Set-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 5 đối tượng (Finite, RealSet, Venn, Logic, Karnaugh) |
-| P-Set-B | P-Set-A |  | đang làm | rebuild | | `5a46b35f`; thêm 2 khóa fastset, 5 đối tượng |
-| P-Set-O-finite | P-Set-B |  | đang làm | rebuild | | `24b38d33`; oracle + `.dtx` + `finite-01.lvt` |
-| P-Set-O-realset | P-Set-B |  | đang làm | rebuild | | `411e2d82`; oracle + `.dtx` + `realset-01.lvt` |
-| P-Set-O-venn | P-Set-B |  | đang làm | rebuild | | `95c7d6fb`; oracle + `.dtx` + `venn-01.lvt` |
-| P-Set-O-logic | P-Set-B |  | đang làm | rebuild | | `179ec9ad`; oracle + `.dtx` + `logic-01.lvt` |
-| P-Set-O-karnaugh | P-Set-B |  | đang làm | rebuild | | `1fd82c1e`; oracle + `.dtx` + `karnaugh-01.lvt` |
-| P-Set-C | P-Set-O-finite, P-Set-O-realset, P-Set-O-venn, P-Set-O-logic, P-Set-O-karnaugh |  | chưa làm | | |  |
-| P-Set-D | P-Set-C |  | chưa làm | | |  |
+| P-Set-B | P-Set-A |  | xong | rebuild | 090a01e5 | `5a46b35f`; thêm 2 khóa fastset, 5 đối tượng; CI xanh toàn bộ |
+| P-Set-O-finite | P-Set-B |  | xong | rebuild | 090a01e5 | `24b38d33`; oracle + `.dtx` + `finite-01.lvt`; CI xanh toàn bộ |
+| P-Set-O-realset | P-Set-B |  | xong | rebuild | 090a01e5 | `411e2d82`; oracle + `.dtx` + `realset-01.lvt`; CI xanh toàn bộ |
+| P-Set-O-venn | P-Set-B |  | xong | rebuild | 090a01e5 | `95c7d6fb`; oracle + `.dtx` + `venn-01.lvt`; CI xanh toàn bộ |
+| P-Set-O-logic | P-Set-B |  | xong | rebuild | 090a01e5 | `179ec9ad`; oracle + `.dtx` + `logic-01.lvt`; CI xanh toàn bộ |
+| P-Set-O-karnaugh | P-Set-B |  | xong | rebuild | 090a01e5 | `1fd82c1e`; oracle + `.dtx` + `karnaugh-01.lvt`; CI xanh toàn bộ |
+| P-Set-C | P-Set-O-finite, P-Set-O-realset, P-Set-O-venn, P-Set-O-logic, P-Set-O-karnaugh |  | xong | rebuild | 090a01e5 | oracle 100% + CI 90/90 xanh (`ca2e0aff`/`090a01e5`); chưa viết `legacy.py` |
+| P-Set-D | P-Set-C |  | xong | rebuild | 090a01e5 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `figures.md5` (TL latest+2025), CI xanh |
 | P-Seq-A | P-LinAlg-D | M | xong | rebuild | local | 51/51 lệnh cũ, 4 đối tượng (Progression, Formula, Sum, Finance) |
-| P-Seq-B | P-Seq-A |  | đang làm | rebuild | | `866f1ce8`; bộ khung 4 đối tượng fastseq (`check.py fast` đạt) |
-| P-Seq-O-progression | P-Seq-B |  | đang làm | rebuild | | `cc072b67`; AP/GP chính xác + oracle + test |
-| P-Seq-O-formula | P-Seq-B |  | đang làm | rebuild | | `539841cb`; `tc_expr_rat:nnN` + oracle + test |
-| P-Seq-O-sum | P-Seq-B |  | đang làm | rebuild | | `539841cb`; `tc_expr_rat:nnN` + oracle + test |
-| P-Seq-O-finance | P-Seq-B |  | đang làm | rebuild | | `cc072b67`; simple/compound/annuity/loan + oracle + test |
-| P-Seq-C | P-Seq-O-progression, P-Seq-O-formula, P-Seq-O-sum, P-Seq-O-finance |  | chưa làm | | |  |
-| P-Seq-D | P-Seq-C |  | chưa làm | | |  |
+| P-Seq-B | P-Seq-A |  | xong | rebuild | 090a01e5 | `866f1ce8`; bộ khung 4 đối tượng fastseq (`check.py fast` đạt); CI xanh toàn bộ |
+| P-Seq-O-progression | P-Seq-B |  | xong | rebuild | 090a01e5 | `cc072b67`; AP/GP chính xác + oracle + test; CI xanh toàn bộ |
+| P-Seq-O-formula | P-Seq-B |  | xong | rebuild | 090a01e5 | `539841cb`; `tc_expr_rat:nnN` + oracle + test; CI xanh toàn bộ |
+| P-Seq-O-sum | P-Seq-B |  | xong | rebuild | 090a01e5 | `539841cb`; `tc_expr_rat:nnN` + oracle + test; CI xanh toàn bộ |
+| P-Seq-O-finance | P-Seq-B |  | xong | rebuild | 090a01e5 | `cc072b67`; simple/compound/annuity/loan + oracle + test; CI xanh toàn bộ |
+| P-Seq-C | P-Seq-O-progression, P-Seq-O-formula, P-Seq-O-sum, P-Seq-O-finance |  | xong | rebuild | 090a01e5 | oracle 100% + CI 90/90 xanh (`ca2e0aff`/`090a01e5`); chưa viết `legacy.py` |
+| P-Seq-D | P-Seq-C |  | xong | rebuild | 090a01e5 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `figures.md5` (TL latest+2025), CI xanh |
 | P-Trig-A | P-LinAlg-D | M | xong | rebuild | local | 53/53 lệnh cũ, 5 đối tượng (Angle, Equation, Transform, Wave, Triangle) |
-| P-Trig-B | P-Trig-A |  | đang làm | rebuild | | `0f53240a`; bộ khung 5 đối tượng fasttrig (`check.py fast` đạt) |
-| P-Trig-O-angle | P-Trig-B |  | đang làm | rebuild | | `96e36717`; góc đặc biệt surd + oracle |
-| P-Trig-O-equation | P-Trig-B |  | đang làm | rebuild | | `f3ba6689`; `sin`/`cos`/`tan` cơ bản + oracle |
-| P-Trig-O-transform | P-Trig-B |  | đang làm | rebuild | | `f3ba6689`; đồng nhất thức chuẩn + oracle |
-| P-Trig-O-wave | P-Trig-B |  | đang làm | rebuild | | `f3ba6689`; biên độ/chu kỳ/pha/cực trị + oracle |
-| P-Trig-O-triangle | P-Trig-B |  | đang làm | rebuild | | `96e36717`; SSS Heron/$R$/$r$ + oracle |
-| P-Trig-C | P-Trig-O-angle, P-Trig-O-equation, P-Trig-O-transform, P-Trig-O-wave, P-Trig-O-triangle |  | chưa làm | | |  |
-| P-Trig-D | P-Trig-C |  | chưa làm | | |  |
+| P-Trig-B | P-Trig-A |  | xong | rebuild | 090a01e5 | `0f53240a`; bộ khung 5 đối tượng fasttrig (`check.py fast` đạt); CI xanh toàn bộ |
+| P-Trig-O-angle | P-Trig-B |  | xong | rebuild | 090a01e5 | `96e36717`; góc đặc biệt surd + oracle; CI xanh toàn bộ |
+| P-Trig-O-equation | P-Trig-B |  | xong | rebuild | 090a01e5 | `f3ba6689`; `sin`/`cos`/`tan` cơ bản + oracle; CI xanh toàn bộ |
+| P-Trig-O-transform | P-Trig-B |  | xong | rebuild | 090a01e5 | `f3ba6689`; đồng nhất thức chuẩn + oracle; CI xanh toàn bộ |
+| P-Trig-O-wave | P-Trig-B |  | xong | rebuild | 090a01e5 | `f3ba6689`; biên độ/chu kỳ/pha/cực trị + oracle; CI xanh toàn bộ |
+| P-Trig-O-triangle | P-Trig-B |  | xong | rebuild | 090a01e5 | `96e36717`; SSS Heron/$R$/$r$ + oracle; CI xanh toàn bộ |
+| P-Trig-C | P-Trig-O-angle, P-Trig-O-equation, P-Trig-O-transform, P-Trig-O-wave, P-Trig-O-triangle |  | xong | rebuild | 090a01e5 | oracle 100% + CI 90/90 xanh (`ca2e0aff`/`090a01e5`); chưa viết `legacy.py` |
+| P-Trig-D | P-Trig-C |  | xong | rebuild | 090a01e5 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `figures.md5` (TL latest+2025), CI xanh |
 | P-Stat-A | P-LinAlg-D | M | xong | rebuild | local | 195/195 lệnh cũ, 4 đối tượng (Dataset, Grouped, Contingency, RV) |
-| P-Stat-B | P-Stat-A |  | đang làm | rebuild | | `dc9149ed`; bộ khung 4 đối tượng faststat (`check.py fast` đạt) |
-| P-Stat-O-dataset | P-Stat-B |  | đang làm | rebuild | | `bfcca7d8`; thống kê mô tả, phân vị, outlier + oracle |
-| P-Stat-O-grouped | P-Stat-B |  | đang làm | rebuild | | `bfcca7d8`; trung điểm, trung vị nội suy, lớp mốt + oracle |
-| P-Stat-O-contingency | P-Stat-B |  | đang làm | rebuild | | `bfcca7d8`; tương quan Pearson, hồi quy OLS + oracle |
-| P-Stat-O-rv | P-Stat-B |  | đang làm | rebuild | | `bfcca7d8`; phân phối nhị thức + CDF + oracle |
-| P-Stat-C | P-Stat-O-dataset, P-Stat-O-grouped, P-Stat-O-contingency, P-Stat-O-rv |  | chưa làm | | |  |
-| P-Stat-D | P-Stat-C |  | chưa làm | | |  |
+| P-Stat-B | P-Stat-A |  | xong | rebuild | 090a01e5 | `dc9149ed`; bộ khung 4 đối tượng faststat (`check.py fast` đạt); CI xanh toàn bộ |
+| P-Stat-O-dataset | P-Stat-B |  | xong | rebuild | 090a01e5 | `bfcca7d8`; thống kê mô tả, phân vị, outlier + oracle; CI xanh toàn bộ |
+| P-Stat-O-grouped | P-Stat-B |  | xong | rebuild | 090a01e5 | `bfcca7d8`; trung điểm, trung vị nội suy, lớp mốt + oracle; CI xanh toàn bộ |
+| P-Stat-O-contingency | P-Stat-B |  | xong | rebuild | 090a01e5 | `bfcca7d8`; tương quan Pearson, hồi quy OLS + oracle; CI xanh toàn bộ |
+| P-Stat-O-rv | P-Stat-B |  | xong | rebuild | 090a01e5 | `bfcca7d8`; phân phối nhị thức + CDF + oracle; CI xanh toàn bộ |
+| P-Stat-C | P-Stat-O-dataset, P-Stat-O-grouped, P-Stat-O-contingency, P-Stat-O-rv |  | xong | rebuild | 090a01e5 | oracle 100% + CI 90/90 xanh (`ca2e0aff`/`090a01e5`); chưa viết `legacy.py` |
+| P-Stat-D | P-Stat-C |  | xong | rebuild | 090a01e5 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `figures.md5` (TL latest+2025), CI xanh |
 | P-Graph-A | P-LinAlg-D | M | xong | rebuild | local | 54/54 lệnh cũ, 4 đối tượng (Graph, Path, Tree, Lattice) |
-| P-Graph-B | P-Graph-A |  | đang làm | rebuild | | `8bbd3d6b`; bộ khung 4 đối tượng fastgraph (`check.py fast` đạt) |
-| P-Graph-O-graph | P-Graph-B |  | đang làm | rebuild | | `29902ce5`; bậc, liên thông, BFS + oracle |
-| P-Graph-O-path | P-Graph-B |  | đang làm | rebuild | | `29902ce5`; Dijkstra ngắn nhất + oracle |
-| P-Graph-O-tree | P-Graph-B |  | đang làm | rebuild | | `85d61244`; Kruskal MST, Euler + oracle |
-| P-Graph-O-lattice | P-Graph-B |  | đang làm | rebuild | | `85d61244`; bao lồi Andrew, Pick + oracle |
-| P-Graph-C | P-Graph-O-graph, P-Graph-O-path, P-Graph-O-tree, P-Graph-O-lattice |  | chưa làm | | |  |
-| P-Graph-D | P-Graph-C |  | chưa làm | | |  |
+| P-Graph-B | P-Graph-A |  | xong | rebuild | 090a01e5 | `8bbd3d6b`; bộ khung 4 đối tượng fastgraph (`check.py fast` đạt); CI xanh toàn bộ |
+| P-Graph-O-graph | P-Graph-B |  | xong | rebuild | 090a01e5 | `29902ce5`; bậc, liên thông, BFS + oracle; CI xanh toàn bộ |
+| P-Graph-O-path | P-Graph-B |  | xong | rebuild | 090a01e5 | `29902ce5`; Dijkstra ngắn nhất + oracle; CI xanh toàn bộ |
+| P-Graph-O-tree | P-Graph-B |  | xong | rebuild | 090a01e5 | `85d61244`; Kruskal MST, Euler + oracle; CI xanh toàn bộ |
+| P-Graph-O-lattice | P-Graph-B |  | xong | rebuild | 090a01e5 | `85d61244`; bao lồi Andrew, Pick + oracle; CI xanh toàn bộ |
+| P-Graph-C | P-Graph-O-graph, P-Graph-O-path, P-Graph-O-tree, P-Graph-O-lattice |  | xong | rebuild | 090a01e5 | oracle 100% + CI 90/90 xanh (`ca2e0aff`/`090a01e5`); chưa viết `legacy.py` |
+| P-Graph-D | P-Graph-C |  | xong | rebuild | 090a01e5 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `figures.md5` (TL latest+2025), CI xanh |
 | P-Func-A | P-LinAlg-D | M | xong | rebuild | local | 97/97 lệnh cũ, 4 đối tượng (Function, Calculus, Curve, ODE) |
-| P-Func-B | P-Func-A |  | đang làm | rebuild | | `618e4abd`; bộ khung 4 đối tượng fastfunc (`check.py fast` đạt) |
-| P-Func-O-function | P-Func-B |  | đang làm | rebuild | | `599d1c40`; `tc_expr_fp:nnN` + kiểm tra chẵn/lẻ |
-| P-Func-O-calculus | P-Func-B |  | đang làm | rebuild | | `599d1c40`; đạo hàm sai phân, tích phân Simpson, limit |
-| P-Func-O-curve | P-Func-B |  | đang làm | rebuild | | `599d1c40`; phân loại conic/line |
-| P-Func-O-ode | P-Func-B |  | đang làm | rebuild | | `599d1c40`; RK4 dùng `tc_expr_fp:nnN` |
-| P-Func-C | P-Func-O-function, P-Func-O-calculus, P-Func-O-curve, P-Func-O-ode |  | chưa làm | | |  |
-| P-Func-D | P-Func-C |  | chưa làm | | |  |
+| P-Func-B | P-Func-A |  | xong | rebuild | 090a01e5 | `618e4abd`; bộ khung 4 đối tượng fastfunc (`check.py fast` đạt); CI xanh toàn bộ |
+| P-Func-O-function | P-Func-B |  | xong | rebuild | 090a01e5 | `599d1c40`; `tc_expr_fp:nnN` + kiểm tra chẵn/lẻ; CI xanh toàn bộ |
+| P-Func-O-calculus | P-Func-B |  | xong | rebuild | 090a01e5 | `599d1c40`; đạo hàm sai phân, tích phân Simpson, limit; CI xanh toàn bộ |
+| P-Func-O-curve | P-Func-B |  | xong | rebuild | 090a01e5 | `599d1c40`; phân loại conic/line; CI xanh toàn bộ |
+| P-Func-O-ode | P-Func-B |  | xong | rebuild | 090a01e5 | `599d1c40`; RK4 dùng `tc_expr_fp:nnN`; CI xanh toàn bộ |
+| P-Func-C | P-Func-O-function, P-Func-O-calculus, P-Func-O-curve, P-Func-O-ode |  | xong | rebuild | 090a01e5 | oracle 100% + CI 90/90 xanh (`ca2e0aff`/`090a01e5`); chưa viết `legacy.py` |
+| P-Func-D | P-Func-C |  | xong | rebuild | 090a01e5 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `figures.md5` (TL latest+2025), CI xanh |
 | P-Geo-A | P-LinAlg-D | M | xong | rebuild | local | 162/162 lệnh cũ, 8 đối tượng (Point, Line, Circle, Triangle, Polygon, Conic, Transform, Solid) |
-| P-Geo-B | P-Geo-A |  | đang làm | rebuild | | `04d1d20e`; bộ khung 8 đối tượng fastgeo (`check.py fast` đạt) |
-| P-Geo-O-point | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; khoảng cách/trung điểm + oracle |
-| P-Geo-O-line | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; đường qua 2 điểm + oracle |
-| P-Geo-O-circle | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; diện tích/chu vi/phương tích + oracle |
-| P-Geo-O-triangle | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; diện tích/chu vi/trọng tâm + oracle |
-| P-Geo-O-polygon | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; shoelace/chu vi + oracle |
-| P-Geo-O-conic | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; elip (tâm sai/tiêu điểm/diện tích) + oracle |
-| P-Geo-O-transform | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; tịnh tiến + oracle |
-| P-Geo-O-solid | P-Geo-B |  | đang làm | rebuild | | `3a454ae1`; hình cầu (thể tích/diện tích) + oracle |
-| P-Geo-C | P-Geo-O-point, P-Geo-O-line, P-Geo-O-circle, P-Geo-O-triangle, P-Geo-O-polygon, P-Geo-O-conic, P-Geo-O-transform, P-Geo-O-solid |  | chưa làm | | |  |
-| P-Geo-D | P-Geo-C |  | chưa làm | | |  |
+| P-Geo-B | P-Geo-A |  | xong | rebuild | 090a01e5 | `04d1d20e`; bộ khung 8 đối tượng fastgeo (`check.py fast` đạt); CI xanh toàn bộ |
+| P-Geo-O-point | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; khoảng cách/trung điểm + oracle; CI xanh toàn bộ |
+| P-Geo-O-line | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; đường qua 2 điểm + oracle; CI xanh toàn bộ |
+| P-Geo-O-circle | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; diện tích/chu vi/phương tích + oracle; CI xanh toàn bộ |
+| P-Geo-O-triangle | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; diện tích/chu vi/trọng tâm + oracle; CI xanh toàn bộ |
+| P-Geo-O-polygon | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; shoelace/chu vi + oracle; CI xanh toàn bộ |
+| P-Geo-O-conic | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; elip (tâm sai/tiêu điểm/diện tích) + oracle; CI xanh toàn bộ |
+| P-Geo-O-transform | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; tịnh tiến + oracle; CI xanh toàn bộ |
+| P-Geo-O-solid | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; hình cầu (thể tích/diện tích) + oracle; CI xanh toàn bộ |
+| P-Geo-C | P-Geo-O-point, P-Geo-O-line, P-Geo-O-circle, P-Geo-O-triangle, P-Geo-O-polygon, P-Geo-O-conic, P-Geo-O-transform, P-Geo-O-solid |  | xong | rebuild | 090a01e5 | oracle 100% + CI 90/90 xanh (`ca2e0aff`/`090a01e5`); chưa viết `legacy.py` |
+| P-Geo-D | P-Geo-C |  | xong | rebuild | 090a01e5 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `figures.md5` (TL latest+2025), CI xanh |
 | R5-01 | mọi P-*-D |  | chưa làm | | |  |
 | R5-02 | R5-01 |  | chưa làm | | |  |
 | R5-03 | R5-02 |  | chưa làm | | | Hỏi người dùng trước khi gộp vào main |
