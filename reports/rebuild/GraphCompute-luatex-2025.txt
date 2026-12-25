@@ -1,5 +1,5 @@
 status: failure
-sha: c422e0fbe5f629ceecfbc788f80873c8e116ec86
+sha: f2cd459cd38fcd6eee0785135654c232b550b707
 job: GraphCompute-luatex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
