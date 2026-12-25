@@ -3,4 +3,13 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: objective-draw-bounded
 ============================================================
+draw begin window -1,5,-1,5
+draw axes axis xy
+draw grid grid 1
+draw polygon region (0,0);(4,0);(0,4);
+draw line curve (4.6667,-1)--(0.6667,5)
+draw line curve (0.6667,-1)--(-1,1.5)
+draw point point (4,0) max
+draw point point (0,0) min
+draw end window 
 ============================================================

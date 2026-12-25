@@ -137,7 +137,7 @@ def _project_first(rows):
         elif v > 0:
             pos.append((u / v, c / v, strict))
         else:
-            neg.append((-u / v, -c / v, strict))
+            neg.append((u / v, c / v, strict))
     # t <= (c1 - u1*s) and t >= (c2 - u2*s) => (u1 - u2)*s <= c1 - c2
     for u1, c1, s1 in pos:
         for u2, c2, s2 in neg:
@@ -553,7 +553,7 @@ EXAMPLES = [
             "min-value": "0",
             "min-point": "(0, 0)",
             "min-unique": "true",
-            "vertex-values": "0, 8, 12",
+            "vertex-values": "0, 12, 8",
         },
     ),
     (
