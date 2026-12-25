@@ -1,0 +1,20 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: ode-draw-basic
+============================================================
+draw begin window -0.2,1.4,0,3.2
+draw axes axis xy
+draw path curve (0,1)--(0.2,1.2214);(0.2,1.2214)--(0.4,1.4918);(0.4,1.4918)--(0.6,1.8221);(0.6,1.8221)--(0.8,2.2255);(0.8,2.2255)--(1,2.7183);
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (0,1) $y_0$
+draw end window 
+============================================================
+============================================================
+TEST 2: ode-draw-not-solved
+============================================================
+Package tccore Info: Object 'p2' is not solved yet. Run Solve first.
+============================================================
