@@ -38,18 +38,22 @@
 \tl_new:N \l_@@_fn_p_tl
 \tl_new:N \l_@@_fn_r_tl
 \tl_new:N \l_@@_fn_n_tl
+\tl_new:N \l_@@_fn_nr_tl
 \tl_new:N \l_@@_fn_pmt_tl
 \tl_new:N \l_@@_fn_fv_tl
 \tl_new:N \l_@@_fn_bal_tl
 \tl_new:N \l_@@_fn_opr_tl
 \tl_new:N \l_@@_fn_fac_tl
+\tl_new:N \l_@@_fn_one_tl
+\tl_new:N \l_@@_fn_tmp_tl
+\tl_new:N \l_@@_fn_den_tl
 \seq_new:N \l_@@_fn_sch_seq
 \int_new:N \l_@@_fn_n_int
 \cs_new_protected:Npn \@@_fn_read_rat:nnN #1#2#3
   {
     \tl_set:Ne #3 { \tc_object_item:n {#1} }
     \tl_if_blank:VTF #3
-      { \tl_set:Nn #3 {#2} }
+      { \tl_set:Nn #3 { {#2} { 1 } } }
       {
         \exp_args:NnV \tc_value_read:nnNTF { rat } #3 #3
           { }
@@ -58,23 +62,21 @@
   }
 \cs_new_protected:Npn \@@_fn_simple:
   {
+    \tl_set:Ne \l_@@_fn_tmp_tl
+      { \tc_rat_mul:VV \l_@@_fn_r_tl \l_@@_fn_nr_tl }
+    \tl_set:Ne \l_@@_fn_tmp_tl
+      { \tc_rat_add:VV \l_@@_fn_one_tl \l_@@_fn_tmp_tl }
     \tl_set:Ne \l_@@_fn_fv_tl
-      {
-        \tc_rat_mul:ee { \l_@@_fn_p_tl }
-          {
-            \tc_rat_add:ne { 1 }
-              { \tc_rat_mul:ee { \l_@@_fn_r_tl }
-                  { \int_use:N \l_@@_fn_n_int } }
-          }
-      }
+      { \tc_rat_mul:VV \l_@@_fn_p_tl \l_@@_fn_tmp_tl }
     \int_step_inline:nn { \l_@@_fn_n_int }
       {
+        \tl_set:Ne \l_@@_fn_tmp_tl { \tc_rat_norm:ee {##1} { 1 } }
+        \tl_set:Ne \l_@@_fn_tmp_tl
+          { \tc_rat_mul:VV \l_@@_fn_r_tl \l_@@_fn_tmp_tl }
+        \tl_set:Ne \l_@@_fn_tmp_tl
+          { \tc_rat_add:VV \l_@@_fn_one_tl \l_@@_fn_tmp_tl }
         \seq_put_right:Ne \l_@@_fn_sch_seq
-          {
-            \tc_rat_mul:ee { \l_@@_fn_p_tl }
-              { \tc_rat_add:ne { 1 }
-                  { \tc_rat_mul:en { \l_@@_fn_r_tl } {##1} } }
-          }
+          { \tc_rat_mul:VV \l_@@_fn_p_tl \l_@@_fn_tmp_tl }
       }
   }
 \cs_new_protected:Npn \@@_fn_compound:
@@ -83,22 +85,20 @@
     \int_step_inline:nn { \l_@@_fn_n_int }
       {
         \tl_set:Ne \l_@@_fn_bal_tl
-          { \tc_rat_mul:ee { \l_@@_fn_bal_tl } { \l_@@_fn_opr_tl } }
+          { \tc_rat_mul:VV \l_@@_fn_bal_tl \l_@@_fn_opr_tl }
         \seq_put_right:NV \l_@@_fn_sch_seq \l_@@_fn_bal_tl
       }
     \tl_set_eq:NN \l_@@_fn_fv_tl \l_@@_fn_bal_tl
   }
 \cs_new_protected:Npn \@@_fn_annuity:
   {
-    \tl_set:Nn \l_@@_fn_bal_tl { 0 }
+    \tl_set:Nn \l_@@_fn_bal_tl { { 0 } { 1 } }
     \int_step_inline:nn { \l_@@_fn_n_int }
       {
+        \tl_set:Ne \l_@@_fn_tmp_tl
+          { \tc_rat_mul:VV \l_@@_fn_bal_tl \l_@@_fn_opr_tl }
         \tl_set:Ne \l_@@_fn_bal_tl
-          {
-            \tc_rat_add:ee
-              { \tc_rat_mul:ee { \l_@@_fn_bal_tl } { \l_@@_fn_opr_tl } }
-              { \l_@@_fn_pmt_tl }
-          }
+          { \tc_rat_add:VV \l_@@_fn_tmp_tl \l_@@_fn_pmt_tl }
         \seq_put_right:NV \l_@@_fn_sch_seq \l_@@_fn_bal_tl
       }
     \tl_set_eq:NN \l_@@_fn_fv_tl \l_@@_fn_bal_tl
@@ -106,40 +106,35 @@
 \cs_new_protected:Npn \@@_fn_loan:
   {
     \int_compare:nNnTF { \l_@@_fn_n_int } = { 0 }
-      { \tl_set:Nn \l_@@_fn_pmt_tl { 0 } }
+      { \tl_set:Nn \l_@@_fn_pmt_tl { { 0 } { 1 } } }
       {
         \tc_rat_if_zero:VTF \l_@@_fn_r_tl
           {
             \tl_set:Ne \l_@@_fn_pmt_tl
-              { \tc_rat_div:ee { \l_@@_fn_p_tl }
-                  { \int_use:N \l_@@_fn_n_int } }
+              { \tc_rat_div:VV \l_@@_fn_p_tl \l_@@_fn_nr_tl }
           }
           {
             \tl_set:Ne \l_@@_fn_fac_tl
-              { \tc_rat_pow:en { \l_@@_fn_opr_tl } { \l_@@_fn_n_int } }
+              { \tc_rat_pow:Vn \l_@@_fn_opr_tl { \int_use:N \l_@@_fn_n_int } }
+            \tl_set:Ne \l_@@_fn_tmp_tl
+              { \tc_rat_mul:VV \l_@@_fn_p_tl \l_@@_fn_r_tl }
+            \tl_set:Ne \l_@@_fn_tmp_tl
+              { \tc_rat_mul:VV \l_@@_fn_tmp_tl \l_@@_fn_fac_tl }
+            \tl_set:Ne \l_@@_fn_den_tl
+              { \tc_rat_sub:VV \l_@@_fn_fac_tl \l_@@_fn_one_tl }
             \tl_set:Ne \l_@@_fn_pmt_tl
-              {
-                \tc_rat_div:ee
-                  {
-                    \tc_rat_mul:ee
-                      { \tc_rat_mul:ee { \l_@@_fn_p_tl } { \l_@@_fn_r_tl } }
-                      { \l_@@_fn_fac_tl }
-                  }
-                  { \tc_rat_sub:en { \l_@@_fn_fac_tl } { 1 } }
-              }
+              { \tc_rat_div:VV \l_@@_fn_tmp_tl \l_@@_fn_den_tl }
           }
       }
     \tl_set:Ne \l_@@_fn_fv_tl
-      { \tc_rat_mul:ee { \l_@@_fn_pmt_tl } { \int_use:N \l_@@_fn_n_int } }
+      { \tc_rat_mul:VV \l_@@_fn_pmt_tl \l_@@_fn_nr_tl }
     \tl_set_eq:NN \l_@@_fn_bal_tl \l_@@_fn_p_tl
     \int_step_inline:nn { \l_@@_fn_n_int }
       {
+        \tl_set:Ne \l_@@_fn_tmp_tl
+          { \tc_rat_mul:VV \l_@@_fn_bal_tl \l_@@_fn_opr_tl }
         \tl_set:Ne \l_@@_fn_bal_tl
-          {
-            \tc_rat_sub:ee
-              { \tc_rat_mul:ee { \l_@@_fn_bal_tl } { \l_@@_fn_opr_tl } }
-              { \l_@@_fn_pmt_tl }
-          }
+          { \tc_rat_sub:VV \l_@@_fn_tmp_tl \l_@@_fn_pmt_tl }
         \seq_put_right:NV \l_@@_fn_sch_seq \l_@@_fn_bal_tl
       }
   }
@@ -170,6 +165,7 @@
   }
 \cs_new_protected:Npn \fastseq_finance_solve:
   {
+    \tl_set:Nn \l_@@_fn_one_tl { { 1 } { 1 } }
     \tl_set:Ne \l_@@_fn_kind_tl { \tc_object_item:n { kind } }
     \@@_fn_read_rat:nnN { principal } { 0 } \l_@@_fn_p_tl
     \@@_fn_read_rat:nnN { rate } { 0 } \l_@@_fn_r_tl
@@ -178,7 +174,10 @@
     \tl_if_blank:VTF \l_@@_fn_n_tl
       { \int_set:Nn \l_@@_fn_n_int { 1 } }
       { \int_set:Nn \l_@@_fn_n_int { \l_@@_fn_n_tl } }
-    \tl_set:Ne \l_@@_fn_opr_tl { \tc_rat_add:ne { 1 } { \l_@@_fn_r_tl } }
+    \tl_set:Ne \l_@@_fn_nr_tl
+      { \tc_rat_norm:ee { \int_use:N \l_@@_fn_n_int } { 1 } }
+    \tl_set:Ne \l_@@_fn_opr_tl
+      { \tc_rat_add:VV \l_@@_fn_one_tl \l_@@_fn_r_tl }
     \seq_clear:N \l_@@_fn_sch_seq
     \str_case:VnF \l_@@_fn_kind_tl
       {
@@ -192,16 +191,14 @@
     \tc_object_put:nV { present-value } \l_@@_fn_p_tl
     \str_if_eq:VnTF \l_@@_fn_kind_tl { annuity }
       {
+        \tl_set:Ne \l_@@_fn_tmp_tl
+          { \tc_rat_mul:VV \l_@@_fn_pmt_tl \l_@@_fn_nr_tl }
         \tc_object_put:ne { interest }
-          {
-            \tc_rat_sub:ee { \l_@@_fn_fv_tl }
-              { \tc_rat_mul:ee { \l_@@_fn_pmt_tl }
-                  { \int_use:N \l_@@_fn_n_int } }
-          }
+          { \tc_rat_sub:VV \l_@@_fn_fv_tl \l_@@_fn_tmp_tl }
       }
       {
         \tc_object_put:ne { interest }
-          { \tc_rat_sub:ee { \l_@@_fn_fv_tl } { \l_@@_fn_p_tl } }
+          { \tc_rat_sub:VV \l_@@_fn_fv_tl \l_@@_fn_p_tl }
       }
     \tc_object_put:nV { payment } \l_@@_fn_pmt_tl
     \tc_object_put:ne { schedule }

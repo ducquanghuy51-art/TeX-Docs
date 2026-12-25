@@ -92,13 +92,13 @@
                 \str_if_eq:VnTF \l_@@_rs_lb_tl { [ }
                   {
                     \int_compare:nNnT
-                      { \tc_rat_compare:VV \l_@@_rs_pv_tl \l_@@_rs_lv_tl }
+                      { \tc_rat_cmp:VV \l_@@_rs_pv_tl \l_@@_rs_lv_tl }
                       < { 0 }
                       { \bool_set_false:N \l_@@_rs_in_bool }
                   }
                   {
                     \int_compare:nNnT
-                      { \tc_rat_compare:VV \l_@@_rs_pv_tl \l_@@_rs_lv_tl }
+                      { \tc_rat_cmp:VV \l_@@_rs_pv_tl \l_@@_rs_lv_tl }
                       <= { 0 }
                       { \bool_set_false:N \l_@@_rs_in_bool }
                   }
@@ -108,13 +108,13 @@
                 \str_if_eq:VnTF \l_@@_rs_rb_tl { ] }
                   {
                     \int_compare:nNnT
-                      { \tc_rat_compare:VV \l_@@_rs_pv_tl \l_@@_rs_uv_tl }
+                      { \tc_rat_cmp:VV \l_@@_rs_pv_tl \l_@@_rs_uv_tl }
                       > { 0 }
                       { \bool_set_false:N \l_@@_rs_in_bool }
                   }
                   {
                     \int_compare:nNnT
-                      { \tc_rat_compare:VV \l_@@_rs_pv_tl \l_@@_rs_uv_tl }
+                      { \tc_rat_cmp:VV \l_@@_rs_pv_tl \l_@@_rs_uv_tl }
                       >= { 0 }
                       { \bool_set_false:N \l_@@_rs_in_bool }
                   }
@@ -166,12 +166,12 @@
       {
         \bool_set_true:N \l_@@_rs_bnd_bool
         \int_compare:nNnT
-          { \tc_rat_compare:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl } > { 0 }
+          { \tc_rat_cmp:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl } > { 0 }
           { \bool_set_true:N \l_@@_rs_empty_bool }
         \bool_if:nT
           {
             \int_compare_p:n
-              { \tc_rat_compare:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl = 0 }
+              { \tc_rat_cmp:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl = 0 }
             && ! ( \str_if_eq_p:Vn \l_@@_rs_lb_tl { [ }
                    && \str_if_eq_p:Vn \l_@@_rs_rb_tl { ] } )
           }
@@ -197,7 +197,7 @@
     \bool_if:NTF \l_@@_rs_bnd_bool
       {
         \int_compare:nNnTF
-          { \tc_rat_compare:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl } = { 0 }
+          { \tc_rat_cmp:VV \l_@@_rs_lv_tl \l_@@_rs_uv_tl } = { 0 }
           { \tl_set:Nn \l_@@_rs_kind_tl { singleton } }
           {
             \bool_if:nTF

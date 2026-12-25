@@ -37,7 +37,11 @@
 \tl_new:N \l_@@_ag_unit_tl
 \tl_new:N \l_@@_ag_pm_tl
 \tl_new:N \l_@@_ag_norm_tl
+\tl_new:N \l_@@_ag_nkey_tl
 \tl_new:N \l_@@_ag_deg_tl
+\tl_new:N \l_@@_ag_zero_tl
+\tl_new:N \l_@@_ag_two_tl
+\tl_new:N \l_@@_ag_hr_tl
 \tl_new:N \l_@@_ag_num_tl
 \tl_new:N \l_@@_ag_den_tl
 \tl_new:N \l_@@_ag_sin_tl
@@ -49,6 +53,9 @@
 \bool_new:N \l_@@_ag_ok_bool
 \regex_const:Nn \c_@@_ag_pi_regex
   { \A ( [+\-]? \d* ) pi (?: / ( \d+ ) )? \Z }
+\cs_new:Npn \@@_ag_rat_key:nn #1#2
+  { \int_compare:nNnTF {#2} = { 1 } {#1} { #1 / #2 } }
+\cs_new:Npn \@@_ag_rat_fp:nn #1#2 { ( #1 ) / ( #2 ) }
 \cs_new_protected:Npn \@@_ag_parse_pi:
   {
     \tl_set:Ne \l_@@_ag_ang_tl
@@ -56,8 +63,8 @@
     \regex_replace_all:nnN { \s+ } { } \l_@@_ag_ang_tl
     \str_case:VnF \l_@@_ag_ang_tl
       {
-        { 0 } { \tl_set:Nn \l_@@_ag_pm_tl { 0 } }
-        { 0pi } { \tl_set:Nn \l_@@_ag_pm_tl { 0 } }
+        { 0 } { \tl_set:Nn \l_@@_ag_pm_tl { { 0 } { 1 } } }
+        { 0pi } { \tl_set:Nn \l_@@_ag_pm_tl { { 0 } { 1 } } }
       }
       {
         \regex_extract_once:NVNTF \c_@@_ag_pi_regex
@@ -76,7 +83,7 @@
             \tl_if_blank:VT \l_@@_ag_den_tl
               { \tl_set:Nn \l_@@_ag_den_tl { 1 } }
             \tl_set:Ne \l_@@_ag_pm_tl
-              { \tc_rat_div:ee { \l_@@_ag_num_tl } { \l_@@_ag_den_tl } }
+              { \tc_rat_norm:ee { \l_@@_ag_num_tl } { \l_@@_ag_den_tl } }
           }
           {
             \bool_set_false:N \l_@@_ag_ok_bool
@@ -93,7 +100,7 @@
   }
 \cs_new_protected:Npn \@@_ag_lookup:
   {
-    \str_case:VnF \l_@@_ag_norm_tl
+    \str_case:VnF \l_@@_ag_nkey_tl
       {
         { 0 } { \@@_ag_set_vals:nnnn { 0 } { 1 } { 0 } { undefined } }
         { 1/6 } { \@@_ag_set_vals:nnnn
@@ -126,13 +133,21 @@
       }
       {
         \tl_set:Ne \l_@@_ag_sin_tl
-          { \fp_eval:n { round ( sind ( \l_@@_ag_deg_tl ) , 6 ) } }
+          { \fp_eval:n
+            { round ( sind ( \exp_after:wN \@@_ag_rat_fp:nn
+              \l_@@_ag_deg_tl ) , 6 ) } }
         \tl_set:Ne \l_@@_ag_cos_tl
-          { \fp_eval:n { round ( cosd ( \l_@@_ag_deg_tl ) , 6 ) } }
+          { \fp_eval:n
+            { round ( cosd ( \exp_after:wN \@@_ag_rat_fp:nn
+              \l_@@_ag_deg_tl ) , 6 ) } }
         \tl_set:Ne \l_@@_ag_tan_tl
-          { \fp_eval:n { round ( tand ( \l_@@_ag_deg_tl ) , 6 ) } }
+          { \fp_eval:n
+            { round ( tand ( \exp_after:wN \@@_ag_rat_fp:nn
+              \l_@@_ag_deg_tl ) , 6 ) } }
         \tl_set:Ne \l_@@_ag_cot_tl
-          { \fp_eval:n { round ( cotd ( \l_@@_ag_deg_tl ) , 6 ) } }
+          { \fp_eval:n
+            { round ( cotd ( \exp_after:wN \@@_ag_rat_fp:nn
+              \l_@@_ag_deg_tl ) , 6 ) } }
       }
   }
 \cs_new_protected:Npn \fasttrig_angle_define:
@@ -147,6 +162,9 @@
   }
 \cs_new_protected:Npn \fasttrig_angle_solve:
   {
+    \tl_set:Nn \l_@@_ag_zero_tl { { 0 } { 1 } }
+    \tl_set:Nn \l_@@_ag_two_tl { { 2 } { 1 } }
+    \tl_set:Nn \l_@@_ag_hr_tl { { 180 } { 1 } }
     \bool_set_true:N \l_@@_ag_ok_bool
     \tl_set:Ne \l_@@_ag_ang_tl { \tc_object_item:n { angle } }
     \tl_set:Ne \l_@@_ag_unit_tl { \tc_object_item:n { unit } }
@@ -158,7 +176,7 @@
           \l_@@_ag_deg_tl
           {
             \tl_set:Ne \l_@@_ag_pm_tl
-              { \tc_rat_div:en { \l_@@_ag_deg_tl } { 180 } }
+              { \tc_rat_div:VV \l_@@_ag_deg_tl \l_@@_ag_hr_tl }
           }
           {
             \bool_set_false:N \l_@@_ag_ok_bool
@@ -170,7 +188,7 @@
         \bool_if:NT \l_@@_ag_ok_bool
           {
             \tl_set:Ne \l_@@_ag_deg_tl
-              { \tc_rat_mul:en { \l_@@_ag_pm_tl } { 180 } }
+              { \tc_rat_mul:VV \l_@@_ag_pm_tl \l_@@_ag_hr_tl }
           }
       }
     \bool_if:NT \l_@@_ag_ok_bool { \@@_ag_finish: }
@@ -179,30 +197,38 @@
   {
     \tl_set_eq:NN \l_@@_ag_norm_tl \l_@@_ag_pm_tl
     \bool_do_while:nn
-      { \int_compare_p:n { \tc_rat_compare:en { \l_@@_ag_norm_tl } { 0 } < 0 } }
+      {
+        \int_compare_p:n
+          { \tc_rat_cmp:VV \l_@@_ag_norm_tl \l_@@_ag_zero_tl < 0 }
+      }
       {
         \tl_set:Ne \l_@@_ag_norm_tl
-          { \tc_rat_add:en { \l_@@_ag_norm_tl } { 2 } }
+          { \tc_rat_add:VV \l_@@_ag_norm_tl \l_@@_ag_two_tl }
       }
     \bool_do_while:nn
       {
         \int_compare_p:n
-          { \tc_rat_compare:en { \l_@@_ag_norm_tl } { 2 } >= 0 }
+          { \tc_rat_cmp:VV \l_@@_ag_norm_tl \l_@@_ag_two_tl >= 0 }
       }
       {
         \tl_set:Ne \l_@@_ag_norm_tl
-          { \tc_rat_sub:en { \l_@@_ag_norm_tl } { 2 } }
+          { \tc_rat_sub:VV \l_@@_ag_norm_tl \l_@@_ag_two_tl }
       }
+    \tl_set:Ne \l_@@_ag_nkey_tl
+      { \exp_after:wN \@@_ag_rat_key:nn \l_@@_ag_norm_tl }
     \int_set:Nn \l_@@_ag_q_int
       {
         \fp_eval:n
-          { floor ( ( \l_@@_ag_norm_tl ) * 180 / 90 ) + 1 }
+          { floor ( ( \exp_after:wN \@@_ag_rat_fp:nn \l_@@_ag_norm_tl )
+            * 2 ) + 1 }
       }
     \int_compare:nNnT { \l_@@_ag_q_int } > { 4 }
       { \int_set:Nn \l_@@_ag_q_int { 1 } }
     \@@_ag_lookup:
     \tc_object_put:nV { rad } \l_@@_ag_norm_tl
-    \tc_object_put:ne { deg } { \fp_eval:n { \l_@@_ag_deg_tl } }
+    \tc_object_put:ne { deg }
+      { \fp_eval:n
+        { \exp_after:wN \@@_ag_rat_fp:nn \l_@@_ag_deg_tl } }
     \tc_object_put:nV { sin } \l_@@_ag_sin_tl
     \tc_object_put:nV { cos } \l_@@_ag_cos_tl
     \tc_object_put:nV { tan } \l_@@_ag_tan_tl

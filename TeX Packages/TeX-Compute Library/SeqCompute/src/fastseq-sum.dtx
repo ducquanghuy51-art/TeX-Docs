@@ -87,7 +87,7 @@
     \int_compare:nNnTF { \l_@@_sm_b_int } < { \l_@@_sm_a_int }
       { \tc_object_fail:nnn { bad-input } { } { hi } }
       {
-        \tl_set:Nn \l_@@_sm_tot_tl { 0 }
+        \tl_set:Nn \l_@@_sm_tot_tl { { 0 } { 1 } }
         \int_zero:N \l_@@_sm_f_int
         \seq_clear:N \l_@@_sm_ps_seq
         \int_step_inline:nnn { \l_@@_sm_a_int } { \l_@@_sm_b_int }
@@ -95,14 +95,14 @@
             \tc_expr_rat:nnN { \l_@@_sm_expr_tl } { n = ##1 }
               \l_@@_sm_val_tl
             \tl_set:Ne \l_@@_sm_tot_tl
-              { \tc_rat_add:ee { \l_@@_sm_tot_tl } { \l_@@_sm_val_tl } }
+              { \tc_rat_add:VV \l_@@_sm_tot_tl \l_@@_sm_val_tl }
             \seq_put_right:NV \l_@@_sm_ps_seq \l_@@_sm_tot_tl
             \bool_if:nT
               {
                 \l_@@_sm_has_t_bool
                 && \int_compare_p:n { \l_@@_sm_f_int = 0 }
                 && \int_compare_p:n
-                  { \tc_rat_compare:VV \l_@@_sm_tot_tl \l_@@_sm_tgt_tl
+                  { \tc_rat_cmp:VV \l_@@_sm_tot_tl \l_@@_sm_tgt_tl
                     >= 0 }
               }
               { \int_set:Nn \l_@@_sm_f_int {##1} }

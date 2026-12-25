@@ -69,14 +69,17 @@
   {
     \seq_sort:Nn #1
       {
-        \bool_if:nTF
+        \regex_match:nnTF { \A -? \d+ \Z } {##1}
           {
-            \regex_match_p:nn { \A -? \d+ \Z } {##1}
-            && \regex_match_p:nn { \A -? \d+ \Z } {##2}
-          }
-          {
-            \int_compare:nNnTF {##1} > {##2}
-              { \sort_return_swapped: } { \sort_return_same: }
+            \regex_match:nnTF { \A -? \d+ \Z } {##2}
+              {
+                \int_compare:nNnTF {##1} > {##2}
+                  { \sort_return_swapped: } { \sort_return_same: }
+              }
+              {
+                \str_compare:nNnTF {##1} > {##2}
+                  { \sort_return_swapped: } { \sort_return_same: }
+              }
           }
           {
             \str_compare:nNnTF {##1} > {##2}

@@ -44,6 +44,10 @@
 \tl_new:N \l_@@_pr_sn_tl
 \tl_new:N \l_@@_pr_cm_tl
 \tl_new:N \l_@@_pr_qn_tl
+\tl_new:N \l_@@_pr_tmp_tl
+\tl_new:N \l_@@_pr_one_tl
+\tl_new:N \l_@@_pr_two_tl
+\tl_new:N \l_@@_pr_nr_tl
 \int_new:N \l_@@_pr_n_int
 \bool_new:N \l_@@_pr_ap_bool
 \bool_new:N \l_@@_pr_gp_bool
@@ -51,7 +55,7 @@
   {
     \tl_set:Ne #3 { \tc_object_item:n {#1} }
     \tl_if_blank:VTF #3
-      { \tl_set:Nn #3 {#2} }
+      { \tl_set:Nn #3 { {#2} { 1 } } }
       {
         \exp_args:NnV \tc_value_read:nnNTF { rat } #3 #3
           { }
@@ -62,25 +66,18 @@
   {
     \@@_pr_read_rat:nnN { diff } { 0 } \l_@@_pr_d_tl
     \tl_set_eq:NN \l_@@_pr_cm_tl \l_@@_pr_d_tl
+    \tl_set:Ne \l_@@_pr_tmp_tl
+      { \tc_rat_norm:ee { \int_eval:n { \l_@@_pr_n_int - 1 } } { 1 } }
+    \tl_set:Ne \l_@@_pr_tmp_tl
+      { \tc_rat_mul:VV \l_@@_pr_tmp_tl \l_@@_pr_d_tl }
     \tl_set:Ne \l_@@_pr_un_tl
-      {
-        \tc_rat_add:ee { \l_@@_pr_ua_tl }
-          {
-            \tc_rat_mul:ee
-              { \int_eval:n { \l_@@_pr_n_int - 1 } }
-              { \l_@@_pr_d_tl }
-          }
-      }
+      { \tc_rat_add:VV \l_@@_pr_ua_tl \l_@@_pr_tmp_tl }
+    \tl_set:Ne \l_@@_pr_tmp_tl
+      { \tc_rat_add:VV \l_@@_pr_ua_tl \l_@@_pr_un_tl }
+    \tl_set:Ne \l_@@_pr_tmp_tl
+      { \tc_rat_mul:VV \l_@@_pr_nr_tl \l_@@_pr_tmp_tl }
     \tl_set:Ne \l_@@_pr_sn_tl
-      {
-        \tc_rat_div:ee
-          {
-            \tc_rat_mul:ee
-              { \int_use:N \l_@@_pr_n_int }
-              { \tc_rat_add:ee { \l_@@_pr_ua_tl } { \l_@@_pr_un_tl } }
-          }
-          { 2 }
-      }
+      { \tc_rat_div:VV \l_@@_pr_tmp_tl \l_@@_pr_two_tl }
     \bool_set_true:N \l_@@_pr_ap_bool
     \bool_set:Nn \l_@@_pr_gp_bool
       { \tc_rat_if_zero_p:V \l_@@_pr_d_tl }
@@ -90,27 +87,25 @@
     \@@_pr_read_rat:nnN { ratio } { 1 } \l_@@_pr_q_tl
     \tl_set_eq:NN \l_@@_pr_cm_tl \l_@@_pr_q_tl
     \tl_set:Ne \l_@@_pr_qn_tl
-      { \tc_rat_pow:en { \l_@@_pr_q_tl } { \l_@@_pr_n_int - 1 } }
+      { \tc_rat_pow:Vn \l_@@_pr_q_tl { \int_eval:n { \l_@@_pr_n_int - 1 } } }
     \tl_set:Ne \l_@@_pr_un_tl
-      { \tc_rat_mul:ee { \l_@@_pr_ua_tl } { \l_@@_pr_qn_tl } }
-    \int_compare:nNnTF { \tc_rat_compare:en { \l_@@_pr_q_tl } { 1 } } = { 0 }
+      { \tc_rat_mul:VV \l_@@_pr_ua_tl \l_@@_pr_qn_tl }
+    \int_compare:nNnTF { \tc_rat_cmp:VV \l_@@_pr_q_tl \l_@@_pr_one_tl } = { 0 }
       {
         \tl_set:Ne \l_@@_pr_sn_tl
-          { \tc_rat_mul:ee { \l_@@_pr_ua_tl } { \int_use:N \l_@@_pr_n_int } }
+          { \tc_rat_mul:VV \l_@@_pr_ua_tl \l_@@_pr_nr_tl }
         \bool_set_true:N \l_@@_pr_ap_bool
       }
       {
         \tl_set:Ne \l_@@_pr_qn_tl
-          { \tc_rat_pow:en { \l_@@_pr_q_tl } { \l_@@_pr_n_int } }
+          { \tc_rat_pow:Vn \l_@@_pr_q_tl { \int_use:N \l_@@_pr_n_int } }
+        \tl_set:Ne \l_@@_pr_tmp_tl
+          { \tc_rat_sub:VV \l_@@_pr_one_tl \l_@@_pr_qn_tl }
+        \tl_set:Ne \l_@@_pr_tmp_tl
+          { \tc_rat_mul:VV \l_@@_pr_ua_tl \l_@@_pr_tmp_tl }
         \tl_set:Ne \l_@@_pr_sn_tl
-          {
-            \tc_rat_div:ee
-              {
-                \tc_rat_mul:ee { \l_@@_pr_ua_tl }
-                  { \tc_rat_sub:ne { 1 } { \l_@@_pr_qn_tl } }
-              }
-              { \tc_rat_sub:ne { 1 } { \l_@@_pr_q_tl } }
-          }
+          { \tc_rat_div:VV \l_@@_pr_tmp_tl
+            { \tc_rat_sub:VV \l_@@_pr_one_tl \l_@@_pr_q_tl } }
         \bool_set:Nn \l_@@_pr_ap_bool
           { \tc_rat_if_zero_p:V \l_@@_pr_ua_tl }
       }
@@ -148,12 +143,16 @@
   }
 \cs_new_protected:Npn \fastseq_progression_solve:
   {
+    \tl_set:Nn \l_@@_pr_one_tl { { 1 } { 1 } }
+    \tl_set:Nn \l_@@_pr_two_tl { { 2 } { 1 } }
     \tl_set:Ne \l_@@_pr_kind_tl { \tc_object_item:n { kind } }
     \@@_pr_read_rat:nnN { first-term } { 1 } \l_@@_pr_ua_tl
     \tl_set:Ne \l_@@_pr_n_tl { \tc_object_item:n { n } }
     \tl_if_blank:VTF \l_@@_pr_n_tl
       { \int_set:Nn \l_@@_pr_n_int { 1 } }
       { \int_set:Nn \l_@@_pr_n_int { \l_@@_pr_n_tl } }
+    \tl_set:Ne \l_@@_pr_nr_tl
+      { \tc_rat_norm:ee { \int_use:N \l_@@_pr_n_int } { 1 } }
     \str_case:VnF \l_@@_pr_kind_tl
       {
         { ap } { \@@_pr_solve_ap: }
@@ -167,7 +166,7 @@
     \tc_object_put:ne { is-gp }
       { \bool_if:NTF \l_@@_pr_gp_bool { true } { false } }
     \tc_object_put:nV { common } \l_@@_pr_cm_tl
-    \tc_object_put:nn { fraction } { 0 }
+    \tc_object_put:nn { fraction } { { 0 } { 1 } }
   }
 %</code>
 %    \end{macrocode}
