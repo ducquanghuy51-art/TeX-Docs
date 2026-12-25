@@ -1,5 +1,5 @@
 status: failure
-sha: 889db19706b3cf5c9b4fa5fea3c6e39d0b542fb2
+sha: ca1167ee7b00dbf0f61242c921b0354532721c9b
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -22,12 +22,12 @@ tầng nhanh: 0 lỗi, 1 gói
 [G6] ProbCompute: fastprob-user.log: Overfull \hbox (42.24919pt too wide) in paragraph at lines 12--18
 [G6] ProbCompute: fastprob.log: Overfull \hbox (20.13821pt too wide) in paragraph at lines 22--30
 [G6] ProbCompute: fastprob.log: Overfull \hbox (42.24919pt too wide) in paragraph at lines 12--18
-[T7] page-01.png: thiếu dòng trong figures.md5
-[T7] page-02.png: thiếu dòng trong figures.md5
-[T7] page-03.png: thiếu dòng trong figures.md5
-[T7] page-04.png: thiếu dòng trong figures.md5
-[T7] page-05.png: thiếu dòng trong figures.md5
-[T7] page-06.png: thiếu dòng trong figures.md5
-[T7] page-07.png: thiếu dòng trong figures.md5
-[T7] page-08.png: thiếu dòng trong figures.md5
+[T7] page-01.png: thiếu dòng trong figures.md5 (MD5=4510e15b4df777383b7afde0e12d01c8)
+[T7] page-02.png: thiếu dòng trong figures.md5 (MD5=c4c5219cce992c0c964f02debdefab4d)
+[T7] page-03.png: thiếu dòng trong figures.md5 (MD5=5fbe7ca236bb53e6304857b6f9abaebe)
+[T7] page-04.png: thiếu dòng trong figures.md5 (MD5=6cd400b74aea6552fb91c4fa8eea2927)
+[T7] page-05.png: thiếu dòng trong figures.md5 (MD5=92dafcbc8e6023236616c768e6089835)
+[T7] page-06.png: thiếu dòng trong figures.md5 (MD5=2a79ffa40b4e098bfb2c109764e7cadf)
+[T7] page-07.png: thiếu dòng trong figures.md5 (MD5=12d5266cb30645d81cf1933feb3f0864)
+[T7] page-08.png: thiếu dòng trong figures.md5 (MD5=3aadf4e91bcb99f24dcb19040e75bbf9)
 HỎNG: 12 lỗi
