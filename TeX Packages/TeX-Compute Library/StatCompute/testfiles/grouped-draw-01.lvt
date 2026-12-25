@@ -1,0 +1,26 @@
+% T1: Grouped draw; messages raised here: not-solved
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{faststat}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\StatSetup{ locale = en }
+\begin{document}
+\START
+\TEST{grouped-draw-basic}{
+  \par
+  \StatSolveGrouped{ id = p1, a = 3/4, b = -2 }
+  \StatDrawGrouped{ id = p1 }
+  \par
+}
+\TEST{grouped-draw-not-solved}{
+  \StatSetup{ on-error = warning }
+  \StatDefineGrouped{ id = p2, a = 1, b = 2 }
+  \StatDrawGrouped{ id = p2 }
+}
+\END

@@ -1,0 +1,45 @@
+name      = "faststat"
+prefix    = "Stat"
+meaning   = "Thống kê mô tả, dữ liệu ghép nhóm, bảng chéo, hồi quy và biến ngẫu nhiên"
+draw      = true
+tolerance = 1e-6
+
+[objects.Dataset]
+module  = "dataset"
+meaning = "Mẫu dữ liệu rời rạc và thống kê mô tả"
+input   = ["data!", "weights", "op"]
+solve   = { keys = [], fields = { n = "int", mean = "real", median = "real", modes = "list<real>", variance = "real", sd = "real", cv = "real", quartiles = "list<real>", outliers = "list<real>" } }
+draw    = { keys = [], reads = ["n", "mean", "median"] }
+limits  = {}
+uses    = []
+order_example = { data = "{1, 2, 3, 4, 5}" }
+
+[objects.Grouped]
+module  = "grouped"
+meaning = "Mẫu dữ liệu ghép nhóm"
+input   = ["bins!", "freqs!"]
+solve   = { keys = [], fields = { n = "int", midpoints = "list<real>", widths = "list<real>", mean = "real", median = "real", modal-class = "text", variance = "real", sd = "real" } }
+draw    = { keys = [], reads = ["midpoints", "widths", "mean"] }
+limits  = {}
+uses    = []
+order_example = { bins = "{[0,10), [10,20)}", freqs = "{5, 8}" }
+
+[objects.Contingency]
+module  = "contingency"
+meaning = "Bảng chéo, tương quan và hồi quy tuyến tính"
+input   = ["x-vals", "y-vals", "counts"]
+solve   = { keys = [], fields = { total = "int", row-totals = "list<int>", col-totals = "list<int>", mean-x = "real", mean-y = "real", sd-x = "real", sd-y = "real", corr = "real", slope = "real", intercept = "real" } }
+draw    = { keys = [], reads = ["mean-x", "mean-y", "slope", "intercept"] }
+limits  = {}
+uses    = []
+order_example = { x-vals = "{1, 2, 3}", y-vals = "{2, 4, 5}" }
+
+[objects.RV]
+module  = "rv"
+meaning = "Biến ngẫu nhiên rời rạc và phân phối chuẩn"
+input   = ["kind!", "x-vals", "y-vals", "n", "prob"]
+solve   = { keys = [], fields = { mean = "real", variance = "real", sd = "real", cdf = "list<real>", query-prob = "real" } }
+draw    = { keys = [], reads = ["mean", "sd", "cdf"] }
+limits  = {}
+uses    = []
+order_example = { kind = "binomial", n = "5", prob = "0.5" }

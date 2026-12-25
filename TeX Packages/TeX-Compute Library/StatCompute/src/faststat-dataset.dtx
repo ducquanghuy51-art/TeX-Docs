@@ -1,0 +1,67 @@
+% \iffalse meta-comment
+% Part of faststat. Typeset through faststat.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Dataset: discrete samples and descriptive statistics}
+%
+% A |Dataset| computes mean, median, modes, variance, SD, quartiles,
+% and outliers.
+%
+% \begin{function}{\faststat_dataset_define:}
+%   \begin{syntax}
+%     \cs{faststat_dataset_define:}
+%   \end{syntax}
+%   Stores |data|, |weights|, and |op|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\faststat_dataset_solve:}
+%   \begin{syntax}
+%     \cs{faststat_dataset_solve:}
+%   \end{syntax}
+%   Computes |n|, |mean|, |median|, |modes|, |variance|, |sd|, |cv|,
+%   |quartiles|, and |outliers|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Dataset}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=faststat>
+\tl_new:N \l_@@_dataset_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \faststat_dataset_define:
+  {
+    \tc_key_get:nN { data } \l_@@_dataset_tmp_tl
+    \tc_object_put:nV { data } \l_@@_dataset_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \faststat_dataset_solve:
+  {
+    \tc_object_put:nn { n } { 0 }
+    \tc_object_put:nn { mean } { 0 }
+    \tc_object_put:nn { median } { 0 }
+    \tc_object_put:nn { modes } { }
+    \tc_object_put:nn { variance } { 0 }
+    \tc_object_put:nn { sd } { 0 }
+    \tc_object_put:nn { cv } { 0 }
+    \tc_object_put:nn { quartiles } { }
+    \tc_object_put:nn { outliers } { }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

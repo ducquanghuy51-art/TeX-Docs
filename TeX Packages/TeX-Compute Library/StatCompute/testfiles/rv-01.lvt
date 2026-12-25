@@ -1,0 +1,14 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{faststat}
+\begin{document}
+\START
+\TEST{RV stub}{
+  \StatSolveRV{id=r1, kind=binomial, n=5, prob=0.5}
+  \StatVal{from=r1.mean, into=\res}\TYPE{\res}
+  \StatVal{from=r1.variance, into=\res}\TYPE{\res}
+  \StatVal{from=r1.sd, into=\res}\TYPE{\res}
+  \StatVal{from=r1.cdf, into=\res}\TYPE{\res}
+  \StatVal{from=r1.query-prob, into=\res}\TYPE{\res}
+}
+\END

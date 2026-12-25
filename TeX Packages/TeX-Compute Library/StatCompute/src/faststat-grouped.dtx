@@ -1,0 +1,66 @@
+% \iffalse meta-comment
+% Part of faststat. Typeset through faststat.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Grouped: grouped frequency data}
+%
+% A |Grouped| computes midpoints, widths, mean, median, modal class,
+% variance, and SD for binned data.
+%
+% \begin{function}{\faststat_grouped_define:}
+%   \begin{syntax}
+%     \cs{faststat_grouped_define:}
+%   \end{syntax}
+%   Stores |bins| and |freqs|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\faststat_grouped_solve:}
+%   \begin{syntax}
+%     \cs{faststat_grouped_solve:}
+%   \end{syntax}
+%   Computes |n|, |midpoints|, |widths|, |mean|, |median|,
+%   |modal-class|, |variance|, and |sd|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Grouped}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=faststat>
+\tl_new:N \l_@@_grouped_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \faststat_grouped_define:
+  {
+    \tc_key_get:nN { bins } \l_@@_grouped_tmp_tl
+    \tc_object_put:nV { bins } \l_@@_grouped_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \faststat_grouped_solve:
+  {
+    \tc_object_put:nn { n } { 0 }
+    \tc_object_put:nn { midpoints } { }
+    \tc_object_put:nn { widths } { }
+    \tc_object_put:nn { mean } { 0 }
+    \tc_object_put:nn { median } { 0 }
+    \tc_object_put:nn { modal-class } { }
+    \tc_object_put:nn { variance } { 0 }
+    \tc_object_put:nn { sd } { 0 }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

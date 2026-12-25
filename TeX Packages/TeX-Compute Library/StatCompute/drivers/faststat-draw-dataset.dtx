@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of faststat. Typeset through faststat.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Dataset}
+%
+% \cs{StatDrawDataset} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\faststat_dataset_draw:}
+%   \begin{syntax}
+%     \cs{faststat_dataset_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Dataset}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=faststat>
+\fp_new:N \l_@@_dataset_xa_fp
+\fp_new:N \l_@@_dataset_xb_fp
+\cs_new_protected:Npn \faststat_dataset_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { StatDrawDataset }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

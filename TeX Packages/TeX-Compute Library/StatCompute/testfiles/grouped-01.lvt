@@ -1,0 +1,17 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{faststat}
+\begin{document}
+\START
+\TEST{Grouped stub}{
+  \StatSolveGrouped{id=g1, bins={[0,10), [10,20)}, freqs={5, 8}}
+  \StatVal{from=g1.n, into=\res}\TYPE{\res}
+  \StatVal{from=g1.midpoints, into=\res}\TYPE{\res}
+  \StatVal{from=g1.widths, into=\res}\TYPE{\res}
+  \StatVal{from=g1.mean, into=\res}\TYPE{\res}
+  \StatVal{from=g1.median, into=\res}\TYPE{\res}
+  \StatVal{from=g1.modal-class, into=\res}\TYPE{\res}
+  \StatVal{from=g1.variance, into=\res}\TYPE{\res}
+  \StatVal{from=g1.sd, into=\res}\TYPE{\res}
+}
+\END

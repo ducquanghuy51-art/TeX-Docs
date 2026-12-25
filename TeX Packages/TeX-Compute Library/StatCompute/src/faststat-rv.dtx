@@ -1,0 +1,62 @@
+% \iffalse meta-comment
+% Part of faststat. Typeset through faststat.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{RV: discrete random variables}
+%
+% An |RV| computes mean, variance, SD, CDF, and probability queries.
+%
+% \begin{function}{\faststat_rv_define:}
+%   \begin{syntax}
+%     \cs{faststat_rv_define:}
+%   \end{syntax}
+%   Stores |kind|, |x-vals|, |y-vals|, |n|, and |prob|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\faststat_rv_solve:}
+%   \begin{syntax}
+%     \cs{faststat_rv_solve:}
+%   \end{syntax}
+%   Computes |mean|, |variance|, |sd|, |cdf|, and |query-prob|.
+%   Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{RV}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=faststat>
+\tl_new:N \l_@@_rv_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \faststat_rv_define:
+  {
+    \tc_key_get:nN { kind } \l_@@_rv_tmp_tl
+    \tc_object_put:nV { kind } \l_@@_rv_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \faststat_rv_solve:
+  {
+    \tc_object_put:nn { mean } { 0 }
+    \tc_object_put:nn { variance } { 0 }
+    \tc_object_put:nn { sd } { 0 }
+    \tc_object_put:nn { cdf } { }
+    \tc_object_put:nn { query-prob } { 0 }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

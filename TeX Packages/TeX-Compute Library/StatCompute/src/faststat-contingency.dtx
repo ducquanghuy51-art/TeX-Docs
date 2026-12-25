@@ -1,0 +1,68 @@
+% \iffalse meta-comment
+% Part of faststat. Typeset through faststat.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Contingency: bivariate correlation and regression}
+%
+% A |Contingency| handles contingency tables, correlation, and
+% linear regression.
+%
+% \begin{function}{\faststat_contingency_define:}
+%   \begin{syntax}
+%     \cs{faststat_contingency_define:}
+%   \end{syntax}
+%   Stores |x-vals|, |y-vals|, and |counts|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\faststat_contingency_solve:}
+%   \begin{syntax}
+%     \cs{faststat_contingency_solve:}
+%   \end{syntax}
+%   Computes |total|, |row-totals|, |col-totals|, |mean-x|, |mean-y|,
+%   |sd-x|, |sd-y|, |corr|, |slope|, and |intercept|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Contingency}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=faststat>
+\tl_new:N \l_@@_contingency_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \faststat_contingency_define:
+  {
+    \tc_key_get:nN { x-vals } \l_@@_contingency_tmp_tl
+    \tc_object_put:nV { x-vals } \l_@@_contingency_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \faststat_contingency_solve:
+  {
+    \tc_object_put:nn { total } { 0 }
+    \tc_object_put:nn { row-totals } { }
+    \tc_object_put:nn { col-totals } { }
+    \tc_object_put:nn { mean-x } { 0 }
+    \tc_object_put:nn { mean-y } { 0 }
+    \tc_object_put:nn { sd-x } { 0 }
+    \tc_object_put:nn { sd-y } { 0 }
+    \tc_object_put:nn { corr } { 0 }
+    \tc_object_put:nn { slope } { 0 }
+    \tc_object_put:nn { intercept } { 0 }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

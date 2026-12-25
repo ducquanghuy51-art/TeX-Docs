@@ -1,0 +1,19 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{faststat}
+\begin{document}
+\START
+\TEST{Contingency stub}{
+  \StatSolveContingency{id=c1, x-vals={1, 2, 3}, y-vals={2, 4, 5}}
+  \StatVal{from=c1.total, into=\res}\TYPE{\res}
+  \StatVal{from=c1.row-totals, into=\res}\TYPE{\res}
+  \StatVal{from=c1.col-totals, into=\res}\TYPE{\res}
+  \StatVal{from=c1.mean-x, into=\res}\TYPE{\res}
+  \StatVal{from=c1.mean-y, into=\res}\TYPE{\res}
+  \StatVal{from=c1.sd-x, into=\res}\TYPE{\res}
+  \StatVal{from=c1.sd-y, into=\res}\TYPE{\res}
+  \StatVal{from=c1.corr, into=\res}\TYPE{\res}
+  \StatVal{from=c1.slope, into=\res}\TYPE{\res}
+  \StatVal{from=c1.intercept, into=\res}\TYPE{\res}
+}
+\END
