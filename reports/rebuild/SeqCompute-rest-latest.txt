@@ -1,5 +1,5 @@
 status: failure
-sha: 80619b747a8c7afe7b34f99b62b677269e8ad96e
+sha: 4b0d9b2742ddb62de2f79bf0a0e0120d399fca3e
 job: SeqCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -11,29 +11,80 @@ tầng nhanh: 0 lỗi, 1 gói
   SeqCompute: oracle progression --self-test
   SeqCompute: oracle sum --self-test
   SeqCompute: oracle.py
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 894, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in main
-    errors += run_rest_checks(packages)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 820, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 343, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 309, in check_object
-    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
-RuntimeError: SeqCompute/Sum (pdflatex):
-`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-/unpacked/tccore-parse.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-setup.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-command.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-store.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-progression.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-formula.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-sum.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-finance.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SeqCompute/build/unpacked/fastseq-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file job.aux.
-! Missing number, treated as zero.
-<to be read again> 
-                   =
-l.6 ...lveSum{id = c0, expr = {n}, lo = 1, hi = 5}
-                                                  
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
+  SeqCompute: bỏ qua images.py (stub)
+[ctan] SeqCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+Error: failed to find any reference or expectation file for contract-atomic-01!
 
+====================
+Tests failed, zip stage skipped!
+====================
+
+
+[G1] SeqCompute/Finance (pdflatex) c0.schedule: mong đợi '1100,1200,1300', nhận '{1100}{1},{1200}{1},{1300}{1}'
+[G1] SeqCompute/Finance (pdflatex) c1.schedule: mong đợi '1100,1210,1331', nhận '{1100}{1},{1210}{1},{1331}{1}'
+[G1] SeqCompute/Finance (pdflatex) c2.schedule: mong đợi '500,500,500,500', nhận '{500}{1},{500}{1},{500}{1},{500}{1}'
+[G1] SeqCompute/Finance (pdflatex) c3.schedule: mong đợi '100,210,331', nhận '{100}{1},{210}{1},{331}{1}'
+[G1] SeqCompute/Finance (pdflatex) c4.schedule: mong đợi '880,968', nhận '{880}{1},{968}{1}'
+[G1] SeqCompute/Finance (pdflatex) c5.schedule: mong đợi '200,404,15302/25,515201/625', nhận '{200}{1},{404}{1},{15302}{25},{515201}{625}'
+[G1] SeqCompute/Finance (pdflatex) c6.schedule: mong đợi '800,1640', nhận '{800}{1},{1640}{1}'
+[G1] SeqCompute/Finance (pdflatex) c7.schedule: mong đợi '200,200,200,200', nhận '{200}{1},{200}{1},{200}{1},{200}{1}'
+[G1] SeqCompute/Finance (pdflatex) c8.schedule: mong đợi '880,960', nhận '{880}{1},{960}{1}'
+[G1] SeqCompute/Finance (pdflatex) c12.schedule: mong đợi '700,1505', nhận '{700}{1},{1505}{1}'
+[G1] SeqCompute/Finance (pdflatex) c15.schedule: mong đợi '1000,2200,3640,5368', nhận '{1000}{1},{2200}{1},{3640}{1},{5368}{1}'
+[G1] SeqCompute/Finance (pdflatex) c21.schedule: mong đợi '330,363,3993/10', nhận '{330}{1},{363}{1},{3993}{10}'
+[G1] SeqCompute/Finance (pdflatex) c22.schedule: mong đợi '306,7803/25', nhận '{306}{1},{7803}{25}'
+[G1] SeqCompute/Finance (pdflatex) c23.schedule: mong đợi '210,220,230', nhận '{210}{1},{220}{1},{230}{1}'
+[G1] SeqCompute/Finance (pdflatex) c24.schedule: mong đợi '880,960,1040,1120', nhận '{880}{1},{960}{1},{1040}{1},{1120}{1}'
+[G1] SeqCompute/Finance (pdflatex) c25.schedule: mong đợi '210,441/2,9261/40', nhận '{210}{1},{441}{2},{9261}{40}'
+[G1] SeqCompute/Finance (pdflatex) c26.schedule: mong đợi '460,529,12167/20,279841/400', nhận '{460}{1},{529}{1},{12167}{20},{279841}{400}'
+[G1] SeqCompute/Finance (pdflatex) c28.schedule: mong đợi '100,220,364,2684/5', nhận '{100}{1},{220}{1},{364}{1},{2684}{5}'
+[G1] SeqCompute/Finance (pdflatex) c29.schedule: mong đợi '440,480,520,560', nhận '{440}{1},{480}{1},{520}{1},{560}{1}'
+[G1] SeqCompute/Finance (pdflatex) c30.schedule: mong đợi '945,990', nhận '{945}{1},{990}{1}'
+[G1] SeqCompute/finance: còn 128 sai khác nữa
+[G1] SeqCompute/Formula (pdflatex) c0.terms: mong đợi '3,5,7,9,11', nhận '{3}{1},{5}{1},{7}{1},{9}{1},{11}{1}'
+[G1] SeqCompute/Formula (pdflatex) c0.diffs: mong đợi '2,2,2,2', nhận '{2}{1},{2}{1},{2}{1},{2}{1}'
+[G1] SeqCompute/Formula (pdflatex) c1.terms: mong đợi '1,4,9,16', nhận '{1}{1},{4}{1},{9}{1},{16}{1}'
+[G1] SeqCompute/Formula (pdflatex) c1.diffs: mong đợi '3,5,7', nhận '{3}{1},{5}{1},{7}{1}'
+[G1] SeqCompute/Formula (pdflatex) c4.terms: mong đợi '1,4,7,10', nhận '{1}{1},{4}{1},{7}{1},{10}{1}'
+[G1] SeqCompute/Formula (pdflatex) c4.diffs: mong đợi '3,3,3', nhận '{3}{1},{3}{1},{3}{1}'
+[G1] SeqCompute/Formula (pdflatex) c5.terms: mong đợi '6,9', nhận '{6}{1},{9}{1}'
+[G1] SeqCompute/Formula (pdflatex) c7.terms: mong đợi '2,7,12', nhận '{2}{1},{7}{1},{12}{1}'
+[G1] SeqCompute/Formula (pdflatex) c7.diffs: mong đợi '5,5', nhận '{5}{1},{5}{1}'
+[G1] SeqCompute/Formula (pdflatex) c8.terms: mong đợi '1,5,9,13,17,21', nhận '{1}{1},{5}{1},{9}{1},{13}{1},{17}{1},{21}{1}'
+[G1] SeqCompute/Formula (pdflatex) c8.diffs: mong đợi '4,4,4,4,4', nhận '{4}{1},{4}{1},{4}{1},{4}{1},{4}{1}'
+[G1] SeqCompute/Formula (pdflatex) c9.terms: mong đợi '0,2,4,6,8,10', nhận '{0}{1},{2}{1},{4}{1},{6}{1},{8}{1},{10}{1}'
+[G1] SeqCompute/Formula (pdflatex) c9.diffs: mong đợi '2,2,2,2,2', nhận '{2}{1},{2}{1},{2}{1},{2}{1},{2}{1}'
+[G1] SeqCompute/Formula (pdflatex) c10.terms: mong đợi '-9,-13,-17,-21', nhận '{-9}{1},{-13}{1},{-17}{1},{-21}{1}'
+[G1] SeqCompute/Formula (pdflatex) c10.diffs: mong đợi '-4,-4,-4', nhận '{-4}{1},{-4}{1},{-4}{1}'
+[G1] SeqCompute/Formula (pdflatex) c11.terms: mong đợi '-6,-10,-14,-18,-22', nhận '{-6}{1},{-10}{1},{-14}{1},{-18}{1},{-22}{1}'
+[G1] SeqCompute/Formula (pdflatex) c11.diffs: mong đợi '-4,-4,-4,-4', nhận '{-4}{1},{-4}{1},{-4}{1},{-4}{1}'
+[G1] SeqCompute/Formula (pdflatex) c12.terms: mong đợi '-7,-10,-13,-16,-19,-22', nhận '{-7}{1},{-10}{1},{-13}{1},{-16}{1},{-19}{1},{-22}{1}'
+[G1] SeqCompute/Formula (pdflatex) c12.diffs: mong đợi '-3,-3,-3,-3,-3', nhận '{-3}{1},{-3}{1},{-3}{1},{-3}{1},{-3}{1}'
+[G1] SeqCompute/Formula (pdflatex) c13.terms: mong đợi '2,-1,-4,-7,-10,-13', nhận '{2}{1},{-1}{1},{-4}{1},{-7}{1},{-10}{1},{-13}{1}'
+[G1] SeqCompute/formula: còn 293 sai khác nữa
+[G1] SeqCompute/Sum (pdflatex) c0.partials: mong đợi '1,3,6,10,15', nhận '{1}{1},{3}{1},{6}{1},{10}{1},{15}{1}'
+[G1] SeqCompute/Sum (pdflatex) c1.partials: mong đợi '1,4,9,16,25', nhận '{1}{1},{4}{1},{9}{1},{16}{1},{25}{1}'
+[G1] SeqCompute/Sum (pdflatex) c2.partials: mong đợi '1,5,14,30,55', nhận '{1}{1},{5}{1},{14}{1},{30}{1},{55}{1}'
+[G1] SeqCompute/Sum (pdflatex) c3.partials: mong đợi '1,5,12,22,35', nhận '{1}{1},{5}{1},{12}{1},{22}{1},{35}{1}'
+[G1] SeqCompute/Sum (pdflatex) c4.partials: mong đợi '-1,-3,-6,-10,-15', nhận '{-1}{1},{-3}{1},{-6}{1},{-10}{1},{-15}{1}'
+[G1] SeqCompute/Sum (pdflatex) c6.partials: mong đợi '-6,-14', nhận '{-6}{1},{-14}{1}'
+[G1] SeqCompute/Sum (pdflatex) c8.partials: mong đợi '-3,-10', nhận '{-3}{1},{-10}{1}'
+[G1] SeqCompute/Sum (pdflatex) c9.partials: mong đợi '-10,-22', nhận '{-10}{1},{-22}{1}'
+[G1] SeqCompute/Sum (pdflatex) c10.partials: mong đợi '6,15,27,42,60,81', nhận '{6}{1},{15}{1},{27}{1},{42}{1},{60}{1},{81}{1}'
+[G1] SeqCompute/Sum (pdflatex) c12.partials: mong đợi '-9,-22,-39,-60,-85', nhận '{-9}{1},{-22}{1},{-39}{1},{-60}{1},{-85}{1}'
+[G1] SeqCompute/Sum (pdflatex) c13.partials: mong đợi '1,-1,-6,-14,-25,-39', nhận '{1}{1},{-1}{1},{-6}{1},{-14}{1},{-25}{1},{-39}{1}'
+[G1] SeqCompute/Sum (pdflatex) c14.partials: mong đợi '-6,-15,-27,-42', nhận '{-6}{1},{-15}{1},{-27}{1},{-42}{1}'
+[G1] SeqCompute/Sum (pdflatex) c15.partials: mong đợi '2,6', nhận '{2}{1},{6}{1}'
+[G1] SeqCompute/Sum (pdflatex) c18.partials: mong đợi '-9,-22,-39', nhận '{-9}{1},{-22}{1},{-39}{1}'
+[G1] SeqCompute/Sum (pdflatex) c19.partials: mong đợi '-1,-4,-9,-16,-25,-36', nhận '{-1}{1},{-4}{1},{-9}{1},{-16}{1},{-25}{1},{-36}{1}'
+[G1] SeqCompute/Sum (pdflatex) c21.partials: mong đợi '-9,-22,-39,-60,-85,-114', nhận '{-9}{1},{-22}{1},{-39}{1},{-60}{1},{-85}{1},{-114}{1}'
+[G1] SeqCompute/Sum (pdflatex) c22.partials: mong đợi '-2,-8,-18,-32', nhận '{-2}{1},{-8}{1},{-18}{1},{-32}{1}'
+[G1] SeqCompute/Sum (pdflatex) c24.partials: mong đợi '8,18,30,44', nhận '{8}{1},{18}{1},{30}{1},{44}{1}'
+[G1] SeqCompute/Sum (pdflatex) c26.partials: mong đợi '2,6', nhận '{2}{1},{6}{1}'
+[G1] SeqCompute/Sum (pdflatex) c27.partials: mong đợi '0,2,6', nhận '{0}{1},{2}{1},{6}{1}'
+[G1] SeqCompute/sum: còn 144 sai khác nữa
+HỎNG: 64 lỗi
