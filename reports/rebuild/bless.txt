@@ -1,22 +1,11 @@
 status: success
-sha: ebb09dc613407b2979be2d4e3d8796e0d3543773
+sha: 19a13a9c590ea4256484c78c1b9bece425156721
 job: bless
 
-=== IMAGES FuncCompute ===
-ảnh đạt
-=== IMAGES GeoCompute ===
-ảnh đạt
-=== IMAGES GraphCompute ===
-ảnh đạt
 === IMAGES SeqCompute ===
 [T7] page-01.png: ảnh trống (197x158, chỉ 0.00% khác nền)
 [T9] page-01.png: đổi theme probe (197x158, chỉ khác 0.00% < 1%)
 [T7] page-03.png: ảnh trống (197x158, chỉ 0.09% khác nền)
 IMAGES_FAILED=SeqCompute
-=== IMAGES SetCompute ===
-ảnh đạt
 === IMAGES StatCompute ===
-[T7] page-03.png: ảnh trống (197x158, chỉ 0.09% khác nền)
-IMAGES_FAILED=StatCompute
-=== IMAGES TrigCompute ===
 ảnh đạt
