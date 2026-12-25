@@ -1,5 +1,5 @@
-status: cancelled
-sha: 18f8cbf656cbb455726497485732e7296a331c9e
+status: failure
+sha: c422e0fbe5f629ceecfbc788f80873c8e116ec86
 job: SeqCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
