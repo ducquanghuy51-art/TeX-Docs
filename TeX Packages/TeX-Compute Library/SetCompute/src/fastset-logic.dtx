@@ -140,8 +140,8 @@
     \bool_do_while:nn
       {
         ! \seq_if_empty_p:N \l_@@_lg_ops_seq
-        && \str_compare_p:nNe
-          { \seq_item:Nn \l_@@_lg_ops_seq { -1 } } != { ( }
+        && ! \str_if_eq_p:ee
+          { \seq_item:Nn \l_@@_lg_ops_seq { -1 } } { ( }
         && \int_compare_p:n
           {
             \@@_lg_prec:n { \seq_item:Nn \l_@@_lg_ops_seq { -1 } }

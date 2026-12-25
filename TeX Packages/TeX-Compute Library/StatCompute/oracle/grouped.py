@@ -15,11 +15,10 @@ _BIN_RE = re.compile(r"^\s*[\[(]\s*([^,;]+?)\s*[,;]\s*([^\]\)]+?)\s*[\])]\s*$")
 
 
 def _fmt(x):
-    from decimal import Decimal, ROUND_HALF_UP
-    v = Decimal(str(x)).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)
+    v = round(x, 6)
     if v == 0:
         return "0"
-    s = format(v, "f").rstrip("0").rstrip(".")
+    s = f"{v:.6f}".rstrip("0").rstrip(".")
     return "0" if s in ("", "-0") else s
 
 

@@ -64,8 +64,8 @@
     \tl_set:Nn #2 {#1}
     \bool_do_while:nn
       {
-        ! \str_compare_p:nNe
-          { \prop_item:NV \l_@@_tr_par_prop #2 } = { #2 }
+        ! \str_if_eq_p:ee
+          { \prop_item:NV \l_@@_tr_par_prop #2 } { #2 }
       }
       {
         \prop_get:NVN \l_@@_tr_par_prop #2 #2

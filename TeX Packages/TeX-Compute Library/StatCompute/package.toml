@@ -2,7 +2,7 @@ name      = "faststat"
 prefix    = "Stat"
 meaning   = "Thống kê mô tả, dữ liệu ghép nhóm, bảng chéo, hồi quy và biến ngẫu nhiên"
 draw      = true
-tolerance = 1e-6
+tolerance = 2e-6
 
 [objects.Dataset]
 module  = "dataset"

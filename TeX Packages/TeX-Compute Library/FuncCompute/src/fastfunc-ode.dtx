@@ -80,10 +80,10 @@
   }
 \cs_new_protected:Npn \fastfunc_ode_solve:
   {
-    \tl_set:Ne \l_@@_od_eq_tl { \tc_object_item:n { eq } }
-    \seq_set_split:NnV \l_@@_od_mt_seq { = } \l_@@_od_eq_tl
-    \tl_set:Ne \l_@@_od_rhs_tl
-      { \seq_item:Nn \l_@@_od_mt_seq { -1 } }
+    \tl_set:Ne \l_@@_od_rhs_tl { \tc_object_item:n { eq } }
+    \regex_replace_all:nnN { \s+ } { } \l_@@_od_rhs_tl
+    \regex_replace_once:nnN { \A [^=]* = } { } \l_@@_od_rhs_tl
+    \regex_replace_all:nnN { [\{\}] } { } \l_@@_od_rhs_tl
     \tl_set:Ne \l_@@_od_pt_tl { \tc_object_item:n { init-point } }
     \tl_if_blank:VT \l_@@_od_pt_tl
       { \tl_set:Nn \l_@@_od_pt_tl { (0,1) } }

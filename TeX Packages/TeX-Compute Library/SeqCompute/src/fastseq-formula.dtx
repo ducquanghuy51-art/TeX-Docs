@@ -82,11 +82,21 @@
           }
         \tl_clear:N \l_@@_fm_val_tl
         \seq_map_inline:Nn \l_@@_fm_ts_seq
-          { \tl_put_right:Nn \l_@@_fm_val_tl { {##1} } }
+          {
+            \tl_if_empty:NF \l_@@_fm_val_tl
+              { \tl_put_right:Nn \l_@@_fm_val_tl { , } }
+            \tl_put_right:Ne \l_@@_fm_val_tl
+              { \tc_value_val:nn { rat } {##1} }
+          }
         \tc_object_put:nV { terms } \l_@@_fm_val_tl
         \tl_clear:N \l_@@_fm_val_tl
         \seq_map_inline:Nn \l_@@_fm_df_seq
-          { \tl_put_right:Nn \l_@@_fm_val_tl { {##1} } }
+          {
+            \tl_if_empty:NF \l_@@_fm_val_tl
+              { \tl_put_right:Nn \l_@@_fm_val_tl { , } }
+            \tl_put_right:Ne \l_@@_fm_val_tl
+              { \tc_value_val:nn { rat } {##1} }
+          }
         \tc_object_put:nV { diffs } \l_@@_fm_val_tl
         \tc_object_put:nn { limit } { 0 }
         \tc_object_put:nn { converges } { false }

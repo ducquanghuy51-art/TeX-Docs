@@ -203,7 +203,12 @@
     \tc_object_put:nV { payment } \l_@@_fn_pmt_tl
     \tl_clear:N \l_@@_fn_tmp_tl
     \seq_map_inline:Nn \l_@@_fn_sch_seq
-      { \tl_put_right:Nn \l_@@_fn_tmp_tl { {##1} } }
+      {
+        \tl_if_empty:NF \l_@@_fn_tmp_tl
+          { \tl_put_right:Nn \l_@@_fn_tmp_tl { , } }
+        \tl_put_right:Ne \l_@@_fn_tmp_tl
+          { \tc_value_val:nn { rat } {##1} }
+      }
     \tc_object_put:nV { schedule } \l_@@_fn_tmp_tl
   }
 %</code>
