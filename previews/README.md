@@ -1,6 +1,6 @@
 # Xem trước PDF và ảnh render (tự động từ CI)
 
-Cập nhật từ nhánh `rebuild` (job `SampleCompute-rest-latest`, sha `f17acf8`).
+Cập nhật từ nhánh `rebuild-p-prob-o-newton` (job `ProbCompute-rest-latest`, sha `f052b96`).
 
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg-user.pdf)
 - [rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf](rebuild-p-linalg-b/LinAlgCompute/fastlinalg.pdf)
@@ -31,6 +31,8 @@ Cập nhật từ nhánh `rebuild` (job `SampleCompute-rest-latest`, sha `f17acf
 - [rebuild-p-prob-o-count/ProbCompute/fastprob.pdf](rebuild-p-prob-o-count/ProbCompute/fastprob.pdf)
 - [rebuild-p-prob-o-incexc/ProbCompute/fastprob-user.pdf](rebuild-p-prob-o-incexc/ProbCompute/fastprob-user.pdf)
 - [rebuild-p-prob-o-incexc/ProbCompute/fastprob.pdf](rebuild-p-prob-o-incexc/ProbCompute/fastprob.pdf)
+- [rebuild-p-prob-o-newton/ProbCompute/fastprob-user.pdf](rebuild-p-prob-o-newton/ProbCompute/fastprob-user.pdf)
+- [rebuild-p-prob-o-newton/ProbCompute/fastprob.pdf](rebuild-p-prob-o-newton/ProbCompute/fastprob.pdf)
 - [rebuild-p-prob-o-table/ProbCompute/fastprob-user.pdf](rebuild-p-prob-o-table/ProbCompute/fastprob-user.pdf)
 - [rebuild-p-prob-o-table/ProbCompute/fastprob.pdf](rebuild-p-prob-o-table/ProbCompute/fastprob.pdf)
 - [rebuild-p-prob-o-tree/ProbCompute/fastprob-user.pdf](rebuild-p-prob-o-tree/ProbCompute/fastprob-user.pdf)
