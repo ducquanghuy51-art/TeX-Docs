@@ -1,5 +1,5 @@
 status: failure
-sha: 18f8cbf656cbb455726497485732e7296a331c9e
+sha: 80619b747a8c7afe7b34f99b62b677269e8ad96e
 job: GeoCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
