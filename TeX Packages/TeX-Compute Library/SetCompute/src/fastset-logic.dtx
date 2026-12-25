@@ -138,7 +138,7 @@
 \cs_new_protected:Npn \@@_lg_pop_ops:n #1
   {
     \int_set:Nn \l_@@_lg_p_int { \@@_lg_prec:n {#1} }
-    \bool_do_while:nn
+    \bool_while_do:nn
       {
         ! \seq_if_empty_p:N \l_@@_lg_ops_seq
         && ! \str_if_eq_p:ee
@@ -172,7 +172,7 @@
             { -> }
               {
                 \int_set:Nn \l_@@_lg_p_int { \@@_lg_prec:n { -> } }
-                \bool_do_while:nn
+                \bool_while_do:nn
                   {
                     ! \seq_if_empty_p:N \l_@@_lg_ops_seq
                     && \int_compare_p:n
@@ -199,7 +199,7 @@
           }
           { \seq_put_right:Nn \l_@@_lg_rpn_seq {##1} }
       }
-    \bool_do_while:nn { ! \seq_if_empty_p:N \l_@@_lg_ops_seq }
+    \bool_while_do:nn { ! \seq_if_empty_p:N \l_@@_lg_ops_seq }
       {
         \seq_pop_right:NN \l_@@_lg_ops_seq \l_@@_lg_op_tl
         \seq_put_right:NV \l_@@_lg_rpn_seq \l_@@_lg_op_tl
@@ -278,7 +278,7 @@
           {
             \prop_get:NnNTF \l_@@_lg_env_prop {##1} \l_@@_lg_tmp_tl
               { \seq_put_right:NV \l_@@_lg_stk_seq \l_@@_lg_tmp_tl }
-              { \@@_lg_fail:n { unknown-var-##1 } }
+              { \@@_lg_fail:n { unknown-var } }
           }
       }
     \seq_pop_right:NN \l_@@_lg_stk_seq \l_@@_lg_tmp_tl

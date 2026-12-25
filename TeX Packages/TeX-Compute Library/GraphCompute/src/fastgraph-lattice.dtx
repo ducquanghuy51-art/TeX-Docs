@@ -83,7 +83,7 @@
   {
     \@@_lt_xy:nNN {#2} \l_@@_lt_xc_int \l_@@_lt_yc_int
     \bool_set_true:N \l_@@_lt_go_bool
-    \bool_do_while:nn
+    \bool_while_do:nn
       {
         \l_@@_lt_go_bool
         && \int_compare_p:n { \seq_count:N #1 >= 2 }
@@ -106,7 +106,7 @@
     \int_compare:nNnTF { \l_@@_lt_ya_int } = { 0 }
       { \int_set_eq:NN #3 \l_@@_lt_xa_int }
       {
-        \bool_do_while:nn
+        \bool_while_do:nn
           { \int_compare_p:n { \l_@@_lt_ya_int > 0 } }
           {
             \int_set:Nn \l_@@_lt_xb_int
@@ -213,10 +213,7 @@
     \seq_map_inline:Nn \l_@@_lt_hull_seq
       { \seq_put_right:Nn \l_@@_lt_raw_seq { (##1) } }
     \tc_object_put:ne { hull }
-      { \seq_use:Nn \l_@@_lt_raw_seq { , }
-        |p=\seq_use:Nn \l_@@_lt_pts_seq {;}
-        |l=\seq_use:Nn \l_@@_lt_lo_seq {;}
-        |h=\seq_use:Nn \l_@@_lt_hi_seq {;} }
+      { \seq_use:Nn \l_@@_lt_raw_seq { , } }
     \tc_object_put:ne { area }
       { \tc_rat_norm:ee { \int_use:N \l_@@_lt_area_int } { 2 } }
     \tc_object_put:ne { interior } { \int_use:N \l_@@_lt_int_int }

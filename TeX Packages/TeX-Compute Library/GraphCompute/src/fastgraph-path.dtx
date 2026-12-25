@@ -209,7 +209,7 @@
           { \tc_rat_norm:ee { \l_@@_pt_tmp_tl } { 1 } }
         \seq_clear:N \l_@@_pt_pth_seq
         \tl_set_eq:NN \l_@@_pt_cur_tl \l_@@_pt_dst_tl
-        \bool_do_while:nn
+        \bool_while_do:nn
           { \prop_if_in_p:NV \l_@@_pt_prv_prop \l_@@_pt_cur_tl }
           {
             \seq_put_left:NV \l_@@_pt_pth_seq \l_@@_pt_cur_tl
