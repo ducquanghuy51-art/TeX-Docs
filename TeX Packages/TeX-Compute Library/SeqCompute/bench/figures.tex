@@ -9,7 +9,7 @@
 \begin{document}
 \paperwidth=10cm\paperheight=8cm
 \ifdefined\pdfpagewidth\pdfpagewidth=10cm\pdfpageheight=8cm\fi
-\SeqSolveProgression{id = f1, a = 3/4, b = -2}
+\SeqSolveProgression{id = f1, kind = ap, first-term = 1, diff = 2, n = 5}
 \SeqDrawProgression{id = f1}
 \newpage
 \SeqSolveFormula{id = f2, a = 3/4, b = -2}
@@ -18,6 +18,6 @@
 \SeqSolveSum{id = f3, a = 3/4, b = -2}
 \SeqDrawSum{id = f3}
 \newpage
-\SeqSolveFinance{id = f4, a = 3/4, b = -2}
+\SeqSolveFinance{id = f4, kind = compound, principal = 1000, rate = 1/10, periods = 3}
 \SeqDrawFinance{id = f4}
 \end{document}

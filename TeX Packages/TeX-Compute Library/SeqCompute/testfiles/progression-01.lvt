@@ -3,7 +3,7 @@
 \usepackage{fastseq}
 \begin{document}
 \START
-\TEST{Progression stub}{
+\TEST{Progression AP}{
   \SeqSolveProgression{id=p1, kind=ap, first-term=1, diff=2, n=5}
   \SeqVal{from=p1.term-n, into=\res}\TYPE{\res}
   \SeqVal{from=p1.sum-n, into=\res}\TYPE{\res}
@@ -11,5 +11,11 @@
   \SeqVal{from=p1.is-gp, into=\res}\TYPE{\res}
   \SeqVal{from=p1.common, into=\res}\TYPE{\res}
   \SeqVal{from=p1.fraction, into=\res}\TYPE{\res}
+}
+\TEST{Progression GP}{
+  \SeqSolveProgression{id=p2, kind=gp, first-term=2, ratio=3, n=4}
+  \SeqVal{from=p2.term-n, into=\res}\TYPE{\res}
+  \SeqVal{from=p2.sum-n, into=\res}\TYPE{\res}
+  \SeqVal{from=p2.is-gp, into=\res}\TYPE{\res}
 }
 \END

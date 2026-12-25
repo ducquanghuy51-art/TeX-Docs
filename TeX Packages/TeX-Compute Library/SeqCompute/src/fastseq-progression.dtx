@@ -6,7 +6,8 @@
 %
 % \section{Progression: arithmetic and geometric progressions}
 %
-% A |Progression| handles AP, GP, progression checks, and repeating decimals.
+% A |Progression| computes exact $u_n$, $S_n$, common difference or
+% ratio, and AP/GP classification using \pkg{tccore} rationals.
 %
 % \begin{function}{\fastseq_progression_define:}
 %   \begin{syntax}
@@ -33,29 +34,139 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastseq>
-\tl_new:N \l_@@_progression_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_pr_kind_tl
+\tl_new:N \l_@@_pr_ua_tl
+\tl_new:N \l_@@_pr_d_tl
+\tl_new:N \l_@@_pr_q_tl
+\tl_new:N \l_@@_pr_n_tl
+\tl_new:N \l_@@_pr_tm_tl
+\tl_new:N \l_@@_pr_un_tl
+\tl_new:N \l_@@_pr_sn_tl
+\tl_new:N \l_@@_pr_cm_tl
+\tl_new:N \l_@@_pr_qn_tl
+\int_new:N \l_@@_pr_n_int
+\bool_new:N \l_@@_pr_ap_bool
+\bool_new:N \l_@@_pr_gp_bool
+\cs_new_protected:Npn \@@_pr_read_rat:nnN #1#2#3
+  {
+    \tl_set:Ne #3 { \tc_object_item:n {#1} }
+    \tl_if_blank:VTF #3
+      { \tl_set:Nn #3 {#2} }
+      {
+        \exp_args:NnV \tc_value_read:nnNTF { rat } #3 #3
+          { }
+          { \tc_object_fail:nnn { bad-input } {#1} {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_pr_solve_ap:
+  {
+    \@@_pr_read_rat:nnN { diff } { 0 } \l_@@_pr_d_tl
+    \tl_set_eq:NN \l_@@_pr_cm_tl \l_@@_pr_d_tl
+    \tl_set:Ne \l_@@_pr_un_tl
+      {
+        \tc_rat_add:ee { \l_@@_pr_ua_tl }
+          {
+            \tc_rat_mul:ee
+              { \int_eval:n { \l_@@_pr_n_int - 1 } }
+              { \l_@@_pr_d_tl }
+          }
+      }
+    \tl_set:Ne \l_@@_pr_sn_tl
+      {
+        \tc_rat_div:ee
+          {
+            \tc_rat_mul:ee
+              { \int_use:N \l_@@_pr_n_int }
+              { \tc_rat_add:ee { \l_@@_pr_ua_tl } { \l_@@_pr_un_tl } }
+          }
+          { 2 }
+      }
+    \bool_set_true:N \l_@@_pr_ap_bool
+    \bool_set:Nn \l_@@_pr_gp_bool
+      { \tc_rat_if_zero_p:V \l_@@_pr_d_tl }
+  }
+\cs_new_protected:Npn \@@_pr_solve_gp:
+  {
+    \@@_pr_read_rat:nnN { ratio } { 1 } \l_@@_pr_q_tl
+    \tl_set_eq:NN \l_@@_pr_cm_tl \l_@@_pr_q_tl
+    \tl_set:Ne \l_@@_pr_qn_tl
+      { \tc_rat_pow:en { \l_@@_pr_q_tl } { \l_@@_pr_n_int - 1 } }
+    \tl_set:Ne \l_@@_pr_un_tl
+      { \tc_rat_mul:ee { \l_@@_pr_ua_tl } { \l_@@_pr_qn_tl } }
+    \int_compare:nNnTF { \tc_rat_compare:en { \l_@@_pr_q_tl } { 1 } } = { 0 }
+      {
+        \tl_set:Ne \l_@@_pr_sn_tl
+          { \tc_rat_mul:ee { \l_@@_pr_ua_tl } { \int_use:N \l_@@_pr_n_int } }
+        \bool_set_true:N \l_@@_pr_ap_bool
+      }
+      {
+        \tl_set:Ne \l_@@_pr_qn_tl
+          { \tc_rat_pow:en { \l_@@_pr_q_tl } { \l_@@_pr_n_int } }
+        \tl_set:Ne \l_@@_pr_sn_tl
+          {
+            \tc_rat_div:ee
+              {
+                \tc_rat_mul:ee { \l_@@_pr_ua_tl }
+                  { \tc_rat_sub:ne { 1 } { \l_@@_pr_qn_tl } }
+              }
+              { \tc_rat_sub:ne { 1 } { \l_@@_pr_q_tl } }
+          }
+        \bool_set:Nn \l_@@_pr_ap_bool
+          { \tc_rat_if_zero_p:V \l_@@_pr_ua_tl }
+      }
+    \bool_set_true:N \l_@@_pr_gp_bool
+  }
 \cs_new_protected:Npn \fastseq_progression_define:
   {
-    \tc_key_get:nN { kind } \l_@@_progression_tmp_tl
-    \tc_object_put:nV { kind } \l_@@_progression_tmp_tl
+    \tc_key_get:nN { kind } \l_@@_pr_kind_tl
+    \tc_object_put:nV { kind } \l_@@_pr_kind_tl
+    \tc_key_if_given:nT { first-term }
+      {
+        \tc_key_get:nN { first-term } \l_@@_pr_ua_tl
+        \tc_object_put:nV { first-term } \l_@@_pr_ua_tl
+      }
+    \tc_key_if_given:nT { diff }
+      {
+        \tc_key_get:nN { diff } \l_@@_pr_d_tl
+        \tc_object_put:nV { diff } \l_@@_pr_d_tl
+      }
+    \tc_key_if_given:nT { ratio }
+      {
+        \tc_key_get:nN { ratio } \l_@@_pr_q_tl
+        \tc_object_put:nV { ratio } \l_@@_pr_q_tl
+      }
+    \tc_key_if_given:nT { n }
+      {
+        \tc_key_get:nN { n } \l_@@_pr_n_tl
+        \tc_object_put:nV { n } \l_@@_pr_n_tl
+      }
+    \tc_key_if_given:nT { terms }
+      {
+        \tc_key_get:nN { terms } \l_@@_pr_tm_tl
+        \tc_object_put:nV { terms } \l_@@_pr_tm_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastseq_progression_solve:
   {
-    \tc_object_put:nn { term-n } { 0 }
-    \tc_object_put:nn { sum-n } { 0 }
-    \tc_object_put:nn { is-ap } { false }
-    \tc_object_put:nn { is-gp } { false }
-    \tc_object_put:nn { common } { 0 }
+    \tl_set:Ne \l_@@_pr_kind_tl { \tc_object_item:n { kind } }
+    \@@_pr_read_rat:nnN { first-term } { 1 } \l_@@_pr_ua_tl
+    \tl_set:Ne \l_@@_pr_n_tl { \tc_object_item:n { n } }
+    \tl_if_blank:VTF \l_@@_pr_n_tl
+      { \int_set:Nn \l_@@_pr_n_int { 1 } }
+      { \int_set:Nn \l_@@_pr_n_int { \l_@@_pr_n_tl } }
+    \str_case:VnF \l_@@_pr_kind_tl
+      {
+        { ap } { \@@_pr_solve_ap: }
+        { gp } { \@@_pr_solve_gp: }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { kind } }
+    \tc_object_put:nV { term-n } \l_@@_pr_un_tl
+    \tc_object_put:nV { sum-n } \l_@@_pr_sn_tl
+    \tc_object_put:ne { is-ap }
+      { \bool_if:NTF \l_@@_pr_ap_bool { true } { false } }
+    \tc_object_put:ne { is-gp }
+      { \bool_if:NTF \l_@@_pr_gp_bool { true } { false } }
+    \tc_object_put:nV { common } \l_@@_pr_cm_tl
     \tc_object_put:nn { fraction } { 0 }
   }
 %</code>

@@ -6,7 +6,8 @@
 %
 % \section{Finance: simple, compound, annuity, and loan}
 %
-% A |Finance| computes future/present values, interest, and schedules.
+% A |Finance| computes exact future/present values, interest, periodic
+% payment, and balance schedules using \pkg{tccore} rationals.
 %
 % \begin{function}{\fastseq_finance_define:}
 %   \begin{syntax}
@@ -33,29 +34,178 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastseq>
-\tl_new:N \l_@@_finance_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_fn_kind_tl
+\tl_new:N \l_@@_fn_p_tl
+\tl_new:N \l_@@_fn_r_tl
+\tl_new:N \l_@@_fn_n_tl
+\tl_new:N \l_@@_fn_pmt_tl
+\tl_new:N \l_@@_fn_fv_tl
+\tl_new:N \l_@@_fn_bal_tl
+\tl_new:N \l_@@_fn_opr_tl
+\tl_new:N \l_@@_fn_fac_tl
+\seq_new:N \l_@@_fn_sch_seq
+\int_new:N \l_@@_fn_n_int
+\cs_new_protected:Npn \@@_fn_read_rat:nnN #1#2#3
+  {
+    \tl_set:Ne #3 { \tc_object_item:n {#1} }
+    \tl_if_blank:VTF #3
+      { \tl_set:Nn #3 {#2} }
+      {
+        \exp_args:NnV \tc_value_read:nnNTF { rat } #3 #3
+          { }
+          { \tc_object_fail:nnn { bad-input } {#1} {#1} }
+      }
+  }
+\cs_new_protected:Npn \@@_fn_simple:
+  {
+    \tl_set:Ne \l_@@_fn_fv_tl
+      {
+        \tc_rat_mul:ee { \l_@@_fn_p_tl }
+          {
+            \tc_rat_add:ne { 1 }
+              { \tc_rat_mul:ee { \l_@@_fn_r_tl }
+                  { \int_use:N \l_@@_fn_n_int } }
+          }
+      }
+    \int_step_inline:nn { \l_@@_fn_n_int }
+      {
+        \seq_put_right:Ne \l_@@_fn_sch_seq
+          {
+            \tc_rat_mul:ee { \l_@@_fn_p_tl }
+              { \tc_rat_add:ne { 1 }
+                  { \tc_rat_mul:en { \l_@@_fn_r_tl } {##1} } }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_fn_compound:
+  {
+    \tl_set_eq:NN \l_@@_fn_bal_tl \l_@@_fn_p_tl
+    \int_step_inline:nn { \l_@@_fn_n_int }
+      {
+        \tl_set:Ne \l_@@_fn_bal_tl
+          { \tc_rat_mul:ee { \l_@@_fn_bal_tl } { \l_@@_fn_opr_tl } }
+        \seq_put_right:NV \l_@@_fn_sch_seq \l_@@_fn_bal_tl
+      }
+    \tl_set_eq:NN \l_@@_fn_fv_tl \l_@@_fn_bal_tl
+  }
+\cs_new_protected:Npn \@@_fn_annuity:
+  {
+    \tl_set:Nn \l_@@_fn_bal_tl { 0 }
+    \int_step_inline:nn { \l_@@_fn_n_int }
+      {
+        \tl_set:Ne \l_@@_fn_bal_tl
+          {
+            \tc_rat_add:ee
+              { \tc_rat_mul:ee { \l_@@_fn_bal_tl } { \l_@@_fn_opr_tl } }
+              { \l_@@_fn_pmt_tl }
+          }
+        \seq_put_right:NV \l_@@_fn_sch_seq \l_@@_fn_bal_tl
+      }
+    \tl_set_eq:NN \l_@@_fn_fv_tl \l_@@_fn_bal_tl
+  }
+\cs_new_protected:Npn \@@_fn_loan:
+  {
+    \int_compare:nNnTF { \l_@@_fn_n_int } = { 0 }
+      { \tl_set:Nn \l_@@_fn_pmt_tl { 0 } }
+      {
+        \tc_rat_if_zero:VTF \l_@@_fn_r_tl
+          {
+            \tl_set:Ne \l_@@_fn_pmt_tl
+              { \tc_rat_div:ee { \l_@@_fn_p_tl }
+                  { \int_use:N \l_@@_fn_n_int } }
+          }
+          {
+            \tl_set:Ne \l_@@_fn_fac_tl
+              { \tc_rat_pow:en { \l_@@_fn_opr_tl } { \l_@@_fn_n_int } }
+            \tl_set:Ne \l_@@_fn_pmt_tl
+              {
+                \tc_rat_div:ee
+                  {
+                    \tc_rat_mul:ee
+                      { \tc_rat_mul:ee { \l_@@_fn_p_tl } { \l_@@_fn_r_tl } }
+                      { \l_@@_fn_fac_tl }
+                  }
+                  { \tc_rat_sub:en { \l_@@_fn_fac_tl } { 1 } }
+              }
+          }
+      }
+    \tl_set:Ne \l_@@_fn_fv_tl
+      { \tc_rat_mul:ee { \l_@@_fn_pmt_tl } { \int_use:N \l_@@_fn_n_int } }
+    \tl_set_eq:NN \l_@@_fn_bal_tl \l_@@_fn_p_tl
+    \int_step_inline:nn { \l_@@_fn_n_int }
+      {
+        \tl_set:Ne \l_@@_fn_bal_tl
+          {
+            \tc_rat_sub:ee
+              { \tc_rat_mul:ee { \l_@@_fn_bal_tl } { \l_@@_fn_opr_tl } }
+              { \l_@@_fn_pmt_tl }
+          }
+        \seq_put_right:NV \l_@@_fn_sch_seq \l_@@_fn_bal_tl
+      }
+  }
 \cs_new_protected:Npn \fastseq_finance_define:
   {
-    \tc_key_get:nN { kind } \l_@@_finance_tmp_tl
-    \tc_object_put:nV { kind } \l_@@_finance_tmp_tl
+    \tc_key_get:nN { kind } \l_@@_fn_kind_tl
+    \tc_object_put:nV { kind } \l_@@_fn_kind_tl
+    \tc_key_if_given:nT { principal }
+      {
+        \tc_key_get:nN { principal } \l_@@_fn_p_tl
+        \tc_object_put:nV { principal } \l_@@_fn_p_tl
+      }
+    \tc_key_if_given:nT { rate }
+      {
+        \tc_key_get:nN { rate } \l_@@_fn_r_tl
+        \tc_object_put:nV { rate } \l_@@_fn_r_tl
+      }
+    \tc_key_if_given:nT { periods }
+      {
+        \tc_key_get:nN { periods } \l_@@_fn_n_tl
+        \tc_object_put:nV { periods } \l_@@_fn_n_tl
+      }
+    \tc_key_if_given:nT { payment }
+      {
+        \tc_key_get:nN { payment } \l_@@_fn_pmt_tl
+        \tc_object_put:nV { payment } \l_@@_fn_pmt_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastseq_finance_solve:
   {
-    \tc_object_put:nn { future-value } { 0 }
-    \tc_object_put:nn { present-value } { 0 }
-    \tc_object_put:nn { interest } { 0 }
-    \tc_object_put:nn { payment } { 0 }
-    \tc_object_put:nn { schedule } { }
+    \tl_set:Ne \l_@@_fn_kind_tl { \tc_object_item:n { kind } }
+    \@@_fn_read_rat:nnN { principal } { 0 } \l_@@_fn_p_tl
+    \@@_fn_read_rat:nnN { rate } { 0 } \l_@@_fn_r_tl
+    \@@_fn_read_rat:nnN { payment } { 0 } \l_@@_fn_pmt_tl
+    \tl_set:Ne \l_@@_fn_n_tl { \tc_object_item:n { periods } }
+    \tl_if_blank:VTF \l_@@_fn_n_tl
+      { \int_set:Nn \l_@@_fn_n_int { 1 } }
+      { \int_set:Nn \l_@@_fn_n_int { \l_@@_fn_n_tl } }
+    \tl_set:Ne \l_@@_fn_opr_tl { \tc_rat_add:ne { 1 } { \l_@@_fn_r_tl } }
+    \seq_clear:N \l_@@_fn_sch_seq
+    \str_case:VnF \l_@@_fn_kind_tl
+      {
+        { simple } { \@@_fn_simple: }
+        { compound } { \@@_fn_compound: }
+        { annuity } { \@@_fn_annuity: }
+        { loan } { \@@_fn_loan: }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { kind } }
+    \tc_object_put:nV { future-value } \l_@@_fn_fv_tl
+    \tc_object_put:nV { present-value } \l_@@_fn_p_tl
+    \str_if_eq:VnTF \l_@@_fn_kind_tl { annuity }
+      {
+        \tc_object_put:ne { interest }
+          {
+            \tc_rat_sub:ee { \l_@@_fn_fv_tl }
+              { \tc_rat_mul:ee { \l_@@_fn_pmt_tl }
+                  { \int_use:N \l_@@_fn_n_int } }
+          }
+      }
+      {
+        \tc_object_put:ne { interest }
+          { \tc_rat_sub:ee { \l_@@_fn_fv_tl } { \l_@@_fn_p_tl } }
+      }
+    \tc_object_put:nV { payment } \l_@@_fn_pmt_tl
+    \tc_object_put:ne { schedule }
+      { \seq_use:Nn \l_@@_fn_sch_seq { , } }
   }
 %</code>
 %    \end{macrocode}
