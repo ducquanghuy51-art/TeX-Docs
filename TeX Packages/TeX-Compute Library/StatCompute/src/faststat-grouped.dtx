@@ -56,7 +56,10 @@
 \fp_new:N \l_@@_gp_f_fp
 \bool_new:N \l_@@_gp_done_bool
 \regex_const:Nn \c_@@_gp_bin_regex
-  { [\[\(] \s* ( [^,;\s]+ ) \s* [,;] \s* ( [^\]\)\s]+ ) \s* [\]\)] }
+  { (?: \[ | \( ) \s* ( [^,;\s]+ ) \s* [,;] \s* ( [^\]\)\s]+ )
+    \s* (?: \] | \) ) }
+\regex_const:Nn \c_@@_gp_all_regex
+  { (?: \[ | \( ) [^\]\)]+ (?: \] | \) ) }
 \cs_new_protected:Npn \faststat_grouped_define:
   {
     \tc_key_get:nN { bins } \l_@@_gp_bs_tl
@@ -68,7 +71,7 @@
   {
     \tl_set:Ne \l_@@_gp_bs_tl { \tc_object_item:n { bins } }
     \tl_set:Ne \l_@@_gp_fs_tl { \tc_object_item:n { freqs } }
-    \regex_extract_all:NVN \c_@@_gp_bin_regex
+    \regex_extract_all:NVN \c_@@_gp_all_regex
       \l_@@_gp_bs_tl \l_@@_gp_bs_seq
     \seq_clear:N \l_@@_gp_fs_seq
     \seq_set_split:NnV \l_@@_gp_mt_seq { , } \l_@@_gp_fs_tl
@@ -78,8 +81,12 @@
         \tl_if_blank:VF \l_@@_gp_tmp_tl
           { \seq_put_right:NV \l_@@_gp_fs_seq \l_@@_gp_tmp_tl }
       }
-    \int_compare:nNnTF
-      { \seq_count:N \l_@@_gp_bs_seq } = { \seq_count:N \l_@@_gp_fs_seq }
+    \bool_if:nTF
+      {
+        \int_compare_p:n { \seq_count:N \l_@@_gp_bs_seq > 0 }
+        && \int_compare_p:n
+          { \seq_count:N \l_@@_gp_bs_seq = \seq_count:N \l_@@_gp_fs_seq }
+      }
       { \@@_gp_compute: }
       { \tc_object_fail:nnn { bad-input } { } { bins } }
   }

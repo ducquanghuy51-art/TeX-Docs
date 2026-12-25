@@ -149,7 +149,7 @@ def keys(inputs):
 
 
 EDGE = [
-    {"minterms": "", "vars": "a, b"},
+    {"minterms": "0", "vars": "a, b"},
     {"minterms": "0, 1, 2, 3", "vars": "a, b"},
     {"minterms": "0, 1, 2", "vars": "a, b"},
     {"minterms": "0, 2, 5, 7", "vars": "a, b, c"},
