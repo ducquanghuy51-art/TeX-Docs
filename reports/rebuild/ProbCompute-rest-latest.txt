@@ -1,5 +1,5 @@
 status: failure
-sha: c39171e1cfccb780708b6a1ea55c85c6e7de5047
+sha: 3b16db65690f99d332c9cbb265c38080a25c9389
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -26,9 +26,15 @@ Traceback (most recent call last):
   File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py", line 183, in main
     errors, explained, timings = check_package(root, categories=cats, time_mode=args.time)
                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py", line 138, in check_package
-    selected = categories or list(profile.CATEGORIES.keys())
-                                  ^^^^^^^^^^^^^^^^^^
-AttributeError: module 'tc_legacy_ProbCompute' has no attribute 'CATEGORIES'
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py", line 152, in check_package
+    new_src = _build_new_tex(manifest, obj_mod, cases)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py", line 100, in _build_new_tex
+    key_str = obj_mod.keys(inputs)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompute/oracle/incexc.py", line 144, in keys
+    parts = ", ".join(f"{k}:{v}" for k, v in inputs["sets"].items())
+                                             ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'items'
 
 HỎNG: 1 lỗi
