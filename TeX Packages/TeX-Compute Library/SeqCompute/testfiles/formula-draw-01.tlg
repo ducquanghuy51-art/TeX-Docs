@@ -3,13 +3,19 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: formula-draw-basic
 ============================================================
-draw begin window 0,6,-1,12
+draw begin window -0.5,10,-0.5,6
+draw grid grid 1
 draw axes axis xy
-draw point point (1,3) 
-draw point point (2,5) 
-draw point point (3,7) 
-draw point point (4,9) 
-draw point point (5,11) 
+draw path curve (1,1.2)--(2.5,2.1);(2.5,2.1)--(4,3);(4,3)--(5.5,3.9);(5.5,3.9)--(7,4.8);
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (1,1.2) $u_1$
+draw point point (2.5,2.1) 
+draw point point (4,3) 
+draw point point (5.5,3.9) 
+draw point point (7,4.8) $u_5$
 draw end window 
 ============================================================
 ============================================================

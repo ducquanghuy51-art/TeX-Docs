@@ -3,13 +3,20 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: sum-draw-basic
 ============================================================
-draw begin window 0,6,0,6
+draw begin window -0.5,6,-0.5,6
+draw grid grid 1
 draw axes axis xy
 draw bar bar x=0.8 w=0.4 h=1
 draw bar bar x=1.8 w=0.4 h=2
 draw bar bar x=2.8 w=0.4 h=3
 draw bar bar x=3.8 w=0.4 h=4
 draw bar bar x=4.8 w=0.4 h=5
+draw path curve (1,1)--(2,2);(2,2)--(3,3);(3,3)--(4,4);(4,4)--(5,5);
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (5,5) $S_5$
 draw end window 
 ============================================================
 ============================================================
