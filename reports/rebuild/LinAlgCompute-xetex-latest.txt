@@ -1,5 +1,5 @@
 status: failure
-sha: 234f170f4e10d3dbe5657a1d886671ac9eaeaf2e
+sha: 875dffa08d1dd07ccd6b5fae38c68d3b29228cff
 job: LinAlgCompute-xetex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -18,8 +18,6 @@ Running checks on
           --> failed
 
   objective-draw-01 (9/14)
-          --> failed
-
   reaction-01 (10/14)
   region-01 (11/14)
   region-draw-01 (12/14)
@@ -28,7 +26,6 @@ Running checks on
 
   Check failed with difference files
   - ./build/test/objective-01.xetex.diff
-  - ./build/test/objective-draw-01.xetex.diff
 
 
 HỎNG: 1 lỗi
