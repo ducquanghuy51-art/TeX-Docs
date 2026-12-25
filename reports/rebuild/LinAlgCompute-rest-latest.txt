@@ -1,5 +1,5 @@
 status: failure
-sha: 1c5c16f2fa050dd71953f77071ced54c6a0071f8
+sha: 7fdf9f6cf5127feb63d7541621b6bb83837584a2
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -13,20 +13,18 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
 [doc] LinAlgCompute: `l3build doc` trả mã 1
- \T5/lmtt/m/n/9 \__fastlinalg_d_eval:eN { \l__fastlinalg_d_xname_tl
- } \l__fastlinalg_d_a_fp 
+l \hbox (36.74092pt too wide) in paragraph at lines 423--423
+ [][]            \T5/lmtt/m/n/9 \prop_get:NnN \l__fastlinalg_rxn_coef_prop {##1
+} \l__fastlinalg_rxn_cell_tl 
+) (./fastlinalg-api.dtx [60] [61] [62] [63]) (./fastlinalg-draw.dtx)
+(./fastlinalg-draw-system.dtx [64]
+Overfull \hbox (3.66599pt too wide) in paragraph at lines 240--240
+ [][]        \T5/lmtt/m/n/9 \prop_get:NnN \l__fastlinalg_parse_prop { #1 .p } \
+l__fastlinalg_cell_tl 
 
-Overfull \hbox (17.84096pt too wide) in paragraph at lines 236--236
- [][]        \T5/lmtt/m/n/9 \__fastlinalg_d_eval:eN { \l__fastlinalg_d_yname_tl
- } \l__fastlinalg_d_b_fp 
-
-Overfull \hbox (41.46591pt too wide) in paragraph at lines 236--236
- [][]        \T5/lmtt/m/n/9 \fp_compare:nNnF { abs(\l__fastlinalg_d_a_fp) + abs
-(\l__fastlinalg_d_b_fp) } = 0 
-
-Overfull \hbox (8.39098pt too wide) in paragraph at lines 236--236
- [][]        \T5/lmtt/m/n/9 \seq_set_split:NnV \l__fastlinalg_d_win_seq { , } \
-l__fastlinalg_d_win_tl 
+Overfull \hbox (22.56595pt too wide) in paragraph at lines 240--240
+ [][]          \T5/lmtt/m/n/9 { \tc_value_fp:nV { rat } \l__fastlinalg_cell_tl 
+* \l__fastlinalg_d_m_fp } 
 [65] [66] [67]) (./fastlinalg-draw-region.dtx [68] [69] [70] [71])
 (./fastlinalg-draw-objective.dtx [72] [73] [74]) [75] (./fastlinalg.aux)
 
@@ -64,8 +62,11 @@ ive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt8.pfb></home/runner/work/_
 temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/lmtt9.pfb></hom
 e/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/public/lm/
 lmtti10.pfb>
-Output written on fastlinalg.pdf (75 pages, 550256 bytes).
+Output written on fastlinalg.pdf (75 pages, 550574 bytes).
 Transcript written on fastlinalg.log.
  ! Compilation failed
 
-HỎNG: 1 lỗi
+[install] LinAlgCompute: [T7] page-02.png: MD5 8fc098abd91bda11f7e67c5d9203b6d9 khác chuẩn b7149fa917409518a95f7fac7f8a9e1f; [T7] page-03.png: MD5 b6e19f7e015ac863a12cf29f7ee1c398 khác chuẩn d14c057ac8325797ee91141f8a9df3a1
+[T7] page-02.png: MD5 8fc098abd91bda11f7e67c5d9203b6d9 khác chuẩn b7149fa917409518a95f7fac7f8a9e1f
+[T7] page-03.png: MD5 b6e19f7e015ac863a12cf29f7ee1c398 khác chuẩn d14c057ac8325797ee91141f8a9df3a1
+HỎNG: 4 lỗi
