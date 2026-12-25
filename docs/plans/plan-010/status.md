@@ -74,7 +74,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Trig-B | P-Trig-A |  | chưa làm | | |  |
 | P-Trig-C | P-Trig-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Trig-D | P-Trig-C |  | chưa làm | | |  |
-| P-Stat-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Stat-A | P-LinAlg-D | M | xong | rebuild | local | 195/195 lệnh cũ, 4 đối tượng (Dataset, Grouped, Contingency, RV) |
 | P-Stat-B | P-Stat-A |  | chưa làm | | |  |
 | P-Stat-C | P-Stat-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Stat-D | P-Stat-C |  | chưa làm | | |  |
@@ -86,7 +86,7 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Func-B | P-Func-A |  | chưa làm | | |  |
 | P-Func-C | P-Func-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Func-D | P-Func-C |  | chưa làm | | |  |
-| P-Geo-A | P-LinAlg-D | M | chưa làm | | | Thẻ O thêm sau thẻ B |
+| P-Geo-A | P-LinAlg-D | M | xong | rebuild | local | 162/162 lệnh cũ, 8 đối tượng (Point, Line, Circle, Triangle, Polygon, Conic, Transform, Solid) |
 | P-Geo-B | P-Geo-A |  | chưa làm | | |  |
 | P-Geo-C | P-Geo-B |  | chưa làm | | | Đổi thành mọi thẻ O của gói ở thẻ B |
 | P-Geo-D | P-Geo-C |  | chưa làm | | |  |
