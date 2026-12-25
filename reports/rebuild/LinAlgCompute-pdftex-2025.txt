@@ -1,5 +1,5 @@
 status: failure
-sha: e5573083385e40acc1ca49de10d5b5fe6c4e9975
+sha: 234f170f4e10d3dbe5657a1d886671ac9eaeaf2e
 job: LinAlgCompute-pdftex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -18,6 +18,8 @@ Running checks on
           --> failed
 
   objective-draw-01 (9/14)
+          --> failed
+
   reaction-01 (10/14)
   region-01 (11/14)
   region-draw-01 (12/14)
@@ -26,6 +28,7 @@ Running checks on
 
   Check failed with difference files
   - ./build/test/objective-01.pdftex.diff
+  - ./build/test/objective-draw-01.pdftex.diff
 
 
 HỎNG: 1 lỗi
