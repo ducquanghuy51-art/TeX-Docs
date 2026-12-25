@@ -1,8 +1,53 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: distribution-draw-stub
+TEST 1: distribution-draw-binom
 ============================================================
-Package tccore Info: The key 'kind' is required.
-Package tccore Info: There is no object 'd1'. Create it before reading it.
+draw begin window -1,3,-0.2,1.2
+draw axes axis xy
+draw bar bar x=-0.3 w=0.6 h=0.25
+draw label label (0,0) below 0
+draw bar bar x=0.7 w=0.6 h=0.5
+draw label label (1,0) below 1
+draw bar bar x=1.7 w=0.6 h=0.25
+draw label label (2,0) below 2
+draw path line (0,0.25)--(1,0.75);(1,0.75)--(2,1);
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw label label (3,0) below $Y$
+draw end window 
+============================================================
+============================================================
+TEST 2: distribution-draw-geom
+============================================================
+draw begin window 0,4,-0.2,1.2
+draw axes axis xy
+draw bar bar x=0.7 w=0.6 h=0.5
+draw label label (1,0) below 1
+draw bar bar x=1.7 w=0.6 h=0.25
+draw label label (2,0) below 2
+draw bar bar x=2.7 w=0.6 h=0.125
+draw label label (3,0) below 3
+draw path line (1,0.5)--(2,0.75);(2,0.75)--(3,0.875);
+draw label label (4,0) below $X$
+draw end window 
+============================================================
+============================================================
+TEST 3: distribution-draw-hyper
+============================================================
+draw begin window -1,3,-0.2,1.2
+draw axes axis xy
+draw bar bar x=-0.3 w=0.6 h=0.1667
+draw label label (0,0) below 0
+draw bar bar x=0.7 w=0.6 h=0.6667
+draw label label (1,0) below 1
+draw bar bar x=1.7 w=0.6 h=0.1667
+draw label label (2,0) below 2
+draw path line (0,0.1667)--(1,0.8333);(1,0.8333)--(2,1);
+draw label label (3,0) below $X$
+draw end window 
 ============================================================

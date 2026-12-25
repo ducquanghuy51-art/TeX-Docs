@@ -6,13 +6,18 @@
 %
 % \section{Distribution}
 %
-% Stub for |Distribution| (to be implemented in P-Prob-O-distribution).
+% Standard discrete probability distributions: |binomial|, |hypergeom|,
+% |geometric|, and |poisson|. Uses exact \cs{tc_rat_*} and
+% \cs{tc_bigint_*} arithmetic throughout; for |poisson|,
+% $e^{-\lambda}$ is computed via scaled-integer Taylor series for
+% $e^{\lambda}$ rounded to $10^{-8}$, followed by the exact recurrence
+% $p_k = p_{k-1} \lambda / k$.
 %
 % \begin{function}{\fastprob_distribution_define:}
 %   \begin{syntax}
 %     \cs{fastprob_distribution_define:}
 %   \end{syntax}
-%   Called inside a transaction opened by the generated commands.
+%   Validates |kind|, distribution parameters, and optional |var|.
 %   Not expandable.
 % \end{function}
 %
@@ -20,9 +25,9 @@
 %   \begin{syntax}
 %     \cs{fastprob_distribution_solve:}
 %   \end{syntax}
-%   Called inside a transaction opened by the generated commands.
-%   Stub (not implemented yet).
-%   Not expandable.
+%   Computes all 12 fields: |support|, |pmf|, |cdf|, |mass|, |tail|,
+%   |mean|, |variance|, |median|, |mode|, |pmf-at|, |cdf-at|, and
+%   |sf-at|. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -34,13 +39,574 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
+\tl_new:N \l_@@_dst_kind_tl
+\tl_new:N \l_@@_dst_tmp_tl
+\tl_new:N \l_@@_dst_p_tl
+\tl_new:N \l_@@_dst_q_tl
+\tl_new:N \l_@@_dst_r_tl
+\tl_new:N \l_@@_dst_lam_tl
+\tl_new:N \l_@@_dst_curr_tl
+\tl_new:N \l_@@_dst_acc_tl
+\tl_new:N \l_@@_dst_mean_tl
+\tl_new:N \l_@@_dst_var_tl
+\tl_new:N \l_@@_dst_mass_tl
+\tl_new:N \l_@@_dst_tail_tl
+\tl_new:N \l_@@_dst_med_tl
+\tl_new:N \l_@@_dst_mode_p_tl
+\tl_new:N \l_@@_dst_pmf_at_tl
+\tl_new:N \l_@@_dst_cdf_at_tl
+\tl_new:N \l_@@_dst_sf_at_tl
+\tl_new:N \l_@@_dst_sup_tl
+\tl_new:N \l_@@_dst_pmf_tl
+\tl_new:N \l_@@_dst_cdf_tl
+\tl_new:N \l_@@_dst_num_tl
+\tl_new:N \l_@@_dst_den_tl
+\int_new:N \l_@@_dst_n_int
+\int_new:N \l_@@_dst_pop_int
+\int_new:N \l_@@_dst_suc_int
+\int_new:N \l_@@_dst_drw_int
+\int_new:N \l_@@_dst_mk_int
+\int_new:N \l_@@_dst_lo_int
+\int_new:N \l_@@_dst_hi_int
+\int_new:N \l_@@_dst_at_int
+\int_new:N \l_@@_dst_mode_int
+\bool_new:N \l_@@_dst_has_at_bool
+\bool_new:N \l_@@_dst_med_ok_bool
+\bool_new:N \l_@@_dst_at_ok_bool
+\tl_new:N \l_@@_dst_ea_tl
+\tl_new:N \l_@@_dst_eb_tl
+\tl_new:N \l_@@_dst_et_tl
+\tl_new:N \l_@@_dst_es_tl
+\int_new:N \l_@@_dst_ej_int
+\tl_const:Nn \c_@@_dst_zero_tl { {0}{1} }
+\tl_const:Nn \c_@@_dst_one_tl  { {1}{1} }
+\tl_const:Nn \c_@@_dst_half_tl { {1}{2} }
+\tl_const:Nn \c_@@_dst_twty_tl { {20}{1} }
+\cs_generate_variant:Nn \tc_object_fail:nnn { nVn }
+\cs_generate_variant:Nn \tc_rat_pow:nn { Ve }
+%    \end{macrocode}
+%
+% \subsection{Validation helpers}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_dst_read_int:nnnN #1#2#3#4
+  {
+    \tc_key_get:nN {#1} \l_@@_dst_tmp_tl
+    \exp_args:NnV \tc_value_read:nnNTF { int }
+      \l_@@_dst_tmp_tl \l_@@_dst_num_tl
+      {
+        \int_compare:nNnTF { \tc_bigint_sign:n { \l_@@_dst_num_tl } }
+          < { 0 }
+          {
+            \tc_object_fail:nVn { bad-input }
+              \l_@@_dst_tmp_tl { int }
+          }
+          {
+            \bool_lazy_or:nnTF
+              { \int_compare_p:n { \l_@@_dst_num_tl < #2 } }
+              { \int_compare_p:n { \l_@@_dst_num_tl > #3 } }
+              {
+                \tc_object_fail:nVn { bad-input }
+                  \l_@@_dst_tmp_tl { int }
+              }
+              { \int_set:Nn #4 { \l_@@_dst_num_tl } }
+          }
+      }
+      {
+        \tc_object_fail:nVn { bad-input }
+          \l_@@_dst_tmp_tl { int }
+      }
+  }
+\cs_new_protected:Npn \@@_dst_req_int:nnn #1#2#3
+  {
+    \tc_key_if_given:nTF {#1}
+      {
+        \@@_dst_read_int:nnnN {#1} {#2} {#3} \l_@@_dst_n_int
+        \tc_object_if_ok:T
+          { \tc_object_put:ne {#1} { \int_use:N \l_@@_dst_n_int } }
+      }
+      { \tc_object_fail:nn { missing-key } {#1} }
+  }
+\cs_new_protected:Npn \@@_dst_read_prob:nb #1#2
+  {
+    \tc_key_if_given:nTF {#1}
+      {
+        \tc_key_get:nN {#1} \l_@@_dst_tmp_tl
+        \exp_args:NnV \tc_value_read:nnNTF { rat }
+          \l_@@_dst_tmp_tl \l_@@_dst_p_tl
+          {
+            \bool_lazy_or:nnTF
+              {
+                \int_compare_p:n
+                  {
+                    \tc_rat_cmp:VV \l_@@_dst_p_tl \c_@@_dst_zero_tl
+                    < \bool_if:nTF {#2} { 1 } { 0 }
+                  }
+              }
+              {
+                \int_compare_p:n
+                  { \tc_rat_cmp:VV \l_@@_dst_p_tl \c_@@_dst_one_tl > 0 }
+              }
+              { \tc_object_fail:nVn { bad-input } \l_@@_dst_tmp_tl { rat } }
+              { \tc_object_put:nV {#1} \l_@@_dst_p_tl }
+          }
+          { \tc_object_fail:nVn { bad-input } \l_@@_dst_tmp_tl { rat } }
+      }
+      { \tc_object_fail:nn { missing-key } {#1} }
+  }
+\cs_new_protected:Npn \@@_dst_read_lam:
+  {
+    \tc_key_if_given:nTF { lambda }
+      {
+        \tc_key_get:nN { lambda } \l_@@_dst_tmp_tl
+        \exp_args:NnV \tc_value_read:nnNTF { rat }
+          \l_@@_dst_tmp_tl \l_@@_dst_lam_tl
+          {
+            \int_compare:nNnTF
+              { \tc_rat_cmp:VV \l_@@_dst_lam_tl \c_@@_dst_zero_tl } < { 1 }
+              { \tc_object_fail:nVn { bad-input } \l_@@_dst_tmp_tl { rat } }
+              { \tc_object_put:nV { lambda } \l_@@_dst_lam_tl }
+          }
+          { \tc_object_fail:nVn { bad-input } \l_@@_dst_tmp_tl { rat } }
+      }
+      { \tc_object_fail:nn { missing-key } { lambda } }
+  }
+\cs_new_protected:Npn \@@_dst_opt_mk:nn #1#2
+  {
+    \tc_key_if_given:nTF { max-k }
+      { \@@_dst_req_int:nnn { max-k } {#1} { 200 } }
+      { \tc_object_put:nn { max-k } {#2} }
+  }
+\cs_new_protected:Npn \@@_dst_def_hyper:
+  {
+    \@@_dst_req_int:nnn { pop } { 1 } { 99999 }
+    \tc_object_if_ok:T
+      { \int_set:Nn \l_@@_dst_pop_int { \l_@@_dst_n_int } }
+    \tc_object_if_ok:T
+      { \@@_dst_req_int:nnn { success } { 0 } { \l_@@_dst_pop_int } }
+    \tc_object_if_ok:T
+      { \@@_dst_req_int:nnn { draw } { 0 } { \l_@@_dst_pop_int } }
+  }
 \cs_new_protected:Npn \fastprob_distribution_define:
   {
-    \prg_do_nothing:
+    \tc_key_get:nN { kind } \l_@@_dst_kind_tl
+    \str_case:VnF \l_@@_dst_kind_tl
+      {
+        { binomial }
+          {
+            \tc_object_put:nV { kind } \l_@@_dst_kind_tl
+            \@@_dst_req_int:nnn { n } { 1 } { 200 }
+            \tc_object_if_ok:T
+              { \@@_dst_read_prob:nb { p } { \c_false_bool } }
+          }
+        { hypergeom }
+          {
+            \tc_object_put:nV { kind } \l_@@_dst_kind_tl
+            \@@_dst_def_hyper:
+          }
+        { geometric }
+          {
+            \tc_object_put:nV { kind } \l_@@_dst_kind_tl
+            \@@_dst_read_prob:nb { p } { \c_true_bool }
+            \tc_object_if_ok:T { \@@_dst_opt_mk:nn { 1 } { 10 } }
+          }
+        { poisson }
+          {
+            \tc_object_put:nV { kind } \l_@@_dst_kind_tl
+            \@@_dst_read_lam:
+            \tc_object_if_ok:T { \@@_dst_opt_mk:nn { 0 } { 12 } }
+          }
+      }
+      {
+        \tc_object_fail:nVn { bad-input }
+          \l_@@_dst_kind_tl { choice }
+      }
+    \tc_object_if_ok:T
+      {
+        \tc_key_if_given:nTF { var }
+          {
+            \tc_key_get:nN { var } \l_@@_dst_tmp_tl
+            \tc_object_put:nV { var } \l_@@_dst_tmp_tl
+          }
+          { \tc_object_put:nn { var } { X } }
+      }
+  }
+%    \end{macrocode}
+%
+% \subsection{Table accumulator and solvers}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_dst_reset:
+  {
+    \tl_clear:N \l_@@_dst_sup_tl
+    \tl_clear:N \l_@@_dst_pmf_tl
+    \tl_clear:N \l_@@_dst_cdf_tl
+    \tl_set:Nn \l_@@_dst_acc_tl { {0}{1} }
+    \bool_set_false:N \l_@@_dst_med_ok_bool
+    \bool_set_false:N \l_@@_dst_at_ok_bool
+    \tl_set:Nn \l_@@_dst_pmf_at_tl { {0}{1} }
+    \tl_set:Nn \l_@@_dst_cdf_at_tl { {0}{1} }
+    \tl_set:Nn \l_@@_dst_sf_at_tl { {1}{1} }
+    \tl_set:Nn \l_@@_dst_mode_p_tl { {-1}{1} }
+    \int_zero:N \l_@@_dst_mode_int
+  }
+\cs_new_protected:Npn \@@_dst_push:nN #1#2
+  {
+    \tl_put_right:Ne \l_@@_dst_sup_tl { { \int_eval:n {#1} } }
+    \tl_put_right:Ne \l_@@_dst_pmf_tl { { #2 } }
+    \tl_set:Ne \l_@@_dst_acc_tl
+      { \tc_rat_add:VV \l_@@_dst_acc_tl #2 }
+    \tl_put_right:Ne \l_@@_dst_cdf_tl { { \l_@@_dst_acc_tl } }
+    \bool_if:NF \l_@@_dst_med_ok_bool
+      {
+        \int_compare:nNnT
+          { \tc_rat_cmp:VV \l_@@_dst_acc_tl \c_@@_dst_half_tl } > { -1 }
+          {
+            \tl_set:Ne \l_@@_dst_med_tl { { \int_eval:n {#1} } { 1 } }
+            \bool_set_true:N \l_@@_dst_med_ok_bool
+          }
+      }
+    \int_compare:nNnT
+      { \tc_rat_cmp:VV #2 \l_@@_dst_mode_p_tl } > { 0 }
+      {
+        \tl_set_eq:NN \l_@@_dst_mode_p_tl #2
+        \int_set:Nn \l_@@_dst_mode_int {#1}
+      }
+    \bool_if:NT \l_@@_dst_has_at_bool
+      {
+        \int_compare:nNnT {#1} = { \l_@@_dst_at_int }
+          {
+            \tl_set_eq:NN \l_@@_dst_pmf_at_tl #2
+            \tl_set_eq:NN \l_@@_dst_cdf_at_tl \l_@@_dst_acc_tl
+            \bool_set_true:N \l_@@_dst_at_ok_bool
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_dst_solve_binom:
+  {
+    \int_set:Nn \l_@@_dst_n_int { \tc_object_item:n { n } }
+    \tl_set:Ne \l_@@_dst_p_tl { \tc_object_item:n { p } }
+    \tl_set:Ne \l_@@_dst_q_tl
+      { \tc_rat_sub:VV \c_@@_dst_one_tl \l_@@_dst_p_tl }
+    \tl_set:Ne \l_@@_dst_tmp_tl
+      { { \int_use:N \l_@@_dst_n_int } { 1 } }
+    \tl_set:Ne \l_@@_dst_mean_tl
+      { \tc_rat_mul:VV \l_@@_dst_tmp_tl \l_@@_dst_p_tl }
+    \tl_set:Ne \l_@@_dst_var_tl
+      { \tc_rat_mul:VV \l_@@_dst_mean_tl \l_@@_dst_q_tl }
+    \int_compare:nNnTF
+      { \tc_rat_cmp:VV \l_@@_dst_p_tl \c_@@_dst_zero_tl } = { 0 }
+      { \@@_dst_binom_deg:n { 0 } }
+      {
+        \int_compare:nNnTF
+          { \tc_rat_cmp:VV \l_@@_dst_p_tl \c_@@_dst_one_tl } = { 0 }
+          { \@@_dst_binom_deg:n { \l_@@_dst_n_int } }
+          { \@@_dst_binom_gen: }
+      }
+    \bool_if:NT \l_@@_dst_has_at_bool
+      {
+        \int_compare:nNnT { \l_@@_dst_at_int } > { \l_@@_dst_n_int }
+          { \tl_set:Nn \l_@@_dst_cdf_at_tl { {1}{1} } }
+      }
+  }
+\cs_new_protected:Npn \@@_dst_binom_deg:n #1
+  {
+    \int_step_inline:nnn { 0 } { \l_@@_dst_n_int }
+      {
+        \int_compare:nNnTF {##1} = {#1}
+          { \tl_set:Nn \l_@@_dst_curr_tl { {1}{1} } }
+          { \tl_set:Nn \l_@@_dst_curr_tl { {0}{1} } }
+        \@@_dst_push:nN {##1} \l_@@_dst_curr_tl
+      }
+  }
+\cs_new_protected:Npn \@@_dst_binom_gen:
+  {
+    \tl_set:Ne \l_@@_dst_r_tl
+      { \tc_rat_div:VV \l_@@_dst_p_tl \l_@@_dst_q_tl }
+    \tl_set:Ne \l_@@_dst_curr_tl
+      { \tc_rat_pow:Ve \l_@@_dst_q_tl { \int_use:N \l_@@_dst_n_int } }
+    \@@_dst_push:nN { 0 } \l_@@_dst_curr_tl
+    \int_step_inline:nn { \l_@@_dst_n_int }
+      {
+        \tl_set:Ne \l_@@_dst_tmp_tl
+          {
+            \tc_rat_norm:ee
+              { \int_eval:n { \l_@@_dst_n_int - ##1 + 1 } } {##1}
+          }
+        \tl_set:Ne \l_@@_dst_curr_tl
+          { \tc_rat_mul:VV \l_@@_dst_curr_tl \l_@@_dst_tmp_tl }
+        \tl_set:Ne \l_@@_dst_curr_tl
+          { \tc_rat_mul:VV \l_@@_dst_curr_tl \l_@@_dst_r_tl }
+        \@@_dst_push:nN {##1} \l_@@_dst_curr_tl
+      }
+  }
+\cs_new_protected:Npn \@@_dst_solve_hyper:
+  {
+    \int_set:Nn \l_@@_dst_pop_int { \tc_object_item:n { pop } }
+    \int_set:Nn \l_@@_dst_suc_int { \tc_object_item:n { success } }
+    \int_set:Nn \l_@@_dst_drw_int { \tc_object_item:n { draw } }
+    \int_set:Nn \l_@@_dst_lo_int
+      {
+        \int_max:nn { 0 }
+          { \l_@@_dst_drw_int - \l_@@_dst_pop_int + \l_@@_dst_suc_int }
+      }
+    \int_set:Nn \l_@@_dst_hi_int
+      { \int_min:nn { \l_@@_dst_drw_int } { \l_@@_dst_suc_int } }
+    \tl_set:Ne \l_@@_dst_den_tl
+      {
+        \fastprob_count_comb:nn
+          { \l_@@_dst_pop_int } { \l_@@_dst_drw_int }
+      }
+    \int_step_inline:nnn { \l_@@_dst_lo_int } { \l_@@_dst_hi_int }
+      {
+        \tl_set:Ne \l_@@_dst_num_tl
+          {
+            \tc_bigint_mul:nn
+              {
+                \fastprob_count_comb:nn
+                  { \int_use:N \l_@@_dst_suc_int } {##1}
+              }
+              {
+                \fastprob_count_comb:nn
+                  { \int_eval:n { \l_@@_dst_pop_int - \l_@@_dst_suc_int } }
+                  { \int_eval:n { \l_@@_dst_drw_int - ##1 } }
+              }
+          }
+        \tl_set:Ne \l_@@_dst_curr_tl
+          { \tc_rat_norm:ee { \l_@@_dst_num_tl } { \l_@@_dst_den_tl } }
+        \@@_dst_push:nN {##1} \l_@@_dst_curr_tl
+      }
+    \@@_dst_hyper_moments:
+    \bool_if:NT \l_@@_dst_has_at_bool
+      {
+        \int_compare:nNnT { \l_@@_dst_at_int } > { \l_@@_dst_hi_int }
+          { \tl_set:Nn \l_@@_dst_cdf_at_tl { {1}{1} } }
+      }
+  }
+\cs_new_protected:Npn \@@_dst_hyper_moments:
+  {
+    \tl_set:Ne \l_@@_dst_num_tl
+      {
+        \tc_bigint_mul:nn
+          { \int_use:N \l_@@_dst_drw_int }
+          { \int_use:N \l_@@_dst_suc_int }
+      }
+    \tl_set:Ne \l_@@_dst_mean_tl
+      {
+        \tc_rat_norm:ee
+          { \l_@@_dst_num_tl } { \int_use:N \l_@@_dst_pop_int }
+      }
+    \int_compare:nNnTF { \l_@@_dst_pop_int } < { 2 }
+      { \tl_set:Nn \l_@@_dst_var_tl { {0}{1} } }
+      {
+        \tl_set:Ne \l_@@_dst_num_tl
+          {
+            \tc_bigint_mul:nn
+              { \l_@@_dst_num_tl }
+              {
+                \tc_bigint_mul:nn
+                  { \int_eval:n { \l_@@_dst_pop_int - \l_@@_dst_suc_int } }
+                  { \int_eval:n { \l_@@_dst_pop_int - \l_@@_dst_drw_int } }
+              }
+          }
+        \tl_set:Ne \l_@@_dst_den_tl
+          {
+            \tc_bigint_mul:nn
+              {
+                \tc_bigint_mul:nn
+                  { \int_use:N \l_@@_dst_pop_int }
+                  { \int_use:N \l_@@_dst_pop_int }
+              }
+              { \int_eval:n { \l_@@_dst_pop_int - 1 } }
+          }
+        \tl_set:Ne \l_@@_dst_var_tl
+          { \tc_rat_norm:ee { \l_@@_dst_num_tl } { \l_@@_dst_den_tl } }
+      }
+  }
+\cs_new_protected:Npn \@@_dst_solve_geom:
+  {
+    \tl_set:Ne \l_@@_dst_p_tl { \tc_object_item:n { p } }
+    \int_set:Nn \l_@@_dst_mk_int { \tc_object_item:n { max-k } }
+    \tl_set:Ne \l_@@_dst_q_tl
+      { \tc_rat_sub:VV \c_@@_dst_one_tl \l_@@_dst_p_tl }
+    \tl_set:Ne \l_@@_dst_mean_tl
+      { \tc_rat_div:VV \c_@@_dst_one_tl \l_@@_dst_p_tl }
+    \tl_set:Ne \l_@@_dst_tmp_tl
+      { \tc_rat_mul:VV \l_@@_dst_p_tl \l_@@_dst_p_tl }
+    \tl_set:Ne \l_@@_dst_var_tl
+      { \tc_rat_div:VV \l_@@_dst_q_tl \l_@@_dst_tmp_tl }
+    \tl_set_eq:NN \l_@@_dst_curr_tl \l_@@_dst_p_tl
+    \int_step_inline:nn { \l_@@_dst_mk_int }
+      {
+        \@@_dst_push:nN {##1} \l_@@_dst_curr_tl
+        \tl_set:Ne \l_@@_dst_curr_tl
+          { \tc_rat_mul:VV \l_@@_dst_curr_tl \l_@@_dst_q_tl }
+      }
+    \bool_if:NT \l_@@_dst_has_at_bool
+      {
+        \bool_if:NF \l_@@_dst_at_ok_bool
+          {
+            \int_compare:nNnT { \l_@@_dst_at_int } > { \l_@@_dst_mk_int }
+              {
+                \tl_set:Ne \l_@@_dst_tmp_tl
+                  {
+                    \tc_rat_pow:Ve \l_@@_dst_q_tl
+                      { \int_eval:n { \l_@@_dst_at_int - 1 } }
+                  }
+                \tl_set:Ne \l_@@_dst_pmf_at_tl
+                  { \tc_rat_mul:VV \l_@@_dst_tmp_tl \l_@@_dst_p_tl }
+                \tl_set:Ne \l_@@_dst_tmp_tl
+                  {
+                    \tc_rat_pow:Ve \l_@@_dst_q_tl
+                      { \int_use:N \l_@@_dst_at_int }
+                  }
+                \tl_set:Ne \l_@@_dst_cdf_at_tl
+                  { \tc_rat_sub:VV \c_@@_dst_one_tl \l_@@_dst_tmp_tl }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_dst_pois_loop:
+  {
+    \int_compare:nNnT
+      { \tc_bigint_sign:n { \l_@@_dst_et_tl } } > { 0 }
+      {
+        \int_incr:N \l_@@_dst_ej_int
+        \tl_set:Ne \l_@@_dst_et_tl
+          {
+            \tc_bigint_udiv:nn
+              { \tc_bigint_mul:nn { \l_@@_dst_et_tl } { \l_@@_dst_ea_tl } }
+              {
+                \tc_bigint_mul:nn { \l_@@_dst_eb_tl }
+                  { \int_use:N \l_@@_dst_ej_int }
+              }
+          }
+        \tl_set:Ne \l_@@_dst_es_tl
+          { \tc_bigint_add:nn { \l_@@_dst_es_tl } { \l_@@_dst_et_tl } }
+        \@@_dst_pois_loop:
+      }
+  }
+\cs_new_protected:Npn \@@_dst_pois_p0:NN #1#2
+  {
+    \int_compare:nNnTF
+      { \tc_rat_cmp:VV #1 \c_@@_dst_twty_tl } > { 0 }
+      { \tl_set:Nn #2 { {0}{1} } }
+      {
+        \tl_set:Ne \l_@@_dst_ea_tl { \tl_item:Nn #1 { 1 } }
+        \tl_set:Ne \l_@@_dst_eb_tl { \tl_item:Nn #1 { 2 } }
+        \tl_set:Nn \l_@@_dst_et_tl { 1000000000000 }
+        \tl_set:Nn \l_@@_dst_es_tl { 1000000000000 }
+        \int_zero:N \l_@@_dst_ej_int
+        \@@_dst_pois_loop:
+        \tl_set:Ne \l_@@_dst_num_tl
+          {
+            \tc_bigint_udiv:nn
+              {
+                \tc_bigint_add:nn
+                  { 100000000000000000000 }
+                  { \tc_bigint_udiv:nn { \l_@@_dst_es_tl } { 2 } }
+              }
+              { \l_@@_dst_es_tl }
+          }
+        \tl_set:Ne #2
+          { \tc_rat_norm:ee { \l_@@_dst_num_tl } { 100000000 } }
+      }
+  }
+\cs_new_protected:Npn \@@_dst_pois_step:n #1
+  {
+    \tl_set:Ne \l_@@_dst_tmp_tl
+      { \tc_rat_mul:VV \l_@@_dst_curr_tl \l_@@_dst_lam_tl }
+    \tl_set:Ne \l_@@_dst_den_tl { { \int_eval:n {#1} } { 1 } }
+    \tl_set:Ne \l_@@_dst_curr_tl
+      { \tc_rat_div:VV \l_@@_dst_tmp_tl \l_@@_dst_den_tl }
+  }
+\cs_new_protected:Npn \@@_dst_solve_pois:
+  {
+    \tl_set:Ne \l_@@_dst_lam_tl { \tc_object_item:n { lambda } }
+    \int_set:Nn \l_@@_dst_mk_int { \tc_object_item:n { max-k } }
+    \tl_set_eq:NN \l_@@_dst_mean_tl \l_@@_dst_lam_tl
+    \tl_set_eq:NN \l_@@_dst_var_tl \l_@@_dst_lam_tl
+    \@@_dst_pois_p0:NN \l_@@_dst_lam_tl \l_@@_dst_curr_tl
+    \@@_dst_push:nN { 0 } \l_@@_dst_curr_tl
+    \int_step_inline:nn { \l_@@_dst_mk_int }
+      { \@@_dst_pois_step:n {##1} \@@_dst_push:nN {##1} \l_@@_dst_curr_tl }
+    \bool_if:NT \l_@@_dst_has_at_bool
+      {
+        \int_compare:nNnT { \l_@@_dst_at_int } > { \l_@@_dst_mk_int }
+          {
+            \tl_set_eq:NN \l_@@_dst_cdf_at_tl \l_@@_dst_acc_tl
+            \int_step_inline:nnn
+              { \l_@@_dst_mk_int + 1 } { \l_@@_dst_at_int }
+              {
+                \@@_dst_pois_step:n {##1}
+                \tl_set:Ne \l_@@_dst_cdf_at_tl
+                  { \tc_rat_add:VV \l_@@_dst_cdf_at_tl \l_@@_dst_curr_tl }
+              }
+            \tl_set_eq:NN \l_@@_dst_pmf_at_tl \l_@@_dst_curr_tl
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_dst_store:
+  {
+    \bool_if:NF \l_@@_dst_med_ok_bool
+      {
+        \tl_set:Ne \l_@@_dst_med_tl
+          { { \tl_item:Nn \l_@@_dst_sup_tl { -1 } } { 1 } }
+      }
+    \tl_set_eq:NN \l_@@_dst_mass_tl \l_@@_dst_acc_tl
+    \int_compare:nNnTF
+      { \tc_rat_cmp:VV \l_@@_dst_mass_tl \c_@@_dst_one_tl } > { -1 }
+      { \tl_set:Nn \l_@@_dst_tail_tl { {0}{1} } }
+      {
+        \tl_set:Ne \l_@@_dst_tail_tl
+          { \tc_rat_sub:VV \c_@@_dst_one_tl \l_@@_dst_mass_tl }
+      }
+    \int_compare:nNnT
+      { \tc_rat_cmp:VV \l_@@_dst_cdf_at_tl \c_@@_dst_one_tl } > { 0 }
+      { \tl_set:Nn \l_@@_dst_cdf_at_tl { {1}{1} } }
+    \tl_set:Ne \l_@@_dst_sf_at_tl
+      { \tc_rat_sub:VV \c_@@_dst_one_tl \l_@@_dst_cdf_at_tl }
+    \tc_object_put:nV { support } \l_@@_dst_sup_tl
+    \tc_object_put:nV { pmf } \l_@@_dst_pmf_tl
+    \tc_object_put:nV { cdf } \l_@@_dst_cdf_tl
+    \tc_object_put:nV { mass } \l_@@_dst_mass_tl
+    \tc_object_put:nV { tail } \l_@@_dst_tail_tl
+    \tc_object_put:nV { mean } \l_@@_dst_mean_tl
+    \tc_object_put:nV { variance } \l_@@_dst_var_tl
+    \tc_object_put:nV { median } \l_@@_dst_med_tl
+    \tc_object_put:ne { mode } { \int_use:N \l_@@_dst_mode_int }
+    \tc_object_put:nV { pmf-at } \l_@@_dst_pmf_at_tl
+    \tc_object_put:nV { cdf-at } \l_@@_dst_cdf_at_tl
+    \tc_object_put:nV { sf-at } \l_@@_dst_sf_at_tl
   }
 \cs_new_protected:Npn \fastprob_distribution_solve:
   {
-    \tc_object_fail:nn { not-implemented } { ProbSolveDistribution }
+    \tl_set:Ne \l_@@_dst_kind_tl { \tc_object_item:n { kind } }
+    \bool_set_false:N \l_@@_dst_has_at_bool
+    \tc_key_if_given:nT { at }
+      {
+        \bool_lazy_or:nnTF
+          { \str_if_eq_p:Vn \l_@@_dst_kind_tl { geometric } }
+          { \str_if_eq_p:Vn \l_@@_dst_kind_tl { poisson } }
+          { \@@_dst_read_int:nnnN { at } { 0 } { 200 } \l_@@_dst_at_int }
+          {
+            \@@_dst_read_int:nnnN { at } { 0 } { 999999 }
+              \l_@@_dst_at_int
+          }
+        \bool_set_true:N \l_@@_dst_has_at_bool
+      }
+    \tc_object_if_ok:T
+      {
+        \@@_dst_reset:
+        \str_case:Vn \l_@@_dst_kind_tl
+          {
+            { binomial }  { \@@_dst_solve_binom: }
+            { hypergeom } { \@@_dst_solve_hyper: }
+            { geometric } { \@@_dst_solve_geom: }
+            { poisson }   { \@@_dst_solve_pois: }
+          }
+        \@@_dst_store:
+      }
   }
 %</code>
 %    \end{macrocode}
