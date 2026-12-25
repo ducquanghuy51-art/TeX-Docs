@@ -1,5 +1,5 @@
 status: failure
-sha: 68f6384bbc31fce414653b80f565fe8426990028
+sha: e02a495adcaffb57649133b096235357d07edbda
 job: ProbCompute-pdftex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -25,11 +25,7 @@ Running checks on
 
   count-01 (9/24)
   distribution-01 (10/24)
-          --> failed
-
   distribution-draw-01 (11/24)
-          --> failed
-
   events-01 (12/24)
   events-draw-01 (13/24)
   incexc-01 (14/24)
@@ -49,8 +45,6 @@ Running checks on
   - ./build/test/contract-groups-01.pdftex.diff
   - ./build/test/contract-keys-01.pdftex.diff
   - ./build/test/contract-order-01.pdftex.diff
-  - ./build/test/distribution-01.pdftex.diff
-  - ./build/test/distribution-draw-01.pdftex.diff
 
 
 HỎNG: 1 lỗi
