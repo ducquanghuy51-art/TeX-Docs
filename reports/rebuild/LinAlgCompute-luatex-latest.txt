@@ -1,7 +1,34 @@
-status: success
-sha: 80f3d8c0f678a0d7c98f871c6be41081865fc144
+status: failure
+sha: 234f170f4e10d3dbe5657a1d886671ac9eaeaf2e
 job: LinAlgCompute-luatex-latest
 
 tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: l3build check
-ĐẠT
+[check] LinAlgCompute: `l3build check -e luatex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/14)
+  contract-groups-01 (2/14)
+  contract-keys-01 (3/14)
+  contract-load-01 (4/14)
+  contract-load-02 (5/14)
+  contract-order-01 (6/14)
+  matrix-01 (7/14)
+  objective-01 (8/14)
+          --> failed
+
+  objective-draw-01 (9/14)
+          --> failed
+
+  reaction-01 (10/14)
+  region-01 (11/14)
+  region-draw-01 (12/14)
+  system-01 (13/14)
+  system-draw-01 (14/14)
+
+  Check failed with difference files
+  - ./build/test/objective-01.luatex.diff
+  - ./build/test/objective-draw-01.luatex.diff
+
+
+HỎNG: 1 lỗi
