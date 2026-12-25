@@ -1,7 +1,4 @@
-status: success
-sha: 9fc3924b7bfe54e3ea8aabcd38787665441384d2
+status: cancelled
+sha: 272c7b76812f834d3ff0c59602f8d36af4ce3f83
 job: core-xetex-latest
 
-tầng nhanh: 0 lỗi, 1 gói
-  core: l3build check
-ĐẠT
