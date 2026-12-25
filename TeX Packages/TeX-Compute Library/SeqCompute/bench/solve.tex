@@ -1,0 +1,15 @@
+% G4: mỗi kiểu đối tượng một bài, lặp năm vòng.
+\documentclass{article}
+\usepackage{fastseq}
+\begin{document}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ROUNDS { \int_step_inline:nn { 5 } }
+\ExplSyntaxOff
+\ROUNDS{%
+  \SeqSolveProgression{id=o1, kind = ap, first-term = 1, diff = 2, n = 5}%
+  \SeqSolveFormula{id=o2, expr = 2*n+1, n = 5}%
+  \SeqSolveSum{id=o3, expr = n, lo = 1, hi = 5}%
+  \SeqSolveFinance{id=o4, kind = compound, principal = 1000, rate = 1/10, periods = 3}%
+}
+x
+\end{document}

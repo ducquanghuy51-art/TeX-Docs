@@ -1,0 +1,15 @@
+% G4: mỗi kiểu đối tượng một bài, lặp năm vòng.
+\documentclass{article}
+\usepackage{fastfunc}
+\begin{document}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ROUNDS { \int_step_inline:nn { 5 } }
+\ExplSyntaxOff
+\ROUNDS{%
+  \CalcSolveFunction{id=o1, expr = {x^2 - 2*x}}%
+  \CalcSolveCalculus{id=o2, func = x^2, op = deriv, eval-at = 1}%
+  \CalcSolveCurve{id=o3, eq = {x^2 + y^2 = 1}}%
+  \CalcSolveODE{id=o4, eq = {y' = y}, init-point = {(0, 1)}, lower-bound = 0, upper-bound = 1, step-size = 0.1}%
+}
+x
+\end{document}

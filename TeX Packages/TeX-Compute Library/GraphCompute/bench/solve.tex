@@ -1,0 +1,15 @@
+% G4: mỗi kiểu đối tượng một bài, lặp năm vòng.
+\documentclass{article}
+\usepackage{fastgraph}
+\begin{document}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ROUNDS { \int_step_inline:nn { 5 } }
+\ExplSyntaxOff
+\ROUNDS{%
+  \GraphSolveGraph{id=o1, vertices = {A, B, C}, edges = {A-B:2, B-C:3}}%
+  \GraphSolvePath{id=o2, graph = {A-B:2, B-C:3}, source = A, target-node = C}%
+  \GraphSolveTree{id=o3, graph = {A-B:2, B-C:3}}%
+  \GraphSolveLattice{id=o4, points = {(0,0), (2,0), (0,2)}}%
+}
+x
+\end{document}

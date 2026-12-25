@@ -1,0 +1,15 @@
+% G4: mỗi kiểu đối tượng một bài, lặp năm vòng.
+\documentclass{article}
+\usepackage{faststat}
+\begin{document}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ROUNDS { \int_step_inline:nn { 5 } }
+\ExplSyntaxOff
+\ROUNDS{%
+  \StatSolveDataset{id=o1, data = {1, 2, 3, 4, 5}}%
+  \StatSolveGrouped{id=o2, bins = {[0,10), [10,20)}, freqs = {5, 8}}%
+  \StatSolveContingency{id=o3, x-vals = {1, 2, 3}, y-vals = {2, 4, 5}}%
+  \StatSolveRV{id=o4, kind = binomial, n = 5, prob = 0.5}%
+}
+x
+\end{document}

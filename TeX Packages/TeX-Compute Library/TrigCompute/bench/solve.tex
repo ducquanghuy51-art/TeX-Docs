@@ -1,0 +1,16 @@
+% G4: mỗi kiểu đối tượng một bài, lặp năm vòng.
+\documentclass{article}
+\usepackage{fasttrig}
+\begin{document}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ROUNDS { \int_step_inline:nn { 5 } }
+\ExplSyntaxOff
+\ROUNDS{%
+  \TrigSolveAngle{id=o1, angle = pi/3, unit = rad}%
+  \TrigSolveEquation{id=o2, eq = {sin(x) = 1/2}}%
+  \TrigSolveTransform{id=o3, expr = {sin(x)^2 + cos(x)^2}, op = simplify}%
+  \TrigSolveWave{id=o4, expr = {2*sin(x)}}%
+  \TrigSolveTriangle{id=o5, sides = {3, 4, 5}}%
+}
+x
+\end{document}

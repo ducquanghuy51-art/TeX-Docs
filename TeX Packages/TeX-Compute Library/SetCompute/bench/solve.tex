@@ -1,0 +1,16 @@
+% G4: mỗi kiểu đối tượng một bài, lặp năm vòng.
+\documentclass{article}
+\usepackage{fastset}
+\begin{document}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ROUNDS { \int_step_inline:nn { 5 } }
+\ExplSyntaxOff
+\ROUNDS{%
+  \SetSolveFinite{id=o1, sets = {A={1,2}, B={2,3}}, op = union}%
+  \SetSolveRealSet{id=o2, expr = {[0, 2]}}%
+  \SetSolveVenn{id=o3, sets = {A:10, B:8, A&B:3}, universe = 20}%
+  \SetSolveLogic{id=o4, expr = {p & q}, vars = {p, q}}%
+  \SetSolveKarnaugh{id=o5, minterms = {0, 1, 2}, vars = {a, b}}%
+}
+x
+\end{document}
