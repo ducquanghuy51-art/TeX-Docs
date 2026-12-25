@@ -439,9 +439,9 @@
         \int_compare:nNnTF { \@@_obj_sgn:n { \l_@@_obj_oa_tl } } = {0}
           { \tl_set_eq:NN \l_@@_obj_px_tl \l_@@_obj_sample_tl
             \tl_set:Ne \l_@@_obj_py_tl
-              { \@@_obj_div:nn { \l_@@_obj_lim_tl } { \l_@@_obj_ob_tl } } }
+              {\@@_obj_div:nn{\l_@@_obj_lim_tl}{\l_@@_obj_ob_tl}} }
           { \tl_set_eq:NN \l_@@_obj_py_tl \l_@@_obj_sample_tl
-            \tl_set:Ne \l_@@_obj_px_tl { \@@_obj_div:nn { \@@_obj_sub:nn
+            \tl_set:Ne \l_@@_obj_px_tl {\@@_obj_div:nn{\@@_obj_sub:nn
                 {\l_@@_obj_lim_tl}{\@@_obj_mul:nn{\l_@@_obj_ob_tl}
                   {\l_@@_obj_py_tl}}}{\l_@@_obj_oa_tl}} }
       }

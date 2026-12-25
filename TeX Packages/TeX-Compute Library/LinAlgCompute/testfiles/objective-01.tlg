@@ -149,8 +149,24 @@ object o7
 ============================================================
 TEST 8: objective-vars
 ============================================================
-Package tccore Info: Invalid value 'b'. Expected another value of this key.
-Package tccore Info: There is no object 'o8'. Create it before reading it.
+object o8
+ type = Objective
+ state = solved
+ expr = 4a - b + 2
+ region = r8
+ vars = 
+ goal = max
+ domain = real
+ coeffs = 4, -1, 2
+ max-status = attained
+ max-value = 14
+ max-point = (3, 0)
+ max-unique = true
+ min-status = 
+ min-value = 
+ min-point = 
+ min-unique = 
+ vertex-values = 2, 14, -1
 ============================================================
 ============================================================
 TEST 9: objective-errors
