@@ -1,0 +1,13 @@
+status: failure
+sha: 5a46b35f52639c02a001a0936d0524235b274ace
+job: SetCompute-pdftex-2025
+
+tầng nhanh: 0 lỗi, 1 gói
+  SetCompute: l3build check
+[check] SetCompute: `l3build check -e pdftex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/15)
+Error: failed to find any reference or expectation file for contract-atomic-01!
+
+HỎNG: 1 lỗi
