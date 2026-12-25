@@ -1,13 +1,7 @@
-status: failure
-sha: 2308e153a36aa1932f23e12d1e0e79688a2f4cb6
+status: success
+sha: ca2e0aff822a743416a75aff268b35bc2da5c8d6
 job: GraphCompute-xetex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
   GraphCompute: l3build check
-[check] GraphCompute: `l3build check -e xetex` trả mã 1
-Installing dependency: ../core
-Running checks on
-  contract-atomic-01 (1/14)
-Error: failed to find any reference or expectation file for contract-atomic-01!
-
-HỎNG: 1 lỗi
+ĐẠT
