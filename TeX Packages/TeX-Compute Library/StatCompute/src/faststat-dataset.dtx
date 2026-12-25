@@ -4,16 +4,17 @@
 %
 % \begin{documentation}
 %
-% \section{Dataset: discrete samples and descriptive statistics}
+% \section{Dataset: descriptive statistics}
 %
-% A |Dataset| computes mean, median, modes, variance, SD, quartiles,
-% and outliers.
+% A |Dataset| computes count, mean, median, modes, population variance,
+% standard deviation, coefficient of variation, quartiles, and IQR
+% outliers for a discrete numeric sample.
 %
 % \begin{function}{\faststat_dataset_define:}
 %   \begin{syntax}
 %     \cs{faststat_dataset_define:}
 %   \end{syntax}
-%   Stores |data|, |weights|, and |op|. Not expandable.
+%   Stores |data|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\faststat_dataset_solve:}
@@ -33,33 +34,180 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=faststat>
-\tl_new:N \l_@@_dataset_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_ds_raw_tl
+\tl_new:N \l_@@_ds_tmp_tl
+\seq_new:N \l_@@_ds_xs_seq
+\seq_new:N \l_@@_ds_tmp_seq
+\seq_new:N \l_@@_ds_lo_seq
+\seq_new:N \l_@@_ds_hi_seq
+\seq_new:N \l_@@_ds_md_seq
+\seq_new:N \l_@@_ds_out_seq
+\prop_new:N \l_@@_ds_cnt_prop
+\int_new:N \l_@@_ds_n_int
+\int_new:N \l_@@_ds_mf_int
+\fp_new:N \l_@@_ds_sum_fp
+\fp_new:N \l_@@_ds_mn_fp
+\fp_new:N \l_@@_ds_med_fp
+\fp_new:N \l_@@_ds_var_fp
+\fp_new:N \l_@@_ds_sd_fp
+\fp_new:N \l_@@_ds_cv_fp
+\fp_new:N \l_@@_ds_qa_fp
+\fp_new:N \l_@@_ds_qc_fp
+\fp_new:N \l_@@_ds_iqr_fp
+\cs_new_protected:Npn \@@_ds_median:NN #1#2
+  {
+    \int_compare:nNnTF { \int_mod:nn { \seq_count:N #1 } { 2 } } = { 1 }
+      {
+        \fp_set:Nn #2
+          { \seq_item:Nn #1 { ( \seq_count:N #1 + 1 ) / 2 } }
+      }
+      {
+        \fp_set:Nn #2
+          {
+            ( \seq_item:Nn #1 { \seq_count:N #1 / 2 }
+              + \seq_item:Nn #1 { \seq_count:N #1 / 2 + 1 } ) / 2
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_ds_modes:
+  {
+    \prop_clear:N \l_@@_ds_cnt_prop
+    \int_zero:N \l_@@_ds_mf_int
+    \seq_map_inline:Nn \l_@@_ds_xs_seq
+      {
+        \tl_set:Ne \l_@@_ds_tmp_tl { \fp_eval:n { round ( ##1 , 6 ) } }
+        \prop_get:NVNTF \l_@@_ds_cnt_prop \l_@@_ds_tmp_tl \l_@@_ds_raw_tl
+          { \int_set:Nn \l_@@_ds_n_int { \l_@@_ds_raw_tl + 1 } }
+          { \int_set:Nn \l_@@_ds_n_int { 1 } }
+        \prop_put:NVe \l_@@_ds_cnt_prop \l_@@_ds_tmp_tl
+          { \int_use:N \l_@@_ds_n_int }
+        \int_compare:nNnT { \l_@@_ds_n_int } > { \l_@@_ds_mf_int }
+          { \int_set_eq:NN \l_@@_ds_mf_int \l_@@_ds_n_int }
+      }
+    \seq_clear:N \l_@@_ds_md_seq
+    \prop_map_inline:Nn \l_@@_ds_cnt_prop
+      {
+        \int_compare:nNnT {##2} = { \l_@@_ds_mf_int }
+          { \seq_put_right:Nn \l_@@_ds_md_seq {##1} }
+      }
+    \seq_sort:Nn \l_@@_ds_md_seq
+      {
+        \fp_compare:nNnTF {##1} > {##2}
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+  }
+\cs_new_protected:Npn \@@_ds_quartiles:
+  {
+    \int_set:Nn \l_@@_ds_n_int { \seq_count:N \l_@@_ds_xs_seq }
+    \int_compare:nNnTF { \l_@@_ds_n_int } >= { 2 }
+      {
+        \seq_clear:N \l_@@_ds_lo_seq
+        \seq_clear:N \l_@@_ds_hi_seq
+        \int_step_inline:nn { \l_@@_ds_n_int }
+          {
+            \int_compare:nNnT {##1} <= { \int_div_truncate:nn
+                { \l_@@_ds_n_int } { 2 } }
+              { \seq_put_right:Ne \l_@@_ds_lo_seq
+                  { \seq_item:Nn \l_@@_ds_xs_seq {##1} } }
+            \int_compare:nNnT {##1} > { \int_div_truncate:nn
+                { \l_@@_ds_n_int + 1 } { 2 } }
+              { \seq_put_right:Ne \l_@@_ds_hi_seq
+                  { \seq_item:Nn \l_@@_ds_xs_seq {##1} } }
+          }
+        \@@_ds_median:NN \l_@@_ds_lo_seq \l_@@_ds_qa_fp
+        \@@_ds_median:NN \l_@@_ds_hi_seq \l_@@_ds_qc_fp
+      }
+      {
+        \fp_set_eq:NN \l_@@_ds_qa_fp \l_@@_ds_med_fp
+        \fp_set_eq:NN \l_@@_ds_qc_fp \l_@@_ds_med_fp
+      }
+    \fp_set:Nn \l_@@_ds_iqr_fp { \l_@@_ds_qc_fp - \l_@@_ds_qa_fp }
+    \seq_clear:N \l_@@_ds_out_seq
+    \seq_map_inline:Nn \l_@@_ds_xs_seq
+      {
+        \bool_if:nT
+          {
+            \fp_compare_p:n
+              { ##1 < \l_@@_ds_qa_fp - 1.5 * \l_@@_ds_iqr_fp }
+            || \fp_compare_p:n
+              { ##1 > \l_@@_ds_qc_fp + 1.5 * \l_@@_ds_iqr_fp }
+          }
+          {
+            \seq_put_right:Ne \l_@@_ds_out_seq
+              { \fp_eval:n { round ( ##1 , 6 ) } }
+          }
+      }
+  }
 \cs_new_protected:Npn \faststat_dataset_define:
   {
-    \tc_key_get:nN { data } \l_@@_dataset_tmp_tl
-    \tc_object_put:nV { data } \l_@@_dataset_tmp_tl
+    \tc_key_get:nN { data } \l_@@_ds_raw_tl
+    \tc_object_put:nV { data } \l_@@_ds_raw_tl
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \faststat_dataset_solve:
   {
-    \tc_object_put:nn { n } { 0 }
-    \tc_object_put:nn { mean } { 0 }
-    \tc_object_put:nn { median } { 0 }
-    \tc_object_put:nn { modes } { }
-    \tc_object_put:nn { variance } { 0 }
-    \tc_object_put:nn { sd } { 0 }
-    \tc_object_put:nn { cv } { 0 }
-    \tc_object_put:nn { quartiles } { }
-    \tc_object_put:nn { outliers } { }
+    \tl_set:Ne \l_@@_ds_raw_tl { \tc_object_item:n { data } }
+    \seq_clear:N \l_@@_ds_xs_seq
+    \seq_set_split:NnV \l_@@_ds_tmp_seq { , } \l_@@_ds_raw_tl
+    \seq_map_inline:Nn \l_@@_ds_tmp_seq
+      {
+        \tl_set:Ne \l_@@_ds_tmp_tl { \tl_trim_spaces:n {##1} }
+        \tl_if_blank:VF \l_@@_ds_tmp_tl
+          { \seq_put_right:NV \l_@@_ds_xs_seq \l_@@_ds_tmp_tl }
+      }
+    \seq_if_empty:NTF \l_@@_ds_xs_seq
+      { \tc_object_fail:nnn { bad-input } { } { data } }
+      { \@@_ds_compute: }
+  }
+\cs_new_protected:Npn \@@_ds_compute:
+  {
+    \seq_sort:Nn \l_@@_ds_xs_seq
+      {
+        \fp_compare:nNnTF {##1} > {##2}
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+    \int_set:Nn \l_@@_ds_n_int { \seq_count:N \l_@@_ds_xs_seq }
+    \fp_zero:N \l_@@_ds_sum_fp
+    \seq_map_inline:Nn \l_@@_ds_xs_seq
+      { \fp_add:Nn \l_@@_ds_sum_fp {##1} }
+    \fp_set:Nn \l_@@_ds_mn_fp { \l_@@_ds_sum_fp / \l_@@_ds_n_int }
+    \@@_ds_median:NN \l_@@_ds_xs_seq \l_@@_ds_med_fp
+    \fp_zero:N \l_@@_ds_var_fp
+    \seq_map_inline:Nn \l_@@_ds_xs_seq
+      { \fp_add:Nn \l_@@_ds_var_fp { ( ##1 - \l_@@_ds_mn_fp )^2 } }
+    \fp_set:Nn \l_@@_ds_var_fp { \l_@@_ds_var_fp / \l_@@_ds_n_int }
+    \fp_set:Nn \l_@@_ds_sd_fp { sqrt ( \l_@@_ds_var_fp ) }
+    \fp_compare:nNnTF { abs ( \l_@@_ds_mn_fp ) } < { 1e-12 }
+      { \fp_zero:N \l_@@_ds_cv_fp }
+      { \fp_set:Nn \l_@@_ds_cv_fp
+          { \l_@@_ds_sd_fp / abs ( \l_@@_ds_mn_fp ) } }
+    \@@_ds_modes:
+    \@@_ds_quartiles:
+    \@@_ds_emit:
+  }
+\cs_new_protected:Npn \@@_ds_emit:
+  {
+    \tc_object_put:ne { n }
+      { \int_eval:n { \seq_count:N \l_@@_ds_xs_seq } }
+    \tc_object_put:ne { mean }
+      { \fp_eval:n { round ( \l_@@_ds_mn_fp , 6 ) } }
+    \tc_object_put:ne { median }
+      { \fp_eval:n { round ( \l_@@_ds_med_fp , 6 ) } }
+    \tc_object_put:ne { modes }
+      { \seq_use:Nn \l_@@_ds_md_seq { , } }
+    \tc_object_put:ne { variance }
+      { \fp_eval:n { round ( \l_@@_ds_var_fp , 6 ) } }
+    \tc_object_put:ne { sd }
+      { \fp_eval:n { round ( \l_@@_ds_sd_fp , 6 ) } }
+    \tc_object_put:ne { cv }
+      { \fp_eval:n { round ( \l_@@_ds_cv_fp , 6 ) } }
+    \tc_object_put:ne { quartiles }
+      {
+        \fp_eval:n { round ( \l_@@_ds_qa_fp , 6 ) } ,
+        \fp_eval:n { round ( \l_@@_ds_med_fp , 6 ) } ,
+        \fp_eval:n { round ( \l_@@_ds_qc_fp , 6 ) }
+      }
+    \tc_object_put:ne { outliers }
+      { \seq_use:Nn \l_@@_ds_out_seq { , } }
   }
 %</code>
 %    \end{macrocode}

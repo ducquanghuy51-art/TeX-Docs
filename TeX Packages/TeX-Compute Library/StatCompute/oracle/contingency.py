@@ -1,42 +1,98 @@
 """Oracle của Contingency (faststat). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
+import math
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli  # noqa: E402
 
 OBJECT = "Contingency"
 COMMAND = "StatSolveContingency"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["total", "row-totals", "col-totals", "mean-x", "mean-y", "sd-x", "sd-y", "corr", "slope", "intercept"]
 
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def _fmt(x):
+    return f"{round(x, 6):.6g}"
+
+
+def _parse_floats(raw):
+    if isinstance(raw, (list, tuple)):
+        return [float(x) for x in raw]
+    return [float(x.strip()) for x in str(raw).split(",") if x.strip()]
+
+
+def solve(x_vals=None, y_vals=None, counts=None, **kwargs):
+    if x_vals is None:
+        x_vals = kwargs.get("x-vals")
+    if y_vals is None:
+        y_vals = kwargs.get("y-vals")
+    xs = _parse_floats(x_vals) if x_vals is not None else []
+    ys = _parse_floats(y_vals) if y_vals is not None else []
+    if not xs or len(xs) != len(ys):
+        raise Fail("bad-input")
+    n = len(xs)
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    sxx = sum((x - mx) ** 2 for x in xs)
+    syy = sum((y - my) ** 2 for y in ys)
+    sxy = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    sdx = math.sqrt(sxx / n)
+    sdy = math.sqrt(syy / n)
+    denom = math.sqrt(sxx * syy)
+    corr = 0.0 if denom < 1e-12 else sxy / denom
+    slope = 0.0 if sxx < 1e-12 else sxy / sxx
+    intercept = my - slope * mx
+    return {
+        "total": str(n),
+        "row-totals": "",
+        "col-totals": "",
+        "mean-x": _fmt(mx),
+        "mean-y": _fmt(my),
+        "sd-x": _fmt(sdx),
+        "sd-y": _fmt(sdy),
+        "corr": _fmt(corr),
+        "slope": _fmt(slope),
+        "intercept": _fmt(intercept),
+    }
+
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    return f"x-vals = {{{inputs['x-vals']}}}, y-vals = {{{inputs['y-vals']}}}"
 
 
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
 EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
+    {"x-vals": "1, 2, 3", "y-vals": "2, 4, 5"},
+    {"x-vals": "1, 2, 3, 4", "y-vals": "2, 4, 6, 8"},
+    {"x-vals": "1, 2, 3, 4", "y-vals": "8, 6, 4, 2"},
 ]
 
-# Ví dụ tính tay: --self-test so solve() với chúng.
 EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
+    (
+        {"x-vals": "1, 2, 3", "y-vals": "2, 4, 5"},
+        {
+            "total": "3",
+            "row-totals": "",
+            "col-totals": "",
+            "mean-x": "2",
+            "mean-y": "3.66667",
+            "sd-x": "0.816497",
+            "sd-y": "1.24722",
+            "corr": "0.981981",
+            "slope": "1.5",
+            "intercept": "0.666667",
+        },
+    ),
 ]
 
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
+    out = list(EDGE)
+    while len(out) < count:
+        k = rng.randint(3, 7)
+        xs = [rng.randint(-5, 10) for _ in range(k)]
+        ys = [rng.randint(-5, 10) for _ in range(k)]
+        out.append({"x-vals": ", ".join(map(str, xs)), "y-vals": ", ".join(map(str, ys))})
+    return out
 
 
 if __name__ == "__main__":

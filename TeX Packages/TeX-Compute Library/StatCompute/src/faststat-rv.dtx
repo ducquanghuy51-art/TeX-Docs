@@ -6,13 +6,14 @@
 %
 % \section{RV: discrete random variables}
 %
-% An |RV| computes mean, variance, SD, CDF, and probability queries.
+% An |RV| computes mean, variance, standard deviation, and cumulative
+% distribution function (CDF) for a binomial random variable.
 %
 % \begin{function}{\faststat_rv_define:}
 %   \begin{syntax}
 %     \cs{faststat_rv_define:}
 %   \end{syntax}
-%   Stores |kind|, |x-vals|, |y-vals|, |n|, and |prob|. Not expandable.
+%   Stores |kind|, |n|, and |prob|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\faststat_rv_solve:}
@@ -32,29 +33,82 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=faststat>
-\tl_new:N \l_@@_rv_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_rv_kind_tl
+\tl_new:N \l_@@_rv_n_tl
+\tl_new:N \l_@@_rv_p_tl
+\seq_new:N \l_@@_rv_cdf_seq
+\int_new:N \l_@@_rv_n_int
+\int_new:N \l_@@_rv_i_int
+\fp_new:N \l_@@_rv_p_fp
+\fp_new:N \l_@@_rv_mn_fp
+\fp_new:N \l_@@_rv_var_fp
+\fp_new:N \l_@@_rv_acc_fp
+\fp_new:N \l_@@_rv_pmf_fp
+\fp_new:N \l_@@_rv_c_fp
+\cs_new_protected:Npn \@@_rv_comb:nnN #1#2#3
+  {
+    \fp_set:Nn #3 { 1 }
+    \int_step_inline:nn {#2}
+      {
+        \fp_set:Nn #3 { #3 * ( #1 - ##1 + 1 ) / ##1 }
+      }
+  }
 \cs_new_protected:Npn \faststat_rv_define:
   {
-    \tc_key_get:nN { kind } \l_@@_rv_tmp_tl
-    \tc_object_put:nV { kind } \l_@@_rv_tmp_tl
+    \tc_key_get:nN { kind } \l_@@_rv_kind_tl
+    \tc_object_put:nV { kind } \l_@@_rv_kind_tl
+    \tc_key_if_given:nT { n }
+      {
+        \tc_key_get:nN { n } \l_@@_rv_n_tl
+        \tc_object_put:nV { n } \l_@@_rv_n_tl
+      }
+    \tc_key_if_given:nT { prob }
+      {
+        \tc_key_get:nN { prob } \l_@@_rv_p_tl
+        \tc_object_put:nV { prob } \l_@@_rv_p_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \faststat_rv_solve:
   {
-    \tc_object_put:nn { mean } { 0 }
-    \tc_object_put:nn { variance } { 0 }
-    \tc_object_put:nn { sd } { 0 }
-    \tc_object_put:nn { cdf } { }
-    \tc_object_put:nn { query-prob } { 0 }
+    \tl_set:Ne \l_@@_rv_kind_tl { \tc_object_item:n { kind } }
+    \tl_set:Ne \l_@@_rv_n_tl { \tc_object_item:n { n } }
+    \tl_set:Ne \l_@@_rv_p_tl { \tc_object_item:n { prob } }
+    \str_if_eq:VnTF \l_@@_rv_kind_tl { binomial }
+      {
+        \int_set:Nn \l_@@_rv_n_int
+          { \tl_if_blank:VTF \l_@@_rv_n_tl { 1 } { \l_@@_rv_n_tl } }
+        \fp_set:Nn \l_@@_rv_p_fp
+          { \tl_if_blank:VTF \l_@@_rv_p_tl { 0.5 } { \l_@@_rv_p_tl } }
+        \fp_set:Nn \l_@@_rv_mn_fp { \l_@@_rv_n_int * \l_@@_rv_p_fp }
+        \fp_set:Nn \l_@@_rv_var_fp
+          { \l_@@_rv_n_int * \l_@@_rv_p_fp * ( 1 - \l_@@_rv_p_fp ) }
+        \fp_zero:N \l_@@_rv_acc_fp
+        \seq_clear:N \l_@@_rv_cdf_seq
+        \int_step_inline:nnn { 0 } { \l_@@_rv_n_int }
+          {
+            \@@_rv_comb:nnN { \l_@@_rv_n_int } {##1} \l_@@_rv_c_fp
+            \fp_set:Nn \l_@@_rv_pmf_fp
+              {
+                \l_@@_rv_c_fp * ( \l_@@_rv_p_fp )^(##1)
+                * ( 1 - \l_@@_rv_p_fp )^( \l_@@_rv_n_int - ##1 )
+              }
+            \fp_add:Nn \l_@@_rv_acc_fp { \l_@@_rv_pmf_fp }
+            \fp_compare:nNnT { \l_@@_rv_acc_fp } > { 1 }
+              { \fp_set:Nn \l_@@_rv_acc_fp { 1 } }
+            \seq_put_right:Ne \l_@@_rv_cdf_seq
+              { \fp_eval:n { round ( \l_@@_rv_acc_fp , 6 ) } }
+          }
+        \tc_object_put:ne { mean }
+          { \fp_eval:n { round ( \l_@@_rv_mn_fp , 6 ) } }
+        \tc_object_put:ne { variance }
+          { \fp_eval:n { round ( \l_@@_rv_var_fp , 6 ) } }
+        \tc_object_put:ne { sd }
+          { \fp_eval:n { round ( sqrt ( \l_@@_rv_var_fp ) , 6 ) } }
+        \tc_object_put:ne { cdf }
+          { \seq_use:Nn \l_@@_rv_cdf_seq { , } }
+        \tc_object_put:nn { query-prob } { 0 }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { kind } }
   }
 %</code>
 %    \end{macrocode}

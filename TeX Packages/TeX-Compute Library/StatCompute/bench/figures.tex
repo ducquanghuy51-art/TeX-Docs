@@ -9,15 +9,15 @@
 \begin{document}
 \paperwidth=10cm\paperheight=8cm
 \ifdefined\pdfpagewidth\pdfpagewidth=10cm\pdfpageheight=8cm\fi
-\StatSolveDataset{id = f1, a = 3/4, b = -2}
+\StatSolveDataset{id = f1, data = {1, 2, 3, 4, 5}}
 \StatDrawDataset{id = f1}
 \newpage
-\StatSolveGrouped{id = f2, a = 3/4, b = -2}
+\StatSolveGrouped{id = f2, bins = {[0,10), [10,20)}, freqs = {5, 8}}
 \StatDrawGrouped{id = f2}
 \newpage
-\StatSolveContingency{id = f3, a = 3/4, b = -2}
+\StatSolveContingency{id = f3, x-vals = {1, 2, 3}, y-vals = {2, 4, 5}}
 \StatDrawContingency{id = f3}
 \newpage
-\StatSolveRV{id = f4, a = 3/4, b = -2}
+\StatSolveRV{id = f4, kind = binomial, n = 5, prob = 0.5}
 \StatDrawRV{id = f4}
 \end{document}

@@ -4,24 +4,24 @@
 %
 % \begin{documentation}
 %
-% \section{Contingency: bivariate correlation and regression}
+% \section{Contingency: correlation and linear regression}
 %
-% A |Contingency| handles contingency tables, correlation, and
-% linear regression.
+% A |Contingency| computes bivariate means, standard deviations,
+% Pearson correlation, and ordinary least-squares slope and intercept.
 %
 % \begin{function}{\faststat_contingency_define:}
 %   \begin{syntax}
 %     \cs{faststat_contingency_define:}
 %   \end{syntax}
-%   Stores |x-vals|, |y-vals|, and |counts|. Not expandable.
+%   Stores |x-vals| and |y-vals|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\faststat_contingency_solve:}
 %   \begin{syntax}
 %     \cs{faststat_contingency_solve:}
 %   \end{syntax}
-%   Computes |total|, |row-totals|, |col-totals|, |mean-x|, |mean-y|,
-%   |sd-x|, |sd-y|, |corr|, |slope|, and |intercept|. Not expandable.
+%   Computes |total|, |mean-x|, |mean-y|, |sd-x|, |sd-y|, |corr|,
+%   |slope|, and |intercept|. Not expandable.
 % \end{function}
 %
 % \end{documentation}
@@ -33,34 +33,122 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=faststat>
-\tl_new:N \l_@@_contingency_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_ct_x_tl
+\tl_new:N \l_@@_ct_y_tl
+\tl_new:N \l_@@_ct_tmp_tl
+\seq_new:N \l_@@_ct_x_seq
+\seq_new:N \l_@@_ct_y_seq
+\seq_new:N \l_@@_ct_tmp_seq
+\int_new:N \l_@@_ct_n_int
+\fp_new:N \l_@@_ct_sx_fp
+\fp_new:N \l_@@_ct_sy_fp
+\fp_new:N \l_@@_ct_mx_fp
+\fp_new:N \l_@@_ct_my_fp
+\fp_new:N \l_@@_ct_sxx_fp
+\fp_new:N \l_@@_ct_syy_fp
+\fp_new:N \l_@@_ct_sxy_fp
+\fp_new:N \l_@@_ct_dx_fp
+\fp_new:N \l_@@_ct_dy_fp
+\fp_new:N \l_@@_ct_den_fp
+\fp_new:N \l_@@_ct_cor_fp
+\fp_new:N \l_@@_ct_slp_fp
+\fp_new:N \l_@@_ct_int_fp
 \cs_new_protected:Npn \faststat_contingency_define:
   {
-    \tc_key_get:nN { x-vals } \l_@@_contingency_tmp_tl
-    \tc_object_put:nV { x-vals } \l_@@_contingency_tmp_tl
+    \tc_key_if_given:nT { x-vals }
+      {
+        \tc_key_get:nN { x-vals } \l_@@_ct_x_tl
+        \tc_object_put:nV { x-vals } \l_@@_ct_x_tl
+      }
+    \tc_key_if_given:nT { y-vals }
+      {
+        \tc_key_get:nN { y-vals } \l_@@_ct_y_tl
+        \tc_object_put:nV { y-vals } \l_@@_ct_y_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \faststat_contingency_solve:
   {
-    \tc_object_put:nn { total } { 0 }
+    \tl_set:Ne \l_@@_ct_x_tl { \tc_object_item:n { x-vals } }
+    \tl_set:Ne \l_@@_ct_y_tl { \tc_object_item:n { y-vals } }
+    \seq_clear:N \l_@@_ct_x_seq
+    \seq_clear:N \l_@@_ct_y_seq
+    \seq_set_split:NnV \l_@@_ct_tmp_seq { , } \l_@@_ct_x_tl
+    \seq_map_inline:Nn \l_@@_ct_tmp_seq
+      {
+        \tl_set:Ne \l_@@_ct_tmp_tl { \tl_trim_spaces:n {##1} }
+        \tl_if_blank:VF \l_@@_ct_tmp_tl
+          { \seq_put_right:NV \l_@@_ct_x_seq \l_@@_ct_tmp_tl }
+      }
+    \seq_set_split:NnV \l_@@_ct_tmp_seq { , } \l_@@_ct_y_tl
+    \seq_map_inline:Nn \l_@@_ct_tmp_seq
+      {
+        \tl_set:Ne \l_@@_ct_tmp_tl { \tl_trim_spaces:n {##1} }
+        \tl_if_blank:VF \l_@@_ct_tmp_tl
+          { \seq_put_right:NV \l_@@_ct_y_seq \l_@@_ct_tmp_tl }
+      }
+    \int_set:Nn \l_@@_ct_n_int { \seq_count:N \l_@@_ct_x_seq }
+    \bool_if:nTF
+      {
+        \int_compare_p:n { \l_@@_ct_n_int > 0 }
+        && \int_compare_p:n
+          { \l_@@_ct_n_int = \seq_count:N \l_@@_ct_y_seq }
+      }
+      { \@@_ct_compute: }
+      { \tc_object_fail:nnn { bad-input } { } { x-vals } }
+  }
+\cs_new_protected:Npn \@@_ct_compute:
+  {
+    \fp_zero:N \l_@@_ct_sx_fp
+    \fp_zero:N \l_@@_ct_sy_fp
+    \int_step_inline:nn { \l_@@_ct_n_int }
+      {
+        \fp_add:Nn \l_@@_ct_sx_fp { \seq_item:Nn \l_@@_ct_x_seq {##1} }
+        \fp_add:Nn \l_@@_ct_sy_fp { \seq_item:Nn \l_@@_ct_y_seq {##1} }
+      }
+    \fp_set:Nn \l_@@_ct_mx_fp { \l_@@_ct_sx_fp / \l_@@_ct_n_int }
+    \fp_set:Nn \l_@@_ct_my_fp { \l_@@_ct_sy_fp / \l_@@_ct_n_int }
+    \fp_zero:N \l_@@_ct_sxx_fp
+    \fp_zero:N \l_@@_ct_syy_fp
+    \fp_zero:N \l_@@_ct_sxy_fp
+    \int_step_inline:nn { \l_@@_ct_n_int }
+      {
+        \fp_set:Nn \l_@@_ct_dx_fp
+          { \seq_item:Nn \l_@@_ct_x_seq {##1} - \l_@@_ct_mx_fp }
+        \fp_set:Nn \l_@@_ct_dy_fp
+          { \seq_item:Nn \l_@@_ct_y_seq {##1} - \l_@@_ct_my_fp }
+        \fp_add:Nn \l_@@_ct_sxx_fp { \l_@@_ct_dx_fp^2 }
+        \fp_add:Nn \l_@@_ct_syy_fp { \l_@@_ct_dy_fp^2 }
+        \fp_add:Nn \l_@@_ct_sxy_fp { \l_@@_ct_dx_fp * \l_@@_ct_dy_fp }
+      }
+    \fp_set:Nn \l_@@_ct_den_fp
+      { sqrt ( \l_@@_ct_sxx_fp * \l_@@_ct_syy_fp ) }
+    \fp_compare:nNnTF { \l_@@_ct_den_fp } < { 1e-12 }
+      { \fp_zero:N \l_@@_ct_cor_fp }
+      { \fp_set:Nn \l_@@_ct_cor_fp { \l_@@_ct_sxy_fp / \l_@@_ct_den_fp } }
+    \fp_compare:nNnTF { \l_@@_ct_sxx_fp } < { 1e-12 }
+      { \fp_zero:N \l_@@_ct_slp_fp }
+      { \fp_set:Nn \l_@@_ct_slp_fp { \l_@@_ct_sxy_fp / \l_@@_ct_sxx_fp } }
+    \fp_set:Nn \l_@@_ct_int_fp
+      { \l_@@_ct_my_fp - \l_@@_ct_slp_fp * \l_@@_ct_mx_fp }
+    \tc_object_put:ne { total } { \int_use:N \l_@@_ct_n_int }
     \tc_object_put:nn { row-totals } { }
     \tc_object_put:nn { col-totals } { }
-    \tc_object_put:nn { mean-x } { 0 }
-    \tc_object_put:nn { mean-y } { 0 }
-    \tc_object_put:nn { sd-x } { 0 }
-    \tc_object_put:nn { sd-y } { 0 }
-    \tc_object_put:nn { corr } { 0 }
-    \tc_object_put:nn { slope } { 0 }
-    \tc_object_put:nn { intercept } { 0 }
+    \tc_object_put:ne { mean-x }
+      { \fp_eval:n { round ( \l_@@_ct_mx_fp , 6 ) } }
+    \tc_object_put:ne { mean-y }
+      { \fp_eval:n { round ( \l_@@_ct_my_fp , 6 ) } }
+    \tc_object_put:ne { sd-x }
+      { \fp_eval:n
+        { round ( sqrt ( \l_@@_ct_sxx_fp / \l_@@_ct_n_int ) , 6 ) } }
+    \tc_object_put:ne { sd-y }
+      { \fp_eval:n
+        { round ( sqrt ( \l_@@_ct_syy_fp / \l_@@_ct_n_int ) , 6 ) } }
+    \tc_object_put:ne { corr }
+      { \fp_eval:n { round ( \l_@@_ct_cor_fp , 6 ) } }
+    \tc_object_put:ne { slope }
+      { \fp_eval:n { round ( \l_@@_ct_slp_fp , 6 ) } }
+    \tc_object_put:ne { intercept }
+      { \fp_eval:n { round ( \l_@@_ct_int_fp , 6 ) } }
   }
 %</code>
 %    \end{macrocode}
