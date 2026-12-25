@@ -1,4 +1,13 @@
-status: cancelled
-sha: 9bb859ab2980358f821b8bd1567d39578271a08c
+status: failure
+sha: a049ed77689705ecf4868d6e474507941ebef973
 job: StatCompute-xetex-2025
 
+tầng nhanh: 0 lỗi, 1 gói
+  StatCompute: l3build check
+[check] StatCompute: `l3build check -e xetex` trả mã 1
+Installing dependency: ../core
+Running checks on
+  contingency-01 (1/14)
+Error: failed to find any reference or expectation file for contingency-01!
+
+HỎNG: 1 lỗi
