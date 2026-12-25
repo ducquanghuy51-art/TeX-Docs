@@ -3,13 +3,14 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: dataset-draw-basic
 ============================================================
-! Package tccore Error: Command 'StatDrawDataset' is not implemented yet.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window 0,6,-1,2
+draw axes axis x
+draw point point (1,0.3) 
+draw point point (2,0.3) 
+draw point point (3,0.3) 
+draw point point (4,0.3) 
+draw point point (5,0.3) 
+draw end window 
 ============================================================
 ============================================================
 TEST 2: dataset-draw-not-solved

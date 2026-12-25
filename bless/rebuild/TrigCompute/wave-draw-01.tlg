@@ -3,13 +3,25 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: wave-draw-basic
 ============================================================
-! Package tccore Error: Command 'TrigDrawWave' is not implemented yet.
+draw begin window -0.5,6.8,-2.5,2.5
+draw axes axis xy
+draw grid grid 1
+! Package tccore Error: Invalid value 'r'. Expected a variable with a value in the bindings.
 Type <return> to continue.
  ...                                              
 l. ...}
 LaTeX does not know anything more about this error, sorry.
 Try typing <return> to proceed.
 If that doesn't work, type X <return> to quit.
+draw curve curve sin(xr) x [0,6.2832] n=101
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw label label (1.5708,1) above $A$
+draw end window 
 ============================================================
 ============================================================
 TEST 2: wave-draw-not-solved

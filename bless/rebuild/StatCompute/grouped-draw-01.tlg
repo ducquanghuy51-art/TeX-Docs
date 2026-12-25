@@ -3,13 +3,11 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: grouped-draw-basic
 ============================================================
-! Package tccore Error: Command 'StatDrawGrouped' is not implemented yet.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window 0,4,0,10
+draw axes axis xy
+draw bar bar x=0.5 w=1 h=5
+draw bar bar x=1.5 w=1 h=8
+draw end window 
 ============================================================
 ============================================================
 TEST 2: grouped-draw-not-solved

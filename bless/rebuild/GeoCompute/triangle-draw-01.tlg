@@ -3,13 +3,17 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: triangle-draw-basic
 ============================================================
-! Package tccore Error: Command 'GeoDrawTriangle' is not implemented yet.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window -1,4,-1,5
+draw axes axis xy
+draw polygon line ...(0,0);(3,0);(0,4);
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (0,0) $A$
+draw point point (3,0) $B$
+draw point point (0,4) $C$
+draw end window 
 ============================================================
 ============================================================
 TEST 2: triangle-draw-not-solved

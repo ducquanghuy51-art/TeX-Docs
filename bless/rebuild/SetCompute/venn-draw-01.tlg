@@ -3,13 +3,20 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: venn-draw-basic
 ============================================================
-! Package tccore Error: Command 'SetDrawVenn' is not implemented yet.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window -2.5,2.5,-1.8,1.8
+draw polygon line ...(-2.2,-1.5);(2.2,-1.5);(2.2,1.5);(-2.2,1.5);
+draw circle region (-0.6,0) r=1.1
+draw circle region (0.6,0) r=1.1
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <9> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw label label (-1,0)  $A$
+draw label label (1,0)  $B$
+draw label label (2.1,1.4) below left $U$
+draw end window 
 ============================================================
 ============================================================
 TEST 2: venn-draw-not-solved

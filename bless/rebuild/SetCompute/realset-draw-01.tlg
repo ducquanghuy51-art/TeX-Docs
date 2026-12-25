@@ -3,13 +3,16 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: realset-draw-basic
 ============================================================
-! Package tccore Error: Command 'SetDrawRealSet' is not implemented yet.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window -1,5,-1,1
+draw axes axis x
+draw segment curve (0,0)--(2,0)
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (0,0) $a$
+draw point point (2,0) $b$
+draw end window 
 ============================================================
 ============================================================
 TEST 2: realset-draw-not-solved

@@ -3,20 +3,16 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: line-draw-basic
 ============================================================
-! Package tccore Error: Invalid value ''. Expected another value of this key.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-! Package tccore Error: There is no object 'g1'. Create it before reading it.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window -1,5,-1,5
+draw axes axis xy
+draw segment line (0,0)--(3,4)
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line ....
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line ....
+draw point point (0,0) $A$
+draw point point (3,4) $B$
+draw end window 
 ============================================================
 ============================================================
 TEST 2: line-draw-not-solved

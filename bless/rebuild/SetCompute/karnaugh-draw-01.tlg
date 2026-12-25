@@ -3,13 +3,11 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: karnaugh-draw-basic
 ============================================================
-! Package tccore Error: Command 'SetDrawKarnaugh' is not implemented yet.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window 0,3,0,3
+draw grid grid 1
+draw polygon line ...(0.5,0.5);(2.5,0.5);(2.5,2.5);(0.5,2.5);
+draw label label (1.5,2.7) above K-map
+draw end window 
 ============================================================
 ============================================================
 TEST 2: karnaugh-draw-not-solved

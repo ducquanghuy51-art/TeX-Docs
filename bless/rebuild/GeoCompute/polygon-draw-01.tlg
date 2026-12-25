@@ -3,13 +3,10 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: polygon-draw-basic
 ============================================================
-! Package tccore Error: Command 'GeoDrawPolygon' is not implemented yet.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window -1,3,-1,3
+draw axes axis xy
+draw polygon region (0,0);(2,0);(2,2);(0,2);
+draw end window 
 ============================================================
 ============================================================
 TEST 2: polygon-draw-not-solved

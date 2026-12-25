@@ -3,13 +3,13 @@ Don't change this file in any respect.
 ============================================================
 TEST 1: lattice-draw-basic
 ============================================================
-! Package tccore Error: Command 'GraphDrawLattice' is not implemented yet.
-Type <return> to continue.
- ...                                              
-l. ...}
-LaTeX does not know anything more about this error, sorry.
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
+draw begin window -0.5,3,-0.5,3
+draw grid grid 1
+draw polygon region (0,0);(2,0);(0,2);
+draw point point (0,0) 
+draw point point (2,0) 
+draw point point (0,2) 
+draw end window 
 ============================================================
 ============================================================
 TEST 2: lattice-draw-not-solved
