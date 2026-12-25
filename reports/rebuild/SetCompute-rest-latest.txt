@@ -1,5 +1,5 @@
 status: failure
-sha: bc061bcaaab5d5e0fad65238885b3da7eb6a536d
+sha: 109278ae8a01b440b59d43bfc3bd3c0ec5a90594
 job: SetCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -12,37 +12,17 @@ tầng nhanh: 0 lỗi, 1 gói
   SetCompute: oracle realset --self-test
   SetCompute: oracle venn --self-test
   SetCompute: oracle.py
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 894, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in main
-    errors += run_rest_checks(packages)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 820, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 354, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 320, in check_object
-    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
-RuntimeError: SetCompute/Logic (pdflatex):
-`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-y/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-finite.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-realset.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-venn.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-logic.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-karnaugh.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file job.aux.
+  SetCompute: bỏ qua images.py (stub)
+[ctan] SetCompute: `l3build ctan` trả mã 1
+Running l3build with target "check" for module "."
+Installing dependency: ../core
+Running checks on
+  contract-atomic-01 (1/15)
+Error: failed to find any reference or expectation file for contract-atomic-01!
 
-Package tccore Warning: Giá trị 'unknown-var-\q_no_value ' không hợp
-(tccore)                lệ. Cần một giá trị khác của khóa này.
+====================
+Tests failed, zip stage skipped!
+====================
 
 
-Package tccore Warning: Giá trị 'unknown-var-\q_no_value ' không hợp
-(tccore)                lệ. Cần một giá trị khác của khóa này.
-
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Không có giá trị 'c0.result'.
-l.8 ...e { ORACLE~c0.result~=~\SetVal{c0.result} }
-                                                  
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
-
+HỎNG: 1 lỗi
