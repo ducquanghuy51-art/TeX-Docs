@@ -1,5 +1,5 @@
 status: failure
-sha: 4b0d9b2742ddb62de2f79bf0a0e0120d399fca3e
+sha: 05a99e726feb8318d1652a269c54b3d264ec9fa5
 job: TrigCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -25,12 +25,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-[G1] TrigCompute/Equation (pdflatex) c1.roots: mong đợi '0', nhận '0,-0'
-[G1] TrigCompute/Equation (pdflatex) c1.count: mong đợi '1', nhận '2'
-[G1] TrigCompute/Equation (pdflatex) c50.roots: mong đợi '0', nhận '0,-0'
-[G1] TrigCompute/Equation (pdflatex) c50.count: mong đợi '1', nhận '2'
-[G1] TrigCompute/Equation (pdflatex) c126.roots: mong đợi '0', nhận '0,-0'
-[G1] TrigCompute/Equation (pdflatex) c126.count: mong đợi '1', nhận '2'
-[G1] TrigCompute/Equation (pdflatex) c156.roots: mong đợi '0', nhận '0,-0'
-[G1] TrigCompute/Equation (pdflatex) c156.count: mong đợi '1', nhận '2'
-HỎNG: 9 lỗi
+HỎNG: 1 lỗi
