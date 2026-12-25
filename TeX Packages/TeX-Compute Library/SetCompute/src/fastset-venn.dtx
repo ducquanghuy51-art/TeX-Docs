@@ -160,7 +160,7 @@
                           { \tl_trim_spaces:n {####1} }
                         \int_step_inline:nn { \l_@@_vn_n_int }
                           {
-                            \tl_if_eq:NeT
+                            \str_if_eq:eeT
                               { \seq_item:Nn \l_@@_vn_nm_seq {########1} }
                               { \l_@@_vn_t_tl }
                               {

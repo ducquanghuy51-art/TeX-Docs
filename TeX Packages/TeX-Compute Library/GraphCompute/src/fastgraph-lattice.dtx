@@ -54,11 +54,19 @@
 \int_new:N \l_@@_lt_nx_int
 \regex_const:Nn \c_@@_lt_pt_regex
   { \( \s* ( [+\-]? \d+ ) \s* , \s* ( [+\-]? \d+ ) \s* \) }
+\regex_const:Nn \c_@@_lt_pair_regex
+  { ( [+\-]? \d+ ) \s* , \s* ( [+\-]? \d+ ) }
 \cs_new_protected:Npn \@@_lt_xy:nNN #1#2#3
   {
-    \seq_set_split:Nnn \l_@@_lt_mt_seq { , } {#1}
-    \int_set:Nn #2 { \seq_item:Nn \l_@@_lt_mt_seq { 1 } }
-    \int_set:Nn #3 { \seq_item:Nn \l_@@_lt_mt_seq { 2 } }
+    \regex_extract_once:NnNTF \c_@@_lt_pair_regex {#1} \l_@@_lt_mt_seq
+      {
+        \int_set:Nn #2 { \seq_item:Nn \l_@@_lt_mt_seq { 2 } }
+        \int_set:Nn #3 { \seq_item:Nn \l_@@_lt_mt_seq { 3 } }
+      }
+      {
+        \int_zero:N #2
+        \int_zero:N #3
+      }
   }
 \cs_new:Npn \@@_lt_cross:
   {
