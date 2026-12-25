@@ -1,5 +1,5 @@
-% T1: RV (stub); messages raised here: not-implemented
-% Planned fields: n, x, p, cdf, mean, mean-square, variance, sd, median, modes
+% T1: RV (exact rational statistics, auto, linear, sum, Markov, Chebyshev, errors)
+% Fields: n, x, p, cdf, mean, mean-square, variance, sd, median, modes
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -10,8 +10,44 @@
 \ProbSetup{ locale = en, on-error = warning }
 \begin{document}
 \START
-\TEST{rv-stub}{
-  \ProbSolveRV{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{rv-basic-and-auto}{
+  \ProbSolveRV{ id = r1, dist = {0/1/4, 1/1/2, 2/1/4} }
+  \ProbShow{ id = r1 }
+  \ProbSolveRV{ id = r2, dist = {1/1/4, 2/1/2, 3/auto}, var = Y }
+  \ProbShow{ id = r2 }
+}
+\TEST{rv-negative-and-multimodal}{
+  \ProbSolveRV{ id = r3, dist = {-2/0.3, 0/0.4, 5/auto} }
+  \ProbShow{ id = r3 }
+  \ProbSolveRV{ id = r4, dist = {1/0.4, 2/0.4, 3/0.2} }
+  \ProbShow{ id = r4 }
+}
+\TEST{rv-linear-and-sum}{
+  \ProbSolveRV{ id = r5, dist = {1/0.5, 2/0.5}, linear = {2, -1} }
+  \ProbShow{ id = r5 }
+  \ProbSolveRV{ id = r6, dist = {1/0.5, 2/0.5}, linear = {0, 7} }
+  \ProbShow{ id = r6 }
+  \ProbSolveRV{ id = r7, dist = {0/1/3, 1/2/3}, sum = 4 }
+  \ProbShow{ id = r7 }
+}
+\TEST{rv-markov-chebyshev}{
+  \ProbSolveRV{ id = r8, dist = {0/1/2, 2/1/2}, markov-a = 1 }
+  \ProbShow{ id = r8 }
+  \ProbSolveRV{ id = r9, dist = {0/1/2, 2/1/2}, chebyshev-k = 2 }
+  \ProbShow{ id = r9 }
+}
+\TEST{rv-errors}{
+  \ProbSolveRV{ id = e1, dist = {1/0.5, 2/0.3} }
+  \ProbShow{ id = e1 }
+  \ProbSolveRV{ id = e2, dist = {1/auto, 2/auto} }
+  \ProbShow{ id = e2 }
+  \ProbSolveRV{ id = e3, dist = {-1/0.5, 2/0.5}, markov-a = 1 }
+  \ProbShow{ id = e3 }
+  \ProbSolveRV{ id = e4, dist = {5/1}, chebyshev-k = 2 }
+  \ProbShow{ id = e4 }
+  \ProbSolveRV{ id = e5, dist = {0/0.5, 1/0.5}, sum = 0 }
+  \ProbShow{ id = e5 }
+  \ProbSolveRV{ id = e6, dist = {0/0.5, 1/0.5}, linear = {2} }
+  \ProbShow{ id = e6 }
 }
 \END
