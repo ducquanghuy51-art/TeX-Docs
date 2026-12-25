@@ -1,178 +1,7 @@
 status: success
-sha: 4b0d9b2742ddb62de2f79bf0a0e0120d399fca3e
+sha: 650efa5eb8ee8839f0a32d53264cd7c3772b6843
 job: bless
 
-Creating and copying grouped-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./grouped-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (./faststat.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./faststat-msg.code.tex) (./faststat-dataset.code.tex) (./faststat-grouped.code.tex) (./faststat-contingency.code.tex) (./faststat-rv.code.tex) (./faststat-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file grouped-01.aux.
-
-START-TEST-LOG
-
-
-This is a generated file for the l3build validation system.
-
-Don't change this file in any respect.
-
-
-============================================================
-TEST 1: Grouped stub
-============================================================
-! Undefined control sequence.
-<argument> g__tc_obj_from=g1.n, into=\res 
-                                          
-l.16 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.16 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.16 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=g1.midpoints, into=\res 
-                                                  
-l.16 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.16 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.16 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=g1.widths, into=\res 
-                                               
-l.16 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.16 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.16 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=g1.mean, into=\res 
-                                             
-l.16 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.16 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.16 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=g1.median, into=\res 
-                                               
-l.16 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.16 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.16 }
-      
-
-! Undefined control sequence.
-<argument> ..._obj_from=g1.modal-class, into=\res 
-                                                  
-l.16 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.16 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.16 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=g1.variance, into=\res 
-                                                 
-l.16 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.16 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.16 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=g1.sd, into=\res 
-                                           
-l.16 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.16 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.16 }
-      
-
-============================================================
-
-
-END-TEST-LOG
-
- )
-(see the transcript file for additional information)
-No pages of output.
-Transcript written on grouped-01.log.
-Creating and copying grouped-draw-01.tlg
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
- restricted \write18 enabled.
- (./ascii.tcx)
-entering extended mode
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-12-08>
-(./grouped-draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./faststat.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex) (./tccore-draw.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphicx.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphics.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/trig.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))))) (./faststat-msg.code.tex) (./faststat-dataset.code.tex) (./faststat-grouped.code.tex) (./faststat-contingency.code.tex) (./faststat-rv.code.tex) (./faststat-api.code.tex) (./faststat-draw.code.tex (./faststat-draw-dataset.code.tex) (./faststat-draw-grouped.code.tex) (./faststat-draw-contingency.code.tex) (./faststat-draw-rv.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file grouped-draw-01.aux.
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 ) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
@@ -186,26 +15,10 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: grouped-draw-basic
+TEST 1: point-draw-basic
 ============================================================
 
-! Package tccore Error: Unknown key 'a'.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.20 }
-      
-
-! Package tccore Error: Unknown key 'b'.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.20 }
-      
-
-! Package tccore Error: There is no object 'p1'. Create it before reading it.
+! Package tccore Error: Command 'GeoDrawPoint' is not implemented yet.
 
 Type <return> to continue.
  ...                                              
@@ -215,7 +28,7 @@ l.20 }
 ============================================================
 
 ============================================================
-TEST 2: grouped-draw-not-solved
+TEST 2: point-draw-not-solved
 ============================================================
 ============================================================
 
@@ -225,18 +38,18 @@ END-TEST-LOG
  )
 (see the transcript file for additional information)
 No pages of output.
-Transcript written on grouped-draw-01.log.
-Creating and copying rv-01.tlg
+Transcript written on point-draw-01.log.
+Creating and copying polygon-01.tlg
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
  restricted \write18 enabled.
  (./ascii.tcx)
 entering extended mode
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./rv-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+(./polygon-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (./faststat.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./faststat-msg.code.tex) (./faststat-dataset.code.tex) (./faststat-grouped.code.tex) (./faststat-contingency.code.tex) (./faststat-rv.code.tex) (./faststat-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file rv-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file polygon-01.aux.
 
 START-TEST-LOG
 
@@ -247,108 +60,31 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: RV stub
+TEST 1: Polygon stub
 ============================================================
-! Undefined control sequence.
-<argument> g__tc_obj_from=r1.mean, into=\res 
-                                             
-l.13 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.13 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.13 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=r1.variance, into=\res 
-                                                 
-l.13 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.13 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.13 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=r1.sd, into=\res 
-                                           
-l.13 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.13 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.13 }
-      
-
-! Undefined control sequence.
-<argument> g__tc_obj_from=r1.cdf, into=\res 
-                                            
-l.13 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.13 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.13 }
-      
-
-! Undefined control sequence.
-<argument> ...c_obj_from=r1.query-prob, into=\res 
-                                                  
-l.13 }
-      
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Kh^^c3^^b4ng c^^c3^^b3 gi^^c3^^a1 t...
-l.13 }
-      
-! Undefined control sequence.
-<write> \res 
-             
-l.13 }
-      
-
+4
+4
+8
+true
 ============================================================
 
 
 END-TEST-LOG
 
  )
-(see the transcript file for additional information)
 No pages of output.
-Transcript written on rv-01.log.
-Creating and copying rv-draw-01.tlg
+Transcript written on polygon-01.log.
+Creating and copying polygon-draw-01.tlg
 This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
  restricted \write18 enabled.
  (./ascii.tcx)
 entering extended mode
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
-(./rv-draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+(./polygon-draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./faststat.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex) (./tccore-draw.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphicx.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphics.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/trig.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))))) (./faststat-msg.code.tex) (./faststat-dataset.code.tex) (./faststat-grouped.code.tex) (./faststat-contingency.code.tex) (./faststat-rv.code.tex) (./faststat-api.code.tex) (./faststat-draw.code.tex (./faststat-draw-dataset.code.tex) (./faststat-draw-grouped.code.tex) (./faststat-draw-contingency.code.tex) (./faststat-draw-rv.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
-No file rv-draw-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex) (./tccore-draw.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphicx.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphics.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/trig.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))))) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex) (./fastgeo-draw.code.tex (./fastgeo-draw-point.code.tex) (./fastgeo-draw-line.code.tex) (./fastgeo-draw-circle.code.tex) (./fastgeo-draw-triangle.code.tex) (./fastgeo-draw-polygon.code.tex) (./fastgeo-draw-conic.code.tex) (./fastgeo-draw-transform.code.tex) (./fastgeo-draw-solid.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file polygon-draw-01.aux.
 (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 ) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
@@ -362,26 +98,10 @@ Don't change this file in any respect.
 
 
 ============================================================
-TEST 1: rv-draw-basic
+TEST 1: polygon-draw-basic
 ============================================================
 
-! Package tccore Error: Unknown key 'a'.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.20 }
-      
-
-! Package tccore Error: Unknown key 'b'.
-
-Type <return> to continue.
- ...                                              
-                                                  
-l.20 }
-      
-
-! Package tccore Error: There is no object 'p1'. Create it before reading it.
+! Package tccore Error: Command 'GeoDrawPolygon' is not implemented yet.
 
 Type <return> to continue.
  ...                                              
@@ -391,7 +111,7 @@ l.20 }
 ============================================================
 
 ============================================================
-TEST 2: rv-draw-not-solved
+TEST 2: polygon-draw-not-solved
 ============================================================
 ============================================================
 
@@ -401,4 +121,284 @@ END-TEST-LOG
  )
 (see the transcript file for additional information)
 No pages of output.
-Transcript written on rv-draw-01.log.
+Transcript written on polygon-draw-01.log.
+Creating and copying solid-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./solid-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file solid-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: Solid stub
+============================================================
+4.18879
+12.566371
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
+Transcript written on solid-01.log.
+Creating and copying solid-draw-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./solid-draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex) (./tccore-draw.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphicx.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphics.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/trig.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))))) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex) (./fastgeo-draw.code.tex (./fastgeo-draw-point.code.tex) (./fastgeo-draw-line.code.tex) (./fastgeo-draw-circle.code.tex) (./fastgeo-draw-triangle.code.tex) (./fastgeo-draw-polygon.code.tex) (./fastgeo-draw-conic.code.tex) (./fastgeo-draw-transform.code.tex) (./fastgeo-draw-solid.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file solid-draw-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: solid-draw-basic
+============================================================
+
+! Package tccore Error: Command 'GeoDrawSolid' is not implemented yet.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.20 }
+      
+============================================================
+
+============================================================
+TEST 2: solid-draw-not-solved
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on solid-draw-01.log.
+Creating and copying transform-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./transform-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file transform-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: Transform stub
+============================================================
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing number before ':'.
+l.10 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing number before ':'.
+l.10 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.10 }
+      
+(0,2)
+1,0,0,1
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on transform-01.log.
+Creating and copying transform-draw-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./transform-draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex) (./tccore-draw.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphicx.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphics.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/trig.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))))) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex) (./fastgeo-draw.code.tex (./fastgeo-draw-point.code.tex) (./fastgeo-draw-line.code.tex) (./fastgeo-draw-circle.code.tex) (./fastgeo-draw-triangle.code.tex) (./fastgeo-draw-polygon.code.tex) (./fastgeo-draw-conic.code.tex) (./fastgeo-draw-transform.code.tex) (./fastgeo-draw-solid.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file transform-draw-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: transform-draw-basic
+============================================================
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing number before ':'.
+l.20 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Missing number before ':'.
+l.20 }
+      
+! Use of \??? doesn't match its definition.
+<argument> \???  
+                 ! LaTeX Error: Invalid operation fp_to_decimal(nan)
+l.20 }
+      
+
+! Package tccore Error: Command 'GeoDrawTransform' is not implemented yet.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.20 }
+      
+============================================================
+
+============================================================
+TEST 2: transform-draw-not-solved
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on transform-draw-01.log.
+Creating and copying triangle-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./triangle-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex)) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file triangle-01.aux.
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: Triangle stub
+============================================================
+6
+12
+5,4,3
+
+(0,0)
+(0,0)
+(0,0)
+(1,1.333333)
+============================================================
+
+
+END-TEST-LOG
+
+ )
+No pages of output.
+Transcript written on triangle-01.log.
+Creating and copying triangle-draw-01.tlg
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+ restricted \write18 enabled.
+ (./ascii.tcx)
+entering extended mode
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+(./triangle-draw-01.lvt (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3build/regression-test.tex{/home/runner/work/_temp/setup-texlive-action/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/base/size10.clo)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3debug.def) (./fastgeo.sty (./tccore.sty (./tccore-msg.code.tex) (./tccore-bigint.code.tex) (./tccore-rat.code.tex) (./tccore-number.code.tex) (./tccore-surd.code.tex) (./tccore-value.code.tex) (./tccore-parse.code.tex) (./tccore-setup.code.tex) (./tccore-command.code.tex) (./tccore-store.code.tex) (./tccore-object.code.tex) (./tccore-expr.code.tex) (./tccore-eval.code.tex) (./tccore-lua.code.tex) (./tccore-theme.code.tex) (./tccore-keys.code.tex) (./tctheme-default.code.tex) (./tctheme-sgk-vietnam.code.tex) (./tctheme-cornell-pastel.code.tex) (./tctheme-handwriting-sketch.code.tex) (./tctheme-chalkboard-edu.code.tex) (./tctheme-class-sync.code.tex) (./tccore-api.code.tex) (./tccore-draw.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphicx.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/keyval.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/graphics.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/trig.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-def/pdftex.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/xcolor/xcolor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))))) (./fastgeo-msg.code.tex) (./fastgeo-point.code.tex) (./fastgeo-line.code.tex) (./fastgeo-circle.code.tex) (./fastgeo-triangle.code.tex) (./fastgeo-polygon.code.tex) (./fastgeo-conic.code.tex) (./fastgeo-transform.code.tex) (./fastgeo-solid.code.tex) (./fastgeo-api.code.tex) (./fastgeo-draw.code.tex (./fastgeo-draw-point.code.tex) (./fastgeo-draw-line.code.tex) (./fastgeo-draw-circle.code.tex) (./fastgeo-draw-triangle.code.tex) (./fastgeo-draw-polygon.code.tex) (./fastgeo-draw-conic.code.tex) (./fastgeo-draw-transform.code.tex) (./fastgeo-draw-solid.code.tex))) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+No file triangle-draw-01.aux.
+(/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+
+START-TEST-LOG
+
+
+This is a generated file for the l3build validation system.
+
+Don't change this file in any respect.
+
+
+============================================================
+TEST 1: triangle-draw-basic
+============================================================
+
+! Package tccore Error: Command 'GeoDrawTriangle' is not implemented yet.
+
+Type <return> to continue.
+ ...                                              
+                                                  
+l.20 }
+      
+============================================================
+
+============================================================
+TEST 2: triangle-draw-not-solved
+============================================================
+============================================================
+
+
+END-TEST-LOG
+
+ )
+(see the transcript file for additional information)
+No pages of output.
+Transcript written on triangle-draw-01.log.
