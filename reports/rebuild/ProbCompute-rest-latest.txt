@@ -1,5 +1,5 @@
-status: failure
-sha: 3b16db65690f99d332c9cbb265c38080a25c9389
+status: cancelled
+sha: 9bb859ab2980358f821b8bd1567d39578271a08c
 job: ProbCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -17,24 +17,3 @@ tầng nhanh: 0 lỗi, 1 gói
   ProbCompute: oracle tree --self-test
   ProbCompute: oracle urn --self-test
   ProbCompute: oracle.py
-  ProbCompute: images.py
-  ProbCompute: legacy.py
-[legacy] ProbCompute: `/opt/hostedtoolcache/Python/3.12.16/x64/bin/python /home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py ProbCompute` trả mã 1
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py", line 197, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py", line 183, in main
-    errors, explained, timings = check_package(root, categories=cats, time_mode=args.time)
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py", line 152, in check_package
-    new_src = _build_new_tex(manifest, obj_mod, cases)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/legacy.py", line 100, in _build_new_tex
-    key_str = obj_mod.keys(inputs)
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/ProbCompute/oracle/incexc.py", line 144, in keys
-    parts = ", ".join(f"{k}:{v}" for k, v in inputs["sets"].items())
-                                             ^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'str' object has no attribute 'items'
-
-HỎNG: 1 lỗi
