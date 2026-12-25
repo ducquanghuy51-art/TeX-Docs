@@ -42,6 +42,12 @@
 \cs_new:Npn \@@_nwd_expr_aux:nn #1#2
   { (#1)/(#2) }
 \cs_generate_variant:Nn \@@_nwd_expr:n { V }
+\cs_new_protected:Npn \@@_nwd_bar:nnnn #1#2#3#4
+  { \tc_draw_bar:nnnn {#1} {#2} {#3} {#4} }
+\cs_generate_variant:Nn \@@_nwd_bar:nnnn { neee }
+\cs_new_protected:Npn \@@_nwd_label:nnnn #1#2#3#4
+  { \tc_draw_label:nnnn {#1} {#2} {#3} {#4} }
+\cs_generate_variant:Nn \@@_nwd_label:nnnn { nVnV }
 \cs_new_protected:Npn \@@_nwd_read:
   {
     \bool_set_true:N \l_@@_nwd_ok_bool
@@ -102,17 +108,19 @@
       {
         \tl_set:Ne \l_@@_nwd_item_tl
           { \seq_item:Nn \l_@@_nwd_rat_seq {##1} }
-        \exp_args:Nneee \tc_draw_bar:nnnn { bar }
+        \@@_nwd_bar:neee { bar }
           { \int_eval:n { ##1 - 1 }.15 }
           { 0.7 }
           {
             ( \@@_nwd_expr:V \l_@@_nwd_item_tl )
             / ( \@@_nwd_expr:V \l_@@_nwd_max_tl ) * 3
           }
-        \exp_args:Nnene \tc_draw_label:nnnn { label }
+        \tl_set:Ne \l_@@_nwd_tmp_tl
           { ( \int_eval:n { ##1 - 1 }.5 , -0.35 ) }
-          { anchor=center }
+        \tl_set:Ne \l_@@_nwd_item_tl
           { \seq_item:Nn \l_@@_nwd_raw_seq {##1} }
+        \@@_nwd_label:nVnV { label }
+          \l_@@_nwd_tmp_tl { anchor=center } \l_@@_nwd_item_tl
       }
     \tc_draw_end:
   }
