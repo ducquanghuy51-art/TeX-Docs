@@ -1,4 +1,4 @@
-% T1: Distribution draw (stub); messages raised here: not-implemented
+% T1: Distribution draw; trace of pmf bars and cdf path
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -9,13 +9,31 @@
 \ExplSyntaxOn
 \tc_draw_trace:n { on }
 \ExplSyntaxOff
-\ProbSetup{ locale = en, on-error = warning }
+\ProbSetup{ locale = en }
 \begin{document}
 \START
-\TEST{distribution-draw-stub}{
+\TEST{distribution-draw-binom}{
   \par
-  \ProbDefineDistribution{ id = d1 }
+  \ProbSolveDistribution{
+    id = d1, kind = binomial, n = 2, p = 1/2, var = Y
+  }
   \ProbDrawDistribution{ id = d1 }
+  \par
+}
+\TEST{distribution-draw-geom}{
+  \par
+  \ProbSolveDistribution{
+    id = d2, kind = geometric, p = 1/2, max-k = 3
+  }
+  \ProbDrawDistribution{ id = d2 }
+  \par
+}
+\TEST{distribution-draw-hyper}{
+  \par
+  \ProbSolveDistribution{
+    id = d3, kind = hypergeom, pop = 4, success = 2, draw = 2
+  }
+  \ProbDrawDistribution{ id = d3 }
   \par
 }
 \END

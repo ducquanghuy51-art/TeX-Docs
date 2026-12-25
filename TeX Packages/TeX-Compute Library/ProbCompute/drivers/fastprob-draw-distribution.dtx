@@ -6,8 +6,9 @@
 %
 % \section{Drawing a Distribution}
 %
-% \cs{ProbDrawDistribution} marks |a| and |b| on a number line. Roles:
-% |axis| and |point|.
+% \cs{ProbDrawDistribution} draws a bar chart of the PMF and a polyline
+% of the CDF for a solved |Distribution| object. Uses only \cs{tc_draw_*}
+% primitives with standard roles |bar|, |axis|, |line|, and |label|.
 %
 % \begin{function}{\fastprob_distribution_draw:}
 %   \begin{syntax}
@@ -25,11 +26,83 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastprob>
-\fp_new:N \l_@@_distribution_xa_fp
-\fp_new:N \l_@@_distribution_xb_fp
+\tl_new:N \l_@@_dstd_sup_tl
+\tl_new:N \l_@@_dstd_pmf_tl
+\tl_new:N \l_@@_dstd_cdf_tl
+\tl_new:N \l_@@_dstd_var_tl
+\tl_new:N \l_@@_dstd_tmp_tl
+\tl_new:N \l_@@_dstd_path_tl
+\int_new:N \l_@@_dstd_cnt_int
+\int_new:N \l_@@_dstd_k_int
+\int_new:N \l_@@_dstd_kmin_int
+\int_new:N \l_@@_dstd_kmax_int
+\fp_new:N \l_@@_dstd_p_fp
+\fp_new:N \l_@@_dstd_c_fp
+\fp_new:N \l_@@_dstd_x_fp
+\cs_generate_variant:Nn \tc_draw_path:nn { nV }
+\cs_new_protected:Npn \@@_dstd_label:nnnn #1#2#3#4
+  { \tc_draw_label:nnnn {#1} {#2} {#3} {#4} }
+\cs_generate_variant:Nn \@@_dstd_label:nnnn { nene }
 \cs_new_protected:Npn \fastprob_distribution_draw:
   {
-    \tc_object_fail:nn { not-implemented } { ProbDrawDistribution }
+    \tc_object_get:nN { support } \l_@@_dstd_sup_tl
+    \tc_object_get:nN { pmf } \l_@@_dstd_pmf_tl
+    \tc_object_get:nN { cdf } \l_@@_dstd_cdf_tl
+    \tc_object_get:nN { var } \l_@@_dstd_var_tl
+    \int_set:Nn \l_@@_dstd_cnt_int { \tl_count:N \l_@@_dstd_sup_tl }
+    \int_compare:nNnTF { \l_@@_dstd_cnt_int } = { 0 }
+      { \tc_object_fail:nnn { bad-input } { } { support } }
+      { \@@_dstd_render: }
+  }
+\cs_new_protected:Npn \@@_dstd_render:
+  {
+    \int_set:Nn \l_@@_dstd_kmin_int
+      { \tl_item:Nn \l_@@_dstd_sup_tl { 1 } }
+    \int_set:Nn \l_@@_dstd_kmax_int
+      { \tl_item:Nn \l_@@_dstd_sup_tl { -1 } }
+    \tc_draw_begin:n
+      {
+        \int_eval:n { \l_@@_dstd_kmin_int - 1 } ,
+        \int_eval:n { \l_@@_dstd_kmax_int + 1 } ,
+        -0.2 , 1.2
+      }
+    \tc_draw_axes:n { xy }
+    \tl_clear:N \l_@@_dstd_path_tl
+    \int_step_inline:nn { \l_@@_dstd_cnt_int }
+      { \@@_dstd_item:n {##1} }
+    \int_compare:nNnT { \l_@@_dstd_cnt_int } > { 1 }
+      { \tc_draw_path:nV { line } \l_@@_dstd_path_tl }
+    \@@_dstd_label:nene { label }
+      { ( \int_eval:n { \l_@@_dstd_kmax_int + 1 } , 0 ) }
+      { below } { $\l_@@_dstd_var_tl$ }
+    \tc_draw_end:
+  }
+\cs_new_protected:Npn \@@_dstd_item:n #1
+  {
+    \int_set:Nn \l_@@_dstd_k_int
+      { \tl_item:Nn \l_@@_dstd_sup_tl {#1} }
+    \tl_set:Ne \l_@@_dstd_tmp_tl
+      { \tl_item:Nn \l_@@_dstd_pmf_tl {#1} }
+    \fp_set:Nn \l_@@_dstd_p_fp
+      { \tc_value_fp:nV { rat } \l_@@_dstd_tmp_tl }
+    \tl_set:Ne \l_@@_dstd_tmp_tl
+      { \tl_item:Nn \l_@@_dstd_cdf_tl {#1} }
+    \fp_set:Nn \l_@@_dstd_c_fp
+      { \tc_value_fp:nV { rat } \l_@@_dstd_tmp_tl }
+    \fp_set:Nn \l_@@_dstd_x_fp { \l_@@_dstd_k_int - 0.3 }
+    \tc_draw_bar:neee { bar }
+      { \fp_use:N \l_@@_dstd_x_fp } { 0.6 }
+      { \fp_use:N \l_@@_dstd_p_fp }
+    \@@_dstd_label:nene { label }
+      { ( \int_use:N \l_@@_dstd_k_int , 0 ) }
+      { below } { \int_use:N \l_@@_dstd_k_int }
+    \tl_if_empty:NF \l_@@_dstd_path_tl
+      { \tl_put_right:Nn \l_@@_dstd_path_tl { ; } }
+    \tl_put_right:Ne \l_@@_dstd_path_tl
+      {
+        ( \int_use:N \l_@@_dstd_k_int ,
+          \fp_use:N \l_@@_dstd_c_fp )
+      }
   }
 %</code>
 %    \end{macrocode}

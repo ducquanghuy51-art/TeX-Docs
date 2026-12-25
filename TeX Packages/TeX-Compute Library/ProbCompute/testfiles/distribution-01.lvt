@@ -1,5 +1,4 @@
-% T1: Distribution (stub); messages raised here: not-implemented
-% Planned fields: support, pmf, cdf, mass, tail, mean, variance, median, mode, pmf-at, cdf-at, sf-at
+% T1: Distribution; messages raised here: bad-input, missing-key
 \input{regression-test.tex}
 \documentclass{article}
 \ExplSyntaxOn
@@ -7,11 +6,94 @@
 \msg_redirect_class:nn { warning } { info }
 \ExplSyntaxOff
 \usepackage{fastprob}
-\ProbSetup{ locale = en, on-error = warning }
+\ProbSetup{ locale = en }
 \begin{document}
 \START
-\TEST{distribution-stub}{
-  \ProbSolveDistribution{ id = s1 }
-  \ProbShow{ id = s1 }
+\TEST{distribution-binomial}{
+  \ProbDefineDistribution{
+    id = b1, kind = binomial, n = 4, p = 1/2
+  }
+  \ProbSolveDistribution{ id = b1, at = 2 }
+  \ProbShow{ id = b1 }
+  \ProbVal{b1.support}
+  \ProbVal{b1.mass}
+  \ProbVal{b1.tail}
+  \ProbVal{b1.mean}
+  \ProbVal{b1.variance}
+  \ProbVal{b1.pmf-at}
+  \ProbVal{b1.cdf-at}
+  \ProbVal{b1.sf-at}
+  \ProbSolveDistribution{
+    id = b2, kind = binomial, n = 2, p = 0, at = 0
+  }
+  \ProbShow{ id = b2 }
+  \ProbSolveDistribution{
+    id = b3, kind = binomial, n = 2, p = 1, at = 5
+  }
+  \ProbShow{ id = b3 }
+}
+\TEST{distribution-hypergeom}{
+  \ProbSolveDistribution{
+    id = h1, kind = hypergeom, pop = 4, success = 2,
+    draw = 2, at = 1
+  }
+  \ProbShow{ id = h1 }
+  \ProbSolveDistribution{
+    id = h2, kind = hypergeom, pop = 5, success = 0,
+    draw = 2, at = 0
+  }
+  \ProbShow{ id = h2 }
+  \ProbSolveDistribution{
+    id = h3, kind = hypergeom, pop = 1, success = 1,
+    draw = 0, at = 1
+  }
+  \ProbShow{ id = h3 }
+}
+\TEST{distribution-geometric}{
+  \ProbSolveDistribution{
+    id = g1, kind = geometric, p = 1/2, max-k = 3, at = 2
+  }
+  \ProbShow{ id = g1 }
+  \ProbSolveDistribution{
+    id = g2, kind = geometric, p = 1/2, max-k = 2, at = 4
+  }
+  \ProbShow{ id = g2 }
+  \ProbSolveDistribution{
+    id = g3, kind = geometric, p = 1, max-k = 3, at = 0
+  }
+  \ProbShow{ id = g3 }
+}
+\TEST{distribution-poisson}{
+  \ProbSolveDistribution{
+    id = p1, kind = poisson, lambda = 1, max-k = 3, at = 2
+  }
+  \ProbShow{ id = p1 }
+  \ProbSolveDistribution{
+    id = p2, kind = poisson, lambda = 2, max-k = 0, at = 1
+  }
+  \ProbShow{ id = p2 }
+}
+\TEST{distribution-errors}{
+  \ProbSetup{ on-error = warning }
+  \ProbSolveDistribution{ id = e1 }
+  \ProbSolveDistribution{ id = e2, kind = unknown }
+  \ProbSolveDistribution{
+    id = e3, kind = binomial, n = 0, p = 1/2
+  }
+  \ProbSolveDistribution{
+    id = e4, kind = binomial, n = 4, p = 3/2
+  }
+  \ProbSolveDistribution{
+    id = e5, kind = hypergeom, pop = 5, success = 6, draw = 2
+  }
+  \ProbSolveDistribution{
+    id = e6, kind = geometric, p = 0, max-k = 3
+  }
+  \ProbSolveDistribution{
+    id = e7, kind = poisson, lambda = 0, max-k = 3
+  }
+  \ProbSolveDistribution{
+    id = e8, kind = binomial, n = 4, p = 1/2, at = -1
+  }
 }
 \END
