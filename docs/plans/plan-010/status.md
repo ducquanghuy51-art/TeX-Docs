@@ -106,10 +106,10 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Graph-D | P-Graph-C |  | chưa làm | | |  |
 | P-Func-A | P-LinAlg-D | M | xong | rebuild | local | 97/97 lệnh cũ, 4 đối tượng (Function, Calculus, Curve, ODE) |
 | P-Func-B | P-Func-A |  | đang làm | rebuild | | `618e4abd`; bộ khung 4 đối tượng fastfunc (`check.py fast` đạt) |
-| P-Func-O-function | P-Func-B |  | chưa làm | | |  |
-| P-Func-O-calculus | P-Func-B |  | chưa làm | | |  |
-| P-Func-O-curve | P-Func-B |  | chưa làm | | |  |
-| P-Func-O-ode | P-Func-B |  | chưa làm | | |  |
+| P-Func-O-function | P-Func-B |  | đang làm | rebuild | | `599d1c40`; `tc_expr_fp:nnN` + kiểm tra chẵn/lẻ |
+| P-Func-O-calculus | P-Func-B |  | đang làm | rebuild | | `599d1c40`; đạo hàm sai phân, tích phân Simpson, limit |
+| P-Func-O-curve | P-Func-B |  | đang làm | rebuild | | `599d1c40`; phân loại conic/line |
+| P-Func-O-ode | P-Func-B |  | đang làm | rebuild | | `599d1c40`; RK4 dùng `tc_expr_fp:nnN` |
 | P-Func-C | P-Func-O-function, P-Func-O-calculus, P-Func-O-curve, P-Func-O-ode |  | chưa làm | | |  |
 | P-Func-D | P-Func-C |  | chưa làm | | |  |
 | P-Geo-A | P-LinAlg-D | M | xong | rebuild | local | 162/162 lệnh cũ, 8 đối tượng (Point, Line, Circle, Triangle, Polygon, Conic, Transform, Solid) |
