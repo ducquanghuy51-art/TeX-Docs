@@ -1,5 +1,5 @@
-status: success
-sha: 889db19706b3cf5c9b4fa5fea3c6e39d0b542fb2
+status: cancelled
+sha: ca1167ee7b00dbf0f61242c921b0354532721c9b
 job: LinAlgCompute-rest-latest
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -14,4 +14,3 @@ tầng nhanh: 0 lỗi, 1 gói
   LinAlgCompute: oracle.py
   LinAlgCompute: images.py
   LinAlgCompute: legacy.py
-ĐẠT
