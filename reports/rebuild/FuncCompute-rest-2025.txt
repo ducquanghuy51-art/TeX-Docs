@@ -1,5 +1,5 @@
 status: failure
-sha: c422e0fbe5f629ceecfbc788f80873c8e116ec86
+sha: 05a99e726feb8318d1652a269c54b3d264ec9fa5
 job: FuncCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -24,32 +24,4 @@ Tests failed, zip stage skipped!
 ====================
 
 
-[G1] FuncCompute/Calculus (pdflatex) c31.result: mong đợi '10.6667', nhận '10.666667'
-[G1] FuncCompute/Calculus (pdflatex) c52.result: mong đợi '18.6667', nhận '18.666667'
-[G1] FuncCompute/Calculus (pdflatex) c53.result: mong đợi '17.3333', nhận '17.333333'
-[G1] FuncCompute/Calculus (pdflatex) c76.result: mong đợi '12.6667', nhận '12.666667'
-[G1] FuncCompute/Calculus (pdflatex) c116.result: mong đợi '25.3333', nhận '25.333333'
-[G1] FuncCompute/Calculus (pdflatex) c183.result: mong đợi '25.3333', nhận '25.333333'
-[G1] FuncCompute/Calculus (pdflatex) c193.result: mong đợi '2.33333', nhận '2.333333'
-[G1] FuncCompute/ODE (pdflatex) c0.points: mong đợi '(0,1),(0.5,1.64844),(1,2.71735)', nhận '(0,1),(0.5,1),(1,1)'
-[G1] FuncCompute/ODE (pdflatex) c0.final-value: mong đợi '2.71735', nhận '1'
-[G1] FuncCompute/ODE (pdflatex) c1.points: mong đợi '(0,0),(0.5,0.125),(1,0.5)', nhận '(0,0),(0.5,0),(1,0)'
-[G1] FuncCompute/ODE (pdflatex) c1.final-value: mong đợi '0.5', nhận '0'
-[G1] FuncCompute/ODE (pdflatex) c2.points: mong đợi '(0,0),(0.5,0.213542),(1,0.736342)', nhận '(0,0),(0.5,0),(1,0)'
-[G1] FuncCompute/ODE (pdflatex) c2.final-value: mong đợi '0.736342', nhận '0'
-[G1] FuncCompute/ODE (pdflatex) c4.points: mong đợi '(0,1),(0.5,0.820312),(1,1.10451)', nhận '(0,1),(0.5,1),(1,1)'
-[G1] FuncCompute/ODE (pdflatex) c4.final-value: mong đợi '1.10451', nhận '1'
-[G1] FuncCompute/ODE (pdflatex) c5.points: mong đợi '(0,1),(0.5,1.79688),(1,3.43469)', nhận '(0,1),(0.5,1),(1,1)'
-[G1] FuncCompute/ODE (pdflatex) c5.final-value: mong đợi '3.43469', nhận '1'
-[G1] FuncCompute/ODE (pdflatex) c6.points: mong đợi '(0,0),(0.5,0.213542),(1,0.736342)', nhận '(0,0),(0.5,0),(1,0)'
-[G1] FuncCompute/ODE (pdflatex) c6.final-value: mong đợi '0.736342', nhận '0'
-[G1] FuncCompute/ODE (pdflatex) c7.points: mong đợi '(0,0),(0.5,-0.125),(1,-0.5)', nhận '(0,0),(0.5,0),(1,0)'
-[G1] FuncCompute/ODE (pdflatex) c7.final-value: mong đợi '-0.5', nhận '0'
-[G1] FuncCompute/ODE (pdflatex) c8.points: mong đợi '(0,1),(0.5,1.64844),(1,2.71735)', nhận '(0,1),(0.5,1),(1,1)'
-[G1] FuncCompute/ODE (pdflatex) c8.final-value: mong đợi '2.71735', nhận '1'
-[G1] FuncCompute/ODE (pdflatex) c9.points: mong đợi '(0,1),(0.5,1.5),(1,2)', nhận '(0,1),(0.5,1),(1,1)'
-[G1] FuncCompute/ODE (pdflatex) c9.final-value: mong đợi '2', nhận '1'
-[G1] FuncCompute/ODE (pdflatex) c10.points: mong đợi '(0,2),(0.5,3.59375),(1,6.86939)', nhận '(0,2),(0.5,2),(1,2)'
-[G1] FuncCompute/ODE (pdflatex) c10.final-value: mong đợi '6.86939', nhận '2'
-[G1] FuncCompute/ode: còn 340 sai khác nữa
-HỎNG: 29 lỗi
+HỎNG: 1 lỗi
