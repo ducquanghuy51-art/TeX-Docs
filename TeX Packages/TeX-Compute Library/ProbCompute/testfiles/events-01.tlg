@@ -50,4 +50,7 @@ query-regions=100, 010, 110
 ============================================================
 TEST 5: events-errors
 ============================================================
+Package tccore Info: Invalid value 'inconsistent'. Expected another value of this key.
+Package tccore Info: Invalid value 'underdetermined'. Expected another value of this key.
+Package tccore Info: Division by zero.
 ============================================================
