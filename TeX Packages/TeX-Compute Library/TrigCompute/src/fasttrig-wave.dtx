@@ -6,13 +6,14 @@
 %
 % \section{Wave: harmonic waves and extrema}
 %
-% A |Wave| extracts amplitude, period, phase, and extrema.
+% A |Wave| extracts amplitude, period, phase shift, and extrema
+% of $A\sin(\omega x + \varphi) + c$ or $A\cos(\omega x + \varphi) + c$.
 %
 % \begin{function}{\fasttrig_wave_define:}
 %   \begin{syntax}
 %     \cs{fasttrig_wave_define:}
 %   \end{syntax}
-%   Stores |expr| and |range-spec|. Not expandable.
+%   Stores |expr| and optional |range-spec|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fasttrig_wave_solve:}
@@ -32,29 +33,72 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fasttrig>
-\tl_new:N \l_@@_wave_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_wv_expr_tl
+\tl_new:N \l_@@_wv_tmp_tl
+\seq_new:N \l_@@_wv_mt_seq
+\fp_new:N \l_@@_wv_a_fp
+\fp_new:N \l_@@_wv_w_fp
+\fp_new:N \l_@@_wv_ph_fp
+\fp_new:N \l_@@_wv_c_fp
+\fp_new:N \l_@@_wv_amp_fp
+\regex_const:Nn \c_@@_wv_regex
+  {
+    \A ( [+\-]? (?: \d+ (?: \. \d+ )? )? ) \*? (?: sin | cos )
+    \( ( [+\-]? (?: \d+ (?: \. \d+ )? )? ) \*? x
+    ( [+\-] \d+ (?: \. \d+ )? )? \)
+    ( [+\-] \d+ (?: \. \d+ )? )? \Z
+  }
+\cs_new_protected:Npn \@@_wv_num:nNN #1#2#3
+  {
+    \tl_set:Nn \l_@@_wv_tmp_tl {#1}
+    \str_case:VnF \l_@@_wv_tmp_tl
+      {
+        { } { \fp_set:Nn #2 {#3} }
+        { + } { \fp_set:Nn #2 { 1 } }
+        { - } { \fp_set:Nn #2 { -1 } }
+      }
+      { \fp_set:Nn #2 {#1} }
+  }
 \cs_new_protected:Npn \fasttrig_wave_define:
   {
-    \tc_key_get:nN { expr } \l_@@_wave_tmp_tl
-    \tc_object_put:nV { expr } \l_@@_wave_tmp_tl
+    \tc_key_get:nN { expr } \l_@@_wv_expr_tl
+    \tc_object_put:nV { expr } \l_@@_wv_expr_tl
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fasttrig_wave_solve:
   {
-    \tc_object_put:nn { amplitude } { 1 }
-    \tc_object_put:nn { period } { 6.283185 }
-    \tc_object_put:nn { phase } { 0 }
-    \tc_object_put:nn { min-val } { -1 }
-    \tc_object_put:nn { max-val } { 1 }
+    \tl_set:Ne \l_@@_wv_expr_tl { \tc_object_item:n { expr } }
+    \regex_replace_all:nnN { \s+ } { } \l_@@_wv_expr_tl
+    \regex_extract_once:NVNTF \c_@@_wv_regex
+      \l_@@_wv_expr_tl \l_@@_wv_mt_seq
+      {
+        \@@_wv_num:nNN { \seq_item:Nn \l_@@_wv_mt_seq { 2 } }
+          \l_@@_wv_a_fp { 1 }
+        \@@_wv_num:nNN { \seq_item:Nn \l_@@_wv_mt_seq { 3 } }
+          \l_@@_wv_w_fp { 1 }
+        \@@_wv_num:nNN { \seq_item:Nn \l_@@_wv_mt_seq { 4 } }
+          \l_@@_wv_ph_fp { 0 }
+        \@@_wv_num:nNN { \seq_item:Nn \l_@@_wv_mt_seq { 5 } }
+          \l_@@_wv_c_fp { 0 }
+        \fp_compare:nNnTF { \l_@@_wv_w_fp } = { 0 }
+          { \tc_object_fail:nnn { bad-input } { } { expr } }
+          {
+            \fp_set:Nn \l_@@_wv_amp_fp { abs ( \l_@@_wv_a_fp ) }
+            \tc_object_put:ne { amplitude }
+              { \fp_eval:n { round ( \l_@@_wv_amp_fp , 6 ) } }
+            \tc_object_put:ne { period }
+              { \fp_eval:n
+                { round ( 2 * pi / abs ( \l_@@_wv_w_fp ) , 6 ) } }
+            \tc_object_put:ne { phase }
+              { \fp_eval:n { round ( \l_@@_wv_ph_fp , 6 ) } }
+            \tc_object_put:ne { min-val }
+              { \fp_eval:n
+                { round ( \l_@@_wv_c_fp - \l_@@_wv_amp_fp , 6 ) } }
+            \tc_object_put:ne { max-val }
+              { \fp_eval:n
+                { round ( \l_@@_wv_c_fp + \l_@@_wv_amp_fp , 6 ) } }
+          }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { expr } }
   }
 %</code>
 %    \end{macrocode}

@@ -18,7 +18,7 @@ order_example = { angle = "pi/3", unit = "rad" }
 module  = "equation"
 meaning = "Phương trình và bất phương trình lượng giác"
 input   = ["eq!", "range-spec", "param", "op"]
-solve   = { keys = [], fields = { status = "text", roots = "list<text>", count = "int", general = "text" } }
+solve   = { keys = [], fields = { status = "text", roots = "list<real>", count = "int", general = "text" } }
 limits  = {}
 uses    = []
 order_example = { eq = "sin(x) = 1/2" }

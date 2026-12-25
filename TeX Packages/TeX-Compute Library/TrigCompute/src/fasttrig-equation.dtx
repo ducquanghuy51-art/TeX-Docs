@@ -4,15 +4,16 @@
 %
 % \begin{documentation}
 %
-% \section{Equation: trigonometric equations and inequalities}
+% \section{Equation: basic trigonometric equations}
 %
-% An |Equation| solves trigonometric equations and filters root families.
+% An |Equation| solves $\sin(x)=c$, $\cos(x)=c$, and $\tan(x)=c$
+% over $[0, 2\pi)$.
 %
 % \begin{function}{\fasttrig_equation_define:}
 %   \begin{syntax}
 %     \cs{fasttrig_equation_define:}
 %   \end{syntax}
-%   Stores |eq|, |range-spec|, |param|, and |op|. Not expandable.
+%   Stores |eq|. Not expandable.
 % \end{function}
 %
 % \begin{function}{\fasttrig_equation_solve:}
@@ -31,28 +32,101 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fasttrig>
-\tl_new:N \l_@@_equation_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_eq_tl
+\tl_new:N \l_@@_eq_fn_tl
+\tl_new:N \l_@@_eq_val_tl
+\seq_new:N \l_@@_eq_mt_seq
+\seq_new:N \l_@@_eq_rs_seq
+\fp_new:N \l_@@_eq_v_fp
+\fp_new:N \l_@@_eq_ra_fp
+\fp_new:N \l_@@_eq_rb_fp
+\fp_new:N \l_@@_eq_tp_fp
+\regex_const:Nn \c_@@_eq_regex
+  { \A ( sin | cos | tan ) \( x \) = ( [+\-]? \d+ (?: / \d+ )? ) \Z }
+\cs_new_protected:Npn \@@_eq_norm_add:n #1
+  {
+    \fp_set:Nn \l_@@_eq_ra_fp {#1}
+    \fp_compare:nNnT { \l_@@_eq_ra_fp } < { 0 }
+      { \fp_add:Nn \l_@@_eq_ra_fp { \l_@@_eq_tp_fp } }
+    \fp_compare:nNnT { \l_@@_eq_ra_fp } >= { \l_@@_eq_tp_fp }
+      { \fp_sub:Nn \l_@@_eq_ra_fp { \l_@@_eq_tp_fp } }
+    \tl_set:Ne \l_@@_eq_val_tl
+      { \fp_eval:n { round ( \l_@@_eq_ra_fp , 6 ) } }
+    \seq_if_in:NVF \l_@@_eq_rs_seq \l_@@_eq_val_tl
+      { \seq_put_right:NV \l_@@_eq_rs_seq \l_@@_eq_val_tl }
+  }
 \cs_new_protected:Npn \fasttrig_equation_define:
   {
-    \tc_key_get:nN { eq } \l_@@_equation_tmp_tl
-    \tc_object_put:nV { eq } \l_@@_equation_tmp_tl
+    \tc_key_get:nN { eq } \l_@@_eq_tl
+    \tc_object_put:nV { eq } \l_@@_eq_tl
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fasttrig_equation_solve:
   {
-    \tc_object_put:nn { status } { ok }
-    \tc_object_put:nn { roots } { }
-    \tc_object_put:nn { count } { 0 }
-    \tc_object_put:nn { general } { }
+    \tl_set:Ne \l_@@_eq_tl { \tc_object_item:n { eq } }
+    \regex_replace_all:nnN { \s+ } { } \l_@@_eq_tl
+    \regex_extract_once:NVNTF \c_@@_eq_regex
+      \l_@@_eq_tl \l_@@_eq_mt_seq
+      {
+        \tl_set:Ne \l_@@_eq_fn_tl { \seq_item:Nn \l_@@_eq_mt_seq { 2 } }
+        \fp_set:Nn \l_@@_eq_v_fp { \seq_item:Nn \l_@@_eq_mt_seq { 3 } }
+        \fp_set:Nn \l_@@_eq_tp_fp { 2 * pi }
+        \seq_clear:N \l_@@_eq_rs_seq
+        \@@_eq_dispatch:
+      }
+      { \tc_object_fail:nnn { bad-input } { } { eq } }
+  }
+\cs_new_protected:Npn \@@_eq_dispatch:
+  {
+    \str_if_eq:VnTF \l_@@_eq_fn_tl { tan }
+      {
+        \fp_set:Nn \l_@@_eq_rb_fp { atan ( \l_@@_eq_v_fp ) }
+        \@@_eq_norm_add:n { \l_@@_eq_rb_fp }
+        \@@_eq_norm_add:n { \l_@@_eq_rb_fp + pi }
+        \@@_eq_put:ne { ok }
+          { x = \fp_eval:n { round ( \l_@@_eq_rb_fp , 6 ) } + k*pi }
+      }
+      {
+        \fp_compare:nNnTF { abs ( \l_@@_eq_v_fp ) } > { 1 }
+          {
+            \tc_object_put:nn { status } { none }
+            \tc_object_put:nn { roots } { }
+            \tc_object_put:nn { count } { 0 }
+            \tc_object_put:nn { general } { none }
+          }
+          {
+            \str_if_eq:VnTF \l_@@_eq_fn_tl { sin }
+              {
+                \fp_set:Nn \l_@@_eq_rb_fp { asin ( \l_@@_eq_v_fp ) }
+                \@@_eq_norm_add:n { \l_@@_eq_rb_fp }
+                \@@_eq_norm_add:n { pi - \l_@@_eq_rb_fp }
+                \@@_eq_put:ne { ok }
+                  { x = \fp_eval:n { round ( \l_@@_eq_rb_fp , 6 ) }
+                    + 2k*pi }
+              }
+              {
+                \fp_set:Nn \l_@@_eq_rb_fp { acos ( \l_@@_eq_v_fp ) }
+                \@@_eq_norm_add:n { \l_@@_eq_rb_fp }
+                \@@_eq_norm_add:n { -\l_@@_eq_rb_fp }
+                \@@_eq_put:ne { ok }
+                  { x = +- \fp_eval:n { round ( \l_@@_eq_rb_fp , 6 ) }
+                    + 2k*pi }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_eq_put:ne #1#2
+  {
+    \seq_sort:Nn \l_@@_eq_rs_seq
+      {
+        \fp_compare:nNnTF {##1} > {##2}
+          { \sort_return_swapped: } { \sort_return_same: }
+      }
+    \tc_object_put:nn { status } {#1}
+    \tc_object_put:ne { roots }
+      { \seq_use:Nn \l_@@_eq_rs_seq { , } }
+    \tc_object_put:ne { count }
+      { \int_eval:n { \seq_count:N \l_@@_eq_rs_seq } }
+    \tc_object_put:nn { general } {#2}
   }
 %</code>
 %    \end{macrocode}

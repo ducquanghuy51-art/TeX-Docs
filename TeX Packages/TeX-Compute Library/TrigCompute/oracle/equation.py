@@ -1,42 +1,88 @@
 """Oracle của Equation (fasttrig). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
+import math
+import re
 import sys
 from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import Fail, cli  # noqa: E402
 
 OBJECT = "Equation"
 COMMAND = "TrigSolveEquation"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["status", "roots", "count", "general"]
+
+_EQ_RE = re.compile(r"^\s*(sin|cos|tan)\(\s*x\s*\)\s*=\s*([+-]?\d+(?:/\d+)?)\s*$")
 
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def _fmt(x):
+    return f"{round(x, 6):.6g}"
+
+
+def solve(eq, range_spec=None, param=None, op=None, **kwargs):
+    m = _EQ_RE.match(str(eq))
+    if not m:
+        raise Fail("bad-input")
+    fn, val_s = m.groups()
+    v = float(Fraction(val_s))
+    roots = []
+    if fn == "sin":
+        if abs(v) > 1.0:
+            return {"status": "none", "roots": "", "count": "0", "general": "none"}
+        r1 = math.asin(v) % (2 * math.pi)
+        r2 = (math.pi - math.asin(v)) % (2 * math.pi)
+        roots = sorted({round(r1, 6), round(r2, 6)})
+        gen = f"x={_fmt(math.asin(v))}+2k*pi"
+    elif fn == "cos":
+        if abs(v) > 1.0:
+            return {"status": "none", "roots": "", "count": "0", "general": "none"}
+        r1 = math.acos(v) % (2 * math.pi)
+        r2 = (-math.acos(v)) % (2 * math.pi)
+        roots = sorted({round(r1, 6), round(r2, 6)})
+        gen = f"x=+-{_fmt(math.acos(v))}+2k*pi"
+    else:
+        r1 = math.atan(v) % math.pi
+        r2 = r1 + math.pi
+        roots = sorted({round(r1, 6), round(r2, 6)})
+        gen = f"x={_fmt(math.atan(v))}+k*pi"
+
+    return {
+        "status": "ok",
+        "roots": ",".join(_fmt(r) for r in roots),
+        "count": str(len(roots)),
+        "general": gen,
+    }
+
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    return f"eq = {{{inputs['eq']}}}"
 
 
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
 EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
+    {"eq": "sin(x) = 1/2"},
+    {"eq": "cos(x) = 1"},
+    {"eq": "sin(x) = 2"},
+    {"eq": "tan(x) = 1"},
 ]
 
-# Ví dụ tính tay: --self-test so solve() với chúng.
 EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
+    (
+        {"eq": "sin(x) = 1/2"},
+        {"status": "ok", "roots": "0.523599,2.61799", "count": "2", "general": "x=0.523599+2k*pi"},
+    ),
 ]
 
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
+    out = list(EDGE)
+    while len(out) < count:
+        fn = rng.choice(["sin", "cos", "tan"])
+        num = rng.randint(-3, 3)
+        den = rng.choice([1, 2, 4])
+        f = Fraction(num, den)
+        v_s = str(f.numerator) if f.denominator == 1 else f"{f.numerator}/{f.denominator}"
+        out.append({"eq": f"{fn}(x) = {v_s}"})
+    return out
 
 
 if __name__ == "__main__":

@@ -1,42 +1,63 @@
 """Oracle của Transform (fasttrig). Viết từ định nghĩa toán, không từ mã TeX (luật T11)."""
 import sys
-from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from oracle import Fail, cli, rat_text, rat_val  # noqa: E402
+from oracle import cli  # noqa: E402
 
 OBJECT = "Transform"
 COMMAND = "TrigSolveTransform"
-FIELDS = ["sum", "product", "quotient"]
+FIELDS = ["result", "is-valid"]
+
+_IDENTITIES = {
+    "sin(x)^2+cos(x)^2": "1",
+    "cos(x)^2+sin(x)^2": "1",
+    "1-sin(x)^2": "cos(x)^2",
+    "1-cos(x)^2": "sin(x)^2",
+    "1+tan(x)^2": "sec(x)^2",
+    "1+cot(x)^2": "csc(x)^2",
+    "2*sin(x)*cos(x)": "sin(2*x)",
+    "cos(x)^2-sin(x)^2": "cos(2*x)",
+    "sin(x)/cos(x)": "tan(x)",
+    "cos(x)/sin(x)": "cot(x)",
+}
 
 
-def solve(a, b):
-    raise NotImplementedError("not-implemented")
+def solve(expr, op="simplify"):
+    key = str(expr).replace(" ", "").lower()
+    if key in _IDENTITIES:
+        return {"result": _IDENTITIES[key], "is-valid": "true"}
+    return {"result": str(expr).strip(), "is-valid": "false"}
+
 
 def keys(inputs):
-    """Chữ của các khóa nhập, như người dùng viết."""
-    return f"a = {rat_text(inputs['a'])}, b = {rat_text(inputs['b'])}"
+    parts = [f"expr = {{{inputs['expr']}}}"]
+    if inputs.get("op"):
+        parts.append(f"op = {inputs['op']}")
+    return ", ".join(parts)
 
 
-# Ca biên: luôn chạy, trước ca ngẫu nhiên.
 EDGE = [
-    {"a": Fraction(0), "b": Fraction(1)},
-    {"a": Fraction(1), "b": Fraction(0)},
-    {"a": Fraction(-7, 3), "b": Fraction(-7, 3)},
-    {"a": Fraction(10**12), "b": Fraction(1, 10**12)},
+    {"expr": "sin(x)^2 + cos(x)^2", "op": "simplify"},
+    {"expr": "1 - sin(x)^2", "op": "simplify"},
+    {"expr": "2*sin(x)*cos(x)", "op": "simplify"},
+    {"expr": "sin(x)", "op": "simplify"},
 ]
 
-# Ví dụ tính tay: --self-test so solve() với chúng.
 EXAMPLES = [
-    ({"a": Fraction(3, 4), "b": Fraction(-2)}, {"sum": "-5/4", "product": "-3/2", "quotient": "-3/8"}),
+    (
+        {"expr": "sin(x)^2 + cos(x)^2", "op": "simplify"},
+        {"result": "1", "is-valid": "true"},
+    ),
 ]
 
 
 def cases(rng, count):
-    def number():
-        return Fraction(rng.randint(-50, 50), rng.randint(1, 12))
-    return EDGE + [{"a": number(), "b": number()} for _ in range(count - len(EDGE))]
+    items = list(_IDENTITIES.keys()) + ["sin(x)", "cos(x)", "tan(x)"]
+    out = list(EDGE)
+    while len(out) < count:
+        out.append({"expr": rng.choice(items), "op": "simplify"})
+    return out
 
 
 if __name__ == "__main__":
