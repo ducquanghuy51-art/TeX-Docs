@@ -259,7 +259,7 @@ def check_object(root, manifest, oracle_path, count=COUNT, seed=SEED):
     core = (LIBRARY / "core" / "build" / "unpacked").as_posix()
     paths = os.pathsep.join([".", unpacked, core, ""])
     env = tex_env(max_print_line="10000", TEXINPUTS=paths)
-    preamble = f"\\usepackage{{{name}}}\n\\{prefix}Setup{{on-error = silent}}\n"
+    preamble = f"\\usepackage{{{name}}}\n\\{prefix}Setup{{on-error = warning}}\n"
 
     all_cases = mod.cases(random.Random(seed), count)
     engines = ["pdflatex"]

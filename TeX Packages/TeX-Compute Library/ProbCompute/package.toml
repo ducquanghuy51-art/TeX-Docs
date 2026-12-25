@@ -11,6 +11,7 @@ input   = ["op!", "n", "k", "parts"]
 solve   = { keys = [], fields = { value = "int" } }
 limits  = {}
 uses    = []
+order_example = { op = "comb", n = "5", k = "2" }
 
 [objects.Newton]
 module  = "newton"
@@ -73,6 +74,7 @@ input   = ["counts", "probs", "rows", "cols", "row-labels", "col-labels"]
 solve   = { keys = ["first"], fields = { nrows = "int", ncols = "int", total = "rat", independent = "bool", row-sums = "list<rat>", col-sums = "list<rat>", cells = "list<rat>", branch-names = "list<text>", branch-probs = "list<rat>" } }
 limits  = {}
 uses    = []
+order_example = { counts = "{10, 20; 30, 40}", rows = "{R1, R2}", cols = "{C1, C2}", row-labels = "{Male, Female}", col-labels = "{Pass, Fail}" }
 
 [objects.Distribution]
 module  = "distribution"

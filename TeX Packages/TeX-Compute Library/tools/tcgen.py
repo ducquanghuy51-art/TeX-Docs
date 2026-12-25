@@ -638,7 +638,11 @@ def render_contract_tests(manifest, keys):
     lines.append(rf"\{prefix}Setup{{ locale = en }}")
     for obj, spec in objects.items():
         all_in, _req, _rb, _opt = _split_inputs(spec.get("input", []))
-        ex_pairs = [f"{k} = {_key_example(keys, k)}" for k in all_in]
+        ex_override = spec.get("order_example")
+        if ex_override:
+            ex_pairs = [f"{k} = {v}" for k, v in ex_override.items()]
+        else:
+            ex_pairs = [f"{k} = {_key_example(keys, k)}" for k in all_in]
         fwd = ", ".join(["id = oa", *ex_pairs])
         rev = ", ".join(["id = ob", *reversed(ex_pairs)])
         lines += [

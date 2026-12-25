@@ -347,7 +347,8 @@
       {
         \int_step_inline:nn { \l_@@_rxn_n_int }
           {
-            \prop_get:NnN \l_@@_rxn_coef_prop {##1} \l_@@_rxn_cell_tl
+            \prop_get:NnN \l_@@_rxn_coef_prop
+              {##1} \l_@@_rxn_cell_tl
             \tl_set:Ne \l_@@_rxn_cell_tl
               { \tc_rat_mul:VV \l_@@_rxn_lcm_tl \l_@@_rxn_cell_tl }
             \prop_put:NnV \l_@@_rxn_coef_prop {##1} \l_@@_rxn_cell_tl
@@ -393,7 +394,8 @@
       {
         \int_step_inline:nn { \l_@@_rxn_n_int }
           {
-            \prop_get:NnN \l_@@_rxn_coef_prop {##1} \l_@@_rxn_cell_tl
+            \prop_get:NnN \l_@@_rxn_coef_prop
+              {##1} \l_@@_rxn_cell_tl
             \tl_put_right:Ne \l_@@_rxn_out_tl
               { { \exp_after:wN \use_i:nn \l_@@_rxn_cell_tl } }
           }

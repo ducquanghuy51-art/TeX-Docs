@@ -11,8 +11,8 @@
 \START
 \ProbSetup{ locale = en }
 \TEST{order-count}{
-  \ProbDefineCount{ id = oa, op = add, n = 5, k = 2, parts = {2, 3} }
-  \ProbDefineCount{ id = ob, parts = {2, 3}, k = 2, n = 5, op = add }
+  \ProbDefineCount{ id = oa, op = comb, n = 5, k = 2 }
+  \ProbDefineCount{ id = ob, k = 2, n = 5, op = comb }
   \ProbShow{ id = oa }
   \ProbShow{ id = ob }
 }
@@ -53,8 +53,8 @@
   \ProbShow{ id = ob }
 }
 \TEST{order-table}{
-  \ProbDefineTable{ id = oa, counts = {10, 20; 30, 40}, probs = {1/4, 1/4; 1/4, 1/4}, rows = {R1, R2}, cols = {C1, C2}, row-labels = {Male, Female}, col-labels = {Pass, Fail} }
-  \ProbDefineTable{ id = ob, col-labels = {Pass, Fail}, row-labels = {Male, Female}, cols = {C1, C2}, rows = {R1, R2}, probs = {1/4, 1/4; 1/4, 1/4}, counts = {10, 20; 30, 40} }
+  \ProbDefineTable{ id = oa, counts = {10, 20; 30, 40}, rows = {R1, R2}, cols = {C1, C2}, row-labels = {Male, Female}, col-labels = {Pass, Fail} }
+  \ProbDefineTable{ id = ob, col-labels = {Pass, Fail}, row-labels = {Male, Female}, cols = {C1, C2}, rows = {R1, R2}, counts = {10, 20; 30, 40} }
   \ProbShow{ id = oa }
   \ProbShow{ id = ob }
 }

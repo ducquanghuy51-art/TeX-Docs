@@ -54,9 +54,13 @@
     \fp_set:Nn #2 { \tc_value_fp:nV { rat } \l_@@_cell_tl }
     \str_if_empty:NF \l_@@_param_str
       {
-        \prop_get:NnN \l_@@_parse_prop { #1 .p } \l_@@_cell_tl
+        \prop_get:NnN \l_@@_parse_prop
+          { #1 .p } \l_@@_cell_tl
         \fp_add:Nn #2
-          { \tc_value_fp:nV { rat } \l_@@_cell_tl * \l_@@_d_m_fp }
+          {
+            \tc_value_fp:nV { rat } \l_@@_cell_tl
+            * \l_@@_d_m_fp
+          }
       }
   }
 \cs_generate_variant:Nn \@@_d_eval:nN { eN }
