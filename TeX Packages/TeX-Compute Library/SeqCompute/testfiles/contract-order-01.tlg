@@ -1,0 +1,68 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: order-progression
+============================================================
+object oa
+ type = Progression
+ state = defined
+ kind = ap
+ first-term = 1
+ diff = 2
+ n = 5
+object ob
+ type = Progression
+ state = defined
+ kind = ap
+ first-term = 1
+ diff = 2
+ n = 5
+============================================================
+============================================================
+TEST 2: order-formula
+============================================================
+object oa
+ type = Formula
+ state = defined
+ expr = 2*n+1
+ n = 5
+object ob
+ type = Formula
+ state = defined
+ expr = 2*n+1
+ n = 5
+============================================================
+============================================================
+TEST 3: order-sum
+============================================================
+object oa
+ type = Sum
+ state = defined
+ expr = n
+ lo = 1
+ hi = 5
+object ob
+ type = Sum
+ state = defined
+ expr = n
+ lo = 1
+ hi = 5
+============================================================
+============================================================
+TEST 4: order-finance
+============================================================
+object oa
+ type = Finance
+ state = defined
+ kind = compound
+ principal = 1000
+ rate = 1/10
+ periods = 3
+object ob
+ type = Finance
+ state = defined
+ kind = compound
+ principal = 1000
+ rate = 1/10
+ periods = 3
+============================================================

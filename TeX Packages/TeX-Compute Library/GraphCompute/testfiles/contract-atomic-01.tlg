@@ -1,0 +1,59 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: atomic-graph
+============================================================
+object at
+ type = Graph
+ state = solved
+ vertices = @@bad@@
+ num-v = 1
+ num-e = 0
+ degrees = 0
+ components = 1
+ is-connected = true
+ order = @@bad@@
+============================================================
+============================================================
+TEST 2: atomic-path
+============================================================
+object at
+ type = Path
+ state = solved
+ graph = @@bad@@
+ distance = {0}{1}
+ path = 
+ max-flow = {0}{1}
+ matching-size = 0
+============================================================
+============================================================
+TEST 3: atomic-tree
+============================================================
+object at
+ type = Tree
+ state = solved
+ graph = @@bad@@
+ weight = {1}{1}
+ edges = @@bad@@-:1
+ has-euler = true
+ has-hamilton = false
+ cycle = 
+ chromatic = 2
+ colors = 
+============================================================
+============================================================
+TEST 4: atomic-lattice
+============================================================
+Package tccore Info: Invalid value ''. Expected another value of this key.
+object at
+ type = Tree
+ state = solved
+ graph = @@bad@@
+ weight = {1}{1}
+ edges = @@bad@@-:1
+ has-euler = true
+ has-hamilton = false
+ cycle = 
+ chromatic = 2
+ colors = 
+============================================================
