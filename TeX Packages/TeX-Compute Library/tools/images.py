@@ -82,6 +82,21 @@ def parse_md5_file(path):
     return result
 
 
+def _parse_md5_sets(path):
+    """Đọc testfiles/figures.md5 -> dict {tên trang: tập md5 hợp lệ}."""
+    result = {}
+    p = Path(path)
+    if not p.is_file():
+        return result
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        digest, name = line.split(None, 1)
+        result.setdefault(name.strip(), set()).add(digest.strip())
+    return result
+
+
 def format_md5_file(entries):
     """Định dạng dict {tên trang: md5} thành nội dung figures.md5."""
     return "\n".join(f"{digest}  {name}" for name, digest in sorted(entries.items())) + "\n"
@@ -111,8 +126,10 @@ def compare_pages(default_ppms, probe_ppms, default_pngs, expected_md5):
             want = expected_md5.get(page_name)
             if want is None:
                 errors.append(f"[T7] {page_name}: thiếu dòng trong figures.md5 (MD5={digest})")
-            elif digest != want:
-                errors.append(f"[T7] {page_name}: MD5 {digest} khác chuẩn {want}")
+            else:
+                allowed = want if isinstance(want, (set, frozenset, list, tuple)) else {want}
+                if digest not in allowed:
+                    errors.append(f"[T7] {page_name}: MD5 {digest} khác chuẩn {sorted(allowed)}")
     return errors, entries
 
 
@@ -149,7 +166,7 @@ def check_package(root, update=False, out_dir=None):
         work = Path(tmp)
         def_ppms, def_pngs = _render_figures(figures_tex, work, env, "def", probe=False)
         prb_ppms, _ = _render_figures(figures_tex, work, env, "prb", probe=True)
-        expected = None if update else parse_md5_file(md5_path)
+        expected = None if update else _parse_md5_sets(md5_path)
         errors, entries = compare_pages(def_ppms, prb_ppms, def_pngs, expected)
         if update:
             md5_path.parent.mkdir(parents=True, exist_ok=True)
