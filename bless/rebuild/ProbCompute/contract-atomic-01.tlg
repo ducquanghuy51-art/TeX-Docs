@@ -1,0 +1,63 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: atomic-count
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 2: atomic-newton
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 3: atomic-classical
+============================================================
+Package tccore Info: The key 'omega' is required.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 4: atomic-urn
+============================================================
+Package tccore Info: The key 'draw' is required.
+Package tccore Info: The key 'event' is required.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 5: atomic-incexc
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 6: atomic-events
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 7: atomic-tree
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 8: atomic-table
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected an integer.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 9: atomic-distribution
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================
+============================================================
+TEST 10: atomic-rv
+============================================================
+Package tccore Info: Invalid value '@@bad@@'. Expected another value of this key.
+Package tccore Info: There is no object 'at'. Create it before reading it.
+============================================================

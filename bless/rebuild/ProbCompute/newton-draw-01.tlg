@@ -1,0 +1,35 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+============================================================
+TEST 1: newton-draw-pos
+============================================================
+draw begin window -0.5,4.5,-0.8,3.6
+draw axes axis x
+draw bar bar x=0.15 w=0.7 h=1
+draw label label (0.5,-0.35) anchor=center 1
+draw bar bar x=1.15 w=0.7 h=3
+draw label label (1.5,-0.35) anchor=center 3
+draw bar bar x=2.15 w=0.7 h=3
+draw label label (2.5,-0.35) anchor=center 3
+draw bar bar x=3.15 w=0.7 h=1
+draw label label (3.5,-0.35) anchor=center 1
+draw end window 
+============================================================
+============================================================
+TEST 2: newton-draw-neg
+============================================================
+draw begin window -0.5,3.5,-3.6,3.6
+draw axes axis x
+draw bar bar x=0.15 w=0.7 h=1
+draw label label (0.5,-0.35) anchor=center 4
+draw bar bar x=1.15 w=0.7 h=-3
+draw label label (1.5,-0.35) anchor=center -12
+draw bar bar x=2.15 w=0.7 h=2.25
+draw label label (2.5,-0.35) anchor=center 9
+draw end window 
+============================================================
+============================================================
+TEST 3: newton-draw-unsolved
+============================================================
+Package tccore Info: Object 'd0' is not solved yet. Run Solve first.
+============================================================
