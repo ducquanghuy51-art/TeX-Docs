@@ -1,5 +1,5 @@
 status: failure
-sha: 2308e153a36aa1932f23e12d1e0e79688a2f4cb6
+sha: ca2e0aff822a743416a75aff268b35bc2da5c8d6
 job: SetCompute-rest-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -12,37 +12,6 @@ tầng nhanh: 0 lỗi, 1 gói
   SetCompute: oracle realset --self-test
   SetCompute: oracle venn --self-test
   SetCompute: oracle.py
-Traceback (most recent call last):
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 894, in <module>
-    main()
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 886, in main
-    errors += run_rest_checks(packages)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/check.py", line 820, in run_rest_checks
-    errors += oracle.check([root])
-              ^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 354, in check
-    obj_errors = check_object(root, manifest, path, count=count)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/tools/oracle.py", line 320, in check_object
-    raise RuntimeError(f"{root.name}/{obj} ({engine}):\n{warn_exc}") from None
-RuntimeError: SetCompute/Logic (pdflatex):
-`pdflatex -interaction=nonstopmode -halt-on-error job.tex` trả mã 1
-ckages/TeX-Compute Library/core/build/unpacked/tccore-object.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-expr.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-eval.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-lua.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-theme.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-keys.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-default.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-sgk-vietnam.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-cornell-pastel.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-handwriting-sketch.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-chalkboard-edu.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tctheme-class-sync.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/core/build/unpacked/tccore-api.code.tex)) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-msg.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-finite.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-realset.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-venn.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-logic.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-karnaugh.code.tex) (/home/runner/work/TeX-Docs/TeX-Docs/TeX Packages/TeX-Compute Library/SetCompute/build/unpacked/fastset-api.code.tex)) (/home/runner/work/_temp/setup-texlive-action/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
-No file job.aux.
-
-Package tccore Warning: Giá trị 'unknown-var' không hợp lệ. Cần
-(tccore)                một giá trị khác của khóa này.
-
-
-Package tccore Warning: Giá trị 'unknown-var' không hợp lệ. Cần
-(tccore)                một giá trị khác của khóa này.
-
-! Use of \??? doesn't match its definition.
-<argument> \???  
-                 ! Package tccore Error: Không có giá trị 'c0.result'.
-l.8 ...e { ORACLE~c0.result~=~\SetVal{c0.result} }
-                                                  
-!  ==> Fatal error occurred, no output PDF file produced!
-Transcript written on job.log.
-
+  SetCompute: images.py
+[T7] page-03.png: MD5 a4a38a1512343f2bc98d88bfc8e913d7 khác chuẩn ['f5e46b7d0c51fbff54245c96f313d990']
+HỎNG: 1 lỗi
