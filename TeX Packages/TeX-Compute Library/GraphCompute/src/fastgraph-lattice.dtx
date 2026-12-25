@@ -113,6 +113,7 @@
       }
     \int_set_eq:NN #3 \l_@@_lt_xa_int
   }
+\cs_generate_variant:Nn \@@_lt_gcd:nnN { eeN }
 \cs_new_protected:Npn \fastgraph_lattice_define:
   {
     \tc_key_if_given:nT { points }
@@ -188,9 +189,9 @@
         \int_add:Nn \l_@@_lt_area_int
           { \l_@@_lt_xa_int * \l_@@_lt_yb_int
             - \l_@@_lt_xb_int * \l_@@_lt_ya_int }
-        \@@_lt_gcd:nnN
-          { \l_@@_lt_xb_int - \l_@@_lt_xa_int }
-          { \l_@@_lt_yb_int - \l_@@_lt_ya_int }
+        \@@_lt_gcd:eeN
+          { \int_eval:n { \l_@@_lt_xb_int - \l_@@_lt_xa_int } }
+          { \int_eval:n { \l_@@_lt_yb_int - \l_@@_lt_ya_int } }
           \l_@@_lt_xc_int
         \int_add:Nn \l_@@_lt_bnd_int { \l_@@_lt_xc_int }
       }

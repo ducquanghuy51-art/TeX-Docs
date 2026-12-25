@@ -187,11 +187,13 @@
       { \int_case:nn { \l_@@_vn_n_int } { { 2 } { 3 } { 3 } { 7 } } }
     \seq_clear:N \l_@@_vn_rg_seq
     \int_zero:N \l_@@_vn_un_int
-    \int_step_variable:nnN { 1 } { \l_@@_vn_m_int } \l_@@_vn_r_int
+    \int_step_inline:nn { \l_@@_vn_m_int }
       {
+        \int_set:Nn \l_@@_vn_r_int {##1}
         \int_zero:N \l_@@_vn_val_int
-        \int_step_variable:nnN { 1 } { \l_@@_vn_m_int } \l_@@_vn_s_int
+        \int_step_inline:nn { \l_@@_vn_m_int }
           {
+            \int_set:Nn \l_@@_vn_s_int {####1}
             \bool_if:nT
               { \@@_vn_is_sub:nn { \l_@@_vn_s_int } { \l_@@_vn_r_int } }
               {
