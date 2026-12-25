@@ -1,5 +1,5 @@
 status: success
-sha: b5a3a554a499afce574d633a749ca23baa4a4e7e
+sha: 29c88b6964b4e4fbb99b69503bf97464b66b0c92
 job: bless
 
 === IMAGES SeqCompute ===
@@ -7,3 +7,51 @@ job: bless
 [T9] page-01.png: đổi theme probe (197x158, chỉ khác 0.00% < 1%)
 [T7] page-03.png: ảnh trống (197x158, chỉ 0.09% khác nền)
 IMAGES_FAILED=SeqCompute
+Output written on /tmp/tmp.81dsGYEs3f/figures.pdf (5 pages, 21095 bytes).
+--- tail figures.log ---
+
+[3] [4] [5] (/tmp/tmp.81dsGYEs3f/figures.aux)
+ ***********
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-12-08>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 13354 strings out of 468796
+ 297572 string characters out of 5446828
+ 678135 words of memory out of 5000000
+ 42401 multiletter control sequences out of 15000+600000
+ 628489 words of font info for 40 fonts, out of 8000000 for 9000
+ 36 hyphenation exceptions out of 8191
+ 135i,6n,136p,548b,736s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</home/runner/work/_temp/setup-texlive-action/2026/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmmi10.pfb></home/runner/work/_temp/setup-texlive-action/2026/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
+Output written on /tmp/tmp.81dsGYEs3f/figures.pdf (5 pages, 21095 bytes).
+PDF statistics:
+ 33 PDF objects out of 1000 (max. 8388607)
+ 21 compressed objects within 1 object stream
+ 0 named destinations out of 1000 (max. 500000)
+ 13 words of extra memory for PDF output out of 10000 (max. 10000000)
+
+--- trace with pdflatex ---
+%%
+%% This is file `fastseq-draw-progression.code.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% fastseq-draw-progression.dtx  (with options: `code')
+%% 
+%% Generated file. Edit the .dtx source instead.
+
+\cs_new_protected:Npn \fastseq_progression_draw:
+  {
+    \tc_draw_begin:n { -0.5 , 6 , -1 , 10 }
+    \tc_draw_grid:n { 1 }
+    \tc_draw_axes:n { xy }
+    \tc_draw_bar:nnnn { bar } { 0.8 } { 0.4 } { 1 }
+    \tc_draw_bar:nnnn { bar } { 1.8 } { 0.4 } { 3 }
+    \tc_draw_bar:nnnn { bar } { 2.8 } { 0.4 } { 5 }
+    \tc_draw_bar:nnnn { bar } { 3.8 } { 0.4 } { 7 }
+    \tc_draw_bar:nnnn { bar } { 4.8 } { 0.4 } { 9 }
