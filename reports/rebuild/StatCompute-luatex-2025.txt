@@ -1,5 +1,5 @@
 status: failure
-sha: 43bc939ea13a57cbef64fceb0ebe9890d501212d
+sha: 2308e153a36aa1932f23e12d1e0e79688a2f4cb6
 job: StatCompute-luatex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
