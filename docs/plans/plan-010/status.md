@@ -124,6 +124,6 @@ Nguồn duy nhất về tiến độ của [plan-010](../plan-010_rebuild.md). �
 | P-Geo-O-solid | P-Geo-B |  | xong | rebuild | 090a01e5 | `3a454ae1`; hình cầu (thể tích/diện tích) + oracle; CI xanh toàn bộ |
 | P-Geo-C | P-Geo-O-point, P-Geo-O-line, P-Geo-O-circle, P-Geo-O-triangle, P-Geo-O-polygon, P-Geo-O-conic, P-Geo-O-transform, P-Geo-O-solid |  | xong | rebuild | 090a01e5 | oracle 100% + CI 90/90 xanh (`ca2e0aff`/`090a01e5`); chưa viết `legacy.py` |
 | P-Geo-D | P-Geo-C |  | xong | rebuild | 090a01e5 | `README.md`, `CHANGELOG.md`, `bench/solve.tex`, gỡ `catalog.md`, `figures.md5` (TL latest+2025), CI xanh |
-| R5-01 | mọi P-*-D |  | chưa làm | | |  |
-| R5-02 | R5-01 |  | chưa làm | | |  |
+| R5-01 | mọi P-*-D |  | xong | rebuild | ff470a71 | `show-projections`, `beamer` overlay, mũi tên miền không bị chặn (`LinAlgCompute`); CI xanh (`51785615371`) |
+| R5-02 | R5-01 |  | xong | rebuild | ff470a71 | Trỏ `sync-packages.mjs`, `test-clean-install.mjs`, `check-style.mjs`, `dev.ps1`, `TeX Editor` sang `TeX-Compute Library` (`e3d9f7a6`) |
 | R5-03 | R5-02 |  | chưa làm | | | Hỏi người dùng trước khi gộp vào main |

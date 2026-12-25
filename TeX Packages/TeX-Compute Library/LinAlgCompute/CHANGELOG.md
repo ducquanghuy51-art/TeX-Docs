@@ -18,10 +18,10 @@
 | G4 | có mốc `bench/solve.tex` (job `perf` xanh) |
 | G5–G7 | đạt (`l3build doc`/`ctan`, `cài sạch`, `images.py`, 0 cảnh báo `[G6]`) |
 
-### Tính năng hoãn tới R5
-1. **Vẽ từng bước trong beamer**: hỗ trợ overlay/slide khi vẽ dần từng bất phương trình (`\LPDrawStep` với khung beamer).
-2. **Chiếu đỉnh lên trục tọa độ**: tùy chọn `show-projections` vẽ nét đứt từ đỉnh xuống trục Ox, Oy.
-3. **Hướng miền không bị chặn**: ký hiệu/mũi tên chỉ hướng mở rộng của miền nghiệm không bị chặn.
+### Đã hoàn thiện ở R5-01 (`ff470a71`)
+1. **Vẽ từng bước trong beamer**: tùy chọn `beamer = true` bọc từng bước vẽ trong `\only<k->{...}` khi có beamer.
+2. **Chiếu đỉnh lên trục tọa độ**: tùy chọn `show-projections = true` vẽ nét đứt (vai trò `grid`) từ đỉnh xuống trục Ox, Oy.
+3. **Hướng miền không bị chặn**: vẽ mũi tên chỉ hướng mở rộng khi `status = unbounded`.
 
 ### Lệnh cũ bỏ hoặc hoãn
 | Lệnh cũ | Kết luận | Lý do |
