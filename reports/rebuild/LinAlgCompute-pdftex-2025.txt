@@ -1,5 +1,5 @@
 status: failure
-sha: 7e68ca896fe338eafc2049c46dff1f92db83aa90
+sha: f80194053ba1ef2e455606ebe2398e35da972652
 job: LinAlgCompute-pdftex-2025
 
 tầng nhanh: 0 lỗi, 1 gói
@@ -21,7 +21,11 @@ Running checks on
 
   matrix-01 (7/14)
   objective-01 (8/14)
+          --> failed
+
   objective-draw-01 (9/14)
+          --> failed
+
   reaction-01 (10/14)
   region-01 (11/14)
   region-draw-01 (12/14)
@@ -36,6 +40,8 @@ Running checks on
   - ./build/test/contract-atomic-01.pdftex.diff
   - ./build/test/contract-keys-01.pdftex.diff
   - ./build/test/contract-order-01.pdftex.diff
+  - ./build/test/objective-01.pdftex.diff
+  - ./build/test/objective-draw-01.pdftex.diff
   - ./build/test/system-01.pdftex.diff
   - ./build/test/system-draw-01.pdftex.diff
 
