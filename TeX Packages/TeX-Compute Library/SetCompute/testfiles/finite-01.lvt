@@ -3,7 +3,7 @@
 \usepackage{fastset}
 \begin{document}
 \START
-\TEST{Finite stub}{
+\TEST{Finite union}{
   \SetSolveFinite{id=f1, sets={A={1,2}, B={2,3}}, op=union}
   \SetVal{from=f1.elements, into=\res}\TYPE{\res}
   \SetVal{from=f1.size, into=\res}\TYPE{\res}
@@ -11,5 +11,17 @@
   \SetVal{from=f1.is-subset, into=\res}\TYPE{\res}
   \SetVal{from=f1.pairs, into=\res}\TYPE{\res}
   \SetVal{from=f1.power-count, into=\res}\TYPE{\res}
+}
+\TEST{Finite inter diff cartesian}{
+  \SetSolveFinite{id=f2, sets={A={1,2}, B={2,3}}, op=inter}
+  \SetVal{from=f2.elements, into=\res}\TYPE{\res}
+  \SetSolveFinite{id=f3, sets={A={1,2}, B={2,3}}, op=diff}
+  \SetVal{from=f3.elements, into=\res}\TYPE{\res}
+  \SetSolveFinite{id=f4, sets={A={1,2}, B={2,3}}, op=cartesian}
+  \SetVal{from=f4.pairs, into=\res}\TYPE{\res}
+}
+\TEST{Finite comp}{
+  \SetSolveFinite{id=f5, sets={A={1,2}}, universe-set={{1,2,3,4}}, op=comp}
+  \SetVal{from=f5.elements, into=\res}\TYPE{\res}
 }
 \END

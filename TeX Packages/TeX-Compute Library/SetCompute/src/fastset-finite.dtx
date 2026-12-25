@@ -6,14 +6,15 @@
 %
 % \section{Finite: finite sets and set operations}
 %
-% A |Finite| stores finite sets and evaluates set operations (union,
-% intersection, difference, complement, Cartesian product, power set).
+% A |Finite| stores finite sets and evaluates |union|, |inter|, |diff|,
+% |symdiff|, |comp|, |cartesian|, and |powerset|.
 %
 % \begin{function}{\fastset_finite_define:}
 %   \begin{syntax}
 %     \cs{fastset_finite_define:}
 %   \end{syntax}
-%   Stores |sets|, |universe-set|, and |op|. Not expandable.
+%   Stores |sets|, optional |universe-set|, and optional |op|.
+%   Not expandable.
 % \end{function}
 %
 % \begin{function}{\fastset_finite_solve:}
@@ -33,30 +34,211 @@
 %    \begin{macrocode}
 %<*code>
 %<@@=fastset>
-\tl_new:N \l_@@_finite_tmp_tl
-%    \end{macrocode}
-%
-% \subsection{Define}
-%
-%    \begin{macrocode}
+\tl_new:N \l_@@_fn_sets_tl
+\tl_new:N \l_@@_fn_u_tl
+\tl_new:N \l_@@_fn_op_tl
+\tl_new:N \l_@@_fn_tmp_tl
+\seq_new:N \l_@@_fn_mt_seq
+\seq_new:N \l_@@_fn_raw_seq
+\seq_new:N \l_@@_fn_a_seq
+\seq_new:N \l_@@_fn_b_seq
+\seq_new:N \l_@@_fn_u_seq
+\seq_new:N \l_@@_fn_res_seq
+\seq_new:N \l_@@_fn_pr_seq
+\int_new:N \l_@@_fn_sz_int
+\bool_new:N \l_@@_fn_sub_bool
+\regex_const:Nn \c_@@_fn_set_regex
+  { [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^}]* ) \} }
+\cs_new:Npn \@@_fn_pow2:n #1
+  { \tc_bigint_pow:nn { 2 } {#1} }
+\cs_new_protected:Npn \@@_fn_split:nN #1#2
+  {
+    \seq_clear:N #2
+    \seq_set_split:Nnn \l_@@_fn_raw_seq { , } {#1}
+    \seq_map_inline:Nn \l_@@_fn_raw_seq
+      {
+        \tl_set:Ne \l_@@_fn_tmp_tl { \tl_trim_spaces:n {##1} }
+        \tl_if_blank:VF \l_@@_fn_tmp_tl
+          {
+            \seq_if_in:NVF #2 \l_@@_fn_tmp_tl
+              { \seq_put_right:NV #2 \l_@@_fn_tmp_tl }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_fn_sort:N #1
+  {
+    \seq_sort:Nn #1
+      {
+        \bool_if:nTF
+          {
+            \regex_match_p:nn { \A -? \d+ \Z } {##1}
+            && \regex_match_p:nn { \A -? \d+ \Z } {##2}
+          }
+          {
+            \int_compare:nNnTF {##1} > {##2}
+              { \sort_return_swapped: } { \sort_return_same: }
+          }
+          {
+            \str_compare:nNnTF {##1} > {##2}
+              { \sort_return_swapped: } { \sort_return_same: }
+          }
+      }
+  }
+\cs_new_protected:Npn \@@_fn_parse_sets:
+  {
+    \seq_clear:N \l_@@_fn_a_seq
+    \seq_clear:N \l_@@_fn_b_seq
+    \regex_extract_all:NVN \c_@@_fn_set_regex
+      \l_@@_fn_sets_tl \l_@@_fn_mt_seq
+    \int_compare:nNnT { \seq_count:N \l_@@_fn_mt_seq } > { 0 }
+      {
+        \tl_set:Ne \l_@@_fn_tmp_tl
+          { \seq_item:Nn \l_@@_fn_mt_seq { 1 } }
+        \regex_replace_once:nnN
+          { \A [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^}]* ) \} \Z }
+          { \1 } \l_@@_fn_tmp_tl
+        \exp_args:NV \@@_fn_split:nN \l_@@_fn_tmp_tl \l_@@_fn_a_seq
+      }
+    \int_compare:nNnT { \seq_count:N \l_@@_fn_mt_seq } > { 1 }
+      {
+        \tl_set:Ne \l_@@_fn_tmp_tl
+          { \seq_item:Nn \l_@@_fn_mt_seq { 2 } }
+        \regex_replace_once:nnN
+          { \A [A-Za-z][A-Za-z0-9_]* \s* = \s* \{ ( [^}]* ) \} \Z }
+          { \1 } \l_@@_fn_tmp_tl
+        \exp_args:NV \@@_fn_split:nN \l_@@_fn_tmp_tl \l_@@_fn_b_seq
+      }
+    \bool_set_true:N \l_@@_fn_sub_bool
+    \seq_map_inline:Nn \l_@@_fn_a_seq
+      {
+        \seq_if_in:NnF \l_@@_fn_b_seq {##1}
+          { \bool_set_false:N \l_@@_fn_sub_bool }
+      }
+  }
+\cs_new_protected:Npn \@@_fn_eval_extra:
+  {
+    \str_case:VnF \l_@@_fn_op_tl
+      {
+        { comp }
+          {
+            \tl_set:Ne \l_@@_fn_u_tl { \tc_object_item:n { universe-set } }
+            \regex_replace_all:nnN { [\{\}] } { } \l_@@_fn_u_tl
+            \exp_args:NV \@@_fn_split:nN \l_@@_fn_u_tl \l_@@_fn_u_seq
+            \seq_map_inline:Nn \l_@@_fn_u_seq
+              {
+                \seq_if_in:NnF \l_@@_fn_a_seq {##1}
+                  { \seq_put_right:Nn \l_@@_fn_res_seq {##1} }
+              }
+          }
+        { powerset } { \seq_set_eq:NN \l_@@_fn_res_seq \l_@@_fn_a_seq }
+        { cartesian }
+          {
+            \@@_fn_sort:N \l_@@_fn_a_seq
+            \@@_fn_sort:N \l_@@_fn_b_seq
+            \seq_map_inline:Nn \l_@@_fn_a_seq
+              {
+                \seq_map_inline:Nn \l_@@_fn_b_seq
+                  { \seq_put_right:Nn \l_@@_fn_pr_seq { (##1,####1) } }
+              }
+          }
+      }
+      { \tc_object_fail:nnn { bad-input } { } { op } }
+  }
+\cs_new_protected:Npn \@@_fn_eval_op:
+  {
+    \seq_clear:N \l_@@_fn_res_seq
+    \seq_clear:N \l_@@_fn_pr_seq
+    \str_case:VnF \l_@@_fn_op_tl
+      {
+        { union }
+          {
+            \seq_set_eq:NN \l_@@_fn_res_seq \l_@@_fn_a_seq
+            \seq_map_inline:Nn \l_@@_fn_b_seq
+              {
+                \seq_if_in:NnF \l_@@_fn_res_seq {##1}
+                  { \seq_put_right:Nn \l_@@_fn_res_seq {##1} }
+              }
+          }
+        { inter }
+          {
+            \seq_map_inline:Nn \l_@@_fn_a_seq
+              {
+                \seq_if_in:NnT \l_@@_fn_b_seq {##1}
+                  { \seq_put_right:Nn \l_@@_fn_res_seq {##1} }
+              }
+          }
+        { diff }
+          {
+            \seq_map_inline:Nn \l_@@_fn_a_seq
+              {
+                \seq_if_in:NnF \l_@@_fn_b_seq {##1}
+                  { \seq_put_right:Nn \l_@@_fn_res_seq {##1} }
+              }
+          }
+        { symdiff }
+          {
+            \seq_map_inline:Nn \l_@@_fn_a_seq
+              {
+                \seq_if_in:NnF \l_@@_fn_b_seq {##1}
+                  { \seq_put_right:Nn \l_@@_fn_res_seq {##1} }
+              }
+            \seq_map_inline:Nn \l_@@_fn_b_seq
+              {
+                \seq_if_in:NnF \l_@@_fn_a_seq {##1}
+                  { \seq_put_right:Nn \l_@@_fn_res_seq {##1} }
+              }
+          }
+      }
+      { \@@_fn_eval_extra: }
+  }
 \cs_new_protected:Npn \fastset_finite_define:
   {
-    \tc_key_get:nN { sets } \l_@@_finite_tmp_tl
-    \tc_object_put:nV { sets } \l_@@_finite_tmp_tl
+    \tc_key_get:nN { sets } \l_@@_fn_sets_tl
+    \tl_if_blank:VTF \l_@@_fn_sets_tl
+      { \tc_object_fail:nnn { bad-input } { } { sets } }
+      { \tc_object_put:nV { sets } \l_@@_fn_sets_tl }
+    \tc_key_if_given:nT { universe-set }
+      {
+        \tc_key_get:nN { universe-set } \l_@@_fn_u_tl
+        \tc_object_put:nV { universe-set } \l_@@_fn_u_tl
+      }
+    \tc_key_if_given:nT { op }
+      {
+        \tc_key_get:nN { op } \l_@@_fn_op_tl
+        \tc_object_put:nV { op } \l_@@_fn_op_tl
+      }
   }
-%    \end{macrocode}
-%
-% \subsection{Solve}
-%
-%    \begin{macrocode}
 \cs_new_protected:Npn \fastset_finite_solve:
   {
-    \tc_object_put:nn { elements } { }
-    \tc_object_put:nn { size } { 0 }
-    \tc_object_put:nn { is-empty } { true }
-    \tc_object_put:nn { is-subset } { false }
-    \tc_object_put:nn { pairs } { }
-    \tc_object_put:nn { power-count } { 1 }
+    \tl_set:Ne \l_@@_fn_sets_tl { \tc_object_item:n { sets } }
+    \tl_set:Ne \l_@@_fn_op_tl { \tc_object_item:n { op } }
+    \tl_if_blank:VT \l_@@_fn_op_tl
+      { \tl_set:Nn \l_@@_fn_op_tl { union } }
+    \@@_fn_parse_sets:
+    \@@_fn_eval_op:
+    \str_if_eq:VnTF \l_@@_fn_op_tl { cartesian }
+      {
+        \int_set:Nn \l_@@_fn_sz_int { \seq_count:N \l_@@_fn_pr_seq }
+        \tc_object_put:nn { elements } { }
+        \tc_object_put:ne { pairs }
+          { \seq_use:Nn \l_@@_fn_pr_seq { , } }
+        \tc_object_put:ne { power-count }
+          { \@@_fn_pow2:n { \seq_count:N \l_@@_fn_a_seq } }
+      }
+      {
+        \@@_fn_sort:N \l_@@_fn_res_seq
+        \int_set:Nn \l_@@_fn_sz_int { \seq_count:N \l_@@_fn_res_seq }
+        \tc_object_put:ne { elements }
+          { \seq_use:Nn \l_@@_fn_res_seq { , } }
+        \tc_object_put:nn { pairs } { }
+        \tc_object_put:ne { power-count }
+          { \@@_fn_pow2:n { \l_@@_fn_sz_int } }
+      }
+    \tc_object_put:ne { size } { \int_use:N \l_@@_fn_sz_int }
+    \tc_object_put:ne { is-empty }
+      { \int_compare:nNnTF { \l_@@_fn_sz_int } = { 0 } { true } { false } }
+    \tc_object_put:ne { is-subset }
+      { \bool_if:NTF \l_@@_fn_sub_bool { true } { false } }
   }
 %</code>
 %    \end{macrocode}
