@@ -696,8 +696,16 @@ def fast(library=LIBRARY, packages=None):
 def warnings_in(folder):
     found = []
     for log in sorted(folder.rglob("*.log")):
-        for match in WARNING.finditer(log.read_text(encoding="utf-8", errors="replace")):
-            found.append(f"{log.name}: {match.group(0)}")
+        text = log.read_text(encoding="utf-8", errors="replace")
+        lines = text.splitlines()
+        for idx, line in enumerate(lines):
+            if WARNING.match(line):
+                entry = f"{log.name}: {line}"
+                if line.startswith(("Overfull", "Underfull")) and idx + 1 < len(lines):
+                    nxt = lines[idx + 1].strip()
+                    if nxt:
+                        entry += f" | {nxt}"
+                found.append(entry)
     return found
 
 
