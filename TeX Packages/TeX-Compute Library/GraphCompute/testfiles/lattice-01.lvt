@@ -1,0 +1,14 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastgraph}
+\begin{document}
+\START
+\TEST{Lattice stub}{
+  \GraphSolveLattice{id=l1, points={(0,0), (2,0), (0,2)}}
+  \GraphVal{from=l1.hull, into=\res}\TYPE{\res}
+  \GraphVal{from=l1.area, into=\res}\TYPE{\res}
+  \GraphVal{from=l1.interior, into=\res}\TYPE{\res}
+  \GraphVal{from=l1.boundary, into=\res}\TYPE{\res}
+  \GraphVal{from=l1.count, into=\res}\TYPE{\res}
+}
+\END

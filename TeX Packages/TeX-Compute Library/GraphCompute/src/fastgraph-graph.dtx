@@ -1,0 +1,63 @@
+% \iffalse meta-comment
+% Part of fastgraph. Typeset through fastgraph.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Graph: basic graph representation and traversal}
+%
+% A |Graph| analyzes degrees, connectivity, and BFS/DFS traversal.
+%
+% \begin{function}{\fastgraph_graph_define:}
+%   \begin{syntax}
+%     \cs{fastgraph_graph_define:}
+%   \end{syntax}
+%   Stores |vertices|, |edges|, |directed|, and |op|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastgraph_graph_solve:}
+%   \begin{syntax}
+%     \cs{fastgraph_graph_solve:}
+%   \end{syntax}
+%   Computes |num-v|, |num-e|, |degrees|, |components|,
+%   |is-connected|, and |order|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Graph}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgraph>
+\tl_new:N \l_@@_graph_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastgraph_graph_define:
+  {
+    \tc_key_get:nN { vertices } \l_@@_graph_tmp_tl
+    \tc_object_put:nV { vertices } \l_@@_graph_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastgraph_graph_solve:
+  {
+    \tc_object_put:nn { num-v } { 0 }
+    \tc_object_put:nn { num-e } { 0 }
+    \tc_object_put:nn { degrees } { }
+    \tc_object_put:nn { components } { 0 }
+    \tc_object_put:nn { is-connected } { false }
+    \tc_object_put:nn { order } { }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

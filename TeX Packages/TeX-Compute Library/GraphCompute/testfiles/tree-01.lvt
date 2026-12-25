@@ -1,0 +1,16 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastgraph}
+\begin{document}
+\START
+\TEST{Tree stub}{
+  \GraphSolveTree{id=t1, graph={A-B:2, B-C:3}}
+  \GraphVal{from=t1.weight, into=\res}\TYPE{\res}
+  \GraphVal{from=t1.edges, into=\res}\TYPE{\res}
+  \GraphVal{from=t1.has-euler, into=\res}\TYPE{\res}
+  \GraphVal{from=t1.has-hamilton, into=\res}\TYPE{\res}
+  \GraphVal{from=t1.cycle, into=\res}\TYPE{\res}
+  \GraphVal{from=t1.chromatic, into=\res}\TYPE{\res}
+  \GraphVal{from=t1.colors, into=\res}\TYPE{\res}
+}
+\END

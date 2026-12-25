@@ -1,0 +1,64 @@
+% \iffalse meta-comment
+% Part of fastgraph. Typeset through fastgraph.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Tree: MST, Prufer codes, Euler/Hamilton, and coloring}
+%
+% A |Tree| computes minimum spanning trees, cycles, and vertex colorings.
+%
+% \begin{function}{\fastgraph_tree_define:}
+%   \begin{syntax}
+%     \cs{fastgraph_tree_define:}
+%   \end{syntax}
+%   Stores |graph|, |prufer|, and |op|. Not expandable.
+% \end{function}
+%
+% \begin{function}{\fastgraph_tree_solve:}
+%   \begin{syntax}
+%     \cs{fastgraph_tree_solve:}
+%   \end{syntax}
+%   Computes |weight|, |edges|, |has-euler|, |has-hamilton|, |cycle|,
+%   |chromatic|, and |colors|. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Tree}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgraph>
+\tl_new:N \l_@@_tree_tmp_tl
+%    \end{macrocode}
+%
+% \subsection{Define}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastgraph_tree_define:
+  {
+    \tc_key_get:nN { graph } \l_@@_tree_tmp_tl
+    \tc_object_put:nV { graph } \l_@@_tree_tmp_tl
+  }
+%    \end{macrocode}
+%
+% \subsection{Solve}
+%
+%    \begin{macrocode}
+\cs_new_protected:Npn \fastgraph_tree_solve:
+  {
+    \tc_object_put:nn { weight } { 0 }
+    \tc_object_put:nn { edges } { }
+    \tc_object_put:nn { has-euler } { false }
+    \tc_object_put:nn { has-hamilton } { false }
+    \tc_object_put:nn { cycle } { }
+    \tc_object_put:nn { chromatic } { 0 }
+    \tc_object_put:nn { colors } { }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

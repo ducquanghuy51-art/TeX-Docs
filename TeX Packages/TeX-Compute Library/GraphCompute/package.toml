@@ -1,0 +1,45 @@
+name      = "fastgraph"
+prefix    = "Graph"
+meaning   = "Đồ thị, đường đi ngắn nhất, cây khung và đồ thị lưới"
+draw      = true
+tolerance = 1e-9
+
+[objects.Graph]
+module  = "graph"
+meaning = "Đồ thị có hướng/vô hướng, phân tích bậc, liên thông và duyệt BFS/DFS"
+input   = ["vertices", "edges", "directed", "op"]
+solve   = { keys = [], fields = { num-v = "int", num-e = "int", degrees = "list<int>", components = "int", is-connected = "bool", order = "list<text>" } }
+draw    = { keys = [], reads = ["num-v", "num-e", "order"] }
+limits  = {}
+uses    = []
+order_example = { vertices = "{A, B, C}", edges = "{A-B:2, B-C:3}" }
+
+[objects.Path]
+module  = "path"
+meaning = "Đường đi ngắn nhất, luồng cực đại và cặp ghép"
+input   = ["graph!", "source", "target-node", "op"]
+solve   = { keys = [], fields = { distance = "rat", path = "list<text>", max-flow = "rat", matching-size = "int" } }
+draw    = { keys = [], reads = ["distance", "path"] }
+limits  = {}
+uses    = []
+order_example = { graph = "A-B:2, B-C:3", source = "A", target-node = "C" }
+
+[objects.Tree]
+module  = "tree"
+meaning = "Cây khung nhỏ nhất, mã Prüfer, Euler/Hamilton và tô màu"
+input   = ["graph", "prufer", "op"]
+solve   = { keys = [], fields = { weight = "rat", edges = "list<text>", has-euler = "bool", has-hamilton = "bool", cycle = "list<text>", chromatic = "int", colors = "list<int>" } }
+draw    = { keys = [], reads = ["weight", "edges"] }
+limits  = {}
+uses    = []
+order_example = { graph = "A-B:2, B-C:3" }
+
+[objects.Lattice]
+module  = "lattice"
+meaning = "Đồ thị hình học/lưới: bao lồi, Pick, Farey, lát gạch"
+input   = ["points", "n", "op"]
+solve   = { keys = [], fields = { hull = "list<point>", area = "rat", interior = "int", boundary = "int", count = "int" } }
+draw    = { keys = [], reads = ["hull", "area"] }
+limits  = {}
+uses    = []
+order_example = { points = "{(0,0), (2,0), (0,2)}" }

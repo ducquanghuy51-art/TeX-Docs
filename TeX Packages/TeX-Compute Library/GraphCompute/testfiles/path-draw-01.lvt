@@ -1,0 +1,26 @@
+% T1: Path draw; messages raised here: not-solved
+\input{regression-test.tex}
+\documentclass{article}
+\ExplSyntaxOn
+\debug_on:n { check-declarations, deprecation }
+\msg_redirect_class:nn { warning } { info }
+\ExplSyntaxOff
+\usepackage[draw]{fastgraph}
+\ExplSyntaxOn
+\tc_draw_trace:n { on }
+\ExplSyntaxOff
+\GraphSetup{ locale = en }
+\begin{document}
+\START
+\TEST{path-draw-basic}{
+  \par
+  \GraphSolvePath{ id = p1, a = 3/4, b = -2 }
+  \GraphDrawPath{ id = p1 }
+  \par
+}
+\TEST{path-draw-not-solved}{
+  \GraphSetup{ on-error = warning }
+  \GraphDefinePath{ id = p2, a = 1, b = 2 }
+  \GraphDrawPath{ id = p2 }
+}
+\END

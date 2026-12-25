@@ -640,3 +640,46 @@ type    = "text"
 meaning = "Miền giá trị hoặc khoảng nghiệm (ví dụ [0, 2pi])"
 owner   = "fasttrig"
 example = "[0, 2pi]"
+
+[keys.vertices]
+type    = "list<text>"
+meaning = "Danh sách đỉnh của đồ thị"
+owner   = "fastgraph"
+example = "{A, B, C}"
+
+[keys.edges]
+type    = "list<text>"
+meaning = "Danh sách cạnh của đồ thị"
+owner   = "fastgraph"
+example = "{A-B:2, B-C:3}"
+
+[keys.directed]
+type    = "bool"
+meaning = "Đồ thị có hướng hay vô hướng"
+owner   = "fastgraph"
+default = "false"
+example = "false"
+
+[keys.graph]
+type    = "text"
+meaning = "Đặc tả hoặc tên đồ thị"
+owner   = "fastgraph"
+example = "A-B:2, B-C:3"
+
+[keys.source]
+type    = "text"
+meaning = "Đỉnh xuất phát"
+owner   = "fastgraph"
+example = "A"
+
+[keys.target-node]
+type    = "text"
+meaning = "Đỉnh đích"
+owner   = "fastgraph"
+example = "C"
+
+[keys.prufer]
+type    = "list<int>"
+meaning = "Mã Prüfer của cây"
+owner   = "fastgraph"
+example = "{1, 2}"

@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastgraph. Typeset through fastgraph.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Lattice}
+%
+% \cs{GraphDrawLattice} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastgraph_lattice_draw:}
+%   \begin{syntax}
+%     \cs{fastgraph_lattice_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Lattice}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgraph>
+\fp_new:N \l_@@_lattice_xa_fp
+\fp_new:N \l_@@_lattice_xb_fp
+\cs_new_protected:Npn \fastgraph_lattice_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { GraphDrawLattice }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

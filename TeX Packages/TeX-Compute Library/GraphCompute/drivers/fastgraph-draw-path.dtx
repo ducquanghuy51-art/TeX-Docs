@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastgraph. Typeset through fastgraph.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Path}
+%
+% \cs{GraphDrawPath} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastgraph_path_draw:}
+%   \begin{syntax}
+%     \cs{fastgraph_path_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Path}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgraph>
+\fp_new:N \l_@@_path_xa_fp
+\fp_new:N \l_@@_path_xb_fp
+\cs_new_protected:Npn \fastgraph_path_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { GraphDrawPath }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

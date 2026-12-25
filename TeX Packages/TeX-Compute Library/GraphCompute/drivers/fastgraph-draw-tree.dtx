@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastgraph. Typeset through fastgraph.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Tree}
+%
+% \cs{GraphDrawTree} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastgraph_tree_draw:}
+%   \begin{syntax}
+%     \cs{fastgraph_tree_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Tree}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgraph>
+\fp_new:N \l_@@_tree_xa_fp
+\fp_new:N \l_@@_tree_xb_fp
+\cs_new_protected:Npn \fastgraph_tree_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { GraphDrawTree }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}

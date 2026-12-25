@@ -1,0 +1,13 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage{fastgraph}
+\begin{document}
+\START
+\TEST{Path stub}{
+  \GraphSolvePath{id=p1, graph={A-B:2, B-C:3}, source=A, target-node=C}
+  \GraphVal{from=p1.distance, into=\res}\TYPE{\res}
+  \GraphVal{from=p1.path, into=\res}\TYPE{\res}
+  \GraphVal{from=p1.max-flow, into=\res}\TYPE{\res}
+  \GraphVal{from=p1.matching-size, into=\res}\TYPE{\res}
+}
+\END

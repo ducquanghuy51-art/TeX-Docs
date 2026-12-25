@@ -1,0 +1,37 @@
+% \iffalse meta-comment
+% Part of fastgraph. Typeset through fastgraph.dtx.
+% \fi
+%
+% \begin{documentation}
+%
+% \section{Drawing a Graph}
+%
+% \cs{GraphDrawGraph} marks |a| and |b| on a number line. Roles:
+% |axis| and |point|.
+%
+% \begin{function}{\fastgraph_graph_draw:}
+%   \begin{syntax}
+%     \cs{fastgraph_graph_draw:}
+%   \end{syntax}
+%   Called inside a read-only transaction. Not expandable.
+% \end{function}
+%
+% \end{documentation}
+%
+% \begin{implementation}
+%
+% \section{Drawing a Graph}
+%
+%    \begin{macrocode}
+%<*code>
+%<@@=fastgraph>
+\fp_new:N \l_@@_graph_xa_fp
+\fp_new:N \l_@@_graph_xb_fp
+\cs_new_protected:Npn \fastgraph_graph_draw:
+  {
+    \tc_object_fail:nn { not-implemented } { GraphDrawGraph }
+  }
+%</code>
+%    \end{macrocode}
+%
+% \end{implementation}
