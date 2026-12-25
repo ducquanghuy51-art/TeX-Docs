@@ -148,12 +148,14 @@
         \exp_not:N \tc_draw_point:nnn
           {
             \str_if_eq:eeTF
-              { \seq_item:Nn \l_@@_rdraw_iseq_seq { \l_@@_rdraw_idx_int } }
+              { \seq_item:Nn \l_@@_rdraw_iseq_seq
+                { \l_@@_rdraw_idx_int } }
               { true }
               { point } { vertex }
           }
           { ( \@@_rdraw_fp:n {#1} , \@@_rdraw_fp:n {#2} ) }
-          { \seq_item:Nn \l_@@_rdraw_nseq_seq { \l_@@_rdraw_idx_int } }
+          { \seq_item:Nn \l_@@_rdraw_nseq_seq
+            { \l_@@_rdraw_idx_int } }
       }
   }
 \cs_new_protected:Npn \@@_rdraw_lines:n #1
@@ -173,7 +175,8 @@
       {
         \fastlinalg_region_scan:n
           {
-            \int_step_inline:nnn { \l_@@_reg_bot_int } { \l_@@_reg_top_int }
+            \int_step_inline:nnn
+              { \l_@@_reg_bot_int } { \l_@@_reg_top_int }
               {
                 \tc_draw_point:nen { point }
                   { ( \int_use:N \l_@@_reg_col_int , ####1 ) } { }
