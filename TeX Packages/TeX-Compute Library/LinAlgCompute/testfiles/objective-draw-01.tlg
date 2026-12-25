@@ -1,9 +1,6 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 ============================================================
-TEST 1: objective-draw-stub
+TEST 1: objective-draw-bounded
 ============================================================
-Package tccore Info: The key 'expr' is required.
-Package tccore Info: The key 'region' is required.
-Package tccore Info: There is no object 'd1'. Create it before reading it.
 ============================================================
